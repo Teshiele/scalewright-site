@@ -37,7 +37,7 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></
 <div class="proj"><span>Project</span><span>Scored by</span><span>Date</span></div>
 {sc}
 <div class="res"><div><b>The gate we are really at</b><div class="line"></div></div><div><b>The weakest answer, who closes it, by when</b><div class="line"></div></div></div>
-<div class="ft"><span>Free to copy and share. The evidence behind every question is in First of a Kind, free to read at scalewrightadvisory.com/read</span><span>Teshiele Devprasad</span></div>
+<div class="ft"><span>Free to copy and share. The evidence behind every question is in First of a Kind, free to read at teshiele.com/read</span><span>Teshiele Devprasad</span></div>
 </body></html>'''
 open(TMP+'/sc.html','w').write(html)
 og=f'''<!doctype html><html><head><meta charset="utf-8"><style>{fonts}

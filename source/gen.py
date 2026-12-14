@@ -1,6 +1,6 @@
 import os, json, html
 OUT=os.environ.get('SITE_OUT','/home/claude/site')
-SITE='https://scalewrightadvisory.com'
+SITE='https://teshiele.com'
 # ---- links to fill in when live (empty = shown as "coming soon") ----
 CFG=dict(
   amazon_print='', amazon_kindle='', teachable_course='', teachable_ebook='',
@@ -10,7 +10,7 @@ CFG=dict(
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
   newsletter_name='The Gate Review',
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
-  contact_email='',    # e.g. hello@scalewrightadvisory.com, ONLY once the mailbox exists
+  contact_email='',    # e.g. hello@teshiele.com, ONLY once the mailbox exists
   launch='January 2027',
 )
 AUTHOR='Teshiele Devprasad'
