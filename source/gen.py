@@ -15,7 +15,7 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/read/','Read online'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
+NAV=[('/read/','Read online'),('/tools/','Tools'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(AUTHOR) or title.endswith(AUTHOR)) else f'{title} | {AUTHOR}'
@@ -49,8 +49,8 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. Everything here is free to learn from. No consulting, nothing to sell you but the book.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li></ul></div>
+<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. No consulting. The whole book is free to read here, with its tools. The paperback and Kindle editions are there if you want it on your desk.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>First of a Kind &middot; a field guide</span></div>
@@ -207,8 +207,8 @@ f'''<section class="hero home"><div class="wrap g">
 </div></section>
 
 <section><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach, not to sell.</h2>
-<p class="mute">I don&rsquo;t sell consulting. The whole book is free to read here because the problems in it are common and expensive, and more people should see them coming. If it&rsquo;s useful, the paperback keeps it on your desk.</p>
+<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
+<p class="mute">No consulting. The whole book is free to read here, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want it on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{optin()}</div>
 </div></section>
@@ -276,6 +276,36 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <div class="ctas"><a class="btn" href="{SCPDF}" download>Download the printable PDF</a><a class="btn ghost" href="/read/gates/">Every gate check in full</a></div>
 </div></section>
 ''')
+
+# ================= TOOLS =================
+T='/assets/tools/first-of-a-kind_'
+TOOLS=[
+ ('01','The Five Gates scorecard','Before a gate review, a funding round or a board meeting: fifteen questions that tell you which gate your project is really at.',
+  [('PDF, one page',SCPDF),('Use it on this site','/scorecard/#questions')],[('Toolkit, Tool 2','/read/toolkit/#tool-2'),('Chapter 2','/read/02-a-shared-map-readiness-levels-and-gates/')]),
+ ('02','TEA starter template','Whenever someone asks what the product will cost to make. A working spreadsheet: optimistic, base and conservative cases, cost per tonne at steady state and in year 1 of ramp-up.',
+  [('Spreadsheet (Excel)',T+'tea-starter-template.xlsx'),('PDF guide',T+'tea-starter-template.pdf')],[('Toolkit, Tool 1','/read/toolkit/#tool-1'),('Chapter 4','/read/04-choosing-what-to-scale/')]),
+ ('03','Gate checklists','At every handover from lab to second plant. The five master gates, then all 24 chapter checklists, with boxes to tick against evidence, not promises.',
+  [('PDF, 8 pages',T+'gate-checklists.pdf')],[('Toolkit, Tool 2','/read/toolkit/#tool-2'),('Every gate check','/read/gates/')]),
+ ('04','Diligence quick list','Before you invest, join a board or sign a partnership, or to check your own homework. Twelve questions that separate a scale-up story from a scale-up plan.',
+  [('PDF, one page',T+'diligence-quick-list.pdf')],[('Toolkit, Tool 3','/read/toolkit/#tool-3'),('Chapter 16','/read/16-diligence-for-deep-tech/')]),
+ ('05','Decision paper with kill criteria','Before every major commitment: a plant phase, a funding round, a partnership. One page that writes down what has to be true, and when you would stop.',
+  [('Word, editable',T+'decision-paper.docx'),('PDF, one page',T+'decision-paper.pdf')],[('Toolkit, Tool 5','/read/toolkit/#tool-5'),('Chapter 23','/read/23-leading-through-the-valley/')]),
+ ('06','AI tool map by stage','When someone pitches AI for your scale-up. Where AI genuinely speeds up learning at each stage, where it misleads, and the data you need first.',
+  [('PDF, one page',T+'ai-tool-map.pdf')],[('Toolkit, Tool 4','/read/toolkit/#tool-4'),('Chapter 3','/read/03-ai-changes-the-economics-of-learning/')]),
+]
+def toolcard(n,title,when,dls,reads):
+    d=''.join(f'<a class="btn{"" if i==0 else " ghost"}" href="{u}"{"" if u.startswith("/scorecard") else " download"}>{l}</a>' for i,(l,u) in enumerate(dls))
+    r=' &middot; '.join(f'<a href="{u}">{l}</a>' for l,u in reads)
+    return f'<div class="card tool"><span class="n">{n}</span><h3>{title}</h3><p class="mute">{when}</p><div class="ctas">{d}</div><p class="small mute mb0">In the book: {r}</p></div>'
+page('/tools/','Free tools for deep tech scale-up',
+ 'Free, downloadable tools from First of a Kind: the Five Gates scorecard, a TEA spreadsheet, gate checklists, a diligence list, a decision paper with kill criteria and an AI tool map.',
+f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
+<p class="kick">Free &middot; No sign-up &middot; Copy and share</p>
+<h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
+<p class="lede w">Every tool from the book&rsquo;s Toolkit, ready to use on your own project. Download, print, copy into your next board paper. Each one links to the chapter that explains it.</p>
+</div></section>
+<section class="alt"><div class="wrap"><div class="g2 tools">{''.join(toolcard(*t) for t in TOOLS)}</div></div></section>
+""",cur='/tools/')
 
 # ================= FIVE GATES =================
 if CFG['video_youtube_id']:
@@ -417,7 +447,7 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
 <p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
 <h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
-<p class="mute">I don&rsquo;t sell consulting. Everything here is meant to teach: the whole book is free to read online, the Five Gates scorecard is a free download, and through 2027 I&rsquo;m teaching the book chapter by chapter on LinkedIn.</p>
+<p class="mute">I don&rsquo;t do consulting. Everything here is meant to teach: the whole book is free to read online, with its <a href="/tools/">tools</a>, and through 2027 I&rsquo;m teaching it chapter by chapter on LinkedIn. The paperback and Kindle editions are there if you want it on your desk.</p>
 <p class="mute small">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
 <div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn{' ghost' if CFG['linkedin'] else ''}" href="/read/">Read the book free</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div>
 </div></section>
