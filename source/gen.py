@@ -70,7 +70,7 @@ def buy(url,label,primary=True):
     return ''
 def buyblock(extra=''):
     b=buy(CFG['amazon_print'],'Paperback on Amazon')+buy(CFG['amazon_kindle'],'Kindle',False)
-    if b: return f'<div class="ctas">{b}{extra}</div>'
+    if b: return f'<div class="ctas">{b}<a class="btn ghost" href="/read/">Read it free online</a>{extra}</div><p class="small mute" style="margin-top:14px">Out now in paperback and Kindle.</p>'
     return f'<div class="ctas"><a class="btn" href="/read/">Read it free online</a>{extra}</div><p class="small mute" style="margin-top:14px">Paperback and Kindle editions on Amazon from {CFG["launch"]}.</p>'
 
 COVER='<picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover{cls}" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad"{lazy}></picture>'
