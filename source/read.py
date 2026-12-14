@@ -303,9 +303,10 @@ def toc_nav(cur):
 
 def getbook(compact=False):
     b = gen.buy(CFG['amazon_print'], 'Paperback') + gen.buy(CFG['amazon_kindle'], 'Kindle ebook', False)
+    when = '' if b else f'<p class="small mute">Paperback and Kindle editions on Amazon from {CFG["launch"]}.</p>'
     return (f'<aside class="getbook" id="get-the-book"><div class="gb-c">{gen.cover(lazy=True)}</div><div><p class="kick">Get the book</p>'
             f'<h2>Keep First of a Kind on your desk.</h2><p>The paperback and ebook have the whole book, with the Toolkit and checklists ready to copy for your own projects.</p>'
-            f'<div class="ctas">{b}<a class="btn ghost" href="/book/">About the book</a></div>'
+            f'<div class="ctas">{b}<a class="btn ghost" href="/book/">About the book</a></div>{when}'
             f'<p class="small mute">Score your own project as you read with the free <a href="/scorecard/">Five Gates scorecard</a>.</p></div></aside>')
 
 def reader(path, title, desc, cur, crumb, body, prevnext=True, extra_cls=''):
@@ -384,7 +385,7 @@ for gi, (l, t, items) in enumerate(GATES):
 <h3 class="g-sub">Chapters that feed this gate</h3><ul class="g-chs">{''.join(f'<li><a href="{churl(c)}"><span class="n">{c:02d}</span>{esc(BYKEY[f"ch{c:02d}"]["title"])}</a></li>' for c in chs)}</ul>
 <h3 class="g-sub">The chapter checklists behind it</h3><ul class="g-chk">{''.join(f'<li><a href="{url(b["sec"])}#{b["id"]}">{esc(b["title"])}</a><span class="mute"> &middot; Ch {BYKEY[b["sec"]]["num"]}</span></li>' for b in own)}</ul>
 </section>''')
-gh.append(f'<p class="note">These gates are Tool 2 in the <a href="{url("toolkit")}#tool-2">Toolkit</a>. The one-page version is the free <a href="/scorecard/">Five Gates scorecard</a>, and the <a href="/five-gates/">Five Gates video</a> walks through one public case at each gate.</p>')
+gh.append(f'<p class="note">These gates are Tool 2 in the <a href="{url("toolkit")}#tool-2">Toolkit</a>. The one-page version is the free <a href="/scorecard/">Five Gates scorecard</a>, and <a href="/five-gates/">the Five Gates page</a> shows the whole route on one diagram.</p>')
 reader('/read/gates/', 'The Five Gates | First of a Kind', 'The five decisions where deep tech scale-up projects most often get waved through, with the evidence each gate needs and the chapters behind it.', 'gates', 'The Five Gates', ''.join(gh), prevnext=False)
 
 # ---------------- hub: read by role ----------------
@@ -454,7 +455,7 @@ land = f'''<header class="lhero"><div class="lh-t"><p class="optag">The web edit
 <li><a href="{url('cases')}"><span class="t">Case appendix</span><span class="h">Thirteen public cases: ten where the journey broke, three where it held.</span></a></li>
 </ol></div></section>
 <details class="srcs colophon"><summary><h2><span class="tab"><span class="tl">Colophon and disclaimer</span></span></h2></summary>{COLO}</details>'''
-reader('/read/', 'Read First of a Kind online, free | Scalewright', 'Read First of a Kind, the field guide to scaling deep tech from pilot plant to profit, free online: all 24 chapters, the Five Gates, search and reading by role.', 'home', 'Contents', land, prevnext=False, extra_cls='land')
+reader('/read/', 'Read First of a Kind online, free', 'Read First of a Kind, the field guide to scaling deep tech from pilot plant to profit, free online: all 24 chapters, the Five Gates, search and reading by role.', 'home', 'Contents', land, prevnext=False, extra_cls='land')
 
 # ---------------- search index, css, js ----------------
 os.makedirs(os.path.join(OUT, 'read'), exist_ok=True)

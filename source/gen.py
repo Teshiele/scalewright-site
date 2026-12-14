@@ -1,19 +1,24 @@
 import os, json, html
 OUT=os.environ.get('SITE_OUT','/home/claude/site')
-SITE='https://scalewrightadvisory.com'
+SITE='https://teshiele.com'
 # ---- links to fill in when live (empty = shown as "coming soon") ----
 CFG=dict(
   amazon_print='', amazon_kindle='', teachable_course='', teachable_ebook='',
   video_youtube_id='', video_vimeo_id='', video_mp4='',  # one of: unlisted YouTube id, Vimeo id, or self-hosted /assets/video/five-gates.mp4
-  linkedin='',
+  linkedin='https://www.linkedin.com/in/teshieledevprasad',         # full LinkedIn profile URL; shown in header, footer and About once filled
+  photo='/assets/img/tesh-480.jpg',            # author photo path, e.g. /assets/img/tesh.jpg (square, 800px+); shown on About and home once filled
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
-  systeme_embed='',   # paste systeme.io form <script> embed here
-  contact_email='hello@scalewrightadvisory.com',
+  newsletter_name='The Gate Review',
+  systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
+  contact_email='',    # e.g. hello@teshiele.com, ONLY once the mailbox exists
+  launch='January 2027',
 )
+AUTHOR='Teshiele Devprasad'
+BIO_SHORT='Chemical Engineer (MIChemE) with more than 15 years on the manufacturing side of new technology, across petrochemicals, consumer goods and advanced battery materials.'
 NAV=[('/read/','Read online'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
-    full=title if title.startswith('Scalewright') else f'{title} | Scalewright'
+    full=title if (title.startswith(AUTHOR) or title.endswith(AUTHOR)) else f'{title} | {AUTHOR}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
 <html lang="en">
@@ -26,16 +31,16 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 <meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:title" content="{html.escape(full)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:image" content="{SITE}/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0D0D0F">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=4">{head}
+<link rel="stylesheet" href="/assets/css/site.css?v=5">{head}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo" href="/" aria-label="Scalewright home">SCALEWRIGHT<b>*</b></a>
+<a class="logo" href="/" aria-label="Teshiele Devprasad, home">TESHIELE DEVPRASAD<b>*</b></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -44,11 +49,11 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">SCALEWRIGHT<b>*</b></a><p class="mt40" style="max-width:38ch">Field guides for the people who take deep tech from the lab to the plant: investors, CTOs, engineers and scientists.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates video</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/course/">The course</a></li></ul></div>
-<div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}<li><a href="mailto:{CFG['contact_email']}">Email</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. Everything here is free to learn from. No consulting, nothing to sell you but the book.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li></ul></div>
+<div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>scalewrightadvisory.com</span></div>
+<div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script>{tail}
 </body>
@@ -62,7 +67,11 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 def buy(url,label,primary=True):
     cls='btn' if primary else 'btn ghost'
     if url: return f'<a class="{cls}" href="{url}" rel="noopener">{label}</a>'
-    return f'<span class="{cls}" aria-disabled="true">{label} &middot; soon</span>'
+    return ''
+def buyblock(extra=''):
+    b=buy(CFG['amazon_print'],'Paperback on Amazon')+buy(CFG['amazon_kindle'],'Kindle',False)
+    if b: return f'<div class="ctas">{b}{extra}</div>'
+    return f'<div class="ctas"><a class="btn" href="/read/">Read it free online</a>{extra}</div><p class="small mute" style="margin-top:14px">Paperback and Kindle editions on Amazon from {CFG["launch"]}.</p>'
 
 COVER='<picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover{cls}" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad"{lazy}></picture>'
 def cover(flat=False,lazy=False): return COVER.format(cls=' flat' if flat else '',lazy=' loading="lazy"' if lazy else '')
@@ -82,19 +91,56 @@ WHO=[('Investors','Telling a hard problem from a hopeless one, before the bridge
 def who():
     return '<div class="g4 mt40">'+''.join(f'<div class="who"><h3>{a}</h3><p>{b}</p></div>' for a,b in WHO)+'</div>'
 
+SCPDF='/assets/five-gates-scorecard.pdf'
 def optin(heading='Get the Five Gates scorecard',sub='One page. Fifteen questions. Score your own project at every gate from lab to second plant, in about ten minutes.'):
-    if CFG['systeme_embed']:
-        form=CFG['systeme_embed']
-    else:
-        form='''<form onsubmit="return false" aria-describedby="optin-note">
-<label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" disabled>
-<label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" disabled>
-<label for="rl">I am mostly a</label><select id="rl" name="role" disabled><option>Investor</option><option>CTO or founder</option><option>Engineer</option><option>Scientist</option><option>Something else</option></select>
-<button class="btn" type="submit" disabled>Send me the scorecard</button>
-<p class="note" id="optin-note">Sign-ups open very soon. Check back shortly.</p>
-</form>'''
-    return f'''<div class="optin"><p class="kick">Free download</p><h2>{heading}</h2><p>{sub}</p>{form}
-<p class="fine">You'll get the scorecard and three short follow-up emails. Unsubscribe in one click. See the <a href="/privacy/">privacy notice</a>.</p></div>'''
+    nl=(f'<p class="fine">Want the monthly letter too? <a href="{CFG["newsletter_url"]}" rel="noopener">{CFG["newsletter_name"]}</a> collects each month&rsquo;s posts, one deeper note and one reader question.</p>' if CFG['newsletter_url'] else '')
+    return f'''<div class="optin"><p class="kick">Free download</p><h2>{heading}</h2><p>{sub}</p>
+<div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the scorecard (PDF)</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
+<p class="fine">No sign-up, no email. Print it, share it, use it in your next gate review.</p>{nl}</div>'''
+
+SC=[('A','Lab to pilot',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
+('B','Pilot to demonstration',[('Did the pilot run long enough, with recycle streams closed, to show what builds up?','Ch 6, 7'),('Are yield, uptime and quality measured rather than estimated, and fed back into the cost model?','Ch 4, 7'),('Has a first customer tested pilot material against their own specification?','Ch 18, 19')]),
+('C','Final investment decision',[('Is the capital estimate at least AACE Class 3, with contingency matched to the number of new process steps?','Ch 10'),('Is the ramp-up assumption written down and funded in its slow case?','Ch 10, 15'),('Are kill criteria written down and agreed before the money is committed?','Ch 23')]),
+('D','Commissioning to steady operation',[('Were the operating procedures written for, and tested by, the operators who will use them?','Ch 11, 21'),('Are OEE, yield by step and the top causes of downtime tracked every week?','Ch 11'),('Is customer qualification planned step by step, on the customer&rsquo;s own timeline?','Ch 19')]),
+('E','First plant to second plant',[('Has the first plant run at design rate long enough to know its real uptime and cost?','Ch 11, 15'),('Are the changes for plant two listed, each with its risk, and is the design mostly frozen?','Ch 15, 24'),('Is the learning from plant one in documents and data, not just in people&rsquo;s heads?','Ch 9, 13, 21')])]
+SCORING='Score each question 0 (no), 1 (partly, or promised) or 2 (yes, with evidence you could show a sceptic). Each gate is out of 6. A gate passes at 6. At 4 or 5 it can pass only with named conditions: who closes each gap, by when, and what waiting costs. At 3 or less you are not at that gate yet. Your real gate is the first one that scores under 6.'
+def scorecard_html():
+    rows=''
+    for l,name,qs in SC:
+        q=''.join(f'<li><span class="q">{x}</span><span class="ch">{c}</span><span class="box" aria-hidden="true">0 &nbsp; 1 &nbsp; 2</span></li>' for x,c in qs)
+        rows+=f'<div class="scg"><div class="scg-h"><span class="l">{l}</span><h3>Gate {l}. {name}</h3><span class="tot">&nbsp;&nbsp;/ 6</span></div><ol>{q}</ol></div>'
+    return rows
+
+STAGES=['Lab','Pilot','Demo','First plant: build','First plant: run','Plant two']
+TRL=['TRL 3&ndash;4','TRL 5&ndash;6','TRL 7','TRL 8','TRL 9','']
+def diagram():
+    W,x0,dx,y=1100,70,192,150
+    xs=[x0+i*dx for i in range(6)]
+    g=[]
+    g.append(f'<rect x="{xs[0]+40}" y="38" width="{xs[4]-xs[0]-10}" height="58" rx="2" fill="var(--valley)"/>')
+    g.append(f'<text x="{(xs[0]+xs[4])/2+15}" y="62" text-anchor="middle" class="dv">THE VALLEY: TOO EXPENSIVE FOR GRANTS, TOO SLOW FOR VENTURE, TOO UNPROVEN FOR BANKS</text>')
+    g.append(f'<text x="{(xs[0]+xs[4])/2+15}" y="84" text-anchor="middle" class="dm">roughly readiness levels 4 to 9</text>')
+    g.append(f'<line x1="{xs[0]}" y1="{y}" x2="{xs[-1]}" y2="{y}" class="dl"/>')
+    for i,x in enumerate(xs):
+        g.append(f'<circle cx="{x}" cy="{y}" r="9" class="dn"/>')
+        g.append(f'<text x="{x}" y="{y+44}" text-anchor="middle" class="ds">{STAGES[i]}</text>')
+        if TRL[i]: g.append(f'<text x="{x}" y="{y+66}" text-anchor="middle" class="dm">{TRL[i]}</text>')
+    for i,(l,_,_) in enumerate(GATES):
+        gx=(xs[i]+xs[i+1])/2
+        g.append(f'<rect x="{gx-19}" y="{y-19}" width="38" height="38" rx="2" class="dg"/><text x="{gx}" y="{y+9}" text-anchor="middle" class="dgl">{l}</text>')
+    h=''.join(g)
+    v=[]
+    for i in range(6):
+        yy=30+i*96
+        v.append(f'<circle cx="40" cy="{yy}" r="8" class="dn"/><text x="66" y="{yy+6}" class="ds">{STAGES[i]}</text>')
+        if TRL[i]: v.append(f'<text x="330" y="{yy+6}" text-anchor="end" class="dm">{TRL[i]}</text>')
+        if i<5:
+            gy=yy+48; l=GATES[i][0]
+            v.append(f'<rect x="22" y="{gy-18}" width="36" height="36" rx="2" class="dg"/><text x="40" y="{gy+8}" text-anchor="middle" class="dgl">{l}</text><text x="70" y="{gy+5}" class="dm">Gate {l}: {GATES[i][1].lower()}</text>')
+    vv=f'<line x1="40" y1="30" x2="40" y2="510" class="dl"/>'+''.join(v)
+    return (f'<figure class="dia" role="img" aria-label="The Five Gates: Lab, gate A, Pilot, gate B, Demo, gate C, first plant build, gate D, first plant running, gate E, plant two. The valley spans roughly readiness levels 4 to 9.">'
+            f'<svg class="dia-h" viewBox="0 0 {W} 240" aria-hidden="true">{h}</svg>'
+            f'<svg class="dia-v" viewBox="0 0 340 540" aria-hidden="true">{vv}</svg></figure>')
 
 PARTS=[('I','The scale-up problem',['Why good science dies','A shared map: readiness levels and gates','AI changes the economics of learning']),
 ('II','From bench to pilot',['Choosing what to scale','Process development and scale-up science','Designing experiments at speed','The pilot plant','Process safety is a product feature','Intellectual property and know-how']),
@@ -113,71 +159,58 @@ def parts():
 PROMISE='Everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.'
 
 # ================= HOME =================
-page('/','Scalewright | Scaling deep tech from pilot plant to profit',
- 'Field guides for taking deep tech from the lab to the first commercial plant. The book First of a Kind, a free Five Gates video and scorecard, and a self-paced course.',
-f'''<section class="hero fkhero"><div class="wrap fkg">
-<h1 class="fk"><picture><source type="image/webp" srcset="/assets/img/fk-mark-640.webp 640w, /assets/img/fk-mark-1280.webp 1280w" sizes="(max-width:860px) 82vw, 520px"><img src="/assets/img/fk-mark-640.png" width="640" height="497" alt="F**K"></picture>
-<span class="fkt">First of a Kind</span><span class="fks">Scaling deep tech from pilot plant to profit</span></h1>
-<div class="fkr"><p class="kick fkk">For deep tech investors, CTOs, engineers and scientists</p>
-<p class="lede">A field guide to everything that breaks between the first working prototype and the first plant that pays for itself. All 24 chapters are free to read online.</p>
-<div class="hcta"><a class="btn xl" href="/read/">Read the book free online</a>
-<a class="hsub" href="/book/">Or get the book: paperback and Kindle</a></div></div>
+def photo(cls='ph-a'):
+    return f'<img class="{cls}" src="{CFG["photo"]}" width="480" height="480" alt="Teshiele Devprasad">' if CFG['photo'] else ''
+page('/',f'{AUTHOR} | First of a Kind: scaling deep tech from pilot plant to profit',
+ 'Teshiele Devprasad, Chemical Engineer (MIChemE), on taking deep tech from the lab to the first commercial plant. Read First of a Kind free online, use the Five Gates, follow the Field Guide.',
+f'''<section class="hero home"><div class="wrap g">
+<div><p class="kick">For deep tech investors, CTOs, engineers and scientists</p>
+<h1 class="display">First of<br>a <em>Kind</em></h1>
+<p class="lede">Scaling deep tech from pilot plant to profit: a field guide to everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.</p>
+<div class="by">{photo('ph-s')}<p><b>By Teshiele Devprasad</b><br><span class="mute">{BIO_SHORT}</span> <a href="/about/">About the author</a></p></div>
+<div class="ctas"><a class="btn xl" href="/read/">Read the book free online</a></div>
+<p class="small mute" style="margin-top:14px">All 24 chapters, with sources. {('<a href="/book/">Or get the paperback or Kindle edition</a>.') if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle from {CFG["launch"]}.'}</p></div>
+<figure class="hcov">{cover(lazy=False)}<figcaption><b>F**K?</b> Read it twice. FOAK is the industry&rsquo;s shorthand for the first-of-a-kind plant: the first one built at commercial scale, and the first one expected to earn its keep.</figcaption></figure>
 </div></section>
 
-<section class="tight start"><div class="wrap"><p class="kick">Start here</p><h2 class="big">Three ways <em>in.</em></h2>
+<section class="tight start alt"><div class="wrap"><p class="kick">Start here</p><h2 class="big">Three ways <em>in.</em></h2>
 <div class="g3 mt40">
 <a class="card route" href="/read/01-why-good-science-dies/"><span class="n">01</span><h3>Read from Chapter 1</h3><p class="mute">Start at the beginning: why good science dies on the way out of the lab. All 24 chapters, in order.</p><span class="go">Start reading</span></a>
-<a class="card route" href="/read/gates/"><span class="n">02</span><h3>Take the Five Gates</h3><p class="mute">The five decisions where scale-up projects get waved through. Tick the checklist against your own project.</p><span class="go">Score your project</span></a>
+<a class="card route" href="/scorecard/"><span class="n">02</span><h3>Score your project</h3><p class="mute">Fifteen questions across the five gates where scale-up projects get waved through. Free, no sign-up.</p><span class="go">Take the scorecard</span></a>
 <div class="card route"><span class="n">03</span><h3>Jump to your role</h3><p class="mute">The book&rsquo;s advice for your seat at the table, on one page.</p>
 <div class="roles"><a href="/read/by-role/#investors">Investor</a><a href="/read/by-role/#ctos">CTO or founder</a><a href="/read/by-role/#engineers">Engineer</a><a href="/read/by-role/#scientists">Scientist</a></div></div>
 </div></div></section>
 
-<section class="band tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>free, all of 2027.</h2></div>
-<div><p class="lede w" style="color:var(--ink)">One chapter of the book a fortnight, free on LinkedIn: a story on Tuesday, a tool on Thursday, the sharpest line on Friday. Every post is collected here, in book order.</p>
-<div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a></div></div>
-</div></section>
-
-<section class="alt"><div class="wrap">
-<p class="kick">The valley has a postcode</p>
-<h2 class="big">Too expensive for grants.<br><em>Too slow for venture.</em><br>Too unproven for banks.</h2>
-<div class="g2 mt40"><p class="lede w mb0">Between the first integrated prototype and the first plant that earns its keep, roughly readiness levels 4 to 9, almost every kind of capital gets nervous at once. That's where the money, the time and the stress of deep tech pile up.</p>
-<div><p class="mute">It rarely dies of anything new. A trace impurity that only shows up once the recycle loop closes. A ramp-up plan written for the fast case. A customer qualification that takes three times longer than the pitch deck said. Predictable things, which is the good news: predictable things can be planned for.</p></div></div>
-</div></section>
-
 <section><div class="wrap">
 <div class="g2"><div><p class="kick">The framework</p><h2 class="big">Five gates.<br><em>No waving through.</em></h2></div>
 <p class="lede w">Scale-up projects rarely fail at random. They fail at the same five handovers, usually because a gate was passed on a promise instead of evidence.</p></div>
+{diagram()}
 {gates_list()}
-<div class="ctas"><a class="btn" href="/five-gates/">Watch the free 20-minute video</a><a class="btn ghost" href="/scorecard/">Score your own project</a></div>
+<div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/read/gates/">The gates in full</a></div>
 </div></section>
 
-<section class="alt"><div class="wrap g2" style="align-items:center">
-<div>{cover(flat=True,lazy=True)}</div>
-<div><p class="kick">The book</p><h2 class="big">First of a Kind</h2>
-<p class="lede">A field guide to scaling deep tech from pilot plant to profit.</p>
-<p class="mute">Twenty-four chapters across six parts, from the physics of scale-up and the pilot plant to process safety, IP, financing the first plant, customer qualification and the team that runs it. Every chapter ends with a stakeholder box and a gate checklist all four readers can agree on. Funny where it can be, rigorous where it has to be.</p>
-<div class="ctas"><a class="btn" href="/book/">Inside the book</a></div></div>
+<section class="dark"><div class="wrap">
+<p class="kick">The valley has a postcode</p>
+<h2 class="big">Too expensive for grants.<br><em>Too slow for venture.</em><br>Too unproven for banks.</h2>
+<div class="g2 mt40"><p class="lede w mb0">Between the first integrated prototype and the first plant that earns its keep, almost every kind of capital gets nervous at once. That&rsquo;s where the money, the time and the stress of deep tech pile up.</p>
+<div><p class="mute">It rarely dies of anything new. A trace impurity that only shows up once the recycle loop closes. A ramp-up plan written for the fast case. A customer qualification that takes three times longer than the pitch deck said. Predictable things, which is the good news: predictable things can be planned for.</p></div></div>
 </div></section>
 
 <section><div class="wrap"><p class="kick">Written for four seats at the same table</p>
 <h2 class="big">Most scale-up failures happen<br><em>between</em> what they each know.</h2>
 {who()}</div></section>
 
-
-<section class="alt"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Go further</p><h2 class="big">Free to start.<br><em>Go deeper</em> when it's useful.</h2>
-<ul class="ticks mt40">
-<li><b>The Field Guide.</b> <span class="mute">Free, one chapter a fortnight through 2027.</span></li>
-<li><b>The Five Gates video.</b> <span class="mute">Twenty minutes, one public case at each gate.</span></li>
-<li><b>The book.</b> <span class="mute">The full field guide, with a toolkit you can lift straight into your next board paper.</span></li>
-<li><b>The course.</b> <span class="mute">Self-paced lessons and a gate workshop per module, run on your own project.</span></li></ul></div>
-<div>{optin()}</div>
+<section class="alt tight"><div class="wrap g2" style="align-items:center">
+<div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
+<div><p class="lede w">The book, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, the sharpest line on Friday. Every post is collected here, in book order.</p>
+<div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a>{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
 </div></section>
 
-<section class="tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">About</p><h2>Written from the plant floor, not the conference stage.</h2></div>
-<div><p class="mute">Teshiele Devprasad is a Chemical Engineer (MIChemE) who has spent their career taking new process technologies from the laboratory towards commercial scale, across pilot plants, first-of-a-kind projects and the teams that run them.</p><a href="/about/">More about Tesh</a></div>
+<section><div class="wrap g2" style="align-items:center">
+<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach, not to sell.</h2>
+<p class="mute">I don&rsquo;t sell consulting. The whole book is free to read here because the problems in it are common and expensive, and more people should see them coming. If it&rsquo;s useful, the paperback keeps it on your desk.</p>
+<p><a href="/about/">More about me</a></p></div>
+<div>{optin()}</div>
 </div></section>
 ''')
 
@@ -189,9 +222,9 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <h1 class="display">First<br>of a <em>Kind</em></h1>
 <p class="lede">Scaling deep tech from pilot plant to profit.</p>
 <p class="mute" style="max-width:52ch">There is a moment in every deep tech company when the slide deck and the plant stop agreeing with each other. The deck shows a line going up and to the right. The plant shows a pressure reading nobody can explain, a filter that blocks every six hours and a product that is perfect on Tuesdays. This book is about that gap.</p>
-<div class="ctas">{buy(CFG['amazon_print'],'Paperback on Amazon')}{buy(CFG['amazon_kindle'],'Kindle',False)}</div>
-<p class="small mute" style="margin-top:16px">Want a heads-up on launch day? <a href="/scorecard/">Get the free scorecard</a> and you'll be first to know.</p></div>
-<div>{cover()}</div>
+{buyblock()}
+<p class="small" style="margin-top:22px">By <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE).</p></div>
+<figure class="hcov">{cover()}<figcaption><b>F**K?</b> Read it twice. FOAK is the industry&rsquo;s shorthand for the first-of-a-kind plant: the first one built at commercial scale, and the first one expected to earn its keep.</figcaption></figure>
 </div></section>
 
 <section class="alt tight"><div class="wrap"><p class="kick">The promise</p><p class="promise">{PROMISE}</p></div></section>
@@ -203,7 +236,7 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <section class="alt"><div class="wrap"><p class="kick">How every chapter works</p><h2 class="big">Built to be <em>used,</em><br>not just read.</h2>
 <div class="g3 mt40">
 <div class="card"><span class="n">01</span><h3>Field notes</h3><p class="mute">Composite stories built from patterns that recur across many published scale-ups, plus real, cited public cases.</p></div>
-<div class="card"><span class="n">02</span><h3>What nobody tells you</h3><p class="mute">The thing you learn at 3 a.m. next to a blocked filter, written down so you don't have to.</p></div>
+<div class="card"><span class="n">02</span><h3>What nobody tells you</h3><p class="mute">The things practitioners learn the expensive way, written down so you don&rsquo;t have to.</p></div>
 <div class="card"><span class="n">03</span><h3>Counterpoint</h3><p class="mute">The strongest argument against the chapter's own advice, taken seriously.</p></div>
 <div class="card"><span class="n">04</span><h3>AI lens</h3><p class="mute">Where AI genuinely speeds up learning at that stage, and where physics still sets the pace.</p></div>
 <div class="card"><span class="n">05</span><h3>Stakeholder box</h3><p class="mute">What the investor, the CTO, the engineer and the scientist should each take away.</p></div>
@@ -218,23 +251,30 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <p class="mute small">Plus a glossary and a case appendix of public scale-up stories, cited throughout.</p></div>
 <div>{optin('Start with the free scorecard','The Five Gates from the Toolkit, as a one-page scorecard. Score your own project in about ten minutes.')}</div>
 </div></section>
+<section class="tight"><div class="wrap g2" style="align-items:center">
+<div><p class="kick">About the author</p><h2>Teshiele Devprasad</h2></div>
+<div><p class="mute">{BIO_SHORT} The book draws on that experience and on published, cited cases. It names no employer and tells no confidential stories: the field notes are labelled composites.</p><a href="/about/">More about the author</a></div>
+</div></section>
 ''',cur='/book/')
 
 # ================= SCORECARD =================
-page('/scorecard/','Free Five Gates scorecard',
- 'A free one-page scorecard: fifteen questions to score your deep tech project at each of the five gates from lab to second plant.',
-f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class="wrap g2" style="align-items:start">
-<div><p class="kick">Free &middot; One page &middot; Ten minutes</p>
+page('/scorecard/','The Five Gates scorecard, free',
+ 'A free one-page scorecard: fifteen questions to score your deep tech project at each of the five gates from lab to second plant. No sign-up.',
+f'''<section class="hero"><div class="wrap g2" style="align-items:start">
+<div><p class="kick">Free &middot; One page &middot; Ten minutes &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Score your<br><em>scale-up.</em></h1>
-<p class="lede">Fifteen questions across the five gates where scale-up projects most often get waved through. Answer honestly and you'll know which gate you're really at, and what it'll take to pass it.</p>
+<p class="lede">Fifteen questions across the five gates where scale-up projects most often get waved through. Answer honestly and you&rsquo;ll know which gate you&rsquo;re really at, and what it&rsquo;ll take to pass it.</p>
 <ul class="ticks mt40">
 <li>Three questions per gate, A to E, from lab to second plant</li>
-<li>A score that tells you where the evidence is thin</li>
-<li>Works for a founder checking their homework, or an investor checking someone else's</li>
-<li>Pairs with the free <a href="/five-gates/">20-minute video</a> and the book's Toolkit</li></ul></div>
+<li>Works for a founder checking their homework, or an investor checking someone else&rsquo;s</li>
+<li>Each question points to the chapter that explains it, free to <a href="/read/">read online</a></li></ul></div>
 <div>{optin()}</div>
 </div></section>
-<section class="alt tight"><div class="wrap"><p class="kick">The five gates</p>{gates_list()}</div></section>
+<section class="alt" id="questions"><div class="wrap"><p class="kick">The scorecard</p><h2 class="big">Fifteen <em>questions.</em></h2>
+<p class="lede w">{SCORING}</p>
+<div class="sc mt40">{scorecard_html()}</div>
+<div class="ctas"><a class="btn" href="{SCPDF}" download>Download the printable PDF</a><a class="btn ghost" href="/read/gates/">Every gate check in full</a></div>
+</div></section>
 ''')
 
 # ================= FIVE GATES =================
@@ -245,21 +285,22 @@ elif CFG['video_vimeo_id']:
 elif CFG['video_mp4']:
     vid=f'<video controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%"><source src="{CFG["video_mp4"]}" type="video/mp4"></video>'
 else:
-    vid='<div class="ph"><b>Coming soon</b><p class="mute mb0">The video goes live here shortly. Grab the scorecard now and we\'ll email you the day it\'s up.</p></div>'
+    vid=''
 chaps=[('00:00','Who this is for, and the one question to ask of your own technology'),('Gate A','Lab to pilot'),('Gate B','Pilot to demonstration'),('Gate C','Final investment decision on the first plant'),('Gate D','Commissioning to steady operation'),('Gate E','First plant to second plant'),('Wrap-up','Scoring your project, and where to go next')]
-page('/five-gates/','The Five Gates: a free 20-minute video',
- 'A free 20-minute video on the five gates where deep tech scale-up projects get waved through, with one public case at each gate.',
+hasvid=bool(vid)
+page('/five-gates/','The Five Gates',
+ 'The five gates where deep tech scale-up projects get waved through, from lab to second plant, with a free scorecard to grade your own project.',
 f'''<section class="hero" style="padding-bottom:60px"><div class="wrap">
-<p class="kick">Free video &middot; About 20 minutes</p>
+<p class="kick">{'Free video &middot; About 20 minutes' if hasvid else 'The framework from First of a Kind'}</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,110px)">The Five <em>Gates</em></h1>
-<p class="lede w">For deep tech investors, CTOs, engineers and scientists. Five gates from lab to second plant, one public case at each, and a scorecard so you can grade your own technology as you watch.</p>
-<div class="video mt40">{vid}</div>
-<ul class="chap">{''.join(f'<li><code>{a}</code>{b}</li>' for a,b in chaps)}</ul>
+<p class="lede w">For deep tech investors, CTOs, engineers and scientists. Five handovers from lab to second plant, where projects most often get waved through on a promise instead of evidence.</p>
+{(f'<div class="video mt40">{vid}</div><ul class="chap">'+''.join(f'<li><code>{a}</code>{b}</li>' for a,b in chaps)+'</ul>') if hasvid else diagram()+'<p class="small mute">A 20-minute video walk-through, with one public case at each gate, is being recorded and will appear on this page.</p>'}
 </div></section>
-<section class="alt"><div class="wrap g2">
-<div><p class="kick">Watch with the scorecard</p><h2 class="big">Don't just watch.<br><em>Score.</em></h2>
-<p class="mute">The video is built to be paused. At each gate, answer the three questions on the scorecard for your own project. By the end you'll know which gate you're really at.</p>
-<p class="mute">When you want the full playbook, it's in <a href="/book/">the book</a>, and the <a href="/course/">course</a> walks you through applying it to your own project.</p></div>
+<section class="alt"><div class="wrap"><p class="kick">The five gates</p>{gates_list()}</div></section>
+<section><div class="wrap g2">
+<div><p class="kick">Use it on your own project</p><h2 class="big">Don&rsquo;t just read.<br><em>Score.</em></h2>
+<p class="mute">The scorecard puts three questions on each gate. Answer them for your own project and you&rsquo;ll know which gate you&rsquo;re really at.</p>
+<p class="mute">The evidence behind each gate is in <a href="/read/gates/">the book&rsquo;s gate checks</a>, free to read online.</p></div>
 <div>{optin()}</div></div></section>
 ''',cur='/five-gates/')
 
@@ -271,26 +312,17 @@ mods=[('0','Orientation','How scale-up dies, the shared map of readiness levels 
 ('4','Market','Business models, first customers, customer qualification, and regulation and standards.'),
 ('5','People and leadership','The scale-up team, partnering, and leading through the valley.'),
 ('6','Capstone','A decision paper with kill criteria for your own project, ready for your board.')]
-tiers=[('Toolkit','The templates on their own','Every field card, template and gate checklist from the course, ready to use.',[ 'TEA starter, gate checklists, decision paper','Editable files'],False),
-('Essentials','The full self-paced course','All modules in short video lessons, with a field card per lesson.',['~32 lessons across 6 modules','Gate workshop per module','Toolkit included'],True),
-('Professional','Course plus role paths','Everything in Essentials, plus tailored paths for your seat at the table.',['Investor, CTO, engineer and scientist paths','Capstone decision paper','Certificate of completion'],False),
-('Teams','For a whole team','Seats for 5 or 10, so everyone works from the same map.',['Shared gate language across functions','Team and site licences available'],False)]
-def tier(t):
-    n,tag,d,li,hot=t
-    return f'<div class="card tier{" hot" if hot else ""}"><p class="tag">{tag}</p><h3>{n}</h3><p class="mute">{d}</p><ul>{"".join(f"<li>{x}</li>" for x in li)}</ul>{buy(CFG["teachable_course"],"Enrol",hot) if CFG["teachable_course"] else ""}</div>'
-page('/course/','The First of a Kind course',
- 'A self-paced online course that walks investors, CTOs, engineers and scientists through scaling their own deep tech project, gate by gate.',
-f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class="wrap g">
-<div><p class="kick">Self-paced course &middot; Launching 2027</p>
+page('/course/','The First of a Kind course (in development)',
+ 'A self-paced course based on First of a Kind is in development. Until it is ready, the whole book is free to read online.',
+f'''<section class="hero"><div class="wrap g">
+<div><p class="kick">Self-paced course &middot; In development</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,110px)">Run the gates on <em>your own</em> project.</h1>
-<p class="lede">The book's journey in short video lessons. Each lesson comes with a one-page field card, and each module ends with a gate workshop where you score your own technology.</p>
-<div class="ctas">{buy(CFG['teachable_course'],'See the course on Teachable') if CFG['teachable_course'] else '<a class="btn" href="/scorecard/">Join the list for founding prices</a>'}<a class="btn ghost" href="/five-gates/">Try the free video first</a></div></div>
+<p class="lede">A self-paced course based on the book is being built: short lessons, a one-page field card for each, and a gate workshop per module where you score your own technology.</p>
+<p class="mute">It isn&rsquo;t ready yet, and there&rsquo;s nothing to buy. Until it is, everything the course will teach is in the book, free to read online.</p>
+<div class="ctas"><a class="btn" href="/read/">Read the book free online</a><a class="btn ghost" href="/scorecard/">Take the free scorecard</a></div></div>
 <div>{cover()}</div></div></section>
-<section class="alt"><div class="wrap"><p class="kick">What's inside</p><h2 class="big">Seven modules.<br><em>One decision paper.</em></h2>
+<section class="alt"><div class="wrap"><p class="kick">The planned outline</p><h2 class="big">Seven modules.<br><em>One decision paper.</em></h2>
 <ol class="gates">{''.join(f'<li><span class="l">{a}</span><h3>{b}</h3><p>{c}</p></li>' for a,b,c in mods)}</ol></div></section>
-<section><div class="wrap"><p class="kick">Ways to take it</p><h2 class="big">Pick your <em>depth.</em></h2>
-<div class="g4 mt40">{''.join(tier(t) for t in tiers)}</div>
-<p class="mute small mt40">Founding prices go to the email list first. <a href="/scorecard/">Get the free scorecard</a> to be on it.</p></div></section>
 ''',cur='/course/')
 
 
@@ -318,7 +350,14 @@ def postrow(w,day,title,url):
     t=(f'<a href="{html.escape(url)}" rel="noopener">{tt}</a>' if url else tt)
     return f'<li><span class="fg-d">{day}</span><span class="fg-t"><small>{DAYJOB[day]}</small>{t}</span>{st}</li>'
 def weekblock(w):
-    return ''.join(postrow(w,*p) for p in posts.get(w,[]))
+    ps=posts.get(w,[])
+    if any(p[2] for p in ps) or w==1: return ''.join(postrow(w,*p) for p in ps)
+    return ''
+def chblock(ws):
+    body=''.join(weekblock(w) for w in ws)
+    if body: return f'<ul class="fg-p">{body}</ul>'
+    first=d(ws[0],'Tue')
+    return f'<p class="small mute fg-next">{len([p for w in ws for p in posts.get(w,[])])} posts, from {fmt(first)}.</p>'
 chweeks={}
 for w in posts: chweeks.setdefault(wkch(w),[]).append(w)
 CHS=[c for _,_,cs in PARTS for c in cs]
@@ -327,7 +366,7 @@ def READSLUG(t): return _re.sub(r'[^a-z0-9]+','-',t.lower()).strip('-')
 live=sum(1 for w in posts for p in posts[w] if p[2]); total=sum(len(v) for v in posts.values())
 def special(key,label,title,blurb):
     ws=sorted(chweeks.get(key,[]))
-    return f'<div class="fg-ch fg-sp"><div class="fg-h"><span class="fg-n">{label}</span><div><h3>{title}</h3><p class="mute small mb0">{blurb} &middot; Week {ws[0]}, from {fmt(START+datetime.timedelta(days=7*(ws[0]-1)))}</p></div></div><ul class="fg-p">{"".join(weekblock(w) for w in ws)}</ul></div>'
+    return f'<div class="fg-ch fg-sp"><div class="fg-h"><span class="fg-n">{label}</span><div><h3>{title}</h3><p class="mute small mb0">{blurb} &middot; Week {ws[0]}, from {fmt(START+datetime.timedelta(days=7*(ws[0]-1)))}</p></div></div>{chblock(ws)}</div>'
 sy=[special('launch','00','Launch week','Who the Field Guide is for, and the seven places scale-up fails')]
 n=1
 for r,name,cs in PARTS:
@@ -335,14 +374,14 @@ for r,name,cs in PARTS:
     for c in cs:
         ws=sorted(chweeks.get(n,[]))
         rng=f'Weeks {ws[0]}&ndash;{ws[-1]} &middot; {fmt(START+datetime.timedelta(days=7*(ws[0]-1)))} to {fmt(START+datetime.timedelta(days=7*(ws[-1]-1)+4))}'
-        sy.append(f'<div class="fg-ch" id="ch{n}"><div class="fg-h"><span class="fg-n">{n:02d}</span><div><h3>{c}</h3><p class="mute small mb0">{rng} &middot; <a href="/read/{n:02d}-{READSLUG(c)}/">Read the chapter</a></p></div></div><ul class="fg-p">{"".join(weekblock(w) for w in ws)}</ul></div>')
+        sy.append(f'<div class="fg-ch" id="ch{n}"><div class="fg-h"><span class="fg-n">{n:02d}</span><div><h3>{c}</h3><p class="mute small mb0">{rng} &middot; <a href="/read/{n:02d}-{READSLUG(c)}/">Read the chapter</a></p></div></div>{chblock(ws)}</div>')
         if n==12: sy.append(special('half','&frac12;','Half-time','The questions readers asked most, and the Five Gates on one page'))
         n+=1
 toc=''.join(f'<li><a href="#ch{i+1}"><span>{i+1:02d}</span>{c}</a></li>' for i,c in enumerate(CHS))
-nl=(f'<a class="btn ghost" href="{CFG["newsletter_url"]}" rel="noopener">Get the monthly newsletter</a>' if CFG['newsletter_url'] else '<span class="btn ghost" aria-disabled="true">Monthly newsletter &middot; soon</span>')
+nl=(f'<a class="btn ghost" href="{CFG["newsletter_url"]}" rel="noopener">Get {CFG["newsletter_name"]}, monthly</a>' if CFG['newsletter_url'] else '')
 page('/field-guide/','The Field Guide: scaling deep tech, free, one chapter a fortnight',
  'A free year-long course in public: one chapter of First of a Kind a fortnight through 2027, as LinkedIn posts collected in book order.',
-f"""<section class="hero"><div class="ast" aria-hidden="true">*</div><div class="wrap g2" style="align-items:end">
+f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 <div><p class="kick">Free &middot; 2027 &middot; One chapter a fortnight</p>
 <h1 class="display" style="font-size:clamp(56px,9vw,120px)">The Field<br><em>Guide</em></h1>
 <p class="lede">A free course in public on taking deep tech from pilot plant to profit. All 24 chapters of First of a Kind, in book order, from 4 January to Christmas. Follow along all year and you'll have the whole argument.</p></div>
@@ -351,9 +390,9 @@ f"""<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <p class="small mute mb0">{(f"{live} of {total} posts live so far. New links are added every month." if live else f"{total} posts, starting 4 January 2027. Links go live here as each post is published.")}</p></div></div>
 </div></section>
 
-<section class="band tight"><div class="wrap g2" style="align-items:center">
+<section class="dark tight"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">The shortcut</p><h2 class="mb0">Want it all now? Read the whole book.</h2></div>
-<div><p style="color:var(--ink)">Everything in the Field Guide, and a lot that won't fit in a post, is in First of a Kind. Read it free online, chapter by chapter, or get your own copy.</p><div class="ctas" style="margin-top:0"><a class="btn" href="/read/">Read it online</a><a class="btn ghost" href="/book/" style="color:var(--ink);border-color:var(--ink)">Get the book</a></div></div>
+<div><p class="mute">Everything in the Field Guide, and a lot that won&rsquo;t fit in a post, is in First of a Kind. Read it free online, chapter by chapter.</p><div class="ctas" style="margin-top:0"><a class="btn" href="/read/">Read it online</a><a class="btn ghost" href="/book/">About the book</a></div></div>
 </div></section>
 
 <section class="tight"><div class="wrap"><p class="kick">Jump to a chapter</p><ol class="fg-toc">{toc}</ol></div></section>
@@ -363,46 +402,44 @@ f"""<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <section><div class="wrap g2">
 <div><p class="kick">Keep going</p><h2 class="big">Score your project<br><em>as you follow.</em></h2>
 <p class="mute">Five Gate posts land through the year, from Gate A in March to Gate E in December. The free scorecard puts all five on one page.</p>
-<p class="mute">Prefer it in your inbox? The monthly newsletter collects that month's posts, one deeper note and one reader question.</p>
+{f'<p class="mute">Prefer it in your inbox? {CFG["newsletter_name"]} collects each month&rsquo;s posts, one deeper note and one reader question.</p>' if CFG['newsletter_url'] else ''}
 <div class="ctas">{nl}{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
 <div>{optin()}</div></div></section>
 """,cur='/field-guide/')
 
 # ================= ABOUT =================
-page('/about/','About Teshiele Devprasad',
- 'Teshiele Devprasad is a Chemical Engineer (MIChemE) and the author of First of a Kind, a field guide to scaling deep tech from pilot plant to profit.',
+page('/about/',f'About {AUTHOR}',
+ 'Teshiele Devprasad is a Chemical Engineer (MIChemE) with more than 15 years on the manufacturing side of new technology, and the author of First of a Kind.',
 f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <div><p class="kick">About</p><h1 class="display" style="font-size:clamp(52px,8vw,104px)">Teshiele<br><em>Devprasad</em></h1>
-<p class="lede">Chemical Engineer (MIChemE). Author of <a href="/book/">First of a Kind</a>.</p></div>
-<div><p>Tesh has spent their career taking new process technologies from the laboratory towards commercial scale: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
-<p class="mute">Somewhere along the way it became clear that the same handful of problems kept turning up, in different sectors and different decades, and that each of the four people in the room (the investor, the CTO, the engineer and the scientist) usually held a piece of the answer the others were missing.</p>
-<p class="mute">Scalewright exists to put those pieces on one table. The book, the free Five Gates video and scorecard, and the course all share one aim: help good science survive the trip to the plant.</p>
-<div class="ctas">{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="mailto:{CFG['contact_email']}">Email</a></div></div>
+<p class="lede">Chemical Engineer (MIChemE). Author of <a href="/book/">First of a Kind</a>.</p>{photo('ph-a')}</div>
+<div><p>I&rsquo;ve spent more than 15 years on the manufacturing side of new technology, across petrochemicals, consumer goods and advanced battery materials: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
+<p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
+<p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
+<h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
+<p class="mute">I don&rsquo;t sell consulting. Everything here is meant to teach: the whole book is free to read online, the Five Gates scorecard is a free download, and through 2027 I&rsquo;m teaching the book chapter by chapter on LinkedIn.</p>
+<p class="mute small">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
+<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn{' ghost' if CFG['linkedin'] else ''}" href="/read/">Read the book free</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div>
 </div></section>
-<section class="band tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Start here</p><h2 class="mb0">Score your project at the five gates, free.</h2></div><div><a class="btn" href="/scorecard/">Get the scorecard</a></div></div></section>
+<section class="alt tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Start here</p><h2 class="mb0">Score your project at the five gates, free.</h2></div><div><a class="btn" href="/scorecard/">Take the scorecard</a></div></div></section>
 ''',cur='/about/')
 
 # ================= PRIVACY =================
 page('/privacy/','Privacy notice',
- 'How scalewrightadvisory.com handles your personal data.',
+ 'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
-<p class="mute small">Last updated: 13 December 2026</p>
-<p>This site is run by Teshiele Devprasad ("we"). This notice explains what personal data we collect through scalewrightadvisory.com and what we do with it.</p>
+<p class="mute small">Last updated: 14 December 2026</p>
+<p>This site is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
 <h2>What we collect</h2>
-<p>If you sign up for the free scorecard, we collect your first name, email address and the role you choose. We use an email service provider to store this and send emails. If you email us, we receive your email address and whatever you write.</p>
-<p>This site does not use advertising or tracking cookies. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
-<h2>Why we use it</h2>
-<p>To send you the scorecard and a short series of follow-up emails about the Five Gates, the book and the course, which you asked for by signing up (your consent). You can unsubscribe at any time using the link in every email.</p>
-<h2>Who we share it with</h2>
-<p>Only the service providers that run the site and the email list on our behalf. We never sell your data. Some providers may process data outside your country, under appropriate safeguards.</p>
+<p>Almost nothing. There are no sign-up forms, no accounts, and no advertising or tracking cookies. The scorecard is a direct download. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
+<p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
 <h2>Embedded video</h2>
-<p>The Five Gates video may be played through a third-party video player (such as YouTube in privacy-enhanced mode, or Vimeo with tracking turned off). That provider may set cookies once you press play, under its own privacy policy.</p>
-<h2>How long we keep it</h2>
-<p>Until you unsubscribe or ask us to delete it, after which we remove it within 30 days.</p>
-<h2>Your rights</h2>
-<p>You can ask to see, correct, export or delete your data, or object to how we use it, by emailing <a href="mailto:{CFG['contact_email']}">{CFG['contact_email']}</a>. You can also complain to your local data protection authority.</p>
-<h2>Purchases</h2>
-<p>The book and course are sold through third parties (such as Amazon and Teachable). Their own privacy policies apply to anything you buy there.</p>
+<p>If a video is added to this site, it may be played through a third-party player (such as YouTube in privacy-enhanced mode, or Vimeo with tracking turned off). That provider may set cookies once you press play, under its own privacy policy.</p>
+<h2>Purchases and other sites</h2>
+<p>The book is sold through third parties such as Amazon, and the Field Guide posts live on LinkedIn. Their own privacy policies apply there.</p>
+<h2>Contact and your rights</h2>
+<p>You can ask about, or ask us to delete, any data we hold about you {f'by emailing <a href="mailto:{CFG["contact_email"]}">{CFG["contact_email"]}</a>' if CFG['contact_email'] else (f'by messaging Teshiele Devprasad on <a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a>' if CFG['linkedin'] else 'by messaging Teshiele Devprasad on LinkedIn')}. You can also complain to your local data protection authority.</p>
+<p>If we later add an email list, this notice will be updated before any sign-up form goes live.</p>
 </div></section>
 ''')
 
@@ -414,7 +451,7 @@ page('/404.html','Page not found','This page does not exist.',
 
 open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0D0D0F"/><g fill="#FF4D1C" transform="translate(32 32)"><rect x="-5" y="-24" width="10" height="48"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(60)"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(-60)"/></g></svg>')
 open(OUT+'/robots.txt','w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
-urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']
+urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder
 print('built')
