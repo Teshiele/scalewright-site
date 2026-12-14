@@ -14,7 +14,7 @@ CFG=dict(
   launch='January 2027',
 )
 AUTHOR='Teshiele Devprasad'
-BIO_SHORT='Chemical Engineer (MIChemE) with more than 15 years on the manufacturing side of new technology, across petrochemicals, consumer goods and advanced battery materials.'
+BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 NAV=[('/read/','Read online'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
@@ -409,11 +409,11 @@ f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 
 # ================= ABOUT =================
 page('/about/',f'About {AUTHOR}',
- 'Teshiele Devprasad is a Chemical Engineer (MIChemE) with more than 15 years on the manufacturing side of new technology, and the author of First of a Kind.',
+ 'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, and the author of First of a Kind.',
 f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <div><p class="kick">About</p><h1 class="display" style="font-size:clamp(52px,8vw,104px)">Teshiele<br><em>Devprasad</em></h1>
 <p class="lede">Chemical Engineer (MIChemE). Author of <a href="/book/">First of a Kind</a>.</p>{photo('ph-a')}</div>
-<div><p>I&rsquo;ve spent more than 15 years on the manufacturing side of new technology, across petrochemicals, consumer goods and advanced battery materials: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
+<div><p>I&rsquo;ve spent nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
 <p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
 <p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
 <h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
