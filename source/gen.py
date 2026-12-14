@@ -202,7 +202,7 @@ f'''<section class="hero home"><div class="wrap g">
 
 <section class="alt tight"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
-<div><p class="lede w">The book, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, the sharpest line on Friday. Every post is collected here, in book order.</p>
+<div><p class="lede w">The book, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>
 <div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a>{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
 </div></section>
 
@@ -359,7 +359,7 @@ f'''<section class="hero"><div class="wrap g">
 # ================= FIELD GUIDE =================
 import datetime
 START=datetime.date(2027,1,4)  # Monday of week 1
-DAYOFF={'Tue':1,'Thu':3,'Fri':4}; DAYJOB={'Tue':'The story','Thu':'The tool','Fri':'From the field guide'}
+DAYOFF={'Tue':1,'Thu':3}; DAYJOB={'Tue':'The story','Thu':'The tool'}
 posts={}
 for line in open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'field-guide.txt'),encoding='utf-8'):
     line=line.strip()
@@ -416,7 +416,7 @@ f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 <h1 class="display" style="font-size:clamp(56px,9vw,120px)">The Field<br><em>Guide</em></h1>
 <p class="lede">A free course in public on taking deep tech from pilot plant to profit. All 24 chapters of First of a Kind, in book order, from 4 January to Christmas. Follow along all year and you'll have the whole argument.</p></div>
 <div><div class="card"><p class="kick">Every week</p>
-<ul class="fg-rh"><li><b>Tuesday</b><span>The story: why this chapter's problem bites</span></li><li><b>Thursday</b><span>The tool: something worth saving</span></li><li><b>Friday</b><span>The sharpest line from the book</span></li></ul>
+<ul class="fg-rh"><li><b>Tuesday</b><span>The story: why this chapter's problem bites</span></li><li><b>Thursday</b><span>The tool: something worth saving</span></li><li><b>Monthly</b><span>The Gate Review newsletter: the month in one issue</span></li></ul>
 <p class="small mute mb0">{(f"{live} of {total} posts live so far. New links are added every month." if live else f"{total} posts, starting 4 January 2027. Links go live here as each post is published.")}</p></div></div>
 </div></section>
 
