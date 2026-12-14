@@ -1,4 +1,5 @@
 # Netlify serves the pre-built site as is. No build step.
 [build]
+  base = ""
   publish = "site"
-  command = ""
+  command = "echo 'Pre-built static site, nothing to build'"
