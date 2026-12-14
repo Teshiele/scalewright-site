@@ -10,7 +10,7 @@ CFG=dict(
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
   newsletter_name='The Gate Review',
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
-  contact_email='',    # e.g. hello@teshiele.com, ONLY once the mailbox exists
+  contact_email='hello@teshiele.com',
   launch='January 2027',
 )
 AUTHOR='Teshiele Devprasad'
