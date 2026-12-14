@@ -49,7 +49,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. Everything here is free to learn from. No consulting, nothing to sell you but the book.</p></div>
+<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. No consulting. The whole book is free to read here, with its tools. The paperback and Kindle editions are there if you want it on your desk.</p></div>
 <div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
@@ -207,8 +207,8 @@ f'''<section class="hero home"><div class="wrap g">
 </div></section>
 
 <section><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach, not to sell.</h2>
-<p class="mute">I don&rsquo;t sell consulting. The whole book is free to read here because the problems in it are common and expensive, and more people should see them coming. If it&rsquo;s useful, the paperback keeps it on your desk.</p>
+<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
+<p class="mute">No consulting. The whole book is free to read here, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want it on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{optin()}</div>
 </div></section>
@@ -447,7 +447,7 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
 <p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
 <h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
-<p class="mute">I don&rsquo;t sell consulting. Everything here is meant to teach: the whole book is free to read online, the Five Gates scorecard is a free download, and through 2027 I&rsquo;m teaching the book chapter by chapter on LinkedIn.</p>
+<p class="mute">I don&rsquo;t do consulting. Everything here is meant to teach: the whole book is free to read online, with its <a href="/tools/">tools</a>, and through 2027 I&rsquo;m teaching it chapter by chapter on LinkedIn. The paperback and Kindle editions are there if you want it on your desk.</p>
 <p class="mute small">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
 <div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn{' ghost' if CFG['linkedin'] else ''}" href="/read/">Read the book free</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div>
 </div></section>
