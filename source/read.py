@@ -466,7 +466,7 @@ for src, dst in (('read.css', 'assets/css/read.css'), ('read.js', 'assets/js/rea
     open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(open(os.path.join(HERE, src), encoding='utf-8').read())
 
 # sitemap with the reading pages
-urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/course/', '/about/', '/privacy/'] + \
+urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + \
        [f"/read/{s['slug']}/" for s in SECS] + ['/read/gates/', '/read/by-role/', '/read/boxes/']
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 print('read edition:', len(SECS), 'sections,', len(BOXES), 'boxes,', len(ENTRIES), 'search entries')

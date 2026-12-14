@@ -234,3 +234,6 @@ a.route:hover{border-color:var(--o);color:var(--paper);transform:translateY(-2px
 .optin p{color:var(--soft)}.optin .fine{color:var(--mute)}
 .fg-st.live{color:#fff}
 .dark .btn.ghost{color:var(--paper);border-color:var(--line)}.dark .btn.ghost:hover{color:var(--o);border-color:var(--paper)}
+
+/* tools page */
+.tools{gap:24px;align-items:stretch}.tool{display:flex;flex-direction:column}.tool h3{margin:0 0 8px}.tool .ctas{margin:auto 0 14px;padding-top:14px}.tool .btn{font-size:14px}
