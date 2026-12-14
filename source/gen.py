@@ -5,8 +5,8 @@ SITE='https://scalewrightadvisory.com'
 CFG=dict(
   amazon_print='', amazon_kindle='', teachable_course='', teachable_ebook='',
   video_youtube_id='', video_vimeo_id='', video_mp4='',  # one of: unlisted YouTube id, Vimeo id, or self-hosted /assets/video/five-gates.mp4
-  linkedin='',         # full LinkedIn profile URL; shown in header, footer and About once filled
-  photo='',            # author photo path, e.g. /assets/img/tesh.jpg (square, 800px+); shown on About and home once filled
+  linkedin='https://www.linkedin.com/in/teshieledevprasad',         # full LinkedIn profile URL; shown in header, footer and About once filled
+  photo='/assets/img/tesh-480.jpg',            # author photo path, e.g. /assets/img/tesh.jpg (square, 800px+); shown on About and home once filled
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
   newsletter_name='The Gate Review',
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
@@ -160,7 +160,7 @@ PROMISE='Everything that breaks between the first working prototype and the firs
 
 # ================= HOME =================
 def photo(cls='ph-a'):
-    return f'<img class="{cls}" src="{CFG["photo"]}" width="800" height="800" alt="Teshiele Devprasad">' if CFG['photo'] else ''
+    return f'<img class="{cls}" src="{CFG["photo"]}" width="480" height="480" alt="Teshiele Devprasad">' if CFG['photo'] else ''
 page('/',f'{AUTHOR} | First of a Kind: scaling deep tech from pilot plant to profit',
  'Teshiele Devprasad, Chemical Engineer (MIChemE), on taking deep tech from the lab to the first commercial plant. Read First of a Kind free online, use the Five Gates, follow the Field Guide.',
 f'''<section class="hero home"><div class="wrap g">
