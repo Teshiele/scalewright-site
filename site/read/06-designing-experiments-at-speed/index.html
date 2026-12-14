@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6. Designing experiments at speed | First of a Kind | Scalewright</title>
+<meta name="description" content="One factor at a time is how most of us were taught to experiment. It’s also how most of us were taught to waste a year.">
+<link rel="canonical" href="https://scalewrightadvisory.com/read/06-designing-experiments-at-speed/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://scalewrightadvisory.com/read/06-designing-experiments-at-speed/">
+<meta property="og:title" content="Chapter 6. Designing experiments at speed | First of a Kind | Scalewright"><meta property="og:description" content="One factor at a time is how most of us were taught to experiment. It’s also how most of us were taught to waste a year.">
+<meta property="og:image" content="https://scalewrightadvisory.com/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/read.css?v=1">
+<script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="Scalewright home">SCALEWRIGHT<b>*</b></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/read/" aria-current="page">Read online</a><a href="/field-guide/">Field Guide</a><a href="/book/">Book</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<div class="rd" data-key="ch06">
+<div class="rbar"><div class="rbar-in">
+<button class="rb rb-toc" type="button" aria-controls="rtoc" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+<a class="rb-title" href="/read/"><b>First of a Kind</b><span>06 &middot; Designing experiments at speed</span></a>
+<button class="rb rb-search" type="button" aria-label="Search the book"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
+<button class="rb rb-aa" type="button" aria-label="Reading settings" aria-expanded="false" aria-controls="raa">Aa</button>
+<a class="rb-buy" href="#get-the-book">Get the book</a>
+</div><div class="rprog" aria-hidden="true"><i></i></div>
+<div class="raa" id="raa" hidden><p>Theme</p><div class="seg"><button type="button" data-theme="paper">Paper</button><button type="button" data-theme="night">Night</button></div>
+<p>Text size</p><div class="seg"><button type="button" data-fs="-1" aria-label="Smaller text">A&minus;</button><button type="button" data-fs="0">Reset</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div></div>
+</div>
+<div class="rgrid">
+<nav class="rtoc" id="rtoc" aria-label="Book contents"><button class="rtoc-x" type="button" aria-label="Close contents">Close</button><div class="tin"><p class="tk">First of a Kind</p><ul class="tways"><li><a href="/read/">Start here</a></li><li><a href="/read/gates/">The Five Gates</a></li><li><a href="/read/by-role/">Read by role</a></li><li><a href="/read/boxes/">Box index</a></li></ul><ul class="tl0"><li><a href="/read/preface/"><span class=t>Preface</span></a></li></ul><p class="tp"><span>Part I</span>The scale-up problem</p><ol class="tl1"><li><a href="/read/01-why-good-science-dies/"><span class=n>01</span><span class=t>Why good science dies</span></a></li><li><a href="/read/02-a-shared-map-readiness-levels-and-gates/"><span class=n>02</span><span class=t>A shared map: readiness levels and gates</span></a></li><li><a href="/read/03-ai-changes-the-economics-of-learning/"><span class=n>03</span><span class=t>AI changes the economics of learning</span></a></li></ol><p class="tp"><span>Part II</span>From bench to pilot</p><ol class="tl1"><li><a href="/read/04-choosing-what-to-scale/"><span class=n>04</span><span class=t>Choosing what to scale</span></a></li><li><a href="/read/05-process-development-and-scale-up-science/"><span class=n>05</span><span class=t>Process development and scale-up science</span></a></li><li class=on><a href="/read/06-designing-experiments-at-speed/" aria-current="page"><span class=n>06</span><span class=t>Designing experiments at speed</span></a><ol class="tsub"><li><a href="#why-one-factor-at-a-time-fails">Why one factor at a time fails</a></li><li><a href="#the-classical-toolkit">The classical toolkit</a></li><li><a href="#design-space-a-map-youre-allowed-to-move-around-in">Design space: a map you’re allowed to move around in</a></li><li><a href="#bayesian-optimisation-learning-one-batch-at-a-time">Bayesian optimisation: learning one batch at a time</a></li><li><a href="#self-driving-labs-briefly">Self-driving labs, briefly</a></li><li><a href="#record-what-the-plant-will-need">Record what the plant will need</a></li><li><a href="#from-experiments-to-control">From experiments to control</a></li></ol></li><li><a href="/read/07-the-pilot-plant/"><span class=n>07</span><span class=t>The pilot plant</span></a></li><li><a href="/read/08-process-safety-is-a-product-feature/"><span class=n>08</span><span class=t>Process safety is a product feature</span></a></li><li><a href="/read/09-intellectual-property-and-know-how/"><span class=n>09</span><span class=t>Intellectual property and know-how</span></a></li></ol><p class="tp"><span>Part III</span>From pilot to first of a kind</p><ol class="tl1"><li><a href="/read/10-the-first-of-a-kind-plant/"><span class=n>10</span><span class=t>The first-of-a-kind plant</span></a></li><li><a href="/read/11-manufacturing-and-operations/"><span class=n>11</span><span class=t>Manufacturing and operations</span></a></li><li><a href="/read/12-supply-chain-and-critical-inputs/"><span class=n>12</span><span class=t>Supply chain and critical inputs</span></a></li><li><a href="/read/13-data-infrastructure-for-scale/"><span class=n>13</span><span class=t>Data infrastructure for scale</span></a></li></ol><p class="tp"><span>Part IV</span>Money</p><ol class="tl1"><li><a href="/read/14-funding-the-journey-stage-by-stage/"><span class=n>14</span><span class=t>Funding the journey stage by stage</span></a></li><li><a href="/read/15-financing-foak-and-beyond/"><span class=n>15</span><span class=t>Financing FOAK and beyond</span></a></li><li><a href="/read/16-diligence-for-deep-tech/"><span class=n>16</span><span class=t>Diligence for deep tech</span></a></li></ol><p class="tp"><span>Part V</span>Market</p><ol class="tl1"><li><a href="/read/17-business-models-for-hard-tech/"><span class=n>17</span><span class=t>Business models for hard tech</span></a></li><li><a href="/read/18-first-customers-and-go-to-market/"><span class=n>18</span><span class=t>First customers and go-to-market</span></a></li><li><a href="/read/19-quality-and-customer-qualification/"><span class=n>19</span><span class=t>Quality and customer qualification</span></a></li><li><a href="/read/20-regulation-standards-and-certification/"><span class=n>20</span><span class=t>Regulation, standards and certification</span></a></li></ol><p class="tp"><span>Part VI</span>People and leadership</p><ol class="tl1"><li><a href="/read/21-building-the-scale-up-team/"><span class=n>21</span><span class=t>Building the scale-up team</span></a></li><li><a href="/read/22-partnering-with-corporates-universities-and-governments/"><span class=n>22</span><span class=t>Partnering with corporates, universities and governments</span></a></li><li><a href="/read/23-leading-through-the-valley/"><span class=n>23</span><span class=t>Leading through the valley</span></a></li><li><a href="/read/24-the-next-decade-of-scale-up/"><span class=n>24</span><span class=t>The next decade of scale-up</span></a></li></ol><p class="tp"><span>Back matter</span>Tools, terms and cases</p><ul class="tl0"><li><a href="/read/toolkit/"><span class=t>Toolkit</span></a></li><li><a href="/read/glossary/"><span class=t>Glossary</span></a></li><li><a href="/read/case-appendix/"><span class=t>Case appendix</span></a></li><li><a href="/read/go-further/"><span class=t>Go further</span></a></li><li><a href="/read/about-the-author/"><span class=t>About the author</span></a></li></ul></div></nav>
+<div class="rscrim" hidden></div>
+<div class="rmain">
+<article class="bk" id="bk">
+<h1 class="chtitle" data-run="Designing experiments at speed" id="chapter-6.-designing-experiments-at-speed"><span class="optag"><span class="tn">06</span><span class="ast">**</span> Part II · From bench to pilot</span><span class="chname">Designing experiments at <span class="hot">speed</span></span></h1>
+<p class="hook">One factor at a time is how most of us were taught to experiment. It’s also how most of us were taught to waste a year.</p><p class="chmeta"><span>9 min read</span><span>Feeds <a class="chip" href="/read/gates/#gate-b">Gate B</a> <a class="chip" href="/read/gates/#gate-c">Gate C</a></span></p>
+<p>Chapter <a class="xr" href="/read/05-process-development-and-scale-up-science/">5</a> showed which physical effects change with scale. This chapter is about how to learn about them efficiently: which experiments to run, in what order, and what to record, so that by the time you reach the pilot you know where the process is robust and where it sits on a cliff edge. That knowledge is the most direct way to see a breakage coming, because a process you’ve mapped can’t surprise you in the places you’ve mapped.</p>
+<blockquote class="fieldnote" id="field-notes"><p class="fnhead"><span class="tab tab-field"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 10.2 2.6 7.6 8.2 2l2 2-5.6 5.6z"></path><path d="M7 3.2l2 2"></path></svg><span class="tl">Field note</span></span><span class="comp">composite</span></p>
+<p>A team optimised temperature first, holding everything else fixed, and found the best yield at 80 °C. Then they optimised concentration at 80 °C, and found the best at 1.2 molar. The recipe went to the pilot plant. A few weeks in, a slightly concentrated batch at a slightly warm temperature produced a thick, unfilterable slurry. Temperature and concentration interacted: together, they pushed the mixture past a solubility limit that neither one reached alone. A simple two-factor design would have shown it in a dozen runs. The one-at-a-time study couldn’t have shown it in a hundred.</p>
+<p><em>A composite of a widely reported pattern; it describes no single company or plant.</em></p>
+<a class="boxall" href="/read/boxes/#field-notes" title="See every field note in the book">All in the book</a></blockquote>
+<h2 id="why-one-factor-at-a-time-fails">Why one factor at a time fails</h2>
+<p>Changing one variable while holding the others fixed feels rigorous. It has three problems, set out clearly by Veronica Czitrom in a well-known paper aimed at engineers and scientists (<a href="https://doi.org/10.2307/2685731" rel="noopener" target="_blank">Czitrom, 1999</a>):</p>
+<ul>
+<li><strong>It can’t see interactions.</strong> If the best temperature depends on the concentration, studying them separately will miss it. Real processes are full of interactions, and they’re where scale-up surprises hide.</li>
+<li><strong>It’s inefficient.</strong> A designed experiment uses every run to estimate every effect. One-at-a-time uses each run for one effect only, so it needs more runs for less information.</li>
+<li><strong>It can miss the optimum entirely.</strong> On a sloping ridge, one-at-a-time search can stop well short of the best conditions and declare victory.</li>
+</ul>
+<p>There’s a fourth, more human problem. Without replicates and a proper design, you can’t separate a real effect from noise. Many “improvements” found one at a time are day-to-day variation in disguise.</p>
+<h2 id="the-classical-toolkit">The classical toolkit</h2>
+<p class="lead-in">Statistical design of experiments (DoE) dates back to Ronald Fisher’s agricultural trials in the 1920s and 1930s, and George Box, William Hunter and Stuart Hunter’s <em>Statistics for Experimenters</em> remains the most readable guide to it. The core toolkit is small. Here it is for a typical problem with five factors.</p>
+<div aria-label="Table" class="tw" role="region" tabindex="0"><table class="wide keep">
+
+<thead>
+<tr class="header">
+<th>Goal</th>
+<th>Typical design</th>
+<th>Runs for five factors</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Find which factors matter</td>
+<td>Fractional factorial or Plackett-Burman</td>
+<td>12–16, plus centre points</td>
+<td>Main effects; which factors to drop</td>
+</tr>
+<tr class="even">
+<td>Understand interactions</td>
+<td>Full two-level factorial</td>
+<td>32</td>
+<td>Main effects and all interactions</td>
+</tr>
+<tr class="odd">
+<td>Find the optimum and map the curve</td>
+<td>Central composite or Box-Behnken</td>
+<td>About 30–50</td>
+<td>A response surface you can navigate</td>
+</tr>
+<tr class="even">
+<td>Check robustness</td>
+<td>Small factorial around the chosen point</td>
+<td>8–16</td>
+<td>How sensitive the result is to normal variation</td>
+</tr>
+</tbody>
+</table></div>
+<p>The usual sequence is screen, then optimise, then confirm. Screening throws out the factors that don’t matter, so the expensive optimisation design only covers the ones that do. A centre point repeated three or four times costs little and tells you how noisy the experiment is, which is the number every later conclusion depends on.</p>
+<h2 id="design-space-a-map-youre-allowed-to-move-around-in">Design space: a map you’re allowed to move around in</h2>
+<p>The pharmaceutical industry gave process development a useful vocabulary through the ICH Q8(R2) guideline. A <strong>critical quality attribute</strong> is a property of the product that must stay within limits. A <strong>critical process parameter</strong> is one whose variation affects a critical quality attribute. And the <strong>design space</strong> is “the multidimensional combination and interaction of input variables (e.g., material attributes) and process parameters that have been demonstrated to provide assurance of quality” (<a href="https://www.fda.gov/media/71535/download" rel="noopener" target="_blank">ICH Q8(R2)</a>).</p>
+<p>The regulatory payoff is in one line of the guideline: “working within the design space is not considered as a change.” A drug maker that has mapped its design space can adjust the process inside it without asking a regulator first.</p>
+<p>You don’t need to make medicines for this to matter. Industrial customers who qualify your product (Chapter <a class="xr" href="/read/19-quality-and-customer-qualification/">19</a>) often want to know about any change to your process. A mapped and documented operating window lets you adjust temperatures, feeds and timings inside it, and explain to a customer why that isn’t a change that affects them. It turns process knowledge into commercial freedom.</p>
+<h2 id="bayesian-optimisation-learning-one-batch-at-a-time">Bayesian optimisation: learning one batch at a time</h2>
+<p>Classical designs plan every run in advance. Bayesian optimisation plans a few at a time. It fits a statistical model to the results so far, including how <em>uncertain</em> that model is in each region, and then picks the next experiments to balance two goals: improving on the best result (exploitation) and reducing uncertainty where the model knows least (exploration). Run them, update the model, repeat.</p>
+<p>Chapter <a class="xr" href="/read/03-ai-changes-the-economics-of-learning/">3</a> described the evidence that this works: in Benjamin Shields and colleagues’ 2021 study, a Bayesian optimiser beat expert chemists on efficiency and consistency (<a href="https://link.springer.com/10.1038/s41586-021-03213-y" rel="noopener" target="_blank">Shields et al., 2021</a>). A follow-up from the same group, an open-source tool called EDBO+ with a web interface that needs no programming, makes the case even more concretely. On a coupling reaction with 1,728 possible combinations of conditions, it beat the best previously reported result within 24 experiments. That earlier result had come from a one-at-a-time campaign of roughly 500 experiments (<a href="https://oar.princeton.edu/bitstream/88435/pr1513tw4f/1/a-multi-objective-active-learning-platform-and-web-app-for-reaction-optimization.pdf" rel="noopener" target="_blank">Garrido Torres et al., 2022</a>). It also handles several objectives at once, such as yield and selectivity, which is how real processes are judged.</p>
+<p>Bayesian optimisation shines when experiments are expensive, when there are many categorical choices (catalysts, solvents, additives) that classical designs handle clumsily, and when you have several objectives to trade off. It has limits worth knowing:</p>
+<ul>
+<li><strong>It finds an optimum, not an understanding.</strong> Its data clusters around promising regions, so it maps the rest of the space poorly. That’s a problem when you need to show a customer or regulator how the process behaves across its whole window.</li>
+<li><strong>It optimises exactly what you ask.</strong> If yield is the objective and safety or filterability isn’t, it will happily find a high-yield recipe that’s a nightmare to run. Put the constraints in.</li>
+<li><strong>It needs a sensible search space.</strong> Garbage ranges in, garbage optimum out.</li>
+</ul>
+<p>A good pattern combines the two worlds: a screening design to pick the factors, Bayesian optimisation to find the best region quickly, then a small classical design around the chosen point to confirm robustness and document the window.</p>
+<div class="wnty" id="what-nobody-tells-you"><h3 id="what-nobody-tells-you"><span class="tab tab-what"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M6 1.4 11 10.4H1z"></path><path d="M6 4.8v2.6"></path><circle cx="6" cy="8.9" r=".35"></circle></svg><span class="tl">What nobody tells you</span></span></h3>
+<p><strong>The optimum is rarely where you should run.</strong> Peak yield often sits on a steep slope, where a small drift in temperature or feed costs you a lot. A flat region slightly below the peak is usually worth more, because the plant will drift. Choose the robust point, not the best one.</p>
+<a class="boxall" href="/read/boxes/#what-nobody-tells-you" title="See every what nobody tells you in the book">All in the book</a></div><h2 id="self-driving-labs-briefly">Self-driving labs, briefly</h2>
+<p>Put Bayesian optimisation in charge of an automated rig and you have a self-driving lab: the algorithm chooses, the robot runs, the analyser measures, around the clock. Chapter <a class="xr" href="/read/03-ai-changes-the-economics-of-learning/">3</a> covered the evidence and the limits. For process development, the most relevant versions are flow-chemistry platforms, because continuous rigs are easy to automate and closest to continuous manufacturing. The same caution applies: an autonomous rig learns about its own scale. It tells you a great deal about kinetics and selectivity, and very little about filtration, fouling or a six-week recycle.</p>
+<h2 id="record-what-the-plant-will-need">Record what the plant will need</h2>
+<p>The most valuable output of process development isn’t the optimum. It’s a dataset that will still be useful when the plant is running. That means recording more than the factors you designed:</p>
+<ul>
+<li><strong>Every factor, including the ones you didn’t vary:</strong> raw material lot and supplier, equipment used, ambient conditions, who ran it.</li>
+<li><strong>Every time:</strong> heating and cooling durations, dosing, holds, transfers, filtration and drying times. Chapter <a class="xr" href="/read/05-process-development-and-scale-up-science/">5</a> explained why.</li>
+<li><strong>Every response a customer will care about:</strong> the killer specs from Chapter <a class="xr" href="/read/04-choosing-what-to-scale/">4</a>, not just yield.</li>
+<li><strong>Every failure,</strong> with the same care as the successes. Chapter <a class="xr" href="/read/03-ai-changes-the-economics-of-learning/">3</a> explained why AI and humans both need them.</li>
+</ul>
+<p>Store it in one consistent, searchable place from day one. Chapter <a class="xr" href="/read/13-data-infrastructure-for-scale/">13</a> covers the infrastructure; the habit starts here.</p>
+<h2 id="from-experiments-to-control">From experiments to control</h2>
+<p>At the plant, the experimental mindset becomes statistical process control (SPC), the method Walter Shewhart developed at Bell Labs in the 1920s. Its central idea is the difference between <strong>common-cause variation</strong>, the normal noise of a stable process, and <strong>special-cause variation</strong>, a signal that something has changed. Control charts plot a process variable over time with limits set from its own normal variation, so operators react to signals and leave the noise alone.</p>
+<p>The link back to development is direct. The variation you measured in your centre points and robustness designs is your first estimate of what normal looks like. Chapter <a class="xr" href="/read/19-quality-and-customer-qualification/">19</a> turns it into process capability, which is the number customers use to decide whether to trust you.</p>
+<div class="sec-counter" id="counterpoints"><h2 id="counterpoint-doesnt-doe-kill-curiosity"><span class="tab tab-counterpoint"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1.5 4h9M8.5 2l2 2-2 2M10.5 8.5h-9M3.5 6.5l-2 2 2 2"></path></svg><span class="tl">Counterpoint</span></span><span class="q">Doesn’t DoE kill curiosity?</span></h2>
+<p>Some researchers argue that designed experiments suit optimisation but stifle discovery. Real breakthroughs come from noticing something odd and chasing it, which a pre-planned design discourages.</p>
+<p>That’s fair for discovery research, and this chapter isn’t about that stage. A quick one-factor experiment to see whether something happens at all is perfectly sensible. The argument here applies once you’re trying to make a process work reliably at a larger scale. Then the goal is understanding a known system thoroughly, and structured designs do that faster and more honestly. Besides, a well-designed experiment is often what reveals the odd interaction worth being curious about.</p>
+<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
+<ul class="rows">
+<li><span class="k">Speeds up</span><span class="v">Choosing experiments. Bayesian optimisation tools such as EDBO+ reached a better result in 24 experiments than a 500-experiment one-at-a-time campaign. Language models can also help draft designs and analysis scripts for teams without a statistician.</span></li>
+<li><span class="k">Misleads</span><span class="v">An optimiser chasing a single objective will find recipes that are unsafe, unfilterable or fragile if those constraints aren’t in the problem. Its data also clusters, so it can leave you without a map of the wider operating window.</span></li>
+<li><span class="k">Needs first</span><span class="v">Sensible factor ranges set by someone who knows the chemistry and the plant, and responses that include the killer specs and the process constraints, not just yield.</span></li>
+</ul>
+<a class="boxall" href="/read/boxes/#ai-lens" title="See every ai lens in the book">All in the book</a></div><div class="sec-stake" id="stakeholder-boxes"><h2 id="stakeholder-box"><span class="tab tab-stakeholder"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><circle cx="4" cy="4" r="1.6"></circle><circle cx="8.4" cy="4.4" r="1.3"></circle><path d="M1 10c0-2 1.3-3.2 3-3.2S7 8 7 10M7.2 7.4c.4-.3.8-.4 1.2-.4 1.5 0 2.6 1.1 2.6 3"></path></svg><span class="tl">Stakeholder box</span></span></h2>
+<ul class="rows">
+<li><span class="badge">Investor</span><span class="v">Ask whether the operating window has been mapped or just the optimum found. A team that can show how the process behaves when things drift has de-risked the pilot.</span></li>
+<li><span class="badge">CTO</span><span class="v">Make DoE and Bayesian optimisation the default for process development, and fund a shared, structured experimental database from the start.</span></li>
+<li><span class="badge">Engineer</span><span class="v">Choose the robust operating point, not the peak. Put plant constraints such as cooling capacity, filterability and safety limits into every optimisation.</span></li>
+<li><span class="badge">Scientist</span><span class="v">Run centre points, record the failures, and use the free tools. EDBO+ needs a browser, not a programming course.</span></li>
+</ul>
+<a class="boxall" href="/read/boxes/#stakeholder-boxes" title="See every stakeholder box in the book">All in the book</a></div><div class="sec-gate" id="gate-checks"><h2 id="gate-checklist-before-you-freeze-the-recipe-for-the-pilot"><span class="tab tab-gate"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="9" rx="1" width="9" x="1.5" y="1.5"></rect><path d="M3.6 6.2l1.7 1.7 3.2-3.6"></path></svg><span class="tl">Gate check</span></span><span class="q">Before you freeze the recipe for the pilot</span></h2>
+<ul class="checklist">
+<li><input class="ck" data-k="ch06-0-0" id="ck-ch06-0-0" type="checkbox"/><label for="ck-ch06-0-0"><label>We’ve screened the factors and know which ones matter, using a designed experiment.</label></label></li>
+<li><input class="ck" data-k="ch06-0-1" id="ck-ch06-0-1" type="checkbox"/><label for="ck-ch06-0-1"><label>We’ve tested the important interactions and know the noise level from replicated centre points.</label></label></li>
+<li><input class="ck" data-k="ch06-0-2" id="ck-ch06-0-2" type="checkbox"/><label for="ck-ch06-0-2"><label>We’ve mapped an operating window, not just found an optimum, and chosen a robust point inside it.</label></label></li>
+<li><input class="ck" data-k="ch06-0-3" id="ck-ch06-0-3" type="checkbox"/><label for="ck-ch06-0-3"><label>Safety, filterability and other plant constraints were part of the optimisation.</label></label></li>
+<li><input class="ck" data-k="ch06-0-4" id="ck-ch06-0-4" type="checkbox"/><label for="ck-ch06-0-4"><label>Every run, including failures, is recorded with all factors, times and lot numbers in one place.</label></label></li>
+<li><input class="ck" data-k="ch06-0-5" id="ck-ch06-0-5" type="checkbox"/><label for="ck-ch06-0-5"><label>We have a first estimate of normal variation to set the pilot’s control limits.</label></label></li>
+</ul>
+<p class="feeds">Feeds <a class="chip" href="/read/gates/#gate-b">Gate B</a> <a class="chip" href="/read/gates/#gate-c">Gate C</a> <span>in the Five Gates</span></p><a class="boxall" href="/read/boxes/#gate-checks" title="See every gate check in the book">All in the book</a></div><details class="srcs"><summary><h2 class="srch" id="sources"><span class="tab tab-sources"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 2h3.2c.5 0 .8.3.8.8V10c0-.5-.4-.8-.8-.8H2zM10 2H6.8c-.5 0-.8.3-.8.8V10c0-.5.4-.8.8-.8H10z"></path></svg><span class="tl">Sources</span></span></h2></summary><ul class="sources">
+<li>Box, G. E. P., Hunter, J. S. and Hunter, W. G. (2005). <em>Statistics for Experimenters: Design, Innovation, and Discovery</em>, 2nd edition. Wiley.</li>
+<li>Czitrom, V. (1999). <a href="https://doi.org/10.2307/2685731" rel="noopener" target="_blank">One-factor-at-a-time versus designed experiments</a>. <em>The American Statistician</em>, 53(2), 126–131.</li>
+<li>Garrido Torres, J. A., Lau, S. H., Anchuri, P., Stevens, J. M., Tabora, J. E., Li, J., Borovika, A., Adams, R. P. and Doyle, A. G. (2022). <a href="https://oar.princeton.edu/bitstream/88435/pr1513tw4f/1/a-multi-objective-active-learning-platform-and-web-app-for-reaction-optimization.pdf" rel="noopener" target="_blank">A multi-objective active learning platform and web app for reaction optimization</a>. <em>Journal of the American Chemical Society</em>.</li>
+<li>International Council for Harmonisation (2009). <a href="https://www.fda.gov/media/71535/download" rel="noopener" target="_blank">Q8(R2) Pharmaceutical Development</a>.</li>
+<li>Shewhart, W. A. (1931). <em>Economic Control of Quality of Manufactured Product</em>. Van Nostrand.</li>
+<li>Shields, B. J. et al. (2021). <a href="https://link.springer.com/10.1038/s41586-021-03213-y" rel="noopener" target="_blank">Bayesian reaction optimization as a tool for chemical synthesis</a>. <em>Nature</em>, 590, 89–96.</li>
+</ul></details>
+
+
+</article>
+<nav class="pn" aria-label="Chapters"><a class="pn-prev" href="/read/05-process-development-and-scale-up-science/" rel="prev"><span class="pl">Previous</span><span class="pt">Process development and scale-up science</span><span class=pc>Chapter 5</span></a><a class="pn-next" href="/read/07-the-pilot-plant/" rel="next"><span class="pl">Next</span><span class="pt">The pilot plant</span><span class=pc>Chapter 7</span></a></nav>
+<aside class="getbook" id="get-the-book"><div class="gb-c"><picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad" loading="lazy"></picture></div><div><p class="kick">Get the book</p><h2>Keep First of a Kind on your desk.</h2><p>The paperback and ebook have the whole book, with the Toolkit and checklists ready to copy for your own projects.</p><div class="ctas"><span class="btn" aria-disabled="true">Paperback &middot; soon</span><span class="btn ghost" aria-disabled="true">Kindle ebook &middot; soon</span><a class="btn ghost" href="/book/">About the book</a></div><p class="small mute">Score your own project as you read with the free <a href="/scorecard/">Five Gates scorecard</a>.</p></div></aside>
+</div>
+</div>
+<div class="rsearch" id="rsearch" role="dialog" aria-modal="true" aria-label="Search the book" hidden><div class="rs-box">
+<div class="rs-top"><span class="rs-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><input id="rs-q" type="search" placeholder="Search the whole book" autocomplete="off" aria-label="Search the whole book"><button class="rs-x" type="button">Close</button></div>
+<p class="rs-hint">Try <button type="button">pilot plant</button> <button type="button">offtake</button> <button type="button">kill criteria</button> <button type="button">polymorph</button></p>
+<ol class="rs-res" id="rs-res" aria-live="polite"></ol></div></div>
+</div>
+</main>
+<footer class="ft"><div class="wrap">
+<div class="g">
+<div><a class="logo" href="/">SCALEWRIGHT<b>*</b></a><p class="mt40" style="max-width:38ch">Field guides for the people who take deep tech from the lab to the plant: investors, CTOs, engineers and scientists.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates video</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/course/">The course</a></li></ul></div>
+<div><h4>More</h4><ul><li><a href="/about/">About</a></li><li><a href="mailto:hello@scalewrightadvisory.com">Email</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div>
+<div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>scalewrightadvisory.com</span></div>
+</div></footer>
+<script>(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>
+<script src="/assets/js/read.js?v=1" defer></script>
+</body>
+</html>

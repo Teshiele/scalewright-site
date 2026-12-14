@@ -1,0 +1,4 @@
+# Netlify serves the pre-built site as is. No build step.
+[build]
+  publish = "site"
+  command = ""

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 5. Process development and scale-up science | First of a Kind | Scalewright</title>
+<meta name="description" content="Chemistry doesn’t know how big your reactor is. Physics does.">
+<link rel="canonical" href="https://scalewrightadvisory.com/read/05-process-development-and-scale-up-science/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://scalewrightadvisory.com/read/05-process-development-and-scale-up-science/">
+<meta property="og:title" content="Chapter 5. Process development and scale-up science | First of a Kind | Scalewright"><meta property="og:description" content="Chemistry doesn’t know how big your reactor is. Physics does.">
+<meta property="og:image" content="https://scalewrightadvisory.com/assets/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D0D0F">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=3">
+<link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/read.css?v=1">
+<script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>
+</head>
+<body class="reading">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd"><div class="wrap">
+<a class="logo" href="/" aria-label="Scalewright home">SCALEWRIGHT<b>*</b></a>
+<button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
+<nav class="nav" id="nav" aria-label="Main"><a href="/read/" aria-current="page">Read online</a><a href="/field-guide/">Field Guide</a><a href="/book/">Book</a><a href="/about/">About</a></nav>
+</div></header>
+<main id="main">
+<div class="rd" data-key="ch05">
+<div class="rbar"><div class="rbar-in">
+<button class="rb rb-toc" type="button" aria-controls="rtoc" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button>
+<a class="rb-title" href="/read/"><b>First of a Kind</b><span>05 &middot; Process development and scale-up science</span></a>
+<button class="rb rb-search" type="button" aria-label="Search the book"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
+<button class="rb rb-aa" type="button" aria-label="Reading settings" aria-expanded="false" aria-controls="raa">Aa</button>
+<a class="rb-buy" href="#get-the-book">Get the book</a>
+</div><div class="rprog" aria-hidden="true"><i></i></div>
+<div class="raa" id="raa" hidden><p>Theme</p><div class="seg"><button type="button" data-theme="paper">Paper</button><button type="button" data-theme="night">Night</button></div>
+<p>Text size</p><div class="seg"><button type="button" data-fs="-1" aria-label="Smaller text">A&minus;</button><button type="button" data-fs="0">Reset</button><button type="button" data-fs="1" aria-label="Larger text">A+</button></div></div>
+</div>
+<div class="rgrid">
+<nav class="rtoc" id="rtoc" aria-label="Book contents"><button class="rtoc-x" type="button" aria-label="Close contents">Close</button><div class="tin"><p class="tk">First of a Kind</p><ul class="tways"><li><a href="/read/">Start here</a></li><li><a href="/read/gates/">The Five Gates</a></li><li><a href="/read/by-role/">Read by role</a></li><li><a href="/read/boxes/">Box index</a></li></ul><ul class="tl0"><li><a href="/read/preface/"><span class=t>Preface</span></a></li></ul><p class="tp"><span>Part I</span>The scale-up problem</p><ol class="tl1"><li><a href="/read/01-why-good-science-dies/"><span class=n>01</span><span class=t>Why good science dies</span></a></li><li><a href="/read/02-a-shared-map-readiness-levels-and-gates/"><span class=n>02</span><span class=t>A shared map: readiness levels and gates</span></a></li><li><a href="/read/03-ai-changes-the-economics-of-learning/"><span class=n>03</span><span class=t>AI changes the economics of learning</span></a></li></ol><p class="tp"><span>Part II</span>From bench to pilot</p><ol class="tl1"><li><a href="/read/04-choosing-what-to-scale/"><span class=n>04</span><span class=t>Choosing what to scale</span></a></li><li class=on><a href="/read/05-process-development-and-scale-up-science/" aria-current="page"><span class=n>05</span><span class=t>Process development and scale-up science</span></a><ol class="tsub"><li><a href="#the-square-cube-law-in-one-minute">The square-cube law, in one minute</a></li><li><a href="#you-cant-keep-everything-constant">You can’t keep everything constant</a></li><li><a href="#think-in-characteristic-times">Think in characteristic times</a></li><li><a href="#solids-the-chemical-engineers-natural-predator">Solids: the chemical engineer’s natural predator</a></li><li><a href="#the-slow-problems-the-lab-cant-see">The slow problems the lab can’t see</a></li></ol></li><li><a href="/read/06-designing-experiments-at-speed/"><span class=n>06</span><span class=t>Designing experiments at speed</span></a></li><li><a href="/read/07-the-pilot-plant/"><span class=n>07</span><span class=t>The pilot plant</span></a></li><li><a href="/read/08-process-safety-is-a-product-feature/"><span class=n>08</span><span class=t>Process safety is a product feature</span></a></li><li><a href="/read/09-intellectual-property-and-know-how/"><span class=n>09</span><span class=t>Intellectual property and know-how</span></a></li></ol><p class="tp"><span>Part III</span>From pilot to first of a kind</p><ol class="tl1"><li><a href="/read/10-the-first-of-a-kind-plant/"><span class=n>10</span><span class=t>The first-of-a-kind plant</span></a></li><li><a href="/read/11-manufacturing-and-operations/"><span class=n>11</span><span class=t>Manufacturing and operations</span></a></li><li><a href="/read/12-supply-chain-and-critical-inputs/"><span class=n>12</span><span class=t>Supply chain and critical inputs</span></a></li><li><a href="/read/13-data-infrastructure-for-scale/"><span class=n>13</span><span class=t>Data infrastructure for scale</span></a></li></ol><p class="tp"><span>Part IV</span>Money</p><ol class="tl1"><li><a href="/read/14-funding-the-journey-stage-by-stage/"><span class=n>14</span><span class=t>Funding the journey stage by stage</span></a></li><li><a href="/read/15-financing-foak-and-beyond/"><span class=n>15</span><span class=t>Financing FOAK and beyond</span></a></li><li><a href="/read/16-diligence-for-deep-tech/"><span class=n>16</span><span class=t>Diligence for deep tech</span></a></li></ol><p class="tp"><span>Part V</span>Market</p><ol class="tl1"><li><a href="/read/17-business-models-for-hard-tech/"><span class=n>17</span><span class=t>Business models for hard tech</span></a></li><li><a href="/read/18-first-customers-and-go-to-market/"><span class=n>18</span><span class=t>First customers and go-to-market</span></a></li><li><a href="/read/19-quality-and-customer-qualification/"><span class=n>19</span><span class=t>Quality and customer qualification</span></a></li><li><a href="/read/20-regulation-standards-and-certification/"><span class=n>20</span><span class=t>Regulation, standards and certification</span></a></li></ol><p class="tp"><span>Part VI</span>People and leadership</p><ol class="tl1"><li><a href="/read/21-building-the-scale-up-team/"><span class=n>21</span><span class=t>Building the scale-up team</span></a></li><li><a href="/read/22-partnering-with-corporates-universities-and-governments/"><span class=n>22</span><span class=t>Partnering with corporates, universities and governments</span></a></li><li><a href="/read/23-leading-through-the-valley/"><span class=n>23</span><span class=t>Leading through the valley</span></a></li><li><a href="/read/24-the-next-decade-of-scale-up/"><span class=n>24</span><span class=t>The next decade of scale-up</span></a></li></ol><p class="tp"><span>Back matter</span>Tools, terms and cases</p><ul class="tl0"><li><a href="/read/toolkit/"><span class=t>Toolkit</span></a></li><li><a href="/read/glossary/"><span class=t>Glossary</span></a></li><li><a href="/read/case-appendix/"><span class=t>Case appendix</span></a></li><li><a href="/read/go-further/"><span class=t>Go further</span></a></li><li><a href="/read/about-the-author/"><span class=t>About the author</span></a></li></ul></div></nav>
+<div class="rscrim" hidden></div>
+<div class="rmain">
+<article class="bk" id="bk">
+<h1 class="chtitle" data-run="Process development and scale-up science" id="chapter-5.-process-development-and-scale-up-science"><span class="optag"><span class="tn">05</span><span class="ast">**</span> Part II · From bench to pilot</span><span class="chname long">Process development and <span class="hot">scale-up science</span></span></h1>
+<p class="hook">Chemistry doesn’t know how big your reactor is. Physics does.</p><p class="chmeta"><span>9 min read</span><span>Feeds <a class="chip" href="/read/gates/#gate-a">Gate A</a> <a class="chip" href="/read/gates/#gate-b">Gate B</a></span><span>Case <a href="/read/case-appendix/#case-2">Ritonavir Form II</a></span></p>
+<p>The reaction that worked in a round-bottomed flask will do exactly the same chemistry in a 20-cubic-metre vessel. What changes is everything around it: how fast heat gets out, how quickly the ingredients meet, how long each step takes, and what happens to solids along the way. This chapter covers the handful of physical effects that cause most of the breakages between grams and tonnes, and the habits that let you see them coming from the lab bench.</p>
+<blockquote class="fieldnote" id="field-notes"><p class="fnhead"><span class="tab tab-field"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 10.2 2.6 7.6 8.2 2l2 2-5.6 5.6z"></path><path d="M7 3.2l2 2"></path></svg><span class="tl">Field note</span></span><span class="comp">composite</span></p>
+<p>In the lab, a reagent was added over ten minutes while an ice bath held the temperature steady. At plant scale, the cooling jacket could only remove the heat if the same addition took three hours. Nobody thought this mattered, because the chemistry was identical. But the product now sat for three hours alongside a reagent it slowly reacted with, and a by-product that had been invisible at ten minutes appeared at 2%, outside the customer’s specification. The chemistry hadn’t changed. The clock had.</p>
+<p><em>A composite of a widely reported pattern; it describes no single company or plant.</em></p>
+<a class="boxall" href="/read/boxes/#field-notes" title="See every field note in the book">All in the book</a></blockquote>
+<h2 id="the-square-cube-law-in-one-minute">The square-cube law, in one minute</h2>
+<p>Scale a vessel up while keeping its shape the same. If every length grows by a factor of 10, its volume grows 1,000 times, but its surface area only 100 times. So the surface area per unit volume falls tenfold.</p>
+<p>That single fact drives a remarkable amount of scale-up trouble. Most reactions make or absorb heat in proportion to volume. Most equipment removes heat through a surface. At lab scale you have far more cooling surface than you need. At plant scale you may not have enough, and the gap grows with every step up.</p>
+<p>You have four ways to close it, and each has a price:</p>
+<ul>
+<li><strong>Add surface:</strong> internal coils or an external heat exchanger loop. Costs capital and can create fouling or cleaning headaches.</li>
+<li><strong>Widen the temperature difference:</strong> colder coolant. Costs energy, and can freeze or precipitate material on the wall.</li>
+<li><strong>Slow down:</strong> dose the reactive ingredient gradually so heat is released no faster than it can be removed. Costs time, and as the field note shows, time is itself a process variable.</li>
+<li><strong>Change the format:</strong> move to continuous flow in small channels, which restores a high surface-to-volume ratio. Costs development effort, and brings its own scale-up rules (and a fondness for blocking with solids).</li>
+</ul>
+<p>Chapter <a class="xr" href="/read/08-process-safety-is-a-product-feature/">8</a> returns to heat removal from the safety side, where the question is not “will it go off-spec?” but “will it run away?”.</p>
+<h2 id="you-cant-keep-everything-constant">You can’t keep everything constant</h2>
+<p>Mixing is where scale-up intuition fails most often, because there’s no way to scale a stirred tank and keep every property the same. You have to choose which one to hold constant, and the others will move.</p>
+<p class="lead-in">Here’s what happens to a geometrically similar, turbulently stirred tank when every length grows five times, so the volume grows 125 times. The numbers follow from the standard turbulent scaling relations (power proportional to speed cubed times impeller diameter to the fifth; blend time inversely proportional to speed), which are the basis of the classic scale-up rules in mixing texts such as the <em>Handbook of Industrial Mixing</em> (<a href="https://onlinelibrary.wiley.com/doi/book/10.1002/0471451452" rel="noopener" target="_blank">Paul et al., 2004</a>).</p>
+<div aria-label="Table" class="tw" role="region" tabindex="0"><table class="keep">
+
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Keep power per volume constant</th>
+<th>Keep impeller tip speed constant</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Motor power</td>
+<td>x125</td>
+<td>x25</td>
+</tr>
+<tr class="even">
+<td>Power per unit volume</td>
+<td>x1</td>
+<td>x0.2</td>
+</tr>
+<tr class="odd">
+<td>Impeller speed</td>
+<td>x0.34</td>
+<td>x0.2</td>
+</tr>
+<tr class="even">
+<td>Impeller tip speed</td>
+<td>x1.7</td>
+<td>x1</td>
+</tr>
+<tr class="odd">
+<td>Reynolds number</td>
+<td>x8.5</td>
+<td>x5</td>
+</tr>
+<tr class="even">
+<td>Blend time</td>
+<td>about x3</td>
+<td>x5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whichever rule you pick, <strong>blending gets slower at scale</strong>. A tank that homogenised in five seconds in the lab may take fifteen or twenty-five in the plant. That’s harmless for slow reactions. It matters a great deal for fast ones.</p>
+<p>The useful comparison is between two timescales: how long the reaction takes, and how long mixing takes. If the reaction is much slower than mixing, the tank behaves as if perfectly mixed at any scale. If the reaction is as fast as mixing or faster, the ingredients react where they meet, at local concentrations that the lab never saw, and the product distribution changes. Chemists call these mixing-sensitive reactions. The tell-tale sign in the lab is selectivity that changes with stirring speed or addition point. If you see it, test it deliberately, because the plant will see more of it.</p>
+<h2 id="think-in-characteristic-times">Think in characteristic times</h2>
+<p class="lead-in">Marko Zlokarnik’s <em>Scale-up in Chemical Engineering</em> is the standard reference for the formal method: reduce a problem to dimensionless numbers, identify the ones that govern the result, and keep those constant across scales (<a href="https://www.wiley-vch.de/en/areas-interest/natural-sciences/scale-up-in-chemical-engineering-978-3-527-31421-8" rel="noopener" target="_blank">Zlokarnik, 2006</a>). For most readers, a simpler version captures most of the value. It’s sometimes called <strong>regime analysis</strong>: list the characteristic time of each process, and see which one is slowest at full scale.</p>
+<div aria-label="Table" class="tw" role="region" tabindex="0"><table class="keep">
+
+<thead>
+<tr class="header">
+<th>Characteristic time</th>
+<th>What sets it</th>
+<th>What happens at scale</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reaction</td>
+<td>Chemistry and temperature</td>
+<td>Unchanged, if temperature is held</td>
+</tr>
+<tr class="even">
+<td>Blending</td>
+<td>Tank size and agitation</td>
+<td>Gets longer</td>
+</tr>
+<tr class="odd">
+<td>Heat removal</td>
+<td>Surface area, coolant, heat-transfer coefficient</td>
+<td>Gets longer (lower area per volume)</td>
+</tr>
+<tr class="even">
+<td>Gas-liquid mass transfer</td>
+<td>Bubble size, agitation, pressure</td>
+<td>Usually changes; often limiting in fermentation and hydrogenation</td>
+</tr>
+<tr class="odd">
+<td>Dosing and transfers</td>
+<td>Pumps, pipes, heat removal</td>
+<td>Gets longer</td>
+</tr>
+<tr class="even">
+<td>Filtration and drying</td>
+<td>Cake depth, area, equipment</td>
+<td>Gets longer, often much longer</td>
+</tr>
+<tr class="odd">
+<td>Residence time distribution</td>
+<td>Flow pattern</td>
+<td>Broadens in large or poorly mixed equipment</td>
+</tr>
+</tbody>
+</table></div>
+<p>Whichever time is slowest at plant scale controls the process. If it isn’t the reaction, then the lab, where the reaction usually <em>is</em> slowest, has been studying the wrong problem.</p>
+<p>This leads to one of the most useful ideas in the field: <strong>scale down before you scale up</strong>. Once you know what will limit the big plant, recreate that limitation in the lab on purpose. Bioprocess engineers do this routinely. Large fermenters develop gradients in dissolved oxygen, substrate and pH, so cells circulating through them see fluctuating conditions that a well-mixed flask never shows. Scale-down rigs that cycle cells between zones reproduce this at bench scale, which lets teams find problems before the big tank does (<a href="https://link.springer.com/article/10.1385/MB:34:3:355" rel="noopener" target="_blank">Lara et al., 2006</a>). The same logic works for chemistry: run the lab recipe at plant addition times, plant hold times and plant heating rates.</p>
+<div class="wnty" id="what-nobody-tells-you"><h3 id="what-nobody-tells-you"><span class="tab tab-what"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M6 1.4 11 10.4H1z"></path><path d="M6 4.8v2.6"></path><circle cx="6" cy="8.9" r=".35"></circle></svg><span class="tl">What nobody tells you</span></span></h3>
+<p><strong>The most dangerous scale-up is the one where nothing changed on paper.</strong> Same recipe, same temperatures, bigger pot. Every time-dependent step has quietly stretched: heating, cooling, dosing, transferring, filtering, drying. Write the plant’s timings into the lab protocol and run them before you build anything.</p>
+<a class="boxall" href="/read/boxes/#what-nobody-tells-you" title="See every what nobody tells you in the book">All in the book</a></div><h2 id="solids-the-chemical-engineers-natural-predator">Solids: the chemical engineer’s natural predator</h2>
+<p>Chapter <a class="xr" href="/read/01-why-good-science-dies/">1</a> showed that RAND’s study of pioneer plants found solids processing to be one of the two strongest predictors of poor performance. Fifty years on, solids still cause a disproportionate share of scale-up grief, for reasons that are easy to list and hard to model:</p>
+<ul>
+<li><strong>Powders don’t flow like liquids.</strong> They bridge over hopper outlets, rat-hole, cake in humid weather, and segregate by particle size when moved, so the blend you made isn’t the blend that arrives.</li>
+<li><strong>Filtration and drying scale badly.</strong> At constant pressure, filtration time grows roughly with the square of cake depth, so a deeper plant filter cake can take far longer than the lab’s thin one. Drying times stretch for the same reasons.</li>
+<li><strong>Particle size and shape change.</strong> Crystal size depends on mixing, cooling rate and supersaturation, all of which change at scale. Smaller crystals filter more slowly and can trap more impurity.</li>
+<li><strong>Solids erode, block and, given half a chance, explode.</strong> Dust explosions are a Chapter <a class="xr" href="/read/08-process-safety-is-a-product-feature/">8</a> topic.</li>
+</ul>
+<p>The most famous solids surprise isn’t from the process industries at all. It’s from pharmaceuticals, which makes it a useful warning for everyone else.</p>
+<div class="casebox" id="cases"><h3 id="case-the-crystal-form-that-appeared-two-years-late"><span class="tab tab-case"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1 3h3.6l1 1.2H11v5.8H1z"></path></svg><span class="tl">Case</span></span><span class="q">The crystal form that appeared two years late</span></h3>
+<p>Ritonavir, an HIV medicine, was launched in capsules in 1996. About two years later, several lots began failing their dissolution tests. A new crystal form of the drug, now called Form II, had appeared. It was less than half as soluble as the original form and precipitated out of the capsule formulation. The capsules were withdrawn, and a new formulation was eventually launched at considerable cost (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC151315" rel="noopener" target="_blank">Morissette et al., 2003</a>).</p>
+<p><em>The engineer’s reading:</em> the material you’ve characterised is not necessarily the most stable form your molecule can take. A more stable polymorph can appear late, and once it exists, it can be very hard to make the old one again. For anyone scaling a crystalline product, a polymorph screen and a seeding strategy belong in process development, not in the post-mortem.</p>
+<a class="boxall" href="/read/boxes/#cases" title="See every case in the book">All in the book</a></div><h2 id="the-slow-problems-the-lab-cant-see">The slow problems the lab can’t see</h2>
+<p>Some scale-dependent effects aren’t about size at all, but about duration and recycling. Chapter <a class="xr" href="/read/07-the-pilot-plant/">7</a> covers them in detail because the pilot plant is where you hunt for them, but they’re worth naming here:</p>
+<ul>
+<li><strong>Impurity accumulation in recycle loops</strong>, invisible in once-through lab runs.</li>
+<li><strong>Catalyst deactivation</strong>, which needs hundreds or thousands of hours to measure.</li>
+<li><strong>Fouling and corrosion</strong>, which build up on surfaces over weeks.</li>
+<li><strong>Raw-material variability</strong>, because a lab works from one bottle and a plant from many deliveries.</li>
+</ul>
+<p>A process development programme should name each of these for its own process, and say how and when it will be measured.</p>
+<div class="sec-counter" id="counterpoints"><h2 id="counterpoint-isnt-this-old-school"><span class="tab tab-counterpoint"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1.5 4h9M8.5 2l2 2-2 2M10.5 8.5h-9M3.5 6.5l-2 2 2 2"></path></svg><span class="tl">Counterpoint</span></span><span class="q">Isn’t this old-school?</span></h2>
+<p>A fair objection: computational fluid dynamics can now simulate mixing and heat transfer in a full-scale vessel, and continuous flow reactors sidestep the square-cube law altogether. Why bother with rules of thumb from the last century?</p>
+<p>Because the new tools change how you answer the questions, not which questions you ask. Simulation is excellent, but only once it has been validated against measurements, and it’s only as good as the physics and the kinetics you feed it. Flow chemistry does solve heat removal, and then introduces its own scale-up problems: solids blocking narrow channels, pressure drop, and the choice between making channels bigger (which brings the square-cube law back) or running many in parallel (which multiplies the control and maintenance burden). The regime-analysis habit, asking which time is slowest at full scale, applies to all of them.</p>
+<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
+<ul class="rows">
+<li><span class="k">Speeds up</span><span class="v">Surrogate models that stand in for slow simulations, and hybrid models that combine physical equations with machine learning to fit kinetics and heat-transfer behaviour from fewer experiments. These can explore many more operating conditions than a team could test.</span></li>
+<li><span class="k">Misleads</span><span class="v">A model trained at one scale knows nothing about the next. Machine learning interpolates well and extrapolates badly, and scale-up is, by definition, extrapolation. Physics-based or hybrid models are safer here than purely data-driven ones.</span></li>
+<li><span class="k">Needs first</span><span class="v">Measured characteristic times, not just yields: heat-flow data from a reaction calorimeter, mixing sensitivity tests, filtration rates and hold-time stability. These are the variables that change with scale.</span></li>
+</ul>
+<a class="boxall" href="/read/boxes/#ai-lens" title="See every ai lens in the book">All in the book</a></div><div class="sec-stake" id="stakeholder-boxes"><h2 id="stakeholder-box"><span class="tab tab-stakeholder"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><circle cx="4" cy="4" r="1.6"></circle><circle cx="8.4" cy="4.4" r="1.3"></circle><path d="M1 10c0-2 1.3-3.2 3-3.2S7 8 7 10M7.2 7.4c.4-.3.8-.4 1.2-.4 1.5 0 2.6 1.1 2.6 3"></path></svg><span class="tl">Stakeholder box</span></span></h2>
+<ul class="rows">
+<li><span class="badge">Investor</span><span class="v">Ask which characteristic time limits the plant, and how the team knows. “The chemistry is proven” isn’t an answer to that question.</span></li>
+<li><span class="badge">CTO</span><span class="v">Fund scale-down experiments and a reaction calorimeter early. They’re cheap compared with discovering the limitation in steel.</span></li>
+<li><span class="badge">Engineer</span><span class="v">Write the plant’s dosing, hold, transfer and filtration times into the lab protocol, and run them. Treat solids as high risk by default.</span></li>
+<li><span class="badge">Scientist</span><span class="v">Test whether your selectivity changes with stirring or addition rate, and screen for polymorphs if your product crystallises. Both are quick, and both predict scale-up trouble.</span></li>
+</ul>
+<a class="boxall" href="/read/boxes/#stakeholder-boxes" title="See every stakeholder box in the book">All in the book</a></div><div class="sec-gate" id="gate-checks"><h2 id="gate-checklist-before-you-design-the-pilot"><span class="tab tab-gate"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="9" rx="1" width="9" x="1.5" y="1.5"></rect><path d="M3.6 6.2l1.7 1.7 3.2-3.6"></path></svg><span class="tl">Gate check</span></span><span class="q">Before you design the pilot</span></h2>
+<ul class="checklist">
+<li><input class="ck" data-k="ch05-0-0" id="ck-ch05-0-0" type="checkbox"/><label for="ck-ch05-0-0"><label>We’ve estimated each characteristic time at plant scale and know which one is slowest.</label></label></li>
+<li><input class="ck" data-k="ch05-0-1" id="ck-ch05-0-1" type="checkbox"/><label for="ck-ch05-0-1"><label>We’ve measured heat release and know whether plant cooling can keep up, and at what dosing rate.</label></label></li>
+<li><input class="ck" data-k="ch05-0-2" id="ck-ch05-0-2" type="checkbox"/><label for="ck-ch05-0-2"><label>We’ve tested whether our reaction is mixing-sensitive.</label></label></li>
+<li><input class="ck" data-k="ch05-0-3" id="ck-ch05-0-3" type="checkbox"/><label for="ck-ch05-0-3"><label>We’ve run the lab recipe with plant-scale times for dosing, holding, transfers and filtration.</label></label></li>
+<li><input class="ck" data-k="ch05-0-4" id="ck-ch05-0-4" type="checkbox"/><label for="ck-ch05-0-4"><label>For any solids: we’ve characterised flow, filtration and particle size, and screened for polymorphs where relevant.</label></label></li>
+<li><input class="ck" data-k="ch05-0-5" id="ck-ch05-0-5" type="checkbox"/><label for="ck-ch05-0-5"><label>We’ve listed the slow problems (accumulation, deactivation, fouling, feed variability) and planned how the pilot will measure each.</label></label></li>
+</ul>
+<p class="feeds">Feeds <a class="chip" href="/read/gates/#gate-a">Gate A</a> <a class="chip" href="/read/gates/#gate-b">Gate B</a> <span>in the Five Gates</span></p><a class="boxall" href="/read/boxes/#gate-checks" title="See every gate check in the book">All in the book</a></div><details class="srcs"><summary><h2 class="srch" id="sources"><span class="tab tab-sources"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 2h3.2c.5 0 .8.3.8.8V10c0-.5-.4-.8-.8-.8H2zM10 2H6.8c-.5 0-.8.3-.8.8V10c0-.5.4-.8.8-.8H10z"></path></svg><span class="tl">Sources</span></span></h2></summary><ul class="sources">
+<li>Lara, A. R., Galindo, E., Ramírez, O. T. and Palomares, L. A. (2006). <a href="https://link.springer.com/article/10.1385/MB:34:3:355" rel="noopener" target="_blank">Living with heterogeneities in bioreactors</a>. <em>Molecular Biotechnology</em>, 34, 355–381.</li>
+<li>Merrow, E., Phillips, K. and Myers, C. (1981). <a href="https://www.rand.org/pubs/reports/R2569.html" rel="noopener" target="_blank">Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants</a>. RAND R-2569-DOE.</li>
+<li>Morissette, S. L., Soukasene, S., Levinson, D., Cima, M. J. and Almarsson, Ö. (2003). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC151315" rel="noopener" target="_blank">Elucidation of crystal form diversity of the HIV protease inhibitor ritonavir by high-throughput crystallization</a>. <em>PNAS</em>, 100(5), 2180–2184.</li>
+<li>Paul, E. L., Atiemo-Obeng, V. A. and Kresta, S. M. (eds) (2004). <a href="https://onlinelibrary.wiley.com/doi/book/10.1002/0471451452" rel="noopener" target="_blank"><em>Handbook of Industrial Mixing: Science and Practice</em></a>. Wiley.</li>
+<li>Zlokarnik, M. (2006). <a href="https://www.wiley-vch.de/en/areas-interest/natural-sciences/scale-up-in-chemical-engineering-978-3-527-31421-8" rel="noopener" target="_blank"><em>Scale-up in Chemical Engineering</em></a>, 2nd edition. Wiley-VCH.</li>
+</ul></details>
+
+
+</article>
+<nav class="pn" aria-label="Chapters"><a class="pn-prev" href="/read/04-choosing-what-to-scale/" rel="prev"><span class="pl">Previous</span><span class="pt">Choosing what to scale</span><span class=pc>Chapter 4</span></a><a class="pn-next" href="/read/06-designing-experiments-at-speed/" rel="next"><span class="pl">Next</span><span class="pt">Designing experiments at speed</span><span class=pc>Chapter 6</span></a></nav>
+<aside class="getbook" id="get-the-book"><div class="gb-c"><picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad" loading="lazy"></picture></div><div><p class="kick">Get the book</p><h2>Keep First of a Kind on your desk.</h2><p>The paperback and ebook have the whole book, with the Toolkit and checklists ready to copy for your own projects.</p><div class="ctas"><span class="btn" aria-disabled="true">Paperback &middot; soon</span><span class="btn ghost" aria-disabled="true">Kindle ebook &middot; soon</span><a class="btn ghost" href="/book/">About the book</a></div><p class="small mute">Score your own project as you read with the free <a href="/scorecard/">Five Gates scorecard</a>.</p></div></aside>
+</div>
+</div>
+<div class="rsearch" id="rsearch" role="dialog" aria-modal="true" aria-label="Search the book" hidden><div class="rs-box">
+<div class="rs-top"><span class="rs-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></span><input id="rs-q" type="search" placeholder="Search the whole book" autocomplete="off" aria-label="Search the whole book"><button class="rs-x" type="button">Close</button></div>
+<p class="rs-hint">Try <button type="button">pilot plant</button> <button type="button">offtake</button> <button type="button">kill criteria</button> <button type="button">polymorph</button></p>
+<ol class="rs-res" id="rs-res" aria-live="polite"></ol></div></div>
+</div>
+</main>
+<footer class="ft"><div class="wrap">
+<div class="g">
+<div><a class="logo" href="/">SCALEWRIGHT<b>*</b></a><p class="mt40" style="max-width:38ch">Field guides for the people who take deep tech from the lab to the plant: investors, CTOs, engineers and scientists.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates video</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/course/">The course</a></li></ul></div>
+<div><h4>More</h4><ul><li><a href="/about/">About</a></li><li><a href="mailto:hello@scalewrightadvisory.com">Email</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+</div>
+<div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>scalewrightadvisory.com</span></div>
+</div></footer>
+<script>(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>
+<script src="/assets/js/read.js?v=1" defer></script>
+</body>
+</html>
