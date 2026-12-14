@@ -171,3 +171,12 @@ a.route:hover{border-color:var(--o);color:var(--paper);transform:translateY(-2px
 .roles a:hover{border-color:var(--o);color:var(--o)}
 @media (max-width:860px){.btn.xl{width:100%;justify-content:center}}
 @media (max-width:860px){.hcover{display:none}}
+/* home: F**K mark hero */
+.fkhero{padding:64px 0 90px}
+.fk{margin:0 0 34px;font-weight:400}
+.fk img{width:min(520px,82vw);height:auto;display:block}
+.fkt{display:block;font:500 clamp(34px,4.6vw,54px)/1.05 Grotesk,sans-serif;letter-spacing:-.02em;color:var(--paper);margin-top:30px}
+.fks{display:block;font:400 clamp(26px,3.6vw,44px)/1.05 Anton,sans-serif;text-transform:uppercase;color:var(--o);margin-top:12px;letter-spacing:.01em}
+.fkk{margin-top:6px}
+@media (max-width:860px){.fkhero{padding:36px 0 64px}.fkt{margin-top:22px}}
+@media (min-width:861px){.fkg{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:end}.fk{margin-bottom:0}.fkr .lede{max-width:34ch}}

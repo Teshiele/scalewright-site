@@ -30,7 +30,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls=''):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=3">{head}
+<link rel="stylesheet" href="/assets/css/site.css?v=4">{head}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -115,13 +115,13 @@ PROMISE='Everything that breaks between the first working prototype and the firs
 # ================= HOME =================
 page('/','Scalewright | Scaling deep tech from pilot plant to profit',
  'Field guides for taking deep tech from the lab to the first commercial plant. The book First of a Kind, a free Five Gates video and scorecard, and a self-paced course.',
-f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class="wrap g">
-<div><p class="kick">For deep tech investors, CTOs, engineers and scientists</p>
-<h1 class="display">The science<br>works. <em>Now<br>scale it.</em></h1>
-<p class="lede">First of a Kind is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. All 24 chapters are free to read online.</p>
+f'''<section class="hero fkhero"><div class="wrap fkg">
+<h1 class="fk"><picture><source type="image/webp" srcset="/assets/img/fk-mark-640.webp 640w, /assets/img/fk-mark-1280.webp 1280w" sizes="(max-width:860px) 82vw, 520px"><img src="/assets/img/fk-mark-640.png" width="640" height="497" alt="F**K"></picture>
+<span class="fkt">First of a Kind</span><span class="fks">Scaling deep tech from pilot plant to profit</span></h1>
+<div class="fkr"><p class="kick fkk">For deep tech investors, CTOs, engineers and scientists</p>
+<p class="lede">A field guide to everything that breaks between the first working prototype and the first plant that pays for itself. All 24 chapters are free to read online.</p>
 <div class="hcta"><a class="btn xl" href="/read/">Read the book free online</a>
 <a class="hsub" href="/book/">Or get the book: paperback and Kindle</a></div></div>
-<div class="hcover"><a href="/read/" aria-label="Read the book online">{cover()}</a></div>
 </div></section>
 
 <section class="tight start"><div class="wrap"><p class="kick">Start here</p><h2 class="big">Three ways <em>in.</em></h2>
