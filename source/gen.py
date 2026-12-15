@@ -85,7 +85,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=8">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=10">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -105,7 +105,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div>
 <div class="base"><span>&copy; 2026 Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=1" defer></script>{tail}
 </body>
 </html>
 '''
@@ -578,6 +578,7 @@ Sitemap: {SITE}/sitemap.xml
 import sys as _sys; _sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import library as _library
 LIB_URLS=_library.build(_sys.modules[__name__]) or []
+import shutil as _sh; _sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'motion.js'),os.path.join(OUT,'assets','js','motion.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
 urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']+LIB_URLS  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder

@@ -494,7 +494,9 @@ a.route:hover{border-color:var(--o);color:var(--paper);transform:translateY(-2px
 :root,.dark{--ink:#07090D;--ink2:#0E131B;--ink3:#1A212C;--line:#263041;--mute:#8E98AA;--soft:#BAC3D0;--paper:#EEF2F7;--o:#2EE9FF;--o2:#8AF4FF;--glow:rgba(46,233,255,.18);--valley:#0F2A30;color-scheme:dark}
 html,body{background:#07090D;color:#EEF2F7}
 body{background:radial-gradient(1100px 520px at 88% -8%,rgba(46,233,255,.10),transparent 62%) no-repeat,#07090D}
-*{font-family:SS4,Georgia,"Times New Roman",serif!important}
+@font-face{font-family:Geist;src:url(/assets/fonts/geist-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+h1,h2,h3,h1 *,h2 *,h3 *,.logo,.idx dt,.nm b,.bm-i b,.fl b,.rq li:before,.scg-h .l,.chname,.rmain p,.rmain li,.rmain blockquote,.rmain td{font-family:SS4,Georgia,"Times New Roman",serif!important}
 .ai h3,
 .bgroup .bs,
 .bgroup .cnt,
@@ -589,7 +591,7 @@ h1,h2,h3,h4,.display,.big,.lib-hero h1,.pk h2,.rt h3,.lb h3,.bp-part h3,.pth-h h
 .lib-hero h1,.pth-h h1,.display{font-size:clamp(42px,5.4vw,76px)!important;line-height:1.04!important}
 h1 em,h2 em,.lib-hero h1 em,.pth-h h1 em{font-style:italic;font-weight:400;color:var(--o);text-shadow:0 0 24px var(--glow)}
 h2.big,.big{font-size:clamp(32px,3.4vw,46px)!important;line-height:1.08!important}
-.lede{font-size:clamp(19px,1.7vw,22px);line-height:1.55}
+.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.6}
 .btn{background:var(--o);border-color:var(--o);color:#05070A!important;border-radius:3px;box-shadow:0 0 22px var(--glow)}
 .btn:hover{background:var(--o2);border-color:var(--o2)}
 .btn.ghost,.dark .btn.ghost,.optin .btn.ghost{background:none;color:#EEF2F7!important;border-color:#2F3A4C;box-shadow:none}
@@ -654,3 +656,20 @@ section+section,.alt{border-color:#1A212C}
 @media (prefers-reduced-motion:reduce){.rt,.cc{transition:none}}
 .chname,.getbook h2,.lh2,.rtoc .tk,.optag .tn{text-transform:none!important;font-weight:600!important;letter-spacing:-.01em!important}.chname{font-size:clamp(40px,6vw,64px)!important;line-height:1.05!important}
 .rts-h{text-transform:uppercase!important;letter-spacing:.14em!important;font-weight:500!important}@media (max-width:420px){.logo{font-size:17px!important;white-space:nowrap}}
+/* ===== soft edges, glow and motion (Tesh, 2026-12-15) ===== */
+.rt,.cc,.bm-i,.tq,.pk,.rl-n,.pth-a,.pth-p,.pth-side>div,.card,.scg,.optin,.ai,.mform,.fg-ch,.rq-a a,.btn,.idx,.lb-cvw img,.hcov .cover,.lib-cv,.dcw{border-radius:14px!important}
+.btn,.rq-a a,.chip{border-radius:999px!important}
+.idx{border-radius:0!important}
+.rt,.cc,.bm-i,.tq,.pk,.rl-n,.pth-a,.pth-p,.pth-side>div,.card,.scg{background:linear-gradient(180deg,rgba(46,233,255,.045),rgba(46,233,255,0) 60%),var(--ink2)!important;box-shadow:0 0 0 1px rgba(46,233,255,.05),0 18px 44px -28px rgba(46,233,255,.35)!important;transition:border-color .25s,box-shadow .25s,transform .25s,opacity .7s ease}
+.rt:hover,.cc:hover,.tq:hover,.pth-a:hover,.card:hover{transform:translateY(-3px)}
+.btn{transition:box-shadow .25s,background .25s,transform .2s}.btn:hover{box-shadow:0 0 34px rgba(46,233,255,.45);transform:translateY(-1px)}
+.mo .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.mo .rv.in{opacity:1;transform:none}
+.mo .rt.in:hover,.mo .cc.in:hover,.mo .tq.in:hover,.mo .pth-a.in:hover{transform:translateY(-3px)}
+.mo .dc .dc-d i{transform:scale(0);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s}
+.mo .dc.in .dc-d i{transform:none;opacity:1}
+.mo .lib-hero h1{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.mo .lib-hero .lede,.mo .lib-hero .kick{animation:rise 1s .15s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.lib-hero h1 em{animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{text-shadow:0 0 14px rgba(46,233,255,.12)}to{text-shadow:0 0 30px rgba(46,233,255,.38)}}
+@media (prefers-reduced-motion:reduce){.lib-hero h1 em{animation:none}.rt:hover,.cc:hover,.tq:hover,.btn:hover{transform:none}}
