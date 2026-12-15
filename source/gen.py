@@ -118,7 +118,7 @@ def buyblock(extra=''):
 COVER='<picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover{cls}" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad"{lazy}></picture>'
 def cover(flat=False,lazy=False): return COVER.format(cls=' flat' if flat else '',lazy=' loading="lazy"' if lazy else '')
 
-GATES=[('A','Lab to pilot','Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?'),
+GATES=[('A','Lab to next scale','Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?'),
 ('B','Pilot to demonstration','Did the pilot run long enough, with recycles closed, to show what builds up? Has a customer tested the material?'),
 ('C','Final investment decision','Is the estimate good enough, the ramp-up funded in its slow case, and the kill criteria written down?'),
 ('D','Commissioning to steady operation','Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?'),
@@ -140,7 +140,7 @@ def optin(heading='Get the Five Gates scorecard',sub='One page. Fifteen question
 <div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the scorecard (PDF)</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
 <p class="fine">No sign-up, no email. Print it, share it, use it in your next gate review.</p>{nl}</div>'''
 
-SC=[('A','Lab to pilot',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
+SC=[('A','Lab to next scale',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
 ('B','Pilot to demonstration',[('Did the pilot run long enough, with recycle streams closed, to show what builds up?','Ch 6, 7'),('Are yield, uptime and quality measured rather than estimated, and fed back into the cost model?','Ch 4, 7'),('Has a first customer tested pilot material against their own specification?','Ch 18, 19')]),
 ('C','Final investment decision',[('Is the capital estimate at least AACE Class 3, with contingency matched to the number of new process steps?','Ch 10'),('Is the ramp-up assumption written down and funded in its slow case?','Ch 10, 15'),('Are kill criteria written down and agreed before the money is committed?','Ch 23')]),
 ('D','Commissioning to steady operation',[('Were the operating procedures written for, and tested by, the operators who will use them?','Ch 11, 21'),('Are OEE, yield by step and the top causes of downtime tracked every week?','Ch 11'),('Is customer qualification planned step by step, on the customer&rsquo;s own timeline?','Ch 19')]),
@@ -207,7 +207,7 @@ BOOK_FAQ=[
 ('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">teshiele.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
 ]
 GATES_FAQ=[
-('What are Tesh’s Five Gates?','Tesh’s Five Gates are five decision points in <i>First of a Kind</i> where a deep tech scale-up must show evidence, not promises, before more money is released: Gate A, lab to pilot; Gate B, pilot to demonstration; Gate C, final investment decision on the first plant; Gate D, commissioning to steady operation; and Gate E, first plant to second plant. Each gate has one question, a written list of the evidence that answers it, and a cap on what it unlocks. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
+('What are Tesh’s Five Gates?','Tesh’s Five Gates are five decision points in <i>First of a Kind</i> where a deep tech scale-up must show evidence, not promises, before more money is released: Gate A, lab to next scale; Gate B, pilot to demonstration; Gate C, final investment decision on the first plant; Gate D, commissioning to steady operation; and Gate E, first plant to second plant. Each gate has one question, a written list of the evidence that answers it, and a cap on what it unlocks. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
 ('How do the Five Gates relate to technology readiness levels (TRL)?','A readiness level describes where you are; a gate decides whether to spend the money to go further. Typically Gate A sits at TRL 4 to 5, Gate B at TRL 6, Gate C at TRL 7, Gate D at TRL 8 and Gate E at TRL 9. The gates combine readiness levels with Robert Cooper&rsquo;s Stage-Gate model, and ask for evidence on manufacturing and commercial readiness as well as technology. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
 ('What evidence do you need before the final investment decision on a first plant?','At Gate C: a capital estimate of at least AACE Class 3 (budget-approval quality, typically &minus;20% to +30%), offtake terms, permits, an operating team, a ramp-up plan funded in its slow case, and kill criteria written down and agreed before the money is committed. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
 ('What class of cost estimate is the number in a pitch deck?','Almost always AACE Class 5: a screening estimate with 0 to 2% of the project defined, and a range as wide as &minus;50% to +100%. That&rsquo;s fine, as long as nobody presents it as a Class 3 budget estimate. For new technology, plan for the top of the range. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
@@ -223,7 +223,7 @@ SER_STAGES=[('Lab','TRL 3&ndash;4'),('Pilot','TRL 5&ndash;6'),('Demo','TRL 7'),(
 # (gate letter, column it sits before)
 SER_GATES=[('A',2),('B',3),('C',4),('D',4.5),('E',5)]
 SERIES=[
- dict(n='3',key='b3',status='In planning',title='Design it to scale',sub='Lab to pilot',start=1,end=3,
+ dict(n='3',key='b3',status='In planning',title='Design it to scale',sub='Lab to next scale',start=1,end=3,
       who='For scientists and founders',
       line='How to design lab technology so it can be built big: the choices at the bench that decide whether it ever leaves the lab.'),
  dict(n='2',key='b2',status='Coming January 2027',title='Pilot Optional',sub='Lab to plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
@@ -423,7 +423,7 @@ elif CFG['video_mp4']:
     vid=f'<video controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%"><source src="{CFG["video_mp4"]}" type="video/mp4"></video>'
 else:
     vid=''
-chaps=[('00:00','Who this is for, and the one question to ask of your own technology'),('Gate A','Lab to pilot'),('Gate B','Pilot to demonstration'),('Gate C','Final investment decision on the first plant'),('Gate D','Commissioning to steady operation'),('Gate E','First plant to second plant'),('Wrap-up','Scoring your project, and where to go next')]
+chaps=[('00:00','Who this is for, and the one question to ask of your own technology'),('Gate A','Lab to next scale'),('Gate B','Pilot to demonstration'),('Gate C','Final investment decision on the first plant'),('Gate D','Commissioning to steady operation'),('Gate E','First plant to second plant'),('Wrap-up','Scoring your project, and where to go next')]
 hasvid=bool(vid)
 GATES_FAQ_HTML,GATES_FAQ_LD=faq(GATES_FAQ,'Questions about Tesh’s Five Gates')
 page('/five-gates/',"Tesh’s Five Gates",
