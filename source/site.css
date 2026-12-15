@@ -673,3 +673,18 @@ section+section,.alt{border-color:#1A212C}
 .lib-hero h1 em{animation:glow 5s ease-in-out infinite alternate}
 @keyframes glow{from{text-shadow:0 0 14px rgba(46,233,255,.12)}to{text-shadow:0 0 30px rgba(46,233,255,.38)}}
 @media (prefers-reduced-motion:reduce){.lib-hero h1 em{animation:none}.rt:hover,.cc:hover,.tq:hover,.btn:hover{transform:none}}
+/* ===== consistent buttons (Tesh, 2026-12-15) ===== */
+.btn{min-height:50px;padding:0 24px!important;justify-content:center;text-align:center;font-size:16px!important;font-weight:600!important;line-height:1.2!important;box-sizing:border-box}
+.ctas{display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(280px,max-content);justify-content:start;gap:12px}
+.btn{min-width:280px}
+.ctas .btn{width:100%}
+.pk-go .btn{width:auto;flex:0 0 auto}
+.tool .ctas{grid-auto-flow:row;grid-template-columns:1fr 1fr;grid-auto-columns:auto}
+.tool .ctas .btn{min-width:0}
+.tool .ctas .btn:only-child{grid-column:1/-1;max-width:calc(50% - 6px)}
+@media (max-width:640px){
+.ctas,.tool .ctas{grid-auto-flow:row;grid-template-columns:1fr;grid-auto-columns:auto;justify-content:stretch}
+.btn,.ctas .btn,.tool .ctas .btn,.tool .ctas .btn:only-child,.pk-go .btn,.optin .btn{width:100%;min-width:0;max-width:none}
+.pk-go,.optin form,.optin .f{flex-direction:column;align-items:stretch}
+}
+.btn{white-space:nowrap}

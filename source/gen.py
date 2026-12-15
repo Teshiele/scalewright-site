@@ -85,7 +85,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=10">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=13">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -145,7 +145,7 @@ SCPDF='/assets/five-gates-scorecard.pdf'
 def optin(heading='Get the Five Gates scorecard',sub='One page. Fifteen questions. Score your own project at every gate from lab to second plant, in about ten minutes.'):
     nl=(f'<p class="fine">Want the monthly letter too? <a href="{CFG["newsletter_url"]}" rel="noopener">{CFG["newsletter_name"]}</a> collects each month&rsquo;s posts, one deeper note and one reader question.</p>' if CFG['newsletter_url'] else '')
     return f'''<div class="optin"><p class="kick">Free download</p><h2>{heading}</h2><p>{sub}</p>
-<div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the scorecard (PDF)</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
+<div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the PDF</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
 <p class="fine">No sign-up, no email. Print it, share it, use it in your next gate review.</p>{nl}</div>'''
 
 SC=[('A','Lab to next scale',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
