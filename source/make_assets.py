@@ -31,7 +31,7 @@ li{display:grid;grid-template-columns:1fr 62px 74px;gap:10px;align-items:baselin
 .line{border-bottom:1px solid #B9B6AD;height:15px}
 .ft{margin-top:8px;display:flex;justify-content:space-between;font:500 7pt P,monospace;color:#5F6269;border-top:1px solid #D3D0C7;padding-top:5px}'''
 html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></head><body>
-<div class="top"><div><p class="k">First of a Kind &middot; Toolkit, Tool 2</p><h1>The Five Gates <em>scorecard</em></h1></div>
+<div class="top"><div><p class="k">First of a Kind &middot; Toolkit, Tool 2</p><h1>Tesh’s Five Gates <em>scorecard</em></h1></div>
 <div class="meta">Lab to second plant<br>15 questions &middot; about 10 minutes</div></div>
 <p class="how">{scoring}</p>
 <div class="proj"><span>Project</span><span>Scored by</span><span>Date</span></div>
