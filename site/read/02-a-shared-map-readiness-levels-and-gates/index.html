@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=5">
 <link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/read.css?v=1">
+<link rel="stylesheet" href="/assets/css/read.css?v=2">
 <script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>
 </head>
 <body class="reading">
@@ -44,14 +44,15 @@
 <article class="bk" id="bk">
 <h1 class="chtitle" data-run="A shared map: readiness levels and gates" id="chapter-2.-a-shared-map-readiness-levels-and-gates"><span class="optag"><span class="tn">02</span><span class="ast">**</span> Part I · The scale-up problem</span><span class="chname long">A shared map: readiness levels and <span class="hot">gates</span></span></h1>
 <p class="hook">Ask five people what “TRL 6” means and you’ll get seven answers and a grant application.</p><p class="chmeta"><span>11 min read</span><span>Feeds <a class="chip" href="/read/gates/#gate-a">Gate A</a></span></p>
+<p class="oneidea"><strong>This chapter has one idea:</strong> a readiness level says where you are; a gate decides whether to spend the next money, and only evidence should open it.</p>
 <p>Readiness scales are the closest thing this field has to a common language. Used well, they let an investor, a plant manager and a postdoc look at the same technology and agree on what has been proven and what hasn’t. Used badly, they’re a number someone picked because it unlocks a funding call. This chapter is about using them well: what the main scales measure, where they mislead, and how to turn them from labels into decisions. Done properly, they’re an early-warning system for the breakages in Chapter <a class="xr" href="/read/01-why-good-science-dies/">1</a>, which is the cheapest way there is to see them coming.</p>
 <blockquote class="fieldnote" id="field-notes"><p class="fnhead"><span class="tab tab-field"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 10.2 2.6 7.6 8.2 2l2 2-5.6 5.6z"></path><path d="M7 3.2l2 2"></path></svg><span class="tl">Field note</span></span><span class="comp">composite</span></p>
 <p>The pitch said “TRL 6”. An investor asked four polite questions. How big was the pilot compared with the lab rig? About ten times. How long did it run? Seventy-two hours, in three separate campaigns. What feed? Purified, from a lab supplier. Were the recycle loops closed? No, the recycle stream went to a drum. Each answer was honest, and together they described a TRL 4 technology with a TRL 5 component. Nobody had lied. The team had simply graded their best day, on their best equipment, with their best feed. The round still closed, at a valuation that reflected the answers rather than the slide.</p>
 <p><em>A composite of a common pattern; it describes no single company or deal.</em></p>
 <a class="boxall" href="/read/boxes/#field-notes" title="See every field note in the book">All in the book</a></blockquote>
 <h2 id="where-the-trl-scale-came-from">Where the TRL scale came from</h2>
-<p>Technology readiness levels were developed at NASA in the 1970s to judge whether a technology was mature enough to fly. The idea was first published outside NASA in 1989 as a seven-level scale. In 1995 John Mankins published the refined nine-level version that most people now use (<a href="https://dspace.mit.edu/bitstream/handle/1721.1/109222/Technology%20readiness%20levels.pdf?sequence=1" rel="noopener" target="_blank">Olechowski et al., 2020</a>). The US Department of Defense adopted it, and in 2014 the European Commission wrote it into the Horizon 2020 work programme, which is why every European grant applicant now knows it by heart.</p>
-<p>The Commission’s version is worth knowing because it added a note that matters for process technology. For “key enabling technologies” (advanced materials, process technologies and the like), TRL 5 and 6 must be shown in an <em>industrially</em> relevant environment, and TRL 9 means <em>competitive manufacturing</em>, not just “it works” (<a href="https://www.dfg.de/resource/blob/286192/trl-horizon-2020.pdf" rel="noopener" target="_blank">European Commission, 2014</a>). That’s a much higher bar than many people apply, and it’s the right one.</p>
+<p>Technology readiness levels were developed at NASA in the 1970s to judge whether a technology was mature enough to fly. The idea was first published outside NASA in 1989 as a seven-level scale. In 1995 John Mankins published the refined nine-level version that most people now use (<a href="https://dspace.mit.edu/bitstream/handle/1721.1/109222/Technology%20readiness%20levels.pdf?sequence=1" rel="noopener" target="_blank">Olechowski et al., 2020</a>). The US Department of Defense adopted it, and in 2014 the European Commission wrote it into the Horizon 2020 work programme. That’s why every European grant applicant now knows it by heart.</p>
+<p>The Commission’s version is worth knowing because it added a note that matters for process technology. For “key enabling technologies”, such as advanced materials and process technologies, TRL 5 and 6 must be shown in an <em>industrially</em> relevant environment. TRL 9 means <em>competitive manufacturing</em>, not just “it works” (<a href="https://www.dfg.de/resource/blob/286192/trl-horizon-2020.pdf" rel="noopener" target="_blank">European Commission, 2014</a>). That’s a much higher bar than many people apply, and it’s the right one.</p>
 <h2 id="the-scale-translated-for-process-technology">The scale, translated for process technology</h2>
 <p class="lead-in">The official definitions were written for spacecraft. Here’s what each level looks like when the thing being scaled is a process, and what a sceptical reviewer should ask to see.</p>
 <div aria-label="Table" class="tw" role="region" tabindex="0"><table class="wide keep">
@@ -123,7 +124,7 @@
 </table></div>
 <p>Two things stand out. First, the jump from 4 to 6 is mostly about <em>integration and duration</em>, not about the chemistry: closed loops, real feed, long runs. Second, levels 8 and 9 are about the plant and the market, not the technology. A brilliant process in a plant that can’t hit its cost target is not TRL 9 by the European definition.</p>
 <h2 id="one-number-isnt-enough-the-readiness-family">One number isn’t enough: the readiness family</h2>
-<p class="lead-in">TRL answers one question: does the technology work? Scale-ups also fail because nobody can make the thing repeatably, nobody will buy or finance it, or the pieces don’t fit together. Several other scales have grown up to cover those gaps.</p>
+<p class="lead-in">TRL answers one question: does the technology work? Scale-ups also fail because nobody can make the thing repeatably, or nobody will buy or finance it. Two more scales cover those gaps, and together the three are all most projects need.</p>
 <div aria-label="Table" class="tw" role="region" tabindex="0"><table class="wide keep">
 
 <thead>
@@ -153,24 +154,11 @@
 <td>1–6</td>
 <td>Australian Renewable Energy Agency, 2014 (<a href="https://en.wikipedia.org/wiki/Commercial_readiness_index" rel="noopener" target="_blank">overview</a>)</td>
 </tr>
-<tr class="even">
-<td>Adoption readiness (ARL)</td>
-<td>What non-technical risks stand in the way: value, market acceptance, resources, licence to operate?</td>
-<td>1–9, from 17 risk dimensions</td>
-<td>US Department of Energy (<a href="https://www.energy.gov/technologycommercialization/adoption-readiness-levels-arl-framework" rel="noopener" target="_blank">framework</a>)</td>
-</tr>
-<tr class="odd">
-<td>Integration readiness (IRL)</td>
-<td>Will the components work together as a system?</td>
-<td>1–9</td>
-<td>Sauser and colleagues, Stevens Institute, 2006 (<a href="https://ndia.dtic.mil/wp-content/uploads/2006/systems/Thursday/sauser.pdf" rel="noopener" target="_blank">paper</a>)</td>
-</tr>
 </tbody>
 </table></div>
-<p>A few of these deserve a closer look.</p>
-<p><strong>Manufacturing readiness</strong> is the scale process people most often skip and most need. MRL 8 is defined as “pilot line capability demonstrated; ready to begin low rate initial production”, and MRL 10 means full-rate production with lean practices in place. A technology can be at TRL 7 and MRL 4 at the same time: it works beautifully, and nobody yet knows how to make it at a sensible cost.</p>
-<p><strong>Commercial readiness</strong> runs from 1, a “hypothetical commercial proposition”, to 6, a “bankable asset class”. Its value is that it names the thing lenders actually care about. A solar farm is CRI 6: banks have seen thousands and know how to price the risk. Your first-of-a-kind plant is CRI 2 at best, however mature the technology is.</p>
-<p><strong>Adoption readiness</strong> is the newest and the most useful for a board conversation. It groups 17 risks into four areas: value proposition, market acceptance, resource maturity and licence to operate. That last one covers permits, community acceptance and safety, which have killed more projects than any reactor.</p>
+<p><strong>Manufacturing readiness</strong> is the scale process people most often skip and most need. MRL 8 is defined as “pilot line capability demonstrated; ready to begin low rate initial production”, and MRL 10 means full-rate production. A technology can be at TRL 7 and MRL 4 at the same time. It works beautifully, and nobody yet knows how to make it at a sensible cost.</p>
+<p><strong>Commercial readiness</strong> runs from 1, a “hypothetical commercial proposition”, to 6, a “bankable asset class”. It names the thing lenders actually care about. A solar farm is CRI 6: banks have seen thousands and know how to price the risk. Your first-of-a-kind plant is CRI 2 at best, however mature the technology is.</p>
+<p>Two newer scales are worth knowing for board conversations. <strong>Adoption readiness</strong>, from the US Department of Energy, groups 17 non-technical risks into four areas, including licence to operate: permits, community acceptance and safety (<a href="https://www.energy.gov/technologycommercialization/adoption-readiness-levels-arl-framework" rel="noopener" target="_blank">framework</a>). <strong>Integration readiness</strong> asks whether the components will work together as a system (<a href="https://ndia.dtic.mil/wp-content/uploads/2006/systems/Thursday/sauser.pdf" rel="noopener" target="_blank">Sauser et al., 2006</a>).</p>
 <p>The rule for using the family is simple. <strong>A technology is as ready as its least-ready dimension.</strong> Take the minimum, not the average. A TRL 7, MRL 3, CRI 1 technology is a CRI 1 business.</p>
 <h2 id="four-ways-the-scale-gets-abused">Four ways the scale gets abused</h2>
 <p>In a study of TRL use at seven organisations, including NASA, BP, John Deere and Google, Alison Olechowski and colleagues found 15 recurring challenges (<a href="https://dspace.mit.edu/bitstream/handle/1721.1/109222/Technology%20readiness%20levels.pdf?sequence=1" rel="noopener" target="_blank">Olechowski et al., 2020</a>). They fall into three groups: system complexity, planning and review, and the validity of the assessment itself. In scale-up, four abuses do most of the damage.</p>
@@ -184,7 +172,7 @@
 <p><strong>A readiness scale is a communication tool, not a measuring instrument.</strong> Nobody can measure TRL to one decimal place. Its real value is the argument it forces: “show me the evidence for level 6” is a far better question than “how’s it going?”. If the scale isn’t producing that argument, it isn’t doing its job.</p>
 <a class="boxall" href="/read/boxes/#what-nobody-tells-you" title="See every what nobody tells you in the book">All in the book</a></div><h2 id="from-labels-to-gates">From labels to gates</h2>
 <p>A readiness level describes where you are. A gate decides whether to spend the money to go further. The second is the one that matters.</p>
-<p>The idea of linking the two is old and well tested. In 1999 the US General Accounting Office (now the Government Accountability Office) studied why weapons programmes overran, and recommended that key technologies reach a maturity “analogous to TRL 7” before the government committed to full product development. It described that as the launch point used by leading commercial firms (<a href="https://www.gao.gov/products/nsiad-99-162" rel="noopener" target="_blank">GAO, 1999</a>). Around the same time, Robert Cooper’s Stage-Gate model was spreading through industry: development broken into stages, with a go or kill decision at each gate, made against criteria agreed in advance (<a href="https://experts.mcmaster.ca/display/publication313108" rel="noopener" target="_blank">Cooper, 1990</a>).</p>
+<p>The idea of linking the two is old and well tested. In 1999 the US General Accounting Office (now the Government Accountability Office) studied why weapons programmes overran. It recommended that key technologies reach a maturity “analogous to TRL 7” before the government committed to full product development. It described that as the launch point used by leading commercial firms (<a href="https://www.gao.gov/products/nsiad-99-162" rel="noopener" target="_blank">GAO, 1999</a>). Around the same time, Robert Cooper’s Stage-Gate model was spreading through industry. It breaks development into stages, with a go or kill decision at each gate, made against criteria agreed in advance (<a href="https://experts.mcmaster.ca/display/publication313108" rel="noopener" target="_blank">Cooper, 1990</a>).</p>
 <p class="lead-in">Put the two together and you get the approach this book uses throughout. Each gate asks for evidence on every readiness dimension, and each one unlocks a specific, limited amount of money. For a process technology there are five of them, Gates A to E. Together they’re Tesh’s Five Gates, and <a class="xr" href="/read/toolkit/#tool-2">Tool 2</a> in the <a class="xr" href="/read/toolkit/">Toolkit</a> turns them into checklists.</p>
 <div aria-label="Table" class="tw" role="region" tabindex="0"><table class="wide keep">
 
@@ -240,7 +228,8 @@
 <div class="sec-counter" id="counterpoints"><h2 id="counterpoint-isnt-this-all-box-ticking"><span class="tab tab-counterpoint"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1.5 4h9M8.5 2l2 2-2 2M10.5 8.5h-9M3.5 6.5l-2 2 2 2"></path></svg><span class="tl">Counterpoint</span></span><span class="q">Isn’t this all box-ticking?</span></h2>
 <p>It can be. Olechowski’s interviewees reported assessments that were subjective, definitions that were vague and waivers that let projects skip gates anyway. Software companies ship billion-dollar products without a TRL in sight, and some excellent hardware teams find the scales more paperwork than help.</p>
 <p>The defence is about the cost of being wrong. Software can fix a bad release next week. A process plant built on an immature step can lose years and hundreds of millions, as Chapter <a class="xr" href="/read/01-why-good-science-dies/">1</a> showed. Where commitments are large and hard to reverse, a shared, evidence-based view of readiness is cheap insurance. The fix for box-ticking isn’t to drop the scales. It’s to insist that every level comes with its evidence, its conditions and the name of someone outside the team who checked it.</p>
-<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
+
+<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><p class="inshort"><strong>In short:</strong> score readiness on more than one scale, believe the lowest score, and let a gate with written evidence release the money.</p><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
 <ul class="rows">
 <li><span class="k">Speeds up</span><span class="v">Assembling readiness evidence. Language models can draft an assessment, check each claim against the definitions and flag levels that lack a test report behind them. Across a portfolio, they can make assessments more consistent.</span></li>
 <li><span class="k">Misleads</span><span class="v">A language model will happily assign a TRL to a pitch deck. It produces a confident label from claims, not evidence, which is exactly the rounding-up problem done faster. Treat any AI-assigned level as a draft for a human to challenge.</span></li>
@@ -295,6 +284,6 @@
 <div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
 <script>(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>
-<script src="/assets/js/read.js?v=1" defer></script>
+<script src="/assets/js/read.js?v=2" defer></script>
 </body>
 </html>

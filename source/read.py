@@ -15,7 +15,7 @@ spec = importlib.util.spec_from_file_location('bookbuild', os.path.join(MS, 'bui
 bb = importlib.util.module_from_spec(spec)
 _cwd = os.getcwd(); os.chdir(MS); spec.loader.exec_module(bb)
 
-V = '1'  # bump to bust caches of read.css / read.js
+V = '2'  # bump to bust caches of read.css / read.js
 PARTS = bb.PARTS
 ROMAN = {k: v[0] for k, v in PARTS.items()}
 

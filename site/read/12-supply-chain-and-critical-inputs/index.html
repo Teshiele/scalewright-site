@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=5">
 <link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/read.css?v=1">
+<link rel="stylesheet" href="/assets/css/read.css?v=2">
 <script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>
 </head>
 <body class="reading">
@@ -44,6 +44,7 @@
 <article class="bk" id="bk">
 <h1 class="chtitle" data-run="Supply chain and critical inputs" id="chapter-12.-supply-chain-and-critical-inputs"><span class="optag"><span class="tn">12</span><span class="ast">**</span> Part III · From pilot to first of a kind</span><span class="chname">Supply chain and <span class="hot">critical inputs</span></span></h1>
 <p class="hook">In the lab, raw materials come from a catalogue. At scale, they come from other people’s plants, which have their own bad days.</p><p class="chmeta"><span>7 min read</span><span>Feeds <a class="chip" href="/read/gates/#gate-c">Gate C</a></span><span>Case <a href="/read/case-appendix/#case-7">Marl CDT fire</a></span></p>
+<p class="oneidea"><strong>This chapter has one idea:</strong> a plant is only as reliable as its suppliers, so map the inputs and their risks before you depend on them.</p>
 <p>A plant that can’t get its inputs doesn’t pay for itself, however well it runs. This chapter covers what breaks between the supplier’s gate and yours: single sources, quiet changes to materials, hazardous logistics and the waste you’ll have to pay someone to take. It’s the part of scale-up most often left to “later”, and later usually arrives as a phone call from a supplier.</p>
 <blockquote class="fieldnote" id="field-notes"><p class="fnhead"><span class="tab tab-field"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 10.2 2.6 7.6 8.2 2l2 2-5.6 5.6z"></path><path d="M7 3.2l2 2"></path></svg><span class="tl">Field note</span></span><span class="comp">composite</span></p>
 <p>For two years the pilot used a speciality solvent from a single catalogue supplier. Before the FOAK, procurement found a cheaper bulk source with the same specification. The first commercial batches foamed badly in the reactor. The new solvent met every line of the spec; it also contained a trace stabiliser that the catalogue grade didn’t. The specification had been written from the supplier’s data sheet, not from the process’s needs.</p>
@@ -110,7 +111,7 @@
 <li><strong>Pilot or plant trial:</strong> a controlled batch with extra testing.</li>
 <li><strong>Approval and monitoring:</strong> a certificate of analysis with every delivery, periodic checks and a change-notification agreement.</li>
 </ol>
-<p>Chapter <a class="xr" href="/read/19-quality-and-customer-qualification/">19</a> covers the mirror image: your customers qualifying you. Expect them to ask whether you do this for your own suppliers.</p>
+<p>Your own customers will qualify you in turn. Expect them to ask whether you do this for your own suppliers.</p>
 <h2 id="hazardous-logistics">Hazardous logistics</h2>
 <p>Many deep-tech processes use or make materials that are hazardous to ship: flammable solvents, reactive intermediates, compressed or toxic gases, lithium batteries. Transport of dangerous goods is governed internationally by the United Nations Model Regulations, and in practice by the road, rail, sea and air rules built on them. Classification decides packaging, labelling, routes, permitted quantities and who may handle the goods.</p>
 <p>The scale-up trap is that quantities that were trivial in the lab trigger different rules at plant scale. Storage limits, permits and site separation distances all depend on inventory. Kletz’s rule from Chapter <a class="xr" href="/read/08-process-safety-is-a-product-feature/">8</a> applies to logistics too: the cheapest way to manage a hazardous material is to need less of it on site.</p>
@@ -123,7 +124,8 @@
 <div class="sec-counter" id="counterpoints"><h2 id="counterpoint-lean-supply-is-efficient"><span class="tab tab-counterpoint"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1.5 4h9M8.5 2l2 2-2 2M10.5 8.5h-9M3.5 6.5l-2 2 2 2"></path></svg><span class="tl">Counterpoint</span></span><span class="q">Lean supply is efficient</span></h2>
 <p>For decades, supply-chain thinking prized lean inventories, few suppliers and the lowest cost. Holding stock and paying for second suppliers looks like waste, and for a cash-poor start-up it can be.</p>
 <p>The disruptions of the 2020s weakened that case, but the honest answer is that resilience has a price and you should choose it deliberately. A sensible rule for a FOAK is to be lean where the market has many suppliers and the process doesn’t care, and resilient where there’s one source, a sensitive process or a long qualification. The bill-of-materials map tells you which is which.</p>
-<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
+
+<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><p class="inshort"><strong>In short:</strong> map the chain, qualify a second source for anything critical, and agree change notices before you need them.</p><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
 <ul class="rows">
 <li><span class="k">Speeds up</span><span class="v">Mapping and monitoring. AI tools can map supplier networks from public data, flag news about disruptions at supplier sites and screen alternative materials.</span></li>
 <li><span class="k">Misleads</span><span class="v">Maps built from public data miss private, tier-two relationships, which is exactly where hidden single sources live. And a model that screens substitutes on paper doesn’t replace a plant trial.</span></li>
@@ -175,6 +177,6 @@
 <div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
 <script>(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>
-<script src="/assets/js/read.js?v=1" defer></script>
+<script src="/assets/js/read.js?v=2" defer></script>
 </body>
 </html>

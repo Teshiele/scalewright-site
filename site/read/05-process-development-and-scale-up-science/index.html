@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=5">
 <link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/read.css?v=1">
+<link rel="stylesheet" href="/assets/css/read.css?v=2">
 <script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>
 </head>
 <body class="reading">
@@ -44,6 +44,7 @@
 <article class="bk" id="bk">
 <h1 class="chtitle" data-run="Process development and scale-up science" id="chapter-5.-process-development-and-scale-up-science"><span class="optag"><span class="tn">05</span><span class="ast">**</span> Part II · From bench to pilot</span><span class="chname long">Process development and <span class="hot">scale-up science</span></span></h1>
 <p class="hook">Chemistry doesn’t know how big your reactor is. Physics does.</p><p class="chmeta"><span>9 min read</span><span>Feeds <a class="chip" href="/read/gates/#gate-a">Gate A</a> <a class="chip" href="/read/gates/#gate-b">Gate B</a></span><span>Case <a href="/read/case-appendix/#case-2">Ritonavir Form II</a></span></p>
+<p class="oneidea"><strong>This chapter has one idea:</strong> the chemistry stays the same at scale, but heat, mixing, time and solids don’t, and you can predict most of those changes from the bench.</p>
 <p>The reaction that worked in a round-bottomed flask will do exactly the same chemistry in a 20-cubic-metre vessel. What changes is everything around it: how fast heat gets out, how quickly the ingredients meet, how long each step takes, and what happens to solids along the way. This chapter covers the handful of physical effects that cause most of the breakages between grams and tonnes, and the habits that let you see them coming from the lab bench.</p>
 <blockquote class="fieldnote" id="field-notes"><p class="fnhead"><span class="tab tab-field"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M2 10.2 2.6 7.6 8.2 2l2 2-5.6 5.6z"></path><path d="M7 3.2l2 2"></path></svg><span class="tl">Field note</span></span><span class="comp">composite</span></p>
 <p>In the lab, a reagent was added over ten minutes while an ice bath held the temperature steady. At plant scale, the cooling jacket could only remove the heat if the same addition took three hours. Nobody thought this mattered, because the chemistry was identical. But the product now sat for three hours alongside a reagent it slowly reacted with, and a by-product that had been invisible at ten minutes appeared at 2%, outside the customer’s specification. The chemistry hadn’t changed. The clock had.</p>
@@ -184,7 +185,8 @@
 <div class="sec-counter" id="counterpoints"><h2 id="counterpoint-isnt-this-old-school"><span class="tab tab-counterpoint"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><path d="M1.5 4h9M8.5 2l2 2-2 2M10.5 8.5h-9M3.5 6.5l-2 2 2 2"></path></svg><span class="tl">Counterpoint</span></span><span class="q">Isn’t this old-school?</span></h2>
 <p>A fair objection: computational fluid dynamics can now simulate mixing and heat transfer in a full-scale vessel, and continuous flow reactors sidestep the square-cube law altogether. Why bother with rules of thumb from the last century?</p>
 <p>Because the new tools change how you answer the questions, not which questions you ask. Simulation is excellent, but only once it has been validated against measurements, and it’s only as good as the physics and the kinetics you feed it. Flow chemistry does solve heat removal, and then introduces its own scale-up problems: solids blocking narrow channels, pressure drop, and the choice between making channels bigger (which brings the square-cube law back) or running many in parallel (which multiplies the control and maintenance burden). The regime-analysis habit, asking which time is slowest at full scale, applies to all of them.</p>
-<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
+
+<a class="boxall" href="/read/boxes/#counterpoints" title="See every counterpoint in the book">All in the book</a></div><p class="inshort"><strong>In short:</strong> compare how fast things happen, respect solids, and design lab work that copies the plant’s limits, not the flask’s comforts.</p><div class="sec-ailens" id="ai-lens"><h2 id="ai-lens"><span class="tab tab-ai"><svg class="ic" fill="none" height="8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" viewbox="0 0 12 12" width="8"><rect height="6" rx="1" width="6" x="3" y="3"></rect><path d="M5 1v2M7 1v2M5 9v2M7 9v2M1 5h2M1 7h2M9 5h2M9 7h2"></path></svg><span class="tl">AI lens</span></span></h2>
 <ul class="rows">
 <li><span class="k">Speeds up</span><span class="v">Surrogate models that stand in for slow simulations, and hybrid models that combine physical equations with machine learning to fit kinetics and heat-transfer behaviour from fewer experiments. These can explore many more operating conditions than a team could test.</span></li>
 <li><span class="k">Misleads</span><span class="v">A model trained at one scale knows nothing about the next. Machine learning interpolates well and extrapolates badly, and scale-up is, by definition, extrapolation. Physics-based or hybrid models are safer here than purely data-driven ones.</span></li>
@@ -235,6 +237,6 @@
 <div class="base"><span>&copy; 2026 Teshiele Devprasad</span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
 <script>(function(){var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})})();</script>
-<script src="/assets/js/read.js?v=1" defer></script>
+<script src="/assets/js/read.js?v=2" defer></script>
 </body>
 </html>

@@ -282,3 +282,7 @@ mark.hl{background:var(--sel);color:inherit}
 .bk .bgroup h2{margin:0 0 .6em}
 .bgroup.flash,.rolepanel.flash{animation:none}
 .colophon{font:400 15px/1.5 SS4,serif;color:var(--tx2);margin-top:3em}.colophon p{margin:0 0 .8em}
+
+/* readability pass: one-idea and in-short lines */
+.prose p.oneidea,p.oneidea{font-size:1.06em;margin:.2em 0 1.4em}
+p.inshort{border-top:2px solid var(--ac);padding-top:.7em;margin:2em 0 1.4em}
