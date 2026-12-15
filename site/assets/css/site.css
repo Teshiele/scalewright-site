@@ -783,3 +783,10 @@ html.mo .ftw.pre{visibility:hidden}
 .nx h2{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
 @media (max-width:900px){.nx-in{grid-template-columns:1fr;gap:18px}}
 .ft .g{grid-template-columns:1.6fr 1fr 1fr .7fr}@media (max-width:760px){.ft .g{grid-template-columns:1fr 1fr}}
+/* assistant entry points (shown only when the AI is switched on) */
+.h5-roles{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px}
+.h5-roles a{font-size:13px;padding:5px 11px;border:1px solid rgba(46,233,255,.35);border-radius:999px;color:#E8EEF0!important;text-decoration:none}
+.h5-roles a:hover{border-color:#2EE9FF;box-shadow:0 0 12px rgba(46,233,255,.25)}
+.askit{margin:28px 0 8px}
+.match-cta .btn+.btn{margin-top:8px}
+@media (max-width:900px){.h5g.h5ask{grid-template-areas:"l" "b" "r"}}

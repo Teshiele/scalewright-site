@@ -352,6 +352,8 @@ def reader(path, title, desc, cur, crumb, body, prevnext=True, extra_cls='', ld=
             s = BYKEY[k]; lab = f"Chapter {s['num']}" if s['num'] else s['title'] if k != 'preface' else 'Preface'
             return f'<a class="pn-{dirn}" href="{url(k)}" rel="{dirn}"><span class="pl">{"Previous" if dirn == "prev" else "Next"}</span><span class="pt">{esc(s["title"]) if s["num"] else esc(lab)}</span>{f"<span class=pc>{lab}</span>" if s["num"] else ""}</a>'
         pn = f'<nav class="pn" aria-label="Chapters">{card(prv, "prev")}{card(nxt, "next")}</nav>'
+    if getattr(gen, 'ASK', False) and (cur in ORDER or cur == 'gates'):
+        pn = f'<p class="askit"><a class="btn ghost" href="/ask/?page={path}">Ask about this {"chapter" if cur in ORDER else "page"}</a></p>' + pn
     page_body = f'''<div class="rd{(' ' + extra_cls) if extra_cls else ''}" data-key="{cur}" data-bk="{BK}" data-idx="{RP}search.json">
 <div class="rbar"><div class="rbar-in">
 <button class="rb rb-toc" type="button" aria-controls="rtoc" aria-expanded="false">{ICON_TOC}<span>Contents</span></button>

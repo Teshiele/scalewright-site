@@ -260,7 +260,7 @@ for c in CASES:
 {numbers}
 <div class="card"><h2 class="side-h">In the book</h2><ul class="side-l">{chaps}</ul>{f'<h2 class="side-h">Tools</h2><ul class="side-l">{tools}</ul>' if tools else ''}
 <h2 class="side-h">Most useful to</h2><p class="small mb0">{esc(roles)}.</p></div>
-<div class="card match-cta"><h2 class="side-h">Working on something similar?</h2><p class="small">Describe your project and see which cases are closest to it.</p><a class="btn sm" href="/cases/match/">Match my project</a></div>
+<div class="card match-cta"><h2 class="side-h">Working on something similar?</h2><p class="small">Describe your project and see which cases are closest to it.</p><a class="btn sm" href="/cases/match/">Match my project</a>{f'<a class="btn sm ghost" href="/ask/?case={c["slug"]}">Ask about this case</a>' if gen.ASK else ''}</div>
 </aside></div></section>
 <section class="tight"><div class="wrap"><p class="kick">Similar cases</p>{grid(sim)}</div></section>
 <section class="alt tight"><div class="wrap cs-src"><h2>Sources</h2><ol class="srcs">{srcs}</ol>

@@ -30,6 +30,10 @@ BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Free tools'),('/about/','About')]
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
+# The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
+try: ASK = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
+except Exception: ASK = False
+if ASK: NAV.insert(0,('/ask/','Ask'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
@@ -86,7 +90,11 @@ def ftw(t,cls=''):
 
 def nextstep(path):
     """One clear next step at the end of most pages, so every page leads somewhere."""
-    if path in ('/','/cases/match/','/404.html') or path.startswith('/read/'): return ''
+    if path in ('/','/cases/match/','/404.html','/ask/') or path.startswith('/read/'): return ''
+    if ASK:
+        return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Ask about your scale-up.<br><em>Get an answer with sources.</em></h2></div>'
+                '<div><p class="mute">Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from. Free, no sign-up, nothing stored.</p>'
+                '<div class="ctas"><a class="btn" href="/ask/">Ask about your scale-up</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div></section>\n')
     return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Describe your project.<br><em>See who&rsquo;s been here before.</em></h2></div>'
             '<div><p class="mute">Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.</p>'
             '<div class="ctas"><a class="btn" href="/cases/match/">Find cases like mine</a><a class="btn ghost" href="/scorecard/">Score your project</a></div></div></div></section>\n')
@@ -111,7 +119,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=20">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=21">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -126,7 +134,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <footer class="ft"><div class="wrap">
 <div class="g">
 <div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Start</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
@@ -547,8 +555,7 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 ''',cur='/about/')
 
 # ================= PRIVACY =================
-try: _MATCHER = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
-except Exception: _MATCHER = False
+_MATCHER = ASK
 page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
