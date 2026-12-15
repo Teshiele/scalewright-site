@@ -1,0 +1,119 @@
+{
+ "slug": "vc-summer",
+ "title": "V.C. Summer: two reactors abandoned after billions spent",
+ "org": "SCANA and Santee Cooper; Westinghouse",
+ "tech": "AP1000 pressurised water reactors",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2008–2017",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "ramp-up",
+  "partner",
+  "misrepresentation"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "team"
+ ],
+ "summary": "Two AP1000 reactors were being built at the V.C. Summer site in South Carolina, alongside the Vogtle units in Georgia. The project ran years late and far over budget. When Westinghouse, the main contractor, filed for bankruptcy in 2017, the owners stopped construction after about $9 billion had been spent. Investigations later found that warnings about the schedule had not been shared openly, and SCANA’s former chief executive pleaded guilty to fraud charges.",
+ "timeline": [
+  [
+   "2008",
+   "SCANA and Santee Cooper sign the construction contract for two AP1000 units."
+  ],
+  [
+   "2013",
+   "Nuclear construction begins."
+  ],
+  [
+   "2015–2016",
+   "Delays and cost increases mount; an outside review raises concerns about the schedule."
+  ],
+  [
+   "March 2017",
+   "Westinghouse files for bankruptcy."
+  ],
+  [
+   "July 2017",
+   "The owners stop construction."
+  ]
+ ],
+ "lessons": [
+  "Bad news hidden from boards and regulators makes a hard project fatal.",
+  "An independent review is only useful if its findings are shared.",
+  "Building the same first-of-a-kind design at two sites at once doubles the learning cost, not just the learning."
+ ],
+ "questions": [
+  "Who outside the project team sees the honest schedule?",
+  "What did our last independent review say, and who has read it?",
+  "At what cost or delay do we stop, and who decided that number?"
+ ],
+ "lesson": "Bad news hidden from the board makes a hard project fatal.",
+ "chapters": [
+  10,
+  23,
+  16
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "nuclear",
+  "AP1000",
+  "Westinghouse",
+  "SCANA",
+  "South Carolina",
+  "abandoned",
+  "cost overrun",
+  "governance",
+  "fraud",
+  "first of a kind"
+ ],
+ "sources": [
+  {
+   "title": "Two South Carolina nuclear reactors cancelled; two Georgia reactors remain under construction",
+   "publisher": "US Energy Information Administration",
+   "date": "2017",
+   "url": "https://www.eia.gov/todayinenergy/detail.php?id=32472"
+  },
+  {
+   "title": "SCANA, Santee Cooper halt V.C. Summer nuclear plant construction",
+   "publisher": "American Nuclear Society",
+   "date": "2017",
+   "url": "https://www.ans.org/news/article-1973/scana-santee-cooper-halt-v-c-summer-nuclear-plant-construction"
+  },
+  {
+   "title": "SCANA to cease construction of two reactors in South Carolina",
+   "publisher": "Bloomberg",
+   "date": "2017-07-31",
+   "url": "https://www.bloomberg.com/news/articles/2017-07-31/scana-to-cease-construction-of-two-reactors-in-south-carolina"
+  },
+  {
+   "title": "Nukegate scandal",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Nukegate_scandal"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The project kept going through its first-plant gate without honest reporting of schedule risk.",
+ "metrics": {
+  "cost_final_usd_m": 9000,
+  "nameplate": "not-built",
+  "approx": [
+   "cost_final_usd_m"
+  ],
+  "note": "Spent when construction stopped in 2017."
+ }
+}

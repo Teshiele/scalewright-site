@@ -1,0 +1,94 @@
+{
+ "slug": "baxter-heparin",
+ "title": "Baxter heparin: a contaminant the tests could not see",
+ "org": "Baxter Healthcare and its API supplier",
+ "tech": "Heparin, a blood thinner made from pig intestines through a long supply chain",
+ "sector": "pharma",
+ "country": "United States and China",
+ "years": "2007–2008",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "feedstock",
+  "partner"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "customers",
+  "safety"
+ ],
+ "summary": "From late 2007, dialysis patients in the US suffered severe allergic-type reactions after receiving heparin, most of it made by Baxter. The cause was oversulfated chondroitin sulfate, a cheap synthetic adulterant added upstream in China, probably for profit after a pig disease pushed up heparin prices. It was so similar to heparin that standard tests missed it. Baxter and other companies recalled products, several patients died, and testing standards were changed. Baxter had received the ingredient from the Chinese plant since 2004 but first audited it in 2007.",
+ "timeline": [
+  [
+   "2004",
+   "Baxter starts buying heparin API from a plant in Changzhou, China."
+  ],
+  [
+   "2007",
+   "Raw heparin prices more than double after a pig disease outbreak."
+  ],
+  [
+   "Late 2007–early 2008",
+   "Adverse reactions in dialysis patients; recalls by Baxter and others."
+  ],
+  [
+   "2008 onward",
+   "Contaminant identified; testing standards updated."
+  ]
+ ],
+ "lessons": [
+  "Your quality is only as good as the least-watched step of your supply chain.",
+  "A price spike in a raw material is a warning sign for adulteration.",
+  "Tests check for what you expect; audits find what you do not."
+ ],
+ "questions": [
+  "Who makes our raw materials, and who makes theirs?",
+  "When did we last audit each critical supplier on site?",
+  "What would a cheaper look-alike of our input look like, and would our tests catch it?"
+ ],
+ "lesson": "Tests check for what you expect; audits find what you do not.",
+ "chapters": [
+  12,
+  19,
+  20
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "pharma",
+  "heparin",
+  "adulteration",
+  "supply chain",
+  "API",
+  "China",
+  "Baxter",
+  "drug quality",
+  "audit",
+  "FDA"
+ ],
+ "sources": [
+  {
+   "title": "Heparin: a wake-up call on risks to the U.S. drug supply",
+   "publisher": "Pew Charitable Trusts",
+   "date": "2012-05-16",
+   "url": "https://www.pew.org/en/research-and-analysis/issue-briefs/2012/05/16/heparin-a-wakeup-call-on-risks-to-the-us-drug-supply"
+  },
+  {
+   "title": "Report GAO-11-95 on FDA oversight of foreign drug establishments",
+   "publisher": "US Government Accountability Office",
+   "date": "2010",
+   "url": "https://www.gao.gov/assets/gao-11-95.pdf"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "At scale, a long supplier chain was trusted without enough checks."
+}

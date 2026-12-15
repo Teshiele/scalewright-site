@@ -1,0 +1,105 @@
+{
+ "slug": "theranos",
+ "title": "Theranos: a lab-on-a-chip that never worked as claimed",
+ "org": "Theranos",
+ "tech": "Finger-prick blood testing device (Edison)",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2003–2018",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "A",
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "leadership",
+  "quality"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "scientist"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "Theranos claimed it could run hundreds of blood tests from a finger-prick sample on its own device. It raised hundreds of millions of dollars and launched testing in Walgreens stores, but the device did not work as claimed, and many tests were quietly run on modified commercial analysers. After press investigations and regulatory sanctions, the company closed in 2018. Its founder Elizabeth Holmes was convicted of fraud in January 2022.",
+ "timeline": [
+  [
+   "2003",
+   "Founded to develop finger-prick blood testing."
+  ],
+  [
+   "2013",
+   "Launches testing with Walgreens."
+  ],
+  [
+   "2015",
+   "Wall Street Journal reports that its technology does not work as claimed."
+  ],
+  [
+   "2016–2018",
+   "Regulators sanction its laboratory; the company voids test results and dissolves in 2018."
+  ],
+  [
+   "January 2022",
+   "Holmes is found guilty on four fraud counts."
+  ]
+ ],
+ "lessons": [
+  "Diligence must see the technology work, independently, on real samples.",
+  "A board without technical members cannot test technical claims.",
+  "Secrecy is not the same as protecting IP; it can hide a product that does not exist."
+ ],
+ "questions": [
+  "Has anyone outside the company verified our core claim on real samples?",
+  "Who on our board can test a technical claim?",
+  "What do we refuse to show investors, and why?"
+ ],
+ "lesson": "Diligence must see the technology work, independently, on real samples.",
+ "chapters": [
+  16,
+  23,
+  20
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "medical diagnostics",
+  "blood testing",
+  "Theranos",
+  "fraud",
+  "diligence",
+  "board governance",
+  "Walgreens",
+  "regulation",
+  "laboratory"
+ ],
+ "sources": [
+  {
+   "title": "Former Theranos CEO Holmes guilty of fraud and conspiracy",
+   "publisher": "PBS NewsHour",
+   "date": "2022-01-03",
+   "url": "https://www.pbs.org/newshour/nation/former-theranos-ceo-holmes-guilty-of-fraud-and-conspiracy"
+  },
+  {
+   "title": "Theranos founder Elizabeth Holmes convicted of fraud",
+   "publisher": "The Scientist",
+   "date": "2022-01",
+   "url": "https://www.the-scientist.com/news-opinion/theranos-founder-elizabeth-holmes-convicted-of-fraud-69577"
+  },
+  {
+   "title": "Theranos",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Theranos"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The technology never cleared the earliest gates, but the company went to market as if it had."
+}

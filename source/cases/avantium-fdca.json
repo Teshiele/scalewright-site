@@ -1,0 +1,104 @@
+{
+ "slug": "avantium-fdca",
+ "title": "Avantium: a first FDCA plant held up by welds",
+ "org": "Avantium",
+ "tech": "Plant-based FDCA, the building block of the polyester PEF",
+ "sector": "chemicals",
+ "country": "Netherlands",
+ "years": "2022–2026",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "quality"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "Avantium developed a catalytic route from plant sugars to FDCA, used to make PEF, a plastic with better barrier properties than PET for bottles and packaging. It took the investment decision for a first commercial plant of about 5,000 tonnes a year in Delfzijl in 2022 and signed offtake agreements with brand owners. Start-up slipped more than once; during commissioning, problems with titanium welds in piping were found that needed remediation, and in early 2026 Avantium expected to complete start-up by mid-2026.",
+ "timeline": [
+  [
+   "2022",
+   "Final investment decision for the FDCA flagship plant in Delfzijl."
+  ],
+  [
+   "2023–2025",
+   "Construction; start-up dates move later."
+  ],
+  [
+   "Late 2025–early 2026",
+   "Commissioning finds faulty titanium welds; remediation adds about €7 million."
+  ],
+  [
+   "Mid-2026",
+   "Expected completion of start-up, with sales under existing offtakes to follow."
+  ]
+ ],
+ "lessons": [
+  "Construction quality on special materials is a scale-up risk in its own right.",
+  "Offtake agreements give time to fix problems, but not unlimited time.",
+  "Plan commissioning time and money for problems you have not found yet."
+ ],
+ "questions": [
+  "How will we inspect special-material fabrication before commissioning?",
+  "How much commissioning contingency do we have, in time and money?",
+  "What do our offtake contracts say if we start late?"
+ ],
+ "lesson": "Construction quality on special materials is a scale-up risk in its own right.",
+ "chapters": [
+  10,
+  8,
+  19
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "FDCA",
+  "PEF",
+  "bioplastics",
+  "polyester",
+  "Avantium",
+  "Delfzijl",
+  "Netherlands",
+  "commissioning",
+  "titanium welds",
+  "bio-based chemicals"
+ ],
+ "sources": [
+  {
+   "title": "Update on the start-up of Avantium’s FDCA flagship plant",
+   "publisher": "Bioplastics Magazine",
+   "date": "2026-01-23",
+   "url": "https://www.bioplasticsmagazine.com/en/news/meldungen/20260123-Update-on-the-start-up-of-Avantium-s-FDCA-Flagship-Plant.php"
+  },
+  {
+   "title": "Avantium reveals start-up and sales plans for FDCA flagship plant",
+   "publisher": "Packaging Europe",
+   "date": "",
+   "url": "https://www.packagingeurope.com/avantium-reveals-start-up-and-sales-plans-for-fdca-flagship-plant/"
+  },
+  {
+   "title": "Avantium pushes back startup of Delfzijl plant",
+   "publisher": "Biofuels Digest",
+   "date": "",
+   "url": "https://biofuelsdigest.com/avantium-pushes-back-startup-of-delfzijl-plant/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant is in commissioning; construction quality set the pace.",
+ "metrics": {
+  "nameplate": "not-built",
+  "note": "Titanium weld remediation added about €7 million of capital spending."
+ }
+}

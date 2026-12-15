@@ -1,0 +1,103 @@
+{
+ "slug": "intuitive-da-vinci",
+ "title": "Intuitive Surgical: a research robot turned into a surgical system",
+ "org": "Intuitive Surgical",
+ "tech": "Robot-assisted minimally invasive surgery (da Vinci)",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "1995–2003",
+ "stage": "plant-two",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "policy"
+ ],
+ "roles": [
+  "cto-founder",
+  "investor",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "ip",
+  "customers"
+ ],
+ "summary": "Intuitive Surgical was founded in 1995 to commercialise telepresence surgery research from SRI International. It turned a research prototype into the da Vinci system, won FDA clearance for general laparoscopic surgery in July 2000, and trained surgeons to use it. A patent fight with its main rival, Computer Motion, ended when the two merged in 2003. Revenue from instruments and service on every procedure, on top of system sales, made the business durable.",
+ "timeline": [
+  [
+   "Late 1980s–1990s",
+   "SRI International develops a telepresence surgery system with government research funding."
+  ],
+  [
+   "1995",
+   "Intuitive Surgical is founded and licenses the SRI technology."
+  ],
+  [
+   "July 2000",
+   "FDA clears the da Vinci system for general laparoscopic surgery."
+  ],
+  [
+   "2003",
+   "Merges with rival Computer Motion, ending patent disputes."
+  ]
+ ],
+ "lessons": [
+  "License the research base, then invest in product engineering, regulation and training.",
+  "In medtech, training the users is part of the product.",
+  "Recurring revenue from each use can matter more than the system price."
+ ],
+ "questions": [
+  "Which research institute holds the foundation we could license?",
+  "What must users learn to get value from our product, and who teaches them?",
+  "Where does our recurring revenue come from?"
+ ],
+ "lesson": "In medtech, training the users is part of the product.",
+ "chapters": [
+  20,
+  17,
+  9
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "surgical robot",
+  "da Vinci",
+  "Intuitive Surgical",
+  "medical devices",
+  "FDA clearance",
+  "SRI International",
+  "telepresence",
+  "licensing",
+  "recurring revenue"
+ ],
+ "sources": [
+  {
+   "title": "Telerobotic surgery",
+   "publisher": "SRI International",
+   "date": "",
+   "url": "https://www.sri.com/hoi/telerobotic-surgery"
+  },
+  {
+   "title": "Milestones: first robotic telepresence surgery system, 1987–1995",
+   "publisher": "IEEE Engineering and Technology History Wiki",
+   "date": "",
+   "url": "https://ethw.org/Milestones:First_Robotic_Telepresence_Surgery_System,_1987-1995"
+  },
+  {
+   "title": "da Vinci Surgical System",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Da_Vinci_Surgical_System"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Regulatory clearance and surgeon training were the gate between prototype and market.",
+ "metrics": {
+  "nameplate": "reached",
+  "public_money": "yes",
+  "note": "Public money: government research funding of the original SRI work."
+ }
+}

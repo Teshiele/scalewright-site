@@ -1,0 +1,91 @@
+{
+ "slug": "emergent-baltimore",
+ "title": "Emergent Bayview: a fast-tracked vaccine transfer into a contract plant",
+ "org": "Emergent BioSolutions",
+ "tech": "Contract manufacturing of COVID-19 vaccine drug substance",
+ "sector": "pharma",
+ "country": "United States",
+ "years": "2020–2021",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "partner",
+  "ramp-up"
+ ],
+ "roles": [
+  "cto-founder",
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "In 2021 ingredients for two different COVID-19 vaccines were mixed up at a contract manufacturer in Baltimore, spoiling about 15 million potential doses of the Johnson & Johnson vaccine. FDA inspectors then found a range of sterility, training and cleanliness problems at the plant.",
+ "timeline": [
+  [
+   "2020",
+   "The Baltimore site is contracted to make drug substance for two COVID-19 vaccines under intense time pressure."
+  ],
+  [
+   "March 2021",
+   "A batch of J&J drug substance is found contaminated with material from the AstraZeneca vaccine."
+  ],
+  [
+   "April 2021",
+   "The FDA inspection report lists problems with cleaning, training and contamination controls; production pauses."
+  ]
+ ],
+ "lessons": [
+  "Outsourcing manufacturing does not outsource responsibility; put your own people on the floor.",
+  "A fast technology transfer into a multi-product site multiplies cross-contamination risk.",
+  "Audit rights and quality agreements matter most when everyone is in a hurry."
+ ],
+ "questions": [
+  "Who from our side is physically present at our contract manufacturer, and how often?",
+  "What does our quality agreement let us inspect and stop?",
+  "What else runs in the same plant as our product?"
+ ],
+ "lesson": "Outsourcing manufacturing does not outsource responsibility.",
+ "chapters": [
+  11,
+  19,
+  22
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "vaccine",
+  "CDMO",
+  "CMO",
+  "contract manufacturing",
+  "tech transfer",
+  "GMP",
+  "contamination",
+  "FDA",
+  "biologics"
+ ],
+ "sources": [
+  {
+   "title": "FDA finds a litany of problems at Emergent plant making J&J and AstraZeneca vaccines",
+   "publisher": "STAT",
+   "date": "2021-04-21",
+   "url": "https://www.statnews.com/pharmalot/2021/04/21/fda-emergent-covid19-jnj-astrazeneca-vaccine/"
+  },
+  {
+   "title": "Emergent blasted by FDA for quality control and cleanliness issues at troubled plant",
+   "publisher": "Fierce Pharma",
+   "date": "2021",
+   "url": "https://www.fiercepharma.com/manufacturing/emergent-blasted-by-fda-for-quality-control-and-cleanliness-issues-at-troubled"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "A transferred process went into routine production at a partner site before it was under control there."
+}

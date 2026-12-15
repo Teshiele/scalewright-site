@@ -1,0 +1,96 @@
+{
+ "slug": "spacex-falcon-9-landing",
+ "title": "SpaceX Falcon 9: learning to land a rocket by trying",
+ "org": "SpaceX",
+ "tech": "Reusable orbital rocket first stage",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2012–2017",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "scale-physics"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "investor"
+ ],
+ "topics": [
+  "ai-data"
+ ],
+ "summary": "SpaceX wanted to land and reuse the first stage of its Falcon 9 rocket to cut launch costs. It tested hovering and landing on small test vehicles, then tried landings at the end of real paid missions, crashing several boosters on the way. In December 2015 a Falcon 9 first stage landed upright back at Cape Canaveral after an orbital launch, and in 2017 a landed booster flew again. Reuse became routine in the years after.",
+ "timeline": [
+  [
+   "2012–2014",
+   "Tests hovering and landing with the Grasshopper and F9R test vehicles."
+  ],
+  [
+   "2015",
+   "Several landing attempts on a drone ship at the end of paid missions fail."
+  ],
+  [
+   "December 2015",
+   "First successful landing of an orbital-class booster, at Cape Canaveral."
+  ],
+  [
+   "March 2017",
+   "First re-flight of a landed Falcon 9 first stage."
+  ]
+ ],
+ "lessons": [
+  "Use every real run as an experiment for the next step.",
+  "Small test vehicles retire the physics before you risk the full-size asset.",
+  "Count failures as data only if you change something after each one."
+ ],
+ "questions": [
+  "Which of our existing runs or customer deliveries could double as an experiment?",
+  "What small, cheap test could retire the riskiest physics first?",
+  "What did we change after our last failure?"
+ ],
+ "lesson": "Use every real run as an experiment for the next step.",
+ "chapters": [
+  6,
+  7,
+  1
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "rocket",
+  "reusable",
+  "Falcon 9",
+  "SpaceX",
+  "space launch",
+  "landing",
+  "iterative testing",
+  "aerospace",
+  "cost reduction"
+ ],
+ "sources": [
+  {
+   "title": "SpaceX takes revolutionary step toward reusable rockets",
+   "publisher": "Smithsonian Magazine",
+   "date": "2015-12",
+   "url": "https://www.smithsonianmag.com/daily-planet/spacex-takes-revolutionary-step-toward-reusable-rockets-180957609/"
+  },
+  {
+   "title": "SpaceX successfully returns booster to land",
+   "publisher": "Physics Today",
+   "date": "2015-12",
+   "url": "https://physicstoday.aip.org/news/spacex-successfully-returns-booster-to-land"
+  },
+  {
+   "title": "Falcon 9 first-stage landing tests",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Falcon_9_first-stage_landing_tests"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The pilot phase ran inside real missions, so each test cost less and taught more."
+}

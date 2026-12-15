@@ -1,0 +1,114 @@
+{
+ "slug": "lilium-evtol",
+ "title": "Lilium: an electric jet that ran out of money before certification",
+ "org": "Lilium",
+ "tech": "Electric vertical take-off and landing (eVTOL) jet with ducted fans",
+ "sector": "mobility",
+ "country": "Germany",
+ "years": "2015–2025",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "policy",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Lilium set out to build a seven-seat electric jet that takes off vertically, for regional air taxi flights. It listed in the US through a SPAC in 2021 and spent well over a billion dollars on development, but certification of a new kind of aircraft takes many years and a great deal of cash. When a German government loan guarantee failed to come through in October 2024, the company filed for insolvency. A rescue deal collapsed and it filed again in early 2025.",
+ "timeline": [
+  [
+   "2015",
+   "Founded in Munich."
+  ],
+  [
+   "2021",
+   "Lists on Nasdaq through a merger with a special purpose acquisition company."
+  ],
+  [
+   "2022–2024",
+   "Builds prototypes and works towards certification; cash burn stays high."
+  ],
+  [
+   "October 2024",
+   "A German federal loan guarantee falls through; Lilium files for insolvency."
+  ],
+  [
+   "February 2025",
+   "A rescue deal collapses and the business files for insolvency again."
+  ]
+ ],
+ "lessons": [
+  "Certification of a new class of product sets the timeline, and the cash plan has to cover it.",
+  "Depending on one public funding decision leaves the company exposed to politics.",
+  "Raising on a forecast of first revenue years away makes every delay expensive."
+ ],
+ "questions": [
+  "How long will certification really take, and do we have cash for that plus a year?",
+  "Which single funding decision could end the company if it went the wrong way?",
+  "What can we sell before the full product is certified?"
+ ],
+ "lesson": "Certification sets the timeline, and the cash plan has to cover it.",
+ "chapters": [
+  20,
+  14,
+  23
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "eVTOL",
+  "air taxi",
+  "electric aircraft",
+  "aviation",
+  "certification",
+  "EASA",
+  "SPAC",
+  "Munich",
+  "insolvency",
+  "Germany"
+ ],
+ "sources": [
+  {
+   "title": "Lilium insolvent",
+   "publisher": "AOPA",
+   "date": "2024-10-30",
+   "url": "https://aopa.org/news-and-media/all-news/2024/october/30/lilium-insolvent"
+  },
+  {
+   "title": "Flying taxi startup Lilium burned through $1 billion, now it’s facing bankruptcy",
+   "publisher": "Skift",
+   "date": "2024-10-25",
+   "url": "https://skift.com/2024/10/25/flying-taxi-startup-lilium-burned-through-1-billion-now-its-facing-bankruptcy"
+  },
+  {
+   "title": "Germany’s Lilium files for final insolvency",
+   "publisher": "ch-aviation",
+   "date": "2025-02",
+   "url": "https://www.ch-aviation.com/news/150719-germanys-lilium-files-for-final-insolvency"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The company ran out of funding while still working through certification of its first aircraft.",
+ "metrics": {
+  "capital_raised_usd_m": 1000,
+  "nameplate": "not-built",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Spent over $1 billion before insolvency."
+ }
+}

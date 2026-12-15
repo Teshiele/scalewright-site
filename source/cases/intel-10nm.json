@@ -1,0 +1,101 @@
+{
+ "slug": "intel-10nm",
+ "title": "Intel 10nm: too many changes in one process step",
+ "org": "Intel",
+ "tech": "Semiconductor process node with aggressive density scaling",
+ "sector": "semis",
+ "country": "United States",
+ "years": "2014–2019",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "scale-physics",
+  "ramp-up"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "board",
+  "investor"
+ ],
+ "topics": [],
+ "summary": "Intel planned its 10nm manufacturing process for around 2016 with an unusually large jump in transistor density and several new materials and patterning steps at once. Yields stayed too low for volume production for years. In April 2018 Intel said volume production would slip to 2019, and over this period it lost its long-held lead in process technology to rival foundries.",
+ "timeline": [
+  [
+   "2014–2015",
+   "Intel sets ambitious density targets for its next process node."
+  ],
+  [
+   "2017",
+   "Limited early shipments; yields are poor."
+  ],
+  [
+   "April 2018",
+   "Intel delays volume production of 10nm processors to 2019, citing yield issues."
+  ],
+  [
+   "2019",
+   "Volume 10nm products begin shipping."
+  ]
+ ],
+ "lessons": [
+  "Change one major thing per step when you can; stacking new materials and new methods multiplies risk.",
+  "Yield at scale, not first working parts, is the real milestone.",
+  "Have a fallback product plan if the new process is late."
+ ],
+ "questions": [
+  "How many new materials or methods does our next scale step introduce at once?",
+  "What yield do we need for the economics to work, and how far are we from it?",
+  "What do we sell if our new process is a year late?"
+ ],
+ "lesson": "Change one major thing per step when you can.",
+ "chapters": [
+  5,
+  11,
+  4
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "semiconductor",
+  "process node",
+  "10nm",
+  "Intel",
+  "yield",
+  "lithography",
+  "fab",
+  "chips",
+  "delay"
+ ],
+ "sources": [
+  {
+   "title": "Intel delays mass production of 10 nm CPUs to 2019",
+   "publisher": "AnandTech",
+   "date": "2018-04",
+   "url": "https://www.anandtech.com/show/12693"
+  },
+  {
+   "title": "Intel’s 10nm is broken, delayed until 2019",
+   "publisher": "Tom’s Hardware",
+   "date": "2018-04",
+   "url": "https://www.tomshardware.com/news/intel-cpu-10nm-earnings-amd,36967.html"
+  },
+  {
+   "title": "‘Yield issues’ delays Intel’s shift to 10nm, for at least the third time",
+   "publisher": "Computing",
+   "date": "2018",
+   "url": "https://computing.co.uk/news/3031260/yield-issues-delays-intels-shift-to-10nm-for-at-least-the-third-time"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The step to production combined too many changes to debug quickly.",
+ "metrics": {
+  "delay_years": 3,
+  "nameplate": "reached"
+ }
+}

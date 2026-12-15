@@ -1,0 +1,108 @@
+{
+ "slug": "a123-systems",
+ "title": "A123 Systems: a celebrated cell maker undone by one bad batch and one customer",
+ "org": "A123 Systems",
+ "tech": "Lithium iron phosphate battery cells and packs",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2001–2013",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "absorbed",
+ "failures": [
+  "quality",
+  "market",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "A123 Systems, an MIT spin-out, raised hundreds of millions of dollars and a federal grant to build large battery plants in Michigan. A manufacturing defect in its Livonia plant forced a costly recall of packs for its biggest car customer, Fisker, whose own troubles cut demand further. A123 filed for bankruptcy in October 2012 and its automotive business was bought by China’s Wanxiang.",
+ "timeline": [
+  [
+   "2001",
+   "Founded to commercialise nanophosphate lithium-ion cells developed at MIT."
+  ],
+  [
+   "2009",
+   "Floats on the stock market and receives a federal grant of about $249 million towards Michigan plants."
+  ],
+  [
+   "March 2012",
+   "Recalls battery packs made at Livonia because of a defect in cell production, at an estimated cost of $55 million."
+  ],
+  [
+   "October 2012",
+   "Files for Chapter 11; the automotive business is later sold to Wanxiang."
+  ]
+ ],
+ "lessons": [
+  "One manufacturing defect can erase years of technical leadership when it reaches a customer’s vehicles.",
+  "Building capacity for a few start-up customers concentrates your risk in theirs.",
+  "Grants for factories fund capacity, not demand; the order book has to fill the plant."
+ ],
+ "questions": [
+  "How would we detect a process drift that produces bad cells before they ship?",
+  "What share of our planned volume depends on one or two customers, and how healthy are they?",
+  "Who is the customer for every line we are building?"
+ ],
+ "lesson": "A plant built for a few young customers carries their risk as well as yours.",
+ "chapters": [
+  19,
+  18,
+  11,
+  15
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "lithium iron phosphate",
+  "LFP",
+  "battery pack",
+  "recall",
+  "automotive",
+  "Fisker",
+  "nanophosphate",
+  "Michigan",
+  "cell manufacturing",
+  "defect"
+ ],
+ "sources": [
+  {
+   "title": "A123 recalling $55M in EV batteries made in Livonia",
+   "publisher": "CBS Detroit",
+   "date": "2012",
+   "url": "https://www.cbsnews.com/detroit/news/a123-recalling-55m-in-ev-batteries-made-in-livonia/"
+  },
+  {
+   "title": "Pioneering battery-maker files for bankruptcy",
+   "publisher": "Scientific American",
+   "date": "2012",
+   "url": "https://www.scientificamerican.com/article/pioneering-battery-maker-files-for-bankruptcy/"
+  },
+  {
+   "title": "What happened to A123?",
+   "publisher": "MIT Technology Review",
+   "date": "2012-05-25",
+   "url": "https://www.technologyreview.com/2012/05/25/185952/what-happened-to-a123/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The plants were built and running; a quality escape and weak demand from a concentrated customer base broke the ramp.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "partly"
+ }
+}

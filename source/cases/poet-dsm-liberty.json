@@ -1,0 +1,101 @@
+{
+ "slug": "poet-dsm-liberty",
+ "title": "POET-DSM Project Liberty: a cellulosic plant that went back to R&D",
+ "org": "POET-DSM Advanced Biofuels",
+ "tech": "Corn cob and stover to cellulosic ethanol",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2014–2019",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "scale-physics",
+  "policy",
+  "unit-economics"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Project Liberty in Emmetsburg, Iowa, opened in 2014 as one of the first commercial cellulosic ethanol plants, designed for 20 million gallons a year. It struggled with pretreatment of the biomass and ran well below capacity. In November 2019 the partners stopped commercial production and turned the site into a research facility, citing uncertainty in federal renewable fuel policy.",
+ "timeline": [
+  [
+   "September 2014",
+   "The plant opens next to an existing corn ethanol plant, designed for 20 million gallons a year."
+  ],
+  [
+   "2015–2018",
+   "Pretreatment and solids handling problems keep output far below design."
+  ],
+  [
+   "November 2019",
+   "Commercial production pauses; the site reverts to research and development, with the partners citing federal policy."
+  ]
+ ],
+ "lessons": [
+  "Pretreatment is where many biomass processes break; prove it at scale on real feedstock.",
+  "A plant whose economics depend on policy credits needs a plan for when the policy moves.",
+  "Pairing with an existing plant reduces some risks but cannot fix an unproven step."
+ ],
+ "questions": [
+  "Which step in our process has the least operating time at scale?",
+  "How much of our revenue depends on a policy that could change?",
+  "What is our plan if the plant runs at half its design output for two years?"
+ ],
+ "lesson": "Prove the hardest step at scale before the rest of the plant depends on it.",
+ "chapters": [
+  5,
+  7,
+  20,
+  10
+ ],
+ "tools": [
+  "checklists",
+  "tea"
+ ],
+ "keywords": [
+  "cellulosic ethanol",
+  "pretreatment",
+  "corn stover",
+  "cobs",
+  "biomass",
+  "Iowa",
+  "RFS",
+  "renewable fuel standard",
+  "enzymes"
+ ],
+ "sources": [
+  {
+   "title": "POET-DSM to pause ethanol production and revert to R&D at Project Liberty",
+   "publisher": "Bioenergy International",
+   "date": "2019",
+   "url": "https://bioenergyinternational.com/poet-dsm-pause-ethanol-production-and-revert-to-rd-at-project-liberty/"
+  },
+  {
+   "title": "Poet-DSM halts Project Liberty production over RFS mismanagement",
+   "publisher": "Biodiesel Magazine",
+   "date": "2019",
+   "url": "https://biodieselmagazine.com/articles/poet-dsm-halts-project-liberty-production-over-rfs-mismanagement-16722"
+  },
+  {
+   "title": "Launch of an integrated bio-refinery (Project Liberty final report)",
+   "publisher": "US Department of Energy",
+   "date": "2019",
+   "url": "https://www.energy.gov/sites/default/files/2019/04/f61/LIBERTY%20-%20Launch%20of%20an%20Integrated%20Bio-refinery_GO18121.pdf"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The plant was built and running but never reached steady design output.",
+ "metrics": {
+  "nameplate": "never"
+ }
+}

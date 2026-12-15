@@ -1,0 +1,102 @@
+{
+ "slug": "upside-foods-rubicon",
+ "title": "Upside Foods: a big cultivated meat plant put on hold",
+ "org": "Upside Foods",
+ "tech": "Cultivated chicken grown from animal cells in bioreactors",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "2021–2024",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "unit-economics",
+  "financing",
+  "scale-physics"
+ ],
+ "roles": [
+  "investor",
+  "cto-founder",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Upside Foods opened a pilot plant in Emeryville, California, in late 2021, with capacity of about 50,000 pounds of cultivated chicken a year, and won US approval to sell in 2023. It planned a much larger plant in Glenview, Illinois, with bioreactors of up to 100,000 litres. In 2023 and 2024 it put that plant on hold, citing a tough funding climate and rising construction costs, and said it would first deliver “key proof points” at the smaller site. It had raised about $608 million.",
+ "timeline": [
+  [
+   "Late 2021",
+   "Emeryville pilot plant opens."
+  ],
+  [
+   "2023",
+   "US approval to sell cultivated chicken."
+  ],
+  [
+   "2023–2024",
+   "Large Glenview plant put on hold; job cuts; focus on the smaller site."
+  ]
+ ],
+ "lessons": [
+  "Prove cost and yield at the small plant before building the big one.",
+  "Very large bioreactors for animal cells are an unproven scale step.",
+  "Regulatory approval is necessary but says nothing about unit cost."
+ ],
+ "questions": [
+  "What cost per kilogram has our pilot actually shown?",
+  "Has anyone run our process at the reactor size we are planning?",
+  "What proof points would make the next plant fundable?"
+ ],
+ "lesson": "Prove cost and yield at the small plant before building the big one.",
+ "chapters": [
+  4,
+  5,
+  14
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "cultivated meat",
+  "cell-cultured meat",
+  "Upside Foods",
+  "bioreactor",
+  "alternative protein",
+  "food tech",
+  "scale-up",
+  "Glenview"
+ ],
+ "sources": [
+  {
+   "title": "UPSIDE Foods’ large-scale cultivated meat plant on hold until it delivers ‘key proof points’ at smaller site",
+   "publisher": "AgFunderNews",
+   "date": "2024-02-15",
+   "url": "https://agfundernews.com/upside-foods-large-scale-cultivated-meat-plant-on-hold-until-it-delivers-key-proof-points-at-smaller-site"
+  },
+  {
+   "title": "Upside Foods temporarily halts Illinois plant plans",
+   "publisher": "Food Business News",
+   "date": "",
+   "url": "https://www.foodbusinessnews.net/articles/25591-upside-foods-temporarily-halts-illinois-plant-plans"
+  },
+  {
+   "title": "Cultured meat hits ‘pause’",
+   "publisher": "Food Processing",
+   "date": "",
+   "url": "https://www.foodprocessing.com/business-of-food-beverage/article/55036885/cultured-meat-hits-pause"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to build at scale was paused until the pilot proves cost.",
+ "metrics": {
+  "capital_raised_usd_m": 608,
+  "approx": [
+   "capital_raised_usd_m"
+  ],
+  "nameplate": "not-built"
+ }
+}

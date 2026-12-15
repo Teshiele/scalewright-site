@@ -1,0 +1,87 @@
+{
+ "slug": "amgen-reproducibility",
+ "title": "Amgen’s 53 landmark papers: when the science will not reproduce",
+ "org": "Amgen (with academic cancer research)",
+ "tech": "Drug targets taken from published preclinical cancer studies",
+ "sector": "pharma",
+ "country": "United States",
+ "years": "2002–2012",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "misrepresentation"
+ ],
+ "roles": [
+  "scientist",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "ai-data"
+ ],
+ "summary": "Before investing in drug programmes based on academic papers, Amgen scientists tried to repeat the key results. Over about ten years, they could confirm the findings of only 6 of 53 “landmark” preclinical cancer studies. Glenn Begley and Lee Ellis reported this in Nature in March 2012; a year earlier Bayer had reported that only about 20 to 25% of 67 projects matched in-house findings. They called for reporting of all results, including negative ones, and better standards in preclinical research.",
+ "timeline": [
+  [
+   "About 2002–2012",
+   "Amgen tries to reproduce 53 landmark papers."
+  ],
+  [
+   "2011",
+   "Bayer reports similar problems in Nature Reviews Drug Discovery."
+  ],
+  [
+   "March 2012",
+   "Begley and Ellis: only 6 of 53 confirmed."
+  ]
+ ],
+ "lessons": [
+  "Repeat the key result in your own hands before you build on it.",
+  "A published, cited result is not the same as a reproducible one.",
+  "Negative results are information; ask for them."
+ ],
+ "questions": [
+  "Have we reproduced the result our venture depends on, independently?",
+  "How sensitive is the result to the exact conditions?",
+  "What data were left out of the paper we rely on?"
+ ],
+ "lesson": "Repeat the key result in your own hands before you build on it.",
+ "chapters": [
+  1,
+  6,
+  16
+ ],
+ "tools": [
+  "diligence",
+  "scorecard"
+ ],
+ "keywords": [
+  "reproducibility",
+  "preclinical research",
+  "cancer",
+  "Amgen",
+  "Bayer",
+  "drug discovery",
+  "replication",
+  "lab to market",
+  "due diligence"
+ ],
+ "sources": [
+  {
+   "title": "Drug development: raise standards for preclinical cancer research",
+   "publisher": "Nature (Begley and Ellis)",
+   "date": "2012-03-28",
+   "url": "https://www.doi.org/10.1038/483531A"
+  },
+  {
+   "title": "Can most cancer research be trusted?",
+   "publisher": "Reason",
+   "date": "2012-04-03",
+   "url": "https://reason.com/2012/04/03/can-most-cancer-research-be-trusted/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The lab result itself did not hold when repeated."
+}

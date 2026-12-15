@@ -1,0 +1,95 @@
+{
+ "slug": "globalfoundries-7nm",
+ "title": "GlobalFoundries: walking away from the leading edge",
+ "org": "GlobalFoundries",
+ "tech": "Leading-edge 7 nm chip manufacturing process",
+ "sector": "semis",
+ "country": "United States",
+ "years": "2015–2018",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "pivoted",
+ "failures": [
+  "what-went-right",
+  "unit-economics",
+  "market"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "GlobalFoundries spent years developing a 7 nm manufacturing process to compete at the leading edge with TSMC, Samsung and Intel. In August 2018 it stopped, saying too few customers needed or could afford 7 nm for it to pay. Its biggest customer, AMD, moved its 7 nm chips to TSMC, and hundreds of jobs were cut. GlobalFoundries refocused on improving its 14/12 nm process and specialised technologies for RF, IoT, 5G, industrial and automotive chips, and later listed on the stock market as a specialist foundry.",
+ "timeline": [
+  [
+   "2015–2017",
+   "Develops 7 nm to stay at the leading edge."
+  ],
+  [
+   "August 2018",
+   "Puts 7 nm on hold indefinitely; AMD moves 7 nm to TSMC."
+  ],
+  [
+   "2018 onward",
+   "Refocus on 14/12 nm and specialised processes."
+  ]
+ ],
+ "lessons": [
+  "Stopping a programme that cannot pay is a decision, not a failure.",
+  "Ask how many customers can afford the next step, not just whether you can build it.",
+  "A clear niche can be worth more than a place in an arms race."
+ ],
+ "questions": [
+  "How many customers will pay for our next generation, by name?",
+  "What would we do with the money if we stopped?",
+  "Is there a niche where we are the leader rather than the follower?"
+ ],
+ "lesson": "Stopping a programme that cannot pay is a decision, not a failure.",
+ "chapters": [
+  4,
+  17,
+  23
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "semiconductors",
+  "foundry",
+  "7nm",
+  "process node",
+  "GlobalFoundries",
+  "AMD",
+  "TSMC",
+  "specialty processes",
+  "strategy",
+  "kill decision"
+ ],
+ "sources": [
+  {
+   "title": "GlobalFoundries halts 7-nanometer chip development",
+   "publisher": "IEEE Spectrum",
+   "date": "2018-08-28",
+   "url": "https://spectrum.ieee.org/globalfoundries-halts-7nm-chip-development"
+  },
+  {
+   "title": "Globalfoundries gives up on advanced chip production technology",
+   "publisher": "Bloomberg",
+   "date": "2018-08-27",
+   "url": "https://www.bloomberg.com/news/articles/2018-08-27/globalfoundries-gives-up-on-advanced-chip-production-technology"
+  },
+  {
+   "title": "GlobalFoundries stops all 7nm development: opts to focus on specialized processes",
+   "publisher": "AnandTech",
+   "date": "2018-08-27",
+   "url": "https://www.anandtech.com/show/13277"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Before committing to volume, it judged that too few customers would pay for the next node."
+}

@@ -1,0 +1,107 @@
+{
+ "slug": "thacker-pass-lithium",
+ "title": "Thacker Pass: a lithium clay mine financed by a carmaker and the state",
+ "org": "Lithium Americas, with General Motors and the US Department of Energy",
+ "tech": "Lithium carbonate from sedimentary clay",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2017–present",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "financing",
+  "policy"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Thacker Pass in Nevada holds one of the largest lithium deposits in the US, in clay rather than hard rock or brine, which needs a processing route not yet proven at commercial scale. The project survived legal challenges to its permit, and General Motors invested in it and agreed to buy output. The US Department of Energy finalised a $2.26 billion loan in 2024 and in 2025 restructured the deal to take equity stakes. Phase one is designed for about 40,000 tonnes a year of battery-grade lithium carbonate.",
+ "timeline": [
+  [
+   "2017–2022",
+   "Develops the project and a processing route for lithium from clay; permit challenged in court."
+  ],
+  [
+   "2023",
+   "Court upholds the permit; General Motors invests and agrees to buy output; construction begins."
+  ],
+  [
+   "October 2024",
+   "The US Department of Energy finalises a $2.26 billion loan."
+  ],
+  [
+   "September 2025",
+   "The loan is restructured; the US government takes equity stakes."
+  ]
+ ],
+ "lessons": [
+  "A new ore type needs its processing route proven at pilot scale before the first plant.",
+  "A carmaker that needs the material can be investor and customer at once.",
+  "Public lenders increasingly want upside, not only interest."
+ ],
+ "questions": [
+  "Has our processing route run on our actual feedstock at pilot scale?",
+  "Which customer needs our output enough to invest in it?",
+  "What will public lenders ask for in return?"
+ ],
+ "lesson": "A carmaker that needs the material can be investor and customer at once.",
+ "chapters": [
+  12,
+  15,
+  20
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "lithium",
+  "lithium carbonate",
+  "clay",
+  "mining",
+  "critical minerals",
+  "Thacker Pass",
+  "Nevada",
+  "General Motors",
+  "DOE loan",
+  "permitting"
+ ],
+ "sources": [
+  {
+   "title": "US energy department finalizes $2.26bn loan for Lithium Americas’ Nevada mine",
+   "publisher": "Kitco (Reuters)",
+   "date": "2024-10-29",
+   "url": "https://www.kitco.com/news/off-the-wire/2024-10-29/us-energy-dept-finalizes-226bn-loan-lithium-americas-nevada-mine"
+  },
+  {
+   "title": "Department of Energy restructures Lithium Americas deal to protect taxpayers and onshore critical minerals",
+   "publisher": "US Department of Energy",
+   "date": "2025-09-30",
+   "url": "https://www.energy.gov/node/4853141"
+  },
+  {
+   "title": "Thacker Pass",
+   "publisher": "US Department of Energy Loan Programs Office",
+   "date": "",
+   "url": "https://www.energy.gov/lpo/thacker-pass"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant is being built on a new processing route for clay-hosted lithium.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built"
+ }
+}

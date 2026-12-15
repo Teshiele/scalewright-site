@@ -1,0 +1,106 @@
+{
+ "slug": "red-rock-biofuels",
+ "title": "Red Rock Biofuels: a jet fuel refinery that was never finished",
+ "org": "Red Rock Biofuels",
+ "tech": "Woody biomass to jet fuel by gasification and Fischer-Tropsch synthesis",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2014–2023",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "scale-physics",
+  "partner"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Red Rock Biofuels planned to turn forest slash and thinnings into jet fuel at Lakeview, Oregon, with purchase commitments from FedEx and Southwest Airlines and a $75 million award from the US Department of Defense. It raised about $300 million in tax-exempt bonds in 2018. The plant, first meant to start in 2017, hit cost overruns, re-engineering of the production technology, a supplier’s bankruptcy and COVID delays. Construction stopped, the bonds went into foreclosure in early 2023, and the site was sold to a new owner with a different plan.",
+ "timeline": [
+  [
+   "2014–2016",
+   "Project announced with jet fuel offtake commitments and a federal award."
+  ],
+  [
+   "2018",
+   "Groundbreaking; about $300 million in tax-exempt bonds issued."
+  ],
+  [
+   "2019–2021",
+   "Cost overruns, technology re-engineering, a supplier bankruptcy and COVID delays."
+  ],
+  [
+   "2021–2022",
+   "Construction halted for more than a year."
+  ],
+  [
+   "2023",
+   "Foreclosure; the site passes to a new owner with a new business plan."
+  ]
+ ],
+ "lessons": [
+  "Offtake letters do not finance a plant whose process is still being re-engineered.",
+  "High-yield project bonds leave no room for a first-of-a-kind delay.",
+  "A key supplier’s failure is a project risk; know who your single points are."
+ ],
+ "questions": [
+  "Is our process design frozen before we raise construction money?",
+  "How long a delay can our financing structure survive?",
+  "Which suppliers could stop our project if they fail?"
+ ],
+ "lesson": "Offtake letters do not finance a plant whose process is still changing.",
+ "chapters": [
+  15,
+  10,
+  22
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence"
+ ],
+ "keywords": [
+  "sustainable aviation fuel",
+  "SAF",
+  "Fischer-Tropsch",
+  "gasification",
+  "woody biomass",
+  "forest residue",
+  "Oregon",
+  "Lakeview",
+  "project bonds",
+  "jet fuel"
+ ],
+ "sources": [
+  {
+   "title": "Never-opened $300 million-plus biofuels refinery facing foreclosure in Southern Oregon",
+   "publisher": "The Oregonian via AviationPros",
+   "date": "2023-01-09",
+   "url": "https://www.aviationpros.com/ground-handling/fuel-distributors-suppliers-manufacturers/news/21291831/never-opened-300-million-plus-biofuels-refinery-facing-foreclosure-in-southern-oregon"
+  },
+  {
+   "title": "Failed $300 million biofuels project in Southern Oregon gets new owner, new business plan",
+   "publisher": "Rogue Valley Times",
+   "date": "2023-04-20",
+   "url": "https://rv-times.com/2023/04/20/failed-300-million-biofuels-project-in-southern-oregon-gets-new-owner-new-business-plan"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Construction money was raised while the process was still being re-engineered.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "delay_years": 6,
+  "min": [
+   "delay_years"
+  ],
+  "note": "About $300 million in tax-exempt bonds (2018); $75 million Department of Defense award. Start was planned for 2017."
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "slug": "iter-fusion",
+ "title": "ITER: a fusion experiment built by 35 nations, a decade behind",
+ "org": "ITER Organization and member states",
+ "tech": "Tokamak fusion experiment",
+ "sector": "nuclear",
+ "country": "France (international)",
+ "years": "2006–present",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "quality",
+  "partner",
+  "leadership"
+ ],
+ "roles": [
+  "policy",
+  "engineer",
+  "board",
+  "scientist"
+ ],
+ "topics": [
+  "team",
+  "money"
+ ],
+ "summary": "ITER is a giant fusion experiment in southern France, funded by the EU, China, India, Japan, Korea, Russia and the US, most of whom supply parts in kind rather than cash. Components arrived from many countries to different standards, and defects in key parts, including cracks in thermal shield piping and misfits in vacuum vessel sectors, had to be repaired. In 2024 ITER proposed a new baseline that moves the start of research operations to 2034, roughly a decade later than the previous plan, at an extra cost of about €5 billion.",
+ "timeline": [
+  [
+   "2006",
+   "Members sign the ITER agreement."
+  ],
+  [
+   "2010s",
+   "Construction and component manufacturing across member states; repeated schedule resets."
+  ],
+  [
+   "2022",
+   "Defects found in thermal shield piping and vacuum vessel sectors."
+  ],
+  [
+   "2024",
+   "New baseline: research operations from 2034, full deuterium–tritium operation later; about €5 billion more."
+  ]
+ ],
+ "lessons": [
+  "In-kind contributions from many partners make integration and quality control the hardest job.",
+  "One design authority must own the interfaces.",
+  "Schedules for unique science machines should carry large, explicit contingency."
+ ],
+ "questions": [
+  "Who owns the interfaces between parts made by different partners?",
+  "Do all our suppliers work to one quality standard, checked by us?",
+  "How much contingency is in our schedule, and who controls it?"
+ ],
+ "lesson": "With many partners supplying parts, integration and quality control are the hardest job.",
+ "chapters": [
+  22,
+  19,
+  23
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "fusion",
+  "ITER",
+  "tokamak",
+  "international collaboration",
+  "in-kind contributions",
+  "megaproject",
+  "delay",
+  "France",
+  "science facility"
+ ],
+ "sources": [
+  {
+   "title": "ITER fusion reactor hit by massive decade-long delay and €5bn price hike",
+   "publisher": "Physics World",
+   "date": "2024",
+   "url": "https://physicsworld.com/a/iter-fusion-reactor-hit-by-massive-decade-long-delay-and-e5bn-price-hike/"
+  },
+  {
+   "title": "ITER’s proposed new timeline: initial phase of operations in 2035",
+   "publisher": "World Nuclear News",
+   "date": "2024",
+   "url": "https://world-nuclear-news.org/articles/iter-s-proposed-new-timeline-initial-phase-of-oper"
+  },
+  {
+   "title": "ITER fusion project confirms more delays and €5B cost overrun",
+   "publisher": "Science|Business",
+   "date": "2024",
+   "url": "https://sciencebusiness.net/news/iter-fusion-project-confirms-more-delays-and-eu5b-cost-overrun"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The demonstration machine itself is the hurdle; integration of parts from many partners drives the delay.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "About €5 billion added in the 2024 baseline."
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "slug": "enerkem-edmonton",
+ "title": "Enerkem Alberta Biofuels: waste to ethanol that never reached its rate",
+ "org": "Enerkem with the City of Edmonton",
+ "tech": "Gasification of sorted municipal waste to methanol and ethanol",
+ "sector": "fuels",
+ "country": "Canada",
+ "years": "2010–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "ramp-up",
+  "scale-physics",
+  "feedstock"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Under a 2010 deal with the City of Edmonton, Enerkem built a plant to turn non-recyclable city waste into biofuels, one of the first of its kind at commercial scale. It was designed for about 36 million litres a year, but technical problems making ethanol needed equipment changes, and over its life it produced only about 5 million litres in total. In 2024 Enerkem retired the plant, 11 years before the 25-year agreement was due to end, saying it had met its goal of demonstrating the technology. The city said the waste diversion it wanted was not fully achieved.",
+ "timeline": [
+  [
+   "2010",
+   "Agreement with the City of Edmonton for a waste-to-biofuels plant."
+  ],
+  [
+   "Mid-2010s",
+   "Start-up in phases, ending with ethanol production."
+  ],
+  [
+   "Late 2010s",
+   "Technical obstacles producing ethanol; equipment changes and delays."
+  ],
+  [
+   "2024",
+   "Enerkem retires the plant after about 5 million litres in total, 11 years early."
+  ]
+ ],
+ "lessons": [
+  "Mixed municipal waste is a hard, variable feedstock; design for its worst days.",
+  "Expanding in phases while still ramping up adds delay to every phase.",
+  "A “demonstration” label after the fact does not meet a city partner’s goals."
+ ],
+ "questions": [
+  "How variable is our feedstock, and has our pilot run on the worst of it?",
+  "Are we adding phases or products before the first one runs at rate?",
+  "Do we and our public partner agree on what success means?"
+ ],
+ "lesson": "Mixed waste is a hard, variable feedstock; design for its worst days.",
+ "chapters": [
+  7,
+  12,
+  22
+ ],
+ "tools": [
+  "checklists",
+  "tea"
+ ],
+ "keywords": [
+  "waste to fuel",
+  "gasification",
+  "municipal solid waste",
+  "ethanol",
+  "methanol",
+  "Enerkem",
+  "Edmonton",
+  "Alberta",
+  "biofuels",
+  "Canada"
+ ],
+ "sources": [
+  {
+   "title": "Enerkem to retire its Edmonton biofuels facility",
+   "publisher": "Enerkem",
+   "date": "2024-02",
+   "url": "https://enerkem.com/newsroom/enerkem-to-retire-its-edmonton-biofuels-facility"
+  },
+  {
+   "title": "Waste-to-ethanol biofuels plant in Edmonton closes 11 years ahead of schedule",
+   "publisher": "CBC News via Yahoo News",
+   "date": "2024",
+   "url": "https://ca.news.yahoo.com/waste-ethanol-biofuels-plant-edmonton-012248947.html"
+  },
+  {
+   "title": "Enerkem to retire its Edmonton biofuels facility",
+   "publisher": "Hydrocarbon Processing",
+   "date": "2024-02",
+   "url": "https://hydrocarbonprocessing.com/news/2024/02/enerkem-to-retire-its-edmonton-biofuels-facility/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant ran, but never near its design rate on real city waste.",
+ "metrics": {
+  "nameplate": "never",
+  "public_money": "yes",
+  "note": "Plant cost about C$80 million; Alberta contributed C$4.5 million. Designed for about 36 million litres a year; about 5 million litres produced in total."
+ }
+}

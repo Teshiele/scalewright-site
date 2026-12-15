@@ -1,0 +1,96 @@
+{
+ "slug": "dyson-ev",
+ "title": "Dyson’s electric car: a good product that did not add up",
+ "org": "Dyson",
+ "tech": "Battery electric car developed in-house",
+ "sector": "mobility",
+ "country": "United Kingdom and Singapore",
+ "years": "2017–2019",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "what-went-right",
+  "unit-economics"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Dyson announced an electric car project in 2017, built UK test tracks and R&D facilities, and planned a car factory in Singapore. In October 2019, with 523 people on the project, it cancelled the car. The founder said the team had built a fantastic car but it was not commercially viable, and an attempt to sell the project found no buyer. Dyson kept developing solid-state batteries and moved staff to other divisions.",
+ "timeline": [
+  [
+   "2017",
+   "Electric car project announced."
+  ],
+  [
+   "2018",
+   "Plans a car factory in Singapore."
+  ],
+  [
+   "October 2019",
+   "Project cancelled as not commercially viable; no buyer found."
+  ]
+ ],
+ "lessons": [
+  "Kill a programme when the numbers fail, even if the engineering works.",
+  "Decide before building the plant, not after.",
+  "Keep the pieces that have value elsewhere (here, the battery work)."
+ ],
+ "questions": [
+  "What would make this product commercially viable, and is that within reach?",
+  "What is our last cheap point to stop?",
+  "Which parts of this work have value if we stop the main product?"
+ ],
+ "lesson": "Kill a programme when the numbers fail, even if the engineering works.",
+ "chapters": [
+  4,
+  17,
+  23
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "electric vehicles",
+  "EV",
+  "Dyson",
+  "kill decision",
+  "automotive",
+  "Singapore",
+  "solid-state batteries",
+  "strategy"
+ ],
+ "sources": [
+  {
+   "title": "Dyson ends its electric car project",
+   "publisher": "Engadget",
+   "date": "2019-10-10",
+   "url": "https://www.engadget.com/2019-10-10-dyson-electric-car-project-shut-down.html"
+  },
+  {
+   "title": "Britain’s James Dyson scraps electric car project",
+   "publisher": "Al Jazeera",
+   "date": "2019-10-10",
+   "url": "https://www.aljazeera.com/economy/2019/10/10/britains-james-dyson-scraps-electric-car-project"
+  },
+  {
+   "title": "Dyson axes electric car project",
+   "publisher": "Autocar",
+   "date": "2019-10",
+   "url": "https://autocar.co.uk/node/98913"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Stopped before the car plant was built, when the commercial case failed.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "About £200 million earmarked for UK test tracks and R&D; a £16 million UK government grant for battery R&D (2016)."
+ }
+}

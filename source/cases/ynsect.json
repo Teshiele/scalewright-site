@@ -1,0 +1,114 @@
+{
+ "slug": "ynsect",
+ "title": "Ÿnsect: the world’s most expensive insect farm",
+ "org": "Ÿnsect",
+ "tech": "Industrial mealworm farming for protein and oil",
+ "sector": "food-ag",
+ "country": "France",
+ "years": "2011–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "market",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Ÿnsect raised more than $600 million, including public money, to farm mealworms at industrial scale for animal feed, pet food and other uses. It built a huge, highly automated vertical farm in northern France before its business model was proven. Revenue stayed small, insect protein cost several times more than soy or fish meal for feed, and the company kept switching target markets. After court protection in 2024, it was placed in judicial liquidation in late 2025.",
+ "timeline": [
+  [
+   "2011",
+   "Founded in France."
+  ],
+  [
+   "2020–2021",
+   "Raises large rounds and builds a giant automated farm in northern France."
+  ],
+  [
+   "2023",
+   "Lays off staff and shifts from animal feed towards higher-margin pet food."
+  ],
+  [
+   "2024",
+   "Seeks court protection."
+  ],
+  [
+   "Late 2025",
+   "Placed in judicial liquidation."
+  ]
+ ],
+ "lessons": [
+  "Do not build the giant plant before the customer and the price are proven.",
+  "A protein that costs several times the incumbent’s needs a market that pays for the difference.",
+  "Pick one market for the first plant; switching later wastes capacity designed for another."
+ ],
+ "questions": [
+  "At what price will our first customers buy, and is our cost below it?",
+  "Which single market is our first plant designed for?",
+  "Could a smaller plant prove the business before we commit to the big one?"
+ ],
+ "lesson": "Do not build the giant plant before the customer and the price are proven.",
+ "chapters": [
+  10,
+  17,
+  4
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "insect protein",
+  "mealworm",
+  "alternative protein",
+  "animal feed",
+  "pet food",
+  "vertical farm",
+  "France",
+  "automation",
+  "liquidation"
+ ],
+ "sources": [
+  {
+   "title": "How reality crushed Ÿnsect, the French startup that had raised over $600M for insect farming",
+   "publisher": "TechCrunch",
+   "date": "2025-12-26",
+   "url": "https://techcrunch.com/2025/12/26/how-reality-crushed-ynsect-the-french-startup-that-had-raised-over-600m-for-insect-farming"
+  },
+  {
+   "title": "Judicial liquidation for Ÿnsect as insect farming sector ‘struggles to become competitive’",
+   "publisher": "AgFunderNews",
+   "date": "2025-12-03",
+   "url": "https://agfundernews.com/judicial-liquidation-for-ynsect-as-insect-farming-sector-struggles-to-become-competitive"
+  },
+  {
+   "title": "Ÿnsect",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/%C5%B8nsect"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The giant first plant was committed before the business model was proven.",
+ "metrics": {
+  "capital_raised_usd_m": 600,
+  "public_money": "yes",
+  "min": [
+   "capital_raised_usd_m"
+  ]
+ }
+}

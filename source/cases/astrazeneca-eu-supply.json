@@ -1,0 +1,99 @@
+{
+ "slug": "astrazeneca-eu-supply",
+ "title": "AstraZeneca’s COVID vaccine: low yields at one plant and a lawsuit",
+ "org": "AstraZeneca with the University of Oxford",
+ "tech": "Viral vector vaccine made through a network of contract manufacturers",
+ "sector": "pharma",
+ "country": "United Kingdom, Belgium and European Union",
+ "years": "2020–2021",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "partner"
+ ],
+ "roles": [
+  "board",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "AstraZeneca agreed to supply its Oxford-developed COVID-19 vaccine at cost, through a fast-built network of contract manufacturers. In January 2021 it told the European Union that first-quarter deliveries would be far below expectations because of low yields at a plant in Belgium. The shortfall turned into a public dispute and an EU lawsuit over what the supply contract required, while the company delivered more over the year.",
+ "timeline": [
+  [
+   "August 2020",
+   "The EU signs a supply agreement with AstraZeneca."
+  ],
+  [
+   "January 2021",
+   "AstraZeneca warns of a large first-quarter shortfall, citing low yields at a European plant."
+  ],
+  [
+   "March 2021",
+   "Reports say second-quarter deliveries may also fall well short."
+  ],
+  [
+   "April 2021",
+   "The European Commission sues AstraZeneca over the shortfalls."
+  ]
+ ],
+ "lessons": [
+  "Biological yields at a new site can differ widely from the lead site; plan supply on the worst site.",
+  "Promise supply on demonstrated output, not on the plan.",
+  "Contract wording on “best efforts” matters most when things go wrong."
+ ],
+ "questions": [
+  "What yield has each of our sites actually demonstrated?",
+  "Are our delivery promises based on proven output or on targets?",
+  "What exactly does our supply contract commit us to if yields fall short?"
+ ],
+ "lesson": "Promise supply on demonstrated output, not on the plan.",
+ "chapters": [
+  11,
+  19,
+  22
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "vaccine",
+  "COVID-19",
+  "AstraZeneca",
+  "viral vector",
+  "contract manufacturing",
+  "yield",
+  "supply contract",
+  "European Union",
+  "biologics"
+ ],
+ "sources": [
+  {
+   "title": "European Union warns AstraZeneca over reduction in vaccine shipments",
+   "publisher": "NPR",
+   "date": "2021-01-26",
+   "url": "https://www.npr.org/sections/coronavirus-live-updates/2021/01/26/960642692/european-union-warns-astrazeneca-over-reduction-in-vaccine-shipments"
+  },
+  {
+   "title": "What is behind the EU’s dispute with AstraZeneca over COVID-19 vaccines",
+   "publisher": "The Conversation",
+   "date": "2021",
+   "url": "https://theconversation.com/what-is-behind-the-eus-dispute-with-astrazeneca-over-covid-19-vaccines-154161"
+  },
+  {
+   "title": "EU sues AstraZeneca over alleged failure to supply COVID vaccines",
+   "publisher": "Al Jazeera",
+   "date": "2021-04-26",
+   "url": "https://www.aljazeera.com/news/2021/4/26/eu-sues-astrazeneca-over-alleged-covid-19-vaccine-supply-failures"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Supply was promised across a new manufacturing network before every site had proven its yield.",
+ "metrics": {
+  "nameplate": "partly"
+ }
+}

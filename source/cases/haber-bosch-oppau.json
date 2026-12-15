@@ -1,0 +1,104 @@
+{
+ "slug": "haber-bosch-oppau",
+ "title": "Haber–Bosch: from a tabletop to the first ammonia plant in four years",
+ "org": "BASF (Fritz Haber, Carl Bosch, Alwin Mittasch)",
+ "tech": "High-pressure catalytic synthesis of ammonia from nitrogen and hydrogen",
+ "sector": "chemicals",
+ "country": "Germany",
+ "years": "1909–1913",
+ "stage": "plant-two",
+ "gate": "D",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "scale-physics"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "cto-founder"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "In 1909 Fritz Haber showed a small tabletop apparatus that made ammonia from the nitrogen in air at high pressure. BASF set Carl Bosch to industrialise it. His team had to solve problems no one had met before: hydrogen at high pressure and temperature made steel reactor walls brittle, and the rare catalyst Haber used could not be bought in quantity. Bosch designed a double-walled reactor, and Alwin Mittasch ran thousands of tests to find a cheap iron-based catalyst. The first plant at Oppau started in 1913, and the process went on to feed much of the world.",
+ "timeline": [
+  [
+   "1909",
+   "Haber demonstrates continuous ammonia synthesis at laboratory scale."
+  ],
+  [
+   "1910–1912",
+   "BASF builds larger test reactors; reactor walls fail through hydrogen attack, and a systematic catalyst search runs thousands of tests."
+  ],
+  [
+   "1913",
+   "The first industrial ammonia plant starts at Oppau."
+  ],
+  [
+   "1931",
+   "Bosch shares the Nobel Prize in Chemistry for high-pressure chemical methods."
+  ]
+ ],
+ "lessons": [
+  "Scale-up is its own invention: equipment, materials and catalyst all had to be reinvented.",
+  "A systematic, high-throughput search can beat a brilliant guess.",
+  "Put an engineering leader with authority in charge of the scale-up, not only the inventor."
+ ],
+ "questions": [
+  "Which of our materials and components have never seen our process conditions at scale?",
+  "Are we searching systematically for cheaper inputs, or relying on the lab recipe?",
+  "Who leads our scale-up, and do they have the authority to redesign?"
+ ],
+ "lesson": "Scale-up is its own invention.",
+ "chapters": [
+  5,
+  6,
+  21
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "ammonia",
+  "Haber-Bosch",
+  "fertiliser",
+  "catalyst",
+  "high pressure",
+  "hydrogen embrittlement",
+  "BASF",
+  "Oppau",
+  "process development",
+  "history"
+ ],
+ "sources": [
+  {
+   "title": "1913: first ammonia synthesis plant",
+   "publisher": "BASF",
+   "date": "",
+   "url": "https://www.basf.com/global/en/who-we-are/history/chronology/1902-1924/1913"
+  },
+  {
+   "title": "Carl Bosch",
+   "publisher": "BASF",
+   "date": "",
+   "url": "https://www.basf.com/global/en/who-we-are/history/Carl-Bosch"
+  },
+  {
+   "title": "Fertilizer out of thin air: ammonia synthesis",
+   "publisher": "BASF",
+   "date": "",
+   "url": "https://basf.com/global/documents/en/news-and-media/science-around-us/fertilizer-out-of-thin-air/BASF_Science_around_us_Ammonia_synthesis.pdf"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The lab result was solid; the plant needed new reactor materials and a new catalyst, found before the first plant was built.",
+ "metrics": {
+  "nameplate": "reached",
+  "note": "Four years from Haber’s lab demonstration (1909) to the first plant (1913)."
+ }
+}

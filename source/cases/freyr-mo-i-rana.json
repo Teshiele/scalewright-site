@@ -1,0 +1,110 @@
+{
+ "slug": "freyr-mo-i-rana",
+ "title": "FREYR: licensed battery technology that did not run at scale",
+ "org": "FREYR Battery (now T1 Energy)",
+ "tech": "Lithium-ion cells using a licensed semi-solid manufacturing process",
+ "sector": "batteries",
+ "country": "Norway and United States",
+ "years": "2018–2025",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "scale-physics",
+  "partner"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "ip",
+  "money"
+ ],
+ "summary": "FREYR planned large battery cell factories in Norway and the US based on a licensed semi-solid manufacturing process that promised fewer steps and lower cost. It listed through a SPAC in 2021 and opened a customer qualification plant in Mo i Rana in 2023 to make sample cells. The automated line did not reach the performance needed, and the company paused its Norwegian plans. In 2024 it bought a US solar module factory instead and renamed itself T1 Energy in 2025.",
+ "timeline": [
+  [
+   "2018",
+   "Founded in Norway."
+  ],
+  [
+   "2021",
+   "Lists via a SPAC; plans gigafactories in Norway and the US based on a licensed process."
+  ],
+  [
+   "2023",
+   "Opens a customer qualification plant in Mo i Rana to produce sample cells; the line struggles to run as planned."
+  ],
+  [
+   "2024",
+   "Pauses battery plans in Norway and buys a US solar module factory."
+  ],
+  [
+   "2025",
+   "Renames itself T1 Energy."
+  ]
+ ],
+ "lessons": [
+  "A licensed process is only proven when it runs at your scale, with your equipment.",
+  "Do not size gigafactories on a process that has not run continuously at pilot scale.",
+  "Plan what happens if the licensor’s technology does not scale as promised."
+ ],
+ "questions": [
+  "Has the licensed process run continuously at the scale we need, anywhere?",
+  "Which equipment in our line has never been built at this size?",
+  "What is our plan B if the core process underperforms?"
+ ],
+ "lesson": "A licensed process is only proven when it runs at your scale, with your equipment.",
+ "chapters": [
+  7,
+  22,
+  16
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "batteries",
+  "lithium-ion",
+  "semi-solid",
+  "licensing",
+  "FREYR",
+  "T1 Energy",
+  "Norway",
+  "Mo i Rana",
+  "SPAC",
+  "pivot",
+  "solar"
+ ],
+ "sources": [
+  {
+   "title": "FREYR opens demo plant for gigawatt-hour-scale battery cell production",
+   "publisher": "S&P Global Market Intelligence",
+   "date": "2023-03-28",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2023/3/freyr-opens-demo-plant-for-gigawatt-hour-scale-battery-cell-production-74950355"
+  },
+  {
+   "title": "T1 Energy secures approval to convert solar manufacturing campus in Mo i Rana, Norway, into 50MW data center",
+   "publisher": "DatacenterDynamics",
+   "date": "",
+   "url": "https://www.datacenterdynamics.com/en/news/t1-energy-secures-approval-to-convert-solar-manufacturing-campus-in-mo-i-rana-norway-into-50mw-data-center/"
+  },
+  {
+   "title": "FREYR Battery insights",
+   "publisher": "T1 Energy",
+   "date": "",
+   "url": "https://t1energy.com/news/freyr-battery-insights-febuary"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The pilot line never proved the licensed process, so the gigafactory step could not be taken.",
+ "metrics": {
+  "nameplate": "never"
+ }
+}

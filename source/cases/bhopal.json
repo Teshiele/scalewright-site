@@ -1,0 +1,103 @@
+{
+ "slug": "bhopal",
+ "title": "Bhopal: safety systems switched off at a pesticide plant",
+ "org": "Union Carbide India Ltd",
+ "tech": "Pesticide manufacture using stored methyl isocyanate (MIC)",
+ "sector": "chemicals",
+ "country": "India",
+ "years": "1984",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "safety",
+  "leadership"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "safety",
+  "team"
+ ],
+ "summary": "In the early hours of 3 December 1984, water entered a storage tank of methyl isocyanate at the Union Carbide India plant in Bhopal, and a runaway reaction lifted a relief valve. A toxic cloud drifted over nearby homes. The refrigeration that should have kept the tank cold had been decommissioned, the flare had been out of service for about three months, and the scrubber was not working when needed. About 2,000 people died within a short time, many more later, and tens of thousands were injured. It remains the worst industrial disaster on record.",
+ "timeline": [
+  [
+   "Before 1984",
+   "Tank refrigeration decommissioned; flare out of service for about three months."
+  ],
+  [
+   "2–3 December 1984",
+   "Water enters an MIC tank; runaway reaction; toxic release over the city."
+  ],
+  [
+   "After",
+   "Thousands dead and injured; decades of legal and health consequences."
+  ]
+ ],
+ "lessons": [
+  "Large inventories of very toxic intermediates are a choice; reduce them where you can.",
+  "Every safety system switched off “for now” must be known and approved at the top.",
+  "Runaway reactions can happen in storage, not just in reactors."
+ ],
+ "questions": [
+  "How much of our most hazardous material do we really need to store?",
+  "Which safety systems are out of service right now, and who knows?",
+  "Have we studied what happens if contamination gets into storage tanks?"
+ ],
+ "lesson": "Every safety system switched off “for now” must be known at the top.",
+ "chapters": [
+  8,
+  11,
+  23
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "process safety",
+  "Bhopal",
+  "methyl isocyanate",
+  "MIC",
+  "Union Carbide",
+  "toxic release",
+  "runaway reaction",
+  "inherent safety",
+  "India"
+ ],
+ "sources": [
+  {
+   "title": "Union Carbide India Ltd, Bhopal, India. 3rd December 1984",
+   "publisher": "UK Health and Safety Executive",
+   "date": "",
+   "url": "https://www.hse.gov.uk/comah/sragtech/caseuncarbide84.htm"
+  },
+  {
+   "title": "Bhopal at 30: lessons still being learned",
+   "publisher": "Scientific American",
+   "date": "2014-12",
+   "url": "https://www.scientificamerican.com/blog/talking-back/bhopal-at-30-lessons-still-being-learned/"
+  },
+  {
+   "title": "Bhopal root cause analysis: deadliest industrial accident in history",
+   "publisher": "Journal of Petroleum Technology",
+   "date": "",
+   "url": "https://jpt.spe.org/bhopal-root-cause-analysis-deadliest-industrial-accident-history"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "An operating plant whose safety systems had been allowed to lapse.",
+ "metrics": {
+  "fatalities": 2000,
+  "approx": [
+   "fatalities"
+  ],
+  "min": [
+   "fatalities"
+  ],
+  "note": "About 2,000 died within a short time (UK HSE); later deaths make the total far higher."
+ }
+}

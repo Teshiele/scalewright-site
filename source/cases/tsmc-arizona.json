@@ -1,0 +1,102 @@
+{
+ "slug": "tsmc-arizona",
+ "title": "TSMC Arizona: copying a leading-edge fab to a new country",
+ "org": "TSMC",
+ "tech": "Leading-edge semiconductor fabrication outside Taiwan",
+ "sector": "semis",
+ "country": "United States",
+ "years": "2020–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "policy"
+ ],
+ "roles": [
+  "board",
+  "policy",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "TSMC announced its first advanced US chip plant in Phoenix, Arizona, in 2020. In July 2023 it pushed volume production from 2024 to 2025, citing a shortage of skilled workers to install specialised equipment, and its second Arizona fab was also delayed while US subsidies were negotiated. Production started in late 2024, with yields reported close to its Taiwan plants, and TSMC went on to expand its planned US investment several times.",
+ "timeline": [
+  [
+   "2020",
+   "Announces a leading-edge fab in Arizona."
+  ],
+  [
+   "July 2023",
+   "Delays volume production to 2025, citing a shortage of skilled installation workers."
+  ],
+  [
+   "January 2024",
+   "Second Arizona fab delayed as US grant terms remain unsettled."
+  ],
+  [
+   "Late 2024",
+   "Volume production begins at the first Arizona fab."
+  ]
+ ],
+ "lessons": [
+  "Copying a proven process to a new country is still a first plant for its people and supply chain.",
+  "Skilled installation and maintenance labour can be the bottleneck, not the technology.",
+  "Public subsidies help, but negotiating them can itself delay decisions."
+ ],
+ "questions": [
+  "Do we have the skilled people to build and run our plant where we are putting it?",
+  "Which local suppliers and services does our process depend on?",
+  "How does our timeline depend on a public funding decision?"
+ ],
+ "lesson": "Copying a proven process to a new country is still a first plant for its people.",
+ "chapters": [
+  21,
+  12,
+  20
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "semiconductors",
+  "fab",
+  "TSMC",
+  "Arizona",
+  "CHIPS Act",
+  "workforce",
+  "skilled labour",
+  "reshoring",
+  "chips"
+ ],
+ "sources": [
+  {
+   "title": "TSMC delays Arizona chip output to 2025 on worker shortages",
+   "publisher": "Bloomberg",
+   "date": "2023-07-20",
+   "url": "https://www.bloomberg.com/news/articles/2023-07-20/tsmc-to-delay-us-fab-production-until-2025-over-worker-shortages"
+  },
+  {
+   "title": "TSMC’s second factory in Arizona delayed as US grants remain in flux",
+   "publisher": "Bloomberg",
+   "date": "2024-01-18",
+   "url": "https://www.bloomberg.com/news/articles/2024-01-18/tsmc-s-second-fab-in-arizona-delayed-as-us-grants-remain-in-flux"
+  },
+  {
+   "title": "TSMC postpones mass production at Arizona fab to 2025",
+   "publisher": "Tom’s Hardware",
+   "date": "2023",
+   "url": "https://www.tomshardware.com/news/tsmc-postpones-mass-production-at-arizona-fab-to-2025"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The process was proven; the first plant in a new country had to build a workforce and supply base.",
+ "metrics": {
+  "delay_years": 1,
+  "nameplate": "reached",
+  "public_money": "yes"
+ }
+}

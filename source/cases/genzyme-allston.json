@@ -1,0 +1,99 @@
+{
+ "slug": "genzyme-allston",
+ "title": "Genzyme Allston: a virus in the bioreactors and a drug shortage",
+ "org": "Genzyme",
+ "tech": "Mammalian cell culture manufacture of enzyme replacement therapies",
+ "sector": "pharma",
+ "country": "United States",
+ "years": "2009–2010",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "safety"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "safety",
+  "customers"
+ ],
+ "summary": "Genzyme made its rare-disease enzyme drugs Cerezyme and Fabrazyme at a single plant in Allston, Massachusetts. In June 2009 a virus contamination in its bioreactors forced production to stop, and patients faced rationing worldwide. US regulators had already flagged manufacturing problems at the plant. In 2010 Genzyme signed a consent decree that included a $175 million payment and an independent overseer for the plant, and in 2011 it was bought by Sanofi.",
+ "timeline": [
+  [
+   "2008–2009",
+   "FDA inspections raise manufacturing concerns at the Allston plant."
+  ],
+  [
+   "June 2009",
+   "Viral contamination found in bioreactors; production of Cerezyme and Fabrazyme halts and supply is rationed."
+  ],
+  [
+   "May 2010",
+   "Genzyme agrees a consent decree, paying $175 million and accepting outside oversight."
+  ],
+  [
+   "2011",
+   "Sanofi completes its acquisition of Genzyme."
+  ]
+ ],
+ "lessons": [
+  "A single plant for a life-critical product is a single point of failure.",
+  "Regulator warnings are early signals, not paperwork.",
+  "Contamination control has to cover raw materials as well as the process."
+ ],
+ "questions": [
+  "If our only plant stopped for six months, who would be hurt and what would we do?",
+  "Which open findings from audits or inspections have we not fully closed?",
+  "Where could a contaminant enter through our raw materials?"
+ ],
+ "lesson": "A single plant for a life-critical product is a single point of failure.",
+ "chapters": [
+  19,
+  11,
+  20
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "biologics",
+  "cell culture",
+  "bioreactor",
+  "virus contamination",
+  "Genzyme",
+  "Cerezyme",
+  "drug shortage",
+  "consent decree",
+  "FDA",
+  "GMP"
+ ],
+ "sources": [
+  {
+   "title": "Genzyme signs consent decree relating to violations at Allston plant",
+   "publisher": "Pharmaceutical Technology",
+   "date": "2010",
+   "url": "https://www.pharmtech.com/view/genzyme-signs-consent-decree-relating-violations-allston-plant"
+  },
+  {
+   "title": "FDA fines Genzyme Corp $175 million for manufacturing problems",
+   "publisher": "Drug Discovery News",
+   "date": "2010",
+   "url": "https://www.drugdiscoverynews.com/fda-fines-genzyme-corp-175-million-for-manufacturing-problems-3876"
+  },
+  {
+   "title": "Genzyme Corp Form 10-K, fiscal 2009",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2010",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000732485/000104746910001574/a2196427z10-k.htm"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Running at scale, the risk sat in single-site supply and unresolved quality findings."
+}

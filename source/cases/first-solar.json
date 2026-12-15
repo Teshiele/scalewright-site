@@ -1,0 +1,96 @@
+{
+ "slug": "first-solar",
+ "title": "First Solar: a thin-film process taken to gigawatt scale",
+ "org": "First Solar",
+ "tech": "Cadmium telluride thin-film solar modules",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "1999–2009",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "unit-economics"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "investor",
+  "scientist"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "First Solar grew out of earlier work on cadmium telluride solar cells and started commercial production in Perrysburg, Ohio, in 2002. It focused on a fast, continuous deposition process and copied its production lines exactly as it expanded, and in 2009 became the first solar company to report manufacturing costs below $1 a watt.",
+ "timeline": [
+  [
+   "1990s",
+   "Solar Cells Inc. develops a vapour deposition process for cadmium telluride films, with research support from NREL."
+  ],
+  [
+   "1999",
+   "Renamed First Solar after a new investor takes control."
+  ],
+  [
+   "2002",
+   "Commercial production starts in Perrysburg, Ohio."
+  ],
+  [
+   "2009",
+   "Reports manufacturing cost below $1 a watt, as new identical lines come online in Malaysia."
+  ]
+ ],
+ "lessons": [
+  "Make the manufacturing process the core technology, not just the cell.",
+  "Copy a proven line exactly before improving it; replication is how cost falls.",
+  "Long research partnerships can carry a technology through the years before it pays."
+ ],
+ "questions": [
+  "Is our process designed for high throughput from the start, or only for performance?",
+  "What would it take to copy our line exactly in another country?",
+  "What is our cost per unit at full output, and what drives it down with each line?"
+ ],
+ "lesson": "Copy a proven line exactly before improving it.",
+ "chapters": [
+  11,
+  5,
+  13
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "solar",
+  "thin film",
+  "cadmium telluride",
+  "CdTe",
+  "PV module",
+  "vapour deposition",
+  "manufacturing cost",
+  "copy exactly",
+  "Ohio"
+ ],
+ "sources": [
+  {
+   "title": "First Solar: quest for the $1 watt",
+   "publisher": "IEEE Spectrum",
+   "date": "",
+   "url": "https://spectrum.ieee.org/first-solar-quest-for-the-1-watt"
+  },
+  {
+   "title": "NREL, First Solar celebrate nearly 30 years of collaboration on cadmium telluride solar cell research",
+   "publisher": "NREL",
+   "date": "2021",
+   "url": "https://www.nrel.gov/news/features/2021/nrel-first-solar-celebrate-nearly-30-years-of-collaboration-on-cadmium-telluride-solar-cell-research.html"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The win was in replication: identical lines in new plants brought costs down.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

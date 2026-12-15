@@ -1,0 +1,88 @@
+{
+ "slug": "t2-laboratories",
+ "title": "T2 Laboratories: a batch reaction scaled without its hazard known",
+ "org": "T2 Laboratories",
+ "tech": "Batch synthesis of a fuel additive (MCMT)",
+ "sector": "chemicals",
+ "country": "United States",
+ "years": "2004–2007",
+ "stage": "plant-two",
+ "gate": "B",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "safety",
+  "scale-physics"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "cto-founder"
+ ],
+ "topics": [
+  "safety"
+ ],
+ "summary": "In December 2007 a runaway reaction in a batch reactor at a small chemical maker in Jacksonville, Florida, caused an explosion that killed four people and injured 32. The US Chemical Safety Board found the company had not recognised the runaway hazard of its process and that the cooling system had no redundancy.",
+ "timeline": [
+  [
+   "2004",
+   "The company begins making a gasoline additive in a 2,450-gallon batch reactor, scaled up from small batches."
+  ],
+  [
+   "19 December 2007",
+   "Cooling fails during a batch, the reaction runs away and the reactor explodes; four people die."
+  ],
+  [
+   "September 2009",
+   "The CSB report finds the runaway hazard was not recognised and recommends reactive hazard training for chemistry and engineering students."
+  ]
+ ],
+ "lessons": [
+  "Measure the heat of reaction and the decomposition behaviour before you scale, not after.",
+  "Cooling capacity grows more slowly than volume; a reaction that is safe in a flask can run away in a vessel.",
+  "Any single point of failure in cooling is a single point of failure in the plant."
+ ],
+ "questions": [
+  "Have we measured the heat of reaction and onset of decomposition for every step?",
+  "What happens to our reaction if cooling fails for ten minutes at full scale?",
+  "Who on the team is qualified to assess reactive hazards?"
+ ],
+ "lesson": "Know the reaction’s runaway hazard before you scale it.",
+ "chapters": [
+  8,
+  5,
+  7
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "runaway reaction",
+  "exotherm",
+  "reactive hazard",
+  "batch reactor",
+  "cooling",
+  "explosion",
+  "calorimetry",
+  "thermal hazard"
+ ],
+ "sources": [
+  {
+   "title": "T2 Laboratories, Inc. runaway reaction: investigation report",
+   "publisher": "US Chemical Safety Board",
+   "date": "2009-09",
+   "url": "https://www.csb.gov/assets/1/20/T2_Final_Copy_9_17_09.pdf"
+  },
+  {
+   "title": "CSB finds T2 Laboratories explosion caused by failure of cooling system resulting in runaway chemical reaction",
+   "publisher": "US Chemical Safety Board",
+   "date": "2009-09",
+   "url": "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The process went from small batches to a production reactor without the thermal hazard evidence that scale-up demands.",
+ "metrics": {
+  "fatalities": 4
+ }
+}

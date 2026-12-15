@@ -181,6 +181,9 @@ def build(g):
         ('What makes a process safe to scale?','/read/08-process-safety-is-a-product-feature/','foak'),('Where does AI actually help?','/read/03-ai-changes-the-economics-of-learning/','foak')]
     qs=''.join(f'<a class="tq" href="{u}"><h4>{q}</h4><span class="tqb" style="color:{BY[k]["ink"]}">{BY[k]["title"]}</span></a>' for q,u,k in QS if k in BY)
     nb={2:'Two',3:'Three',4:'Four'}[len(BOOKS)]
+    import glob as _g
+    _n=len(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases','*.json')))
+    NCASES=f'<span><b>{_n}</b>public cases</span>' if HAS_CASES and _n else ''
     cases_band=('<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">The case library</p><h2 class="big mb0">Learn from<br><em>other people&rsquo;s</em> plants.</h2></div>'
                 '<div><p class="lede w">Public deep tech scale-up stories, good and bad, tagged by sector, stage and gate, with what each one teaches. Or describe your project and find the cases closest to it.</p>'
                 '<div class="ctas"><a class="btn" href="/cases/">Browse the cases</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div></section>') if HAS_CASES else ''
@@ -189,7 +192,7 @@ def build(g):
 <h1>Lab to plant.<br><em>Every step,</em><br>every seat{ast()}</h1>
 <div class="lib-lg"><p class="lede">{nb} field guides on taking deep tech from the first bench result to the second plant, for investors, boards, CTOs, engineers, scientists and public funders. Free to read online, with the tools and sources behind every page.</p>
 <div class="by">{g.photo('ph-s')}<p><b>By Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/about/">About the author</a></p></div></div>
-<div class="proof"><span><b>{len(BOOKS)}</b>field guides</span><span><b>5</b>gates, one map</span><span><b>24</b>chapters free online</span><span><b>{len(g.TOOLS)}</b>free tools</span><span><b>0</b>sign-ups needed</span></div>
+<div class="proof"><span><b>{len(BOOKS)}</b>field guides</span><span><b>5</b>gates, one map</span><span><b>24</b>chapters free online</span>{NCASES}<span><b>{len(g.TOOLS)}</b>free tools</span><span><b>0</b>sign-ups needed</span></div>
 {picker()}</div></section>
 <section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The Library</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up. Read the one you need now; they all share one map, Tesh&rsquo;s Five Gates. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
 <section class="tight"><div class="wrap"><p class="kick">The map &middot; Tesh&rsquo;s Five Gates</p><h2 class="big mb0">Five decisions.<br><em>Every book.</em></h2>{spine()}
