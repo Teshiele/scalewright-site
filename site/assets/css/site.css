@@ -737,3 +737,24 @@ html.mo .ftw.go .l{animation:ftUp .5s cubic-bezier(.2,.7,.3,1) both;animation-de
 html.mo .ftw.go .orb{animation:ftDrop .95s cubic-bezier(.3,.6,.4,1) both,ftBreath 4.8s ease-in-out 1.2s infinite;animation-delay:calc(var(--n) * 40ms + 120ms),1.2s}
 html.mo .ftw.go .seed{animation:ftSeed .7s cubic-bezier(.3,.6,.4,1) both;animation-delay:calc(var(--n) * 40ms + 380ms)}
 html.mo .ftw.pre{visibility:hidden}
+/* Home first screen v5: promise, one plain line, and each seat's value up front */
+.h5g{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.h5 .rot-k{margin-bottom:18px}
+.h5-l{max-width:34ch;font-size:21px!important;line-height:1.5!important;color:#DCE3EC!important;margin:26px 0 0!important}
+.h5-p{display:flex;flex-wrap:wrap;gap:8px 18px;margin:22px 0 0;font:500 13px Plex,monospace;letter-spacing:.08em;text-transform:uppercase;color:#8E98AA}
+.h5-p span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2EE9FF;box-shadow:0 0 8px #2EE9FF;margin:0 9px 2px 0;vertical-align:middle}
+.h5-p b{color:#EEF2F7;font-weight:600}
+.h5-by{margin:18px 0 0;color:#8E98AA;font-size:15px}
+.h5r .kick{margin:0 0 14px}
+.h5s{list-style:none;margin:0;padding:0;border:1px solid rgba(46,233,255,.4);border-radius:16px;background:linear-gradient(180deg,rgba(46,233,255,.07),rgba(46,233,255,.02));box-shadow:0 0 40px rgba(46,233,255,.08);overflow:hidden}
+.h5s li+li{border-top:1px solid #1A2430}
+.h5s a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;text-decoration:none;color:inherit;transition:background .2s}
+.h5s a:hover{background:rgba(46,233,255,.08)}
+.h5s b{font-weight:600;font-size:17px;color:#EEF2F7}
+.h5s span{grid-column:1;color:#BAC3D0;font-size:15.5px;line-height:1.45}
+.h5s i{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;color:#2EE9FF;font-size:20px;transition:transform .2s}
+.h5s a:hover i{transform:translateX(4px)}
+@media (max-width:900px){.h5g{grid-template-columns:1fr;gap:36px}.h5-l{font-size:19px!important}.h5s a{padding:14px 18px}}
+.h5g{grid-template-areas:"l r" "b r";align-items:end;row-gap:0}
+.h5l{grid-area:l}.h5r{grid-area:r;align-self:center}.h5b{grid-area:b;align-self:start}
+@media (max-width:900px){.h5g{grid-template-areas:"l" "r" "b";row-gap:32px}.h5-p{font-size:11.5px;gap:6px 14px}.h5-l{margin-top:20px!important}}

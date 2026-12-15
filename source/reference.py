@@ -213,13 +213,16 @@ def build(g, L):
     idx = ('<dl class="idx">' + (f'<div><dt>{S["n"]}</dt><dd><a href="/cases/">Public cases</a>, coded by stage, gate and outcome</dd></div>' if HAS else '') +
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
-    home = f'''<section class="lib-hero home3"><div class="wrap">
-<p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span> <span class="rot-s">Lab to plant &middot; every step, every seat</span></p>
+    seats = ''.join(f'<li><a href="/for/{k}/"><b>{r["name"]}</b><span>{r["short"]}</span><i aria-hidden="true">&rarr;</i></a></li>' for k, r in R.items())
+    home = f'''<section class="lib-hero home3 h5"><div class="wrap h5g">
+<div class="h5l">
+<p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-{f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
-<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
-<div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
-<div class="seat-h"><p class="kick">Pick your seat</p><h2 class="big mb0">What it does<br><em>for you.</em></h2></div>{tiles()}
+<p class="lede h5-l">A free guide to taking new technology from the lab to its first full-scale plant, built on real projects that worked and ones that didn&rsquo;t.</p>
+</div>
+<div class="h5b">{f"""<p class="h5-p"><span><b>{S['n']}</b> real projects</span><span>Every source linked</span><span>Free, no sign-up</span></p>""" if HAS else ''}
+<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
+<div class="h5r"><p class="kick">What it does for you</p><ul class="h5s">{seats}</ul></div>
 </div></section>
 {numbers()}
 <section class="tight"><div class="wrap">{picker()}</div></section>
