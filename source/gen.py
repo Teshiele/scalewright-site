@@ -12,12 +12,20 @@ CFG=dict(
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
   contact_email='hello@teshiele.com',
   launch='January 2027',
+  # The library. Amazon links stay empty until each book is live on KDP; empty = no buy button.
+  # read = the book's free web edition path once it exists (e.g. /read/pilot-optional/). show=False keeps a book off the site.
+  books=dict(
+    lab=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
+    pilot=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
+    foak=dict(show=True, amazon_print='', amazon_kindle='', read='/read/'),
+  ),
 )
 AUTHOR='Teshiele Devprasad'
 UPDATED='2026-12-15'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/read/','Read online'),('/tools/','Tools'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
+NAV=[('/path/','Find your path'),('/library/','Library'),('/read/','Read online'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(3,('/cases/','Cases'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
@@ -77,7 +85,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=5">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="stylesheet" href="/assets/css/site.css?v=6">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -91,8 +99,8 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of <i>First of a Kind</i>, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the plant. No consulting. The whole book is free to read here, with its tools. The paperback and Kindle editions are there if you want it on your desk.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/read/">Read the book online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">The Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
+<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of the field guides to scaling deep tech, from the lab bench to the second plant, for the investors, boards, CTOs, engineers and scientists who take it there. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/library/">The library</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
@@ -261,61 +269,6 @@ def series(intro=True):
 {rows}</div>
 <figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Scope of the two books still being written may change. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
 <div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
-
-page('/',f'{AUTHOR} | First of a Kind: scaling deep tech from pilot plant to profit',
- 'Teshiele Devprasad, Chemical Engineer (MIChemE), on taking deep tech from the lab to the first commercial plant. Read First of a Kind free online, use Tesh’s Five Gates, follow the Field Guide.',
-f'''<section class="hero home"><div class="wrap g">
-<div><p class="kick">For deep tech investors, CTOs, engineers and scientists</p>
-<h1 class="display">First of<br>a <em>Kind</em></h1>
-<p class="lede">Scaling deep tech from pilot plant to profit: a field guide to everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.</p>
-<div class="by">{photo('ph-s')}<p><b>By Teshiele Devprasad</b><br><span class="mute">{BIO_SHORT}</span> <a href="/about/">About the author</a></p></div>
-<div class="ctas"><a class="btn xl" href="/read/">Read the book free online</a></div>
-<p class="small mute" style="margin-top:14px">All 24 chapters, with sources. {('<a href="/book/">Or get the paperback or Kindle edition</a>.') if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle from {CFG["launch"]}.'}</p></div>
-<figure class="hcov">{cover(lazy=False)}<figcaption><b>F**K?</b> Read it twice. FOAK is the industry&rsquo;s shorthand for the first-of-a-kind plant: the first one built at commercial scale, and the first one expected to earn its keep.</figcaption></figure>
-</div></section>
-
-<section class="tight start alt"><div class="wrap"><p class="kick">Start here</p><h2 class="big">Three ways <em>in.</em></h2>
-<div class="g3 mt40">
-<a class="card route" href="/read/01-why-good-science-dies/"><span class="n">01</span><h3>Read from Chapter 1</h3><p class="mute">Start at the beginning: why good science dies on the way out of the lab. All 24 chapters, in order.</p><span class="go">Start reading</span></a>
-<a class="card route" href="/scorecard/"><span class="n">02</span><h3>Score your project</h3><p class="mute">Fifteen questions across the five gates where scale-up projects get waved through. Free, no sign-up.</p><span class="go">Take the scorecard</span></a>
-<div class="card route"><span class="n">03</span><h3>Jump to your role</h3><p class="mute">The book&rsquo;s advice for your seat at the table, on one page.</p>
-<div class="roles"><a href="/read/by-role/#investors">Investor</a><a href="/read/by-role/#ctos">CTO or founder</a><a href="/read/by-role/#engineers">Engineer</a><a href="/read/by-role/#scientists">Scientist</a></div></div>
-</div></div></section>
-
-<section><div class="wrap">
-<div class="g2"><div><p class="kick">The framework &middot; Tesh’s Five Gates</p><h2 class="big">Five gates.<br><em>No waving through.</em></h2></div>
-<p class="lede w">Scale-up projects rarely fail at random. They fail at the same five handovers, usually because a gate was passed on a promise instead of evidence.</p></div>
-{diagram()}
-{gates_list()}
-<div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/read/gates/">The gates in full</a></div>
-</div></section>
-
-<section class="alt"><div class="wrap">{series()}</div></section>
-
-<section class="dark"><div class="wrap">
-<p class="kick">The valley has a postcode</p>
-<h2 class="big">Too expensive for grants.<br><em>Too slow for venture.</em><br>Too unproven for banks.</h2>
-<div class="g2 mt40"><p class="lede w mb0">Between the first integrated prototype and the first plant that earns its keep, almost every kind of capital gets nervous at once. That&rsquo;s where the money, the time and the stress of deep tech pile up.</p>
-<div><p class="mute">It rarely dies of anything new. A trace impurity that only shows up once the recycle loop closes. A ramp-up plan written for the fast case. A customer qualification that takes three times longer than the pitch deck said. Predictable things, which is the good news: predictable things can be planned for.</p></div></div>
-</div></section>
-
-<section><div class="wrap"><p class="kick">Written for four seats at the same table</p>
-<h2 class="big">Most scale-up failures happen<br><em>between</em> what they each know.</h2>
-{who()}</div></section>
-
-<section class="alt tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
-<div><p class="lede w">The book, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>
-<div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a>{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
-</div></section>
-
-<section><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
-<p class="mute">No consulting. The whole book is free to read here, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want it on your desk.</p>
-<p><a href="/about/">More about me</a></p></div>
-<div>{optin()}</div>
-</div></section>
-''')
 
 # ================= BOOK =================
 BOOK_FAQ_HTML,BOOK_FAQ_LD=faq(BOOK_FAQ,'Questions about scaling deep tech')
@@ -617,7 +570,10 @@ Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 ''')
-urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']  # read.py rewrites the sitemap
+import sys as _sys; _sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import library as _library
+LIB_URLS=_library.build(_sys.modules[__name__]) or []
+urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']+LIB_URLS  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder
 print('built')

@@ -471,7 +471,7 @@ for src, dst in (('read.css', 'assets/css/read.css'), ('read.js', 'assets/js/rea
     open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(open(os.path.join(HERE, src), encoding='utf-8').read())
 
 # sitemap with the reading pages
-urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + \
+urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + gen.LIB_URLS + \
        [f"/read/{s['slug']}/" for s in SECS] + ['/read/gates/', '/read/by-role/', '/read/boxes/']
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{gen.UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 
@@ -487,6 +487,10 @@ L = [f"# {gen.AUTHOR}: First of a Kind", '',
      f"- [Five Gates checklists]({SITE}/read/gates/): the evidence each gate needs, linked to the chapters",
      f"- [Advice by role]({SITE}/read/by-role/): what investors, CTOs, engineers and scientists should each take away",
      f"- [Five Gates scorecard]({SITE}/scorecard/): fifteen questions to grade a project, free PDF",
+     f"- [The library]({SITE}/library/): how the field guides fit together, from the lab bench to the second plant",
+     f"- [Find your path]({SITE}/path/): reading paths by role (investor, board, CTO or founder, engineer, scientist, policy maker) and project stage",
+     f"- [Pilot Optional]({SITE}/books/pilot-optional/): when to go straight from lab to plant, and what has to replace the pilot",
+     f"- [It Works in the Lab]({SITE}/books/it-works-in-the-lab/): the bench choices that decide whether an invention survives the plant",
      f"- [Free tools]({SITE}/tools/): techno-economic analysis template, gate checklists, diligence list, decision paper",
      f"- [About the author]({SITE}/about/)", '',
      '## Chapters (free to read)', '']
