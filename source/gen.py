@@ -223,13 +223,13 @@ SER_STAGES=[('Lab','TRL 3&ndash;4'),('Pilot','TRL 5&ndash;6'),('Demo','TRL 7'),(
 # (gate letter, column it sits before)
 SER_GATES=[('A',2),('B',3),('C',4),('D',4.5),('E',5)]
 SERIES=[
- dict(n='3',key='b3',status='In planning',title='Design it to scale',sub='Lab to next scale',start=1,end=3,
+ dict(n='3',verb='Design',key='b3',status='In planning',title='Design it to scale',sub='Lab to next scale',start=1,end=3,
       who='For scientists and founders',
       line='How to design lab technology so it can be built big: the choices at the bench that decide whether it ever leaves the lab.'),
- dict(n='2',key='b2',status='Coming January 2027',title='Pilot Optional',sub='Lab to plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
+ dict(n='2',verb='Decide',key='b2',status='Coming January 2027',title='Pilot Optional',sub='Lab to plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
       who='For CTOs, investors and engineers',
       line='When to go straight from lab to plant, when a smaller pilot will do, and when the pilot plant is worth every penny.'),
- dict(n='1',key='b1',status='Read free now',title='First of a Kind',sub='Pilot to profit',start=2,end=6,href='/read/',
+ dict(n='1',verb='Build',key='b1',status='Read free now',title='First of a Kind',sub='Pilot to profit',start=2,end=6,href='/read/',
       who='For investors, CTOs, engineers and scientists',
       line='Everything that breaks between the first working prototype and the first plant that pays for itself.'),
 ]
@@ -250,7 +250,7 @@ def series(intro=True):
     for b in SERIES:
         tag=f'<a class="sr-go" href="{b["href"]}">{b["status"]}</a>' if b.get('href') else f'<span class="sr-tag">{b["status"]}</span>'
         skip='<span class="sr-skip" aria-hidden="true">skip &middot; shrink &middot; keep</span>' if b.get('skip') else ''
-        rows+=(f'<div class="sr-row {b["key"]}"><div class="sr-lab"><span class="sr-n">Book {b["n"]}</span></div>'
+        rows+=(f'<div class="sr-row {b["key"]}"><div class="sr-lab"><span class="sr-n">{b["verb"]}</span></div>'
                f'<div class="sr-bar" style="grid-column:{b["start"]+1}/{b["end"]+1}">{skip}<div class="sr-txt"><h3>{b["title"]}</h3><p class="sr-sub">{b["sub"]}</p><p class="sr-line">{b["line"]}</p><p class="sr-who">{b["who"]}</p>{tag}</div></div></div>')
     dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for d,a,b,c in SER_DIMS)
     head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Three books.<br><em>One journey.</em></h2></div>'
@@ -259,8 +259,8 @@ def series(intro=True):
 <div class="sr-grid"><div class="sr-st sr-corner"><span>Stage</span></div>{cols}
 <div class="sr-gates" style="grid-column:2/7"><span class="sr-gl">Tesh’s Five Gates</span>{gates}</div>
 {rows}</div>
-<figcaption class="small mute">Books 2 and 3 are in development; titles and scope may change. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
-<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Book 3<br><span>Design it to scale</span></th><th scope="col">Book 2<br><span>Pilot Optional</span></th><th scope="col">Book 1<br><span>First of a Kind</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
+<figcaption class="small mute">The two books still in development carry working titles; titles and scope may change. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
+<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col">Design<br><span>Design it to scale</span></th><th scope="col">Decide<br><span>Pilot Optional</span></th><th scope="col">Build<br><span>First of a Kind</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
 
 page('/',f'{AUTHOR} | First of a Kind: scaling deep tech from pilot plant to profit',
  'Teshiele Devprasad, Chemical Engineer (MIChemE), on taking deep tech from the lab to the first commercial plant. Read First of a Kind free online, use Tesh’s Five Gates, follow the Field Guide.',
