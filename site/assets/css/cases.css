@@ -121,3 +121,5 @@
 .mbench ul{margin:6px 0 0;padding-left:18px}
 .lib-stats{grid-template-columns:repeat(4,1fr);max-width:none}
 @media (max-width:760px){.lib-stats{grid-template-columns:repeat(2,1fr)}.lib-stats div{padding:22px 18px;border-bottom:1px solid var(--line)}.lib-stats b{font-size:42px}}
+.cs-hero{padding-top:48px}
+@media (max-width:760px){.cs-hero{padding:22px 0 40px}.cs-h1{font-size:34px;line-height:1.06}.crumb{font-size:12px;margin-bottom:14px}.crumb span[aria-current]{display:none}.crumb span:nth-last-child(2){display:none}}
