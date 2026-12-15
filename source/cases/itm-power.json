@@ -1,0 +1,102 @@
+{
+ "slug": "itm-power",
+ "title": "ITM Power: a gigawatt factory before the product was ready to ship",
+ "org": "ITM Power",
+ "tech": "PEM electrolysers",
+ "sector": "hydrogen",
+ "country": "United Kingdom",
+ "years": "2021–2023",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "quality",
+  "leadership"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers",
+  "team"
+ ],
+ "summary": "ITM Power opened a factory in Sheffield with a claimed capacity of 1 gigawatt of electrolysers a year in early 2022. Its new 2 megawatt product then ran into manufacturing and testing delays, warranty provisions rose, deliveries fell short of guidance and the company issued a string of profit warnings as its long-serving chief executive stepped down. A new leadership team reset the product range and targets.",
+ "timeline": [
+  [
+   "January 2022",
+   "Bessemer Park, a factory with claimed capacity of 1 GW a year, is completed."
+  ],
+  [
+   "September 2022",
+   "The chief executive of nearly 14 years announces he will step down."
+  ],
+  [
+   "October 2022",
+   "Warns of delays in tooling and testing of its new 2 MW units; output guided to 48 to 65 MW for the year."
+  ],
+  [
+   "2023",
+   "Further warnings; new management narrows the product line and resets delivery targets."
+  ]
+ ],
+ "lessons": [
+  "Factory capacity is not output; a product has to be tested, reliable and shippable first.",
+  "Thin performance data turns into warranty provisions and lost customer confidence.",
+  "Count delivered, accepted megawatts, not nameplate gigawatts."
+ ],
+ "questions": [
+  "How many units have we built, tested and had accepted by a customer at full rating?",
+  "What performance data do we have to back our warranties?",
+  "What does our factory actually produce per week today?"
+ ],
+ "lesson": "Count delivered, accepted output, not nameplate capacity.",
+ "chapters": [
+  11,
+  19,
+  10,
+  21
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "electrolyser",
+  "PEM",
+  "proton exchange membrane",
+  "green hydrogen",
+  "stack",
+  "warranty",
+  "factory",
+  "Sheffield",
+  "profit warning"
+ ],
+ "sources": [
+  {
+   "title": "ITM warns of project delays as production issues bite",
+   "publisher": "Hydrogen Economist (H2 Tech)",
+   "date": "2022-10-27",
+   "url": "https://h2-tech.com/articles/2022/q4-2022/hydrogen-economist/itm-warns-of-project-delays-as-production-issues-bite/"
+  },
+  {
+   "title": "ITM Power issues profit warning",
+   "publisher": "H2 View",
+   "date": "2023",
+   "url": "https://www.h2-view.com/story/itm-power-issues-profit-warning/"
+  },
+  {
+   "title": "ITM Power final results, 14 September 2022",
+   "publisher": "ITM Power via Investegate",
+   "date": "2022-09-14",
+   "url": "https://www.investegate.co.uk/announcement/rns/itm-power--itm/final-results/7314138"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The factory was ready before the new product had the testing and reliability data to ramp production with confidence."
+}

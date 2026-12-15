@@ -1,0 +1,85 @@
+{
+ "slug": "flixborough",
+ "title": "Flixborough: a temporary pipe in a full-scale plant",
+ "org": "Nypro (UK)",
+ "tech": "Cyclohexane oxidation for nylon intermediates",
+ "sector": "chemicals",
+ "country": "United Kingdom",
+ "years": "1974",
+ "stage": "plant-two",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "safety",
+  "leadership"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "safety"
+ ],
+ "summary": "On 1 June 1974 a temporary bypass pipe, installed between two reactors at a cyclohexane plant in Flixborough, England, failed. The vapour cloud exploded and killed 28 people. The modification had been designed and fitted quickly, without the engineering the original plant had received.",
+ "timeline": [
+  [
+   "March 1974",
+   "A crack is found in one of six reactors in series; it is removed and a temporary bypass pipe is fitted between its neighbours."
+  ],
+  [
+   "1 June 1974",
+   "The bypass fails during start-up, releasing hot cyclohexane that ignites; 28 people are killed and the site is destroyed."
+  ],
+  [
+   "1975",
+   "The court of inquiry finds the modification was designed without proper engineering or a check of its loads."
+  ]
+ ],
+ "lessons": [
+  "Every change to a running plant is a small scale-up; manage it like one.",
+  "Pressure to restart is when engineering review gets skipped.",
+  "Keep inventories of hazardous material as small as the process allows."
+ ],
+ "questions": [
+  "Who signs off a change to our plant, and what analysis do they need first?",
+  "Where are we carrying more hazardous inventory than the process needs?",
+  "What modifications have we made under time pressure that nobody has reviewed since?"
+ ],
+ "lesson": "Every change is a small scale-up; manage it like one.",
+ "chapters": [
+  8,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "explosion",
+  "management of change",
+  "process safety",
+  "vapour cloud",
+  "reactor",
+  "cyclohexane",
+  "bypass",
+  "modification",
+  "nylon"
+ ],
+ "sources": [
+  {
+   "title": "Flixborough (Nypro UK) explosion, 1 June 1974",
+   "publisher": "UK Health and Safety Executive",
+   "date": "",
+   "url": "https://www.hse.gov.uk/comah/sragtech/caseflixboroug74.htm"
+  },
+  {
+   "title": "The Flixborough disaster: report of the court of inquiry",
+   "publisher": "IChemE (reproduced)",
+   "date": "1975",
+   "url": "https://www.icheme.org/media/17752/the-flixborough-disaster-report-of-the-court-of-inquiry.pdf"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The plant was running at scale; a rushed modification put a new, unreviewed piece of design into it."
+}

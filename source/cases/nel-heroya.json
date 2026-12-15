@@ -1,0 +1,98 @@
+{
+ "slug": "nel-heroya",
+ "title": "Nel Herøya: an automated electrolyser factory built ahead of the orders",
+ "org": "Nel ASA",
+ "tech": "Alkaline electrolyser stacks",
+ "sector": "hydrogen",
+ "country": "Norway",
+ "years": "2021–2025",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "market",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "policy"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "Nel built a highly automated alkaline electrolyser production line at Herøya in Norway, sized for a fast-growing green hydrogen market. When orders came in far slower than expected, it adjusted capacity to demand in January 2025, temporarily stopping production at the plant and cutting jobs.",
+ "timeline": [
+  [
+   "2021–2022",
+   "Builds a new automated electrode and stack production line at Herøya, designed for gigawatt-scale output."
+  ],
+  [
+   "2023–2024",
+   "Hydrogen project final investment decisions lag forecasts across Europe; order intake falls."
+  ],
+  [
+   "January 2025",
+   "Announces it will adjust Herøya capacity to market demand, temporarily halting production and reducing staff."
+  ]
+ ],
+ "lessons": [
+  "Manufacturing capacity is only an asset when there are orders to fill it.",
+  "In a market that depends on customers’ own investment decisions, their delays become yours.",
+  "Build modular capacity that can grow with signed orders, not with forecasts."
+ ],
+ "questions": [
+  "How much of our planned capacity is covered by firm orders rather than forecasts?",
+  "Which of our customers still need their own financing or subsidy decisions?",
+  "Can our plant run profitably at a quarter of its capacity?"
+ ],
+ "lesson": "Manufacturing capacity is only an asset when there are orders to fill it.",
+ "chapters": [
+  15,
+  18,
+  17,
+  23
+ ],
+ "tools": [
+  "decision-paper",
+  "tea"
+ ],
+ "keywords": [
+  "electrolyser",
+  "electrolyzer",
+  "alkaline",
+  "green hydrogen",
+  "gigafactory",
+  "automation",
+  "order intake",
+  "stack",
+  "Norway"
+ ],
+ "sources": [
+  {
+   "title": "Nel ASA adjusts capacity to market demand",
+   "publisher": "Euronext company news",
+   "date": "2025-01-13",
+   "url": "https://live.euronext.com/en/products/equities/company-news/2025-01-13-nel-asa-adjusts-capacity-market-demand"
+  },
+  {
+   "title": "Nel implements cuts and temporarily stops production at Alkaline in Herøya",
+   "publisher": "Hydrogen Central",
+   "date": "2025",
+   "url": "https://hydrogen-central.com/nel-implements-cuts-and-temporarily-stops-production-at-alkaline-in-heroya/"
+  },
+  {
+   "title": "Lackluster hydrogen demand forces kit makers to cut costs, call off bets",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2025-02-28",
+   "url": "https://www.spglobal.com/commodity-insights/en/news-research/latest-news/energy-transition/022825-lackluster-hydrogen-demand-forces-kit-makers-to-cut-costs-call-off-bets"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to build gigawatt-scale capacity rested on a demand forecast rather than signed orders."
+}

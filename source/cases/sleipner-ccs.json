@@ -1,0 +1,93 @@
+{
+ "slug": "sleipner-ccs",
+ "title": "Sleipner: CO2 stored under the North Sea since 1996",
+ "org": "Statoil (now Equinor)",
+ "tech": "Separation of CO2 from natural gas and storage in a saline aquifer",
+ "sector": "carbon",
+ "country": "Norway",
+ "years": "1991–present",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "policy"
+ ],
+ "roles": [
+  "policy",
+  "engineer",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Gas from the Sleipner field contained too much CO2 to sell. Norway’s carbon tax, introduced in 1991, made it cheaper to separate the CO2 and inject it into a deep saline formation than to vent it. Since 1996 about a million tonnes a year have been stored, with seismic monitoring showing where it goes, making Sleipner the longest-running industrial CO2 storage project.",
+ "timeline": [
+  [
+   "1991",
+   "Norway introduces a tax on CO2 emissions from offshore oil and gas."
+  ],
+  [
+   "1996",
+   "Injection starts into the Utsira formation, about 1 km below the seabed."
+  ],
+  [
+   "1996–present",
+   "Repeated seismic surveys track the CO2 plume; more than 20 million tonnes are stored over the following decades."
+  ]
+ ],
+ "lessons": [
+  "A clear, stable price on the alternative turns a technology option into a business case.",
+  "Monitoring is part of the product: show where the CO2 goes, every year.",
+  "A storage project built around an existing operation avoids most first-plant risks."
+ ],
+ "questions": [
+  "What price or rule makes our technology the cheaper choice, and how stable is it?",
+  "What evidence will we publish that our product does what we claim?",
+  "Which existing operation could host our first unit?"
+ ],
+ "lesson": "A stable price on the alternative turns an option into a business case.",
+ "chapters": [
+  20,
+  17,
+  13
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "carbon storage",
+  "CCS",
+  "saline aquifer",
+  "carbon tax",
+  "natural gas",
+  "offshore",
+  "seismic monitoring",
+  "CO2 injection",
+  "North Sea"
+ ],
+ "sources": [
+  {
+   "title": "Sleipner carbon capture and storage project",
+   "publisher": "Institution of Civil Engineers",
+   "date": "",
+   "url": "https://www.ice.org.uk/engineering-resources/case-studies/sleipner-carbon-capture-and-storage-project/"
+  },
+  {
+   "title": "Norway’s Sleipner: where CO2 has been buried in the rock since 1996",
+   "publisher": "Vattenfall",
+   "date": "2024",
+   "url": "https://group.vattenfall.com/press-and-media/newsroom/2024/norways-sleipner-where-co2-has-been-buried-in-the-rock-since-1996/"
+  },
+  {
+   "title": "Sleipner fact sheet: carbon dioxide capture and storage project",
+   "publisher": "MIT Carbon Capture and Sequestration Technologies",
+   "date": "",
+   "url": "https://web.mit.edu/sequestration/tools/projects/sleipner.html"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The project has run at scale for decades; its lesson is how policy, an existing operation and monitoring made it repeatable."
+}

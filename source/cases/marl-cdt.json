@@ -1,0 +1,93 @@
+{
+ "slug": "marl-cdt",
+ "title": "Marl CDT fire: one plant, one bottleneck for the car industry",
+ "org": "Evonik Industries",
+ "tech": "Cyclododecatriene (CDT), precursor of nylon 12",
+ "sector": "chemicals",
+ "country": "Germany",
+ "years": "2012",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "feedstock",
+  "safety"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers",
+  "safety"
+ ],
+ "summary": "On 31 March 2012 a fire and explosion at the CDT plant in the Marl Chemical Park killed two people. CDT was a key precursor for nylon 12, used in car fuel and brake lines, and the outage threatened vehicle production worldwide until substitutes were qualified and the plant restarted.",
+ "timeline": [
+  [
+   "31 March 2012",
+   "Fire and explosion at the CDT plant in Marl; two workers die."
+  ],
+  [
+   "April 2012",
+   "Carmakers and suppliers meet to manage a nylon 12 shortage and fast-track approval of alternative materials."
+  ],
+  [
+   "December 2012",
+   "The plant restarts and full nylon 12 production resumes."
+  ]
+ ],
+ "lessons": [
+  "Map your bill of materials to single sources, all the way back to the precursors.",
+  "Qualify alternatives before you need them; doing it in a crisis takes weeks you do not have.",
+  "A safety incident at one supplier can become a supply crisis for a whole industry."
+ ],
+ "questions": [
+  "Which of our critical inputs come from one plant or one supplier?",
+  "How long would it take to qualify an alternative for each, and have we started?",
+  "Which of our customers depend on us as their single source?"
+ ],
+ "lesson": "Map your bill of materials to single sources, and qualify alternatives early.",
+ "chapters": [
+  12,
+  19,
+  8
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "supply chain",
+  "single source",
+  "nylon 12",
+  "polyamide",
+  "automotive",
+  "precursor",
+  "fire",
+  "shortage",
+  "qualification"
+ ],
+ "sources": [
+  {
+   "title": "Fire at the CDT plant on the grounds of the Marl Chemicals Park",
+   "publisher": "Evonik Industries",
+   "date": "2012",
+   "url": "https://corporate.evonik.com/en/media/press-releases/corporate/fire-at-the-cdt-plant-on-the-grounds-of-the-marl-chemicals-park-106518.html"
+  },
+  {
+   "title": "Key maker of auto resin may be out until winter",
+   "publisher": "CHEManager",
+   "date": "2012-04-18",
+   "url": "https://chemanager-online.com/en/news/key-maker-of-auto-resin-may-be-out-until-winter"
+  },
+  {
+   "title": "Evonik resumes full production of nylon 12",
+   "publisher": "Plastics Technology",
+   "date": "2012",
+   "url": "https://ptonline.com/articles/evonik-resumes-full-production-of-nylon-12"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "A plant running at scale became a single point of failure for a global supply chain."
+}

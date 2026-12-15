@@ -1,0 +1,102 @@
+{
+ "slug": "solyndra",
+ "title": "Solyndra: a novel solar design overtaken by the cost curve",
+ "org": "Solyndra",
+ "tech": "Cylindrical CIGS thin-film solar modules",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2005–2011",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "A"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "market",
+  "misrepresentation",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Solyndra made cylindrical thin-film solar panels and won a $535 million federal loan guarantee in 2009 to build a new factory. Its costs stayed far above conventional silicon panels as their prices collapsed, and it filed for bankruptcy in September 2011. A 2015 Inspector General report found its executives had given the government misleading information to secure the loan.",
+ "timeline": [
+  [
+   "2005",
+   "Founded to make cylindrical CIGS modules that need no tracking or heavy mounting."
+  ],
+  [
+   "2009",
+   "Receives the first loan guarantee under the federal programme, $535 million, for a new factory."
+  ],
+  [
+   "2010–2011",
+   "Silicon panel prices fall sharply; Solyndra cannot get its costs near the market price."
+  ],
+  [
+   "September 2011",
+   "Files for bankruptcy."
+  ],
+  [
+   "August 2015",
+   "The Department of Energy Inspector General reports that Solyndra misrepresented facts to obtain the guarantee."
+  ]
+ ],
+ "lessons": [
+  "Your cost target is set by the incumbent’s future price, not its price today.",
+  "A different design has to be cheaper at scale, not just better in the lab.",
+  "Public lenders need the same diligence on sales and contract claims as private ones."
+ ],
+ "questions": [
+  "What will the incumbent’s product cost when our first plant reaches full output?",
+  "Which of our advantages survive if the incumbent halves its price?",
+  "Could a lender verify every sales figure in our application?"
+ ],
+ "lesson": "Your cost target is the incumbent’s future price, not today’s.",
+ "chapters": [
+  4,
+  15,
+  17,
+  16
+ ],
+ "tools": [
+  "tea",
+  "diligence"
+ ],
+ "keywords": [
+  "solar",
+  "photovoltaic",
+  "PV",
+  "CIGS",
+  "thin film",
+  "module",
+  "loan guarantee",
+  "polysilicon",
+  "cost curve",
+  "factory"
+ ],
+ "sources": [
+  {
+   "title": "Special report: the Department of Energy’s loan guarantee to Solyndra (11-0078-I)",
+   "publisher": "US Department of Energy Office of Inspector General",
+   "date": "2015-08-26",
+   "url": "https://www.energy.gov/ig/articles/special-report-11-0078-i"
+  },
+  {
+   "title": "Remember Solyndra? The mistake was worse than we thought",
+   "publisher": "Fortune",
+   "date": "2015-08-27",
+   "url": "https://fortune.com/2015/08/27/remember-solyndra-mistake/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to build a large new factory assumed costs and demand that the falling price of silicon panels made impossible."
+}

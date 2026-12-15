@@ -1,0 +1,215 @@
+/* Deep tech case library: filters on /cases/ and the case matcher on /cases/match/. No tracking, no storage. */
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* ---------- library filters ---------- */
+  var F = $('#filters');
+  if (F) {
+    var cards = $$('#cgrid .cc'), sels = $$('select[data-f]', F), q = $('#q'), shown = $('#shown'), clear = $('#clear'), empty = $('#empty');
+    var params = new URLSearchParams(location.search);
+    sels.forEach(function (s) { var v = params.get(s.dataset.f); if (v && $('option[value="' + v + '"]', s)) s.value = v; });
+    if (params.get('q')) q.value = params.get('q');
+    function apply() {
+      var want = {}, n = 0, terms = q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      sels.forEach(function (s) { if (s.value) want[s.dataset.f] = s.value; s.classList.toggle('on', !!s.value); });
+      cards.forEach(function (c) {
+        var ok = Object.keys(want).every(function (k) { return (' ' + c.getAttribute('data-' + k) + ' ').indexOf(' ' + want[k] + ' ') > -1; }) &&
+          terms.every(function (t) { return c.dataset.text.indexOf(t) > -1; });
+        c.hidden = !ok; if (ok) n++;
+      });
+      shown.textContent = n; empty.hidden = n > 0;
+      var active = Object.keys(want).length || terms.length; clear.hidden = !active;
+      var p = new URLSearchParams(); Object.keys(want).forEach(function (k) { p.set(k, want[k]); }); if (terms.length) p.set('q', q.value.trim());
+      history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
+    }
+    function reset() { sels.forEach(function (s) { s.value = ''; }); q.value = ''; apply(); }
+    sels.forEach(function (s) { s.addEventListener('change', apply); });
+    q.addEventListener('input', apply); clear.addEventListener('click', reset);
+    $$('[data-clear]').forEach(function (b) { b.addEventListener('click', reset); });
+    apply();
+  }
+
+  /* ---------- matcher ---------- */
+  var M = $('#mform');
+  if (!M) return;
+  var ta = $('#mq'), count = $('#mcount'), res = $('#mres'), out = $('#mout'), aiout = $('#aiout'), DATA = null, last = null;
+  ta.addEventListener('input', function () { count.textContent = ta.value.length.toLocaleString() + ' / 1,500'; });
+  var STOP = 'a an and are as at be been but by can could do does for from has have how i if in into is it its my no not of on or our so than that the their them then there these they this to too up us was we were what when where which while who will with would you your about after also any been before being both each just more most much need other over some such very want make made using use used new based able per via'.split(' ');
+  var STOPS = {}; STOP.forEach(function (w) { STOPS[w] = 1; });
+  function stem(w) {
+    if (w.length > 5 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+    if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+  function toks(s) { return (s || '').toLowerCase().replace(/[^a-z0-9+\- ]+/g, ' ').split(/[\s\-]+/).filter(function (w) { return w.length > 1 && !STOPS[w]; }).map(stem); }
+  var SECTOR_WORDS = {
+    batteries: 'battery batteries cell cells cathode anode lithium li-ion lion sodium electrolyte solid-state gigafactory storage flow-battery',
+    'solar-wind': 'solar photovoltaic pv perovskite wafer module turbine wind thin-film panel',
+    hydrogen: 'hydrogen electrolyser electrolyzer electrolysis fuel-cell pem alkaline soec ammonia',
+    nuclear: 'nuclear reactor fission fusion smr uranium tokamak plasma fuel-rod',
+    carbon: 'carbon capture ccs ccus dac direct-air co2 sequestration removal storage-well',
+    fuels: 'biofuel ethanol diesel saf aviation-fuel jet biomass cellulosic gasification pyrolysis renewable-fuel waste-to-fuel methanol',
+    'heavy-industry': 'steel cement iron clinker concrete industrial-heat furnace kiln aluminium',
+    chemicals: 'chemical chemicals polymer plastic catalyst reactor monomer solvent recycling bio-based',
+    synbio: 'synthetic biology microbe strain fermentation yeast enzyme biomanufacturing precision bioreactor organism',
+    'food-ag': 'food protein meat dairy cultivated plant-based farm vertical agriculture crop fertiliser fertilizer',
+    semis: 'semiconductor chip wafer fab lithography laser photonic optical display led microled silicon',
+    materials: 'material materials graphene carbon-fibre carbon-fiber nanotube composite glass coating aerogel ceramic',
+    medtech: 'device medical diagnostic diagnostics test assay implant clinical blood imaging',
+    pharma: 'drug pharma pharmaceutical biologic vaccine api tablet formulation antibody gmp',
+    mobility: 'vehicle car ev truck aircraft aviation rocket launch satellite space evtol drone',
+    'water-minerals': 'water desalination membrane lithium-brine mining mineral minerals rare-earth extraction refining ore'
+  };
+  var STAGE_RE = [
+    ['plant-two', /(second plant|plant two|plant 2\b|scale[- ]?out|replicat|roll[- ]?out|next plants?|expan)/],
+    ['first-plant', /(first (commercial |full[- ]scale )?(plant|factory|facility)|foak|first[- ]of[- ]a[- ]kind|commercial (plant|scale|facility|production)|gigafactory|\bfid\b|final investment|commission|ramp[- ]?up|construction)/],
+    ['pilot-decision', /(skip (the )?pilot|need a pilot|whether .{0,20}pilot|before (the|a|building a) pilot|(design|build|plan)(ing)? (a|the|our) pilot|about to build a pilot)/],
+    ['pilot', /(pilot|demo plant|demonstration|\btrl ?[5-7]\b|pre-?commercial)/],
+    ['lab', /(\blab\b|laboratory|bench|coin cell|flask|grams?\b|proof of concept|prototype|\btrl ?[1-4]\b)/]
+  ];
+  var STAGE_GATES = { lab: ['A'], 'pilot-decision': ['A', 'B'], pilot: ['B', 'C'], 'first-plant': ['C', 'D'], 'plant-two': ['E'] };
+  var FAIL_RE = {
+    'scale-physics': /(yield|impurit|mixing|heat|mass transfer|solids|scale[- ]?up|selectivity|catalyst life|fouling|contamina)/,
+    feedstock: /(feedstock|supply|supplier|raw material|precursor|biomass|single source)/,
+    'unit-economics': /(cost|capex|opex|price|margin|economics|cheaper|levelised|levelized|per tonne|per kg)/,
+    'ramp-up': /(ramp|uptime|throughput|operat|downtime|availability|start-?up)/,
+    quality: /(qualif|sample|specification|\bspec\b|quality|consisten|certif|defect)/,
+    safety: /(safety|hazard|explos|runaway|toxic|fire|permit)/,
+    financing: /(fund|raise|raising|debt|financ|grant|loan|investor|capital|series [a-d])/,
+    market: /(offtake|customer|demand|market|buyer|contract|carmaker|oem)/,
+    policy: /(regulat|approval|fda|ema|subsid|policy|tax credit|licen[cs]e|permit)/,
+    partner: /(partner|joint venture|\bjv\b|licens|corporate|toll manufactur|cmo|contract manufactur)/
+  };
+  var idx = null;
+  function build(D) {
+    var docs = D.cases.map(function (c) {
+      var t = [].concat(toks(c.title), toks(c.org), toks(c.tech), toks(c.tech), toks(D.labels.sector[c.sector]),
+        toks(c.keywords.join(' ')), toks(c.keywords.join(' ')), toks(c.keywords.join(' ')), toks(c.summary), toks(c.lesson), toks(c.lessons.join(' ')));
+      var tf = {}; t.forEach(function (w) { tf[w] = (tf[w] || 0) + 1; });
+      return { c: c, tf: tf, len: t.length };
+    });
+    var df = {}, avg = 0;
+    docs.forEach(function (d) { avg += d.len; Object.keys(d.tf).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+    avg /= docs.length;
+    var sw = {}; Object.keys(SECTOR_WORDS).forEach(function (k) { SECTOR_WORDS[k].split(' ').forEach(function (w) { toks(w.replace(/-/g, ' ')).forEach(function (x) { (sw[x] = sw[x] || {})[k] = 1; }); sw[stem(w)] = sw[stem(w)] || {}; sw[stem(w)][k] = 1; }); });
+    return { docs: docs, df: df, avg: avg, N: docs.length, sw: sw };
+  }
+  function match(text) {
+    var D = DATA, q = toks(text), low = text.toLowerCase(), uq = {};
+    q.forEach(function (w) { uq[w] = 1; });
+    var sectors = {}; Object.keys(uq).forEach(function (w) { if (idx.sw[w]) Object.keys(idx.sw[w]).forEach(function (k) { sectors[k] = (sectors[k] || 0) + 1; }); });
+    var stage = null; for (var i = 0; i < STAGE_RE.length; i++) if (STAGE_RE[i][1].test(low)) { stage = STAGE_RE[i][0]; break; }
+    var fails = Object.keys(FAIL_RE).filter(function (k) { return FAIL_RE[k].test(low); });
+    var k1 = 1.4, b = 0.7;
+    var scored = idx.docs.map(function (d) {
+      var s = 0, hits = [];
+      Object.keys(uq).forEach(function (w) {
+        var f = d.tf[w]; if (!f) return;
+        var idf = Math.log(1 + (idx.N - idx.df[w] + 0.5) / (idx.df[w] + 0.5));
+        s += idf * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.len / idx.avg)); hits.push(w);
+      });
+      var sec = sectors[d.c.sector] || 0; if (sec) s += 2.5 + Math.min(sec, 3);
+      if (stage && d.c.stage === stage) s += 1.2;
+      var fo = fails.filter(function (f) { return d.c.failures.indexOf(f) > -1; }); s += fo.length * 0.8;
+      return { c: d.c, s: s, hits: hits, sec: !!sec, stage: stage && d.c.stage === stage, fails: fo };
+    }).sort(function (a, b) { return b.s - a.s; });
+    return { top: scored.slice(0, 5), stage: stage, fails: fails, sectors: sectors, best: scored[0] ? scored[0].s : 0 };
+  }
+  function why(r) {
+    var L = DATA.labels, bits = [];
+    if (r.sec) bits.push('same sector (' + esc(L.sector[r.c.sector].toLowerCase()) + ')');
+    if (r.stage) bits.push('same stage (' + esc(L.stage[r.c.stage].toLowerCase()) + ')');
+    var words = r.hits.filter(function (w) { return w.length > 3; }).slice(0, 4);
+    if (words.length) bits.push('shared terms: ' + words.map(esc).join(', '));
+    if (r.fails.length) bits.push('similar risks: ' + r.fails.map(function (f) { return esc(L.fail[f].toLowerCase()); }).join(', '));
+    return bits.length ? '<p class="why"><b>Why it matched:</b> ' + bits.join('; ') + '.</p>' : '';
+  }
+  function ccard(c, extra) {
+    var L = DATA.labels;
+    return '<a class="cc" href="/cases/' + c.slug + '/"><div class="cc-top"><span class="oc oc-' + c.outcome + '">' + esc(L.outcome[c.outcome]) + '</span><span class="gchip">Gate ' + c.gate + '</span></div>' +
+      '<h3>' + esc(c.title) + '</h3><p class="cc-m">' + esc(L.sector[c.sector]) + ' &middot; ' + esc(c.country) + ' &middot; ' + esc(c.years) + '</p><p class="cc-l">' + esc(c.lesson) + '</p>' + (extra || '') + '</a>';
+  }
+  function tally(arr) { var t = {}; arr.forEach(function (x) { t[x] = (t[x] || 0) + 1; }); return Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }); }
+  function render(text) {
+    var r = match(text), L = DATA.labels; last = { text: text, r: r };
+    res.hidden = false; aiout.innerHTML = '';
+    if (r.best < 2.5) {
+      out.innerHTML = '<h2 class="mres-h">No close match yet</h2><p class="mute">Try naming the technology, the stage it is at (lab, pilot, first plant) and the problem on your mind, for example &ldquo;cellulosic ethanol, pilot running, worried about yield at scale&rdquo;. Or <a href="/cases/">browse all the cases</a>.</p>';
+      res.scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
+    }
+    var top = r.top.filter(function (x) { return x.s >= r.best * 0.35; });
+    var gates = (r.stage ? STAGE_GATES[r.stage] : []).concat(tally(top.slice(0, 3).map(function (x) { return x.c.gate; })));
+    gates = gates.filter(function (g, i) { return gates.indexOf(g) === i; }).slice(0, 3);
+    var chs = tally([].concat.apply([], top.map(function (x) { return x.c.chapters; }))).slice(0, 4);
+    var tools = tally([].concat.apply([], top.map(function (x) { return x.c.tools; }))).slice(0, 3);
+    var qs = top.slice(0, 3).map(function (x) { return x.c.questions[0]; });
+    var h = '<p class="kick">Instant match' + (r.stage ? ' &middot; Your stage: ' + esc(L.stage[r.stage]) : '') + '</p><h2 class="mres-h">The closest cases</h2>' +
+      '<p class="mute">Matched on your words, sector and stage. Each case has its full story and sources.</p><div class="mgrid"><div class="mlist">' +
+      top.map(function (x) { return ccard(x.c, why(x)); }).join('') + '</div><aside class="mside">' +
+      '<div class="card"><h2 class="side-h">Gates most at risk</h2><ul>' + gates.map(function (g) { return '<li class="gr"><b>' + g + '</b><span><a href="/cases/gate/' + g.toLowerCase() + '/">' + esc(L.gate[g]) + '</a></span></li>'; }).join('') + '</ul></div>' +
+      '<div class="card"><h2 class="side-h">Ask of your project</h2><ul>' + qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="card"><h2 class="side-h">Read first</h2><ul>' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Ch ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') + '</ul>' +
+      (tools.length ? '<h2 class="side-h" style="margin-top:18px">Tools</h2><ul>' + tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>' : '') + '</div></aside></div>';
+    if (M.dataset.api) h += '<div class="ai-go"><button type="button" class="btn" id="aigo">Get the full readout</button><span class="small mute">An AI model compares your project with these cases and explains the gates at risk. Takes about 20 seconds.</span><div id="tsw" class="tsw"></div></div>';
+    out.innerHTML = h;
+    var go = $('#aigo'); if (go) go.addEventListener('click', ai);
+    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  M.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = ta.value.trim();
+    if (text.length < 30) { count.textContent = 'Please write at least a sentence (30 characters).'; ta.focus(); return; }
+    if (DATA) return render(text);
+    count.textContent = 'Loading the library...';
+    fetch('/cases/data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; idx = build(d); count.textContent = ta.value.length.toLocaleString() + ' / 1,500'; render(text); })
+      .catch(function () { count.textContent = 'Could not load the library. Please refresh and try again.'; });
+  });
+
+  /* ---------- AI readout (only when the site is configured with a matcher API) ---------- */
+  var tsId = null;
+  function token() {
+    return new Promise(function (resolve, reject) {
+      if (!M.dataset.sitekey || !window.turnstile) return resolve('');
+      var box = $('#tsw');
+      try {
+        if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
+        tsId = window.turnstile.render(box, { sitekey: M.dataset.sitekey, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
+      } catch (e) { reject(e); }
+    });
+  }
+  function ai() {
+    var go = $('#aigo'); go.disabled = true;
+    aiout.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span>Reading your description against the closest cases&hellip;</p></div>';
+    token().then(function (t) {
+      return fetch(M.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: last.text, token: t, shortlist: last.r.top.map(function (x) { return x.c.slug; }) }) });
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The full readout is not available right now. The instant match above still stands.');
+        aiout.innerHTML = readout(x.j); go.remove();
+      }).catch(function (e) {
+        aiout.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message && e.message !== 'check' ? e.message : 'The bot check did not complete. Please try again.') + '</p></div>';
+        go.disabled = false;
+      });
+  }
+  function readout(j) {
+    var L = DATA.labels, by = {}; DATA.cases.forEach(function (c) { by[c.slug] = c; });
+    var h = '<div class="ai"><p class="kick">Full readout</p><h2>What the closest cases say</h2>';
+    if (j.summary) h += '<p>' + esc(j.summary) + '</p>';
+    if (j.matches && j.matches.length) h += '<h3>Most similar cases</h3><div class="mlist">' + j.matches.filter(function (m) { return by[m.slug]; }).map(function (m) { return ccard(by[m.slug], '<p class="why"><b>Why it is similar:</b> ' + esc(m.why) + '</p>'); }).join('') + '</div>';
+    if (j.gates && j.gates.length) h += '<h3>Gates at risk</h3>' + j.gates.filter(function (g) { return L.gate[g.gate]; }).map(function (g) {
+      return '<p><b><a href="/cases/gate/' + g.gate.toLowerCase() + '/">Gate ' + g.gate + ', ' + esc(L.gate[g.gate].toLowerCase()) + '.</a></b> ' + esc(g.why) + '</p>' +
+        (g.questions && g.questions.length ? '<ul class="ticks">' + g.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '');
+    }).join('');
+    if (j.lessons && j.lessons.length) h += '<h3>Key lessons</h3><ol class="lessons">' + j.lessons.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>';
+    var chs = (j.chapters || []).filter(function (n) { return L.chapter[n]; }), tools = (j.tools || []).filter(function (t) { return L.tool[t]; });
+    if (chs.length || tools.length) h += '<h3>Read and use</h3><ul class="ticks">' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Chapter ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') +
+      tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>';
+    h += '<p class="note">Written by an AI model from the cases in this library only. It can be wrong: read the cases and their sources before relying on it. This is not advice.</p></div>';
+    return h;
+  }
+})();

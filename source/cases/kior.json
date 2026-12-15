@@ -1,0 +1,103 @@
+{
+ "slug": "kior",
+ "title": "KiOR: the biofuel yield that did not scale",
+ "org": "KiOR",
+ "tech": "Catalytic pyrolysis of wood to renewable fuel",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2007–2016",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "misrepresentation",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "KiOR built a commercial plant in Columbus, Mississippi, costing more than $215 million, on the promise of about 67 gallons of fuel per ton of wood. The plant reached roughly 20 to 40. KiOR went bankrupt in 2014, and the SEC later charged the company and its former CEO with misleading investors, including about yields; they settled without admitting or denying the charges.",
+ "timeline": [
+  [
+   "2007",
+   "Founded to turn wood chips into crude oil substitutes with a fluid catalytic cracking process."
+  ],
+  [
+   "2011",
+   "Goes public on the promise of low-cost cellulosic gasoline and diesel."
+  ],
+  [
+   "2012–2013",
+   "The Columbus plant starts up but runs well below its design yield and capacity."
+  ],
+  [
+   "2014",
+   "Files for bankruptcy."
+  ],
+  [
+   "2016",
+   "The SEC settles charges against the company and its former CEO over misleading statements, including about yields."
+  ]
+ ],
+ "lessons": [
+  "Label every number by the scale it came from; a lab or pilot yield is a hypothesis until long runs at scale confirm it.",
+  "When internal estimates sit below the public ones, the gap is the risk.",
+  "A commodity fuel leaves no margin to absorb a yield shortfall: the economics fail first."
+ ],
+ "questions": [
+  "Which of our headline numbers were measured at which scale, and for how long?",
+  "Do our internal estimates match what we tell investors and customers?",
+  "At what yield does our first plant stop making economic sense?"
+ ],
+ "lesson": "Label every number by the scale it came from.",
+ "chapters": [
+  1,
+  4,
+  7,
+  16
+ ],
+ "tools": [
+  "tea",
+  "diligence"
+ ],
+ "keywords": [
+  "biofuel",
+  "pyrolysis",
+  "biomass",
+  "wood",
+  "cellulosic",
+  "renewable diesel",
+  "gasoline",
+  "catalyst",
+  "yield",
+  "refinery",
+  "Mississippi"
+ ],
+ "sources": [
+  {
+   "title": "KiOR: the inside story of a clean-tech collapse",
+   "publisher": "Fortune",
+   "date": "2015",
+   "url": "https://fortune.com/longform/kior-vinod-khosla-clean-tech"
+  },
+  {
+   "title": "Litigation release 23655: SEC charges KiOR and former CEO",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2016",
+   "url": "https://www.sec.gov/litigation/litreleases/lr-23655"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to build a commercial plant rested on yields that small-scale units had not shown they could hold."
+}

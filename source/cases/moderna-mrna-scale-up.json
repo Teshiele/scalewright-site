@@ -1,0 +1,100 @@
+{
+ "slug": "moderna-mrna-scale-up",
+ "title": "Moderna: an mRNA vaccine scaled to a billion doses through a partner",
+ "org": "Moderna",
+ "tech": "mRNA vaccine drug substance and lipid nanoparticle fill",
+ "sector": "pharma",
+ "country": "United States and Switzerland",
+ "years": "2020–2021",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "partner"
+ ],
+ "roles": [
+  "cto-founder",
+  "engineer",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Moderna had never sold an approved product when its COVID-19 vaccine entered trials in 2020. In May 2020 it signed a ten-year deal with contract manufacturer Lonza to build dedicated production lines in the US and Switzerland, aiming at up to a billion doses a year, and built capacity in parallel with the clinical trials so supply was ready when the vaccine was authorised in December 2020.",
+ "timeline": [
+  [
+   "January 2020",
+   "Designs its vaccine candidate days after the virus sequence is published."
+  ],
+  [
+   "May 2020",
+   "Signs a strategic collaboration with Lonza for dedicated lines in Portsmouth, New Hampshire, and Visp, Switzerland."
+  ],
+  [
+   "Late 2020",
+   "Lonza lines begin producing vaccine drug substance, with government funding sharing the risk."
+  ],
+  [
+   "December 2020",
+   "The vaccine receives emergency use authorisation in the US."
+  ]
+ ],
+ "lessons": [
+  "Building capacity in parallel with trials is a bet; public funding can make it a reasonable one.",
+  "A partner with existing facilities and quality systems can compress years into months.",
+  "A platform process that is the same for every product makes scale-up repeatable."
+ ],
+ "questions": [
+  "Which parts of our scale-up could run in parallel with development, and who shares the risk?",
+  "Does a partner already have the facilities and quality systems we would spend years building?",
+  "How much of our process is a platform we can reuse?"
+ ],
+ "lesson": "Build capacity in parallel with trials when someone can share the risk.",
+ "chapters": [
+  22,
+  14,
+  11,
+  20
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "mRNA",
+  "vaccine",
+  "lipid nanoparticle",
+  "CDMO",
+  "Lonza",
+  "biologics",
+  "tech transfer",
+  "emergency use authorisation",
+  "platform"
+ ],
+ "sources": [
+  {
+   "title": "Moderna and Lonza announce worldwide strategic collaboration to manufacture Moderna’s vaccine (mRNA-1273)",
+   "publisher": "Moderna",
+   "date": "2020-05-01",
+   "url": "https://investors.modernatx.com/news/news-details/2020/Moderna-and-Lonza-Announce-Worldwide-Strategic-Collaboration-to-Manufacture-Modernas-Vaccine-mRNA-1273-Against-Novel-Coronavirus/default.aspx"
+  },
+  {
+   "title": "Lonza and Moderna collaboration announcement",
+   "publisher": "Lonza",
+   "date": "2020-05-01",
+   "url": "https://lonza.com/news/2020-05-01-04-50"
+  },
+  {
+   "title": "How a Swiss firm will make Moderna’s vaccine",
+   "publisher": "Fortune",
+   "date": "2020-11-19",
+   "url": "https://fortune.com/2020/11/19/moderna-vaccine-distribution-lonza-swiss/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to commit to commercial-scale capacity was taken before efficacy was known, with risk shared by a partner and public funding."
+}

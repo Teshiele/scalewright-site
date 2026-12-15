@@ -17,7 +17,7 @@ AUTHOR='Teshiele Devprasad'
 UPDATED='2026-12-15'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/read/','Read online'),('/tools/','Tools'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
+NAV=[('/read/','Read online'),('/cases/','Cases'),('/tools/','Tools'),('/field-guide/','Field Guide'),('/book/','Book'),('/about/','About')]
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
