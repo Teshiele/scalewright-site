@@ -215,8 +215,8 @@ def build(g, L):
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     home = f'''<section class="lib-hero home3"><div class="wrap">
 <p class="kick">Lab to plant &middot; Every step, every seat</p>
-<h1>Make better<br>scale-up calls,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> check your next scale-up decision against what has already happened: {ncs}one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
+<h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
+<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: {ncs}one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
 <div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
 <h2 class="rts-h">What it does for your seat</h2>{tiles()}
 </div></section>
