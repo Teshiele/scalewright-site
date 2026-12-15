@@ -93,5 +93,9 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The step to production combined too many changes to debug quickly."
+ "gate_note": "The step to production combined too many changes to debug quickly.",
+ "metrics": {
+  "delay_years": 3,
+  "nameplate": "reached"
+ }
 }

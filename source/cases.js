@@ -135,6 +135,24 @@
       '<h3>' + esc(c.title) + '</h3><p class="cc-m">' + esc(L.sector[c.sector]) + ' &middot; ' + esc(c.country) + ' &middot; ' + esc(c.years) + '</p><p class="cc-l">' + esc(c.lesson) + '</p>' + (extra || '') + '</a>';
   }
   function tally(arr) { var t = {}; arr.forEach(function (x) { t[x] = (t[x] || 0) + 1; }); return Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }); }
+  function pc(a, b) { return b ? Math.round(100 * a / b) + '%' : ''; }
+  function benchLines(b, what) {
+    var o = b.outcomes, n = b.n, L = [];
+    if (!n) return L;
+    L.push('Of ' + n + ' ' + what + ', ' + pc((o.scaled || 0) + (o.setbacks || 0), n) + ' scaled (some after setbacks) and ' + pc(o['shut-down'] || 0, n) + ' shut down.');
+    if (b.nameplate_n >= 3) L.push('Where it is public (' + b.nameplate_n + ' plants), ' + pc(b.nameplate.reached || 0, b.nameplate_n) + ' reached their design rate.');
+    if (b.cost_growth_n >= 2) L.push('Median cost growth: +' + Math.round(b.cost_growth_median) + '% (' + b.cost_growth_n + ' cases with both estimates public).');
+    if (b.delay_n >= 2) L.push('Median schedule slip: ' + b.delay_median + ' years (' + b.delay_n + ' cases).');
+    if (b.top_fails.length) L.push('Most common breaks: ' + b.top_fails.map(function (f) { return DATA.labels.fail[f].toLowerCase(); }).join(', ') + '.');
+    return L;
+  }
+  function benchBox(stage, sector) {
+    var B = DATA.bench, L = DATA.labels, items = [];
+    if (stage && B.stage[stage] && B.stage[stage].n >= 3) items.push('<li><b>At the ' + esc(L.stage[stage].toLowerCase()) + ' stage.</b> ' + esc(benchLines(B.stage[stage], 'cases in the library').join(' ')) + '</li>');
+    if (sector && B.sector[sector] && B.sector[sector].n >= 3) items.push('<li><b>In ' + esc(L.sector[sector].toLowerCase()) + '.</b> ' + esc(benchLines(B.sector[sector], 'cases').slice(0, 2).join(' ')) + '</li>');
+    if (!items.length) return '';
+    return '<div class="card mbench"><h2 class="side-h">Projects like yours, by the numbers</h2><ul>' + items.join('') + '</ul><p class="small mute mb0">From the coded fields of every case in the library. The cases are chosen to teach, so treat these as patterns, not odds. <a href="/cases/method/#benchmarks">How they are computed</a>.</p></div>';
+  }
   function render(text) {
     var r = match(text), L = DATA.labels; last = { text: text, r: r };
     res.hidden = false; aiout.innerHTML = '';
@@ -155,6 +173,7 @@
       '<div class="card"><h2 class="side-h">Ask of your project</h2><ul>' + qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h2 class="side-h">Read first</h2><ul>' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Ch ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') + '</ul>' +
       (tools.length ? '<h2 class="side-h" style="margin-top:18px">Tools</h2><ul>' + tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>' : '') + '</div></aside></div>';
+    h += benchBox(r.stage || top[0].c.stage, top[0].c.sector);
     if (M.dataset.api) h += '<div class="ai-go"><button type="button" class="btn" id="aigo">Get the full readout</button><span class="small mute">An AI model compares your project with these cases and explains the gates at risk. Takes about 20 seconds.</span><div id="tsw" class="tsw"></div></div>';
     out.innerHTML = h;
     var go = $('#aigo'); if (go) go.addEventListener('click', ai);

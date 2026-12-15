@@ -107,3 +107,15 @@
 .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--o);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .tsw{min-height:0}
+/* coded data, benchmarks, codebook */
+.bnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 10px}
+.bnum h3{font-size:18px;margin:0 0 6px}
+.tblw{overflow-x:auto;margin:12px 0 18px}
+.ctbl{border-collapse:collapse;width:100%;font-size:15px}
+.ctbl th,.ctbl td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.12)}
+.ctbl th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.ctbl.sm{font-size:14px;max-width:460px}
+.ctbl code{font-size:13px}
+.cite code{display:block;white-space:normal;padding:12px 14px;background:rgba(0,0,0,.05);border-radius:6px;font-size:14px;line-height:1.5}
+.mbench{margin-top:18px}
+.mbench ul{margin:6px 0 0;padding-left:18px}

@@ -102,5 +102,18 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first plant was decided with an unfinished design and an unproven module supply chain."
+ "gate_note": "The first plant was decided with an unfinished design and an unproven module supply chain.",
+ "metrics": {
+  "cost_plan_usd_m": 14000,
+  "cost_final_usd_m": 35000,
+  "delay_years": 7,
+  "public_money": "yes",
+  "nameplate": "reached",
+  "approx": [
+   "cost_plan_usd_m",
+   "cost_final_usd_m"
+  ],
+  "note": "Public money: federal loan guarantees.",
+  "cost_growth_pct": 150
+ }
 }

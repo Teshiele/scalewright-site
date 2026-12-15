@@ -98,5 +98,12 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first plant was built and commissioned but could not reach stable operation before the money ran out."
+ "gate_note": "The first plant was built and commissioned but could not reach stable operation before the money ran out.",
+ "metrics": {
+  "capital_raised_usd_m": 1000,
+  "nameplate": "never",
+  "approx": [
+   "capital_raised_usd_m"
+  ]
+ }
 }

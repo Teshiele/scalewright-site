@@ -99,5 +99,14 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The decision to build a commercial plant rested on yields that small-scale units had not shown they could hold."
+ "gate_note": "The decision to build a commercial plant rested on yields that small-scale units had not shown they could hold.",
+ "metrics": {
+  "cost_final_usd_m": 215,
+  "nameplate": "never",
+  "public_money": "yes",
+  "min": [
+   "cost_final_usd_m"
+  ],
+  "note": "Design yield about 67 gallons per tonne of wood; achieved roughly 20 to 40."
+ }
 }

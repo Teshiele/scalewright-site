@@ -8,19 +8,52 @@
  "years": "2016–2025",
  "stage": "first-plant",
  "gate": "D",
- "gates_at_risk": ["C", "E"],
+ "gates_at_risk": [
+  "C",
+  "E"
+ ],
  "gate_note": "The first gigafactory was built and running, but output and quality stayed far below what had been sold to customers, while new plants were started in parallel.",
  "outcome": "shut-down",
- "failures": ["ramp-up", "quality", "financing", "market"],
- "roles": ["investor", "board", "cto-founder", "engineer", "policy"],
- "topics": ["money", "customers", "team"],
+ "failures": [
+  "ramp-up",
+  "quality",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers",
+  "team"
+ ],
  "summary": "Europe's best-funded battery start-up raised over $14 billion and signed large carmaker contracts, but could not get its first gigafactory in northern Sweden to produce enough good cells. After BMW cancelled a $2 billion order, it filed for Chapter 11 in November 2024 and for bankruptcy in Sweden in March 2025.",
  "timeline": [
-  ["2016", "Founded to build a European lithium-ion cell champion."],
-  ["2021", "First cells come off the line at Northvolt Ett in Skellefteå, while plans for further plants in Germany and Canada advance."],
-  ["June 2024", "BMW cancels a roughly $2 billion cell contract after missed deliveries."],
-  ["November 2024", "Files for Chapter 11 in the US; the co-founder and CEO resigns. It is reported to be burning about $100 million a month."],
-  ["March 2025", "Northvolt AB and subsidiaries file for bankruptcy in Sweden, citing ramp-up problems at the Swedish plant, the lost BMW order, capital costs and weaker demand."]
+  [
+   "2016",
+   "Founded to build a European lithium-ion cell champion."
+  ],
+  [
+   "2021",
+   "First cells come off the line at Northvolt Ett in Skellefteå, while plans for further plants in Germany and Canada advance."
+  ],
+  [
+   "June 2024",
+   "BMW cancels a roughly $2 billion cell contract after missed deliveries."
+  ],
+  [
+   "November 2024",
+   "Files for Chapter 11 in the US; the co-founder and CEO resigns. It is reported to be burning about $100 million a month."
+  ],
+  [
+   "March 2025",
+   "Northvolt AB and subsidiaries file for bankruptcy in Sweden, citing ramp-up problems at the Swedish plant, the lost BMW order, capital costs and weaker demand."
+  ]
  ],
  "lessons": [
   "A large capital stack cannot buy a manufacturing ramp-up; yield and uptime have to be earned line by line.",
@@ -33,14 +66,66 @@
   "What has to be true at plant one before we commit capital to plant two?"
  ],
  "lesson": "A big capital stack can't substitute for a manufacturing ramp-up.",
- "chapters": [15, 11, 10, 23],
- "tools": ["decision-paper", "checklists", "diligence"],
- "keywords": ["gigafactory", "lithium-ion", "battery cell", "cathode", "yield", "scrap rate", "ramp-up", "carmaker", "automotive", "offtake", "European battery", "electric vehicle", "EV", "Chapter 11"],
- "sources": [
-  {"title": "Battery unicorn Northvolt files for bankruptcy, co-founder and CEO resigns", "publisher": "TechCrunch", "date": "2024-11-22", "url": "https://techcrunch.com/2024/11/21/battery-unicorn-northvolt-files-for-bankruptcy-co-founder-and-ceo-resigns/"},
-  {"title": "Northvolt's collapse countdown started with BMW pulling the plug", "publisher": "Bloomberg", "date": "2024-11-24", "url": "https://www.bloomberg.com/news/articles/2024-11-24/northvolt-s-collapse-countdown-started-with-bmw-pulling-the-plug"},
-  {"title": "Northvolt files for bankruptcy in Sweden", "publisher": "Northvolt", "date": "2025-03-12", "url": "https://northvolt.com/articles/northvolt-files-for-bankruptcy-in-sweden/"},
-  {"title": "Northvolt AB files for bankruptcy in Sweden", "publisher": "electrive", "date": "2025-03-12", "url": "https://www.electrive.com/2025/03/12/northvolt-ab-files-for-bankruptcy-in-sweden/"}
+ "chapters": [
+  15,
+  11,
+  10,
+  23
  ],
- "checked": "2026-12-15"
+ "tools": [
+  "decision-paper",
+  "checklists",
+  "diligence"
+ ],
+ "keywords": [
+  "gigafactory",
+  "lithium-ion",
+  "battery cell",
+  "cathode",
+  "yield",
+  "scrap rate",
+  "ramp-up",
+  "carmaker",
+  "automotive",
+  "offtake",
+  "European battery",
+  "electric vehicle",
+  "EV",
+  "Chapter 11"
+ ],
+ "sources": [
+  {
+   "title": "Battery unicorn Northvolt files for bankruptcy, co-founder and CEO resigns",
+   "publisher": "TechCrunch",
+   "date": "2024-11-22",
+   "url": "https://techcrunch.com/2024/11/21/battery-unicorn-northvolt-files-for-bankruptcy-co-founder-and-ceo-resigns/"
+  },
+  {
+   "title": "Northvolt's collapse countdown started with BMW pulling the plug",
+   "publisher": "Bloomberg",
+   "date": "2024-11-24",
+   "url": "https://www.bloomberg.com/news/articles/2024-11-24/northvolt-s-collapse-countdown-started-with-bmw-pulling-the-plug"
+  },
+  {
+   "title": "Northvolt files for bankruptcy in Sweden",
+   "publisher": "Northvolt",
+   "date": "2025-03-12",
+   "url": "https://northvolt.com/articles/northvolt-files-for-bankruptcy-in-sweden/"
+  },
+  {
+   "title": "Northvolt AB files for bankruptcy in Sweden",
+   "publisher": "electrive",
+   "date": "2025-03-12",
+   "url": "https://www.electrive.com/2025/03/12/northvolt-ab-files-for-bankruptcy-in-sweden/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "metrics": {
+  "capital_raised_usd_m": 14000,
+  "public_money": "yes",
+  "nameplate": "never",
+  "min": [
+   "capital_raised_usd_m"
+  ]
+ }
 }

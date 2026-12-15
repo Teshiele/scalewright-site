@@ -94,5 +94,16 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The investment decision committed to a large, highly integrated first plant with many unproven elements at once."
+ "gate_note": "The investment decision committed to a large, highly integrated first plant with many unproven elements at once.",
+ "metrics": {
+  "cost_plan_usd_m": 2400,
+  "cost_final_usd_m": 7500,
+  "public_money": "yes",
+  "nameplate": "never",
+  "approx": [
+   "cost_plan_usd_m",
+   "cost_final_usd_m"
+  ],
+  "cost_growth_pct": 212
+ }
 }

@@ -103,5 +103,12 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The giant first plant was committed before the business model was proven."
+ "gate_note": "The giant first plant was committed before the business model was proven.",
+ "metrics": {
+  "capital_raised_usd_m": 600,
+  "public_money": "yes",
+  "min": [
+   "capital_raised_usd_m"
+  ]
+ }
 }

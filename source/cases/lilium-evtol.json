@@ -102,5 +102,13 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The company ran out of funding while still working through certification of its first aircraft."
+ "gate_note": "The company ran out of funding while still working through certification of its first aircraft.",
+ "metrics": {
+  "capital_raised_usd_m": 1000,
+  "nameplate": "not-built",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Spent over $1 billion before insolvency."
+ }
 }

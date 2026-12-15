@@ -97,5 +97,12 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first-plant decision was sized to peak prices that did not last."
+ "gate_note": "The first-plant decision was sized to peak prices that did not last.",
+ "metrics": {
+  "cost_final_usd_m": 1000,
+  "nameplate": "never",
+  "min": [
+   "cost_final_usd_m"
+  ]
+ }
 }
