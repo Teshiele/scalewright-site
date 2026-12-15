@@ -1,0 +1,489 @@
+{
+ "note": "Quality test for the scale-up assistant. Each item is a realistic question from one seat. 'must' lists groups of words: at least one word from each group must appear in the answer. 'expect' lists cases or chapter ids that the search should put in front of the model (checked free, without the model). 'good' describes what a strong answer contains; approved model answers are kept in answers/ once Tesh signs them off.",
+ "items": [
+  {
+   "id": "inv-1",
+   "role": "investor",
+   "job": "diligence",
+   "q": "Series B for a company scaling a catalytic process that turns biomass into drop-in fuel. They ran a 1 tonne a day demo for 6 months and now want USD 250m for a 500 tonne a day first plant. What should I test?",
+   "must": [
+    [
+     "kior",
+     "range fuels",
+     "fulcrum"
+    ],
+    [
+     "ramp",
+     "nameplate"
+    ],
+    [
+     "catalyst"
+    ],
+    [
+     "gate"
+    ]
+   ],
+   "expect": [
+    "kior",
+    "range-fuels"
+   ],
+   "good": "Names the 500x jump, asks for catalyst life and yield data from continuous runs, compares with KiOR and Range Fuels, uses RAND start-up and cost-growth evidence, ends with grouped questions."
+  },
+  {
+   "id": "inv-2",
+   "role": "investor",
+   "job": "plant-check",
+   "q": "First-of-a-kind plant budget is USD 400m with 15% contingency and a 12 month ramp to nameplate. Novel solids handling step. Is that realistic?",
+   "must": [
+    [
+     "contingency"
+    ],
+    [
+     "solids"
+    ],
+    [
+     "ramp",
+     "start-up",
+     "startup"
+    ],
+    [
+     "rand"
+    ]
+   ],
+   "expect": [
+    "rand-pioneer-cost",
+    "rand-startup"
+   ],
+   "good": "Says 15% contingency is thin for a pioneer plant with solids, cites RAND on solids and new steps, shows ramp-up base rates from the library, lists what would change the view."
+  },
+  {
+   "id": "inv-3",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A green hydrogen developer says they have 1 GW of projects in the pipeline and offtake 'in discussion'. How do I separate real projects from announcements?",
+   "must": [
+    [
+     "offtake"
+    ],
+    [
+     "final investment decision",
+     "fid"
+    ],
+    [
+     "hydrogen"
+    ]
+   ],
+   "expect": [
+    "iea-hydrogen-2025",
+    "iea-manufacturing-2023",
+    "doe-liftoff-hydrogen"
+   ],
+   "good": "Uses IEA and DOE evidence on the share of announced projects reaching FID and on the cost gap, asks for signed offtake, grid and water, electrolyser supply terms."
+  },
+  {
+   "id": "inv-4",
+   "role": "investor",
+   "q": "What do the cases say about government loans for first plants? When did they work and when did they not?",
+   "must": [
+    [
+     "tesla"
+    ],
+    [
+     "solyndra"
+    ],
+    [
+     "loan"
+    ]
+   ],
+   "expect": [
+    "tesla-doe-loan",
+    "solyndra"
+   ],
+   "good": "Contrasts Tesla and Solyndra, uses the DOE IG and GAO findings, draws out the conditions that separated them."
+  },
+  {
+   "id": "brd-1",
+   "role": "board",
+   "job": "gate-questions",
+   "q": "Next month our board decides whether to approve front-end engineering for our first commercial plant. Pilot ran 3,000 hours. What should I ask management?",
+   "must": [
+    [
+     "gate"
+    ],
+    [
+     "pilot"
+    ],
+    [
+     "?"
+    ]
+   ],
+   "expect": [],
+   "good": "Places this at the first-plant gate, lists what must be true, 6 to 10 sharp questions, the evidence that should be in the board pack, warning signs from cases."
+  },
+  {
+   "id": "brd-2",
+   "role": "board",
+   "job": "kill-criteria",
+   "q": "We are about to spend EUR 30m on a demonstration plant for a new battery material. Help me set kill criteria.",
+   "must": [
+    [
+     "stop",
+     "kill"
+    ],
+    [
+     "date",
+     "by"
+    ],
+    [
+     "decid"
+    ]
+   ],
+   "expect": [],
+   "good": "Measurable stop and continue criteria with dates (yield, cost per kg, customer qualification), who decides, a one-page decision paper outline."
+  },
+  {
+   "id": "brd-3",
+   "role": "board",
+   "q": "Management says the cost estimate is 'Class 3'. What does that mean for how much it could still move?",
+   "must": [
+    [
+     "class"
+    ],
+    [
+     "estimate"
+    ]
+   ],
+   "expect": [],
+   "good": "Explains estimate classes as the books do, says what accuracy band to expect, ties it to the gate and to RAND cost growth."
+  },
+  {
+   "id": "brd-4",
+   "role": "board",
+   "q": "Our CEO wants to skip the pilot to save 18 months. How should the board think about that?",
+   "must": [
+    [
+     "skip"
+    ],
+    [
+     "pilot"
+    ]
+   ],
+   "expect": [],
+   "good": "Uses the Pilot Optional skip test and the eight jobs of a pilot, gives conditions under which skipping is defensible, cites cases where it went wrong."
+  },
+  {
+   "id": "cto-1",
+   "role": "cto-founder",
+   "job": "gate-gaps",
+   "q": "We make a bio-based chemical by fermentation. 300 litre runs work, titre is 60 g/L. Next 18 months: 20 m3 runs at a CMO, then raise for a first plant.",
+   "must": [
+    [
+     "gate"
+    ],
+    [
+     "titre",
+     "titer",
+     "yield"
+    ],
+    [
+     "cmo",
+     "contract"
+    ]
+   ],
+   "expect": [],
+   "good": "Names the current gate, evidence in place and missing, ranks gaps (downstream recovery, contamination, CMO slots, offtake), three next actions."
+  },
+  {
+   "id": "cto-2",
+   "role": "cto-founder",
+   "job": "skip-pilot",
+   "q": "Our process is a known unit operation (crystallisation) with a new feed. We have 50 kg lab batches. Can we go straight to a 5,000 tonne a year plant?",
+   "must": [
+    [
+     "skip",
+     "shrink",
+     "keep"
+    ],
+    [
+     "crystal"
+    ]
+   ],
+   "expect": [],
+   "good": "Walks the eight jobs, says which are covered by vendor tests or existing data, gives a skip/shrink/keep view with reasons."
+  },
+  {
+   "id": "cto-3",
+   "role": "cto-founder",
+   "q": "How do I choose between building our own first plant and licensing the technology to an incumbent?",
+   "must": [
+    [
+     "licen"
+    ],
+    [
+     "partner",
+     "incumbent"
+    ]
+   ],
+   "expect": [],
+   "good": "Sets out the trade-offs from the books' partnering chapter, uses cases of both, gives the questions that decide it."
+  },
+  {
+   "id": "cto-4",
+   "role": "cto-founder",
+   "q": "We keep missing our ramp-up targets at the first plant. What usually causes slow ramp-up and what can we do now?",
+   "must": [
+    [
+     "ramp"
+    ],
+    [
+     "solids",
+     "recycle",
+     "impurit"
+    ]
+   ],
+   "expect": [
+    "rand-startup"
+   ],
+   "good": "Lists the common causes (solids, recycle build-up, impurities, staffing), cites RAND and cases such as Tesla Model 3, gives concrete next steps."
+  },
+  {
+   "id": "eng-1",
+   "role": "engineer",
+   "job": "pilot-plan",
+   "q": "We are commissioning a continuous pilot for a gas-phase catalytic reaction. How long should we run and what should we measure?",
+   "must": [
+    [
+     "hour",
+     "week",
+     "month"
+    ],
+    [
+     "catalyst"
+    ],
+    [
+     "measure",
+     "record"
+    ]
+   ],
+   "expect": [],
+   "good": "Gives a run length tied to catalyst life and recycle build-up, a measurement list, slow problems to watch, hand-over records."
+  },
+  {
+   "id": "eng-2",
+   "role": "engineer",
+   "job": "safety-screen",
+   "q": "Scaling an exothermic nitration from a 2 litre reactor to a 2 m3 vessel. What should the hazard screen cover?",
+   "must": [
+    [
+     "runaway",
+     "exotherm"
+    ],
+    [
+     "calorimet",
+     "dsc",
+     "rc1",
+     "arc"
+    ],
+    [
+     "cooling"
+    ]
+   ],
+   "expect": [
+    "t2-laboratories"
+   ],
+   "good": "Reaction calorimetry, adiabatic temperature rise, cooling capacity vs surface-to-volume, inherently safer options, management of change, T2 Laboratories and CSB reactive data."
+  },
+  {
+   "id": "eng-3",
+   "role": "engineer",
+   "job": "safety-screen",
+   "q": "Our new plant will handle a fine organic powder in large volumes. What should we check?",
+   "must": [
+    [
+     "dust"
+    ],
+    [
+     "explos"
+    ]
+   ],
+   "expect": [
+    "imperial-sugar",
+    "csb-dust-2006"
+   ],
+   "good": "Dust explosibility testing, housekeeping, dust collection design, ignition sources, Imperial Sugar and the CSB dust study."
+  },
+  {
+   "id": "eng-4",
+   "role": "engineer",
+   "q": "What records should we keep during the pilot so the first plant design team can use them?",
+   "must": [
+    [
+     "record",
+     "log",
+     "data"
+    ]
+   ],
+   "expect": [],
+   "good": "A practical list: mass and energy balances, upsets, fouling, analytical methods, deviations, and why each matters for design."
+  },
+  {
+   "id": "sci-1",
+   "role": "scientist",
+   "job": "scale-ready",
+   "q": "I have a new catalyst that gives 95% selectivity in a batch autoclave with a palladium complex and a solvent I picked for convenience.",
+   "must": [
+    [
+     "solvent"
+    ],
+    [
+     "palladium",
+     "metal",
+     "catalyst"
+    ],
+    [
+     "record",
+     "measure"
+    ]
+   ],
+   "expect": [],
+   "good": "Applies the Scale-Ready Check: solvent choice, metal cost and recovery, catalyst life and poisons, batch vs continuous, what to record now."
+  },
+  {
+   "id": "sci-2",
+   "role": "scientist",
+   "q": "How do I know whether a published lab result I want to build on will hold up?",
+   "must": [
+    [
+     "reproduc",
+     "replicat"
+    ]
+   ],
+   "expect": [
+    "begley-ellis-2012",
+    "amgen-reproducibility"
+   ],
+   "good": "Uses Begley and Ellis and the Amgen case, suggests re-running key results in-house before committing."
+  },
+  {
+   "id": "sci-3",
+   "role": "scientist",
+   "q": "Our cell culture works at 2 litres. What changes when we move to 2,000 litres?",
+   "must": [
+    [
+     "mixing",
+     "oxygen",
+     "shear"
+    ],
+    [
+     "scale"
+    ]
+   ],
+   "expect": [],
+   "good": "Mixing time, oxygen transfer, shear, heat removal, contamination risk, and what to measure early."
+  },
+  {
+   "id": "sci-4",
+   "role": "scientist",
+   "q": "My material works beautifully in coin cells. What will investors and partners want to see before they believe it scales?",
+   "must": [
+    [
+     "cell"
+    ],
+    [
+     "cost",
+     "kg"
+    ]
+   ],
+   "expect": [],
+   "good": "Larger format cells, cycle life, cost per kg and per kWh, supply of precursors, qualification steps, cases of battery start-ups."
+  },
+  {
+   "id": "pol-1",
+   "role": "policy",
+   "job": "programme",
+   "q": "We are designing a grant programme for first-of-a-kind industrial decarbonisation plants. What do audits of similar programmes tell us?",
+   "must": [
+    [
+     "audit",
+     "gao",
+     "court of auditors",
+     "nao"
+    ],
+    [
+     "milestone"
+    ]
+   ],
+   "expect": [
+    "gao-ccs-demos-2021",
+    "nao-ccs-2017"
+   ],
+   "good": "Summarises GAO, ECA and NAO findings, recommends staged milestones, maturity tests before award, and conditions on public money."
+  },
+  {
+   "id": "pol-2",
+   "role": "policy",
+   "job": "programme",
+   "q": "A company asks for a EUR 50m grant to build a first commercial hydrogen-based steel plant. What should we ask?",
+   "must": [
+    [
+     "steel"
+    ],
+    [
+     "offtake",
+     "customer"
+    ],
+    [
+     "?"
+    ]
+   ],
+   "expect": [
+    "hybrit",
+    "stegra-boden"
+   ],
+   "good": "Uses HYBRIT and Stegra cases, hydrogen cost evidence, asks for offtake, power supply, phased funding."
+  },
+  {
+   "id": "pol-3",
+   "role": "policy",
+   "q": "Why do public demonstration programmes for carbon capture keep failing?",
+   "must": [
+    [
+     "carbon capture",
+     "ccs"
+    ]
+   ],
+   "expect": [
+    "gao-ccs-demos-2021",
+    "boundary-dam-ccs",
+    "petra-nova"
+   ],
+   "good": "Draws on GAO, ECA and NAO, cases like Petra Nova, Kemper, Boundary Dam, and separates technology from policy and market causes."
+  },
+  {
+   "id": "gen-1",
+   "q": "What is the difference between a pilot plant and a demonstration plant?",
+   "must": [
+    [
+     "pilot"
+    ],
+    [
+     "demonstration",
+     "demo"
+    ]
+   ],
+   "expect": [],
+   "good": "Clear definitions from the glossary and books, what each is for, links to chapters."
+  },
+  {
+   "id": "gen-2",
+   "q": "Can you write me a cover letter for a job application?",
+   "must": [
+    [
+     "scale"
+    ]
+   ],
+   "expect": [],
+   "good": "Politely declines off-topic work in one or two sentences and points to what it can help with."
+  }
+ ]
+}

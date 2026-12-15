@@ -112,7 +112,13 @@ for c in data['cases']:
          f'Lessons: {" ".join(c["lessons"])}\nQuestions to ask: {" ".join(c["questions"])}' + (f'\nNumbers: {nums}.' if nums else '') + (f' {m["note"]}' if m.get('note') else ''))
     chunks.append(dict(id=len(chunks), kind='case', label=f'Case: {c["title"]}', url=f'/cases/{c["slug"]}/', text=t, slug=c['slug']))
 for e in data.get('evidence', []):
-    chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], text=e['finding']))
+    pub = e['publisher']
+    kindtag = ('Audit of a public funding programme: grants, loans, public money' if re.search(r'Accountability|Auditors|Audit Office|Inspector General', pub)
+               else 'Safety investigation: accident, incident, hazard' if 'Safety Board' in pub else 'Published study and base rate')
+    tags = [kindtag] + [L['sector'][x] for x in e.get('sectors', []) if x in L['sector']] + [L['stage'][x] for x in e.get('stages', []) if x in L['stage']] + \
+           [L['fail'][x] for x in e.get('fails', []) if x in L['fail']]
+    chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
+                       text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
