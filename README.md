@@ -6,3 +6,15 @@
 - Then `SITE_OUT=site python3 source/make_tools.py <manuscript folder>` rebuilds the downloads on /tools (PDFs, the TEA spreadsheet and the Word decision paper) into `site/assets/tools/`.
 - Links still to fill in `CFG` at the top of `source/gen.py`: `linkedin`, `photo`, `amazon_print`, `amazon_kindle`, `newsletter_url`, `contact_email` (only once the mailbox exists). Empty values are simply hidden.
 - Field Guide post links go in `source/field-guide.txt` (week | day | title | LinkedIn URL).
+
+## Case library (/cases)
+
+- Cases live in `source/cases/<slug>.json` (schema and codebook on /cases/method/). `source/cases.py` builds /cases, the matcher page, `index.json`, `data.json` and `cases.csv`, and appends to the sitemap and llms.txt. Run it LAST: `gen.py`, then `read.py`, then `SITE_OUT=site python3 source/cases.py`.
+- `source/cases.css` and `source/cases.js` are copied into the site by `cases.py`.
+- `source/cases_config.json` holds `matcher_api` (the Worker URL) and `turnstile_sitekey`. While `matcher_api` is empty the site shows only the instant, in-browser match, and the privacy page leaves out the AI paragraph.
+
+## Case matcher AI readout (worker/)
+
+- A Cloudflare Worker (`worker/src/index.js`) that sends the visitor's description and the instant-match shortlist to Claude Opus 5.5 (low effort, server-side refusal fallback) and returns a readout limited to library cases. Output is checked against the library before it is returned.
+- Guardrails: allowed origins only (teshiele.com and Netlify deploy previews), 30 to 1,500 characters, Turnstile check, 20 readouts a day in total and 3 an hour / 6 a day per visitor (counted in a Durable Object against a daily-salted IP hash; text is never stored). Set a monthly spend limit on the Anthropic key as the hard stop.
+- `.github/workflows/case-matcher.yml` deploys it on pushes to main that touch `worker/` or `site/cases/data.json`, once these Actions secrets exist: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. Then put the Worker URL and the Turnstile site key in `source/cases_config.json` and rebuild.

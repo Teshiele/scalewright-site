@@ -1,0 +1,40 @@
+# Deploys the case matcher Worker (worker/) to Cloudflare.
+# Needs GitHub Actions secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
+# ANTHROPIC_API_KEY and (optional, recommended) TURNSTILE_SECRET.
+# It skips itself until CLOUDFLARE_API_TOKEN exists, so pushes stay green.
+name: Deploy case matcher
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', 'site/cases/data.json', '.github/workflows/case-matcher.yml']
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with: { node-version: 22 }
+      - name: Bundle the case library into the Worker
+        if: env.HAS_TOKEN == 'true'
+        run: cp site/cases/data.json worker/src/library.json && cd worker && npm install --no-audit --no-fund
+      - name: Deploy
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          secrets: |
+            ANTHROPIC_API_KEY
+            TURNSTILE_SECRET
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
+      - name: Skipped
+        if: env.HAS_TOKEN != 'true'
+        run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the case matcher was not deployed."

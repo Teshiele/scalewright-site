@@ -517,14 +517,19 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 ''',cur='/about/')
 
 # ================= PRIVACY =================
+try: _MATCHER = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
+except Exception: _MATCHER = False
 page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
-<p class="mute small">Last updated: 14 December 2026</p>
+<p class="mute small">Last updated: 15 December 2026</p>
 <p>This site is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
 <h2>What we collect</h2>
 <p>Almost nothing. There are no sign-up forms, no accounts, and no advertising or tracking cookies. The scorecard is a direct download. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
+<h2>Case library and case matcher</h2>
+<p>The case library at /cases/ is static pages. The instant case match runs in your browser, and what you type is not sent anywhere.</p>
+{'<p>If you press &ldquo;Get the full readout&rdquo;, your description is sent to a small service run on Cloudflare, which passes it to an AI model from Anthropic to write the answer. A Cloudflare Turnstile check runs first to keep bots out. The service does not store your text. To limit how often each visitor can use it, it keeps a count against a scrambled form of your IP address that changes every day and is deleted after the day ends. Anthropic processes the text under its own commercial terms and privacy policy. Please don&rsquo;t include confidential details.</p>' if _MATCHER else ''}
 <h2>Embedded video</h2>
 <p>If a video is added to this site, it may be played through a third-party player (such as YouTube in privacy-enhanced mode, or Vimeo with tracking turned off). That provider may set cookies once you press play, under its own privacy policy.</p>
 <h2>Purchases and other sites</h2>
