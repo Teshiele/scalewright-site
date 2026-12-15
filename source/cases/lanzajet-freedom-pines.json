@@ -1,0 +1,99 @@
+{
+ "slug": "lanzajet-freedom-pines",
+ "title": "LanzaJet Freedom Pines: the first ethanol-to-jet plant, after delays",
+ "org": "LanzaJet",
+ "tech": "Alcohol-to-jet conversion of ethanol into sustainable aviation fuel",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2020–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "policy"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "policy",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "LanzaJet, spun out of LanzaTech, built Freedom Pines Fuels in Soperton, Georgia, the first commercial-scale plant to turn ethanol into jet fuel. Using ethanol as the feedstock avoids the limits on waste oils that most sustainable aviation fuel depends on. It opened in January 2024, but producing fuel took until 2025, and in November 2025 LanzaJet said it had fully operated and produced fuel.",
+ "timeline": [
+  [
+   "2020",
+   "LanzaJet is set up as a separate company to commercialise alcohol-to-jet."
+  ],
+  [
+   "2022–2023",
+   "Builds Freedom Pines Fuels in Soperton, Georgia."
+  ],
+  [
+   "January 2024",
+   "Facility officially opened; fuel production start then slips."
+  ],
+  [
+   "2025",
+   "Start-up after delays; in November LanzaJet reports full operation and fuel production."
+  ]
+ ],
+ "lessons": [
+  "Choose a feedstock that is already traded at scale (here, ethanol).",
+  "Spinning out the scale-up company can bring in partners and capital the parent could not.",
+  "Plan for first-of-a-kind start-up delays even with a well-understood chemistry."
+ ],
+ "questions": [
+  "Is our feedstock available at scale today, from many suppliers?",
+  "Would a separate company for scale-up attract partners we cannot?",
+  "How much start-up delay can our finances absorb?"
+ ],
+ "lesson": "Choose a feedstock that is already traded at scale.",
+ "chapters": [
+  12,
+  10,
+  22
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "sustainable aviation fuel",
+  "SAF",
+  "alcohol-to-jet",
+  "ethanol",
+  "LanzaJet",
+  "LanzaTech",
+  "Georgia",
+  "Soperton",
+  "jet fuel"
+ ],
+ "sources": [
+  {
+   "title": "World’s first ethanol-to-jet plant to start running after delay",
+   "publisher": "Bloomberg",
+   "date": "2025-07-17",
+   "url": "https://www.bloomberg.com/news/articles/2025-07-17/world-s-first-ethanol-to-jet-plant-to-start-running-after-delay"
+  },
+  {
+   "title": "LanzaJet fully launches production at Freedom Pines Fuels facility in Georgia",
+   "publisher": "Biofuels Digest",
+   "date": "2025-11-13",
+   "url": "https://biofuelsdigest.com/lanzajet-fully-launches-production-at-freedom-pines-fuels-facility-in-georgia/"
+  },
+  {
+   "title": "LanzaJet debuts world’s first ethanol-to-SAF production facility",
+   "publisher": "AIN",
+   "date": "2024-01-24",
+   "url": "https://ainonline.com/aviation-news/aerospace/2024-01-24/lanzajet-debuts-worlds-first-ethanol-saf-production-facility"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant has started; reaching and holding design rate is the next test."
+}

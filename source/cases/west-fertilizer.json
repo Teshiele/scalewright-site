@@ -1,0 +1,94 @@
+{
+ "slug": "west-fertilizer",
+ "title": "West Fertilizer: ammonium nitrate stored beside a town",
+ "org": "West Fertilizer Company",
+ "tech": "Retail storage and blending of fertiliser, including ammonium nitrate",
+ "sector": "chemicals",
+ "country": "United States",
+ "years": "2013–2016",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "safety",
+  "policy"
+ ],
+ "roles": [
+  "engineer",
+  "policy",
+  "board"
+ ],
+ "topics": [
+  "safety"
+ ],
+ "summary": "On 17 April 2013 a fire at the West Fertilizer Company in West, Texas, set off ammonium nitrate stored on site. The explosion killed 15 people, most of them firefighters and other emergency responders, and injured more than 250. The US Chemical Safety Board’s final report in January 2016 found failings at every level, from storage and hazard awareness to emergency planning, land use near homes and schools, and regulatory oversight.",
+ "timeline": [
+  [
+   "Decades before",
+   "Town grows around the fertiliser site."
+  ],
+  [
+   "17 April 2013",
+   "Fire, then explosion of stored ammonium nitrate; 15 killed."
+  ],
+  [
+   "January 2016",
+   "CSB final report: failures at every level; new standards urged."
+  ]
+ ],
+ "lessons": [
+  "A well-known material can still be deadly when stored badly; “routine” is not “safe”.",
+  "Responders must know what is on site and when to stay back.",
+  "Land use matters: a hazard that was remote can become surrounded."
+ ],
+ "questions": [
+  "What could turn our stored materials into a major hazard, including in a fire?",
+  "Do local responders know what we hold and how to fight a fire here?",
+  "Who lives and studies within range of our worst case today?"
+ ],
+ "lesson": "“Routine” is not “safe”: know what your stored materials can do in a fire.",
+ "chapters": [
+  8,
+  20
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "process safety",
+  "ammonium nitrate",
+  "fertiliser",
+  "explosion",
+  "Texas",
+  "CSB",
+  "emergency response",
+  "land use planning",
+  "storage"
+ ],
+ "sources": [
+  {
+   "title": "West Fertilizer explosion and fire: final investigation report",
+   "publisher": "US Chemical Safety Board",
+   "date": "2016-01",
+   "url": "https://www.csb.gov/assets/1/6/West_Fertilizer_FINAL_Report_for_website_021216.pdf"
+  },
+  {
+   "title": "Final report from Chemical Safety Board on West Fertilizer explosion",
+   "publisher": "CBS News Texas",
+   "date": "2016-01-26",
+   "url": "https://www.cbsnews.com/texas/news/final-report-from-chemical-safety-board-on-west-fertilizer-explosion/"
+  },
+  {
+   "title": "Report: Texas hasn’t done enough since West explosion",
+   "publisher": "Texas Tribune",
+   "date": "2016-01-28",
+   "url": "https://www.texastribune.org/2016/01/28/report-texas-hasnt-done-enough-west-explosion/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "An operating site whose hazard was never managed as the town grew around it.",
+ "metrics": {
+  "fatalities": 15
+ }
+}
