@@ -1,0 +1,92 @@
+{
+ "slug": "imperial-sugar",
+ "title": "Imperial Sugar: a known dust hazard, 14 deaths",
+ "org": "Imperial Sugar Company",
+ "tech": "Sugar refining and packing",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "2008–2009",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "safety",
+  "leadership"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "safety"
+ ],
+ "summary": "On 7 February 2008, sugar dust exploded at the Imperial Sugar refinery in Port Wentworth, Georgia, killing 14 workers and injuring 36. The US Chemical Safety Board found that a conveyor under the storage silos had recently been enclosed with steel panels, letting dust build to explosive levels, and an overheated bearing probably set it off. Secondary explosions then tore through packing buildings where spilled sugar had piled up, in places knee-deep. The industry had known about sugar dust explosions since at least 1925.",
+ "timeline": [
+  [
+   "1925 onward",
+   "Sugar dust explosion hazards known in the industry."
+  ],
+  [
+   "Before 2008",
+   "Conveyor enclosed; dust and spilled sugar build up."
+  ],
+  [
+   "7 February 2008",
+   "Explosions kill 14 workers."
+  ],
+  [
+   "September 2009",
+   "CSB final report: preventable."
+  ]
+ ],
+ "lessons": [
+  "A small change (enclosing a conveyor) can create a new hazard; review every change.",
+  "Housekeeping is a safety system, not a chore.",
+  "Known industry hazards recur when they are not managed site by site."
+ ],
+ "questions": [
+  "What recent changes to our plant have we reviewed for new hazards?",
+  "Which dusts or residues could build up, and how do we keep them down?",
+  "Which hazards known in our industry are we assuming do not apply to us?"
+ ],
+ "lesson": "A small change can create a new hazard; review every change.",
+ "chapters": [
+  8,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "process safety",
+  "combustible dust",
+  "dust explosion",
+  "sugar",
+  "Imperial Sugar",
+  "Georgia",
+  "CSB",
+  "management of change",
+  "housekeeping"
+ ],
+ "sources": [
+  {
+   "title": "Final CSB report on Imperial Sugar disaster concludes inadequate equipment design, maintenance and housekeeping led to massive sugar dust explosions",
+   "publisher": "US Chemical Safety Board",
+   "date": "2009-09-24",
+   "url": "https://www.csb.gov/final-csb-report-on-imperial-sugar-disaster-concludes-inadequate-equipment-design-maintenance-and-housekeeping-led-to-massive-sugar-dust-explosions/"
+  },
+  {
+   "title": "Imperial Sugar Company dust explosion and fire (investigation)",
+   "publisher": "US Chemical Safety Board",
+   "date": "2009",
+   "url": "https://csb.gov/imperial-sugar-company-dust-explosion-and-fire/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "An operating plant where a change and poor housekeeping created a catastrophic hazard.",
+ "metrics": {
+  "fatalities": 14
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "slug": "futuregen",
+ "title": "FutureGen: a clean coal demonstration that ran out of time",
+ "org": "FutureGen Industrial Alliance with the US Department of Energy",
+ "tech": "Oxy-combustion coal power with carbon capture and storage",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2003–2015",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "policy",
+  "timing"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "FutureGen was proposed in 2003 as a near-zero-emissions coal plant with carbon capture, suspended in 2008, then revived as FutureGen 2.0: retrofitting a 168 MW unit at Meredosia, Illinois, with oxy-combustion and storing the CO2 underground. It was allocated about $1.1 billion of federal stimulus money, but the total cost was estimated at nearly $1.7 billion and the backers could not raise the rest. In February 2015 the Department of Energy ended its support, saying there was not enough time to finish before the federal funds expired in September 2015. About $200 million had been spent.",
+ "timeline": [
+  [
+   "2003",
+   "FutureGen proposed."
+  ],
+  [
+   "2008",
+   "Project suspended."
+  ],
+  [
+   "2010s",
+   "Revived as FutureGen 2.0 with about $1.1 billion of stimulus funding."
+  ],
+  [
+   "February 2015",
+   "DOE ends support; about $200 million spent."
+  ]
+ ],
+ "lessons": [
+  "Public money with a hard deadline can kill a project that slips.",
+  "A large grant is not a financing plan if the rest of the money is not committed.",
+  "Stop-start political support adds years and cost."
+ ],
+ "questions": [
+  "Is all of our funding committed, or only the public share?",
+  "What happens if we miss the funder’s spending deadline?",
+  "How exposed are we to a change of policy before we finish?"
+ ],
+ "lesson": "A large grant is not a financing plan if the rest of the money is not committed.",
+ "chapters": [
+  15,
+  20,
+  14
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "carbon capture",
+  "CCS",
+  "oxy-combustion",
+  "coal",
+  "FutureGen",
+  "Illinois",
+  "Meredosia",
+  "stimulus",
+  "DOE",
+  "demonstration"
+ ],
+ "sources": [
+  {
+   "title": "DOE pulls the plug on FutureGen",
+   "publisher": "POWER Magazine",
+   "date": "2015-02-04",
+   "url": "https://www.powermag.com/doe-pulls-the-plug-on-futuregen/"
+  },
+  {
+   "title": "As the feds pull out, dreams of clean coal fade",
+   "publisher": "Fortune",
+   "date": "2015-02-06",
+   "url": "https://fortune.com/2015/02/06/as-the-feds-pull-out-dreams-of-clean-coal-fade/"
+  },
+  {
+   "title": "Funding canceled for clean coal plant",
+   "publisher": "Science News",
+   "date": "2015-02",
+   "url": "https://www.sciencenews.org/article/funding-canceled-clean-coal-plant"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Cancelled before the build decision when private funding and time ran out.",
+ "metrics": {
+  "cost_plan_usd_m": 1700,
+  "approx": [
+   "cost_plan_usd_m"
+  ],
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "About $1.1 billion of federal stimulus funding allocated; about $200 million spent when support ended."
+ }
+}

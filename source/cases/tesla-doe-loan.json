@@ -1,0 +1,95 @@
+{
+ "slug": "tesla-doe-loan",
+ "title": "Tesla’s DOE loan: public money that was repaid early",
+ "org": "Tesla",
+ "tech": "Electric car (Model S) and powertrain manufacturing in California",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2010–2013",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "financing"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "In 2010 Tesla received a $465 million loan from the US Department of Energy’s Advanced Technology Vehicle Manufacturing programme, to build the Model S at a factory in Fremont, California, and a plant for batteries, motors and electrical equipment. The loan carried production milestones and required matching private money. As the Model S ramped up, Tesla raised about $1 billion from shares and convertible notes in May 2013 and repaid the loan in full, nine years early. Fisker Automotive got a loan under similar terms in the same programme and did not survive.",
+ "timeline": [
+  [
+   "2010",
+   "$465 million DOE loan awarded."
+  ],
+  [
+   "2012",
+   "Model S production starts; first repayments."
+  ],
+  [
+   "May 2013",
+   "About $1 billion raised; loan repaid nine years early."
+  ]
+ ],
+ "lessons": [
+  "Public debt with milestones can fund a first factory if the product sells.",
+  "Use a good quarter to refinance expensive or restrictive money.",
+  "The same programme can back a success and a failure; the difference is execution."
+ ],
+ "questions": [
+  "What milestones come with our public money, and can we meet them?",
+  "When could we refinance on better terms?",
+  "What would make our project the success, not the failure, in the same programme?"
+ ],
+ "lesson": "Public debt with milestones can fund a first factory if the product sells.",
+ "chapters": [
+  15,
+  14,
+  20
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "electric vehicles",
+  "Tesla",
+  "Model S",
+  "DOE loan",
+  "ATVM",
+  "Fremont",
+  "refinancing",
+  "public finance"
+ ],
+ "sources": [
+  {
+   "title": "Tesla repays $465 million loan nine years early",
+   "publisher": "Christian Science Monitor",
+   "date": "2013-05-23",
+   "url": "https://www.csmonitor.com/Business/In-Gear/2013/0523/Tesla-repays-465-million-loan-nine-years-early"
+  },
+  {
+   "title": "Tesla repays $465 million DOE loan ahead of schedule",
+   "publisher": "Autoblog",
+   "date": "2013-05-22",
+   "url": "https://www.autoblog.com/2013/05/22/tesla-repays-465-million-doe-loan-ahead-of-schedule/"
+  },
+  {
+   "title": "Two DOE electric car loans, two different paths",
+   "publisher": "Center for Public Integrity",
+   "date": "",
+   "url": "https://publicintegrity.org/politics/two-doe-electric-car-loans-two-different-paths/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The investment decision was funded by public debt with milestones, then refinanced as the product sold.",
+ "metrics": {
+  "public_money": "yes",
+  "note": "$465 million DOE loan (2010), repaid in full in May 2013."
+ }
+}
