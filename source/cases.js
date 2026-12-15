@@ -158,8 +158,11 @@
     var B = DATA.bench, L = DATA.labels, items = [];
     if (stage && B.stage[stage] && B.stage[stage].n >= 3) items.push('<li><b>At the ' + esc(L.stage[stage].toLowerCase()) + ' stage.</b> ' + esc(benchLines(B.stage[stage], 'cases in the library').join(' ')) + '</li>');
     if (sector && B.sector[sector] && B.sector[sector].n >= 3) items.push('<li><b>In ' + esc(L.sector[sector].toLowerCase()) + '.</b> ' + esc(benchLines(B.sector[sector], 'cases').slice(0, 2).join(' ')) + '</li>');
+    var ev = (DATA.evidence || []).filter(function (e) { return (!e.stages.length || e.stages.indexOf(stage) > -1) && (!e.sectors.length || e.sectors.indexOf(sector) > -1); })
+      .sort(function (a, b) { return (b.sectors.length ? 2 : 0) + (b.stages.length ? 1 : 0) - (a.sectors.length ? 2 : 0) - (a.stages.length ? 1 : 0); }).slice(0, 2);
+    ev.forEach(function (e) { items.push('<li><b>Outside evidence.</b> ' + esc(e.finding) + ' <span class="mute">(<a href="' + esc(e.url) + '" rel="noopener">' + esc(e.publisher) + ', ' + esc(e.year) + '</a>)</span></li>'); });
     if (!items.length) return '';
-    return '<div class="card mbench"><h2 class="side-h">Projects like yours, by the numbers</h2><ul>' + items.join('') + '</ul><p class="small mute mb0">From the coded fields of every case in the library. The cases are chosen to teach, so treat these as patterns, not odds. <a href="/cases/method/#benchmarks">How they are computed</a>.</p></div>';
+    return '<div class="card mbench"><h2 class="side-h">Projects like yours, by the numbers</h2><ul>' + items.join('') + '</ul><p class="small mute mb0">Library figures come from the coded fields of every case. The cases are chosen to teach, so treat them as patterns, not odds; the outside evidence gives the wider picture. <a href="/cases/method/#sources">Data sources and method</a>.</p></div>';
   }
   function render(text) {
     var r = match(text), L = DATA.labels; last = { text: text, r: r };

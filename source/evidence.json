@@ -1,0 +1,66 @@
+{
+ "evidence": [
+  {"id": "rand-pioneer-cost", "publisher": "RAND Corporation", "title": "Understanding cost growth and performance shortfalls in pioneer process plants (R-2569-DOE)", "year": "1981",
+   "url": "https://www.rand.org/pubs/reports/R2569.html",
+   "finding": "In a study of 44 pioneer process plants built by 34 oil, chemical and minerals companies, the earliest cost estimates averaged less than half of the final cost, and more than half of the plants missed their production goals in the second six months after start-up. The more a plant departed from earlier plants, and the less its site was defined, the worse the estimates; plants handling solids performed worse.",
+   "stages": ["pilot-decision", "pilot", "first-plant"], "sectors": ["chemicals", "fuels", "heavy-industry", "carbon", "materials", "synbio", "water-minerals", "hydrogen", "food-ag"], "fails": ["scale-physics", "unit-economics", "ramp-up"]},
+  {"id": "rand-startup", "publisher": "RAND Corporation", "title": "Understanding process plant schedule slippage and startup costs (R-3215)", "year": "1986",
+   "url": "https://www.rand.org/pubs/reports/R3215.html",
+   "finding": "Start-up time and start-up cost rise with the number of commercially unproven process steps and with unrefined solid feedstocks, and fall with the share of heat and material balances taken from earlier commercial units. Construction slips most when the project is poorly defined at the start of detailed engineering.",
+   "stages": ["first-plant", "pilot"], "sectors": ["chemicals", "fuels", "heavy-industry", "carbon", "materials", "synbio", "water-minerals", "hydrogen", "food-ag", "pharma"], "fails": ["ramp-up", "scale-physics", "feedstock"]},
+  {"id": "iea-commercialisation", "publisher": "International Energy Agency", "title": "Energy innovation has a commercialisation problem", "year": "2026",
+   "url": "https://www.iea.org/commentaries/energy-innovation-has-a-commercialisation-problem",
+   "finding": "Of almost 400 pre-commercial clean energy designs tracked in the IEA's ETP Clean Energy Technology Guide, about 40% moved up at least one readiness level since 2020, and only 3% of tracked technologies moved up two levels in five years. About 115 technologies are commercially available but not widely adopted.",
+   "stages": ["lab", "pilot-decision", "pilot", "first-plant"], "sectors": ["batteries", "solar-wind", "hydrogen", "nuclear", "carbon", "fuels", "heavy-industry", "chemicals", "water-minerals", "mobility"], "fails": ["timing", "market", "financing"]},
+  {"id": "iea-hydrogen-2025", "publisher": "International Energy Agency", "title": "Global Hydrogen Review 2025", "year": "2025",
+   "url": "https://www.iea.org/reports/global-hydrogen-review-2025/executive-summary",
+   "finding": "Low-emissions hydrogen was still under 1% of global hydrogen production in 2024. Projects with a final investment decision made up only 9% of the announced pipeline to 2030, and the pipeline's potential 2030 output fell from 49 to 37 million tonnes a year in twelve months, with electrolysis projects behind more than 80% of the drop.",
+   "stages": [], "sectors": ["hydrogen"], "fails": ["market", "financing", "unit-economics"]},
+  {"id": "gccsi-2025", "publisher": "Global CCS Institute", "title": "Carbon capture stays the course despite global headwinds with 54% rise in operational projects", "year": "2025",
+   "url": "https://www.globalccsinstitute.com/carbon-capture-stays-the-course-despite-global-headwinds-with-54-rise-in-operational-projects/",
+   "finding": "In October 2025 there were 77 carbon capture and storage facilities operating worldwide, 47 under construction and 610 in development, so most announced projects had not yet reached a build decision.",
+   "stages": [], "sectors": ["carbon"], "fails": []},
+  {"id": "nao-ccs-2017", "publisher": "UK National Audit Office", "title": "Carbon capture and storage: the second competition for government support", "year": "2017",
+   "url": "https://www.nao.org.uk/reports/carbon-capture-and-storage-the-second-competition-for-government-support/",
+   "finding": "The UK cancelled two CCS funding competitions: the first in 2011 after £68 million, the second in 2015 after £100 million, when £1 billion of capital support was withdrawn. The auditor found the budget had not been agreed with the Treasury before launch, and the risk sharing asked of projects was hard to accept.",
+   "stages": ["pilot-decision", "first-plant"], "sectors": ["carbon"], "fails": ["policy", "financing"]},
+  {"id": "doe-ig-solyndra", "publisher": "US Department of Energy Office of Inspector General", "title": "Special report on the Department of Energy's loan guarantee to Solyndra (11-0078-I)", "year": "2015",
+   "url": "https://www.energy.gov/ig/articles/special-report-11-0078-i",
+   "finding": "The inspector general found that a borrower gave inaccurate or misleading information while seeking and drawing a $535 million federal loan guarantee, and that the lender's due diligence was less than fully effective at spotting unreliable data. Public lenders face the same diligence risks as private ones.",
+   "stages": ["first-plant"], "sectors": [], "fails": ["financing", "misrepresentation"]},
+  {"id": "gao-lpo-2025", "publisher": "US Government Accountability Office", "title": "DOE Loan Programs: actions needed to address authority and improve application reviews (GAO-25-106631)", "year": "2025",
+   "url": "https://www.gao.gov/products/gao-25-106631",
+   "finding": "In 2025 the GAO found that the US Department of Energy's loan office held more than $400 billion of loan authority but was not on track to lend it, that its review guidance was sometimes outdated or contradictory, and that it did not always confirm a project was truly innovative before a conditional commitment.",
+   "stages": ["pilot-decision", "first-plant"], "sectors": [], "fails": ["policy", "financing"]}
+ ],
+ "catalogue": [
+  {"group": "Benchmarks and readiness", "items": [
+   ["RAND Corporation pioneer plant studies", "https://www.rand.org/pubs/reports/R2569.html", "Cost growth, performance shortfall and start-up time at first-of-a-kind process plants.", ["rand.org"]],
+   ["IEA ETP Clean Energy Technology Guide", "https://www.iea.org/data-and-statistics/data-tools/etp-clean-energy-technology-guide", "Readiness levels for hundreds of energy technologies, to place a project against its field.", ["iea.org"]],
+   ["IEA Hydrogen Production and Infrastructure Projects Database", "https://www.iea.org/data-and-statistics/data-product/hydrogen-projects-database", "Status and timelines of hydrogen projects worldwide.", []],
+   ["Global CCS Institute facilities data", "https://www.globalccsinstitute.com/global-status-of-ccs/", "Status of carbon capture and storage facilities worldwide.", ["globalccsinstitute.com"]]]},
+  {"group": "Public money and what happened to it", "items": [
+   ["US DOE Loan Programs Office", "https://www.energy.gov/lpo", "Federal loans and loan guarantees for first commercial plants.", []],
+   ["ARPA-E projects", "https://arpa-e.energy.gov/", "US early-stage energy research awards.", ["arpa-e.energy.gov"]],
+   ["SBIR and STTR awards", "https://www.sbir.gov/", "US small business research awards.", ["sbir.gov"]],
+   ["EU Innovation Fund", "https://climate.ec.europa.eu/eu-action/eu-funding-climate-action/innovation-fund_en", "EU grants for first-of-a-kind low-carbon plants.", ["climate.ec.europa.eu"]],
+   ["CORDIS (EU research projects)", "https://cordis.europa.eu/", "Results of EU-funded research and demonstration projects.", ["cordis.europa.eu"]],
+   ["UKRI Gateway to Research", "https://gtr.ukri.org/", "UK publicly funded research and innovation projects.", ["gtr.ukri.org"]],
+   ["OSTI (US DOE technical reports)", "https://www.osti.gov/", "Final technical reports from publicly funded demonstration projects.", ["osti.gov", "netl.doe.gov"]]]},
+  {"group": "Audits and post-mortems", "items": [
+   ["US Government Accountability Office", "https://www.gao.gov/", "Independent audits of federal programmes and projects.", ["gao.gov"]],
+   ["US DOE Office of Inspector General", "https://www.energy.gov/ig", "Investigations of DOE-funded projects.", ["energy.gov/ig"]],
+   ["UK National Audit Office", "https://www.nao.org.uk/", "Value-for-money audits of UK government projects.", ["nao.org.uk"]]]},
+  {"group": "Company and court records", "items": [
+   ["SEC EDGAR filings", "https://www.sec.gov/edgar/search/", "Prospectuses, annual and current reports: capital spending, ramp-up, impairments and restated timelines.", ["sec.gov"]],
+   ["Bankruptcy and restructuring records", "https://www.courtlistener.com/", "Court filings that often give the most candid account of why a plant failed.", ["courtlistener.com"]]]},
+  {"group": "Safety", "items": [
+   ["US Chemical Safety Board investigations", "https://www.csb.gov/investigations/", "Root-cause reports on serious chemical incidents.", ["csb.gov"]],
+   ["EU eMARS major accident database", "https://emars.jrc.ec.europa.eu/", "Major industrial accidents reported under the Seveso Directive.", ["emars.jrc.ec.europa.eu"]],
+   ["UK Health and Safety Executive", "https://www.hse.gov.uk/", "Incident case studies and major hazard guidance.", ["hse.gov.uk"]]]},
+  {"group": "Context", "items": [
+   ["Lens.org and Google Patents", "https://www.lens.org/", "Patent timelines for IP context.", ["lens.org", "patents.google.com"]],
+   ["US Food and Drug Administration records", "https://www.fda.gov/", "Approvals, inspections and warning letters for bio and pharma cases.", ["fda.gov"]],
+   ["European Medicines Agency", "https://www.ema.europa.eu/", "EU assessments and approvals for medicines.", ["ema.europa.eu"]]]}
+ ]
+}

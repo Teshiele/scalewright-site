@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '4'  # bump to bust caches of cases.css / cases.js
+V = '5'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -197,6 +197,16 @@ def bench_sentences(b, what):
         out.append('Most common breaks: ' + ', '.join(FAILS[k].lower() for k in b['top_fails']) + '.')
     return out
 BENCH_STAGE = {k: bench([c for c in CASES if c['stage'] == k]) for k in STAGES}
+EVID = json.load(open(os.path.join(HERE, 'evidence.json'), encoding='utf-8'))
+def evidence_for(stage, sector, fails=()):
+    out = []
+    for e in EVID['evidence']:
+        if e['stages'] and stage not in e['stages']: continue
+        if e['sectors'] and sector not in e['sectors']: continue
+        score = (2 if e['sectors'] else 0) + (1 if e['stages'] else 0) + len(set(e['fails']) & set(fails))
+        out.append((score, e))
+    return [e for _, e in sorted(out, key=lambda x: -x[0])]
+
 BENCH_SECTOR = {k: bench([c for c in CASES if c['sector'] == k]) for k in SECTORS}
 BENCH_ALL = bench(CASES)
 
@@ -224,11 +234,14 @@ for c in CASES:
     mrows = ''.join(f'<div><dt>{esc(METRICS[k][0])}</dt><dd>{esc(fmt_metric(k, mt[k], mt))}</dd></div>' for k in METRICS if k in mt)
     known = sum(1 for k in METRICS if k in mt)
     bs = BENCH_STAGE[c['stage']]
+    evs = evidence_for(c['stage'], c['sector'], c['failures'])[:2]
+    ev_html = (f'<h2 class="side-h">Outside evidence</h2>' + ''.join(f'<p class="small">{esc(e["finding"])} <span class="mute">(<a href="{esc(e["url"])}" rel="noopener">{esc(e["publisher"])}, {esc(e["year"])}</a>)</span></p>' for e in evs) +
+               '<p class="small mute mb0"><a href="/cases/method/#sources">All data sources</a></p>') if evs else ''
     peers = bench_sentences(bs, f'cases that reached the {STAGES[c["stage"]].lower()} stage')
     numbers = (f'<div class="card"><h2 class="side-h">The numbers</h2>' + (f'<dl class="facts">{mrows}</dl>' if mrows else '') +
                (f'<p class="small mute">{esc(mt["note"])}</p>' if mt.get('note') else '') +
                f'<p class="small mute">{known} of {len(METRICS)} coded fields are public for this case. Blank means no public source gives it; nothing is estimated. <a href="/cases/method/#codebook">How cases are coded</a>.</p>'
-               f'<h2 class="side-h">How it compares</h2><p class="small mb0">{esc(" ".join(peers[:3]))}</p></div>')
+               f'<h2 class="side-h">How it compares</h2><p class="small mb0">{esc(" ".join(peers[:3]))}</p>' + ev_html + '</div>')
     body = f'''<section class="hero cs-hero"><div class="wrap">{ch}
 <p class="kick">Deep tech case &middot; {esc(sec_name)} &middot; {esc(c["years"])}</p>
 <h1 class="cs-h1">{esc(c["title"])}</h1>
@@ -363,17 +376,31 @@ cov = ''.join(f'<tr><td>{esc(v[0])}</td><td>{sum(1 for c in CASES if k in c.get(
 bench_rows = ''.join(f'<tr><td>{esc(STAGES[k])}</td><td>{b["n"]}</td><td>{pc(b["outcomes"].get("scaled", 0) + b["outcomes"].get("setbacks", 0), b["n"])}</td><td>{pc(b["outcomes"].get("shut-down", 0), b["n"])}</td>'
                      f'<td>{npc(b)}</td></tr>'
                      for k, b in BENCH_STAGE.items() if b['n'])
+
+def _cat_count(doms):
+    if not doms: return 0
+    return sum(1 for c in CASES if any(any(d in x['url'] for d in doms) for x in c['sources']))
+cat_html = ''.join(f'<h3>{esc(g["group"])}</h3><ul>' + ''.join(
+    f'<li><a href="{esc(u)}" rel="noopener">{esc(n)}</a>. {esc(use)}' + (f' <span class="mute">Cited in {k} case{"s" if k != 1 else ""}.</span>' if (k := _cat_count(doms)) else '') + '</li>'
+    for n, u, use, doms in g['items']) + '</ul>' for g in EVID['catalogue'])
+ev_rows = ''.join(f'<li><b>{esc(e["publisher"])} ({esc(e["year"])}).</b> <a href="{esc(e["url"])}" rel="noopener">{esc(e["title"])}</a>. {esc(e["finding"])}</li>' for e in EVID['evidence'])
 VERSION = max(c['checked'] for c in CASES)
 cite = f'Devprasad, T. ({VERSION[:4]}). Deep tech scale-up case library, version {VERSION}. {SITE}/cases/. Licensed CC BY 4.0.'
 body = f'''<section class="hero lib-hero"><div class="wrap"><p class="kick">The case library &middot; Method and codebook</p>
 <h1 class="cs-h1">How cases are chosen, coded and checked</h1>
 <p class="lede w">Every case is a public story told from public sources, coded the same way so cases can be compared and counted. The method is open: use it, cite it, or code your own cases with it.</p>
-<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
+<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
 <section class="alt tight"><div class="wrap prose">
 <h2>What makes a case</h2>
 <p>A case is a real attempt to take a new technology from the lab towards a commercial plant or product, where the public record shows what decided it. The library deliberately includes successes, because what held matters as much as what broke.</p>
 <h2>Sources</h2>
-<p>Facts come from company filings and announcements, government and agency reports, court and bankruptcy filings, peer-reviewed papers and established business and trade press. Each case lists two to five sources with their dates; a source without a clear publication date is marked &ldquo;undated&rdquo; rather than given a guessed date. Summaries are written for this library; quotes are short and attributed.</p>
+<p>Facts come from company filings and announcements, government and agency reports, court and bankruptcy filings, peer-reviewed papers and established business and trade press. Each case lists two to six sources with their dates, with audits, safety investigations and official records preferred where they exist (see the list of open data sources below); a source without a clear publication date is marked &ldquo;undated&rdquo; rather than given a guessed date. Summaries are written for this library; quotes are short and attributed.</p>
+<h2 id="sources">Open data sources</h2>
+<p>The library draws on open, public records wherever they exist, because they are the most candid and checkable accounts of what happened: audits, safety investigations, public funding records, company filings and court records. Two rules apply. Only open or public sources are used; paid databases whose licences do not allow republishing are not. And sources are summarised and cited, never copied.</p>
+{cat_html}
+<h3 id="outside">Outside evidence used next to the library&rsquo;s own numbers</h3>
+<p>Because the library&rsquo;s cases are chosen to teach, its numbers are not base rates. These published studies and trackers give the wider picture. They appear on case pages and in the matcher where they fit the stage and sector.</p>
+<ul>{ev_rows}</ul>
 <h2>Fairness</h2>
 <p>Cases describe decisions and conditions, not people. Where the record is disputed, the page says so. A failure in the library is not a judgement of the team: most deep tech fails for reasons that were hard to see at the time, which is why the cases are worth reading.</p>
 <h2 id="gates">Tesh&rsquo;s Five Gates</h2>
@@ -422,6 +449,7 @@ mdata = {'labels': {'sector': {k: v[0] for k, v in SECTORS.items()}, 'outcome': 
                    | {'gates_at_risk': c.get('gates_at_risk', []), 'tools': c.get('tools', []), 'metrics': c.get('metrics', {})} for c in ordered],
          'bench': {'stage': BENCH_STAGE, 'sector': BENCH_SECTOR, 'all': BENCH_ALL}}
 mdata['labels']['metric'] = {k: v[0] for k, v in METRICS.items()}
+mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')} for e in EVID['evidence']]
 json.dump(mdata, open(OUT + '/cases/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 import csv
 with open(OUT + '/cases/cases.csv', 'w', encoding='utf-8', newline='') as fh:
