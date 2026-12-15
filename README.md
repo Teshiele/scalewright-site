@@ -16,7 +16,7 @@
 ## Case matcher AI readout (worker/)
 
 - A Cloudflare Worker (`worker/src/index.js`) that sends the visitor's description and the instant-match shortlist to Claude Opus 5.5 (low effort, server-side refusal fallback) and returns a readout limited to library cases. Output is checked against the library before it is returned.
-- Guardrails: allowed origins only (teshiele.com and Netlify deploy previews), 30 to 1,500 characters, Turnstile check, 20 readouts a day in total and 3 an hour / 6 a day per visitor (counted in a Durable Object against a daily-salted IP hash; text is never stored). Set a monthly spend limit on the Anthropic key as the hard stop.
+- Guardrails: allowed origins only (teshiele.com and Netlify deploy previews), 30 to 1,500 characters, Turnstile check, 35 readouts a day in total (about USD 100 a month on Opus 5.5) and 3 an hour / 6 a day per visitor (counted in a Durable Object against a daily-salted IP hash; text is never stored). Set a monthly spend limit on the Anthropic key as the hard stop.
 - `.github/workflows/case-matcher.yml` deploys it on pushes to main that touch `worker/` or `site/cases/data.json`, once these Actions secrets exist: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. Then put the Worker URL and the Turnstile site key in `source/cases_config.json` and rebuild.
 
 ### Course recommendations in the matcher

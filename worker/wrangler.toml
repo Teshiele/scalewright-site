@@ -12,7 +12,7 @@ ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://tes
 # Netlify deploy previews may also call the matcher.
 PREVIEW_ORIGIN_RE = "^https://deploy-preview-[0-9]+--scalewrightadvisory\\.netlify\\.app$"
 MODEL = "claude-opus-5-5"
-DAILY_CAP = "20"
+DAILY_CAP = "35"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
 
