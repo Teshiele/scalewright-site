@@ -26,7 +26,7 @@ B_AMGEN = ('6 of 53', 'landmark preclinical cancer papers could be confirmed whe
 # Each role: who they are, their questions in their own words (question, answer link, link label, case slug), cases to read, benchmarks, book order.
 R = collections.OrderedDict()
 R['investor'] = dict(
-    name='Investors', one='Investor', short='Backing a plant that has never been built',
+    name='Investors', one='Investor', short='Tell a fundable first plant from an expensive lesson, before you sign',
     h1='For <em>investors</em>', lede='You&rsquo;re asked to back a plant that has never been built, on numbers nobody can yet check. This page is the shortcut: the questions that decide whether a deep tech scale-up is a plan or a story, the evidence behind them, and where to read more.',
     qs=[('Is this first-plant cost estimate believable?', '/read/10-the-first-of-a-kind-plant/', 'First of a Kind, ch 10', 'kemper-county'),
         ('How much more money will it need before it makes money?', '/read/14-funding-the-journey-stage-by-stage/', 'First of a Kind, ch 14', 'fulcrum-sierra'),
@@ -39,7 +39,7 @@ R['investor'] = dict(
     read=[('foak', 16), ('foak', 14), ('foak', 15), ('pilot', 15)],
     tools=['04', '01', '02'], stage='first-plant')
 R['board'] = dict(
-    name='Boards and executives', one='Board member or executive', short='Approving the big commitments',
+    name='Boards and executives', one='Board member or executive', short='Know what you&rsquo;re really approving, and what it will really cost',
     h1='For <em>boards</em> and executives', lede='You approve the commitments that can&rsquo;t be undone: the plant, the partner, the next round. This page gathers the questions to ask before you do, the record of what happens when nobody asks them, and the one-page tools that make the answer stick.',
     qs=[('Are we being asked to approve a screening estimate?', '/read/10-the-first-of-a-kind-plant/', 'First of a Kind, ch 10', 'vogtle-3-4'),
         ('What has to be true for this to work, and when would we stop?', '/read/23-leading-through-the-valley/', 'First of a Kind, ch 23', 'gtat-sapphire'),
@@ -52,7 +52,7 @@ R['board'] = dict(
     read=[('foak', 23), ('foak', 8), ('foak', 10), ('foak', 21)],
     tools=['05', '01', '04'], stage='first-plant')
 R['cto-founder'] = dict(
-    name='CTOs and founders', one='CTO or founder', short='Getting from a working result to a plant that pays',
+    name='CTOs and founders', one='CTO or founder', short='Get from a working result to a plant that pays, without the classic traps',
     h1='For <em>CTOs</em> and founders', lede='You have to get from a result that works to a plant that pays, without running out of money or patience on the way. This page lines up the questions you&rsquo;ll face at each step, the companies that faced them before you, and the chapters that answer them.',
     qs=[('Do we need a pilot plant, and how big?', '/books/pilot-optional/#ch-4', 'Pilot Optional, ch 4', 'solar-foods-factory-01'),
         ('What will break when we scale up?', '/read/05-process-development-and-scale-up-science/', 'First of a Kind, ch 5', 'kior'),
@@ -65,7 +65,7 @@ R['cto-founder'] = dict(
     read=[('pilot', 4), ('foak', 4), ('foak', 14), ('foak', 9)],
     tools=['02', '01', '05'], stage='pilot-decision')
 R['engineer'] = dict(
-    name='Engineers', one='Engineer', short='Making it run, at scale, safely',
+    name='Engineers', one='Engineer', short='Design and start up a plant that reaches design rate, safely',
     h1='For <em>engineers</em>', lede='You&rsquo;ll be the one who makes it run. This page collects what the lab won&rsquo;t tell you: how processes change with scale, what a pilot plant is really for, why solids and start-ups bite, and the plants where it went right and wrong.',
     qs=[('What changes when we go from litres to tonnes?', '/read/05-process-development-and-scale-up-science/', 'First of a Kind, ch 5', 'dupont-nylon'),
         ('What should the pilot plant actually test?', '/books/pilot-optional/#ch-2', 'Pilot Optional, ch 2', 'haber-bosch-oppau'),
@@ -78,7 +78,7 @@ R['engineer'] = dict(
     read=[('foak', 5), ('foak', 7), ('pilot', 9), ('foak', 8)],
     tools=['03', '02', '06'], stage='pilot')
 R['scientist'] = dict(
-    name='Scientists', one='Scientist', short='Making a lab result survive the plant',
+    name='Scientists', one='Scientist', short='Make your lab result survive the plant, and win the next budget',
     h1='For <em>scientists</em>', lede='Your result works in the lab. Whether it survives the plant is decided by choices you&rsquo;re making now, long before an engineer is hired. This page shows which choices matter, the discoveries that made it and the ones that didn&rsquo;t, and where to read more.',
     qs=[('Will my lab result survive scale-up?', '/books/it-works-in-the-lab/#ch-1', 'It Works in the Lab, ch 1', 'amgen-reproducibility'),
         ('What do industrial people look for in a lab technology?', '/books/it-works-in-the-lab/#ch-2', 'It Works in the Lab, ch 2', 'nichia-blue-led'),
@@ -91,7 +91,7 @@ R['scientist'] = dict(
     read=[('lab', 1), ('lab', 3), ('lab', 10), ('lab', 16)],
     tools=['02', '01', '06'], stage='lab')
 R['policy'] = dict(
-    name='Policy makers and public funders', one='Policy maker or public funder', short='Funding the stretch the market won&rsquo;t',
+    name='Policy makers and public funders', one='Policy maker or public funder', short='Fund the stretch the market won&rsquo;t, and know what good looks like',
     h1='For <em>policy makers</em> and public funders', lede='You fund the stretch the market won&rsquo;t: the demonstration and the first plant. This page sets out how to tell which projects are ready for public money and at which gate, what the record says about grants, loans and guarantees, and how partnerships succeed.',
     qs=[('Which projects are ready for public money, and at which gate?', '/read/02-a-shared-map-readiness-levels-and-gates/', 'First of a Kind, ch 2', 'solyndra'),
         ('What do funders get wrong about first-of-a-kind plants?', '/read/15-financing-foak-and-beyond/', 'First of a Kind, ch 15', 'kemper-county'),
@@ -214,11 +214,11 @@ def build(g, L):
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     home = f'''<section class="lib-hero home3"><div class="wrap">
-<p class="kick">The open reference for scaling deep tech</p>
-<h1>Lab to plant.<br><em>Every step,</em><br>every seat{ast()}</h1>
-<div class="lib-lg"><p class="lede">What it really takes to get new technology from the first bench result to the second plant: {ncs}one map of five decisions, and {nb.lower()} field guides as the core texts. Free, cited and open to everyone who has a stake in it.</p>
+<p class="kick">Lab to plant &middot; Every step, every seat</p>
+<h1>Make better<br>scale-up calls,<br><em>before they<br>cost a plant</em>{ast()}</h1>
+<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> check your next scale-up decision against what has already happened: {ncs}one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
 <div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
-<h2 class="rts-h">Made for the seat you&rsquo;re in</h2>{tiles()}
+<h2 class="rts-h">What it does for your seat</h2>{tiles()}
 </div></section>
 {numbers()}
 <section class="tight"><div class="wrap">{picker()}</div></section>
