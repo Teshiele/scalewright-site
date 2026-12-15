@@ -464,10 +464,25 @@ mdata = {'labels': {'sector': {k: v[0] for k, v in SECTORS.items()}, 'outcome': 
                     'chapter': {str(i + 1): t for i, t in enumerate(CHS)}, 'chapter_url': {str(i + 1): ch_url(i + 1) for i in range(len(CHS))},
                     'tool': {k: list(v) for k, v in TOOLS.items()}},
          'cases': [{k: c[k] for k in ('slug', 'title', 'org', 'tech', 'sector', 'country', 'years', 'stage', 'gate', 'outcome', 'failures', 'summary', 'lesson', 'lessons', 'questions', 'chapters', 'keywords')}
-                   | {'gates_at_risk': c.get('gates_at_risk', []), 'tools': c.get('tools', []), 'metrics': c.get('metrics', {})} for c in ordered],
+                   | {'gates_at_risk': c.get('gates_at_risk', []), 'tools': c.get('tools', []), 'metrics': c.get('metrics', {}), 'topics': c.get('topics', []), 'roles': c['roles']} for c in ordered],
          'bench': {'stage': BENCH_STAGE, 'sector': BENCH_SECTOR, 'all': BENCH_ALL}}
 mdata['labels']['metric'] = {k: v[0] for k, v in METRICS.items()}
 # Courses the matcher may recommend. Only courses marked live are published, so nothing points at a course that is not open yet.
+# Chapters of all four books, for "Read first" in the matcher and for the AI readout. Built from library_data.py.
+import html as _html, library_data as _LD
+_SC = {'L': 'lab', 'D': 'pilot-decision', 'P': 'pilot', 'F': 'first-plant', 'T': 'plant-two'}
+_RC = {'i': 'investor', 'b': 'board', 'c': 'cto-founder', 'e': 'engineer', 's': 'scientist', 'p': 'policy'}
+_BK = [('foak', 'First of a Kind', '', _LD.FOAK_CH, _LD.FOAK_TAGS), ('lab', 'It Works in the Lab', 'it-works-in-the-lab/', _LD.IW_CH, _LD.IW_TAGS),
+       ('pilot', 'Pilot Optional', 'pilot-optional/', _LD.PO_CH, _LD.PO_TAGS), ('digest', 'Scaling Sold Separately', 'scaling-sold-separately/', _LD.SS_CH, _LD.SS_TAGS)]
+_shown = {k for k, v in gen.CFG.get('books', {}).items() if v.get('show', True)} | {'foak'}
+mdata['labels']['chapters'] = [
+    {'id': f'{k}-{n}', 'book': bt, 'bookkey': k, 'n': n, 'title': _html.unescape(t), 'line': _html.unescape(line),
+     'url': f'/read/{pre}{n:02d}-{gen.READSLUG(_html.unescape(t))}/',
+     'stages': [_SC[x] for x in tg.get(n, ('', '', ''))[0]], 'roles': [_RC[x] for x in tg.get(n, ('', '', ''))[1]],
+     'topics': ['ai-data' if x == 'ai' else x for x in tg.get(n, ('', '', ''))[2].split()]}
+    for k, bt, pre, chs, tg in _BK if k in _shown for n, t, line in chs]
+for _c in mdata['labels']['chapters']:
+    assert os.path.isdir(os.path.join(OUT, _c['url'].strip('/'))), f'missing chapter page {_c["url"]}'
 mdata['courses'] = [{k: co.get(k, d) for k, d in (('key', ''), ('name', ''), ('url', ''), ('blurb', ''), ('for', ''), ('stages', []), ('topics', []))}
                     for co in CONF.get('courses', []) if co.get('live') and co.get('key') and co.get('url')]
 mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')} for e in EVID['evidence']]

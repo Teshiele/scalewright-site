@@ -8,13 +8,14 @@ const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
 const GATES = ['A', 'B', 'C', 'D', 'E'];
 const TOOLS = Object.keys(LIB.labels.tool || {});
-const CHAPTERS = Object.keys(LIB.labels.chapter || {}).map(Number);
+const CHS = LIB.labels.chapters || [];
+const CHAPTERS = CHS.map((c) => c.id);
 const MIN_CHARS = 30, MAX_CHARS = 1500, MAX_SHORTLIST = 8;
 
 // ---------- prompt ----------
 const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
 const CATALOGUE = CASES.map((c) => `${c.slug} | ${c.title} | ${c.sector} | ${c.stage} | ${c.outcome}`).join('\n');
-const CHAPTER_TEXT = Object.entries(LIB.labels.chapter).map(([n, t]) => `${n}. ${t}`).join('\n');
+const CHAPTER_TEXT = CHS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}: ${c.line} [stages: ${c.stages.join(', ')}; for: ${c.roles.join(', ')}]`).join('\n');
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 
 const COURSES = LIB.courses || [];
@@ -35,7 +36,7 @@ ${GATE_TEXT}
 Outside evidence from published studies and trackers. Where one fits the reader's stage and sector, you may use it in the summary or a gate explanation, naming the publisher and year. Do not use any other statistics.
 ${EVIDENCE}
 
-Book chapters you may point to:
+Book chapters you may point to (use the id). There are four books: It Works in the Lab (bench to next scale), Pilot Optional (lab to first plant, and when to skip the pilot), First of a Kind (pilot to profit) and Scaling Sold Separately (the short version, for executives and boards). Pick the chapters that fit the reader's stage and problem, from any book:
 ${CHAPTER_TEXT}
 
 Tools you may point to (use the key):
@@ -65,7 +66,7 @@ const SCHEMA = {
           questions: { type: 'array', items: { type: 'string' }, description: 'Two or three questions to ask now.' } } },
     },
     lessons: { type: 'array', items: { type: 'string' }, description: 'Three to five lessons from the cases.' },
-    chapters: { type: 'array', items: { type: 'integer' }, description: 'One to three chapter numbers.' },
+    chapters: { type: 'array', items: { type: 'string', enum: CHAPTERS }, description: 'One to three chapter ids.' },
     tools: { type: 'array', items: { type: 'string' }, description: 'Zero to two tool keys.' },
   },
 };
@@ -80,7 +81,7 @@ function detail(c) {
   return [`slug: ${c.slug}`, `title: ${c.title} (${c.years}, ${c.country})`, `technology: ${c.tech}`,
     `stage: ${c.stage}; gate: ${c.gate}; outcome: ${c.outcome}; what broke: ${c.failures.join(', ')}`,
     `summary: ${c.summary}`, `lessons: ${c.lessons.join(' ')}`, `questions: ${c.questions.join(' ')}`,
-    `chapters: ${c.chapters.join(', ')}`, m ? `numbers: ${m}` : ''].filter(Boolean).join('\n');
+    `chapters: ${c.chapters.map((n) => 'foak-' + n).join(', ')}`, m ? `numbers: ${m}` : ''].filter(Boolean).join('\n');
 }
 
 // ---------- helpers ----------
