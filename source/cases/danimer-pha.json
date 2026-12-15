@@ -1,0 +1,101 @@
+{
+ "slug": "danimer-pha",
+ "title": "Danimer Scientific: biodegradable plastic plants that ran below capacity",
+ "org": "Danimer Scientific",
+ "tech": "Fermentation-based polyhydroxyalkanoate (PHA) bioplastic",
+ "sector": "chemicals",
+ "country": "United States",
+ "years": "2020–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Danimer Scientific made PHA, a biodegradable plastic made by fermentation, used in products such as drinking straws. It went public through a SPAC in 2020 and borrowed heavily to expand capacity. Sales did not keep up with the plants, losses grew, and in March 2025 the company filed for Chapter 11 with several hundred million dollars of debt; its assets were sold for $19 million.",
+ "timeline": [
+  [
+   "2020",
+   "Lists via a SPAC and plans large capacity expansion."
+  ],
+  [
+   "2021–2024",
+   "Builds and expands plants; demand and pricing fall short and losses mount."
+  ],
+  [
+   "March 2025",
+   "Files for Chapter 11."
+  ],
+  [
+   "May 2025",
+   "Assets are sold for $19 million."
+  ]
+ ],
+ "lessons": [
+  "Capacity built ahead of committed orders becomes debt you cannot service.",
+  "Green premiums shrink when buyers face their own cost pressure.",
+  "Biodegradable is a claim customers must value enough to pay for."
+ ],
+ "questions": [
+  "How much of our new capacity is covered by firm orders?",
+  "What happens to our price if buyers stop paying a sustainability premium?",
+  "Can our debt be serviced at today’s utilisation?"
+ ],
+ "lesson": "Capacity built ahead of committed orders becomes debt you cannot service.",
+ "chapters": [
+  17,
+  15,
+  18
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "bioplastics",
+  "PHA",
+  "biodegradable",
+  "fermentation",
+  "straws",
+  "SPAC",
+  "capacity",
+  "debt",
+  "bankruptcy",
+  "Kentucky"
+ ],
+ "sources": [
+  {
+   "title": "Biodegradable straw maker files for bankruptcy to sell assets",
+   "publisher": "Bloomberg Law",
+   "date": "2025-03",
+   "url": "https://news.bloomberglaw.com/bankruptcy-law/biodegradable-straw-maker-files-for-bankruptcy-to-sell-assets"
+  },
+  {
+   "title": "Plastic alternative maker files Ch. 11 with $450M of debt",
+   "publisher": "Law360",
+   "date": "2025-03",
+   "url": "https://law360.com/bankruptcy-authority/articles/2312751"
+  },
+  {
+   "title": "Danimer Scientific: SPAC bioplastics bet ends in $19M sale",
+   "publisher": "ElevenFlo",
+   "date": "2025",
+   "url": "https://elevenflo.com/blog/danimer_scientific"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Capacity was expanded with debt before demand filled the existing plants."
+}
