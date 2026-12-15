@@ -3,7 +3,7 @@
 import os, json, glob, collections, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=4">'
+CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=5">'
 OUT = collections.OrderedDict([('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'),
                                ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')])
 FAILS = {'scale-physics': 'Scale-up physics', 'feedstock': 'Feedstock and supply chain', 'unit-economics': 'Unit economics and cost curve',
@@ -141,6 +141,18 @@ def build(g, L):
                 f'<span class="gchip" title="Gate {c["gate"]}: {esc(GATE_NAMES[c["gate"]])}">Gate {c["gate"]}</span></div>'
                 f'<h3>{esc(c["title"])}</h3><p class="cc-m">{esc(c["country"])} &middot; {esc(c["years"])}</p><p class="cc-l">{esc(c["lesson"])}</p></a>')
 
+    DCOL = {'scaled': '#2F9E62', 'setbacks': '#E0A526', 'pivoted': '#8B87D6', 'absorbed': '#4E9BC7', 'shut-down': '#E2553F', 'too-early': '#9A9AA0'}
+    def dots(cs, title, role=None):
+        if not cs: return ''
+        o = ''
+        for l in 'ABCDE':
+            g_ = sorted((c for c in cs if c['gate'] == l), key=lambda c: list(OUT).index(c['outcome']))
+            q = f'/cases/?gate={l}' + (f'&amp;role={role}' if role else '')
+            o += (f'<a class="dc-col" href="{q}"><span class="dc-n">{len(g_)}</span><span class="dc-d">' + ''.join(f'<i style="background:{DCOL[c["outcome"]]}" title="{esc(c["title"])}"></i>' for c in g_) +
+                  f'</span><span class="dc-h"><b>GATE {l}</b>{GATE_NAMES[l]}</span></a>')
+        key = ''.join(f'<span><i style="background:{DCOL[k]}"></i>{v}</span>' for k, v in OUT.items())
+        return f'<figure class="dcw"><figcaption class="dc-t">{title}</figcaption><div class="dc" role="img" aria-label="{esc(title)}">{o}</div><div class="dc-k">{key}</div></figure>'
+
     def bench_html(items):
         return '<div class="bm">' + ''.join(
             f'<div class="bm-i"><b>{v}</b><p>{t}</p><a class="bm-s" href="{u}"{" rel=noopener" if u.startswith("http") else ""}>Source: {s}</a></div>' for v, t, s, u in items) + '</div>'
@@ -167,6 +179,7 @@ def build(g, L):
 <div class="nums-b"><div><h4>How the {S["n"]} cases turned out</h4>{outcome_bar(S["oc"], S["n"])}</div>
 <div><h4>The most common ways they went wrong</h4><ol class="fl">{"".join(f'<li><a href="/cases/?fail={k}"><span>{FAILS[k]}</span><b>{v}</b></a></li>' for k, v in top)}</ol>
 <p class="small mute">A case can carry more than one.</p></div></div>
+{dots(CS, 'Every case, by the gate where it was decided')}
 </div></section>'''
 
     # ---------------- role tiles ----------------
@@ -197,11 +210,14 @@ def build(g, L):
     nb = {2: 'Two', 3: 'Three', 4: 'Four'}[len(BOOKS)]
     CFG = g.CFG
     ncs = f'{S["n"]} public cases coded the same way, ' if HAS else ''
+    idx = ('<dl class="idx">' + (f'<div><dt>{S["n"]}</dt><dd><a href="/cases/">Public cases</a>, coded by stage, gate and outcome</dd></div>' if HAS else '') +
+           f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
+           f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     home = f'''<section class="lib-hero home3"><div class="wrap">
 <p class="kick">The open reference for scaling deep tech</p>
 <h1>Lab to plant.<br><em>Every step,</em><br>every seat{ast()}</h1>
 <div class="lib-lg"><p class="lede">What it really takes to get new technology from the first bench result to the second plant: {ncs}one map of five decisions, and {nb.lower()} field guides as the core texts. Free, cited and open to everyone who has a stake in it.</p>
-<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div>
+<div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
 <h2 class="rts-h">Made for the seat you&rsquo;re in</h2>{tiles()}
 </div></section>
 {numbers()}
@@ -259,7 +275,7 @@ def build(g, L):
 </div></section>
 <section class="tight" id="questions"><div class="wrap"><p class="kick">Your questions</p><h2 class="big mb0">The questions<br><em>you&rsquo;re asking.</em></h2>
 <ol class="rq">{qrows}</ol></div></section>
-<section class="alt tight" id="evidence"><div class="wrap"><p class="kick">The evidence</p><h2 class="big mb0">Benchmarks<br><em>worth knowing.</em></h2>{bench_html(r["bench"])}{numsec}</div></section>
+<section class="alt tight" id="evidence"><div class="wrap"><p class="kick">The evidence</p><h2 class="big mb0">Benchmarks<br><em>worth knowing.</em></h2>{bench_html(r["bench"])}{numsec}{dots(mine, f'The {len(mine)} cases tagged for {r["name"].lower()}, by gate', k) if HAS else ''}</div></section>
 {f'<section class="tight" id="cases"><div class="wrap"><div class="g2"><div><p class="kick">Cases to read first</p><h2 class="big mb0">Been there<br><em>before you.</em></h2></div><div><p class="lede w">Six public cases chosen for {r["name"].lower()}: what happened, what it teaches, and the sources.</p><div class="ctas"><a class="btn" href="/cases/?role={k}">All {len(mine)} cases for {r["name"].lower()}</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div><div class="cgrid">{rcases}</div></div></section>' if HAS else ''}
 <section class="alt tight" id="read"><div class="wrap g2" style="align-items:start"><div><p class="kick">What to read</p><h2 class="big">Start with<br><em>these chapters.</em></h2>
 <p class="mute">Then pick your project&rsquo;s stage for a full reading path, with the gate to check.</p><div class="chips rl-paths">{paths}</div></div>
