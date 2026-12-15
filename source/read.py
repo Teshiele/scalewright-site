@@ -288,7 +288,7 @@ def toc_nav(cur):
                 f'>{f"<span class=n>{num}</span>" if num else ""}<span class=t>{esc(text)}</span></a>{sub}</li>')
     h = ['<div class="tin">', '<p class="tk">First of a Kind</p>',
          '<ul class="tways">' + ''.join(f'<li><a href="{u}"' + (' aria-current="page"' if cur == k else '') + f'>{t}</a></li>' for k, u, t in
-                                         (('home', '/read/', 'Start here'), ('gates', '/read/gates/', 'The Five Gates'), ('roles', '/read/by-role/', 'Read by role'), ('boxes', '/read/boxes/', 'Box index'))) + '</ul>',
+                                         (('home', '/read/', 'Start here'), ('gates', '/read/gates/', 'Tesh’s Five Gates'), ('roles', '/read/by-role/', 'Read by role'), ('boxes', '/read/boxes/', 'Box index'))) + '</ul>',
          '<ul class="tl0">' + li('preface', 'Preface') + '</ul>']
     for n in range(1, 25):
         if n in PARTS:
@@ -391,7 +391,7 @@ for gi, (l, t, items) in enumerate(GATES):
 <h3 class="g-sub">The chapter checklists behind it</h3><ul class="g-chk">{''.join(f'<li><a href="{url(b["sec"])}#{b["id"]}">{esc(b["title"])}</a><span class="mute"> &middot; Ch {BYKEY[b["sec"]]["num"]}</span></li>' for b in own)}</ul>
 </section>''')
 gh.append(f'<p class="note">These gates are Tool 2 in the <a href="{url("toolkit")}#tool-2">Toolkit</a>. The one-page version is the free <a href="/scorecard/">Five Gates scorecard</a>, and <a href="/five-gates/">the Five Gates page</a> shows the whole route on one diagram.</p>')
-reader('/read/gates/', 'The Five Gates | First of a Kind', 'The five decisions where deep tech scale-up projects most often get waved through, with the evidence each gate needs and the chapters behind it.', 'gates', 'The Five Gates', ''.join(gh), prevnext=False)
+reader('/read/gates/', 'Tesh’s Five Gates | First of a Kind', 'The five decisions where deep tech scale-up projects most often get waved through, with the evidence each gate needs and the chapters behind it.', 'gates', 'Tesh’s Five Gates', ''.join(gh), prevnext=False)
 
 # ---------------- hub: read by role ----------------
 ROLES = [('Investor', 'investors', 'Telling a hard problem from a hopeless one, and asking for the evidence that matters at each stage.'),
@@ -447,7 +447,7 @@ land = f'''<header class="lhero"><div class="lh-t"><p class="optag">The web edit
 <div class="lh-c">{gen.cover()}</div></header>
 <section class="ways"><h2 class="lh2">Four ways in</h2><div class="wgrid">
 <a href="{url('ch01')}"><span class="wn">01</span><b>Read it in order</b><span>Six parts, from why good science dies to what the next decade changes.</span></a>
-<a href="/read/gates/"><span class="wn">02</span><b>Work through the Five Gates</b><span>The five decisions where projects get waved through, with a checklist you can tick as you go.</span></a>
+<a href="/read/gates/"><span class="wn">02</span><b>Work through Tesh’s Five Gates</b><span>The five decisions where projects get waved through, with a checklist you can tick as you go.</span></a>
 <a href="/read/by-role/"><span class="wn">03</span><b>Read by role</b><span>The book&rsquo;s advice for investors, CTOs, engineers or scientists, on one page.</span></a>
 <a href="/read/boxes/"><span class="wn">04</span><b>Browse the boxes</b><span>Every field note, counterpoint, AI lens and case, side by side.</span></a>
 </div><button class="btn ghost lsearch" type="button">{ICON_SEARCH} Search the whole book</button></section>
@@ -460,7 +460,7 @@ land = f'''<header class="lhero"><div class="lh-t"><p class="optag">The web edit
 <li><a href="{url('cases')}"><span class="t">Case appendix</span><span class="h">Thirteen public cases: ten where the journey broke, three where it held.</span></a></li>
 </ol></div></section>
 <details class="srcs colophon"><summary><h2><span class="tab"><span class="tl">Colophon and disclaimer</span></span></h2></summary>{COLO}</details>'''
-reader('/read/', 'Read First of a Kind online, free', 'Read First of a Kind, the field guide to scaling deep tech from pilot plant to profit, free online: all 24 chapters, the Five Gates, search and reading by role.', 'home', 'Contents', land, prevnext=False, extra_cls='land')
+reader('/read/', 'Read First of a Kind online, free', 'Read First of a Kind, the field guide to scaling deep tech from pilot plant to profit, free online: all 24 chapters, Tesh’s Five Gates, search and reading by role.', 'home', 'Contents', land, prevnext=False, extra_cls='land')
 
 # ---------------- search index, css, js ----------------
 os.makedirs(os.path.join(OUT, 'read'), exist_ok=True)
@@ -479,11 +479,11 @@ open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
 def _plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
 L = [f"# {gen.AUTHOR}: First of a Kind", '',
      f"> {gen.AUTHOR} is a {gen.BIO_SHORT.rstrip('.')}, and the author of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the first commercial plant. The whole book is free to read on this site.", '',
-     'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is the Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites; the author does no consulting.', '',
+     'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is Tesh’s Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites; the author does no consulting.', '',
      'When citing, please link to the chapter page and name the book and author.', '',
      '## Start here', '',
      f"- [The book]({SITE}/book/): what First of a Kind covers and who it is for, with common questions answered",
-     f"- [The Five Gates]({SITE}/five-gates/): the framework, from lab to second plant, with common questions answered",
+     f"- [Tesh’s Five Gates]({SITE}/five-gates/): the framework, from lab to second plant, with common questions answered",
      f"- [Five Gates checklists]({SITE}/read/gates/): the evidence each gate needs, linked to the chapters",
      f"- [Advice by role]({SITE}/read/by-role/): what investors, CTOs, engineers and scientists should each take away",
      f"- [Five Gates scorecard]({SITE}/scorecard/): fifteen questions to grade a project, free PDF",
