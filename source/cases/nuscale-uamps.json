@@ -1,0 +1,103 @@
+{
+ "slug": "nuscale-uamps",
+ "title": "NuScale and UAMPS: the first US small modular reactor that never got built",
+ "org": "NuScale Power and Utah Associated Municipal Power Systems (UAMPS)",
+ "tech": "Light-water small modular reactor (SMR) plant of six 77 MW modules",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2015–2023",
+ "stage": "pilot-decision",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "NuScale’s small modular reactor was meant to make nuclear cheaper by building small, factory-made modules. Its first plant, the Carbon Free Power Project at Idaho National Laboratory, was planned with a group of Utah municipal utilities. NuScale won the first US design certification for an SMR in January 2023, but the expected power price rose by about half as interest rates and material costs climbed, too few utilities signed up to buy the output, and the project was cancelled in November 2023.",
+ "timeline": [
+  [
+   "2015",
+   "UAMPS and NuScale begin planning the Carbon Free Power Project at the Idaho National Laboratory site."
+  ],
+  [
+   "January 2023",
+   "The US Nuclear Regulatory Commission certifies NuScale’s small modular reactor design; the project’s target power price rises sharply, to about $89 a megawatt-hour even after federal support."
+  ],
+  [
+   "2023",
+   "Utilities fail to subscribe enough of the plant’s output to keep the project going."
+  ],
+  [
+   "November 2023",
+   "NuScale and UAMPS cancel the project."
+  ]
+ ],
+ "lessons": [
+  "A certified design is not a financed plant; cost and offtake decide the first build.",
+  "First-of-a-kind cost estimates move with interest rates and materials, so test your case against both.",
+  "If your first customers can walk away at each checkpoint, plan for some of them to do so."
+ ],
+ "questions": [
+  "What happens to our project if the cost estimate rises by half before we commit?",
+  "How firm are our buyers’ commitments, and when can they leave?",
+  "Which costs are truly modular and factory-made, and which are still site-built?"
+ ],
+ "lesson": "A certified design is not a financed plant.",
+ "chapters": [
+  10,
+  15,
+  18
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "nuclear",
+  "small modular reactor",
+  "SMR",
+  "NuScale",
+  "utility",
+  "power price",
+  "offtake",
+  "interest rates",
+  "Idaho",
+  "first of a kind"
+ ],
+ "sources": [
+  {
+   "title": "First US small nuke project canceled after costs surge 53%",
+   "publisher": "Bloomberg",
+   "date": "2023-11-08",
+   "url": "https://www.bloomberg.com/news/articles/2023-11-08/first-us-small-nuclear-project-canceled-after-costs-climb-53"
+  },
+  {
+   "title": "NuScale cancels first-of-a-kind nuclear project as costs surge",
+   "publisher": "E&E News",
+   "date": "2023",
+   "url": "https://www.eenews.net/articles/nuscale-cancels-first-of-a-kind-nuclear-project-as-costs-surge/"
+  },
+  {
+   "title": "First U.S. commercial small nuclear reactor axed",
+   "publisher": "IEEE Spectrum",
+   "date": "2023",
+   "url": "https://spectrum.ieee.org/amp/small-modular-reactors-nuscale-2666254150"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to commit to a first plant failed on cost and offtake, after the technology had cleared its regulatory review."
+}

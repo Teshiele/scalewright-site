@@ -1,0 +1,106 @@
+{
+ "slug": "wolfspeed-mohawk-valley",
+ "title": "Wolfspeed: the first 200 mm silicon carbide fab and a bankruptcy",
+ "org": "Wolfspeed",
+ "tech": "Silicon carbide power chips on 200 mm wafers",
+ "sector": "semis",
+ "country": "United States",
+ "years": "2019–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Wolfspeed, formerly Cree, bet the company on silicon carbide chips for electric vehicles and built the world’s first 200 mm silicon carbide wafer fab in the Mohawk Valley, New York, plus a large materials plant in North Carolina. The fab ramped more slowly than planned, electric vehicle demand cooled, and competition from Chinese producers pushed prices down. With heavy debt from the build-out, Wolfspeed filed for Chapter 11 in June 2025 and came out of it later that year with less debt.",
+ "timeline": [
+  [
+   "2019",
+   "Announces a large expansion in silicon carbide, including a new 200 mm fab in New York."
+  ],
+  [
+   "2022",
+   "Opens the Mohawk Valley fab."
+  ],
+  [
+   "2023–2024",
+   "Fab utilisation and revenue grow more slowly than planned; electric vehicle demand slows."
+  ],
+  [
+   "June 2025",
+   "Files for Chapter 11 to restructure its debt."
+  ],
+  [
+   "2025",
+   "Completes the restructuring and exits bankruptcy."
+  ]
+ ],
+ "lessons": [
+  "A new wafer size is a new process; budget for a long ramp.",
+  "Debt sized for a fast ramp turns a slow ramp into a crisis.",
+  "Demand forecasts tied to one end market can move faster than a fab can be built."
+ ],
+ "questions": [
+  "How long did the last comparable fab or line take to reach full yield?",
+  "Can our financing survive a ramp twice as long as planned?",
+  "What happens to our plan if our main end market slows for two years?"
+ ],
+ "lesson": "Debt sized for a fast ramp turns a slow ramp into a crisis.",
+ "chapters": [
+  11,
+  15,
+  12
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "semiconductor",
+  "silicon carbide",
+  "SiC",
+  "200 mm wafer",
+  "fab",
+  "electric vehicles",
+  "power electronics",
+  "New York",
+  "bankruptcy",
+  "debt"
+ ],
+ "sources": [
+  {
+   "title": "Struggling semiconductor firm Wolfspeed files for bankruptcy",
+   "publisher": "Bloomberg",
+   "date": "2025-06-30",
+   "url": "https://www.bloomberg.com/news/articles/2025-06-30/struggling-semiconductor-firm-wolfspeed-files-for-bankruptcy"
+  },
+  {
+   "title": "Wolfspeed’s bold SiC bets meet tough timing and growing competition",
+   "publisher": "Yole Group",
+   "date": "2025",
+   "url": "https://www.yolegroup.com/strategy-insights/wolfspeeds-bold-sic-bets-meet-tough-timing-and-growing-competition/"
+  },
+  {
+   "title": "Wolfspeed files for bankruptcy protection",
+   "publisher": "Spectrum News",
+   "date": "2025-07-01",
+   "url": "https://spectrumlocalnews.com/nys/central-ny/news/2025/07/01/wolfspeed-files-for-bankruptcy-protection"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first fab ramped slowly while debt and demand assumptions were set for a fast one."
+}

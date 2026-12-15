@@ -1,0 +1,96 @@
+{
+ "slug": "abbott-freestyle-libre",
+ "title": "Abbott FreeStyle Libre: a sensor redesigned to be made by the million",
+ "org": "Abbott",
+ "tech": "Factory-calibrated continuous glucose monitoring sensor",
+ "sector": "medtech",
+ "country": "United Kingdom, Ireland and United States",
+ "years": "2010s–2019",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "ramp-up"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "board"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Abbott’s FreeStyle Libre replaced finger-prick glucose testing with a small sensor worn on the arm and read by scanning. Abbott designed it to be factory-calibrated and cheap enough to sell widely, which meant building highly automated, high-volume sensor lines. Demand after the 2014 European launch outran supply, and Abbott expanded production and plants; Libre became one of its largest products.",
+ "timeline": [
+  [
+   "Early 2010s",
+   "Abbott develops a simpler, lower-cost sensor design meant to be calibrated in the factory."
+  ],
+  [
+   "2014",
+   "FreeStyle Libre launches in Europe; demand exceeds supply."
+  ],
+  [
+   "2017",
+   "US approval."
+  ],
+  [
+   "2018–2019",
+   "Abbott expands manufacturing capacity to meet demand."
+  ]
+ ],
+ "lessons": [
+  "Design the product for the factory, not only for the patient.",
+  "Factory calibration removed a user step and made scale possible.",
+  "Plan capacity for success; a sold-out launch also costs customers."
+ ],
+ "questions": [
+  "Has our product been designed with high-volume manufacturing from the start?",
+  "Which steps could move from the user to the factory?",
+  "If demand is three times our forecast, how fast can we add capacity?"
+ ],
+ "lesson": "Design the product for the factory, not only for the user.",
+ "chapters": [
+  11,
+  19,
+  17
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "medical devices",
+  "continuous glucose monitoring",
+  "CGM",
+  "diabetes",
+  "sensor",
+  "factory calibration",
+  "automation",
+  "high-volume manufacturing",
+  "Abbott"
+ ],
+ "sources": [
+  {
+   "title": "FreeStyle Libre: how a diabetes breakthrough was born",
+   "publisher": "Abbott",
+   "date": "",
+   "url": "https://www.abbott.com/en-us/corpnewsroom/products-and-innovation/how-a-diabetes-breakthrough-was-born"
+  },
+  {
+   "title": "The CEO of Abbott on revamping its breakthrough diabetes device",
+   "publisher": "American Association for Physician Leadership",
+   "date": "",
+   "url": "https://www.physicianleaders.org/articles/the-ceo-of-abbott-on-revamping-its-breakthrough-diabetes-device"
+  },
+  {
+   "title": "Abbott opens new facility to meet demand for diabetes technology",
+   "publisher": "Abbott",
+   "date": "",
+   "url": "https://www.abbott.com/en-us/corpnewsroom/strategy-and-strength/abbott-opens-new-facility-to-meet-demand-for-diabetes-technology"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The device was designed for volume manufacturing, so scaling after launch was a capacity problem, not a redesign."
+}

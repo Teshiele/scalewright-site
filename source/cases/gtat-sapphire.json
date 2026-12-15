@@ -1,0 +1,103 @@
+{
+ "slug": "gtat-sapphire",
+ "title": "GT Advanced Technologies: Apple’s sapphire plant that failed in a year",
+ "org": "GT Advanced Technologies (GTAT)",
+ "tech": "Large sapphire crystal growth furnaces for phone screens",
+ "sector": "materials",
+ "country": "United States",
+ "years": "2013–2014",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "ramp-up",
+  "partner",
+  "quality"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "GTAT, a maker of crystal-growth furnaces, agreed in late 2013 to make sapphire for Apple in a plant in Mesa, Arizona, funded by a prepayment of about $578 million. It had to scale up a new, much larger furnace and run hundreds of them within months. Much of the sapphire came out unusable, Apple did not use sapphire screens in its new iPhone, and GTAT filed for bankruptcy in October 2014. It later emerged and refocused on equipment.",
+ "timeline": [
+  [
+   "November 2013",
+   "Signs a deal with Apple to supply sapphire from a new plant in Mesa, Arizona, funded by Apple’s prepayments."
+  ],
+  [
+   "2014",
+   "Ramps up hundreds of new large furnaces; yields and quality fall short."
+  ],
+  [
+   "September 2014",
+   "Apple launches new iPhones without sapphire screens."
+  ],
+  [
+   "October 2014",
+   "GTAT files for Chapter 11 bankruptcy."
+  ]
+ ],
+ "lessons": [
+  "Taking a new process to hundreds of units at once leaves no time to learn.",
+  "A contract with one giant customer can carry terms that turn a delay into a collapse.",
+  "Be clear on what the customer can do if you miss a milestone."
+ ],
+ "questions": [
+  "How many units are we building before the first one has run reliably?",
+  "What happens under our contract if we miss a quality milestone?",
+  "What share of our business depends on one customer?"
+ ],
+ "lesson": "Taking a new process to hundreds of units at once leaves no time to learn.",
+ "chapters": [
+  11,
+  18,
+  22
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence"
+ ],
+ "keywords": [
+  "sapphire",
+  "crystal growth",
+  "furnace",
+  "Apple",
+  "iPhone",
+  "Mesa",
+  "Arizona",
+  "supplier contract",
+  "yield",
+  "bankruptcy"
+ ],
+ "sources": [
+  {
+   "title": "Apple and GTAT: what went wrong",
+   "publisher": "Fortune",
+   "date": "2014-10-29",
+   "url": "https://www.fortune.com/2014/10/29/apple-and-gtat-what-went-wrong/"
+  },
+  {
+   "title": "Sapphire maker for Apple GT Advanced Technologies declares bankruptcy",
+   "publisher": "MIT Technology Review",
+   "date": "2014-10-06",
+   "url": "https://www.technologyreview.com/2014/10/06/171033/sapphire-maker-for-apple-gt-advanced-technologies-declares-bankruptcy/"
+  },
+  {
+   "title": "Mismanagement and inexperience contributed to GT Advanced’s sapphire failures",
+   "publisher": "MacRumors",
+   "date": "2014-11-19",
+   "url": "https://www.macrumors.com/2014/11/19/gt-advanced-sapphire-failures/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The jump went straight from a new furnace design to full production for one customer."
+}

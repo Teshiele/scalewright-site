@@ -1,0 +1,100 @@
+{
+ "slug": "zymergen-hyperion",
+ "title": "Zymergen: a new film customers could not use",
+ "org": "Zymergen",
+ "tech": "Bio-based polyimide film (Hyperion) for foldable phone screens",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2019–2022",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "absorbed",
+ "failures": [
+  "quality",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "customers",
+  "ai-data"
+ ],
+ "summary": "Zymergen used automated biology and machine learning to design new molecules. Its first product, Hyperion, was a film for foldable phone displays and electronics. Months after a large stock market listing in 2021, the company said several target customers could not get the film to work in their own manufacturing processes and that product revenue in 2022 would be immaterial. Its chief executive left, the shares fell by about 70 percent in a day, and Ginkgo Bioworks bought the company in 2022.",
+ "timeline": [
+  [
+   "2019–2020",
+   "Develops Hyperion film and starts sampling to electronics makers."
+  ],
+  [
+   "April 2021",
+   "Lists on Nasdaq, raising about $500 million."
+  ],
+  [
+   "August 2021",
+   "Says customers had problems using the film in their processes; forecasts immaterial 2022 product revenue; chief executive leaves."
+  ],
+  [
+   "2022",
+   "Agrees to be acquired by Ginkgo Bioworks."
+  ]
+ ],
+ "lessons": [
+  "A product is not ready until the customer’s own line can use it.",
+  "Customer qualification takes longer than lab performance suggests, so put it in the plan.",
+  "Do not promise revenue that depends on a customer process you have not tested."
+ ],
+ "questions": [
+  "Has our material run on the customer’s actual production line?",
+  "What does the customer need to change in their process to use our product?",
+  "Which revenue in our plan depends on a qualification not yet passed?"
+ ],
+ "lesson": "A product is not ready until the customer’s own line can use it.",
+ "chapters": [
+  19,
+  18,
+  3
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "synthetic biology",
+  "polyimide",
+  "film",
+  "foldable display",
+  "electronics",
+  "customer qualification",
+  "IPO",
+  "machine learning",
+  "Ginkgo"
+ ],
+ "sources": [
+  {
+   "title": "Synthetic biology company Zymergen plunges 68% after saying product revenue will be ‘immaterial’ in 2022, removing CEO",
+   "publisher": "CNBC",
+   "date": "2021-08-03",
+   "url": "https://www.cnbc.com/2021/08/03/zymergen-zy-plunges-68percent-on-forecast-for-immaterial-revenue-in-2022.html"
+  },
+  {
+   "title": "Stock of US biotech firm Zymergen falls 76% on product sales warning",
+   "publisher": "ICIS",
+   "date": "2021-08-04",
+   "url": "https://www.icis.com/explore/resources/news/2021/08/04/10670574/stock-of-us-biotech-firm-zymergen-falls-76-on-product-sales-warning"
+  },
+  {
+   "title": "Zymergen",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/Zymergen"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The product reached customers before it had passed their qualification on real production lines."
+}
