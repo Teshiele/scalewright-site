@@ -1,0 +1,109 @@
+{
+ "slug": "kemper-county",
+ "title": "Kemper County: the clean coal plant that became a gas plant",
+ "org": "Southern Company / Mississippi Power",
+ "tech": "Lignite gasification with carbon capture (IGCC)",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2010–2017",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "ramp-up"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A 582-megawatt power plant designed to gasify lignite and capture its carbon dioxide was approved at about $2.4 billion. By 2017 its reported cost was about $7.5 billion, the gasifiers had never run reliably, and the owner suspended gasification and ran the plant on natural gas.",
+ "timeline": [
+  [
+   "2010",
+   "Construction begins on a first-of-a-kind integrated gasification plant with carbon capture."
+  ],
+  [
+   "2012–2016",
+   "Repeated delays and cost increases as the integrated systems are built and commissioned."
+  ],
+  [
+   "June 2017",
+   "Gasification is suspended; the plant operates as a natural gas plant. Reported cost exceeds $7.5 billion."
+  ]
+ ],
+ "lessons": [
+  "A first plant with several new systems carries compound risk: each one must work for any of them to pay.",
+  "A cost estimate that rises at every review is information, not noise.",
+  "Keep a fallback that saves the asset if the new technology does not perform."
+ ],
+ "questions": [
+  "How many things in our first plant have never run together at scale?",
+  "What does our estimate look like at its slow case, and who has funded that case?",
+  "If the novel part fails, what can the plant still do?"
+ ],
+ "lesson": "A first plant with many new parts carries compound risk.",
+ "chapters": [
+  10,
+  15,
+  2
+ ],
+ "tools": [
+  "decision-paper",
+  "tea"
+ ],
+ "keywords": [
+  "IGCC",
+  "gasification",
+  "coal",
+  "lignite",
+  "carbon capture",
+  "CCS",
+  "power plant",
+  "cost overrun",
+  "utility",
+  "syngas"
+ ],
+ "sources": [
+  {
+   "title": "Southern Co. suspends $7.5B next-generation plant",
+   "publisher": "E&E News",
+   "date": "2017-06-29",
+   "url": "https://www.eenews.net/articles/southern-co-suspends-7-5b-next-generation-plant/"
+  },
+  {
+   "title": "Major clean coal project put on hold",
+   "publisher": "Fortune",
+   "date": "2017-07-01",
+   "url": "https://fortune.com/2017/07/01/major-clean-coal-project-put-on-hold/"
+  },
+  {
+   "title": "Southern Company: Kemper County, Mississippi",
+   "publisher": "US Department of Energy",
+   "date": "",
+   "url": "https://www.energy.gov/node/920171"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The investment decision committed to a large, highly integrated first plant with many unproven elements at once.",
+ "metrics": {
+  "cost_plan_usd_m": 2400,
+  "cost_final_usd_m": 7500,
+  "public_money": "yes",
+  "nameplate": "never",
+  "approx": [
+   "cost_plan_usd_m",
+   "cost_final_usd_m"
+  ],
+  "cost_growth_pct": 212
+ }
+}

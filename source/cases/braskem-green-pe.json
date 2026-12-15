@@ -1,0 +1,92 @@
+{
+ "slug": "braskem-green-pe",
+ "title": "Braskem green polyethylene: a bio-based plastic built on a known chemistry",
+ "org": "Braskem",
+ "tech": "Sugarcane ethanol to ethylene to polyethylene",
+ "sector": "chemicals",
+ "country": "Brazil",
+ "years": "2007–2023",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "feedstock"
+ ],
+ "roles": [
+  "cto-founder",
+  "investor",
+  "engineer",
+  "board"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Braskem started up a 200,000 tonne a year plant at Triunfo in southern Brazil in 2010, dehydrating sugarcane ethanol into ethylene and making polyethylene that is chemically identical to the fossil version. Customers could use it in existing equipment, and the plant was later expanded to 260,000 tonnes a year.",
+ "timeline": [
+  [
+   "2007",
+   "Announces a plan to make polyethylene from sugarcane ethanol at commercial scale."
+  ],
+  [
+   "September 2010",
+   "The 200,000 tonne a year green ethylene plant starts at Triunfo."
+  ],
+  [
+   "2023",
+   "Capacity is expanded to 260,000 tonnes a year."
+  ]
+ ],
+ "lessons": [
+  "A drop-in product removes the customer’s qualification and equipment risk.",
+  "Pairing a new feedstock with a well-understood chemical step limits what is new at scale.",
+  "Site the plant where the feedstock is abundant and its supply chain already exists."
+ ],
+ "questions": [
+  "Can our customers use our product in their existing equipment with no changes?",
+  "How many genuinely new steps are in our first plant?",
+  "Where is our feedstock cheapest, most secure and already moved in bulk?"
+ ],
+ "lesson": "A drop-in product removes the customer’s qualification risk.",
+ "chapters": [
+  17,
+  4,
+  12,
+  19
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "bioplastic",
+  "bio-based polyethylene",
+  "green ethylene",
+  "sugarcane",
+  "ethanol dehydration",
+  "drop-in",
+  "polymer",
+  "Brazil"
+ ],
+ "sources": [
+  {
+   "title": "World’s first green linear polyethylene launched",
+   "publisher": "Chemistry World",
+   "date": "2010",
+   "url": "https://www.chemistryworld.com/news/worlds-first-green-linear-polyethylene-launched-/3004331.article"
+  },
+  {
+   "title": "Braskem expands its biopolymer production by 30%",
+   "publisher": "Business Wire",
+   "date": "2023-07-24",
+   "url": "https://www.businesswire.com/news/home/20230724353609/en"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The investment decision limited novelty to the feedstock: the ethylene and polyethylene steps were standard.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

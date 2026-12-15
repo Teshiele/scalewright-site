@@ -1,0 +1,95 @@
+{
+ "slug": "sorek-desalination",
+ "title": "Sorek: very large seawater desalination made cheaper",
+ "org": "IDE Technologies",
+ "tech": "Seawater reverse osmosis desalination at very large scale",
+ "sector": "water-minerals",
+ "country": "Israel",
+ "years": "2011–2013",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "unit-economics"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The Sorek plant south of Tel Aviv was, on opening in 2013, the world’s largest seawater reverse osmosis plant, producing about 624,000 cubic metres of drinking water a day. Its builder used larger, vertically arranged 16-inch membrane pressure vessels and energy recovery to cut cost, and sold water under a long-term contract at a price widely reported as low for desalination at the time.",
+ "timeline": [
+  [
+   "2011",
+   "Construction begins under a build-operate-transfer contract with the state."
+  ],
+  [
+   "2013",
+   "The plant becomes fully operational at about 624,000 cubic metres a day."
+  ],
+  [
+   "2015",
+   "Named among MIT Technology Review’s breakthrough technologies for megascale desalination."
+  ]
+ ],
+ "lessons": [
+  "Scale up a well-understood process by redesigning the parts that cost most.",
+  "A long-term buyer contract makes very large plants financeable.",
+  "Energy recovery and layout can matter more than a new core technology."
+ ],
+ "questions": [
+  "Which components dominate our cost, and can a bigger or simpler version of them cut it?",
+  "Who could sign a long-term contract for our output?",
+  "Where is energy lost in our process, and can we recover it?"
+ ],
+ "lesson": "Redesign the parts that cost most, then scale a well-understood process.",
+ "chapters": [
+  5,
+  17,
+  10
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "desalination",
+  "reverse osmosis",
+  "SWRO",
+  "membranes",
+  "water",
+  "energy recovery",
+  "Israel",
+  "build operate transfer",
+  "infrastructure"
+ ],
+ "sources": [
+  {
+   "title": "Sorek stands tall: SWRO membranes go vertical in Israel",
+   "publisher": "WaterWorld",
+   "date": "",
+   "url": "https://www.waterworld.com/international/potable-water/article/16201752/sorek-stands-tall"
+  },
+  {
+   "title": "World’s largest SWRO desalination plant now fully operational",
+   "publisher": "Water & Wastes Digest",
+   "date": "2013",
+   "url": "https://www.wwdmag.com/wastewater-treatment/news/10928921/worlds-largest-swro-desalination-plant-now-fully-operational"
+  },
+  {
+   "title": "Bankrolling the 10 breakthrough technologies: megascale desalination",
+   "publisher": "MIT Technology Review",
+   "date": "2015-11-23",
+   "url": "https://www.technologyreview.com/2015/11/23/247438/bankrolling-the-10-breakthrough-technologies-megascale-desalination/amp/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The win came from re-engineering the costliest parts of a known process at very large scale.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

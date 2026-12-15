@@ -1,0 +1,114 @@
+{
+ "slug": "stegra-boden",
+ "title": "Stegra: a green steel mill that keeps needing more money",
+ "org": "Stegra (formerly H2 Green Steel)",
+ "tech": "Integrated hydrogen-based steel plant with its own electrolysers",
+ "sector": "heavy-industry",
+ "country": "Sweden",
+ "years": "2020–present",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "financing",
+  "unit-economics"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Stegra set out to build Europe’s first large green steel plant at Boden in northern Sweden, with its own hydrogen electrolysers, and pre-sold much of its output to car makers and others. It raised several billion euros of equity and debt, but construction costs came in significantly higher than assumed. It needed a €1.4 billion rescue round led by Wallenberg investors in 2026, and later that year reports said it still had a large funding gap and that production had slipped to 2027.",
+ "timeline": [
+  [
+   "2020",
+   "Founded as H2 Green Steel to build a hydrogen-based steel plant at Boden."
+  ],
+  [
+   "2024",
+   "Completes a large debt and equity financing and starts construction."
+  ],
+  [
+   "2025",
+   "Says costs are significantly higher than assumed and seeks more capital."
+  ],
+  [
+   "April 2026",
+   "Closes a €1.4 billion rescue round led by Wallenberg investors."
+  ],
+  [
+   "December 2026",
+   "Reported to need further funding; start of production previously moved to early 2027."
+  ]
+ ],
+ "lessons": [
+  "Pre-sold output does not protect you from a construction cost overrun.",
+  "Integrating several first-of-a-kind steps in one plant multiplies the cost risk.",
+  "Raise a contingency you think is too big; first plants rarely come in under estimate."
+ ],
+ "questions": [
+  "How many new technologies does our first plant combine, and what if each runs late?",
+  "How much contingency is in our budget, and what is it based on?",
+  "Who will fund the gap if costs rise by a third?"
+ ],
+ "lesson": "Pre-sold output does not protect you from a cost overrun.",
+ "chapters": [
+  15,
+  10,
+  14
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "green steel",
+  "hydrogen",
+  "electrolyser",
+  "Stegra",
+  "H2 Green Steel",
+  "Boden",
+  "Sweden",
+  "project finance",
+  "cost overrun",
+  "offtake"
+ ],
+ "sources": [
+  {
+   "title": "Stegra lands funding to complete world’s first major green-steel mill",
+   "publisher": "Canary Media",
+   "date": "",
+   "url": "https://www.canarymedia.com/articles/green-steel/stegra-funding-complete-mill"
+  },
+  {
+   "title": "Stegra seeks more capital (again) for green steel megaplant on ‘significantly higher than assumed’ costs",
+   "publisher": "ESG Today",
+   "date": "",
+   "url": "https://www.esgtoday.com/stegra-seeks-more-capital-to-build-green-steel-megaplant-on-significantly-higher-than-assumed-costs/"
+  },
+  {
+   "title": "Stegra gets €1.4 billion rescue from Wallenberg-led group",
+   "publisher": "Bloomberg",
+   "date": "2026-04-14",
+   "url": "https://www.bloomberg.com/news/articles/2026-04-14/stegra-gets-1-4-billion-from-wallenberg-led-group-to-save-plant"
+  },
+  {
+   "title": "Swedish government to consider increasing state participation in Stegra",
+   "publisher": "GMK Center",
+   "date": "2026-12-02",
+   "url": "https://gmk.center/en/news/swedish-government-to-consider-increasing-state-participation-in-stegra/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant combined new hydrogen, ironmaking and steelmaking steps at once, which drove cost risk.",
+ "metrics": {
+  "public_money": "yes"
+ }
+}

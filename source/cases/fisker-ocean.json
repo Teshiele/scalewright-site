@@ -1,0 +1,102 @@
+{
+ "slug": "fisker-ocean",
+ "title": "Fisker Ocean: an outsourced car with problems the company could not fix fast enough",
+ "org": "Fisker",
+ "tech": "Electric SUV built under contract in Austria",
+ "sector": "mobility",
+ "country": "United States and Austria",
+ "years": "2020–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "quality",
+  "partner",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "Fisker designed the Ocean electric SUV and had it built under contract in Austria rather than building its own plant. Production in 2023 fell short of guidance, and owners reported software and mechanical problems, some leaving cars inoperable. US safety regulators opened several investigations in 2024, including into braking and rollaways. Cash ran low, rescue talks failed, and Fisker filed for Chapter 11 bankruptcy in June 2024.",
+ "timeline": [
+  [
+   "2023",
+   "Ocean deliveries ramp; quarterly output below expectations."
+  ],
+  [
+   "December 2023",
+   "2023 target cut to about 10,000 vehicles."
+  ],
+  [
+   "Early 2024",
+   "Safety investigations open; software and mechanical problems mount."
+  ],
+  [
+   "June 2024",
+   "Files for Chapter 11."
+  ]
+ ],
+ "lessons": [
+  "Contract manufacturing can build the car; it cannot own your quality for you.",
+  "Shipping software-dependent products before they are ready destroys trust quickly.",
+  "Without cash for fixes, early quality problems become fatal."
+ ],
+ "questions": [
+  "Who owns quality when someone else builds our product?",
+  "Are we shipping before the product is ready because of cash, not readiness?",
+  "Do we have the money to fix the first year’s problems?"
+ ],
+ "lesson": "Contract manufacturing cannot own your quality for you.",
+ "chapters": [
+  19,
+  22,
+  11
+ ],
+ "tools": [
+  "checklists",
+  "diligence"
+ ],
+ "keywords": [
+  "electric vehicles",
+  "EV",
+  "Fisker",
+  "Ocean",
+  "contract manufacturing",
+  "software quality",
+  "NHTSA",
+  "bankruptcy",
+  "Austria"
+ ],
+ "sources": [
+  {
+   "title": "The fall of EV startup Fisker: a comprehensive timeline",
+   "publisher": "TechCrunch",
+   "date": "2024-12-26",
+   "url": "https://techcrunch.com/2024/12/26/the-fall-of-ev-startup-fisker-a-comprehensive-timeline/"
+  },
+  {
+   "title": "EV maker Fisker files for bankruptcy after its glitchy SUV flops",
+   "publisher": "Bloomberg via Yahoo Finance",
+   "date": "2024-06",
+   "url": "https://uk.finance.yahoo.com/news/troubled-electric-vehicle-maker-fisker-041131892.html"
+  },
+  {
+   "title": "Fisker is the latest EV startup to declare bankruptcy",
+   "publisher": "Engadget",
+   "date": "2024-06",
+   "url": "https://www.engadget.com/fisker-is-the-latest-ev-startup-to-declare-bankruptcy-123056157.html"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first production vehicles reached customers before their quality was under control.",
+ "metrics": {
+  "nameplate": "never"
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "slug": "hinkley-point-c",
+ "title": "Hinkley Point C: Britain’s new reactors, later and dearer again",
+ "org": "EDF (with CGN)",
+ "tech": "Two EPR pressurised water reactors, 3.2 GW",
+ "sector": "nuclear",
+ "country": "United Kingdom",
+ "years": "2016–present",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "partner",
+  "financing"
+ ],
+ "roles": [
+  "board",
+  "policy",
+  "investor",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "safety"
+ ],
+ "summary": "Hinkley Point C in Somerset was approved in 2016 at about £18 billion, with the first unit due in 2025, using the same EPR design as Olkiluoto 3 and Flamanville 3. In January 2024 EDF said the cost could reach £31–35 billion in 2015 money and the first unit might not run until 2029–2031. Civil works were larger and slower than planned, and the design had to be adapted for UK regulators, so few savings came from earlier EPRs.",
+ "timeline": [
+  [
+   "2016",
+   "Final investment decision at about £18 billion; first unit planned for 2025."
+  ],
+  [
+   "2019–2022",
+   "Successive cost and schedule increases."
+  ],
+  [
+   "January 2024",
+   "EDF says cost could reach £31–35 billion (2015 prices) and first power could slip to 2029–2031."
+  ]
+ ],
+ "lessons": [
+  "A design built elsewhere still needs adapting to each regulator, which erodes the learning benefit.",
+  "Civil works on a first-of-a-kind site are where schedules slip.",
+  "Price the risk of repeating others’ delays, not just the base case."
+ ],
+ "questions": [
+  "What changes does our regulator require that earlier builds did not have?",
+  "Which site works are unique to our location?",
+  "What did the last three builds of this design actually cost and take?"
+ ],
+ "lesson": "A design built elsewhere still needs adapting to each regulator.",
+ "chapters": [
+  10,
+  20,
+  15
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "nuclear",
+  "EPR",
+  "Hinkley Point C",
+  "EDF",
+  "United Kingdom",
+  "cost overrun",
+  "delay",
+  "regulation",
+  "megaproject"
+ ],
+ "sources": [
+  {
+   "title": "Hinkley Point C could be delayed to 2031 and cost up to £35bn, says EDF",
+   "publisher": "Yahoo Finance UK",
+   "date": "2024-01",
+   "url": "https://uk.finance.yahoo.com/news/hinkley-point-c-could-delayed-185046161.html"
+  },
+  {
+   "title": "UK Hinkley Point nuclear megaproject faces new delay, cost hike",
+   "publisher": "ENR",
+   "date": "2024",
+   "url": "https://www.enr.com/articles/58026-uks-hinkley-point-nuclear-plant-faces-more-delays-and-cost-overruns"
+  },
+  {
+   "title": "Hinkley start-up slips to 2030",
+   "publisher": "Nuclear Engineering International",
+   "date": "",
+   "url": "https://www.neimagazine.com/news/hinkley-start-up-slips-to-2030/"
+  },
+  {
+   "title": "Hinkley Point C",
+   "publisher": "UK National Audit Office",
+   "date": "2017-06-23",
+   "url": "https://www.nao.org.uk/reports/hinkley-point-c/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first-plant decision assumed learning from earlier EPRs that the UK build could not fully use.",
+ "metrics": {
+  "cost_growth_pct": 72,
+  "delay_years": 4,
+  "nameplate": "not-built",
+  "min": [
+   "cost_growth_pct",
+   "delay_years"
+  ],
+  "note": "£18 billion at the 2016 decision; £31–35 billion (2015 prices) estimated in 2024. Cost growth shown is the lower end. The UK National Audit Office (2017) estimated the consumer top-up payments under the contract for difference at £30 billion, up from £6 billion."
+ }
+}

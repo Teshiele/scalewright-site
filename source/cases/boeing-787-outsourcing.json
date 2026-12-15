@@ -1,0 +1,106 @@
+{
+ "slug": "boeing-787-outsourcing",
+ "title": "Boeing 787: outsourcing the design of a new aircraft",
+ "org": "Boeing",
+ "tech": "Composite airliner built from major sections designed and made by suppliers",
+ "sector": "mobility",
+ "country": "United States, Japan and Italy",
+ "years": "2004–2011",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "partner",
+  "ramp-up",
+  "quality"
+ ],
+ "roles": [
+  "board",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "Boeing launched the 787 Dreamliner in 2004 with a composite fuselage and a new production model: large sections were designed and built by suppliers around the world and snapped together in Everett. Many suppliers were not ready for the design and integration work, sections arrived incomplete, and parts such as fasteners ran short. Boeing had to take back work and buy a supplier’s plant. The first delivery came in September 2011, more than three years late.",
+ "timeline": [
+  [
+   "2004",
+   "Programme launched with first delivery planned for 2008."
+  ],
+  [
+   "2007",
+   "The first aircraft is rolled out but is far from complete; delays are announced repeatedly."
+  ],
+  [
+   "2009",
+   "Boeing buys a key supplier’s fuselage plant to bring work back in-house."
+  ],
+  [
+   "September 2011",
+   "First delivery, more than three years late."
+  ]
+ ],
+ "lessons": [
+  "Outsourcing design to suppliers who have not done it before moves the risk, it does not remove it.",
+  "Integration is the core skill; keep enough of it in-house to see problems early.",
+  "A new material and a new production model at once compound the risk."
+ ],
+ "questions": [
+  "Which suppliers are doing design work for the first time for us?",
+  "How will we see a supplier’s problem before it arrives at our assembly line?",
+  "How many new things (material, process, supply model) are we changing at once?"
+ ],
+ "lesson": "Outsourcing design to inexperienced suppliers moves the risk, it does not remove it.",
+ "chapters": [
+  12,
+  22,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "aerospace",
+  "Boeing 787",
+  "Dreamliner",
+  "composites",
+  "outsourcing",
+  "supply chain",
+  "integration",
+  "delay",
+  "aviation"
+ ],
+ "sources": [
+  {
+   "title": "A wing and a prayer: outsourcing at Boeing",
+   "publisher": "YaleGlobal Online",
+   "date": "2011",
+   "url": "https://archive-yaleglobal.yale.edu/content/wing-and-prayer-outsourcing-boeing"
+  },
+  {
+   "title": "Boeing’s Dreamliner delays: outsourcing goes too far",
+   "publisher": "AOL / DailyFinance",
+   "date": "2011-01-21",
+   "url": "https://www.aol.com/2011/01/21/boeing-dreamliner-delays-outsourcing-goes-too-far/"
+  },
+  {
+   "title": "Reinventing the commercial jet",
+   "publisher": "MIT Technology Review",
+   "date": "2010-02-23",
+   "url": "https://www.technologyreview.com/2010/02/23/92173/reinventing-the-commercial-jet/amp/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first production programme handed design and integration to a supply chain that was not ready.",
+ "metrics": {
+  "delay_years": 3,
+  "nameplate": "reached",
+  "min": [
+   "delay_years"
+  ]
+ }
+}

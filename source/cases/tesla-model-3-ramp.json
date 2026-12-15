@@ -1,0 +1,105 @@
+{
+ "slug": "tesla-model-3-ramp",
+ "title": "Tesla Model 3: production hell and too much automation",
+ "org": "Tesla",
+ "tech": "Mass-market electric car and its assembly line",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2017–2018",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "leadership"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "Tesla started Model 3 production in July 2017 and aimed for 5,000 cars a week by the end of that year. A highly automated line could not reach rate, and in April 2018 Elon Musk said excessive automation had been a mistake. Tesla removed some robots, added a line in a tent and reached about 5,000 a week at the end of June 2018.",
+ "timeline": [
+  [
+   "July 2017",
+   "Model 3 production begins at Fremont with a target of 5,000 cars a week by year end."
+  ],
+  [
+   "Late 2017",
+   "Output falls far short; bottlenecks in battery module production and final assembly."
+  ],
+  [
+   "April 2018",
+   "Musk says excessive automation at Tesla was a mistake and humans are underrated."
+  ],
+  [
+   "June 2018",
+   "Reaches about 5,000 cars a week, helped by a new assembly line in a tent."
+  ]
+ ],
+ "lessons": [
+  "Automate a process after you understand it, not before.",
+  "A ramp-up plan needs slack for the bottleneck nobody predicted.",
+  "Flexible, manual stopgaps can rescue a ramp while the automated line is fixed."
+ ],
+ "questions": [
+  "Which steps are we automating before we have run them manually at volume?",
+  "Where is our bottleneck this week, and what is our stopgap if it does not clear?",
+  "What does our cash plan assume about the ramp, and what if it is six months late?"
+ ],
+ "lesson": "Automate a process after you understand it, not before.",
+ "chapters": [
+  11,
+  10,
+  21
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "automation",
+  "robots",
+  "assembly line",
+  "electric vehicle",
+  "EV",
+  "ramp-up",
+  "production rate",
+  "battery module",
+  "manufacturing"
+ ],
+ "sources": [
+  {
+   "title": "Elon Musk says humans are underrated after Tesla’s robots fail to deliver",
+   "publisher": "Fortune",
+   "date": "2018-04-13",
+   "url": "https://fortune.com/2018/04/13/tesla-elon-musk-robot-human-model-3/"
+  },
+  {
+   "title": "Musk tips his Tesla cap to humans after robots undercut Model 3",
+   "publisher": "Bloomberg",
+   "date": "2018-04-13",
+   "url": "https://www.bloomberg.com/news/articles/2018-04-13/musk-tips-his-tesla-cap-to-humans-after-robots-undercut-model-3"
+  },
+  {
+   "title": "Tesla’s Model 3 delays blamed on too much automation",
+   "publisher": "CBC News",
+   "date": "2018",
+   "url": "https://www.cbc.ca/news/science/tesla-model-3-sedan-automation-robots-manufacturing-delay-1.4734829"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The line was built and producing; reaching rate took a year of fixes and a change of approach.",
+ "metrics": {
+  "ramp_months": 12,
+  "delay_years": 0.5,
+  "nameplate": "reached",
+  "note": "Target of 5,000 cars a week by end 2017 reached at end of June 2018."
+ }
+}

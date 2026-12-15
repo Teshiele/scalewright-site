@@ -1,0 +1,105 @@
+{
+ "slug": "eclipse-aviation",
+ "title": "Eclipse Aviation: a cheap jet that cost more to build than it sold for",
+ "org": "Eclipse Aviation",
+ "tech": "Very light twin-engine business jet (Eclipse 500)",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "1998–2009",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "partner",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Eclipse Aviation promised a small business jet at around a million dollars, far below rivals, and took thousands of orders, many from a planned air taxi operator. It had to replace its original engine supplier, met avionics and supplier problems, and won certification in 2006. Deliveries began, but each jet cost more to build than the price customers had paid, the air taxi customer failed, and Eclipse filed for bankruptcy in November 2008.",
+ "timeline": [
+  [
+   "1998",
+   "Founded to build a very light jet."
+  ],
+  [
+   "2002",
+   "Drops its original engine supplier after problems and switches to a new engine."
+  ],
+  [
+   "2006",
+   "The Eclipse 500 is certified; deliveries start."
+  ],
+  [
+   "2008",
+   "Its largest customer, a planned air taxi operator, fails."
+  ],
+  [
+   "November 2008",
+   "Files for Chapter 11; the case is converted to liquidation in 2009."
+  ]
+ ],
+ "lessons": [
+  "Pre-orders at a price below your build cost are liabilities, not demand.",
+  "A single large customer with an untested business model is a risk, not a backstop.",
+  "Swapping a critical supplier late resets the programme."
+ ],
+ "questions": [
+  "What is our build cost at today’s volumes, compared with the price we promised?",
+  "How healthy is our largest customer, and what happens if they fail?",
+  "Which supplier could stop our programme, and is there a second source?"
+ ],
+ "lesson": "Pre-orders below your build cost are liabilities, not demand.",
+ "chapters": [
+  17,
+  12,
+  18
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "aviation",
+  "very light jet",
+  "business jet",
+  "Eclipse 500",
+  "air taxi",
+  "pre-orders",
+  "certification",
+  "supplier",
+  "bankruptcy"
+ ],
+ "sources": [
+  {
+   "title": "Eclipse files for Chapter 11 reorganization protection",
+   "publisher": "AOPA",
+   "date": "2008-11-25",
+   "url": "https://www.aopa.org/news-and-media/all-news/2008/november/25/eclipse-files-for-chapter-11-reorganization-protection"
+  },
+  {
+   "title": "Investors pull the plug on Eclipse",
+   "publisher": "AOPA",
+   "date": "2009-02-26",
+   "url": "https://aopa.org/news-and-media/all-news/2009/february/26/investors-pull-the-plug-on-eclipse"
+  },
+  {
+   "title": "History of Eclipse Aviation",
+   "publisher": "Wikipedia",
+   "date": "",
+   "url": "https://en.wikipedia.org/wiki/History_of_Eclipse_Aviation"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Production started while unit cost was still far above the promised price.",
+ "metrics": {}
+}

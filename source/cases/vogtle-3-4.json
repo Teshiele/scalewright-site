@@ -1,0 +1,119 @@
+{
+ "slug": "vogtle-3-4",
+ "title": "Vogtle 3 and 4: the first new US reactors in decades, years late and billions over",
+ "org": "Georgia Power (Southern Company) and partners; Westinghouse",
+ "tech": "AP1000 pressurised water reactors",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2009–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "partner",
+  "financing"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Vogtle units 3 and 4 in Georgia were the first US reactors built from scratch in decades, using Westinghouse’s AP1000 design with modules meant to be built in factories. Module quality problems, design changes and an immature supply chain slowed construction, and Westinghouse filed for bankruptcy in 2017. The owners chose to carry on. Unit 3 started commercial operation in 2023 and unit 4 in April 2024, about seven years late, with the total cost reported at around $35 billion, more than double the original estimate.",
+ "timeline": [
+  [
+   "2009–2012",
+   "Construction preparations start; the NRC approves the combined licences in 2012. Units are expected online around 2016–2017."
+  ],
+  [
+   "2012–2016",
+   "Delays from module fabrication, design changes and workforce issues."
+  ],
+  [
+   "2017",
+   "Westinghouse files for bankruptcy; Georgia Power takes over project management and decides to continue."
+  ],
+  [
+   "2023",
+   "Unit 3 enters commercial operation."
+  ],
+  [
+   "April 2024",
+   "Unit 4 enters commercial operation, completing the expansion."
+  ]
+ ],
+ "lessons": [
+  "Modules only save time if the module factory is already proven.",
+  "A first-of-a-kind design has to be finished before construction, not alongside it.",
+  "Know who carries the cost if your main contractor fails."
+ ],
+ "questions": [
+  "How complete is our design before construction starts?",
+  "Has our module or equipment supplier made this before, at this quality?",
+  "If our main contractor fails, who finishes the job, and who pays?"
+ ],
+ "lesson": "Modules only save time if the module factory is already proven.",
+ "chapters": [
+  10,
+  12,
+  15
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence"
+ ],
+ "keywords": [
+  "nuclear",
+  "AP1000",
+  "Westinghouse",
+  "Vogtle",
+  "cost overrun",
+  "modular construction",
+  "Georgia",
+  "supply chain",
+  "first of a kind",
+  "reactor"
+ ],
+ "sources": [
+  {
+   "title": "Nuclear advocates celebrate Vogtle completion, look to next US reactor build",
+   "publisher": "S&P Global Market Intelligence",
+   "date": "2024-06",
+   "url": "https://www.spglobal.com/market-intelligence/en/news-insights/articles/2024/6/nuclear-advocates-celebrate-vogtle-completion-look-to-next-us-reactor-build-81902875"
+  },
+  {
+   "title": "Plant Vogtle nuclear reactor starts commercial operations",
+   "publisher": "Axios",
+   "date": "2024-04-30",
+   "url": "https://www.axios.com/local/atlanta/2024/04/30/plant-vogtle-new-nuclear-reactor-unit-4-georgia"
+  },
+  {
+   "title": "Georgia nuclear rebirth arrives 7 years late, $17B over cost",
+   "publisher": "Georgia Public Broadcasting",
+   "date": "2023-05-25",
+   "url": "https://www.gpb.org/news/2023/05/25/georgia-nuclear-rebirth-arrives-7-years-late-17b-over-cost"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant was decided with an unfinished design and an unproven module supply chain.",
+ "metrics": {
+  "cost_plan_usd_m": 14000,
+  "cost_final_usd_m": 35000,
+  "delay_years": 7,
+  "public_money": "yes",
+  "nameplate": "reached",
+  "approx": [
+   "cost_plan_usd_m",
+   "cost_final_usd_m"
+  ],
+  "note": "Public money: federal loan guarantees.",
+  "cost_growth_pct": 150
+ }
+}

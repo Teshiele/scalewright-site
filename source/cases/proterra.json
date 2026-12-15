@@ -1,0 +1,97 @@
+{
+ "slug": "proterra",
+ "title": "Proterra: good battery technology inside a loss-making bus business",
+ "org": "Proterra",
+ "tech": "Electric transit buses and heavy-duty battery systems",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2004–2023",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "absorbed",
+ "failures": [
+  "unit-economics",
+  "feedstock"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Proterra built electric transit buses and sold its battery packs and drivetrains to other vehicle makers. It went public through a SPAC in 2021. The bus business lost money on fixed-price contracts while supply chain problems and rising costs squeezed it, and Proterra filed for Chapter 11 in August 2023. Its battery business was bought by Volvo and its bus business by another buyer.",
+ "timeline": [
+  [
+   "2004",
+   "Founded to build electric buses."
+  ],
+  [
+   "2021",
+   "Lists on Nasdaq via a SPAC."
+  ],
+  [
+   "2022",
+   "Supply chain disruption and cost inflation hit bus deliveries and margins."
+  ],
+  [
+   "August 2023",
+   "Files for Chapter 11; units are later sold to Volvo and others."
+  ]
+ ],
+ "lessons": [
+  "Fixed-price contracts on a product still in ramp-up transfer all the cost risk to you.",
+  "A strong technology unit can be dragged down by a weak product unit beside it.",
+  "Supply chain inflation has to be priced into long delivery contracts."
+ ],
+ "questions": [
+  "Which contracts lock our price while our costs can still rise?",
+  "Which part of our business makes money, and which part spends it?",
+  "How do our contracts handle a 20 percent rise in input costs?"
+ ],
+ "lesson": "Fixed-price contracts during ramp-up transfer all the cost risk to you.",
+ "chapters": [
+  17,
+  12,
+  15
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "electric bus",
+  "transit",
+  "battery packs",
+  "electric vehicles",
+  "fixed-price contracts",
+  "supply chain",
+  "SPAC",
+  "bankruptcy",
+  "Volvo"
+ ],
+ "sources": [
+  {
+   "title": "Electric vehicle tech maker Proterra files for bankruptcy",
+   "publisher": "Bloomberg",
+   "date": "2023-08-07",
+   "url": "https://www.bloomberg.com/news/articles/2023-08-07/electric-vehicle-tech-manufacturer-proterra-files-for-bankruptcy"
+  },
+  {
+   "title": "Why Proterra went bankrupt",
+   "publisher": "Semafor",
+   "date": "2023-08-11",
+   "url": "https://www.semafor.com/article/08/11/2023/why-proterra-went-bankrupt"
+  },
+  {
+   "title": "Proterra: how the ‘Tesla of buses’ went bust",
+   "publisher": "Fast Company",
+   "date": "",
+   "url": "https://fastcompany.com/91400827/proterra-how-the-tesla-of-buses-went-bust"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Running at scale, the product contracts did not cover the real cost of building it."
+}

@@ -1,0 +1,103 @@
+{
+ "slug": "virgin-orbit",
+ "title": "Virgin Orbit: a launcher that worked but did not pay",
+ "org": "Virgin Orbit",
+ "tech": "Air-launched small satellite rocket (LauncherOne) from a converted 747",
+ "sector": "mobility",
+ "country": "United States and United Kingdom",
+ "years": "2017–2023",
+ "stage": "first-plant",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "market",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Virgin Orbit launched small satellites with a rocket dropped from a converted Boeing 747. After a failed first attempt in 2020, it reached orbit several times and listed through a SPAC in late 2021. But launches were few and costly compared with rideshare places on larger rockets, and in January 2023 its first launch from the UK, from Cornwall, failed. Funding talks collapsed and the company filed for bankruptcy in April 2023.",
+ "timeline": [
+  [
+   "2017",
+   "Spun out of Virgin Galactic."
+  ],
+  [
+   "2021",
+   "First successful orbital launch; lists via a SPAC."
+  ],
+  [
+   "2022",
+   "Further successful launches, at a low rate."
+  ],
+  [
+   "January 2023",
+   "First UK launch, from Cornwall, fails."
+  ],
+  [
+   "April 2023",
+   "Files for Chapter 11 after funding efforts fail."
+  ]
+ ],
+ "lessons": [
+  "A system that works can still fail if the cost per launch never comes down.",
+  "Know what your customer can buy instead; rideshare was cheaper for many.",
+  "Low launch cadence means slow learning and slow revenue."
+ ],
+ "questions": [
+  "What does our customer pay for the alternative, and how fast is it falling?",
+  "How often do we operate, and is it enough to learn and earn?",
+  "What is our cost per unit at the rate we can actually achieve?"
+ ],
+ "lesson": "A system that works can still fail if the cost per use never comes down.",
+ "chapters": [
+  17,
+  18,
+  15
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "space",
+  "launch",
+  "small satellites",
+  "air launch",
+  "Virgin Orbit",
+  "LauncherOne",
+  "Cornwall",
+  "SPAC",
+  "bankruptcy",
+  "rideshare"
+ ],
+ "sources": [
+  {
+   "title": "Branson’s rocket-launch firm Virgin Orbit files for bankruptcy",
+   "publisher": "Bloomberg",
+   "date": "2023-04-04",
+   "url": "https://www.bloomberg.com/news/articles/2023-04-04/branson-s-rocket-launch-firm-virgin-orbit-files-for-bankruptcy"
+  },
+  {
+   "title": "Virgin Orbit files for bankruptcy after funding efforts fail",
+   "publisher": "Space.com",
+   "date": "2023-04",
+   "url": "https://space.com/virgin-orbit-files-for-bankruptcy"
+  },
+  {
+   "title": "Virgin Orbit files for bankruptcy after historic launch failure",
+   "publisher": "Popular Science",
+   "date": "2023-04",
+   "url": "https://www.popsci.com/technology/virgin-orbit-bankruptcy/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The system worked, but operations at scale never reached a cost or cadence that paid."
+}

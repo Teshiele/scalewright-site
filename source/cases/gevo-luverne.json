@@ -1,0 +1,101 @@
+{
+ "slug": "gevo-luverne",
+ "title": "Gevo Luverne: converting an ethanol plant to isobutanol",
+ "org": "Gevo",
+ "tech": "Engineered yeast making isobutanol in a retrofitted corn ethanol plant",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2011–2017",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "pivoted",
+ "failures": [
+  "ramp-up",
+  "scale-physics",
+  "market"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "scientist"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Gevo bought an ethanol plant in Luverne, Minnesota, and retrofitted it in 2011–2012 to make isobutanol, a more valuable fuel and chemical. During commissioning in 2012, bacteria that thrive on corn sugars contaminated the fermentation and cut yields, and production was idled. Gevo changed operating conditions, modified equipment for better sanitisation and tightened procedures, and restarted isobutanol in 2013. In 2017 it switched most of the plant back to ethanol while waiting for the isobutanol market to catch up.",
+ "timeline": [
+  [
+   "2011",
+   "Retrofit of the Luverne ethanol plant to isobutanol begins."
+  ],
+  [
+   "2012",
+   "Contamination during start-up cuts yields; isobutanol idled."
+  ],
+  [
+   "2013",
+   "Isobutanol production restarts after fixes."
+  ],
+  [
+   "2017",
+   "Plant switched mostly back to ethanol."
+  ]
+ ],
+ "lessons": [
+  "A retrofit is still a first plant for a new organism and process.",
+  "Contamination control is a scale-up problem the lab rarely sees.",
+  "A higher-value product needs buyers ready to take volume."
+ ],
+ "questions": [
+  "How will our organism behave in equipment designed for something else?",
+  "What contamination control does our process need at full scale?",
+  "Who is ready to buy our new product in volume, and at what price?"
+ ],
+ "lesson": "A retrofit is still a first plant for a new organism.",
+ "chapters": [
+  5,
+  7,
+  18
+ ],
+ "tools": [
+  "checklists",
+  "tea"
+ ],
+ "keywords": [
+  "isobutanol",
+  "Gevo",
+  "Luverne",
+  "Minnesota",
+  "fermentation",
+  "contamination",
+  "retrofit",
+  "biofuels",
+  "yeast"
+ ],
+ "sources": [
+  {
+   "title": "Minn. ethanol plant to idle production",
+   "publisher": "MPR News",
+   "date": "2012-09-24",
+   "url": "https://www.mprnews.org/story/2012/09/24/minn-ethanol-plant-to-idle-production"
+  },
+  {
+   "title": "Gevo restarts isobutanol production at Luverne: what’s happening now, what happened?",
+   "publisher": "Biofuels Digest",
+   "date": "2013-06-18",
+   "url": "https://www.biofuelsdigest.com/bdigest/2013/06/18/gevo-restarts-isobutanol-production-at-luverne-whats-happening-now-what-happened/2/"
+  },
+  {
+   "title": "Gevo switches to ethanol at Luverne as it waits for isobutanol market to catch up",
+   "publisher": "Biofuels Digest",
+   "date": "2017-11-08",
+   "url": "https://www.biofuelsdigest.com/bdigest/2017/11/08/gevo-switches-to-ethanol-at-lucerne-as-it-waits-for-isobutanol-market-to-catch-up/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The retrofitted first plant met contamination and then a thin market.",
+ "metrics": {
+  "nameplate": "partly"
+ }
+}

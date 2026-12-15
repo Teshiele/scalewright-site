@@ -1,0 +1,112 @@
+{
+ "slug": "gorgon-ccs",
+ "title": "Gorgon: the biggest carbon storage project that stores far less than planned",
+ "org": "Chevron (with ExxonMobil, Shell and others)",
+ "tech": "Separation of reservoir CO2 at an LNG plant and injection under Barrow Island",
+ "sector": "carbon",
+ "country": "Australia",
+ "years": "2009–present",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "scale-physics",
+  "ramp-up"
+ ],
+ "roles": [
+  "engineer",
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "safety"
+ ],
+ "summary": "Gorgon is a large liquefied natural gas plant on Barrow Island off Western Australia. As a condition of approval, its owners committed to inject most of the CO2 separated from the gas underground. Injection started in 2019, years after LNG production began, and problems with managing reservoir pressure and handling water have kept injection well below the target. Analysts reported that 2023–24 was its worst year so far.",
+ "timeline": [
+  [
+   "2009",
+   "Project approved with a commitment to store most of its reservoir CO2."
+  ],
+  [
+   "2016",
+   "LNG production starts; CO2 injection is not yet running."
+  ],
+  [
+   "2019",
+   "CO2 injection begins."
+  ],
+  [
+   "2020s",
+   "Pressure management and water handling limit injection; the operator buys offsets for the shortfall."
+  ],
+  [
+   "2023–24",
+   "Reported as the worst year of injection so far."
+  ]
+ ],
+ "lessons": [
+  "Subsurface performance is the plant; model and pilot it before you promise tonnes.",
+  "Make the storage system ready before the main plant starts, or the commitment slips.",
+  "Report actual tonnes against the commitment every year."
+ ],
+ "questions": [
+  "How well do we understand the reservoir’s pressure and water behaviour?",
+  "Will our capture system be ready when the main plant starts?",
+  "What do we report, and how often, against our commitments?"
+ ],
+ "lesson": "Subsurface performance is the plant; pilot it before you promise tonnes.",
+ "chapters": [
+  7,
+  20,
+  13
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "carbon storage",
+  "CCS",
+  "Gorgon",
+  "Chevron",
+  "LNG",
+  "Barrow Island",
+  "Australia",
+  "reservoir pressure",
+  "injection"
+ ],
+ "sources": [
+  {
+   "title": "Gorgon CCS underperformance hits new low in 2023–24",
+   "publisher": "IEEFA",
+   "date": "2024",
+   "url": "https://ieefa.org/resources/gorgon-ccs-underperformance-hits-new-low-2023-24"
+  },
+  {
+   "title": "Gorgon CCS in Australia falls further from declared target: IEEFA",
+   "publisher": "Rigzone",
+   "date": "2024-11-29",
+   "url": "https://www.rigzone.com/news/gorgon_ccs_in_australia_falls_further_from_declared_target_ieefa-29-nov-2024-178890-article/"
+  },
+  {
+   "title": "Expensive failure: flagship Gorgon CCS collects less CO2 in worst year",
+   "publisher": "RenewEconomy",
+   "date": "",
+   "url": "https://reneweconomy.com.au/expensive-failure-flagship-gorgon-ccs-collects-less-co2-in-worst-year/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Running at scale, the storage reservoir has not performed as designed.",
+ "metrics": {
+  "nameplate": "partly",
+  "delay_years": 3,
+  "approx": [
+   "delay_years"
+  ],
+  "note": "Delay measured from the start of LNG production (2016) to the start of CO2 injection (2019)."
+ }
+}

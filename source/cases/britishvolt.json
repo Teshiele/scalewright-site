@@ -1,0 +1,108 @@
+{
+ "slug": "britishvolt",
+ "title": "Britishvolt: a gigafactory plan with no technology of its own",
+ "org": "Britishvolt",
+ "tech": "Lithium-ion battery cells (planned gigafactory)",
+ "sector": "batteries",
+ "country": "United Kingdom",
+ "years": "2019–2023",
+ "stage": "pilot-decision",
+ "gate": "A",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "market",
+  "leadership",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Britishvolt set out to build a £3.8 billion battery gigafactory at Blyth in Northumberland and won a government funding pledge, but had no proven cell product, no anchor customer and no fully funded plan. It ran out of money and entered administration in January 2023, with most of its 300 staff made redundant before construction got far.",
+ "timeline": [
+  [
+   "2019",
+   "Founded with plans for the UK’s first large battery gigafactory."
+  ],
+  [
+   "January 2022",
+   "Wins a government pledge of support for the Blyth site, conditional on milestones."
+  ],
+  [
+   "Late 2022",
+   "Seeks emergency funding as costs rise and investors hesitate."
+  ],
+  [
+   "17 January 2023",
+   "Enters administration; most staff are made redundant."
+  ]
+ ],
+ "lessons": [
+  "A site, a render and a government pledge are not a scale-up; the product and the customer come first.",
+  "Gigafactory economics need anchor offtake before the capital, not after.",
+  "If you have no technology of your own, you are competing on execution against people who have done it before."
+ ],
+ "questions": [
+  "What have we actually made, at what scale, and who has tested it?",
+  "Which customer has committed to buy our first plant’s output, on what terms?",
+  "What is our plan if public funding milestones slip?"
+ ],
+ "lesson": "A site and a pledge aren’t a scale-up; the product and the customer come first.",
+ "chapters": [
+  4,
+  14,
+  18,
+  23
+ ],
+ "tools": [
+  "scorecard",
+  "diligence"
+ ],
+ "keywords": [
+  "gigafactory",
+  "battery",
+  "lithium-ion",
+  "Blyth",
+  "Northumberland",
+  "administration",
+  "start-up",
+  "government funding",
+  "automotive"
+ ],
+ "sources": [
+  {
+   "title": "UK battery developer Britishvolt goes into administration",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2023-01-17",
+   "url": "https://www.spglobal.com/commodity-insights/en/news-research/latest-news/metals/011723-uk-battery-developer-britishvolt-goes-into-administration"
+  },
+  {
+   "title": "UK battery gigafactory startup Britishvolt slides into administration",
+   "publisher": "Energy-Storage.news",
+   "date": "2023",
+   "url": "https://www.energy-storage.news/uk-battery-gigafactory-startup-britishvolt-slides-into-administration"
+  },
+  {
+   "title": "Britishvolt: does its demise mean trouble for the UK car industry?",
+   "publisher": "ICAEW",
+   "date": "2023",
+   "url": "https://www.icaew.com/insights/viewpoints-on-the-news/2023/jan-2023/britishvolt-does-its-demise-mean-trouble-for-the-uk-car-industry"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The project jumped to a gigafactory plan without a proven product, a committed customer or the funding to close the gap.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built"
+ }
+}

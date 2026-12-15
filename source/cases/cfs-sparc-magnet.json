@@ -1,0 +1,96 @@
+{
+ "slug": "cfs-sparc-magnet",
+ "title": "Commonwealth Fusion: retiring the biggest risk first with one magnet",
+ "org": "Commonwealth Fusion Systems and MIT",
+ "tech": "High-temperature superconducting magnets for a compact tokamak",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2015–2021",
+ "stage": "lab",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "what-went-right"
+ ],
+ "roles": [
+  "scientist",
+  "investor",
+  "cto-founder",
+  "engineer",
+  "policy",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "MIT researchers proposed a compact fusion power plant, ARC, that depended on magnets made from high-temperature superconducting tape giving much stronger fields in a smaller space. Before building their SPARC test machine, the MIT and Commonwealth Fusion Systems team spent three years building one full-scale, large-bore magnet using about 267 km of tape. On 5 September 2021 it reached 20 tesla, the strongest fusion magnet of its kind, matching the performance of a conventional design about 40 times larger in volume. SPARC itself is still to be completed and to show net energy.",
+ "timeline": [
+  [
+   "2015",
+   "ARC concept published from an MIT class project."
+  ],
+  [
+   "2018–2021",
+   "Three years building a full-scale test magnet."
+  ],
+  [
+   "September 2021",
+   "Magnet reaches 20 tesla."
+  ],
+  [
+   "Next",
+   "Build and run SPARC; then a power plant."
+  ]
+ ],
+ "lessons": [
+  "Find the single biggest technical risk and retire it at full scale, early.",
+  "A test that matches the real component’s size is worth more than a small model.",
+  "Proving a component is not proving the system; be clear which you have done."
+ ],
+ "questions": [
+  "What is the one risk that would kill our plan, and can we test it at full scale now?",
+  "Is our test at the real size, or will we have to scale again?",
+  "Which risks remain after this test, and what will retire them?"
+ ],
+ "lesson": "Find the single biggest technical risk and retire it at full scale, early.",
+ "chapters": [
+  2,
+  5,
+  6
+ ],
+ "tools": [
+  "scorecard",
+  "checklists"
+ ],
+ "keywords": [
+  "fusion",
+  "tokamak",
+  "high-temperature superconductor",
+  "HTS magnet",
+  "Commonwealth Fusion Systems",
+  "MIT",
+  "SPARC",
+  "ARC",
+  "de-risking"
+ ],
+ "sources": [
+  {
+   "title": "MIT-designed project achieves major advance toward fusion energy",
+   "publisher": "MIT News",
+   "date": "2021-09-08",
+   "url": "https://news.mit.edu/2021/MIT-CFS-major-advance-toward-fusion-energy-0908"
+  },
+  {
+   "title": "MIT ramps 10-ton magnet up to 20 tesla in proof of concept for commercial fusion",
+   "publisher": "American Nuclear Society",
+   "date": "2021-09",
+   "url": "https://www.ans.org/news/tag-high-temperature superconductors"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The key component was proven at full scale before the test machine was built."
+}

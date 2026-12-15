@@ -1,0 +1,116 @@
+{
+ "slug": "petra-nova",
+ "title": "Petra Nova: carbon capture that worked, then stopped when oil prices fell",
+ "org": "NRG Energy and JX Nippon",
+ "tech": "Post-combustion amine capture on a coal unit, CO2 used for enhanced oil recovery",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2014–2023",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "market",
+  "unit-economics",
+  "ramp-up"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "engineer",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Petra Nova, at the W.A. Parish power plant in Texas, was the world’s largest post-combustion carbon capture unit when it opened in 2017, designed to capture about 1.4 million tonnes of CO2 a year for enhanced oil recovery. It missed its capture target and suffered outages, and when oil prices collapsed in 2020 the economics failed and it was mothballed. JX Nippon restarted it in 2023.",
+ "timeline": [
+  [
+   "January 2017",
+   "Starts operation, capturing CO2 from part of a coal unit’s flue gas and piping it to an oil field."
+  ],
+  [
+   "2017–2019",
+   "Captures less CO2 than planned, with outages at the capture unit and its gas-fired power supply."
+  ],
+  [
+   "May 2020",
+   "Mothballed after oil prices collapse, removing the revenue from enhanced oil recovery."
+  ],
+  [
+   "September 2023",
+   "JX Nippon restarts the capture plant."
+  ]
+ ],
+ "lessons": [
+  "If revenue depends on another market, your plant inherits that market’s risk.",
+  "A first-of-a-kind capture unit can perform technically and still fail commercially.",
+  "Publish real capture performance against design; credibility for the next plant depends on it."
+ ],
+ "questions": [
+  "Which commodity price or policy does our revenue ultimately depend on?",
+  "What is our real availability, and what caused each outage?",
+  "At what market price do we switch the plant off?"
+ ],
+ "lesson": "If your revenue depends on another market, your plant inherits its risk.",
+ "chapters": [
+  17,
+  10,
+  15
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "carbon capture",
+  "CCS",
+  "CCUS",
+  "amine",
+  "post-combustion",
+  "enhanced oil recovery",
+  "EOR",
+  "coal plant",
+  "Texas",
+  "CO2"
+ ],
+ "sources": [
+  {
+   "title": "The world’s largest carbon capture plant gets a second chance in Texas",
+   "publisher": "Bloomberg",
+   "date": "2023-02-08",
+   "url": "https://www.bloomberg.com/news/articles/2023-02-08/the-world-s-largest-carbon-capture-plant-gets-a-second-chance-in-texas"
+  },
+  {
+   "title": "Biggest CCS failure clouds Supreme Court ruling",
+   "publisher": "E&E News",
+   "date": "2022",
+   "url": "https://www.eenews.net/articles/biggest-ccs-failure-clouds-supreme-court-ruling/"
+  },
+  {
+   "title": "A new day begins for shuttered Petra Nova CCUS",
+   "publisher": "Journal of Petroleum Technology",
+   "date": "2023",
+   "url": "https://jpt.spe.org/a-new-day-begins-for-shuttered-petra-nova-ccus"
+  },
+  {
+   "title": "W.A. Parish post-combustion CO2 capture and sequestration demonstration project: final technical report",
+   "publisher": "NRG Energy via OSTI (US DOE)",
+   "date": "",
+   "url": "https://www.osti.gov/biblio/1608572"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The plant was commissioned and operating, but below target and exposed to an oil price it could not control.",
+ "metrics": {
+  "cost_final_usd_m": 1000,
+  "public_money": "yes",
+  "nameplate": "partly",
+  "approx": [
+   "cost_final_usd_m"
+  ],
+  "note": "About 3.5 million tonnes of CO2 captured over the 2017–2019 demonstration period (final technical report); part-funded by a DOE Clean Coal Power Initiative grant."
+ }
+}

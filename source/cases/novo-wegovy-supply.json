@@ -1,0 +1,100 @@
+{
+ "slug": "novo-wegovy-supply",
+ "title": "Wegovy: when demand outruns fill-and-finish capacity",
+ "org": "Novo Nordisk",
+ "tech": "Injectable obesity drug (semaglutide) in pre-filled pens",
+ "sector": "pharma",
+ "country": "Denmark, United States and Belgium",
+ "years": "2021–2024",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "partner",
+  "quality",
+  "market"
+ ],
+ "roles": [
+  "board",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Novo Nordisk launched its obesity drug Wegovy in the US in 2021. Demand soon outran supply, and a contract manufacturer filling the pens halted deliveries after quality problems, leaving Novo short of product for months. Novo restricted starter doses and spent heavily to add capacity. In 2024 its parent agreed to buy contract manufacturer Catalent for $16.5 billion, with Novo taking over three fill-finish sites.",
+ "timeline": [
+  [
+   "June 2021",
+   "Wegovy is approved in the US and launched."
+  ],
+  [
+   "Late 2021",
+   "A contract filling plant stops supplying after manufacturing problems; shortages follow."
+  ],
+  [
+   "2022–2023",
+   "Supply restrictions on starter doses; Novo expands its own capacity."
+  ],
+  [
+   "February 2024",
+   "Novo Holdings agrees to buy Catalent; Novo Nordisk takes three fill-finish sites."
+  ]
+ ],
+ "lessons": [
+  "The last step (filling, packaging) can be the bottleneck for a blockbuster.",
+  "Relying on one contract site for a critical step is a single point of failure.",
+  "Plan capacity for the upside case when demand is uncertain but could be huge."
+ ],
+ "questions": [
+  "Which step in our supply chain has the least spare capacity?",
+  "How many sites can do each critical step, and are they qualified?",
+  "If demand is five times our forecast, what breaks first?"
+ ],
+ "lesson": "The last step can be the bottleneck for a blockbuster.",
+ "chapters": [
+  12,
+  22,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "pharma",
+  "Wegovy",
+  "semaglutide",
+  "Novo Nordisk",
+  "fill-finish",
+  "contract manufacturing",
+  "Catalent",
+  "drug shortage",
+  "obesity"
+ ],
+ "sources": [
+  {
+   "title": "Novo Nordisk parent to buy Catalent to expand Wegovy supply",
+   "publisher": "CNBC",
+   "date": "2024-02-05",
+   "url": "https://www.cnbc.com/2024/02/05/novo-nordisk-parent-to-buy-catalent-to-expand-wegovy-supply.html"
+  },
+  {
+   "title": "Catalent suffered sterility, quality lapses at Belgian plant filling Novo’s Wegovy: report",
+   "publisher": "Fierce Pharma",
+   "date": "",
+   "url": "https://www.fiercepharma.com/pharma/catalent-suffered-sterility-quality-lapses-belgian-plant-filling-novos-wegovy-report"
+  },
+  {
+   "title": "Amid Wegovy’s supply woes, Novo Nordisk sees surging demand for its original obesity drug Saxenda",
+   "publisher": "Fierce Pharma",
+   "date": "",
+   "url": "https://www.fiercepharma.com/manufacturing/novo-nordisks-earlier-weight-loss-med-saxenda-pulls-down-record-sales-wegovy-supply"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "At scale, a single outsourced filling step limited supply of a fast-growing product.",
+ "metrics": {
+  "nameplate": "partly"
+ }
+}

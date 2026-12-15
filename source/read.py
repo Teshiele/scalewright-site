@@ -15,7 +15,7 @@ spec = importlib.util.spec_from_file_location('bookbuild', os.path.join(MS, 'bui
 bb = importlib.util.module_from_spec(spec)
 _cwd = os.getcwd(); os.chdir(MS); spec.loader.exec_module(bb)
 
-V = '1'  # bump to bust caches of read.css / read.js
+V = '2'  # bump to bust caches of read.css / read.js
 PARTS = bb.PARTS
 ROMAN = {k: v[0] for k, v in PARTS.items()}
 
@@ -273,7 +273,7 @@ for nm, f in (('serif-400', 'SourceSerif4-Regular.ttf'), ('serif-400i', 'SourceS
 ORDER = [s['key'] for s in SECS]
 HEAD = (f'\n<link rel="preload" href="/assets/fonts/serif-400.woff2" as="font" type="font/woff2" crossorigin>'
         f'\n<link rel="stylesheet" href="/assets/css/read.css?v={V}">'
-        '\n<script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"paper";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>')
+        '\n<script>try{var p=JSON.parse(localStorage.getItem("fok-prefs")||"{}");document.documentElement.dataset.theme=p.theme||"night";document.documentElement.style.setProperty("--fs",(p.fs||19)+"px")}catch(e){}</script>')
 TAIL = f'\n<script src="/assets/js/read.js?v={V}" defer></script>'
 ICON_SEARCH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>'
 ICON_TOC = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
@@ -471,7 +471,7 @@ for src, dst in (('read.css', 'assets/css/read.css'), ('read.js', 'assets/js/rea
     open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(open(os.path.join(HERE, src), encoding='utf-8').read())
 
 # sitemap with the reading pages
-urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + \
+urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + gen.LIB_URLS + \
        [f"/read/{s['slug']}/" for s in SECS] + ['/read/gates/', '/read/by-role/', '/read/boxes/']
 open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{gen.UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 
@@ -487,6 +487,10 @@ L = [f"# {gen.AUTHOR}: First of a Kind", '',
      f"- [Five Gates checklists]({SITE}/read/gates/): the evidence each gate needs, linked to the chapters",
      f"- [Advice by role]({SITE}/read/by-role/): what investors, CTOs, engineers and scientists should each take away",
      f"- [Five Gates scorecard]({SITE}/scorecard/): fifteen questions to grade a project, free PDF",
+     f"- [The library]({SITE}/library/): how the field guides fit together, from the lab bench to the second plant",
+     f"- [Find your path]({SITE}/path/): reading paths by role (investor, board, CTO or founder, engineer, scientist, policy maker) and project stage",
+     f"- [Pilot Optional]({SITE}/books/pilot-optional/): when to go straight from lab to plant, and what has to replace the pilot",
+     f"- [It Works in the Lab]({SITE}/books/it-works-in-the-lab/): the bench choices that decide whether an invention survives the plant",
      f"- [Free tools]({SITE}/tools/): techno-economic analysis template, gate checklists, diligence list, decision paper",
      f"- [About the author]({SITE}/about/)", '',
      '## Chapters (free to read)', '']

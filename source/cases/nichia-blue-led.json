@@ -1,0 +1,100 @@
+{
+ "slug": "nichia-blue-led",
+ "title": "Nichia’s blue LED: a small company that rebuilt its own reactor",
+ "org": "Nichia (Shuji Nakamura)",
+ "tech": "High-brightness blue LEDs from gallium nitride",
+ "sector": "semis",
+ "country": "Japan",
+ "years": "1989–1993",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "ip"
+ ],
+ "summary": "Bright blue LEDs, needed for white LED lighting and full-colour displays, had defeated large electronics companies for decades. At Nichia, a small phosphor maker in Tokushima, engineer Shuji Nakamura worked on gallium nitride, a material many had abandoned. He modified his own crystal growth reactor so it could grow high-quality films and found a practical way to make the p-type material that LEDs need. Nichia announced a high-brightness blue LED in late 1993 and quickly began production. Nakamura shared the 2014 Nobel Prize in Physics.",
+ "timeline": [
+  [
+   "1989",
+   "Nakamura begins work on gallium nitride at Nichia."
+  ],
+  [
+   "1990–1992",
+   "Develops a modified two-flow crystal growth reactor and a heat-treatment route to p-type gallium nitride."
+  ],
+  [
+   "1993",
+   "Nichia announces a high-brightness blue LED and starts selling it."
+  ],
+  [
+   "2014",
+   "Nakamura shares the Nobel Prize in Physics with Isamu Akasaki and Hiroshi Amano."
+  ]
+ ],
+ "lessons": [
+  "Owning and modifying your own production equipment can be the breakthrough.",
+  "A process that others gave up on can be a small company’s opening.",
+  "Fast iteration on growth conditions beats waiting for a perfect material."
+ ],
+ "questions": [
+  "Which piece of our equipment could we redesign to fix our hardest step?",
+  "What have large competitors given up on, and why?",
+  "How many process iterations can we run a week?"
+ ],
+ "lesson": "Owning and modifying your own production equipment can be the breakthrough.",
+ "chapters": [
+  5,
+  6,
+  9
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "LED",
+  "blue LED",
+  "gallium nitride",
+  "GaN",
+  "Nichia",
+  "Shuji Nakamura",
+  "MOCVD",
+  "semiconductors",
+  "lighting",
+  "Japan"
+ ],
+ "sources": [
+  {
+   "title": "Shuji Nakamura: biographical",
+   "publisher": "Nobel Prize",
+   "date": "2014",
+   "url": "https://www.nobelprize.org/nobel_prizes/physics/laureates/2014/nakamura-bio.html"
+  },
+  {
+   "title": "Shuji Nakamura",
+   "publisher": "Lemelson–MIT Program",
+   "date": "",
+   "url": "https://lemelson.mit.edu/resources/shuji-nakamura"
+  },
+  {
+   "title": "Blue chip",
+   "publisher": "Scientific American",
+   "date": "2000-07-05",
+   "url": "https://www.scientificamerican.com/article/blue-chip-2000-07-05/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to produce rested on a growth process the company built itself.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

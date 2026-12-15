@@ -1,0 +1,112 @@
+{
+ "slug": "climeworks-orca-mammoth",
+ "title": "Climeworks: direct air capture plants that captured far less than their nameplate",
+ "org": "Climeworks",
+ "tech": "Direct air capture of CO2 with solid sorbents and storage in basalt",
+ "sector": "carbon",
+ "country": "Iceland and Switzerland",
+ "years": "2021–2026",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C",
+  "E"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "scale-physics",
+  "quality"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "policy",
+  "scientist"
+ ],
+ "topics": [
+  "money",
+  "ai-data"
+ ],
+ "summary": "Climeworks pulls CO2 out of the air and has it stored underground in Iceland. Its Orca plant, opened in 2021, had its capacity cut after sorbent below specification, icing, wear from geothermal water and other problems; the company itself published what went wrong. The much larger Mammoth plant opened in 2024 with a nameplate of 36,000 tonnes a year, but its collectors ran at about half their intended rate and it removed only a few hundred tonnes in its first years. Upgrades to sorbent and equipment were then being rolled out.",
+ "timeline": [
+  [
+   "2021",
+   "Orca starts operating in Iceland with a design capacity of up to 4,000 tonnes of CO2 a year."
+  ],
+  [
+   "2023–2024",
+   "Climeworks publishes Orca’s problems: sorbent below specification, icing, wear, CO2 losses. Orca’s capacity is revised down."
+  ],
+  [
+   "May 2024",
+   "Mammoth launches with a nameplate of 36,000 tonnes a year."
+  ],
+  [
+   "2025",
+   "Climeworks cuts staff as investor confidence in carbon removal slows."
+  ],
+  [
+   "2026",
+   "Mammoth removes 675 tonnes net in the first half of the year; upgraded collectors reach the original design rate and are rolled out further."
+  ]
+ ],
+ "lessons": [
+  "Nameplate is a hope; publish actual output and the reasons for the gap.",
+  "Weather, water and material choices that look minor in the lab dominate in the field.",
+  "Build the next, much bigger plant only after the previous one hits its design rate."
+ ],
+ "questions": [
+  "What did our last plant actually produce, compared with its nameplate, and why?",
+  "Which field conditions (cold, contamination, wear) have we not tested?",
+  "Is our next plant sized on results, or on the plan?"
+ ],
+ "lesson": "Nameplate is a hope; publish actual output and the reasons for the gap.",
+ "chapters": [
+  10,
+  7,
+  13
+ ],
+ "tools": [
+  "checklists",
+  "tea"
+ ],
+ "keywords": [
+  "direct air capture",
+  "DAC",
+  "carbon removal",
+  "Climeworks",
+  "Orca",
+  "Mammoth",
+  "Iceland",
+  "sorbent",
+  "nameplate capacity",
+  "CO2"
+ ],
+ "sources": [
+  {
+   "title": "The reality of deploying direct air capture in the field",
+   "publisher": "Climeworks",
+   "date": "",
+   "url": "https://climeworks.com/news/the-reality-of-deploying-direct-air-capture-in-the-field"
+  },
+  {
+   "title": "Climeworks upgrades DAC tech at Iceland facility after low CO2 capture record",
+   "publisher": "gasworld",
+   "date": "2026",
+   "url": "https://www.gasworld.com/story/climeworks-upgrades-dac-tech-at-iceland-facility-after-low-co2-capture-record/2259464.article/"
+  },
+  {
+   "title": "Climeworks to cut 10% of staff amid slowdown in cleantech confidence",
+   "publisher": "The Chemical Engineer",
+   "date": "2025",
+   "url": "https://www.thechemicalengineer.com/news/climeworks-to-cut-10-of-staff-amid-slowdown-in-cleantech-confidence/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The second, much larger plant was built before the first reached its design rate.",
+ "metrics": {
+  "nameplate": "never",
+  "note": "Mammoth: 36,000 t/yr nameplate; 675 t net removed in the first half of 2026."
+ }
+}

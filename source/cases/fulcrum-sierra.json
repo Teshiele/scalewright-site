@@ -1,0 +1,109 @@
+{
+ "slug": "fulcrum-sierra",
+ "title": "Fulcrum Sierra: a billion dollars raised, a waste-to-fuel plant that did not run",
+ "org": "Fulcrum BioEnergy",
+ "tech": "Gasification of municipal solid waste to synthetic crude and jet fuel",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2007–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "feedstock",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "engineer",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Fulcrum BioEnergy raised about $1 billion, with airline and oil company backing, to turn household rubbish into jet fuel. Its first plant, Sierra BioFuels near Reno, Nevada, started up in 2022 but never ran reliably. Fulcrum shut the plant in May 2024 and filed for Chapter 11 in September 2024.",
+ "timeline": [
+  [
+   "2007",
+   "Founded to gasify municipal solid waste into fuels."
+  ],
+  [
+   "2022",
+   "Sierra BioFuels starts commissioning, designed to make about 11 million gallons a year of synthetic crude."
+  ],
+  [
+   "May 2024",
+   "The plant is shut down and most staff laid off as the company runs short of money."
+  ],
+  [
+   "September 2024",
+   "Files for Chapter 11; assets are later sold at auction."
+  ]
+ ],
+ "lessons": [
+  "Municipal waste is the most variable feedstock there is; sorting and feeding it is a scale-up of its own.",
+  "Offtake agreements with airlines do not make a plant run.",
+  "Capital raised on future plants does not help if the first one cannot operate."
+ ],
+ "questions": [
+  "How much of our first plant’s downtime is caused by the feedstock rather than the conversion process?",
+  "Have we run the integrated process, from feedstock preparation to product, for weeks at a time?",
+  "Do our offtake contracts change anything if we cannot produce?"
+ ],
+ "lesson": "Municipal waste is the most variable feedstock there is; feeding it is a scale-up of its own.",
+ "chapters": [
+  12,
+  7,
+  10,
+  15
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "waste to fuel",
+  "municipal solid waste",
+  "MSW",
+  "gasification",
+  "Fischer-Tropsch",
+  "SAF",
+  "jet fuel",
+  "Nevada",
+  "feedstock preparation"
+ ],
+ "sources": [
+  {
+   "title": "Fulcrum BioEnergy shuts down Sierra Biofuels plant",
+   "publisher": "Waste Dive",
+   "date": "2024",
+   "url": "https://www.wastedive.com/news/fulcrum-bioenergy-sierra-biofuels-reno-nevada-shutdown-eric-pryor/717916/"
+  },
+  {
+   "title": "Fulcrum BioEnergy files for Chapter 11 bankruptcy",
+   "publisher": "Waste Dive",
+   "date": "2024",
+   "url": "https://www.wastedive.com/news/fulcrum-bioenergy-chapter-11-bankruptcy-nevada/726555/"
+  },
+  {
+   "title": "Waste-to-fuel company that raised $1 billion verges on collapse",
+   "publisher": "Bloomberg",
+   "date": "2024-05-28",
+   "url": "https://www.bloomberg.com/news/articles/2024-05-28/clean-jet-fuel-company-that-raised-1-billion-verges-on-collapse"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant was built and commissioned but could not reach stable operation before the money ran out.",
+ "metrics": {
+  "capital_raised_usd_m": 1000,
+  "nameplate": "never",
+  "approx": [
+   "capital_raised_usd_m"
+  ]
+ }
+}

@@ -1,0 +1,108 @@
+{
+ "slug": "ambri-liquid-metal",
+ "title": "Ambri: a grid battery that could not fund its factory",
+ "org": "Ambri",
+ "tech": "Liquid metal batteries for grid storage",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2010–2024",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "unit-economics",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Ambri was founded in 2010 to commercialise liquid metal batteries for grid storage, backed by investors including Bill Gates. Over about 13 years it raised about $223 million but did not reach commercial production. After failing to close a new funding round in late 2023, it filed for Chapter 11 in May 2024 and sold its assets to a group of its existing investors. In October 2024 it said it had shut down because it could not raise enough capital to build a factory and deliver to customers.",
+ "timeline": [
+  [
+   "2010",
+   "Founded to commercialise liquid metal batteries."
+  ],
+  [
+   "2011–2023",
+   "About $223 million raised over seven rounds."
+  ],
+  [
+   "Late 2023",
+   "Series F round fails to close."
+  ],
+  [
+   "May 2024",
+   "Chapter 11; assets sold to existing investors."
+  ],
+  [
+   "October 2024",
+   "Shuts down, unable to fund a factory."
+  ]
+ ],
+ "lessons": [
+  "A long development cycle in a fast-moving market raises the bar each year.",
+  "The jump from pilot to factory needs a funding plan, not hope.",
+  "Grid storage buyers compare you with falling lithium-ion prices."
+ ],
+ "questions": [
+  "How will we fund the factory, and who has said yes?",
+  "How does our cost compare with the incumbent’s price next year, not today?",
+  "How long can we keep developing before the market moves past us?"
+ ],
+ "lesson": "The jump from pilot to factory needs a funding plan, not hope.",
+ "chapters": [
+  14,
+  15,
+  4
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "grid storage",
+  "liquid metal battery",
+  "Ambri",
+  "energy storage",
+  "Chapter 11",
+  "Bill Gates",
+  "factory financing",
+  "batteries"
+ ],
+ "sources": [
+  {
+   "title": "After raising $223M, Marlborough battery firm backed by Bill Gates shuts down",
+   "publisher": "Worcester Business Journal",
+   "date": "2024-10",
+   "url": "https://wbjournal.com/article/after-raising-223m-marlborough-battery-firm-backed-by-bill-gates-shuts-down/"
+  },
+  {
+   "title": "Ambri successfully completes sale and emerges from Chapter 11",
+   "publisher": "Business Wire",
+   "date": "2024-07-30",
+   "url": "https://www.businesswire.com/news/home/20240730239061/en/Ambri-Successfully-Completes-Sale-and-Emerges-from-Chapter-11"
+  },
+  {
+   "title": "Battery developer backed by Paulson, Gates files for bankruptcy",
+   "publisher": "Bloomberg via Mining.com",
+   "date": "2024-05",
+   "url": "https://www.mining.com/web/battery-developer-backed-by-paulson-gates-files-for-bankruptcy/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The company never secured the money to move from pilot to a factory.",
+ "metrics": {
+  "capital_raised_usd_m": 223,
+  "approx": [
+   "capital_raised_usd_m"
+  ],
+  "nameplate": "not-built"
+ }
+}

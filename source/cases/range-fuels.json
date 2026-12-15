@@ -1,0 +1,109 @@
+{
+ "slug": "range-fuels",
+ "title": "Range Fuels: a commercial cellulosic plant built on a process that never ran continuously",
+ "org": "Range Fuels",
+ "tech": "Biomass gasification and catalytic conversion to ethanol",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2006–2011",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "feedstock",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Range Fuels promised to turn Georgia pine waste into ethanol through gasification and won a federal grant and a loan guarantee for a commercial plant in Soperton. The process never ran reliably at scale; the plant made only small amounts of methanol rather than ethanol, and closed in 2011, leaving lenders and taxpayers with the loss.",
+ "timeline": [
+  [
+   "2007",
+   "Breaks ground on a commercial cellulosic plant in Soperton, Georgia, with federal backing."
+  ],
+  [
+   "2010",
+   "The first phase starts up but struggles with wood feeding and gasification; it produces methanol, not ethanol."
+  ],
+  [
+   "2011",
+   "Operations stop; the federal government pulls its support and the site goes to foreclosure."
+  ]
+ ],
+ "lessons": [
+  "A process that has not run continuously at pilot scale is not ready for a commercial plant.",
+  "Solid feedstocks such as wood chips are hard to feed reliably; test handling at scale, not just conversion.",
+  "Public grants reduce the cost of failure for the company, not the chance of it."
+ ],
+ "questions": [
+  "How many continuous hours has our full process run, end to end, on real feedstock?",
+  "What happens to our solids handling when the feedstock changes with the season?",
+  "Which step of our process has never run at more than ten times lab scale?"
+ ],
+ "lesson": "A process that has never run continuously isn’t ready for a commercial plant.",
+ "chapters": [
+  7,
+  10,
+  12
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "gasification",
+  "biomass",
+  "cellulosic ethanol",
+  "wood",
+  "syngas",
+  "methanol",
+  "feeding",
+  "solids handling",
+  "Georgia",
+  "loan guarantee"
+ ],
+ "sources": [
+  {
+   "title": "Range Fuels cellulosic ethanol plant fails as U.S. pulls plug",
+   "publisher": "Bloomberg",
+   "date": "2011-12-02",
+   "url": "https://www.bloomberg.com/news/articles/2011-12-02/range-fuels-cellulosic-ethanol-plant-fails-as-u-s-pulls-plug"
+  },
+  {
+   "title": "Range Fuels officially dead: another DOE loan bites dust",
+   "publisher": "Greentech Media",
+   "date": "2011-12-02",
+   "url": "https://www.greentechmedia.com/amp/article/Range-Fuels-Officially-Dead-Another-DOE-Loan-Bites-Dust"
+  },
+  {
+   "title": "Integrated biorefinery fact sheet: Range Fuels",
+   "publisher": "US Department of Energy",
+   "date": "",
+   "url": "https://www1.eere.energy.gov/bioenergy/pdfs/ibr_commercial_rangefuels.pdf"
+  },
+  {
+   "title": "Range Fuels closes on $80 million loan guaranteed by U.S. Department of Agriculture",
+   "publisher": "PR Newswire",
+   "date": "",
+   "url": "https://prnewswire.com/news-releases/range-fuels-closes-on-80-million-loan-guaranteed-by-us-department-of-agriculture-86217167.html"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Commercial construction began before the integrated process had shown it could run continuously at pilot scale.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "never",
+  "note": "Included an $80 million loan guaranteed by the US Department of Agriculture."
+ }
+}

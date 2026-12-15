@@ -1,0 +1,92 @@
+{
+ "slug": "lk-99-superconductor",
+ "title": "LK-99: a room-temperature superconductor that was not",
+ "org": "Independent researchers in South Korea",
+ "tech": "Copper-doped lead apatite claimed as a room-temperature superconductor",
+ "sector": "materials",
+ "country": "South Korea",
+ "years": "2023",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "timing",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "ai-data"
+ ],
+ "summary": "In July 2023 a team posted papers claiming that LK-99, a copper-modified lead apatite, was a superconductor at room temperature and normal pressure. The claim went viral, and labs around the world tried to make it. Within weeks replications failed: samples behaved as semiconductors or weak magnets. Researchers showed that copper sulfide impurities, which change structure near 385 K, could explain the sudden drop in resistance, and that the partial levitation came from ordinary magnetism.",
+ "timeline": [
+  [
+   "April 2023",
+   "Material described in a Korean journal."
+  ],
+  [
+   "22 July 2023",
+   "Papers posted on arXiv; the claim goes viral."
+  ],
+  [
+   "August 2023",
+   "Replications fail; copper sulfide impurity explains the effect."
+  ]
+ ],
+ "lessons": [
+  "Extraordinary claims need independent replication before money moves.",
+  "An impurity can mimic the effect you hope to see.",
+  "Hype moves faster than replication; wait for the second lab."
+ ],
+ "questions": [
+  "Has an independent lab reproduced our key result?",
+  "What impurity or artefact could produce the same signal?",
+  "Are we deciding on a claim before it has been checked?"
+ ],
+ "lesson": "Extraordinary claims need independent replication before money moves.",
+ "chapters": [
+  1,
+  6,
+  16
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "superconductor",
+  "LK-99",
+  "room temperature",
+  "replication",
+  "materials science",
+  "hype",
+  "arXiv",
+  "copper sulfide"
+ ],
+ "sources": [
+  {
+   "title": "Room-temperature superconductor LK-99 fails replication tests",
+   "publisher": "Physics World",
+   "date": "2023-08-15",
+   "url": "https://physicsworld.com/a/room-temperature-superconductor-lk-99-fails-replication-tests/"
+  },
+  {
+   "title": "LK-99 room-temperature superconductor",
+   "publisher": "TechCrunch",
+   "date": "2023-08-18",
+   "url": "https://techcrunch.com/2023/08/18/lk-99-room-temperature-superconductor"
+  },
+  {
+   "title": "Prashant Jain helps unravel LK-99 superconductor mystery",
+   "publisher": "University of Illinois Chemistry",
+   "date": "2023-08-23",
+   "url": "https://chemistry.illinois.edu/news/2023-08-23/prashant-jain-helps-unravel-lk-99-superconductor-mystery"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The lab claim failed independent replication within weeks."
+}

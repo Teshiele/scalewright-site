@@ -1,0 +1,108 @@
+{
+ "slug": "molycorp-mountain-pass",
+ "title": "Molycorp: rebuilding a rare earth mine into a price crash",
+ "org": "Molycorp",
+ "tech": "Rare earth mining and separation (Mountain Pass, Project Phoenix)",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2008–2015",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "market",
+  "ramp-up",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Molycorp bought the Mountain Pass rare earth mine in California and spent well over a billion dollars on a modernised mine and processing plant, Project Phoenix, at a time when Chinese export limits had sent rare earth prices soaring. Prices then collapsed, the new plant ramped up slowly and over budget, and the company carried heavy debt from an acquisition. Molycorp filed for bankruptcy in 2015 and the mine was idled. A new owner later restarted it.",
+ "timeline": [
+  [
+   "2008",
+   "Molycorp acquires Mountain Pass."
+  ],
+  [
+   "2010–2011",
+   "Goes public; rare earth prices spike after China restricts exports. Project Phoenix gets under way."
+  ],
+  [
+   "2012–2014",
+   "Prices fall sharply; the new processing plant runs late, over budget and below capacity."
+  ],
+  [
+   "June 2015",
+   "Files for Chapter 11; the mine is later idled."
+  ]
+ ],
+ "lessons": [
+  "Never size a plant to a price spike.",
+  "A commodity producer must be competitive at the bottom of the cycle, not the top.",
+  "Policy-driven prices can disappear as fast as they arrived."
+ ],
+ "questions": [
+  "What is our cost per unit compared with the lowest-cost producer in the world?",
+  "Does our plan still work at the five-year low price?",
+  "How much of our case relies on a policy or trade restriction staying in place?"
+ ],
+ "lesson": "Never size a plant to a price spike.",
+ "chapters": [
+  17,
+  12,
+  15
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "rare earths",
+  "mining",
+  "critical minerals",
+  "Mountain Pass",
+  "California",
+  "separation",
+  "China",
+  "commodity price",
+  "bankruptcy",
+  "supply chain"
+ ],
+ "sources": [
+  {
+   "title": "Molycorp bankruptcy",
+   "publisher": "Fortune",
+   "date": "2015-06-25",
+   "url": "https://fortune.com/2015/06/25/molycorp-bankruptcy/"
+  },
+  {
+   "title": "‘Sick industry’ struggles to take on China",
+   "publisher": "E&E News",
+   "date": "",
+   "url": "https://www.eenews.net/articles/sick-industry-struggles-to-take-on-china/"
+  },
+  {
+   "title": "Molycorp restructure plan includes asset sales",
+   "publisher": "Mining.com",
+   "date": "2015",
+   "url": "https://www.mining.com/molycorp-restructure-plan-includes-asset-sales/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first-plant decision was sized to peak prices that did not last.",
+ "metrics": {
+  "cost_final_usd_m": 1000,
+  "nameplate": "never",
+  "min": [
+   "cost_final_usd_m"
+  ]
+ }
+}

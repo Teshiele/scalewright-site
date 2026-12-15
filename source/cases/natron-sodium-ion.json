@@ -1,0 +1,103 @@
+{
+ "slug": "natron-sodium-ion",
+ "title": "Natron Energy: sodium-ion batteries that ran out of time",
+ "org": "Natron Energy",
+ "tech": "Sodium-ion batteries with Prussian blue electrodes for data centres and grid uses",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2012–2025",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "market",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "cto-founder",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Natron made sodium-ion batteries using Prussian blue pigment chemistry, aimed at fast, safe backup power for data centres and other uses. It opened what it called the first US commercial-scale sodium-ion line in Holland, Michigan, in 2024 with federal support, and announced a $1.4 billion factory in North Carolina. Sales did not grow fast enough to keep funders on board, and the company ceased operations in September 2025.",
+ "timeline": [
+  [
+   "2012",
+   "Founded in California."
+  ],
+  [
+   "2024",
+   "Opens a commercial-scale line in Michigan with an ARPA-E award towards the upgrade; announces a $1.4 billion North Carolina factory."
+  ],
+  [
+   "September 2025",
+   "Ceases operations after failing to secure further funding; the factory plans are cancelled."
+  ]
+ ],
+ "lessons": [
+  "A new chemistry needs a niche where its strengths are worth the premium, and enough of it.",
+  "Announcing the gigafactory before the first line is sold out raises expectations you cannot meet.",
+  "Funding timelines often run shorter than qualification timelines; plan for that gap."
+ ],
+ "questions": [
+  "How large is the niche that values our chemistry’s strengths, in real orders?",
+  "Is our first line sold out before we announce the next?",
+  "How long will customer qualification take compared with our cash runway?"
+ ],
+ "lesson": "Announcing the gigafactory before the first line is sold out raises expectations you cannot meet.",
+ "chapters": [
+  17,
+  14,
+  18
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "sodium-ion",
+  "batteries",
+  "Prussian blue",
+  "data centres",
+  "energy storage",
+  "Natron",
+  "Michigan",
+  "North Carolina",
+  "ARPA-E",
+  "gigafactory"
+ ],
+ "sources": [
+  {
+   "title": "Natron’s failure may not spell doom for sodium-ion batteries",
+   "publisher": "IEEE Spectrum",
+   "date": "2025-10-06",
+   "url": "https://spectrum.ieee.org/natron-sodium-ion-battery-failure"
+  },
+  {
+   "title": "Natron’s liquidation shows why the US isn’t ready to make its own batteries",
+   "publisher": "TechCrunch",
+   "date": "2025-09-05",
+   "url": "https://techcrunch.com/2025/09/05/natrons-liquidation-shows-why-the-us-isnt-ready-to-make-its-own-batteries/"
+  },
+  {
+   "title": "Sodium-ion battery maker Natron Energy shuts down, halts $1.4B factory plans",
+   "publisher": "Manufacturing Dive",
+   "date": "2025-09-08",
+   "url": "https://www.manufacturingdive.com/news/sodium-ion-battery-natron-energy-shutters-halts-nc-factory-plans/759479"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first commercial line could not build sales fast enough to fund the next step.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "never",
+  "note": "Planned North Carolina factory: $1.4 billion for up to 14 GWh a year; never built."
+ }
+}

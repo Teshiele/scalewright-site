@@ -1,0 +1,94 @@
+{
+ "slug": "oxford-pv-tandem",
+ "title": "Oxford PV: perovskite tandem panels reach their first customer",
+ "org": "Oxford PV",
+ "tech": "Perovskite-on-silicon tandem solar cells and modules",
+ "sector": "solar-wind",
+ "country": "United Kingdom and Germany",
+ "years": "2010–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "unit-economics",
+  "quality"
+ ],
+ "roles": [
+  "investor",
+  "scientist",
+  "engineer"
+ ],
+ "topics": [
+  "customers",
+  "ip"
+ ],
+ "summary": "Oxford PV, a University of Oxford spin-out, has worked for years to add a perovskite layer on top of silicon cells to make more power from the same panel. In September 2024 it shipped its first commercial tandem modules, made at its line in Brandenburg an der Havel, Germany, to a US utility-scale project, with 24.5% efficient cells. The open questions for perovskites are long-term durability in the field and cost at scale against fast-falling silicon prices.",
+ "timeline": [
+  [
+   "2010",
+   "Spun out of the University of Oxford."
+  ],
+  [
+   "2010s–2020s",
+   "Develops tandem cells; sets efficiency records; builds a line in Germany."
+  ],
+  [
+   "September 2024",
+   "First commercial modules shipped to a US customer."
+  ]
+ ],
+ "lessons": [
+  "Record efficiencies in the lab must survive 25 years outdoors to count.",
+  "A new layer on an incumbent product can use its supply chain.",
+  "Small first shipments buy field data before big capacity bets."
+ ],
+ "questions": [
+  "What field data do we have on lifetime, and what will customers demand?",
+  "How does our cost per watt compare with the incumbent at its next price?",
+  "What is the smallest commercial step that buys real data?"
+ ],
+ "lesson": "Lab efficiency records must survive 25 years outdoors to count.",
+ "chapters": [
+  6,
+  19,
+  4
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "perovskite",
+  "tandem solar",
+  "Oxford PV",
+  "photovoltaics",
+  "solar cells",
+  "Germany",
+  "durability",
+  "spin-out"
+ ],
+ "sources": [
+  {
+   "title": "Oxford PV ships first commercial perovskite tandem modules",
+   "publisher": "PV Tech",
+   "date": "2024-09-05",
+   "url": "https://www.pv-tech.org/oxford-pv-ships-first-commercial-perovskite-tandem-modules/"
+  },
+  {
+   "title": "Oxford PV starts commercial distribution of perovskite solar modules",
+   "publisher": "pv magazine USA",
+   "date": "2024-09-05",
+   "url": "https://pv-magazine-usa.com/2024/09/05/oxford-pv-starts-commercial-distribution-of-perovskite-solar-modules"
+  },
+  {
+   "title": "20% more powerful tandem solar panels enter commercial use for the first time in the US",
+   "publisher": "Oxford PV",
+   "date": "2024-09",
+   "url": "https://oxfordpv.com/news/20-more-powerful-tandem-solar-panels-enter-commercial-use-first-time-us"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first line is shipping; durability and cost at scale are still to be proven."
+}

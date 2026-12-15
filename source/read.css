@@ -7,9 +7,9 @@
 html[data-theme=paper]{--bg:#FBFAF7;--bg2:#F2F0EA;--tx:#16181D;--tx2:#4A4D55;--mu:#74777F;--ln:#E2DFD7;--ac:#D9461A;--hot:#FF4D1C;--lk:#16181D;--sel:#FFD9CB;
  --c-fieldnote:#8C6A3E;--t-fieldnote:#F6F0E6;--c-wnty:#D9531F;--t-wnty:#FDECE4;--c-counter:#2E5A87;--t-counter:#EDF2F8;--c-ailens:#12706E;--t-ailens:#E7F3F2;
  --c-stake:#6A4C7D;--t-stake:#F1ECF4;--c-gate:#16181D;--t-gate:#EFEFEC;--c-case:#5F6B2D;--t-case:#F1F2E8;--th:#FDECE4;--band:#F5F3EE}
-html[data-theme=night]{--bg:#121215;--bg2:#1A1A1E;--tx:#E8E7E2;--tx2:#B9B9BE;--mu:#8E8E94;--ln:#2C2C31;--ac:#FF6A40;--hot:#FF4D1C;--lk:#F2F2EE;--sel:#5A2A1A;
+html[data-theme=night]{--bg:#07090D;--bg2:#0E131B;--tx:#E6EBF2;--tx2:#BAC3D0;--mu:#8E98AA;--ln:#1F2733;--ac:#2EE9FF;--hot:#2EE9FF;--lk:#EEF2F7;--sel:#0F4C57;
  --c-fieldnote:#C49A62;--t-fieldnote:#1F1B16;--c-wnty:#FF6A40;--t-wnty:#2A1A14;--c-counter:#6E9BCB;--t-counter:#161D26;--c-ailens:#3FB3AE;--t-ailens:#122221;
- --c-stake:#B18BC8;--t-stake:#1E1824;--c-gate:#E8E7E2;--t-gate:#1D1D21;--c-case:#A7B565;--t-case:#1B1D14;--th:#2A1A14;--band:#18181C}
+ --c-stake:#B18BC8;--t-stake:#1E1824;--c-gate:#E8E7E2;--t-gate:#10151D;--c-case:#A7B565;--t-case:#1B1D14;--th:#2A1A14;--band:#0B0F15}
 body.reading .hd{position:relative}
 body.reading main{background:var(--bg);color:var(--tx)}
 body.reading ::selection{background:var(--sel)}

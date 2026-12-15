@@ -1,0 +1,94 @@
+{
+ "slug": "philips-cpap-recall",
+ "title": "Philips Respironics: a foam that broke down inside breathing machines",
+ "org": "Philips Respironics",
+ "tech": "CPAP, BiPAP and ventilator devices with polyurethane sound-damping foam",
+ "sector": "medtech",
+ "country": "United States and worldwide",
+ "years": "2021–2024",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "safety"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "policy",
+  "scientist"
+ ],
+ "topics": [
+  "safety",
+  "customers"
+ ],
+ "summary": "In 2021 Philips recalled millions of sleep apnoea machines and ventilators because a polyester-based polyurethane foam used to reduce noise could break down and release particles and chemicals into the air path. The recall, repairs and replacements ran for years. In 2024 a US court entered a consent decree that stopped Philips Respironics selling new sleep and respiratory devices in the US until it met strict conditions.",
+ "timeline": [
+  [
+   "June 2021",
+   "Philips recalls CPAP, BiPAP and ventilator devices over degrading sound-abatement foam."
+  ],
+  [
+   "2021–2023",
+   "Repair and replacement programme; FDA reviews foam test data and the remediation."
+  ],
+  [
+   "April 2024",
+   "A federal court enters a consent decree restricting Philips Respironics’ US sales of new devices."
+  ]
+ ],
+ "lessons": [
+  "Every material in a product needs to be qualified for the life and conditions of use, including the minor ones.",
+  "Ageing tests must reflect real use: heat, humidity and cleaning.",
+  "Field complaints are data; trend them early."
+ ],
+ "questions": [
+  "Which materials in our product were chosen for a secondary reason, and have they been tested for degradation?",
+  "Do our ageing tests match how customers actually use and clean the product?",
+  "Who reviews field complaints, and how quickly would a pattern reach the board?"
+ ],
+ "lesson": "Qualify every material for the product’s whole life, including the minor ones.",
+ "chapters": [
+  19,
+  20,
+  8
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "medical devices",
+  "CPAP",
+  "ventilator",
+  "recall",
+  "polyurethane foam",
+  "material degradation",
+  "FDA",
+  "consent decree",
+  "quality"
+ ],
+ "sources": [
+  {
+   "title": "Federal court enters consent decree against Philips Respironics following recall of certain sleep and respiratory devices",
+   "publisher": "US Food and Drug Administration",
+   "date": "2024",
+   "url": "https://www.fda.gov/news-events/press-announcements/federal-court-enters-consent-decree-against-philips-respironics-following-recall-certain-sleep"
+  },
+  {
+   "title": "Recalled Philips ventilators, BiPAP machines and CPAP machines",
+   "publisher": "US Food and Drug Administration",
+   "date": "",
+   "url": "https://www.fda.gov/medical-devices/respiratory-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines"
+  },
+  {
+   "title": "Explained: Philips Respironics consent decree",
+   "publisher": "Philips",
+   "date": "",
+   "url": "https://www.philips.com/a-w/about/patient-safety-and-quality/explained-philips-respironics-consent-decree.html"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The weakness was in material qualification for long-term use, found only after years in the field."
+}

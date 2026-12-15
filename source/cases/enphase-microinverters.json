@@ -1,0 +1,93 @@
+{
+ "slug": "enphase-microinverters",
+ "title": "Enphase: making microinverters reliable enough to sell by the million",
+ "org": "Enphase Energy",
+ "tech": "Microinverters that convert power at each solar panel",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2006–2019",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "partner"
+ ],
+ "roles": [
+  "engineer",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "From 1991, about half a dozen power electronics companies tried to sell microinverters, one per solar panel, without success. Enphase, founded in 2006 by two telecom engineers, used newly affordable programmable chips and shipped its first products in 2008, built by contract manufacturer Flextronics. It set reliability as a design goal from the start, with no fans or other easily broken parts. It shipped about 2 million units by late 2012 and its 20 millionth in 2019, after seven product generations and four generations of custom chips.",
+ "timeline": [
+  [
+   "1991 onward",
+   "Earlier microinverter attempts fail to gain traction."
+  ],
+  [
+   "2006",
+   "Enphase founded."
+  ],
+  [
+   "2008",
+   "First microinverters shipped, made by Flextronics."
+  ],
+  [
+   "2012",
+   "About 2 million units shipped."
+  ],
+  [
+   "2019",
+   "20 millionth microinverter shipped; seventh product generation."
+  ]
+ ],
+ "lessons": [
+  "Earlier failures in a category are data, not a verdict; ask what has changed.",
+  "In products that sit on roofs for decades, reliability is the product.",
+  "Contract manufacturing works when you own the design and the chips."
+ ],
+ "questions": [
+  "Why did earlier attempts at this fail, and what is different now?",
+  "What reliability do customers need, and how will we prove it?",
+  "Which parts of the product must we own, and which can we buy?"
+ ],
+ "lesson": "In products that sit on roofs for decades, reliability is the product.",
+ "chapters": [
+  4,
+  19,
+  22
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "solar",
+  "microinverters",
+  "power electronics",
+  "Enphase",
+  "ASIC",
+  "reliability",
+  "contract manufacturing",
+  "Flextronics"
+ ],
+ "sources": [
+  {
+   "title": "Enphase: the little engine that could",
+   "publisher": "American Solar Energy Society",
+   "date": "2012-11-10",
+   "url": "https://ases.org/enphase-the-little-engine-that-could/"
+  },
+  {
+   "title": "20 million microinverters and counting",
+   "publisher": "Enphase",
+   "date": "2019-08-01",
+   "url": "https://enphase.com/en-au/blog/20-million-microinverters-and-counting"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "At volume, reliability by design let a previously failed category scale."
+}

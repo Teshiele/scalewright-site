@@ -1,0 +1,112 @@
+{
+ "slug": "flamanville-3",
+ "title": "Flamanville 3: France’s first EPR, 12 years late",
+ "org": "EDF",
+ "tech": "EPR pressurised water reactor (1.6 GW)",
+ "sector": "nuclear",
+ "country": "France",
+ "years": "2007–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "quality",
+  "leadership"
+ ],
+ "roles": [
+  "board",
+  "policy",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "team",
+  "money"
+ ],
+ "summary": "EDF began building the Flamanville 3 EPR in Normandy in 2007, the first new French reactor in a generation. A long run of technical setbacks followed, including anomalies in the steel of the reactor vessel and faulty welds that had to be redone. The reactor was connected to the grid in December 2024, about 12 years later than first planned, with costs estimated at about €13.2 billion against an original €3.3 billion.",
+ "timeline": [
+  [
+   "2007",
+   "Construction begins."
+  ],
+  [
+   "2015",
+   "Anomalies found in the steel of the reactor vessel."
+  ],
+  [
+   "2019",
+   "Weld repairs push start-up back again."
+  ],
+  [
+   "December 2024",
+   "Connected to the grid, about 12 years late."
+  ]
+ ],
+ "lessons": [
+  "A long gap since the last build means the supply chain and skills must be rebuilt.",
+  "Quality failures in heavy components are found late and cost years.",
+  "Plan the first of a new design as a learning project, not a repeat."
+ ],
+ "questions": [
+  "When did our suppliers last make these components to this standard?",
+  "How will we find manufacturing defects early, not at final inspection?",
+  "Is our budget for the first unit or for a learned design?"
+ ],
+ "lesson": "After a long gap, the supply chain and skills must be rebuilt.",
+ "chapters": [
+  10,
+  19,
+  12
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "nuclear",
+  "EPR",
+  "Flamanville",
+  "EDF",
+  "France",
+  "cost overrun",
+  "delay",
+  "reactor vessel",
+  "welds",
+  "megaproject"
+ ],
+ "sources": [
+  {
+   "title": "Flamanville 3 reactor online in France after 12-year delay",
+   "publisher": "POWER Magazine",
+   "date": "2024-12-22",
+   "url": "https://www.powermag.com/flamanville-3-reactor-online-in-france-after-12-year-delay/"
+  },
+  {
+   "title": "Flamanville EPR vessel anomalies under scrutiny",
+   "publisher": "World Nuclear News",
+   "date": "2015",
+   "url": "https://world-nuclear-news.org/articles/flamanville-epr-vessel-anomalies-under-scrutiny"
+  },
+  {
+   "title": "Weld repairs to delay Flamanville EPR start-up",
+   "publisher": "World Nuclear News",
+   "date": "2019",
+   "url": "https://wnn.world-nuclear.org/articles/weld-repairs-to-delay-flamanville-epr-start-up"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Building the first unit of a new design after a long gap.",
+ "metrics": {
+  "cost_growth_pct": 300,
+  "delay_years": 12,
+  "public_money": "yes",
+  "approx": [
+   "cost_growth_pct",
+   "delay_years"
+  ],
+  "note": "Original estimate €3.3 billion; latest about €13.2 billion. EDF is state-owned."
+ }
+}

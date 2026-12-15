@@ -1,0 +1,101 @@
+{
+ "slug": "uk-ccs-competitions",
+ "title": "The UK’s two cancelled CCS competitions",
+ "org": "UK government (energy department)",
+ "tech": "Public funding competitions for the first UK carbon capture and storage plants",
+ "sector": "carbon",
+ "country": "United Kingdom",
+ "years": "2007–2015",
+ "stage": "pilot-decision",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "policy",
+  "financing",
+  "partner"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The UK ran two competitions to fund its first carbon capture and storage plants. The first was cancelled in 2011 after costing £68 million. The second was cancelled in 2015 after £100 million, when the Treasury withdrew £1 billion of capital support over worries about future costs to consumers. The National Audit Office found in 2017 that the budget had not been agreed with the Treasury before launch, and that one bidding consortium could not agree how to share the risks.",
+ "timeline": [
+  [
+   "2007",
+   "First competition launched."
+  ],
+  [
+   "2011",
+   "First competition cancelled after £68 million."
+  ],
+  [
+   "2015",
+   "Second competition cancelled after £100 million."
+  ],
+  [
+   "January 2017",
+   "National Audit Office: not value for money."
+  ]
+ ],
+ "lessons": [
+  "Agree the budget with whoever holds the money before launching a programme.",
+  "Risk sharing between government and consortia must be workable for both.",
+  "Each cancellation sets an industry back years and makes investors warier."
+ ],
+ "questions": [
+  "Is the public money behind our project committed by the people who actually hold it?",
+  "Which risks are we being asked to carry, and can we price them?",
+  "What happens to our partners if the programme is cancelled?"
+ ],
+ "lesson": "Agree the budget with whoever holds the money before launching a programme.",
+ "chapters": [
+  20,
+  15,
+  22
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "carbon capture",
+  "CCS",
+  "UK",
+  "National Audit Office",
+  "competition",
+  "Treasury",
+  "public funding",
+  "policy risk"
+ ],
+ "sources": [
+  {
+   "title": "Carbon capture and storage: the second competition for government support",
+   "publisher": "UK National Audit Office",
+   "date": "2017-01-20",
+   "url": "https://www.nao.org.uk/reports/carbon-capture-and-storage-the-second-competition-for-government-support/"
+  },
+  {
+   "title": "NAO: UK CCS competition ‘not value for money’",
+   "publisher": "The Chemical Engineer",
+   "date": "2017-01",
+   "url": "https://www.thechemicalengineer.com/news/nao-uk-ccs-competition-not-value-for-money/"
+  },
+  {
+   "title": "National Audit Office slams £100m cost of flawed CCS competition",
+   "publisher": "BusinessGreen",
+   "date": "2017-01",
+   "url": "https://www.businessgreen.com/news/3002924/national-audit-office-slams-gbp100m-cost-of-flawed-ccs-competition"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Both programmes were cancelled before any plant reached a build decision.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "£68 million spent on the first competition and £100 million on the second."
+ }
+}

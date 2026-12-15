@@ -1,0 +1,95 @@
+{
+ "slug": "rivian-ramp",
+ "title": "Rivian: a new car plant meets the supply chain crisis",
+ "org": "Rivian",
+ "tech": "Electric pickups, SUVs and delivery vans from a converted plant in Illinois",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2021–2022",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "feedstock"
+ ],
+ "roles": [
+  "investor",
+  "engineer",
+  "board"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Rivian started production at its plant in Normal, Illinois, in late 2021, building three new vehicle types at once. In March 2022 it cut its 2022 production target to 25,000 vehicles, citing parts shortages. Supply problems shut the factory for about 20 days during the year, and it ended 2022 with 24,337 vehicles built, just under the reduced goal, and hundreds more awaiting parts.",
+ "timeline": [
+  [
+   "September 2021",
+   "Production starts in Normal, Illinois."
+  ],
+  [
+   "March 2022",
+   "2022 target cut to 25,000 vehicles on supply chain problems."
+  ],
+  [
+   "Late 2022",
+   "Downtime from a key component shortage."
+  ],
+  [
+   "January 2023",
+   "Reports 24,337 vehicles built in 2022."
+  ]
+ ],
+ "lessons": [
+  "Launching several products at once multiplies the parts that can stop a line.",
+  "In a ramp-up, the scarcest part sets the output, not the line speed.",
+  "Cut targets early and credibly rather than miss them late."
+ ],
+ "questions": [
+  "How many unique parts must arrive for our first unit to ship?",
+  "Which single part would stop us, and how many sources does it have?",
+  "What target can we commit to that survives a supplier problem?"
+ ],
+ "lesson": "In a ramp-up, the scarcest part sets the output.",
+ "chapters": [
+  11,
+  12,
+  23
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "electric vehicles",
+  "EV",
+  "Rivian",
+  "production ramp",
+  "supply chain",
+  "Illinois",
+  "automotive",
+  "parts shortage"
+ ],
+ "sources": [
+  {
+   "title": "Rivian falls short of EV production goals amid supply chain stall",
+   "publisher": "Supply Chain Dive",
+   "date": "2023-01-10",
+   "url": "https://www.supplychaindive.com/news/rivian-falls-short-of-ev-production-goals-amid-supply-chain-stall/639959"
+  },
+  {
+   "title": "Supply chain woes lead Rivian to slash production target",
+   "publisher": "IndustryWeek",
+   "date": "2022-03",
+   "url": "https://industryweek.com/leadership/companies-executives/article/21235895/supply-chain-woes-lead-rivian-to-slash-production-target"
+  },
+  {
+   "title": "Rivian slides as quarterly results fall short of expectations",
+   "publisher": "Bloomberg",
+   "date": "2022-03-10",
+   "url": "https://www.bloomberg.com/news/articles/2022-03-10/rivian-slides-as-quarterly-results-fall-short-of-expectations"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first plant ramped three products into a parts shortage."
+}

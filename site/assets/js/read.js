@@ -12,10 +12,10 @@
   var prefs = load('fok-prefs', {});
   var aaBtn = d.querySelector('.rb-aa'), aa = d.getElementById('raa');
   function applyPrefs() {
-    root.dataset.theme = prefs.theme || 'paper';
+    root.dataset.theme = prefs.theme || 'night';
     root.style.setProperty('--fs', (prefs.fs || 19) + 'px');
     aa.querySelectorAll('[data-theme]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.theme === root.dataset.theme); });
-    var m = d.querySelector('meta[name=theme-color]'); if (m) m.content = root.dataset.theme === 'night' ? '#121215' : '#0D0D0F';
+    var m = d.querySelector('meta[name=theme-color]'); if (m) m.content = root.dataset.theme === 'night' ? '#07090D' : '#FBFAF7';
   }
   applyPrefs();
   aaBtn.addEventListener('click', function (e) { e.stopPropagation(); var o = aa.hidden; aa.hidden = !o; aaBtn.setAttribute('aria-expanded', o); });

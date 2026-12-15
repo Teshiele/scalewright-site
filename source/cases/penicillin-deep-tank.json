@@ -1,0 +1,101 @@
+{
+ "slug": "penicillin-deep-tank",
+ "title": "Penicillin: from mould on a dish to deep-tank fermentation",
+ "org": "Pfizer and a US government-led wartime programme",
+ "tech": "Submerged (deep-tank) fermentation of penicillin",
+ "sector": "pharma",
+ "country": "United States and United Kingdom",
+ "years": "1941–1945",
+ "stage": "plant-two",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "scale-physics"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "policy"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "Penicillin worked in Oxford trials in 1941, but it was made in bottles and bedpans in tiny amounts. A US government lab in Peoria found a higher-yielding mould strain and a better growth medium using corn steep liquor, and companies learned to grow it in large, stirred and aerated tanks rather than on surfaces. Pfizer converted a Brooklyn building and opened the first commercial deep-tank plant in 1944. By D-Day there was enough penicillin to treat Allied casualties.",
+ "timeline": [
+  [
+   "1928",
+   "Alexander Fleming observes penicillin’s effect on bacteria."
+  ],
+  [
+   "1940–1941",
+   "Florey and Chain’s Oxford team show it cures infections but can make only tiny amounts."
+  ],
+  [
+   "1941–1943",
+   "A US government lab improves strain and medium; companies share data under a coordinated programme and develop deep-tank fermentation."
+  ],
+  [
+   "1944",
+   "Pfizer opens a commercial deep-tank plant in Brooklyn; output rises sharply before D-Day."
+  ]
+ ],
+ "lessons": [
+  "Changing the production method (surface to submerged) mattered more than any single strain gain.",
+  "Shared data across companies, coordinated by a public programme, compressed years into months.",
+  "Feedstock choice (corn steep liquor) can unlock yield as much as biology."
+ ],
+ "questions": [
+  "Is our scale-up limited by the method, not the molecule?",
+  "Who could we share pre-competitive data with to move faster?",
+  "Have we tested cheap, abundant feedstocks for yield?"
+ ],
+ "lesson": "Changing the production method can matter more than improving the organism.",
+ "chapters": [
+  5,
+  22,
+  7
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "penicillin",
+  "antibiotics",
+  "fermentation",
+  "deep tank",
+  "submerged fermentation",
+  "Pfizer",
+  "Peoria",
+  "corn steep liquor",
+  "wartime",
+  "history"
+ ],
+ "sources": [
+  {
+   "title": "Penicillin production through deep-tank fermentation",
+   "publisher": "American Chemical Society",
+   "date": "",
+   "url": "https://acs.org/education/whatischemistry/landmarks/penicillin.html"
+  },
+  {
+   "title": "How World War II put penicillin into every pharmacy",
+   "publisher": "National Geographic",
+   "date": "2020-08",
+   "url": "https://www.nationalgeographic.com/magazine/article/how-world-war-ii-put-penicillin-into-every-pharmacy"
+  },
+  {
+   "title": "Old brew, new brew",
+   "publisher": "Science History Institute",
+   "date": "",
+   "url": "https://www.sciencehistory.org/distillations/magazine/old-brew-new-brew"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The decision to build commercial plants rested on a new production method proven fast through shared work.",
+ "metrics": {
+  "nameplate": "reached",
+  "public_money": "yes"
+ }
+}

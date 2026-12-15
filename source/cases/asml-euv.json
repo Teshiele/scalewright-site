@@ -1,0 +1,110 @@
+{
+ "slug": "asml-euv",
+ "title": "ASML EUV: decades of development, co-funded by the customers",
+ "org": "ASML with Intel, TSMC and Samsung",
+ "tech": "Extreme ultraviolet lithography machines for chipmaking",
+ "sector": "semis",
+ "country": "Netherlands",
+ "years": "1990s–2019",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "scale-physics",
+  "partner"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "money",
+  "ip"
+ ],
+ "summary": "Extreme ultraviolet lithography prints smaller chip features using light of 13.5 nm wavelength, which must be made by blasting tin droplets with lasers and steered with ultra-precise mirrors in a vacuum. ASML shipped early demonstration tools in 2006, but the light source stayed too weak for volume production for years. In 2012 its three largest customers, Intel, TSMC and Samsung, co-funded development and took equity stakes, and ASML bought its light-source supplier Cymer in 2013. EUV entered volume chip production in 2019 and ASML became the only supplier.",
+ "timeline": [
+  [
+   "1990s",
+   "EUV research programmes in the US, Europe and Japan."
+  ],
+  [
+   "2006",
+   "ASML ships its first EUV demonstration tools to research centres."
+  ],
+  [
+   "2012",
+   "Intel, TSMC and Samsung co-invest in ASML’s EUV development and buy equity stakes."
+  ],
+  [
+   "2013",
+   "ASML acquires light-source maker Cymer."
+  ],
+  [
+   "2019",
+   "EUV machines are used in volume chip production."
+  ]
+ ],
+ "lessons": [
+  "When customers need the technology badly enough, they can co-fund its development.",
+  "Own the bottleneck component; ASML bought its light-source supplier.",
+  "Some technologies take decades; the funding structure has to match the timeline."
+ ],
+ "questions": [
+  "Which customers need our technology enough to co-fund it?",
+  "Which supplier’s component limits our performance, and should we own it?",
+  "Does our funding structure match a realistic timeline, not a hopeful one?"
+ ],
+ "lesson": "Customers who need the technology badly enough can co-fund it.",
+ "chapters": [
+  22,
+  12,
+  14
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "EUV",
+  "lithography",
+  "ASML",
+  "semiconductors",
+  "chipmaking",
+  "light source",
+  "Cymer",
+  "co-investment",
+  "Intel",
+  "TSMC",
+  "Samsung"
+ ],
+ "sources": [
+  {
+   "title": "Making EUV: from lab to fab",
+   "publisher": "ASML",
+   "date": "2022",
+   "url": "https://www.asml.com/en/news/stories/2022/making-euv-lab-to-fab"
+  },
+  {
+   "title": "Our history",
+   "publisher": "ASML",
+   "date": "",
+   "url": "https://www.asml.com/en/company/about-asml/history"
+  },
+  {
+   "title": "Annual report 2019: highlights",
+   "publisher": "ASML",
+   "date": "2020",
+   "url": "https://www.asml.com/en/investors/annual-report/2019/highlights"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The move to production machines was made possible by customers co-funding development and the purchase of the bottleneck supplier.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

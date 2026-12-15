@@ -1,0 +1,87 @@
+{
+ "slug": "texas-city",
+ "title": "Texas City: the instrument that showed the level falling",
+ "org": "BP",
+ "tech": "Refinery isomerisation unit",
+ "sector": "chemicals",
+ "country": "United States",
+ "years": "2005–2007",
+ "stage": "plant-two",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "safety",
+  "ramp-up",
+  "leadership"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "safety",
+  "ai-data"
+ ],
+ "summary": "On 23 March 2005 a distillation tower was overfilled during start-up at the Texas City refinery. A level transmitter showed the level falling while it rose to about 158 feet, and a high-level alarm failed. The release exploded, killing 15 workers and injuring 180. The Chemical Safety Board found organisational and safety failures at every level of the company.",
+ "timeline": [
+  [
+   "23 March 2005",
+   "The raffinate splitter tower is overfilled during start-up; liquid overflows a blowdown stack and ignites."
+  ],
+  [
+   "March 2007",
+   "The CSB final report finds deficiencies in instruments, procedures, staffing and corporate safety oversight."
+  ]
+ ],
+ "lessons": [
+  "Your data is only as good as your instruments; calibrate and test the ones that protect you.",
+  "Start-up is the most dangerous time, and the time instruments and procedures get least attention.",
+  "Workarounds that operators have learned to live with are warnings, not normal operation."
+ ],
+ "questions": [
+  "Which of our safety-critical instruments have not been tested since commissioning?",
+  "Are our start-up procedures written, current and actually followed?",
+  "What alarms do our operators routinely ignore, and why?"
+ ],
+ "lesson": "Start-up is the most dangerous time, and instruments get least attention.",
+ "chapters": [
+  13,
+  8,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "refinery",
+  "start-up",
+  "distillation",
+  "level transmitter",
+  "alarm",
+  "explosion",
+  "process safety",
+  "instrumentation",
+  "data"
+ ],
+ "sources": [
+  {
+   "title": "Investigation report: refinery explosion and fire, BP Texas City",
+   "publisher": "US Chemical Safety Board",
+   "date": "2007-03",
+   "url": "https://www.csb.gov/assets/1/20/CSBFinalReportBP.pdf"
+  },
+  {
+   "title": "BP America (Texas City) refinery explosion",
+   "publisher": "US Chemical Safety Board",
+   "date": "2007",
+   "url": "https://csb.gov/bp-america-texas-city-refinery-explosion/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "A unit returning to operation was started up with faulty instruments and procedures that had drifted from practice.",
+ "metrics": {
+  "fatalities": 15
+ }
+}

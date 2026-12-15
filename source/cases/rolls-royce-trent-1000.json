@@ -1,0 +1,95 @@
+{
+ "slug": "rolls-royce-trent-1000",
+ "title": "Trent 1000: blade durability grounds Dreamliners",
+ "org": "Rolls-Royce",
+ "tech": "Turbofan engine for the Boeing 787",
+ "sector": "mobility",
+ "country": "United Kingdom",
+ "years": "2016–2021",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "scale-physics"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "customers",
+  "safety"
+ ],
+ "summary": "The Trent 1000 is one of two engine choices for the Boeing 787. In service, compressor and turbine blades wore out much faster than designed, forcing frequent inspections and grounding many 787s from 2016 onwards. In November 2019 Rolls-Royce raised its estimate of the cost to fix the problems to £2.4 billion for 2017–2023 and said a durable turbine blade for the TEN variant was unlikely before 2021. The engine stayed in service, with shorter maintenance intervals.",
+ "timeline": [
+  [
+   "2016",
+   "Durability problems in service; inspections and groundings begin."
+  ],
+  [
+   "2018",
+   "More problems found; many 787s on the ground."
+  ],
+  [
+   "November 2019",
+   "Cost estimate rises to £2.4 billion; final blade fix pushed to 2021."
+  ]
+ ],
+ "lessons": [
+  "Durability shows up only after thousands of hours in real service; plan for it.",
+  "Each new variant can carry a new problem even in a proven family.",
+  "In-service fixes cost far more than finding problems in testing."
+ ],
+ "questions": [
+  "What in our product wears out, and how long have we really tested it?",
+  "Which changes in this version are untested in the field?",
+  "What will an in-service fix cost compared with more testing now?"
+ ],
+ "lesson": "Durability shows up only after thousands of hours in real service.",
+ "chapters": [
+  19,
+  6,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "aerospace",
+  "jet engine",
+  "Rolls-Royce",
+  "Trent 1000",
+  "Boeing 787",
+  "durability",
+  "turbine blades",
+  "in-service failure"
+ ],
+ "sources": [
+  {
+   "title": "Rolls-Royce takes another £1 billion hit to fix problem engine",
+   "publisher": "CNBC",
+   "date": "2019-11-07",
+   "url": "https://www.cnbc.com/2019/11/07/rolls-royce-takes-another-1-billion-hit-to-fix-problem-engine.html"
+  },
+  {
+   "title": "Trent 1000 durability: an illustrated guide",
+   "publisher": "Rolls-Royce",
+   "date": "",
+   "url": "https://www.rolls-royce.com/trent-1000-durability.aspx"
+  },
+  {
+   "title": "Trent 1000 fix ranks top priority for Rolls-Royce",
+   "publisher": "AIN",
+   "date": "2019-05-31",
+   "url": "https://ainonline.com/aviation-news/air-transport/2019-05-31/trent-1000-fix-ranks-top-priority-rolls-royce"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "In service at scale, parts wore out faster than designed.",
+ "metrics": {
+  "note": "Estimated cost of fixes £2.4 billion for 2017–2023 (November 2019)."
+ }
+}

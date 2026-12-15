@@ -1,0 +1,105 @@
+{
+ "slug": "hybrit",
+ "title": "HYBRIT: hydrogen-made steel from pilot to first delivery",
+ "org": "SSAB, LKAB and Vattenfall",
+ "tech": "Hydrogen direct reduction of iron ore for fossil-free steel",
+ "sector": "heavy-industry",
+ "country": "Sweden",
+ "years": "2016–2021",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "what-went-right",
+  "partner"
+ ],
+ "roles": [
+  "cto-founder",
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "A steelmaker, an iron ore miner and a power company formed HYBRIT to replace coal with hydrogen in ironmaking. They built a pilot plant in Luleå, produced hydrogen-reduced sponge iron in 2021 and delivered the first steel made this way to Volvo in August 2021. The pilot showed the chemistry works at meaningful scale; whether it pays at full industrial scale is still being tested.",
+ "timeline": [
+  [
+   "2016",
+   "SSAB, LKAB and Vattenfall set up HYBRIT as a joint venture."
+  ],
+  [
+   "2020",
+   "The pilot plant for hydrogen direct reduction starts in Luleå."
+  ],
+  [
+   "June 2021",
+   "First hydrogen-reduced sponge iron from the pilot."
+  ],
+  [
+   "August 2021",
+   "First fossil-free steel delivered to Volvo."
+  ]
+ ],
+ "lessons": [
+  "Put every link of the value chain in the room: ore, power and steel.",
+  "A first named customer turns a pilot into a story buyers believe.",
+  "Pilot results prove chemistry; they do not yet prove the cost of the full plant."
+ ],
+ "questions": [
+  "Which partners do we need from upstream and downstream to make the pilot meaningful?",
+  "Who is our first named customer, and what will they take?",
+  "What does the pilot still not tell us about cost at full scale?"
+ ],
+ "lesson": "Put every link of the value chain in the room.",
+ "chapters": [
+  7,
+  22,
+  18
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "green steel",
+  "hydrogen",
+  "direct reduction",
+  "DRI",
+  "sponge iron",
+  "HYBRIT",
+  "SSAB",
+  "LKAB",
+  "Vattenfall",
+  "Sweden",
+  "decarbonisation"
+ ],
+ "sources": [
+  {
+   "title": "The world’s first fossil-free steel ready for delivery",
+   "publisher": "SSAB",
+   "date": "2021-08",
+   "url": "https://www.ssab.com/en-gb/news/2021/08/the-worlds-first-fossilfree-steel-ready-for-delivery"
+  },
+  {
+   "title": "HYBRIT: the world’s first fossil-free steel ready for delivery",
+   "publisher": "Vattenfall",
+   "date": "2021",
+   "url": "https://group.vattenfall.com/press-and-media/pressreleases/2021/hybrit-the-worlds-first-fossil-free-steel-ready-for-delivery/"
+  },
+  {
+   "title": "First fossil-free steel delivered to Volvo cars in Sweden",
+   "publisher": "CleanTechnica",
+   "date": "2021-08-19",
+   "url": "https://cleantechnica.com/2021/08/19/first-fossil-free-steel-delivered-to-volvo-cars-in-sweden/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The pilot cleared its technical bar; the next gate is the first commercial plant and its cost.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built"
+ }
+}

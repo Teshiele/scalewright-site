@@ -1,0 +1,89 @@
+{
+ "slug": "takata",
+ "title": "Takata: an airbag inflator that aged badly in the field",
+ "org": "Takata",
+ "tech": "Ammonium nitrate airbag inflators",
+ "sector": "mobility",
+ "country": "Japan and United States",
+ "years": "2000s–2017",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "quality",
+  "safety"
+ ],
+ "roles": [
+  "engineer",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "customers",
+  "safety"
+ ],
+ "summary": "Airbag inflators that could rupture after long exposure to heat and humidity led to the largest vehicle recall in US history. In May 2016 US regulators expanded the recall by an estimated 35 to 40 million inflators, on top of 28.8 million already recalled.",
+ "timeline": [
+  [
+   "2000s",
+   "Inflators using ammonium nitrate propellant are fitted to tens of millions of vehicles."
+  ],
+  [
+   "2015",
+   "US regulators order a national recall after ruptures cause deaths and injuries."
+  ],
+  [
+   "May 2016",
+   "The recall is expanded by 35 to 40 million inflators, to be phased in through 2019."
+  ]
+ ],
+ "lessons": [
+  "Qualification has to test how the product ages in the field, not just how it performs on day one.",
+  "A failure mode that needs years of heat and humidity will not show up in standard tests.",
+  "At scale, a rare defect becomes a certainty somewhere."
+ ],
+ "questions": [
+  "Which of our product’s failure modes depend on time, temperature or humidity in use?",
+  "Do our qualification tests cover the worst climate and the longest life our customers will see?",
+  "How quickly would we know if units in the field started failing?"
+ ],
+ "lesson": "Qualification has to test how the product ages in the field.",
+ "chapters": [
+  19,
+  20,
+  11
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "airbag",
+  "inflator",
+  "propellant",
+  "ammonium nitrate",
+  "recall",
+  "automotive",
+  "qualification",
+  "ageing",
+  "reliability"
+ ],
+ "sources": [
+  {
+   "title": "US Department of Transportation expands and accelerates Takata air bag inflator recall",
+   "publisher": "US Department of Transportation",
+   "date": "2016-05-04",
+   "url": "https://www.transportation.gov/briefing-room/us-department-transportation-expands-and-accelerates-takata-air-bag-inflator-recall"
+  },
+  {
+   "title": "Takata recall expansion: what consumers need to know",
+   "publisher": "NHTSA",
+   "date": "2016-05-04",
+   "url": "https://www.nhtsa.gov/takata-recall-expansion-what-consumers-need-know"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The product was qualified and in mass production; the failure mode only appeared after years in hot, humid climates."
+}
