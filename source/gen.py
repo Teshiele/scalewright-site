@@ -25,7 +25,7 @@ UPDATED='2026-12-15'   # bump when content changes; used for the visible "Update
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 NAV=[('/path/','Find your path'),('/library/','Library'),('/read/','Read online'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(3,('/cases/','Cases'))
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
@@ -85,7 +85,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=6">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="stylesheet" href="/assets/css/site.css?v=7">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -99,8 +99,8 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">Author of the field guides to scaling deep tech, from the lab bench to the second plant, for the investors, boards, CTOs, engineers and scientists who take it there. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/library/">The library</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
+<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, from the lab bench to the second plant, for everyone who takes it there. Founded and written by Teshiele Devprasad. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/reference/">About this reference</a></li><li><a href="/library/">The core texts</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
@@ -356,7 +356,7 @@ TOOLS=[
 def toolcard(n,title,when,dls,reads):
     d=''.join(f'<a class="btn{"" if i==0 else " ghost"}" href="{u}"{"" if u.startswith("/scorecard") else " download"}>{l}</a>' for i,(l,u) in enumerate(dls))
     r=' &middot; '.join(f'<a href="{u}">{l}</a>' for l,u in reads)
-    return f'<div class="card tool"><span class="n">{n}</span><h3>{title}</h3><p class="mute">{when}</p><div class="ctas">{d}</div><p class="small mute mb0">In the book: {r}</p></div>'
+    return f'<div class="card tool" id="tool-{n}"><span class="n">{n}</span><h3>{title}</h3><p class="mute">{when}</p><div class="ctas">{d}</div><p class="small mute mb0">In the book: {r}</p></div>'
 page('/tools/','Free tools for deep tech scale-up',
  'Free, downloadable tools from First of a Kind: the Five Gates scorecard, a TEA spreadsheet, gate checklists, a diligence list, a decision paper with kill criteria and an AI tool map.',
 f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">

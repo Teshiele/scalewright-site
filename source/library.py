@@ -209,9 +209,8 @@ def build(g):
 <p class="mute">No consulting. The books are free to read here, with their tools, because the problems in them are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{g.optin()}</div></div></section>'''
-    page('/',f'{g.AUTHOR} | The deep tech scale-up library: field guides from lab to plant',
-         'Field guides on scaling deep tech from the lab bench to the second plant, by Teshiele Devprasad, Chemical Engineer (MIChemE). Find your path by role and stage, read First of a Kind free, use Tesh&rsquo;s Five Gates.'.replace('&rsquo;',"'"),
-         home,tail=PICK_JS,bodycls='lib')
+    import reference as _ref
+    REF_URLS=_ref.build(g,dict(BOOKS=BOOKS,BY=BY,ast=ast,picker=picker,shelf=shelf,PICK_JS=PICK_JS,GATE_NAMES=GATE_NAMES,GATE_Q=GATE_Q,STAGES=STAGES,HAS_CASES=HAS_CASES,ch_url=ch_url))
 
     # ---------- the library page ----------
     page('/library/','The library: field guides to scaling deep tech, from lab to plant',
@@ -248,7 +247,7 @@ def build(g):
 <div class="bp-parts">{parts}</div></div></section>
 <section class="alt tight"><div class="wrap">{shelf()}</div></section>'''
         page(b['url'],f'{b["title"]}: {b["sub"]}',f'{b["title"]}: {html.unescape(b["promise"])} A field guide by Teshiele Devprasad.',body,cur='/library/',ld=ld)
-    return ['/path/','/library/']+[b['url'] for b in BOOKS if b['key']!='foak']+[f'/path/{r[0]}/{s[0]}/' for r in ROLES for s in STAGES]
+    return REF_URLS+['/path/','/library/']+[b['url'] for b in BOOKS if b['key']!='foak']+[f'/path/{r[0]}/{s[0]}/' for r in ROLES for s in STAGES]
 
 PICK_JS='''<script>(function(){var s={role:'',stage:'',topic:''},go=document.getElementById('pk-go');if(!go)return;
 document.querySelectorAll('.pk .chip').forEach(function(c){c.addEventListener('click',function(){var k=c.dataset.k,v=c.dataset.v;
