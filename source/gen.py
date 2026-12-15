@@ -28,7 +28,7 @@ AUTHOR='Teshiele Devprasad'
 UPDATED='2026-12-15'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/path/','Find your path'),('/library/','Library'),('/read/','Read online'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
+NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Free tools'),('/about/','About')]
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
@@ -84,6 +84,13 @@ def ftw(t,cls=''):
         n+=1
     return f'<span class="ftw{(" "+cls) if cls else ""}" aria-hidden="true">'+''.join(out)+'</span>'
 
+def nextstep(path):
+    """One clear next step at the end of most pages, so every page leads somewhere."""
+    if path in ('/','/cases/match/','/404.html') or path.startswith('/read/'): return ''
+    return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Describe your project.<br><em>See who&rsquo;s been here before.</em></h2></div>'
+            '<div><p class="mute">Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.</p>'
+            '<div class="ctas"><a class="btn" href="/cases/match/">Find cases like mine</a><a class="btn ghost" href="/scorecard/">Score your project</a></div></div></div></section>\n')
+
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
@@ -104,7 +111,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=19">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=20">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -115,14 +122,15 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div></header>
 <main id="main">
 {body}
-</main>
+{nextstep(path)}</main>
 <footer class="ft"><div class="wrap">
 <div class="g">
 <div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/reference/">About this reference</a></li><li><a href="/library/">The core texts</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
+<div><h4>Start</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
+<div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}
 </body>

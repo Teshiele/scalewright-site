@@ -761,3 +761,25 @@ html.mo .ftw.pre{visibility:hidden}
 /* fourth book in the series diagram: the short version, mint */
 .b4 .sr-bar{border:1px solid var(--line);border-left:8px solid #2EE6A6}.b4 .sr-sub{color:#2EE6A6}
 .sr-dims thead th.c4{border-bottom-color:#2EE6A6}
+/* home: try-it box under the promise */
+.h5m{margin:26px 0 0;max-width:560px}
+.h5m label{display:block;font:500 12px Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:#2EE9FF;margin:0 0 10px}
+.h5m-r{display:flex;gap:10px}
+.h5m input{flex:1;min-width:0;min-height:50px;border-radius:12px;border:1px solid rgba(46,233,255,.45);background:#0B1118;color:#EEF2F7;padding:0 16px;font-size:16px}
+.h5m input:focus{outline:none;border-color:#2EE9FF;box-shadow:0 0 0 3px rgba(46,233,255,.2)}
+.h5m .btn{min-width:0!important;white-space:nowrap}
+.h5m p{margin-top:10px}
+@media (max-width:640px){.h5m-r{flex-direction:column}.h5m .btn{width:100%}}
+/* home: how it works */
+.hiw-s{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.hiw-s li{border:1px solid #1F2733;border-radius:16px;padding:26px;background:#0B0F15}
+.hiw-n{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#2EE9FF 40%,#0A8FA3 100%);box-shadow:0 0 14px rgba(46,233,255,.6);color:#04141A;font:700 17px Geist,sans-serif}
+.hiw-s h3{margin:16px 0 8px;font-size:21px}
+.hiw-s p{color:#BAC3D0;margin:0 0 14px}
+@media (max-width:900px){.hiw-s{grid-template-columns:1fr}}
+/* next-step band at the end of most pages */
+.nx{border-top:1px solid #1A212C;background:radial-gradient(700px 260px at 85% 0,rgba(46,233,255,.10),transparent),#090C11;padding:64px 0}
+.nx-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nx h2{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.1}
+@media (max-width:900px){.nx-in{grid-template-columns:1fr;gap:18px}}
+.ft .g{grid-template-columns:1.6fr 1fr 1fr .7fr}@media (max-width:760px){.ft .g{grid-template-columns:1fr 1fr}}

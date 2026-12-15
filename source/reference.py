@@ -220,19 +220,25 @@ def build(g, L):
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
 <p class="lede h5-l">A free guide to taking new technology from the lab to its first full-scale plant, built on real projects that worked and ones that didn&rsquo;t.</p>
 </div>
-<div class="h5b">{f"""<p class="h5-p"><span><b>{S['n']}</b> real projects</span><span>Every source linked</span><span>Free, no sign-up</span></p>""" if HAS else ''}
+<div class="h5b">{f"""<form class="h5m" action="/cases/match/" method="get" onsubmit="try{{sessionStorage.setItem('ft-mq',document.getElementById('h5q').value)}}catch(e){{}}">
+<label for="h5q">Try it now: what are you scaling, and where is it?</label>
+<div class="h5m-r"><input id="h5q" maxlength="300" autocomplete="off" placeholder="e.g. a new battery material, moving from lab to pilot"><button class="btn" type="submit">See who&rsquo;s been here</button></div>
+<p class="small mute mb0">Matches your project to {S['n']} real cases, with their sources. Free, no sign-up, nothing stored.</p></form>""" if HAS else ''}
 <p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
 <div class="h5r"><p class="kick">What it does for you</p><ul class="h5s">{seats}</ul></div>
 </div></section>
+<section class="hiw tight"><div class="wrap"><p class="kick">How it works</p><h2 class="big mb0">Three steps.<br><em>About ten minutes.</em></h2>
+<ol class="hiw-s">
+<li><span class="hiw-n">1</span><h3>Say where you stand</h3><p>Pick your seat, or describe your project in a sentence. Investor, board, founder, engineer, scientist or public funder.</p><a href="/path/">Find your path &rarr;</a></li>
+<li><span class="hiw-n">2</span><h3>See what happened to projects like yours</h3><p>{S['n'] if HAS else 'Real'} real scale-ups, coded the same way from {S['src'] if HAS else 'public'} public sources: what worked, what broke, and at which decision.</p><a href="/cases/match/">Find cases like mine &rarr;</a></li>
+<li><span class="hiw-n">3</span><h3>Check your next decision</h3><p>Score your project against Tesh&rsquo;s Five Gates, then read the chapters that close the gaps. All four books are free to read here.</p><a href="/scorecard/">Score your project &rarr;</a></li>
+</ol></div></section>
 {numbers()}
-<section class="tight"><div class="wrap">{picker()}</div></section>
 <section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The method &middot; Tesh&rsquo;s Five Gates</p><h2 class="big mb0">Five decisions.<br><em>One map.</em></h2></div><p class="lede w">Every scale-up passes the same five decisions, whatever the technology. The cases are coded against them, the books are organised around them, and the scorecard tells you which one you&rsquo;re really at.</p></div>{gate_map()}
 <div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/five-gates/">Tesh&rsquo;s Five Gates in full</a></div></div></section>
 {f"""<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">From the case library</p><h2 class="big mb0">Learn from<br><em>other people&rsquo;s</em> plants.</h2></div><div><p class="lede w">Successes and failures, side by side, each with the lesson it teaches and the sources behind it. Or describe your project and find the cases closest to it.</p><div class="ctas"><a class="btn" href="/cases/">All {S['n']} cases</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div><div class="cgrid hc">{feat}</div></div></section>""" if HAS else ''}
 <section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The core texts</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up and stands on its own, and the fourth gives the whole road in short. All four are free to read here in full. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
 <section class="tight"><div class="wrap"><p class="kick">Start with a question</p><h2 class="big mb0">What&rsquo;s keeping<br>you <em>up?</em></h2><div class="tqs">{qs}</div></div></section>
-<section class="alt tight"><div class="wrap g2" style="align-items:start"><div><p class="kick">About this reference</p><h2 class="big mb0">Cited. Dated.<br><em>Checked.</em></h2></div>
-<div><ul class="std"><li><b>Public sources only.</b> Every case and number links to where it came from. Nothing confidential, no employer&rsquo;s projects.</li><li><b>One coding scheme.</b> Each case is coded by stage, gate, outcome and failure type, the same way every time.</li><li><b>Composites are labelled.</b> The books&rsquo; field notes are clearly marked as composites, not disguised true stories.</li><li><b>No consulting, nothing to sell you</b> beyond the books themselves.</li></ul><p><a class="btn ghost" href="/reference/">Scope, method and standards</a></p></div></div></section>
 <section class="dark tight"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
 <div><p class="lede w">The reference, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>

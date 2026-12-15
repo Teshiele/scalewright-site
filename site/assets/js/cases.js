@@ -44,6 +44,9 @@
   var M = $('#mform');
   if (!M) return;
   var ta = $('#mq'), count = $('#mcount'), res = $('#mres'), out = $('#mout'), aiout = $('#aiout'), DATA = null, last = null;
+  // text typed into the home page box arrives via sessionStorage (never in the URL), then runs the instant match
+  var fromHome = null; try { fromHome = sessionStorage.getItem('ft-mq'); sessionStorage.removeItem('ft-mq'); } catch (e) {}
+  if (ta && fromHome) { ta.value = fromHome; setTimeout(function () { var f = $('#mform'); if (f) { if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable: true })); } }, 60); }
   ta.addEventListener('input', function () { count.textContent = ta.value.length.toLocaleString() + ' / 1,500'; });
   var STOP = 'a an and are as at be been but by can could do does for from has have how i if in into is it its my no not of on or our so than that the their them then there these they this to too up us was we were what when where which while who will with would you your about after also any been before being both each just more most much need other over some such very want make made using use used new based able per via'.split(' ');
   var STOPS = {}; STOP.forEach(function (w) { STOPS[w] = 1; });
