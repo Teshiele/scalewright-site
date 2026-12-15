@@ -167,6 +167,29 @@
     if (!items.length) return '';
     return '<div class="card mbench"><h2 class="side-h">Projects like yours, by the numbers</h2><ul>' + items.join('') + '</ul><p class="small mute mb0">Library figures come from the coded fields of every case. The cases are chosen to teach, so treat them as patterns, not odds; the outside evidence gives the wider picture. <a href="/cases/method/#sources">Data sources and method</a>.</p></div>';
   }
+  // Chapters from the other books that fit the stage and the topics of the closest cases.
+  var PREF = { lab: 'lab', 'pilot-decision': 'pilot', pilot: 'pilot', 'first-plant': 'digest', 'plant-two': 'digest' };
+  var CUES = [[/\b(skip|without a pilot|no pilot|straight to|bypass)\w*/i, 'pilot'], [/\b(lab|bench|gram|beaker|flask|university|spin.?out|phd)\w*/i, 'lab'],
+    [/\b(board|executive|ceo|director)s?\b/i, 'digest']];
+  var STOP = { the: 1, and: 1, for: 1, our: 1, with: 1, that: 1, this: 1, are: 1, have: 1, want: 1, will: 1, from: 1, into: 1, not: 1, what: 1, your: 1 };
+  function words(t) { return (t.toLowerCase().match(/[a-z]{4,}/g) || []).filter(function (w) { return !STOP[w]; }); }
+  function moreChapters(stage, top, text) {
+    var topics = tally([].concat.apply([], top.slice(0, 5).map(function (x) { return x.c.topics || []; })));
+    var cue = {}; CUES.forEach(function (c) { if (c[0].test(text)) cue[c[1]] = 1; });
+    var tw = words(text);
+    return (DATA.labels.chapters || []).filter(function (c) { return c.bookkey !== 'foak' && (c.stages.indexOf(stage) > -1 || cue[c.bookkey]); })
+      .map(function (c) {
+        var cw = words(c.title + ' ' + c.line), hit = tw.filter(function (w) { return cw.some(function (x) { return x.slice(0, 5) === w.slice(0, 5); }); }).length;
+        var sc = (cue[c.bookkey] ? 5 : 0) + (c.bookkey === PREF[stage] ? 3 : 0) + (c.stages.indexOf(stage) > -1 ? 1 : 0) +
+          c.topics.filter(function (t) { return topics.indexOf(t) > -1; }).length * 2 + hit * 2 + (c.stages.length < 3 ? 1 : 0);
+        return { c: c, s: sc };
+      })
+      .sort(function (a, b) { return b.s - a.s || a.c.n - b.c.n; }).slice(0, 2).map(function (x) { return x.c; });
+  }
+  function chapterById(id) {
+    if (typeof id === 'number' || /^\d+$/.test(id)) id = 'foak-' + id;
+    return (DATA.labels.chapters || []).filter(function (c) { return c.id === id; })[0];
+  }
   function courseCard(c, why) {
     return '<div class="card mcourse"><p class="kick">Go deeper</p><h3><a href="' + esc(c.url) + '">' + esc(c.name) + '</a></h3><p>' + esc(why || c.blurb) + '</p><a class="btn sm" href="' + esc(c.url) + '">See the course</a></div>';
   }
@@ -180,7 +203,8 @@
     var top = r.top.filter(function (x) { return x.s >= r.best * 0.35; });
     var gates = (r.stage ? STAGE_GATES[r.stage] : []).concat(tally(top.slice(0, 3).map(function (x) { return x.c.gate; })));
     gates = gates.filter(function (g, i) { return gates.indexOf(g) === i; }).slice(0, 3);
-    var chs = tally([].concat.apply([], top.map(function (x) { return x.c.chapters; }))).slice(0, 4);
+    var chs = tally([].concat.apply([], top.map(function (x) { return x.c.chapters; }))).slice(0, 3);
+    var more = moreChapters(r.stage || top[0].c.stage, top, text);
     var tools = tally([].concat.apply([], top.map(function (x) { return x.c.tools; }))).slice(0, 3);
     var qs = top.slice(0, 3).map(function (x) { return x.c.questions[0]; });
     var h = '<p class="kick">Instant match' + (r.stage ? ' &middot; Your stage: ' + esc(L.stage[r.stage]) : '') + '</p><h2 class="mres-h">The closest cases</h2>' +
@@ -188,7 +212,8 @@
       top.map(function (x) { return ccard(x.c, why(x)); }).join('') + '</div><aside class="mside">' +
       '<div class="card"><h2 class="side-h">Gates most at risk</h2><ul>' + gates.map(function (g) { return '<li class="gr"><b>' + g + '</b><span><a href="/cases/gate/' + g.toLowerCase() + '/">' + esc(L.gate[g]) + '</a></span></li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h2 class="side-h">Ask of your project</h2><ul>' + qs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="card"><h2 class="side-h">Read first</h2><ul>' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Ch ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') + '</ul>' +
+      '<div class="card"><h2 class="side-h">Read first</h2><ul>' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">First of a Kind, ch ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') +
+      more.map(function (c) { return '<li><a href="' + c.url + '">' + esc(c.book) + ', ch ' + c.n + '. ' + esc(c.title) + '</a></li>'; }).join('') + '</ul>' +
       (tools.length ? '<h2 class="side-h" style="margin-top:18px">Tools</h2><ul>' + tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>' : '') + '</div></aside></div>';
     h += benchBox(r.stage || top[0].c.stage, top[0].c.sector);
     var st = r.stage || top[0].c.stage, co = (DATA.courses || []).filter(function (c) { return !c.stages.length || c.stages.indexOf(st) > -1; })[0];
@@ -244,8 +269,8 @@
         (g.questions && g.questions.length ? '<ul class="ticks">' + g.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '');
     }).join('');
     if (j.lessons && j.lessons.length) h += '<h3>Key lessons</h3><ol class="lessons">' + j.lessons.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ol>';
-    var chs = (j.chapters || []).filter(function (n) { return L.chapter[n]; }), tools = (j.tools || []).filter(function (t) { return L.tool[t]; });
-    if (chs.length || tools.length) h += '<h3>Read and use</h3><ul class="ticks">' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Chapter ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') +
+    var chs = (j.chapters || []).map(chapterById).filter(Boolean), tools = (j.tools || []).filter(function (t) { return L.tool[t]; });
+    if (chs.length || tools.length) h += '<h3>Read and use</h3><ul class="ticks">' + chs.map(function (c) { return '<li><a href="' + c.url + '">' + esc(c.book) + ', chapter ' + c.n + '. ' + esc(c.title) + '</a></li>'; }).join('') +
       tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>';
     var co = j.course && (DATA.courses || []).filter(function (c) { return c.key === j.course.key; })[0];
     if (co) h += courseCard(co, j.course.why);
