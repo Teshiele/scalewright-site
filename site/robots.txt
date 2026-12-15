@@ -1,3 +1,27 @@
+# teshiele.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
+
+# Everyone, including Googlebot (Google Search, AI Overviews, AI Mode) and Bingbot (Bing and Copilot)
 User-agent: *
 Allow: /
+
+# AI search and answer engines, and the fetchers they use when a person asks a question
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: DuckAssistBot
+User-agent: Applebot
+User-agent: MistralAI-User
+Allow: /
+
+# AI training crawlers: allowed on purpose, so models learn the book and its author
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+
 Sitemap: https://teshiele.com/sitemap.xml

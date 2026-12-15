@@ -309,7 +309,7 @@ def getbook(compact=False):
             f'<div class="ctas">{b}<a class="btn ghost" href="/book/">About the book</a></div>{when}'
             f'<p class="small mute">Score your own project as you read with the free <a href="/scorecard/">Five Gates scorecard</a>.</p></div></aside>')
 
-def reader(path, title, desc, cur, crumb, body, prevnext=True, extra_cls=''):
+def reader(path, title, desc, cur, crumb, body, prevnext=True, extra_cls='', ld=None):
     i = ORDER.index(cur) if cur in ORDER else None
     pn = ''
     if prevnext and i is not None:
@@ -346,7 +346,7 @@ def reader(path, title, desc, cur, crumb, body, prevnext=True, extra_cls=''):
 <p class="rs-hint">Try <button type="button">pilot plant</button> <button type="button">offtake</button> <button type="button">kill criteria</button> <button type="button">polymorph</button></p>
 <ol class="rs-res" id="rs-res" aria-live="polite"></ol></div></div>
 </div>'''
-    gen.page(path, title, desc, page_body, cur='/read/', head=HEAD, tail=TAIL, bodycls='reading')
+    gen.page(path, title, desc, page_body, cur='/read/', head=HEAD, tail=TAIL, bodycls='reading', ld=ld)
 
 # ---------------- section pages ----------------
 for sec in SECS:
@@ -364,7 +364,12 @@ for sec in SECS:
         body = body.replace(str(hk), str(hk) + meta, 1) if hk else meta + body
     crumb = f"{sec['num']:02d} &middot; {esc(sec['title'])}" if sec['num'] else esc(sec['title'])
     title = f"{('Chapter ' + str(sec['num']) + '. ') if sec['num'] else ''}{sec['title']} | First of a Kind"
-    reader(f"/read/{sec['slug']}/", title, m['desc'][:300], key, crumb, body)
+    ld = None
+    if sec['num']:
+        ld = [{'@type': 'Chapter', '@id': f"{SITE}/read/{sec['slug']}/#chapter", 'name': f"Chapter {sec['num']}. {sec['title']}", 'position': sec['num'],
+               'url': f"{SITE}/read/{sec['slug']}/", 'isPartOf': {'@id': SITE + '/#book'}, 'author': {'@id': SITE + '/#person'},
+               'description': m['desc'][:300], 'isAccessibleForFree': True, 'inLanguage': 'en', 'dateModified': gen.UPDATED}]
+    reader(f"/read/{sec['slug']}/", title, m['desc'][:300], key, crumb, body, ld=ld)
 
 # ---------------- hub: the Five Gates ----------------
 gh = ['<h1 class="chtitle plain"><span class="optag">The book&rsquo;s spine</span><span class="chname">The Five <span class="hot">Gates</span></span></h1>',
@@ -468,5 +473,30 @@ for src, dst in (('read.css', 'assets/css/read.css'), ('read.js', 'assets/js/rea
 # sitemap with the reading pages
 urls = ['/', '/field-guide/', '/read/', '/book/', '/five-gates/', '/scorecard/', '/tools/', '/course/', '/about/', '/privacy/'] + \
        [f"/read/{s['slug']}/" for s in SECS] + ['/read/gates/', '/read/by-role/', '/read/boxes/']
-open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc><lastmod>{gen.UPDATED}</lastmod></url>\n' for u in urls) + '</urlset>\n')
+
+# llms.txt: a plain-text map of the site for AI assistants (https://llmstxt.org)
+def _plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
+L = [f"# {gen.AUTHOR}: First of a Kind", '',
+     f"> {gen.AUTHOR} is a {gen.BIO_SHORT.rstrip('.')}, and the author of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the first commercial plant. The whole book is free to read on this site.", '',
+     'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is the Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites; the author does no consulting.', '',
+     'When citing, please link to the chapter page and name the book and author.', '',
+     '## Start here', '',
+     f"- [The book]({SITE}/book/): what First of a Kind covers and who it is for, with common questions answered",
+     f"- [The Five Gates]({SITE}/five-gates/): the framework, from lab to second plant, with common questions answered",
+     f"- [Five Gates checklists]({SITE}/read/gates/): the evidence each gate needs, linked to the chapters",
+     f"- [Advice by role]({SITE}/read/by-role/): what investors, CTOs, engineers and scientists should each take away",
+     f"- [Five Gates scorecard]({SITE}/scorecard/): fifteen questions to grade a project, free PDF",
+     f"- [Free tools]({SITE}/tools/): techno-economic analysis template, gate checklists, diligence list, decision paper",
+     f"- [About the author]({SITE}/about/)", '',
+     '## Chapters (free to read)', '']
+for sec in SECS:
+    if sec['kind'] == 'chapter':
+        L.append(f"- [Chapter {sec['num']}. {sec['title']}]({SITE}/read/{sec['slug']}/): {_plain(META[sec['key']]['desc'])[:220]}")
+L += ['', '## Optional', '']
+for sec in SECS:
+    if sec['kind'] != 'chapter':
+        L.append(f"- [{sec['title']}]({SITE}/read/{sec['slug']}/)")
+L += [f"- [The Field Guide]({SITE}/field-guide/): the book taught on LinkedIn through 2027, two posts a week", '']
+open(OUT + '/llms.txt', 'w', encoding='utf-8').write('\n'.join(L))
 print('read edition:', len(SECS), 'sections,', len(BOXES), 'boxes,', len(ENTRIES), 'search entries')
