@@ -321,7 +321,7 @@ hasvid=bool(vid)
 page('/five-gates/','The Five Gates',
  'The five gates where deep tech scale-up projects get waved through, from lab to second plant, with a free scorecard to grade your own project.',
 f'''<section class="hero" style="padding-bottom:60px"><div class="wrap">
-<p class="kick">{'Free video &middot; About 20 minutes' if hasvid else 'The framework from First of a Kind'}</p>
+<p class="kick">{'Free video &middot; About 20 minutes' if hasvid else 'Tesh&rsquo;s Five Gates &middot; the framework from First of a Kind'}</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,110px)">The Five <em>Gates</em></h1>
 <p class="lede w">For deep tech investors, CTOs, engineers and scientists. Five handovers from lab to second plant, where projects most often get waved through on a promise instead of evidence.</p>
 {(f'<div class="video mt40">{vid}</div><ul class="chap">'+''.join(f'<li><code>{a}</code>{b}</li>' for a,b in chaps)+'</ul>') if hasvid else diagram()+'<p class="small mute">A 20-minute video walk-through, with one public case at each gate, is being recorded and will appear on this page.</p>'}
