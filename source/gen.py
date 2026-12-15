@@ -76,7 +76,7 @@ def buyblock(extra=''):
 COVER='<picture><source type="image/webp" srcset="/assets/img/cover-480.webp 480w, /assets/img/cover-800.webp 800w" sizes="(max-width:860px) 280px, 360px"><img class="cover{cls}" src="/assets/img/cover-800.jpg" width="800" height="1200" alt="Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad"{lazy}></picture>'
 def cover(flat=False,lazy=False): return COVER.format(cls=' flat' if flat else '',lazy=' loading="lazy"' if lazy else '')
 
-GATES=[('A','Lab to pilot','Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?'),
+GATES=[('A','Lab to next scale','Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?'),
 ('B','Pilot to demonstration','Did the pilot run long enough, with recycles closed, to show what builds up? Has a customer tested the material?'),
 ('C','Final investment decision','Is the estimate good enough, the ramp-up funded in its slow case, and the kill criteria written down?'),
 ('D','Commissioning to steady operation','Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?'),
@@ -98,7 +98,7 @@ def optin(heading='Get the Five Gates scorecard',sub='One page. Fifteen question
 <div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the scorecard (PDF)</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
 <p class="fine">No sign-up, no email. Print it, share it, use it in your next gate review.</p>{nl}</div>'''
 
-SC=[('A','Lab to pilot',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
+SC=[('A','Lab to next scale',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
 ('B','Pilot to demonstration',[('Did the pilot run long enough, with recycle streams closed, to show what builds up?','Ch 6, 7'),('Are yield, uptime and quality measured rather than estimated, and fed back into the cost model?','Ch 4, 7'),('Has a first customer tested pilot material against their own specification?','Ch 18, 19')]),
 ('C','Final investment decision',[('Is the capital estimate at least AACE Class 3, with contingency matched to the number of new process steps?','Ch 10'),('Is the ramp-up assumption written down and funded in its slow case?','Ch 10, 15'),('Are kill criteria written down and agreed before the money is committed?','Ch 23')]),
 ('D','Commissioning to steady operation',[('Were the operating procedures written for, and tested by, the operators who will use them?','Ch 11, 21'),('Are OEE, yield by step and the top causes of downtime tracked every week?','Ch 11'),('Is customer qualification planned step by step, on the customer&rsquo;s own timeline?','Ch 19')]),
@@ -316,7 +316,7 @@ elif CFG['video_mp4']:
     vid=f'<video controls preload="metadata" playsinline style="position:absolute;inset:0;width:100%;height:100%"><source src="{CFG["video_mp4"]}" type="video/mp4"></video>'
 else:
     vid=''
-chaps=[('00:00','Who this is for, and the one question to ask of your own technology'),('Gate A','Lab to pilot'),('Gate B','Pilot to demonstration'),('Gate C','Final investment decision on the first plant'),('Gate D','Commissioning to steady operation'),('Gate E','First plant to second plant'),('Wrap-up','Scoring your project, and where to go next')]
+chaps=[('00:00','Who this is for, and the one question to ask of your own technology'),('Gate A','Lab to next scale'),('Gate B','Pilot to demonstration'),('Gate C','Final investment decision on the first plant'),('Gate D','Commissioning to steady operation'),('Gate E','First plant to second plant'),('Wrap-up','Scoring your project, and where to go next')]
 hasvid=bool(vid)
 page('/five-gates/','The Five Gates',
  'The five gates where deep tech scale-up projects get waved through, from lab to second plant, with a free scorecard to grade your own project.',
