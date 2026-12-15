@@ -1,0 +1,97 @@
+{
+ "slug": "rocket-lab-electron",
+ "title": "Rocket Lab Electron: a small launcher that found its cadence",
+ "org": "Rocket Lab",
+ "tech": "Small orbital launch vehicle for satellites up to about 225 kg",
+ "sector": "mobility",
+ "country": "New Zealand and United States",
+ "years": "2017–2018",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right"
+ ],
+ "roles": [
+  "investor",
+  "engineer",
+  "cto-founder"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Rocket Lab built Electron to launch small satellites on their own schedule, at about $5 million a flight, from a private launch site on New Zealand’s Mahia Peninsula. Its first test flight in May 2017 did not reach orbit; the second, in January 2018, did. Its first commercial mission, “It’s Business Time”, put six satellites in orbit in November 2018. Electron went on to fly many times a year, making Rocket Lab one of the few small launch companies to reach a regular commercial cadence.",
+ "timeline": [
+  [
+   "May 2017",
+   "First test flight does not reach orbit."
+  ],
+  [
+   "January 2018",
+   "Second test flight reaches orbit."
+  ],
+  [
+   "November 2018",
+   "First commercial mission: six satellites."
+  ],
+  [
+   "2019 onward",
+   "Regular commercial launches."
+  ]
+ ],
+ "lessons": [
+  "Own the bottleneck: a private launch site gives control of the schedule.",
+  "A product sized to what customers buy (dedicated small launches) can beat a cheaper ride.",
+  "Test, learn and fly again quickly."
+ ],
+ "questions": [
+  "What part of our schedule do we not control, and can we own it?",
+  "Why would a customer pay more for our product than for the cheap alternative?",
+  "How fast can we learn from a failed test and try again?"
+ ],
+ "lesson": "Own the bottleneck: control of the schedule is worth paying for.",
+ "chapters": [
+  17,
+  18,
+  11
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "space",
+  "launch",
+  "small satellites",
+  "Rocket Lab",
+  "Electron",
+  "New Zealand",
+  "Mahia",
+  "cadence"
+ ],
+ "sources": [
+  {
+   "title": "It’s Business Time! Rocket Lab lofts 6 satellites on 1st commercial launch",
+   "publisher": "Space.com",
+   "date": "2018-11-11",
+   "url": "https://www.space.com/42411-rocket-lab-launches-first-commercial-mission.html"
+  },
+  {
+   "title": "Rocket Lab launches commercial rocket",
+   "publisher": "RNZ",
+   "date": "2018-11",
+   "url": "https://www.rnz.co.nz/news/national/375661/rocket-lab-launches-commercial-rocket"
+  },
+  {
+   "title": "It’s Business Time (mission page)",
+   "publisher": "Rocket Lab",
+   "date": "2018",
+   "url": "https://rocketlabcorp.com/missions/missions-launched/its-business-time/"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first vehicle reached a commercial cadence; the contrast with Virgin Orbit is cost and launch rate.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

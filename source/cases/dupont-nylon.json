@@ -1,0 +1,102 @@
+{
+ "slug": "dupont-nylon",
+ "title": "Nylon: from one ounce to a 12-million-pound plant",
+ "org": "DuPont",
+ "tech": "Polyamide 6,6 fibre (nylon)",
+ "sector": "materials",
+ "country": "United States",
+ "years": "1934–1940",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "board"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "DuPont funded pure research under Wallace Carothers from 1927. The first nylon fibre was pulled in 1934, and in 1935 research director Elmer Bolton chose polyamide 6,6 for scale-up partly because its intermediates could be made from abundant benzene. The team scaled the polymer step by step, from an ounce to a pound, then 50, 250 and 2,000 pounds, while Paul Flory’s model of the reaction kinetics helped keep it stable. DuPont began building a plant in Seaford, Delaware, in 1938, designed for up to 12 million pounds a year. Nylon stockings reached the national market in May 1940, and sales that year were about $9 million.",
+ "timeline": [
+  [
+   "1927",
+   "DuPont approves funding for fundamental research."
+  ],
+  [
+   "1934",
+   "First nylon fibre pulled in the lab."
+  ],
+  [
+   "1935",
+   "Polyamide 6,6 chosen for development, with feedstock in mind."
+  ],
+  [
+   "1938",
+   "Construction of the Seaford plant begins."
+  ],
+  [
+   "May 1940",
+   "Stockings on national sale; about $9 million of sales that year."
+  ]
+ ],
+ "lessons": [
+  "Choose the version of the product whose raw materials you can get at scale.",
+  "Scale in planned steps, and model the chemistry so each step is predictable.",
+  "Patient funding of fundamental research can create a whole industry."
+ ],
+ "questions": [
+  "Which version of our product has the most secure feedstock at scale?",
+  "What are our planned scale steps, and what must each one prove?",
+  "Do we understand our reaction well enough to predict the next scale?"
+ ],
+ "lesson": "Choose the version of the product whose raw materials you can get at scale.",
+ "chapters": [
+  4,
+  5,
+  7
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "nylon",
+  "polymer",
+  "polyamide",
+  "DuPont",
+  "Carothers",
+  "Seaford",
+  "fibre",
+  "scale-up history",
+  "chemicals"
+ ],
+ "sources": [
+  {
+   "title": "Nylon: a revolution in textiles",
+   "publisher": "Science History Institute (Distillations)",
+   "date": "",
+   "url": "https://www.sciencehistory.org/stories/magazine/nylon-a-revolution-in-textiles/"
+  },
+  {
+   "title": "Wallace Carothers and the development of nylon",
+   "publisher": "American Chemical Society",
+   "date": "",
+   "url": "https://acs.org/education/whatischemistry/landmarks/carotherspolymers.html"
+  },
+  {
+   "title": "World’s first nylon plant",
+   "publisher": "Delaware Public Archives",
+   "date": "",
+   "url": "https://archives.delaware.gov/delaware-historical-markers/worlds-first-nylon-plant"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Feedstock and scalability were part of the choice of which polymer to develop.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}
