@@ -216,7 +216,8 @@ def build(g, L):
     home = f'''<section class="lib-hero home3"><div class="wrap">
 <p class="kick">Lab to plant &middot; Every step, every seat</p>
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: {ncs}one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
+{f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
+<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
 <div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
 <h2 class="rts-h">What it does for your seat</h2>{tiles()}
 </div></section>

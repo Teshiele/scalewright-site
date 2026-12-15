@@ -688,3 +688,9 @@ section+section,.alt{border-color:#1A212C}
 .pk-go,.optin form,.optin .f{flex-direction:column;align-items:stretch}
 }
 .btn{white-space:nowrap}
+/* proof line under the home headline */
+.proof-l{display:flex;flex-wrap:wrap;gap:8px 10px;margin:22px 0 26px;padding:0;font-family:Plex,ui-monospace,monospace!important;font-size:13px;letter-spacing:.04em;color:var(--soft)}
+.proof-l span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--ink2);font-family:inherit!important}
+.proof-l b{color:var(--o);font-weight:600;font-family:inherit!important;text-shadow:0 0 12px var(--glow)}
+.proof-l a{color:var(--paper)}
+@media (max-width:640px){.proof-l{font-size:12px}.proof-l span{padding:6px 11px}}
