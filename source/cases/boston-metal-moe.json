@@ -1,0 +1,92 @@
+{
+ "slug": "boston-metal-moe",
+ "title": "Boston Metal: steel from electricity, one bigger cell at a time",
+ "org": "Boston Metal",
+ "tech": "Molten oxide electrolysis of iron ore to make steel without carbon",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "2013–present",
+ "stage": "pilot",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "ip"
+ ],
+ "summary": "Boston Metal, an MIT spin-out, makes iron by passing electricity through molten iron ore at about 1,600 °C, releasing oxygen instead of carbon dioxide. Its main scale-up problem has been the anode, which degrades in the harsh conditions. In early 2025 it started its largest reactor yet and tapped about a tonne of metal; the reactor makes a tonne or two a month, while an industrial cell would need to make that in a day. A demonstration plant is planned, with licensing to steelmakers as the business model.",
+ "timeline": [
+  [
+   "2013",
+   "Spun out of MIT research on molten oxide electrolysis."
+  ],
+  [
+   "2010s–2024",
+   "Works through materials problems, especially anode degradation, in successively larger cells."
+  ],
+  [
+   "January–February 2025",
+   "Largest reactor yet starts; about a tonne of metal is tapped."
+  ],
+  [
+   "2026–2027",
+   "Demonstration plant planned."
+  ]
+ ],
+ "lessons": [
+  "Find the component that limits scale (here, the anode) and make it the programme.",
+  "Scale in steps you can measure: each cell size should answer a specific question.",
+  "Licensing can be the right business model when customers own giant plants."
+ ],
+ "questions": [
+  "Which single component limits our scale-up, and what is our plan to fix it?",
+  "What question does each step up in size answer?",
+  "Will we build plants or license to the people who already run them?"
+ ],
+ "lesson": "Find the component that limits scale and make it the programme.",
+ "chapters": [
+  5,
+  7,
+  22
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "green steel",
+  "molten oxide electrolysis",
+  "electrolysis",
+  "iron ore",
+  "anode",
+  "MIT",
+  "Boston Metal",
+  "decarbonisation",
+  "licensing"
+ ],
+ "sources": [
+  {
+   "title": "This startup just hit a big milestone for green steel production",
+   "publisher": "MIT Technology Review",
+   "date": "2025-03-12",
+   "url": "https://www.technologyreview.com/2025/03/12/1113130/green-steel-boston-metal"
+  },
+  {
+   "title": "MIT spinout Boston Metal makes steel with electricity",
+   "publisher": "MIT News",
+   "date": "2024-05",
+   "url": "https://news.mit.edu/2024/mit-spinout-boston-metal-makes-steel-with-electricity-0522"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The pilot is proving the cell at increasing size; the first commercial plant decision is still ahead."
+}

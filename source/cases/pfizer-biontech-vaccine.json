@@ -1,0 +1,100 @@
+{
+ "slug": "pfizer-biontech-vaccine",
+ "title": "Pfizer and BioNTech: building vaccine capacity before the trial results",
+ "org": "Pfizer and BioNTech",
+ "tech": "mRNA vaccine manufacturing with lipid nanoparticles",
+ "sector": "pharma",
+ "country": "United States, Belgium and Germany",
+ "years": "2020–2021",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "ramp-up"
+ ],
+ "roles": [
+  "board",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Pfizer and BioNTech developed their COVID-19 vaccine in 2020 and started building manufacturing capacity at their own risk, before trial results were known. Pfizer redesigned how the lipid nanoparticles were made so the process could be scaled out with many identical small mixing units, and adapted existing plants in Kalamazoo in the US and Puurs in Belgium. Supply was tight early in 2021, but the partners went on to make about three billion doses that year.",
+ "timeline": [
+  [
+   "2020",
+   "The partners sign a development deal and begin building capacity in parallel with clinical trials, at risk."
+  ],
+  [
+   "2020",
+   "Pfizer develops a scaled-out mixing process for lipid nanoparticles and repurposes existing sites."
+  ],
+  [
+   "December 2020",
+   "First emergency authorisations; supply ramps through 2021."
+  ],
+  [
+   "2021",
+   "About three billion doses produced in the year."
+  ]
+ ],
+ "lessons": [
+  "Investing in capacity before the data is in can be the right bet when demand is certain.",
+  "Scale out with many identical units when one big unit is too risky to design quickly.",
+  "Use existing qualified plants and people instead of starting from a greenfield site."
+ ],
+ "questions": [
+  "If our results are good, how long until we can supply, and could we start building now?",
+  "Can our process scale out (more units) rather than up (bigger units)?",
+  "Which existing qualified site could host our first production?"
+ ],
+ "lesson": "Scale out with identical units when one big unit is too risky to design quickly.",
+ "chapters": [
+  11,
+  15,
+  22
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "mRNA",
+  "vaccine",
+  "COVID-19",
+  "lipid nanoparticles",
+  "Pfizer",
+  "BioNTech",
+  "Kalamazoo",
+  "Puurs",
+  "scale-out",
+  "at-risk manufacturing"
+ ],
+ "sources": [
+  {
+   "title": "Shot of a lifetime: how Pfizer and BioNTech developed and manufactured a COVID-19 vaccine in record time",
+   "publisher": "Pfizer",
+   "date": "",
+   "url": "https://insights.pfizer.com/shot-of-a-lifetime-how-pfizer-and-biontech-developed-and-manufactured-a-covid-19-vaccine-in-record-time"
+  },
+  {
+   "title": "Inside Pfizer’s race to produce the world’s biggest supply of COVID vaccine",
+   "publisher": "Anchorage Daily News (Associated Press)",
+   "date": "2021-06-16",
+   "url": "https://www.adn.com/nation-world/2021/06/16/inside-pfizers-race-to-produce-the-worlds-biggest-supply-of-covid-vaccine/"
+  },
+  {
+   "title": "Cracking the mRNA manufacturing code with Pfizer’s supply chain chief",
+   "publisher": "IndustryWeek",
+   "date": "",
+   "url": "https://www.industryweek.com/profiles-in-leadership/article/21259181/cracking-the-mrna-manufacturing-code-with-pfizers-supply-chain-chief"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first-plant decision was taken before the trial data, so production could start as soon as authorisation came.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}

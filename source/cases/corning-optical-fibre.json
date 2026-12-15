@@ -1,0 +1,101 @@
+{
+ "slug": "corning-optical-fibre",
+ "title": "Corning low-loss optical fibre: a decade from breakthrough to network",
+ "org": "Corning",
+ "tech": "Low-loss silica optical fibre for telecommunications",
+ "sector": "materials",
+ "country": "United States",
+ "years": "1966–1980s",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "market"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "ip",
+  "customers"
+ ],
+ "summary": "In 1970 Corning scientists Robert Maurer, Donald Keck and Peter Schultz made the first optical fibre clear enough for long-distance communication, beating a widely cited loss threshold. Turning that into a business took years: developing a production process, persuading telephone companies to trust a new medium, and defending its patents. Corning kept investing through the 1970s, and as fibre networks spread in the 1980s it became a leading fibre maker.",
+ "timeline": [
+  [
+   "1966",
+   "Research suggests glass fibre could carry signals if losses fell below about 20 dB per km."
+  ],
+  [
+   "1970",
+   "Corning makes the first fibre to beat that threshold."
+  ],
+  [
+   "1970s",
+   "Develops manufacturing processes; telephone companies run field trials."
+  ],
+  [
+   "1980s",
+   "Fibre networks spread and Corning enforces its patents against rivals."
+  ]
+ ],
+ "lessons": [
+  "A breakthrough opens a decade of process development, customer trials and patent defence.",
+  "The customer (here, telephone companies) has to trust a new medium before volume arrives.",
+  "Patents matter most when the market finally grows."
+ ],
+ "questions": [
+  "What will customers need to see before they trust us at volume?",
+  "Do we have the patience and funding for a decade, if it takes that long?",
+  "Are our patents written to cover the process that will matter at scale?"
+ ],
+ "lesson": "A breakthrough opens a decade of process development, customer trials and patent defence.",
+ "chapters": [
+  9,
+  18,
+  5
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "optical fibre",
+  "fiber optics",
+  "Corning",
+  "telecommunications",
+  "glass",
+  "patents",
+  "vapour deposition",
+  "materials",
+  "history"
+ ],
+ "sources": [
+  {
+   "title": "Corning discovers low-loss fiber",
+   "publisher": "Corning",
+   "date": "1970",
+   "url": "https://www.corning.com/worldwide/en/markets/Optical-Communications-Market/streamlined-connectivity/timeline-1970.html"
+  },
+  {
+   "title": "The breakthrough birth of low-loss fiber optics",
+   "publisher": "Optics & Photonics News",
+   "date": "2020-03",
+   "url": "https://optica-opn.org/home/articles/volume_31/march_2020/features/the_breakthrough_birth_of_low-loss_fiber_optics"
+  },
+  {
+   "title": "Through a glass brightly: making the first low-loss optical fiber",
+   "publisher": "Lightwave",
+   "date": "",
+   "url": "https://www.lightwaveonline.com/network-design/article/16670917/through-a-glass-brightly-making-the-first-low-loss-optical-fiber"
+  }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "Success at scale depended on years of process work and customer trials after the breakthrough.",
+ "metrics": {
+  "nameplate": "reached"
+ }
+}
