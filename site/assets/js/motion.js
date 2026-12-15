@@ -1,8 +1,16 @@
-/* Motion for teshiele.com: fade-ins, count-up numbers, filling case dots. Off when the reader prefers reduced motion. */
+/* Motion for FirstTonne.com: fade-ins, count-up numbers, filling case dots. Off when the reader prefers reduced motion. */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var d = document, root = d.documentElement;
   root.classList.add('mo');
+  // rotating word in the home kicker: tonne, wafer, dose, gigawatt-hour
+  d.querySelectorAll('.rot[data-words]').forEach(function (r) {
+    var w = r.getAttribute('data-words').split('|'), i = 0, b = r.querySelector('b');
+    setInterval(function () {
+      b.classList.add('out');
+      setTimeout(function () { i = (i + 1) % w.length; b.textContent = w[i]; b.classList.remove('out'); }, 380);
+    }, 2600);
+  });
   var SEL = '.rt,.cc,.nm,.bm-i,.tq,.lb,.rq li,.idx div,.spine>*,.rl-read li,.rl-tools li,.tool,.pth-a,.pth-p,.pth-side>div,.std li,.fl li,.bp-part,.card,.scg,section h2.big,section .lede.w';
   var els = [].slice.call(d.querySelectorAll(SEL)).filter(function (e) { return !e.closest('.lib-hero .wrap>h1'); });
   els.forEach(function (e) {

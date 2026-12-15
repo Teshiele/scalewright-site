@@ -37,19 +37,20 @@ html=f'''<!doctype html><html><head><meta charset="utf-8"><style>{css}</style></
 <div class="proj"><span>Project</span><span>Scored by</span><span>Date</span></div>
 {sc}
 <div class="res"><div><b>The gate we are really at</b><div class="line"></div></div><div><b>The weakest answer, who closes it, by when</b><div class="line"></div></div></div>
-<div class="ft"><span>Free to copy and share. The evidence behind every question is in First of a Kind, free to read at teshiele.com/read</span><span>Teshiele Devprasad</span></div>
+<div class="ft"><span>Free to copy and share. The evidence behind every question is in First of a Kind, free to read at FirstTonne.com/read</span><span>First Tonne &middot; Teshiele Devprasad</span></div>
 </body></html>'''
 open(TMP+'/sc.html','w').write(html)
 og=f'''<!doctype html><html><head><meta charset="utf-8"><style>{fonts}
-body{{margin:0;width:1200px;height:630px;background:#FBFAF7;color:#16181D;font-family:G,sans-serif;display:flex;align-items:center}}
-.l{{padding:0 0 0 80px;flex:1}}.k{{font:500 18px P,monospace;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin:0 0 22px}}
-h1{{font:400 112px/.92 Anton,sans-serif;text-transform:uppercase;margin:0}}h1 em{{font-style:normal;color:#C2410C}}
-p.s{{font:400 30px/1.3 G,sans-serif;margin:22px 0 0;max-width:700px;color:#43464E}}
-p.a{{font:700 24px G,sans-serif;margin:34px 0 0;padding-top:20px;border-top:2px solid #16181D;max-width:620px}}p.a span{{font-weight:400;color:#5F6269}}
-.r{{width:360px;padding-right:80px}}.r img{{width:300px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}}</style></head><body>
-<div class="l"><p class="k">Free to read online</p><h1>First of<br>a <em>Kind</em></h1><p class="s">Scaling deep tech from pilot plant to profit</p>
-<p class="a">Teshiele Devprasad <span>&middot; Chemical Engineer (MIChemE)</span></p></div>
-<div class="r"><img src="file://{S}/assets/img/cover-800.jpg"></div></body></html>'''
+@font-face{{font-family:S;src:url({F}/serif-600.woff2);font-weight:600}}@font-face{{font-family:S;src:url({F}/serif-600i.woff2);font-weight:600;font-style:italic}}
+body{{margin:0;width:1200px;height:630px;background:radial-gradient(900px 500px at 85% 10%,rgba(46,233,255,.16),transparent 60%),#07090D;color:#EEF2F7;font-family:G,sans-serif;display:flex;flex-direction:column;justify-content:center;padding:0 90px;box-sizing:border-box}}
+.logo{{font:600 30px S,serif;letter-spacing:.04em;margin:0 0 46px}}.logo b{{color:#2EE9FF}}
+h1{{font:600 76px/1.02 S,serif;margin:0;max-width:980px}}h1 em{{color:#2EE9FF;text-shadow:0 0 28px rgba(46,233,255,.45)}}
+.t{{font:500 21px P,monospace;letter-spacing:.08em;color:#BAC3D0;margin:40px 0 0;text-transform:uppercase}}.t b{{color:#2EE9FF;font-weight:500}}
+.f{{font:400 22px G,sans-serif;color:#8E98AA;margin:18px 0 0}}</style></head><body>
+<p class="logo">FIRST TONNE<b>*</b></p>
+<h1>Make better scale-up decisions, <em>before they cost a plant.</em></h1>
+<p class="t">First <b>tonne</b> &middot; first <b>wafer</b> &middot; first <b>dose</b> &middot; first <b>gigawatt-hour</b></p>
+<p class="f">The open reference for scaling deep tech &middot; founded by Teshiele Devprasad</p></body></html>'''
 open(TMP+'/og.html','w').write(og)
 with sync_playwright() as p:
     b=p.chromium.launch(**({'executable_path':'/opt/pw-browsers/chromium'} if os.path.exists('/opt/pw-browsers/chromium') else {})); pg=b.new_page()

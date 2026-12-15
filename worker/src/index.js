@@ -1,4 +1,4 @@
-// Case matcher Worker: writes the "full readout" for teshiele.com/cases/match/.
+// Case matcher Worker: writes the "full readout" for firsttonne.com/cases/match/.
 // Grounded only in the case library (src/library.json, written by source/cases.py and copied from site/cases/data.json
 // at deploy). The visitor's text is sent to the model and not stored here.
 import Anthropic from '@anthropic-ai/sdk';
@@ -18,7 +18,7 @@ const CHAPTER_TEXT = Object.entries(LIB.labels.chapter).map(([n, t]) => `${n}. $
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 
 const EVIDENCE = (LIB.evidence || []).map((e) => `- ${e.publisher} (${e.year}), "${e.title}": ${e.finding} [stages: ${e.stages.join(', ') || 'all'}; sectors: ${e.sectors.join(', ') || 'all'}]`).join('\n');
-const SYSTEM = `You compare a reader's deep tech scale-up project with a fixed library of public case studies, for the free case matcher on teshiele.com.
+const SYSTEM = `You compare a reader's deep tech scale-up project with a fixed library of public case studies, for the free case matcher on FirstTonne.com.
 
 Rules:
 - Use only the cases given here. Never mention any company, project or fact that is not in them. If no case is close, say so plainly.
@@ -123,7 +123,7 @@ export default {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
-    if (!origin) return fail('This service only answers the case matcher on teshiele.com.', 403, '');
+    if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 
     let body;
     try { body = await request.json(); } catch { return fail('Bad request.', 400, origin); }

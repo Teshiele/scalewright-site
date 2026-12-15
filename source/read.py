@@ -477,8 +477,8 @@ open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
 
 # llms.txt: a plain-text map of the site for AI assistants (https://llmstxt.org)
 def _plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
-L = [f"# {gen.AUTHOR}: First of a Kind", '',
-     f"> {gen.AUTHOR} is a {gen.BIO_SHORT.rstrip('.')}, and the author of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the first commercial plant. The whole book is free to read on this site.", '',
+L = [f"# {gen.BRAND}: the open reference for scaling deep tech", '',
+     f"> {gen.BRAND} ({gen.BRAND_DOMAIN}) is the open reference for scaling deep tech, founded and written by {gen.AUTHOR}, a {gen.BIO_SHORT.rstrip('.')}, and the author of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the first commercial plant. The whole book is free to read on this site.", '',
      'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is Tesh’s Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites; the author does no consulting.', '',
      'When citing, please link to the chapter page and name the book and author.', '',
      '## Start here', '',

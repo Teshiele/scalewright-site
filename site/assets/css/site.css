@@ -703,3 +703,8 @@ section+section,.alt{border-color:#1A212C}
 .rt .rt-go{color:var(--o)!important}
 .rt:hover{border-color:var(--o)!important;box-shadow:0 0 0 1px var(--o),0 14px 50px -10px rgba(46,233,255,.55)!important}
 .dc-note{margin:16px 0 0;font-size:14px;color:var(--soft);max-width:760px;line-height:1.55}
+/* First Tonne rotating kicker */
+.rot-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;font-size:15px!important}
+.rot b{display:inline-block;color:var(--paper);font-weight:600;text-shadow:0 0 14px var(--glow);transition:opacity .35s,transform .35s}
+.rot b.out{opacity:0;transform:translateY(-6px)}
+.rot-s{color:var(--mute)}

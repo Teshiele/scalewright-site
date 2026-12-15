@@ -1,6 +1,9 @@
 import os, json, html
 OUT=os.environ.get('SITE_OUT','/home/claude/site')
-SITE='https://teshiele.com'
+SITE='https://firsttonne.com'
+BRAND='First Tonne'
+BRAND_DOMAIN='FirstTonne.com'
+TAGLINE='From the lab to the first tonne, wafer, dose or gigawatt-hour.'
 # ---- links to fill in when live (empty = shown as "coming soon") ----
 CFG=dict(
   amazon_print='', amazon_kindle='', teachable_course='', teachable_ebook='',
@@ -48,8 +51,10 @@ def ld_base():
       'workExample':[{'@type':'Book','bookFormat':'https://schema.org/EBook','name':BOOK_TITLE+' (free web edition)','url':SITE+'/read/','isAccessibleForFree':True}]}
     if CFG['amazon_print']: book['workExample'].append({'@type':'Book','bookFormat':'https://schema.org/Paperback','url':CFG['amazon_print']})
     if CFG['amazon_kindle']: book['workExample'].append({'@type':'Book','bookFormat':'https://schema.org/EBook','url':CFG['amazon_kindle']})
-    site={'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':AUTHOR,'description':'The home of First of a Kind, a free field guide to scaling deep tech from lab to first commercial plant.','publisher':{'@id':SITE+'/#person'},'inLanguage':'en'}
-    return [person,book,site]
+    site={'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':BRAND,'alternateName':BRAND_DOMAIN,'description':'The open reference for scaling deep tech: public cases, Tesh’s Five Gates, free tools and the field guides, including First of a Kind free to read. '+TAGLINE,'publisher':{'@id':SITE+'/#org'},'inLanguage':'en'}
+    org={'@type':'Organization','@id':SITE+'/#org','name':BRAND,'url':SITE+'/','description':'The open reference for scaling deep tech. '+TAGLINE,'founder':{'@id':SITE+'/#person'},'logo':SITE+'/assets/img/og.jpg'}
+    if same: org['sameAs']=same
+    return [person,book,site,org]
 def faq(items,heading='Questions people ask'):
     # items: [(question, answer_html)]. Renders visible Q&A and returns its FAQPage node.
     h=f'<div class="prose faq"><h2>{heading}</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in items)+'</div>'
@@ -68,7 +73,7 @@ def ld_json(path,full,desc,ld):
     return '\n<script type="application/ld+json">'+json.dumps(g,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
-    full=title if (title.startswith(AUTHOR) or title.endswith(AUTHOR)) else f'{title} | {AUTHOR}'
+    full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
 <html lang="en">
@@ -85,12 +90,12 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=15">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=16">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo" href="/" aria-label="Teshiele Devprasad, home">TESHIELE DEVPRASAD<b>*</b></a>
+<a class="logo" href="/" aria-label="First Tonne, home">FIRST TONNE<b>*</b></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -99,13 +104,13 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, from the lab bench to the second plant, for everyone who takes it there. Founded and written by Teshiele Devprasad. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><a class="logo" href="/">FIRST TONNE<b>*</b></a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
 <div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/reference/">About this reference</a></li><li><a href="/library/">The core texts</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="base"><span>&copy; 2026 Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
+<div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=1" defer></script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=2" defer></script>{tail}
 </body>
 </html>
 '''
@@ -212,7 +217,7 @@ BOOK_FAQ=[
 ('Why do deep tech scale-ups fail?','Rarely because of bad science. <i>First of a Kind</i> names seven recurring causes: the physics changed with scale (heat removal, mixing, mass transfer); the pilot answered the wrong question; the cost model was optimistic; the money was the wrong shape; the customer wanted consistency, not novelty; lab feedstocks didn&rsquo;t match commercial ones; and nobody handed the know-how over from the scientists to the people running the plant. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>)'),
 ('How much do first-of-a-kind plants overrun?','A lot, and predictably. RAND&rsquo;s study of 44 pioneer process plants (Merrow, Phillips and Myers, 1981) found the earliest cost estimates averaged about 49% of the final cost, and more than half the plants missed their production goals in the second six months after start-up. Overruns grew with the number of unproven process steps, and plants that handle solids did worst. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>, <a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
 ('How long does a first-of-a-kind plant take to reach nameplate capacity?','Usually months, sometimes years. The book&rsquo;s illustrative plan for a first plant with a moderate number of new steps reaches 60 to 85% of nameplate in months 10 to 18, and 85% or more only after 18 months. A ramp-up shortfall is the base case, not the bad case, so fund the slow case. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
-('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">teshiele.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
+('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">FirstTonne.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
 ]
 GATES_FAQ=[
 ('What are Tesh’s Five Gates?','Tesh’s Five Gates are five decision points in <i>First of a Kind</i> where a deep tech scale-up must show evidence, not promises, before more money is released: Gate A, lab to next scale; Gate B, pilot to demonstration; Gate C, final investment decision on the first plant; Gate D, commissioning to steady operation; and Gate E, first plant to second plant. Each gate has one question, a written list of the evidence that answers it, and a cap on what it unlocks. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
@@ -523,7 +528,7 @@ page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
 <p class="mute small">Last updated: 15 December 2026</p>
-<p>This site is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
+<p>First Tonne (FirstTonne.com) is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
 <h2>What we collect</h2>
 <p>Almost nothing. There are no sign-up forms, no accounts, and no advertising or tracking cookies. The scorecard is a direct download. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
@@ -547,7 +552,7 @@ page('/404.html','Page not found','This page does not exist.',
 <div class="ctas"><a class="btn" href="/">Go to the homepage</a><a class="btn ghost" href="/book/">See the book</a></div></div></section>''')
 
 open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0D0D0F"/><g fill="#FF4D1C" transform="translate(32 32)"><rect x="-5" y="-24" width="10" height="48"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(60)"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(-60)"/></g></svg>')
-open(OUT+'/robots.txt','w').write(f'''# teshiele.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
+open(OUT+'/robots.txt','w').write(f'''# FirstTonne.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
 
 # Everyone, including Googlebot (Google Search, AI Overviews, AI Mode) and Bingbot (Bing and Copilot)
 User-agent: *

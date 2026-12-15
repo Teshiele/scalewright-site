@@ -348,7 +348,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <label for="mq" class="sr">Describe your project</label>
 <textarea id="mq" maxlength="1500" rows="5" placeholder="Example: We make a solid-state electrolyte. It works in coin cells and we are about to build a pilot line for 10 Ah pouch cells. A carmaker is interested but wants samples within a year."></textarea>
 <div class="mrow"><span class="small mute" id="mcount">0 / 1,500</span><button class="btn" type="submit">Find similar cases</button></div>
-<p class="small mute mb0">Please don&rsquo;t include confidential details. The instant match runs in your browser and nothing is sent anywhere.{' The full readout sends your text to an AI model to write the answer; teshiele.com does not keep it.' if api else ''}</p>
+<p class="small mute mb0">Please don&rsquo;t include confidential details. The instant match runs in your browser and nothing is sent anywhere.{' The full readout sends your text to an AI model to write the answer; First Tonne does not keep it.' if api else ''}</p>
 </form></div></section>
 <section class="alt tight" id="mres" hidden><div class="wrap"><div id="mout"></div><div id="aiout"></div></div></section>
 <section class="tight"><div class="wrap prose"><h2>How it works</h2>

@@ -214,7 +214,7 @@ def build(g, L):
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     home = f'''<section class="lib-hero home3"><div class="wrap">
-<p class="kick">Lab to plant &middot; Every step, every seat</p>
+<p class="kick rot-k">Your first <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>tonne.</b></span> <span class="rot-s">Lab to plant &middot; every step, every seat</span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
 {f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
 <div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
@@ -240,7 +240,7 @@ def build(g, L):
 <p class="mute">No consulting. The reference is free, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{g.optin()}</div></div></section>'''
-    page('/', f'{g.AUTHOR} | The open reference for scaling deep tech, from lab to plant',
+    page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
          home, tail=PICK_JS, bodycls='lib', head=CASES_CSS if HAS else '')
 
@@ -292,7 +292,7 @@ def build(g, L):
     # ---------------- About this reference ----------------
     src_line = f'{S["n"]} public cases in {S["sect"]} sectors, coded from {S["src"]} cited sources' if HAS else 'public cases'
     ref = f'''<section class="lib-hero rl-hero"><div class="wrap"><p class="kick">About this reference</p><h1>How this<br><em>reference</em> works{ast()}</h1>
-<p class="lede rl-lede">teshiele.com is an open reference on scaling deep tech: taking new technology from the first lab result to a plant that pays, and then to the second one. This page sets out what it covers, how it&rsquo;s built, where its facts come from and the standards it holds itself to.</p>
+<p class="lede rl-lede">First Tonne is an open reference on scaling deep tech: taking new technology from the first lab result to a plant that pays, and then to the second one. This page sets out what it covers, how it&rsquo;s built, where its facts come from and the standards it holds itself to.</p>
 <nav class="rl-jump small"><a href="#scope">Scope</a><a href="#method">Method</a><a href="#sources">Sources</a><a href="#standards">Standards</a><a href="#who">Who</a><a href="#cite">How to cite</a></nav></div></section>
 <section class="tight prose-sec" id="scope"><div class="wrap g2" style="align-items:start"><div><p class="kick">Scope</p><h2>What it covers</h2></div><div class="prose">
 <p>Deep tech here means technology that has to be manufactured at scale before it can earn money: new materials, chemicals and fuels, batteries, biomanufacturing, semiconductors, clean energy, carbon capture, food technology and hardware. The reference covers the stretch from a working lab result (roughly technology readiness level 4) to the second commercial plant (level 9 and beyond).</p>
@@ -312,9 +312,9 @@ def build(g, L):
 <ul><li><b>Cited and dated.</b> Facts link to sources; case pages show when they were last checked.</li><li><b>Composites are labelled.</b> The books use &ldquo;field notes&rdquo; to show how things typically go. They are clearly marked composites, never disguised true stories about real people or companies.</li><li><b>Fair to both sides.</b> The chapters set out the strongest case against their own advice.</li><li><b>Corrections.</b> If something is wrong, write to <a href="mailto:{CFG.get("contact_email") or "hello@teshiele.com"}">{CFG.get("contact_email") or "hello@teshiele.com"}</a>. Errors are fixed and the page&rsquo;s date is updated.</li><li><b>Independent.</b> No consulting, no sponsors and no paid placements. The books are sold; everything else is free, with no sign-up.</li><li><b>AI, used openly.</b> AI tools help with research, drafting and checking. Every source is opened and every claim is reviewed by the author before it is published.</li></ul></div></div></section>
 <section class="tight" id="who"><div class="wrap g2" style="align-items:center"><div><p class="kick">Who is behind it</p><h2>Founded by Teshiele Devprasad</h2><p class="mute">{g.BIO_SHORT}</p><p><a class="btn ghost" href="/about/">About the author</a></p></div><div>{g.photo('ph-a')}</div></div></section>
 <section class="alt tight" id="cite"><div class="wrap g2" style="align-items:start"><div><p class="kick">How to cite</p><h2>Using this reference</h2></div><div class="prose">
-<p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; The deep tech scale-up case library, teshiele.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
+<p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; First Tonne case library, FirstTonne.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
 <p>Each source keeps its own copyright; follow the links to the originals.</p></div></div></section>'''
     page('/reference/', 'About this reference: scope, method, sources and editorial standards',
-         'How teshiele.com works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
+         'How First Tonne works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
          ref, cur='/about/')
     return urls
