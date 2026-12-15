@@ -151,7 +151,7 @@ def build(g, L):
             o += (f'<a class="dc-col" href="{q}"><span class="dc-n">{len(g_)}</span><span class="dc-d">' + ''.join(f'<i style="background:{DCOL[c["outcome"]]}" title="{esc(c["title"])}"></i>' for c in g_) +
                   f'</span><span class="dc-h"><b>GATE {l}</b>{GATE_NAMES[l]}</span></a>')
         key = ''.join(f'<span><i style="background:{DCOL[k]}"></i>{v}</span>' for k, v in OUT.items())
-        return f'<figure class="dcw"><figcaption class="dc-t">{title}</figcaption><div class="dc" role="img" aria-label="{esc(title)}">{o}</div><div class="dc-k">{key}</div></figure>'
+        return f'<figure class="dcw"><figcaption class="dc-t">{title}</figcaption><div class="dc" role="img" aria-label="{esc(title)}">{o}</div><div class="dc-k">{key}</div><p class="dc-note">Why so few at Gates A and B? Projects that stop early rarely leave a public record, so a library built only on public sources fills up where failures get big and visible: the plant gates. The small numbers are a gap in the public record, not in reality. <a href="/cases/method/">How cases are chosen</a>.</p></figure>'
 
     def bench_html(items):
         return '<div class="bm">' + ''.join(
@@ -179,7 +179,7 @@ def build(g, L):
 <div class="nums-b"><div><h4>How the {S["n"]} cases turned out</h4>{outcome_bar(S["oc"], S["n"])}</div>
 <div><h4>The most common ways they went wrong</h4><ol class="fl">{"".join(f'<li><a href="/cases/?fail={k}"><span>{FAILS[k]}</span><b>{v}</b></a></li>' for k, v in top)}</ol>
 <p class="small mute">A case can carry more than one.</p></div></div>
-{dots(CS, 'Every case, by the gate where it was decided')}
+{dots(CS, 'Where the public record catches them: every case, by the gate where it was decided')}
 </div></section>'''
 
     # ---------------- role tiles ----------------
@@ -195,10 +195,10 @@ def build(g, L):
         cov = {'A': ['lab', 'pilot', 'foak'], 'B': ['pilot', 'foak'], 'C': ['pilot', 'foak'], 'D': ['foak'], 'E': ['foak']}
         for l in 'ABCDE':
             bars = ''.join(f'<i style="background:{BY[k]["col"]}" title="{BY[k]["title"]}"></i>' for k in cov[l] if k in BY)
-            nc = f'<a class="gm-c" href="/cases/?gate={l}">{S["gate"][l]} cases</a>' if HAS else ''
+            nc = f'<a class="gm-c" href="/cases/?gate={l}">Cases &rarr;</a>' if HAS else ''
             o += f'<div class="gm"><a class="gm-h" href="/read/gates/#gate-{l.lower()}"><span class="gl">{l}</span><h4>{GATE_NAMES[l]}</h4><p>{GATE_Q[l]}</p></a><div class="gm-f"><span class="bars">{bars}</span>{nc}</div></div>'
         key = ' '.join(f'<span><i style="background:{b["col"]}"></i>{b["title"]}</span>' for b in BOOKS)
-        return f'<div class="spine gmap">{o}</div><p class="spk small mute">Colour bars show which core text covers each gate in depth: {key}. Case counts show where each case was decided.</p>'
+        return f'<div class="spine gmap">{o}</div><p class="spk small mute">Colour bars show which core text covers each gate in depth: {key}. </p>'
 
     FEAT = ['kior', 'northvolt', 'neste-nexbtl', 't2-laboratories', 'moderna-mrna-scale-up', 'amgen-reproducibility']
     feat = ''.join(card(CB[s]) for s in FEAT if s in CB)
@@ -219,7 +219,7 @@ def build(g, L):
 {f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
 <div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
 <div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
-<h2 class="rts-h">What it does for your seat</h2>{tiles()}
+<div class="seat-h"><p class="kick">Pick your seat</p><h2 class="big mb0">What it does<br><em>for you.</em></h2></div>{tiles()}
 </div></section>
 {numbers()}
 <section class="tight"><div class="wrap">{picker()}</div></section>
