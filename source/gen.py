@@ -71,6 +71,18 @@ def ld_json(path,full,desc,ld):
         else: extra.append(n)
     g={'@context':'https://schema.org','@graph':ld_base()+[wp]+extra}
     return '\n<script type="application/ld+json">'+json.dumps(g,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
+def ftw(t,cls=''):
+    """First Tonne wordmark letters: every o is a lit sphere, every i carries a sphere seed. Decorative; pair with text for screen readers."""
+    out=[];n=0
+    for ch in t:
+        if ch=='o': out.append(f'<i class="orb" style="--n:{n}"></i>')
+        elif ch=='i': out.append(f'<span class="l ii" style="--n:{n}">\u0131<i class="seed"></i></span>')
+        elif ch==' ': out.append(' ')
+        elif ch=='\n': out.append('<br>')
+        else: out.append(f'<span class="l" style="--n:{n}">{ch}</span>')
+        n+=1
+    return f'<span class="ftw{(" "+cls) if cls else ""}" aria-hidden="true">'+''.join(out)+'</span>'
+
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
@@ -90,12 +102,13 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=16">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=17">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo" href="/" aria-label="First Tonne, home">FIRST TONNE<b>*</b></a>
+<a class="logo lg" href="/" aria-label="First Tonne, home">{ftw("first tonne")}</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -104,13 +117,13 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">FIRST TONNE<b>*</b></a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
 <div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/reference/">About this reference</a></li><li><a href="/library/">The core texts</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=2" defer></script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}
 </body>
 </html>
 '''
@@ -551,7 +564,7 @@ page('/404.html','Page not found','This page does not exist.',
 <h1 class="display">This page didn't<br><em>scale.</em></h1><p class="lede">It may have moved, or it never made it out of the pilot plant.</p>
 <div class="ctas"><a class="btn" href="/">Go to the homepage</a><a class="btn ghost" href="/book/">See the book</a></div></div></section>''')
 
-open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0D0D0F"/><g fill="#FF4D1C" transform="translate(32 32)"><rect x="-5" y="-24" width="10" height="48"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(60)"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(-60)"/></g></svg>')
+open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#2EE9FF"/><stop offset="1" stop-color="#0A8FA3"/></radialGradient></defs><rect width="64" height="64" rx="14" fill="#07090D"/><circle cx="32" cy="32" r="17" fill="#2EE9FF" opacity=".25"/><circle cx="32" cy="32" r="15" fill="url(#g)"/></svg>')
 open(OUT+'/robots.txt','w').write(f'''# FirstTonne.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
 
 # Everyone, including Googlebot (Google Search, AI Overviews, AI Mode) and Bingbot (Bing and Copilot)

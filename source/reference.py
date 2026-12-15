@@ -214,7 +214,7 @@ def build(g, L):
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     home = f'''<section class="lib-hero home3"><div class="wrap">
-<p class="kick rot-k">Your first <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>tonne.</b></span> <span class="rot-s">Lab to plant &middot; every step, every seat</span></p>
+<p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span> <span class="rot-s">Lab to plant &middot; every step, every seat</span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
 {f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
 <div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>

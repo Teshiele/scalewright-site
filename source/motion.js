@@ -3,13 +3,38 @@
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var d = document, root = d.documentElement;
   root.classList.add('mo');
-  // rotating word in the home kicker: tonne, wafer, dose, gigawatt-hour
+  // First Tonne wordmark: letters rise, the o drops in as a sphere, the seed lands on the i
+  function ftw(t) {
+    var h = '', n = 0;
+    t.split('').forEach(function (c) {
+      if (c === 'o') h += '<i class="orb" style="--n:' + n + '"></i>';
+      else if (c === 'i') h += '<span class="l ii" style="--n:' + n + '">\u0131<i class="seed"></i></span>';
+      else h += '<span class="l" style="--n:' + n + '">' + c + '</span>';
+      n++;
+    });
+    return '<span class="ftw go" aria-hidden="true">' + h + '</span>';
+  }
+  function play(w) { w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); }
+  // header logo plays once per visit, and again on hover; the footer logo plays when it scrolls into view
+  var hl = d.querySelector('.hd .logo .ftw');
+  if (hl) {
+    var seen = false; try { seen = sessionStorage.getItem('ftSeen'); sessionStorage.setItem('ftSeen', 1); } catch (e) {}
+    if (!seen) play(hl);
+    hl.parentNode.addEventListener('mouseenter', function () { play(hl); });
+  }
+  var fl = d.querySelector('.ft .logo .ftw');
+  if (fl) {
+    fl.classList.add('pre');
+    new IntersectionObserver(function (es, o) { es.forEach(function (x) { if (x.isIntersecting) { fl.classList.remove('pre'); play(fl); o.disconnect(); } }); }, { threshold: 0.6 }).observe(fl);
+  }
+  // rotating word in the home kicker, drawn in the wordmark style: tonne, wafer, dose, gigawatt-hour
   d.querySelectorAll('.rot[data-words]').forEach(function (r) {
     var w = r.getAttribute('data-words').split('|'), i = 0, b = r.querySelector('b');
+    var first = b.querySelector('.ftw'); if (first) play(first);
     setInterval(function () {
       b.classList.add('out');
-      setTimeout(function () { i = (i + 1) % w.length; b.textContent = w[i]; b.classList.remove('out'); }, 380);
-    }, 2600);
+      setTimeout(function () { i = (i + 1) % w.length; b.innerHTML = ftw(w[i]); b.classList.remove('out'); }, 320);
+    }, 3200);
   });
   var SEL = '.rt,.cc,.nm,.bm-i,.tq,.lb,.rq li,.idx div,.spine>*,.rl-read li,.rl-tools li,.tool,.pth-a,.pth-p,.pth-side>div,.std li,.fl li,.bp-part,.card,.scg,section h2.big,section .lede.w';
   var els = [].slice.call(d.querySelectorAll(SEL)).filter(function (e) { return !e.closest('.lib-hero .wrap>h1'); });
