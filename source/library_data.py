@@ -35,3 +35,15 @@ PO_TAGS={1:('D','cib','money'),2:('DP','cei',''),3:('D','icbp',''),4:('D','ceib'
 IW_TAGS={1:('L','scibp',''),2:('L','sc',''),3:('L','sci','money customers'),4:('L','sc','money'),5:('L','se','safety'),6:('L','se',''),7:('L','se',''),
 8:('L','sc','customers'),9:('L','s','ai'),10:('L','se',''),11:('L','s','safety'),12:('L','sc','ai'),13:('LD','sc',''),14:('LD','sec','team'),
 15:('L','sc','ip'),16:('L','cisp','money')}
+SS_CH=[(1,'The second valley','New plants are usually late, over budget and slow to ramp up. Plan and fund for that, and judge every forecast against the base rates.'),
+(2,"Tesh's Five Gates on one page",'Five gates, five questions. Each releases a capped sum against written evidence, and the lowest readiness score is the true one.'),
+(3,'Before Gate A: built to scale?','Score the invention on the Scale-Ready Check, and fix at the bench whatever can be fixed there.'),
+(4,'Gate A: Lab to next scale','List the questions the next scale must answer, then choose the cheapest unit that answers all of them.'),
+(5,'Gate B: Pilot to demonstration','Ask for the longest closed-loop run on real feed, what it found, and how the cost model changed.'),
+(6,'Gate C: Final investment decision','Before the big cheque, ask what class the estimate is, what a slow ramp-up does, and who has signed to buy.'),
+(7,'Gate D: Commissioning to steady operation','Fund the ramp-up as a project, track losses weekly, and start the revenue line when the customer qualifies the product.'),
+(8,'Gate E: First plant to second plant','Copy what worked, change only what plant one proved, and choose how you will grow before plant two.'),
+(9,'What runs through every gate','At every gate: what happens when things fail, who runs the next scale, what is written down, and where the AI has been tested.'),
+(10,"The board's job",'Ask each gate&rsquo;s question, check the evidence against what was agreed, and write the stop rule before the vote.')]
+SS_PARTS=[(1,'I','The map'),(3,'II','Gate by gate'),(9,'III','Across every gate')]
+SS_TAGS={1:(A,'ibp',''),2:(A,'ibp',''),3:('L','ibs',''),4:('LD','ib',''),5:('DP','ib',''),6:('F','ibp','money'),7:('F','ib',''),8:('T','ibp',''),9:(A,'ib','ai team safety'),10:(A,'bi','')}

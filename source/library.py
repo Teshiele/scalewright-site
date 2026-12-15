@@ -33,6 +33,11 @@ def build(g):
           promise='Everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.',
           ch=D.FOAK_CH,parts=D.FOAK_PARTS,tags=D.FOAK_TAGS,url='/book/',img=None,
           cover_alt='Cover of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, by Teshiele Devprasad'),
+     dict(key='digest',slug='scaling-sold-separately',title='Scaling Sold Separately',sub='Deep Tech from Bench to Profit, the Short Version',span='All five gates, the short version',col='#2EE6A6',ink='#0F8A62',
+          who='For executives, boards and investors short of time',gates='All five gates, A to E, one chapter each',framework='Tesh&rsquo;s Five Gates, with the questions to ask at each',
+          promise='The whole road from lab bench to a plant that pays, in Tesh&rsquo;s Five Gates: what has to be true at each gate, and the questions that catch trouble before the money does.',
+          ch=D.SS_CH,parts=D.SS_PARTS,tags=D.SS_TAGS,url='/books/scaling-sold-separately/',img='scaling-sold-separately',
+          cover_alt='Cover of Scaling Sold Separately: Deep Tech from Bench to Profit, the Short Version, by Teshiele Devprasad'),
     ]
     for b in BOOKS:
         c=BK.get(b['key'],{})
@@ -42,7 +47,7 @@ def build(g):
     BY={b['key']:b for b in BOOKS}
     def ch_url(b,n,t):
         if b['key']=='foak': return foak_url(n,t)
-        if b['read']: return f"{b['read']}#ch-{n}"
+        if b['read']: return f"{b['read']}{n:02d}-{g.READSLUG(html.unescape(t).replace('&rsquo;', '’'))}/"
         return f"{b['url']}#ch-{n}"
     def cover_img(b,cls='',lazy=True):
         if b['key']=='foak': return g.cover(flat=False,lazy=lazy).replace('class="cover','class="cover lib-cv'+(' '+cls if cls else ''))
@@ -73,6 +78,7 @@ def build(g):
     PRIMARY={'L':'lab','D':'pilot','P':'foak','F':'foak','T':'foak'}
     def primary_for(sk,rk):
         k=PRIMARY[sk]
+        if rk=='b' and 'digest' in BY: k='digest'  # boards and executives start with the short version
         return BY.get(k) or BY['foak']
     def chapters(b,sk,rk,limit=12):
         rows=[]

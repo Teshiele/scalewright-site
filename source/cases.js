@@ -164,6 +164,9 @@
     if (!items.length) return '';
     return '<div class="card mbench"><h2 class="side-h">Projects like yours, by the numbers</h2><ul>' + items.join('') + '</ul><p class="small mute mb0">Library figures come from the coded fields of every case. The cases are chosen to teach, so treat them as patterns, not odds; the outside evidence gives the wider picture. <a href="/cases/method/#sources">Data sources and method</a>.</p></div>';
   }
+  function courseCard(c, why) {
+    return '<div class="card mcourse"><p class="kick">Go deeper</p><h3><a href="' + esc(c.url) + '">' + esc(c.name) + '</a></h3><p>' + esc(why || c.blurb) + '</p><a class="btn sm" href="' + esc(c.url) + '">See the course</a></div>';
+  }
   function render(text) {
     var r = match(text), L = DATA.labels; last = { text: text, r: r };
     res.hidden = false; aiout.innerHTML = '';
@@ -185,6 +188,8 @@
       '<div class="card"><h2 class="side-h">Read first</h2><ul>' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Ch ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') + '</ul>' +
       (tools.length ? '<h2 class="side-h" style="margin-top:18px">Tools</h2><ul>' + tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>' : '') + '</div></aside></div>';
     h += benchBox(r.stage || top[0].c.stage, top[0].c.sector);
+    var st = r.stage || top[0].c.stage, co = (DATA.courses || []).filter(function (c) { return !c.stages.length || c.stages.indexOf(st) > -1; })[0];
+    if (co) h += courseCard(co, '');
     if (M.dataset.api) h += '<div class="ai-go"><button type="button" class="btn" id="aigo">Get the full readout</button><span class="small mute">An AI model compares your project with these cases and explains the gates at risk. Takes about 20 seconds.</span><div id="tsw" class="tsw"></div></div>';
     out.innerHTML = h;
     var go = $('#aigo'); if (go) go.addEventListener('click', ai);
@@ -239,6 +244,8 @@
     var chs = (j.chapters || []).filter(function (n) { return L.chapter[n]; }), tools = (j.tools || []).filter(function (t) { return L.tool[t]; });
     if (chs.length || tools.length) h += '<h3>Read and use</h3><ul class="ticks">' + chs.map(function (n) { return '<li><a href="' + L.chapter_url[n] + '">Chapter ' + n + '. ' + esc(L.chapter[n]) + '</a></li>'; }).join('') +
       tools.map(function (t) { return '<li><a href="' + L.tool[t][1] + '">' + esc(L.tool[t][0]) + '</a></li>'; }).join('') + '</ul>';
+    var co = j.course && (DATA.courses || []).filter(function (c) { return c.key === j.course.key; })[0];
+    if (co) h += courseCard(co, j.course.why);
     h += '<p class="note">Written by an AI model from the cases in this library only. It can be wrong: read the cases and their sources before relying on it. This is not advice.</p></div>';
     return h;
   }

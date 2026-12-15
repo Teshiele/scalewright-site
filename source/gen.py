@@ -18,8 +18,9 @@ CFG=dict(
   # The library. Amazon links stay empty until each book is live on KDP; empty = no buy button.
   # read = the book's free web edition path once it exists (e.g. /read/pilot-optional/). show=False keeps a book off the site.
   books=dict(
-    lab=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
-    pilot=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
+    lab=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/it-works-in-the-lab/'),
+    pilot=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/pilot-optional/'),
+    digest=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/scaling-sold-separately/'),
     foak=dict(show=True, amazon_print='', amazon_kindle='', read='/read/'),
   ),
 )
@@ -103,7 +104,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=18">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=19">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -249,25 +250,28 @@ SER_STAGES=[('Lab','TRL 3&ndash;4'),('Pilot','TRL 5&ndash;6'),('Demo','TRL 7'),(
 # (gate letter, column it sits before)
 SER_GATES=[('A',2),('B',3),('C',4),('D',4.5),('E',5)]
 SERIES=[
- dict(n='3',verb='Design',key='b3',status='Planned, after Pilot Optional',title='It Works in the Lab',subtitle='Scaling Deep Tech from the Bench Up',sub='Bench to next scale',start=1,end=3,
+ dict(n='3',verb='Design',key='b3',status='Read free now',href='/read/it-works-in-the-lab/',title='It Works in the Lab',subtitle='Scaling Deep Tech from the Bench Up',sub='Bench to next scale',start=1,end=3,
       who='For scientists and founders',
       line='The choices at the bench that decide whether an invention survives the plant, and how to make them before anyone asks.'),
- dict(n='2',verb='Decide',key='b2',status='Coming January 2027',title='Pilot Optional',subtitle='Scaling Deep Tech from Lab Straight to Plant',sub='Lab to first plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
+ dict(n='2',verb='Decide',key='b2',status='Read free now',href='/read/pilot-optional/',title='Pilot Optional',subtitle='Scaling Deep Tech from Lab Straight to Plant',sub='Lab to first plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
       who='For CTOs and engineers',
       line='When you can go straight from lab to plant, what has to replace the pilot when you do, and when you really can&rsquo;t.'),
  dict(n='1',verb='Build',key='b1',status='Read free now',title='First of a Kind',subtitle='Scaling Deep Tech from Pilot Plant to Profit',sub='Pilot to profit',start=2,end=6,href='/read/',
       who='For investors, CTOs, engineers and scientists',
       line='Everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.'),
+ dict(n='4',verb='Brief',key='b4',status='Read free now',href='/read/scaling-sold-separately/',title='Scaling Sold Separately',subtitle='Deep Tech from Bench to Profit, the Short Version',sub='The whole road, the short version',start=1,end=6,
+      who='For executives, boards and investors',
+      line='What has to be true at each of the five gates, and the questions that catch trouble before the money does.'),
 ]
 SER_DIMS=[
- ('Technology and process','Routes, materials and lab methods that survive scale-up','What a pilot proves that lab data and models can&rsquo;t, and what can stand in for it','Scale-up physics, recycles, impurities, design, commissioning, ramp-up'),
- ('Money','A first cost model from the bench, and designing out the expensive steps','The cost and time of a pilot against the risk it actually retires','Capital estimates, contingency, funding the valley, the second plant'),
- ('Customers and market','A specification a customer will buy against, before the lab locks the product','Samples and qualification when there is no pilot material','Offtake, customer qualification, first sales'),
- ('Risk and safety','Inherently safer choices made at the bench','Which risks a pilot retires, and how else to retire them','Process safety, hazard studies, operating risk'),
- ('People and organisation','Scientists and engineers working together from day one','Who makes the skip call, and on what evidence','Teams, operators, contractors and every handover'),
- ('IP and regulation','Protecting what scales, not just what works','Permits and regulators without a pilot track record','IP strategy, permitting, licensing'),
- ('AI and data','Lab data habits that models can use later','Where models and digital twins can stand in for pilot data, and where they can&rsquo;t','An AI lens in every chapter'),
- ('Tesh’s Five Gates','Before and at Gate A','Gate A, and how Gates B and C change without a pilot','All five gates, A to E'),
+ ('Technology and process','Routes, materials and lab methods that survive scale-up','What a pilot proves that lab data and models can&rsquo;t, and what can stand in for it','Scale-up physics, recycles, impurities, design, commissioning, ramp-up','The questions that test any technical claim, gate by gate'),
+ ('Money','A first cost model from the bench, and designing out the expensive steps','The cost and time of a pilot against the risk it actually retires','Capital estimates, contingency, funding the valley, the second plant','What to fund at each gate, and what a slow ramp-up costs'),
+ ('Customers and market','A specification a customer will buy against, before the lab locks the product','Samples and qualification when there is no pilot material','Offtake, customer qualification, first sales','Who has signed to buy, and when revenue really starts'),
+ ('Risk and safety','Inherently safer choices made at the bench','Which risks a pilot retires, and how else to retire them','Process safety, hazard studies, operating risk','What happens when things fail, asked at every gate'),
+ ('People and organisation','Scientists and engineers working together from day one','Who makes the skip call, and on what evidence','Teams, operators, contractors and every handover','Who runs the next scale, and the board&rsquo;s job'),
+ ('IP and regulation','Protecting what scales, not just what works','Permits and regulators without a pilot track record','IP strategy, permitting, licensing','What is written down, and who owns it'),
+ ('AI and data','Lab data habits that models can use later','Where models and digital twins can stand in for pilot data, and where they can&rsquo;t','An AI lens in every chapter','Where the AI has been tested, and where it hasn&rsquo;t'),
+ ('Tesh’s Five Gates','Before and at Gate A','Gate A, and how Gates B and C change without a pilot','All five gates, A to E','All five gates, one chapter each'),
 ]
 def series(intro=True):
     cols=''.join(f'<div class="sr-st" style="grid-column:{i+2}"><b>{s}</b><span>{t}</span></div>' for i,(s,t) in enumerate(SER_STAGES))
@@ -278,15 +282,15 @@ def series(intro=True):
         skip='<span class="sr-skip" aria-hidden="true">skip &middot; shrink &middot; keep</span>' if b.get('skip') else ''
         rows+=(f'<div class="sr-row {b["key"]}"><div class="sr-lab"><span class="sr-n">{b["verb"]}</span></div>'
                f'<div class="sr-bar" style="grid-column:{b["start"]+1}/{b["end"]+1}">{skip}<div class="sr-txt"><p class="sr-sub">{b["sub"]}</p><h3>{b["title"]}<b class="sr-ast">*</b></h3><p class="sr-subt">{b["subtitle"]}</p><p class="sr-line">{b["line"]}</p><p class="sr-who">{b["who"]}</p>{tag}</div></div></div>')
-    dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for d,a,b,c in SER_DIMS)
-    head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Three books.<br><em>One journey.</em></h2></div>'
-          '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, and together they cover the whole scale-up of deep tech, from the first bench result to the second plant.</p></div>') if intro else ''
-    return f'''{head}<figure class="series" aria-label="The three-book series mapped onto the scale-up journey from lab to plant two">
+    dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td><td>{e}</td></tr>' for d,a,b,c,e in SER_DIMS)
+    head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Four books.<br><em>One journey.</em></h2></div>'
+          '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, together they cover the whole scale-up of deep tech, from the first bench result to the second plant, and the fourth gives the whole road in short. All four are free to read here.</p></div>') if intro else ''
+    return f'''{head}<figure class="series" aria-label="The four-book series mapped onto the scale-up journey from lab to plant two">
 <div class="sr-grid"><div class="sr-st sr-corner"><span>Stage</span></div>{cols}
 <div class="sr-gates" style="grid-column:2/7"><span class="sr-gl">Tesh’s Five Gates</span>{gates}</div>
 {rows}</div>
-<figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Scope of the two books still being written may change. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
-<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
+<figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
+<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th><th scope="col" class="c4">Brief<br><span>Scaling Sold Separately</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
 
 # ================= BOOK =================
 BOOK_FAQ_HTML,BOOK_FAQ_LD=faq(BOOK_FAQ,'Questions about scaling deep tech')

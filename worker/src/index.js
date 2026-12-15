@@ -17,6 +17,9 @@ const CATALOGUE = CASES.map((c) => `${c.slug} | ${c.title} | ${c.sector} | ${c.s
 const CHAPTER_TEXT = Object.entries(LIB.labels.chapter).map(([n, t]) => `${n}. ${t}`).join('\n');
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 
+const COURSES = LIB.courses || [];
+const COURSE_KEYS = COURSES.map((c) => c.key);
+const COURSE_TEXT = COURSES.map((c) => `${c.key}: ${c.name}. ${c.blurb} Best for: ${c.for} [stages: ${(c.stages || []).join(', ') || 'all'}]`).join('\n');
 const EVIDENCE = (LIB.evidence || []).map((e) => `- ${e.publisher} (${e.year}), "${e.title}": ${e.finding} [stages: ${e.stages.join(', ') || 'all'}; sectors: ${e.sectors.join(', ') || 'all'}]`).join('\n');
 const SYSTEM = `You compare a reader's deep tech scale-up project with a fixed library of public case studies, for the free case matcher on FirstTonne.com.
 
@@ -38,7 +41,10 @@ ${CHAPTER_TEXT}
 Tools you may point to (use the key):
 ${TOOL_TEXT}
 
-Catalogue (slug | title | sector | stage | outcome):
+${COURSES.length ? `Courses you may recommend (use the key), only when one clearly fits the reader's stage and problem; otherwise use "none". Give one plain sentence on why it fits their situation. Never oversell.
+${COURSE_TEXT}
+
+` : ''}Catalogue (slug | title | sector | stage | outcome):
 ${CATALOGUE}`;
 
 const SCHEMA = {
@@ -63,6 +69,11 @@ const SCHEMA = {
     tools: { type: 'array', items: { type: 'string' }, description: 'Zero to two tool keys.' },
   },
 };
+if (COURSES.length) {
+  SCHEMA.required.push('course');
+  SCHEMA.properties.course = { type: 'object', additionalProperties: false, required: ['key', 'why'], description: 'A course to recommend, or key "none".',
+    properties: { key: { type: 'string', enum: [...COURSE_KEYS, 'none'] }, why: { type: 'string' } } };
+}
 
 function detail(c) {
   const m = c.metrics ? Object.entries(c.metrics).filter(([k]) => !['approx', 'min'].includes(k)).map(([k, v]) => `${k}=${v}`).join(', ') : '';
@@ -114,6 +125,7 @@ function clean(out) {
     lessons: (out.lessons || []).slice(0, 5).map((l) => clip(l, 300)),
     chapters: [...new Set((out.chapters || []).filter((n) => CHAPTERS.includes(n)))].slice(0, 3),
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
+    course: out.course && COURSE_KEYS.includes(out.course.key) ? { key: out.course.key, why: clip(out.course.why, 400) } : null,
   };
 }
 

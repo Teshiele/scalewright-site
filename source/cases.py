@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '5'  # bump to bust caches of cases.css / cases.js
+V = '6'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -338,6 +338,23 @@ for l, t, q in gen.GATES:
         cs, f'Gate {l}', f'<p class="small"><a href="/read/gates/#gate-{l.lower()}">The full Gate {l} check in the book</a></p>')
 
 # ---------------- matcher ----------------
+def _match_sources():
+    n_src = sum(len(c['sources']) for c in CASES)
+    pubs = sorted({src['publisher'] for c in CASES for src in c['sources']})
+    ev = ''.join(f'<li><a href="{esc(e["url"])}" rel="noopener">{esc(e["publisher"])}, {esc(e["title"])} ({esc(str(e["year"]))})</a>. {esc(e["finding"])}</li>' for e in EVID['evidence'])
+    cats = ''.join(f'<li><b>{esc(g["group"])}:</b> ' + ', '.join(esc(i[0]) for i in g['items']) + '.</li>' for g in EVID['catalogue'])
+    return f'''<section class="alt tight" id="what-it-knows"><div class="wrap prose"><p class="kick">Sources</p><h2>What the matcher draws on</h2>
+<p>The matcher does not search the web and does not use paid databases. Everything it can say comes from four places, all of them open for you to check.</p>
+<ol>
+<li><b>{len(CASES)} public cases</b>, each written for this library from <b>{n_src} dated public sources</b>: audit reports, safety investigations, public funding records, company filings and court records, and the trade and science press, from {len(pubs)} different publishers. Every case lists its sources at the bottom of its page. <a href="/cases/">Browse the cases</a>.</li>
+<li><b>The library&rsquo;s own numbers</b>: cost growth, delays, ramp-up and outcomes, coded the same way for every case and never guessed. <a href="/cases/method/">How cases are coded</a>.</li>
+<li><b>Outside evidence</b> from published studies, audits and trackers, so a project is set against the wider field and not only against these cases:<ul>{ev}</ul></li>
+<li><b>The books</b>: Tesh&rsquo;s Five Gates, the chapters and the tools, all free to read on this site. <a href="/read/">Read online</a>.</li>
+</ol>
+<p>The open records the library is built from:</p><ul>{cats}</ul><p><a href="/cases/method/#sources">The full list of data sources, with links</a>.</p>
+<p class="small mute">The AI readout is told to use only these cases and this evidence, to name cases only from the library, and to use no other statistics. Its answers are checked against the library before you see them.</p></div></section>'''
+MATCH_SOURCES = _match_sources()
+
 api = CONF.get('matcher_api', '').strip(); site_key = CONF.get('turnstile_sitekey', '').strip()
 ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
 body = f'''<section class="hero lib-hero"><div class="wrap">
@@ -354,7 +371,8 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <section class="tight"><div class="wrap prose"><h2>How it works</h2>
 <p>The matcher compares your description with every case in the <a href="/cases/">library</a>: the technology, the sector, the stage and the problems each case ran into. It shows the closest cases and why they matched, the gates those cases were decided at, and their lessons.</p>
 {'<p>The full readout goes a step further. An AI model reads your description and the closest cases, and explains the similarities, the gates at risk and what to ask. It may only use cases from this library, and every case it names links to its sources.</p>' if api else ''}
-<p>It is a starting point for your own thinking, not advice. Read the cases and their sources before relying on them.</p></div></section>'''
+<p>It is a starting point for your own thinking, not advice. Read the cases and their sources before relying on them.</p></div></section>
+{MATCH_SOURCES}'''
 gen.page('/cases/match/', 'Case matcher: find deep tech scale-up cases like your project',
          'Describe your deep tech project and find the most similar scale-up cases, the gates at risk, and the book chapters and tools to read first. Free, no sign-up.',
          body, cur='/cases/', head=HEAD + ts, tail=TAIL,
@@ -449,6 +467,9 @@ mdata = {'labels': {'sector': {k: v[0] for k, v in SECTORS.items()}, 'outcome': 
                    | {'gates_at_risk': c.get('gates_at_risk', []), 'tools': c.get('tools', []), 'metrics': c.get('metrics', {})} for c in ordered],
          'bench': {'stage': BENCH_STAGE, 'sector': BENCH_SECTOR, 'all': BENCH_ALL}}
 mdata['labels']['metric'] = {k: v[0] for k, v in METRICS.items()}
+# Courses the matcher may recommend. Only courses marked live are published, so nothing points at a course that is not open yet.
+mdata['courses'] = [{k: co.get(k, d) for k, d in (('key', ''), ('name', ''), ('url', ''), ('blurb', ''), ('for', ''), ('stages', []), ('topics', []))}
+                    for co in CONF.get('courses', []) if co.get('live') and co.get('key') and co.get('url')]
 mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')} for e in EVID['evidence']]
 json.dump(mdata, open(OUT + '/cases/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 import csv

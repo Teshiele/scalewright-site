@@ -18,3 +18,15 @@
 - A Cloudflare Worker (`worker/src/index.js`) that sends the visitor's description and the instant-match shortlist to Claude Opus 5.5 (low effort, server-side refusal fallback) and returns a readout limited to library cases. Output is checked against the library before it is returned.
 - Guardrails: allowed origins only (teshiele.com and Netlify deploy previews), 30 to 1,500 characters, Turnstile check, 20 readouts a day in total and 3 an hour / 6 a day per visitor (counted in a Durable Object against a daily-salted IP hash; text is never stored). Set a monthly spend limit on the Anthropic key as the hard stop.
 - `.github/workflows/case-matcher.yml` deploys it on pushes to main that touch `worker/` or `site/cases/data.json`, once these Actions secrets exist: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ANTHROPIC_API_KEY`, `TURNSTILE_SECRET`. Then put the Worker URL and the Turnstile site key in `source/cases_config.json` and rebuild.
+
+### Course recommendations in the matcher
+
+`source/cases_config.json` has a `courses` list. A course appears in the matcher (instant match and AI readout) only when `"live": true`, so nothing points at a course that isn't open yet. Example:
+
+```json
+{"key": "five-gates", "name": "Tesh's Five Gates course", "url": "/course/", "live": true,
+ "blurb": "One line on what it teaches.", "for": "Who it suits and which problems it solves.",
+ "stages": ["pilot-decision", "pilot"], "topics": []}
+```
+
+Rebuild after changing it. The Worker picks the course up from `library.json` on its next deploy.

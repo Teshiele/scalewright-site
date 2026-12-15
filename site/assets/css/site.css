@@ -758,3 +758,6 @@ html.mo .ftw.pre{visibility:hidden}
 .h5g{grid-template-areas:"l r" "b r";align-items:end;row-gap:0}
 .h5l{grid-area:l}.h5r{grid-area:r;align-self:center}.h5b{grid-area:b;align-self:start}
 @media (max-width:900px){.h5g{grid-template-areas:"l" "r" "b";row-gap:32px}.h5-p{font-size:11.5px;gap:6px 14px}.h5-l{margin-top:20px!important}}
+/* fourth book in the series diagram: the short version, mint */
+.b4 .sr-bar{border:1px solid var(--line);border-left:8px solid #2EE6A6}.b4 .sr-sub{color:#2EE6A6}
+.sr-dims thead th.c4{border-bottom-color:#2EE6A6}
