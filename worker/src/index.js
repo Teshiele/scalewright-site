@@ -3,6 +3,7 @@
 // at deploy). The visitor's text is sent to the model and not stored here.
 import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
+import * as ASK from './ask.js';
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
@@ -140,11 +141,18 @@ export default {
 
     let body;
     try { body = await request.json(); } catch { return fail('Bad request.', 400, origin); }
-    const text = clip(body && body.text, MAX_CHARS + 1);
-    if (text.length < MIN_CHARS) return fail('Please describe your project in a little more detail (at least 30 characters).', 400, origin);
-    if (text.length > MAX_CHARS) return fail('Please keep your description under 1,500 characters.', 400, origin);
-    const shortlist = [...new Set((Array.isArray(body.shortlist) ? body.shortlist : []).filter((s) => BY[s]))].slice(0, MAX_SHORTLIST);
-    if (!shortlist.length) return fail('Please run the instant match first.', 400, origin);
+    const isAsk = new URL(request.url).pathname.replace(/\/+$/, '') === '/ask';
+    let v = null, text = '', shortlist = [];
+    if (isAsk) {
+      v = ASK.validate(body);
+      if (v.error) return fail(v.error, 400, origin);
+    } else {
+      text = clip(body && body.text, MAX_CHARS + 1);
+      if (text.length < MIN_CHARS) return fail('Please describe your project in a little more detail (at least 30 characters).', 400, origin);
+      if (text.length > MAX_CHARS) return fail('Please keep your description under 1,500 characters.', 400, origin);
+      shortlist = [...new Set((Array.isArray(body.shortlist) ? body.shortlist : []).filter((s) => BY[s]))].slice(0, MAX_SHORTLIST);
+      if (!shortlist.length) return fail('Please run the instant match first.', 400, origin);
+    }
 
     const ip = request.headers.get('CF-Connecting-IP') || '';
     if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
@@ -155,11 +163,31 @@ export default {
     const take = await (await lim.fetch('https://limiter/take', { method: 'POST', body: JSON.stringify({ who, day, hour,
       cap: +env.DAILY_CAP || 20, perHour: +env.PER_IP_HOUR || 3, perDay: +env.PER_IP_DAY || 6 }) })).json();
     if (!take.ok) {
-      const msg = take.reason === 'cap' ? 'Today’s free readouts have all been used. Please try again tomorrow; the instant match above still stands.'
-        : 'You have reached the limit of free readouts for now. Please try again later; the instant match above still stands.';
+      const tail = isAsk ? ' Meanwhile, the case matcher and the books are free to use without limits.' : ' The instant match above still stands.';
+      const msg = take.reason === 'cap' ? 'Today’s free AI answers have all been used. Please try again tomorrow.' + tail
+        : 'You have reached the limit of free AI answers for now. Please try again later.' + tail;
       return fail(msg, 429, origin);
     }
     const giveBack = () => lim.fetch('https://limiter/give', { method: 'POST', body: JSON.stringify({ who, day, hour }) });
+
+    if (isAsk) {
+      try {
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+        const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low');
+        const res = await client.beta.messages.create(params);
+        if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
+        if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
+        const t = res.content.find((b) => b.type === 'text');
+        const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
+        if (!out.blocks.length) throw new Error('empty answer');
+        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, usage: res.usage }));
+        return reply(out, 200, origin);
+      } catch (e) {
+        await giveBack();
+        console.log('ask failed:', e && (e.status || ''), e && e.message);
+        return fail('The assistant is not available right now. Please try again in a few minutes.', 503, origin);
+      }
+    }
 
     try {
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });

@@ -6,7 +6,7 @@ name: Deploy case matcher
 on:
   push:
     branches: [main]
-    paths: ['worker/**', 'site/cases/data.json', '.github/workflows/case-matcher.yml']
+    paths: ['worker/**', 'site/cases/data.json', 'site/ask/kb.json', '.github/workflows/case-matcher.yml']
   workflow_dispatch:
 jobs:
   deploy:
@@ -21,7 +21,7 @@ jobs:
         with: { node-version: 22 }
       - name: Bundle the case library into the Worker
         if: env.HAS_TOKEN == 'true'
-        run: cp site/cases/data.json worker/src/library.json && cd worker && npm install --no-audit --no-fund
+        run: cp site/cases/data.json worker/src/library.json && cp site/ask/kb.json worker/src/kb.json && cd worker && npm install --no-audit --no-fund
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v3
