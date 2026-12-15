@@ -25,6 +25,14 @@
       var p = new URLSearchParams(); Object.keys(want).forEach(function (k) { p.set(k, want[k]); }); if (terms.length) p.set('q', q.value.trim());
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
+    // A link from a reading path may ask for a stage and role with no tagged cases yet: keep the stage, drop the role.
+    var roleSel = $('select[data-f="role"]', F);
+    if (roleSel && roleSel.value && params.get('stage')) {
+      apply();
+      if (shown.textContent === '0') { var rn = roleSel.options[roleSel.selectedIndex].text.replace(/\s*\(\d+\)$/, ''); roleSel.value = '';
+        var note = document.createElement('p'); note.className = 'small mute'; note.textContent = 'No cases at this stage are tagged for ' + rn.toLowerCase() + ' yet, so all cases at this stage are shown.';
+        shown.parentNode.parentNode.insertBefore(note, shown.parentNode.nextSibling); }
+    }
     function reset() { sels.forEach(function (s) { s.value = ''; }); q.value = ''; apply(); }
     sels.forEach(function (s) { s.addEventListener('change', apply); });
     q.addEventListener('input', apply); clear.addEventListener('click', reset);
