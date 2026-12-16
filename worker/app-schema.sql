@@ -8,3 +8,10 @@ CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
 CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, body TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS projects_user ON projects (user_id);
 CREATE TABLE IF NOT EXISTS case_seen (slug TEXT PRIMARY KEY, first_seen TEXT NOT NULL);
+-- What each answer cost, so gross margin can be measured per account rather than estimated.
+CREATE TABLE IF NOT EXISTS usage_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, mon TEXT NOT NULL,
+  kind TEXT NOT NULL, model TEXT, acct TEXT, in_tok INTEGER, out_tok INTEGER, cache_read INTEGER, cache_write INTEGER,
+  rounds INTEGER, cost_micros INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS usage_mon ON usage_log (mon);
+CREATE INDEX IF NOT EXISTS usage_day_idx ON usage_log (day);
+CREATE INDEX IF NOT EXISTS usage_acct ON usage_log (mon, acct);
