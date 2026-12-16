@@ -132,18 +132,33 @@
     }
     var k = Object.keys(r)[0]; return { v: VAL(r[k]), what: LAB(k) };
   }
-  function numCard(w, others, idx) {
-    var h = headline(w), src = w.source || {};
-    var inputs = Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && w.inputs[k] !== '' && typeof w.inputs[k] !== 'object'; })
-      .map(function (k) { return LAB(k) + ' <b>' + esc(VAL(w.inputs[k])) + '</b>'; }).join(' · ');
+  // Which calculator inputs came from the reader's own facts, and which the AI assumed.
+  var FROM = { new_steps: 'unproven_steps', balances_pct: 'balances_pct', estimate_usd_m: 'capex_usd_m', solids: 'form' };
+  function given(w, k, f) {
+    if (w.name === 'library_benchmark') return true;
+    var fk = FROM[k]; if (!f || !fk || f[fk] == null) return false;
+    if (k === 'solids') return w.inputs[k] === (f.form === 'solids' || f.form === 'mixed');
+    return +w.inputs[k] === +f[fk];
+  }
+  function splitInputs(w, f) {
+    var g = [], a = [];
+    Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && w.inputs[k] !== '' && typeof w.inputs[k] !== 'object'; })
+      .forEach(function (k) { (given(w, k, f) ? g : a).push(k); });
+    return { g: g, a: a };
+  }
+  function numCard(w, others, idx, f) {
+    var h = headline(w), src = w.source || {}, sp = splitInputs(w, f);
+    var li = function (k) { return LAB(k) + ' <b>' + esc(VAL(w.inputs[k])) + '</b>'; };
+    var inputs = (sp.g.length ? '<span class="ang">From you: ' + sp.g.map(li).join(' · ') + '.</span> ' : '') +
+      (sp.a.length ? '<span class="ana">Assumed: ' + sp.a.map(li).join(' · ') + '.</span>' : '');
     var cmp = others.map(function (o) { var x = headline(o); return '<span>' + esc(o.label || 'Other run') + ': <b>' + esc(x.v) + '</b></span>'; }).join('');
     return '<div class="anum" data-i="' + idx + '"><p class="anl">' + esc(w.title) + (w.label ? ' · ' + esc(w.label) : '') + '</p>' +
       '<p class="anv">' + esc(h.v) + ' <small>' + esc(h.what) + '</small></p>' +
       (h.bar != null ? '<div class="anbar"><i style="width:' + Math.max(0, Math.min(100, h.bar)) + '%"></i></div>' : '') +
       (h.sub ? '<p class="ans">' + esc(h.sub) + '</p>' : '') + (cmp ? '<p class="ancmp">' + cmp + '</p>' : '') +
-      '<p class="anin">Assumptions: ' + inputs + '. ' + (w.name !== 'library_benchmark' ? '<button type="button" class="anedit" data-i="' + idx + '">Change them</button>' : '') +
+      '<p class="anin">' + inputs + ' ' + (w.name !== 'library_benchmark' ? '<button type="button" class="anedit" data-i="' + idx + '">Change them</button>' : '') +
       ' <span class="mute">Method: ' + (src.url ? '<a href="' + esc(src.url) + '"' + (/^https?:/.test(src.url) ? ' rel="noopener"' : '') + '>' + esc(src.label) + '</a>' : esc(src.label || '')) + '. A base rate, not a forecast.</span></p>' +
-      '<div class="anform" hidden></div></div>';
+      '<p class="answ" hidden></p><div class="anform" hidden></div></div>';
   }
   function numbers(j) {
     var W = j.working || []; if (!W.length) return '';
@@ -153,9 +168,38 @@
       if (seen[key]) return; seen[key] = 1;
       if (w.name === 'library_benchmark' && !((w.results || {}).nameplate_known >= 3)) return; // too few cases to show as a figure
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
-      cards.push(numCard(w, others, i));
+      cards.push(numCard(w, others, i, j.facts || state.facts));
     });
-    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div></div>' : '';
+    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div>' +
+      '<p class="small mute mb0">Inputs marked <span class="ana">assumed</span> were filled in by the AI. Check them first: they can move the result more than anything else.</p></div>' : '';
+  }
+  // For each card, find the assumed input that moves the result most across a plausible range, and say so.
+  var RANGE = { pct_new_equipment: [10, 60], impurities_rating: [0, 4], linked_steps: [3, 10], inclusiveness_pct: [0, 100], project_definition: [3, 8],
+    new_steps: [0, 4], balances_pct: [10, 80], waste_rating: [0, 4] };
+  var KEYV = { pioneer_performance: 'expected_pct_of_design_capacity', pioneer_cost_growth: 'implied_final_cost_usd_m' };
+  function swingWire(j) {
+    var W = j.working || [], f = j.facts || state.facts;
+    var cards = $$('.anum').filter(function (c) { var w = W[+c.dataset.i]; return w && KEYV[w.name]; }); if (!cards.length) return;
+    (CALC ? Promise.resolve(CALC) : import('/assets/js/calc.js').then(function (m) { CALC = m; return m; })).then(function (C) {
+      cards.forEach(function (card) {
+        var w = W[+card.dataset.i], kv = KEYV[w.name], best = null;
+        var val = function (r) { var x = r.results[kv]; return x == null && w.name === 'pioneer_cost_growth' ? r.results.implied_cost_growth_pct : x; };
+        splitInputs(w, f).a.forEach(function (k) {
+          if (!RANGE[k] || typeof w.inputs[k] !== 'number') return;
+          try {
+            var lo = {}, hi = {}; Object.keys(w.inputs).forEach(function (x) { lo[x] = hi[x] = w.inputs[x]; }); lo[k] = RANGE[k][0]; hi[k] = RANGE[k][1];
+            var a = val(C.runTool(w.name, lo)), b = val(C.runTool(w.name, hi));
+            if (typeof a === 'number' && typeof b === 'number' && (!best || Math.abs(b - a) > best.d)) best = { k: k, a: a, b: b, d: Math.abs(b - a) };
+          } catch (e) { /* skip */ }
+        });
+        if (!best || best.d < 1) return;
+        var show = function (x) { return w.name === 'pioneer_performance' ? fmt(x) + '%' : (w.inputs.estimate_usd_m != null ? money(x) : '+' + fmt(x) + '%'); };
+        var lo2 = Math.min(best.a, best.b), hi2 = Math.max(best.a, best.b), el = $('.answ', card);
+        el.innerHTML = '<b>Biggest swing:</b> ' + esc(LAB(best.k)) + ' (assumed ' + esc(VAL(w.inputs[best.k])) + '). Between ' + RANGE[best.k][0] + ' and ' + RANGE[best.k][1] +
+          ' the result runs from <b>' + show(lo2) + '</b> to <b>' + show(hi2) + '</b>.';
+        el.hidden = false;
+      });
+    }).catch(function () {});
   }
   // "Change them": the same calculator runs in the browser, so the reader can try their own inputs.
   var CALC = null;
@@ -241,7 +285,7 @@
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
-    if (!sh) fbWire(j); editWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
+    if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -258,7 +302,9 @@
   var MINE = function () { try { return JSON.parse(localStorage.getItem('ft-shares') || '{}'); } catch (e) { return {}; } };
   function shareWire(j) {
     var box = $('#asharebox'), o = $('#ashout');
-    $('#ashare').addEventListener('click', function () { box.hidden = !box.hidden; });
+    $('#ashare').addEventListener('click', function () {
+      box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.add('flash');
+      setTimeout(function () { box.classList.remove('flash'); }, 1200); var g = $('#ashgo'); if (g && g.style.display !== 'none') g.focus({ preventScroll: true }); });
     $('#ashgo').addEventListener('click', function () {
       var go = $('#ashgo'); go.disabled = true; o.innerHTML = '<p class="small mute mb0">Creating the link…</p>';
       var a = {}; Object.keys(j).forEach(function (k) { if (k !== 'sig' && k !== 'qsig') a[k] = j[k]; });
@@ -306,7 +352,8 @@
       return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<i>($1)</i>').replace(/\[(\d+)\]/g, function (m, n) { return by2[n] ? '<sup>[' + n + ']</sup>' : ''; }); };
     var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     var nums = shown(j).map(function (w) { var h = headline(w); return '<tr><td>' + esc(w.title) + (w.label ? '<br><i>' + esc(w.label) + '</i>' : '') + '</td><td><b>' + esc(h.v) + '</b> ' + esc(h.what) + (h.sub ? '<br>' + esc(h.sub) : '') + '</td><td>' +
-      esc(Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && typeof w.inputs[k] !== 'object'; }).map(function (k) { return LAB(k) + ' ' + VAL(w.inputs[k]); }).join('; ')) + '</td></tr>'; }).join('');
+      (function () { var sp = splitInputs(w, j.facts || state.facts), li = function (k) { return esc(LAB(k) + ' ' + VAL(w.inputs[k])); };
+        return (sp.g.length ? 'From you: ' + sp.g.map(li).join('; ') + '. ' : '') + (sp.a.length ? '<i>Assumed: ' + sp.a.map(li).join('; ') + '.</i>' : ''); })() + '</td></tr>'; }).join('');
     var cases = j.cases.filter(function (s) { return by[s]; }).map(function (s) { var c = by[s], m = c.metrics || {}; return '<tr><td><a href="' + location.origin + '/cases/' + s + '/">' + esc(c.title) + '</a></td><td>' + esc((NP[m.nameplate] ? NP[m.nameplate] + '; ' : '') + (d.labels.outcome[c.outcome] || '')) + '</td></tr>'; }).join('');
     var doc = '<html><head><meta charset="utf-8"><title>' + esc(j.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.35}h1{font-size:17pt;margin:0 0 2pt}h2{font-size:12pt;margin:12pt 0 4pt;color:#0A6F80;text-transform:uppercase;letter-spacing:.5pt}' +
       'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top;font-size:9.5pt}th{background:#EEF6F8;text-align:left}.v{font-size:15pt;font-weight:bold;color:#0A6F80}.m{color:#666;font-size:9pt}sup{font-size:7pt}</style></head><body>' +
@@ -314,7 +361,7 @@
       ((j.shared ? j.q : state.q) ? '<p class="m">Question: ' + esc(j.shared ? j.q : state.q) + '</p>' : '') + (state.share ? '<p class="m">Online: <a href="' + esc(state.share.url) + '">' + esc(state.share.url) + '</a></p>' : '') +
       '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>Confidence: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
-      (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
+      (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Inputs in italics were assumed by the AI; check them first. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
       (cases ? '<h2>Closest real cases</h2><table><tr><th>Case</th><th>Design rate; outcome</th></tr>' + cases + '</table>' + (j.cases_pattern ? '<p>' + cite(j.cases_pattern) + '</p>' : '') : '') +
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
@@ -371,6 +418,9 @@
       if (!r[0].ok) throw new Error(r[0].j && r[0].j.message || 'This shared briefing could not be opened.');
       var j = r[0].j.answer; j.shared = true; j.q = r[0].j.q || '';
       document.title = j.title + ' | Shared briefing | First Tonne';
+      var hero = F.closest('section'), kk = $('.kick', hero), h1 = $('h1', hero), le = $('.lede', hero);
+      if (kk) kk.innerHTML = 'Your turn &middot; Free &middot; No sign-up'; if (h1) h1.innerHTML = 'Get a briefing on <em>your</em> project';
+      if (le) le.textContent = 'Ask in your own words. You get a verdict, the numbers and the closest real cases in about a minute, with every point linked to its source.';
       show(j, DATA); var mine = MINE()[SM[1]];
       if (mine) { var p2 = document.createElement('p'); p2.className = 'small'; p2.innerHTML = 'You shared this briefing. <button type="button" class="linkbtn" id="ashstop2">Stop sharing</button>'; $('#aans').insertBefore(p2, $('#aans .aact'));
         $('#ashstop2').addEventListener('click', function () { stopShare(SM[1], function () { p2.textContent = 'Sharing stopped. The link no longer works.'; }); }); }

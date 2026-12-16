@@ -87,3 +87,7 @@ a.cite:hover{background:var(--o);color:#07090D}
 .linkbtn{background:none;border:0;padding:0;color:var(--o);font:inherit;cursor:pointer;text-decoration:underline}
 .ashared{margin:0 0 18px;padding:12px 16px;border:1px solid var(--o);border-radius:12px;background:rgba(46,233,255,.06)}
 .aasked{margin:0 0 14px;color:var(--mute,#A7B0BC)}.aasked .k{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.aans .anin .ana{color:#E8C46A}.aans .anin .ana b{color:#F5D98C}.aans .anin .ang b{color:var(--o)}
+.aans .answ{font-size:13px;line-height:1.5;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(232,196,106,.08);color:var(--paper)}
+.ablk p.small .ana{color:#E8C46A}
+.ashare.flash{box-shadow:0 0 0 2px var(--o)}
