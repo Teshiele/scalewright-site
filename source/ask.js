@@ -56,7 +56,7 @@
   /* rendering */
   function inline(t, srcs) {
     var by = {}; (srcs || []).forEach(function (s) { by[s.n] = s; });
-    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<span class="calctag" title="Calculated with a published equation">$1</span>').replace(/\[(\d+)\]/g, function (m, n) {
+    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<span class="calctag" title="Calculated with a published equation">$1</span>').replace(/\(calc\)/g, '<span class="calctag" title="Calculated with a published equation">calc</span>').replace(/\[(\d+)\]/g, function (m, n) {
       var s = by[n]; return s ? '<a class="cite" href="' + esc(s.url) + '" title="' + esc(s.label) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + n + '</a>' : '';
     });
   }
@@ -128,22 +128,40 @@
       case 'scale_ratios': return { v: '×' + fmt(r.linear_factor, 1), what: 'linear scale-up factor', sub: 'jacket area per volume falls to ' + fmt(Math.round(r.area_per_volume_ratio_vs_small * 100)) + '% of the small vessel' };
       case 'reaction_heat': return r.criticality_class ? { v: 'Class ' + r.criticality_class, what: 'thermal criticality (Stoessel)', sub: 'MTSR ' + fmt(r.mtsr_c) + ' °C; adiabatic rise ' + fmt(r.adiabatic_temp_rise_k) + ' K' }
         : { v: fmt(r.adiabatic_temp_rise_k) + ' K', what: 'adiabatic temperature rise', sub: 'MTSR ' + fmt(r.mtsr_c) + ' °C' };
+      case 'agitation_scaleup': return { v: fmt(r.large_speed_rpm) + ' rpm', what: 'impeller speed at the large scale', sub: 'tip speed ' + fmt(r.tip_speed_small_m_s, 1) + ' → ' + fmt(r.tip_speed_large_m_s, 1) + ' m/s; blend time ×' + fmt(r.mixing_time_factor, 1) };
+      case 'heat_removal': return { v: (r.cooling_margin_pct >= 0 ? '+' : '') + fmt(r.cooling_margin_pct) + '%', what: 'cooling margin', sub: 'jacket ' + fmt(r.cooling_capacity_kw) + ' kW vs reaction ' + fmt(r.heat_release_kw) + ' kW' + (r.largest_volume_jacket_can_cool_m3 != null ? '; jacket can cool up to ' + fmt(r.largest_volume_jacket_can_cool_m3, 1) + ' m³' : '') };
+      case 'kla_scaleup': return { v: fmt(r.kla_large_per_h) + ' /h', what: 'kLa at the large scale', sub: fmt(r.kla_small_per_h) + ' /h in the small vessel (×' + fmt(r.kla_ratio_large_to_small, 2) + ')' };
       case 'library_benchmark': return { v: fmt(r.reached_design_rate) + ' of ' + fmt(r.nameplate_known), what: 'similar cases reached design rate', sub: fmt(r.never) + ' never did; ' + fmt(r.cases) + ' cases in all' };
     }
     var k = Object.keys(r)[0]; return { v: VAL(r[k]), what: LAB(k) };
   }
-  function numCard(w, others, idx) {
-    var h = headline(w), src = w.source || {};
-    var inputs = Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && w.inputs[k] !== '' && typeof w.inputs[k] !== 'object'; })
-      .map(function (k) { return LAB(k) + ' <b>' + esc(VAL(w.inputs[k])) + '</b>'; }).join(' · ');
+  // Which calculator inputs came from the reader's own facts, and which the AI assumed.
+  var FROM = { new_steps: 'unproven_steps', balances_pct: 'balances_pct', estimate_usd_m: 'capex_usd_m', solids: 'form' };
+  function given(w, k, f) {
+    if (w.name === 'library_benchmark') return true;
+    var fk = FROM[k]; if (!f || !fk || f[fk] == null) return false;
+    if (k === 'solids') return w.inputs[k] === (f.form === 'solids' || f.form === 'mixed');
+    return +w.inputs[k] === +f[fk];
+  }
+  function splitInputs(w, f) {
+    var g = [], a = [];
+    Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && w.inputs[k] !== '' && typeof w.inputs[k] !== 'object'; })
+      .forEach(function (k) { (given(w, k, f) ? g : a).push(k); });
+    return { g: g, a: a };
+  }
+  function numCard(w, others, idx, f) {
+    var h = headline(w), src = w.source || {}, sp = splitInputs(w, f);
+    var li = function (k) { return LAB(k) + ' <b>' + esc(VAL(w.inputs[k])) + '</b>'; };
+    var inputs = (sp.g.length ? '<span class="ang">From you: ' + sp.g.map(li).join(' · ') + '.</span> ' : '') +
+      (sp.a.length ? '<span class="ana">Assumed: ' + sp.a.map(li).join(' · ') + '.</span>' : '');
     var cmp = others.map(function (o) { var x = headline(o); return '<span>' + esc(o.label || 'Other run') + ': <b>' + esc(x.v) + '</b></span>'; }).join('');
     return '<div class="anum" data-i="' + idx + '"><p class="anl">' + esc(w.title) + (w.label ? ' · ' + esc(w.label) : '') + '</p>' +
       '<p class="anv">' + esc(h.v) + ' <small>' + esc(h.what) + '</small></p>' +
       (h.bar != null ? '<div class="anbar"><i style="width:' + Math.max(0, Math.min(100, h.bar)) + '%"></i></div>' : '') +
       (h.sub ? '<p class="ans">' + esc(h.sub) + '</p>' : '') + (cmp ? '<p class="ancmp">' + cmp + '</p>' : '') +
-      '<p class="anin">Assumptions: ' + inputs + '. ' + (w.name !== 'library_benchmark' ? '<button type="button" class="anedit" data-i="' + idx + '">Change them</button>' : '') +
+      '<p class="anin">' + inputs + ' ' + (w.name !== 'library_benchmark' ? '<button type="button" class="anedit" data-i="' + idx + '">Change them</button>' : '') +
       ' <span class="mute">Method: ' + (src.url ? '<a href="' + esc(src.url) + '"' + (/^https?:/.test(src.url) ? ' rel="noopener"' : '') + '>' + esc(src.label) + '</a>' : esc(src.label || '')) + '. A base rate, not a forecast.</span></p>' +
-      '<div class="anform" hidden></div></div>';
+      '<p class="answ" hidden></p><div class="anform" hidden></div></div>';
   }
   function numbers(j) {
     var W = j.working || []; if (!W.length) return '';
@@ -153,9 +171,38 @@
       if (seen[key]) return; seen[key] = 1;
       if (w.name === 'library_benchmark' && !((w.results || {}).nameplate_known >= 3)) return; // too few cases to show as a figure
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
-      cards.push(numCard(w, others, i));
+      cards.push(numCard(w, others, i, j.facts || state.facts));
     });
-    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div></div>' : '';
+    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div>' +
+      '<p class="small mute mb0">Inputs marked <span class="ana">assumed</span> were filled in by the AI. Check them first: they can move the result more than anything else.</p></div>' : '';
+  }
+  // For each card, find the assumed input that moves the result most across a plausible range, and say so.
+  var RANGE = { pct_new_equipment: [10, 60], impurities_rating: [0, 4], linked_steps: [3, 10], inclusiveness_pct: [0, 100], project_definition: [3, 8],
+    new_steps: [0, 4], balances_pct: [10, 80], waste_rating: [0, 4] };
+  var KEYV = { pioneer_performance: 'expected_pct_of_design_capacity', pioneer_cost_growth: 'implied_final_cost_usd_m' };
+  function swingWire(j) {
+    var W = j.working || [], f = j.facts || state.facts;
+    var cards = $$('.anum').filter(function (c) { var w = W[+c.dataset.i]; return w && KEYV[w.name]; }); if (!cards.length) return;
+    (CALC ? Promise.resolve(CALC) : import('/assets/js/calc.js').then(function (m) { CALC = m; return m; })).then(function (C) {
+      cards.forEach(function (card) {
+        var w = W[+card.dataset.i], kv = KEYV[w.name], best = null;
+        var val = function (r) { var x = r.results[kv]; return x == null && w.name === 'pioneer_cost_growth' ? r.results.implied_cost_growth_pct : x; };
+        splitInputs(w, f).a.forEach(function (k) {
+          if (!RANGE[k] || typeof w.inputs[k] !== 'number') return;
+          try {
+            var lo = {}, hi = {}; Object.keys(w.inputs).forEach(function (x) { lo[x] = hi[x] = w.inputs[x]; }); lo[k] = RANGE[k][0]; hi[k] = RANGE[k][1];
+            var a = val(C.runTool(w.name, lo)), b = val(C.runTool(w.name, hi));
+            if (typeof a === 'number' && typeof b === 'number' && (!best || Math.abs(b - a) > best.d)) best = { k: k, a: a, b: b, d: Math.abs(b - a) };
+          } catch (e) { /* skip */ }
+        });
+        if (!best || best.d < 1) return;
+        var show = function (x) { return w.name === 'pioneer_performance' ? fmt(x) + '%' : (w.inputs.estimate_usd_m != null ? money(x) : '+' + fmt(x) + '%'); };
+        var lo2 = Math.min(best.a, best.b), hi2 = Math.max(best.a, best.b), el = $('.answ', card);
+        el.innerHTML = '<b>Biggest swing:</b> ' + esc(LAB(best.k)) + ' (assumed ' + esc(VAL(w.inputs[best.k])) + '). Between ' + RANGE[best.k][0] + ' and ' + RANGE[best.k][1] +
+          ' the result runs from <b>' + show(lo2) + '</b> to <b>' + show(hi2) + '</b>.';
+        el.hidden = false;
+      });
+    }).catch(function () {});
   }
   // "Change them": the same calculator runs in the browser, so the reader can try their own inputs.
   var CALC = null;
@@ -198,6 +245,80 @@
     return '<div class="card acases"><p class="kk">Closest real cases</p><table><thead><tr><th>Case</th><th>Money</th><th>Design rate · outcome</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' +
       (j.cases_pattern ? '<p class="small">' + inline(j.cases_pattern, j.sources) + '</p>' : '') + '</div>';
   }
+  /* where the reader's project sits among the coded cases: a constellation, nearest cases closest to the centre */
+  var GROUP = { batteries: 'e', 'solar-wind': 'e', hydrogen: 'e', nuclear: 'e', chemicals: 'c', fuels: 'c', materials: 'c', carbon: 'c', 'water-minerals': 'c',
+    'heavy-industry': 'c', 'food-ag': 'c', synbio: 'l', pharma: 'l', medtech: 'l', semis: 't', mobility: 't' };
+  var SORD = { lab: 0, 'pilot-decision': 1, pilot: 2, 'first-plant': 3, 'plant-two': 4 };
+  function mode(a) { var c = {}, b = null; a.forEach(function (x) { if (x) { c[x] = (c[x] || 0) + 1; if (!b || c[x] > c[b]) b = x; } }); return b; }
+  function profile(j, d) {
+    var f = j.facts || state.facts || {}, by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });
+    var picked = (j.cases || []).map(function (s) { return by[s]; }).filter(Boolean);
+    var fails = {}; picked.forEach(function (c) { c.failures.forEach(function (x) { if (x !== 'what-went-right') fails[x] = 1; }); });
+    return { sector: f.sector || mode(picked.map(function (c) { return c.sector; })), stage: f.stage || mode(picked.map(function (c) { return c.stage; })), picked: j.cases || [], fails: fails };
+  }
+  function near(j, d) {
+    var P = profile(j, d); if (!P.sector && !P.stage) return null;
+    var list = d.cases.map(function (c) {
+      var s = 0;
+      if (P.sector) s += c.sector === P.sector ? 3 : (GROUP[c.sector] && GROUP[c.sector] === GROUP[P.sector] ? 1.2 : 0);
+      if (P.stage) { var g = Math.abs((SORD[c.stage] == null ? 9 : SORD[c.stage]) - SORD[P.stage]); s += g === 0 ? 2 : g === 1 ? 1 : 0; }
+      if (P.picked.indexOf(c.slug) >= 0) s += 1.5;
+      c.failures.forEach(function (f) { if (P.fails[f]) s += 0.5; });
+      return { c: c, s: s };
+    }).sort(function (a, b) { return b.s - a.s; });
+    return { P: P, list: list, top: list.slice(0, 12) };
+  }
+  var OUTK = { g: 'scaled or recovered', a: 'pivoted, absorbed or too early', r: 'shut down' };
+  function nearSummary(N, d) {
+    var n = { g: 0, a: 0, r: 0 }, fails = {};
+    N.top.forEach(function (x) { n[DOT[x.c.outcome] || 'a']++; x.c.failures.forEach(function (f) { if (f !== 'what-went-right') fails[f] = (fails[f] || 0) + 1; }); });
+    var fl = Object.keys(fails).sort(function (a, b) { return fails[b] - fails[a]; }).slice(0, 3).map(function (f) { return (d.labels.fail[f] || f).toLowerCase() + ' (' + fails[f] + ')'; });
+    return { n: n, text: 'Of the 12 projects most like yours, ' + n.g + ' ' + OUTK.g + ', ' + n.a + ' ' + OUTK.a + ' and ' + n.r + ' ' + OUTK.r + '. What broke most often: ' + fl.join(', ') + '.' };
+  }
+  function constellation(j, d) {
+    var N = near(j, d); if (!N) return '';
+    var W = 560, C = W / 2, R = 250, smax = N.list[0].s || 1, sectors = Object.keys(d.labels.sector);
+    var home = sectors.indexOf(N.P.sector); if (home < 0) home = 0;
+    var bySec = {}; N.list.forEach(function (x, i) { (bySec[x.c.sector] = bySec[x.c.sector] || []).push(i); });
+    var topSet = {}; N.top.forEach(function (x) { topSet[x.c.slug] = 1; });
+    var dots = N.list.map(function (x, i) {
+      var k = sectors.indexOf(x.c.sector), wedge = 2 * Math.PI / sectors.length, members = bySec[x.c.sector], m = members.indexOf(i);
+      var a = -Math.PI / 2 + ((k - home + sectors.length) % sectors.length) * wedge + wedge * (0.2 + 0.6 * (m + 0.5) / members.length);
+      var h = 0; for (var q = 0; q < x.c.slug.length; q++) h = (h * 31 + x.c.slug.charCodeAt(q)) % 997;
+      var r = 40 + (R - 70) * Math.pow(1 - x.s / smax, 0.9) + (h % 40) - 12;
+      var cx = C + r * Math.cos(a), cy = C + r * Math.sin(a), big = topSet[x.c.slug], col = DOT[x.c.outcome] || 'a';
+      return '<a href="/cases/' + x.c.slug + '/"><circle class="cd ' + col + (big ? ' big' : '') + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (big ? 6.5 : 3.6) + '"><title>' +
+        esc(x.c.title) + ' (' + esc(d.labels.outcome[x.c.outcome] || x.c.outcome) + ')</title></circle></a>';
+    }).join('');
+    var rings = [0.33, 0.66, 1].map(function (f, i) { return '<circle class="cr" cx="' + C + '" cy="' + C + '" r="' + (34 + (R - 34) * f) + '"/><text class="crt" x="' + (C + (34 + (R - 34) * f) * 0.72 + 4).toFixed(0) + '" y="' + (C + (34 + (R - 34) * f) * 0.70 + 4).toFixed(0) + '">' + ['Closest', 'Similar', 'Further'][i] + '</text>'; }).join('');
+    var S = nearSummary(N, d), L = d.labels;
+    var who = [N.P.sector ? L.sector[N.P.sector] : '', N.P.stage ? L.stage[N.P.stage] : ''].filter(Boolean).join(' · ');
+    var names = N.top.slice(0, 6).map(function (x) { return '<li><span class="dot ' + (DOT[x.c.outcome] || 'a') + '"></span><a href="/cases/' + x.c.slug + '/">' + esc(x.c.title) + '</a></li>'; }).join('');
+    return '<div class="ablk astars"><p class="kk">Where your project sits · among ' + d.cases.length + ' real cases</p><div class="astarg">' +
+      '<svg viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Your project among the coded cases">' + rings + dots +
+      '<circle class="you-glow" cx="' + C + '" cy="' + C + '" r="22"/><circle class="you" cx="' + C + '" cy="' + C + '" r="9"/><text class="yout" x="' + C + '" y="' + (C + 30) + '" text-anchor="middle">You</text></svg>' +
+      '<div class="astart"><p class="astarw">' + esc(who) + '</p><p class="astars-n"><b class="r">' + S.n.r + '</b> of the 12 closest shut down</p><p>' + esc(S.text) + '</p>' +
+      '<ul class="astarl">' + names + '</ul><p class="small mute mb0">Big dots are the 12 closest, matched on sector and stage. Green scaled, amber pivoted or absorbed, red shut down. Public records lean towards large and failed projects, so read this as a warning, not odds.</p></div></div></div>';
+  }
+  function premortemCard(j, d) {
+    var P = j.premortem || []; if (!P.length) return '';
+    var by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });
+    return '<div class="ablk apm"><p class="kk">Pre-mortem · ' + esc(j.premortem_title || 'How this most likely fails') + '</p>' +
+      '<p class="small mute">Imagine it has gone wrong. This is the most likely story, built from the closest real cases, so you can stop it early.</p><ol class="apml">' +
+      P.map(function (p) {
+        return '<li><p class="apmw">' + esc(p.when) + (p.gate ? ' <span class="apmg">Gate ' + p.gate + '</span>' : '') + '</p><p class="apmt">' + inline(p.what, j.sources) +
+          (p.case && by[p.case] ? ' <a class="apmc" href="/cases/' + p.case + '/">Like ' + esc(by[p.case].org || by[p.case].title) + '</a>' : '') + '</p>' +
+          (p.check ? '<p class="apmk"><b>Caught by:</b> ' + inline(p.check, j.sources) + '</p>' : '') + '</li>';
+      }).join('') + '</ol></div>';
+  }
+  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'CTO or founder', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
+  var TECH = { engineer: 1, scientist: 1 };
+  function scaleTable(j) {
+    var T = j.scale_table || []; if (!T.length) return '';
+    return '<div class="ablk ascale"><p class="kk">What changes at scale</p><div class="ascw"><table class="asct"><thead><tr><th>Variable</th><th>In the lab</th><th>At plant scale</th><th>The test that proves it</th></tr></thead><tbody>' +
+      T.map(function (r) { return '<tr><td><b>' + esc(r.variable) + '</b></td><td>' + inline(r.lab, j.sources) + '</td><td>' + inline(r.at_scale, j.sources) + '</td><td>' + inline(r.test, j.sources) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+  }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
@@ -235,13 +356,16 @@
     var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
-      verdictCard(j) + numbers(j) +
+      (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
+      verdictCard(j) + (TECH[j.seat] ? scaleTable(j) + numbers(j) + premortemCard(j, d) + constellation(j, d) : numbers(j) + constellation(j, d) + premortemCard(j, d)) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
-    if (!sh) fbWire(j); editWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
+    if (!sh && window.FTACC) { var sv = document.createElement('div'); $('.aact').parentNode.insertBefore(sv, $('.aact').nextSibling);
+      window.FTACC.offer(sv, function () { return { title: j.title, headline: (j.verdict || {}).headline || '', kind: 'briefing', q: state.q || '', link: state.share ? '/b/' + state.share.id : '', facts: j.facts || state.facts || null }; }); }
+    if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -258,7 +382,9 @@
   var MINE = function () { try { return JSON.parse(localStorage.getItem('ft-shares') || '{}'); } catch (e) { return {}; } };
   function shareWire(j) {
     var box = $('#asharebox'), o = $('#ashout');
-    $('#ashare').addEventListener('click', function () { box.hidden = !box.hidden; });
+    $('#ashare').addEventListener('click', function () {
+      box.hidden = false; box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.classList.add('flash');
+      setTimeout(function () { box.classList.remove('flash'); }, 1200); var g = $('#ashgo'); if (g && g.style.display !== 'none') g.focus({ preventScroll: true }); });
     $('#ashgo').addEventListener('click', function () {
       var go = $('#ashgo'); go.disabled = true; o.innerHTML = '<p class="small mute mb0">Creating the link…</p>';
       var a = {}; Object.keys(j).forEach(function (k) { if (k !== 'sig' && k !== 'qsig') a[k] = j[k]; });
@@ -287,6 +413,8 @@
     var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (confidence: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
     (v.reasons || []).forEach(function (r, i) { t += (i + 1) + '. ' + r.replace(/\*\*/g, '') + '\n'; });
     if (shown(j).length) t += '\nTHE NUMBERS\n' + shown(j).map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
+    var NS = near(j, DATA); if (NS) t += '\nWHERE YOUR PROJECT SITS\n' + nearSummary(NS, DATA).text + '\n';
+    if ((j.premortem || []).length) t += '\nPRE-MORTEM: ' + (j.premortem_title || '').toUpperCase() + '\n' + j.premortem.map(function (p, i) { return (i + 1) + '. ' + p.when + ': ' + p.what + (p.check ? ' Caught by: ' + p.check : '') + (p.gate ? ' (Gate ' + p.gate + ')' : ''); }).join('\n') + '\n';
     if (j.questions.length) t += '\n' + j.questions_title.toUpperCase() + '\n' + j.questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') + '\n';
     if (j.red_flags.length) t += '\nRED FLAGS\n' + j.red_flags.map(function (q) { return '- ' + q; }).join('\n') + '\n';
     t += '\nTHE FULL REASONING\n';
@@ -306,7 +434,8 @@
       return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<i>($1)</i>').replace(/\[(\d+)\]/g, function (m, n) { return by2[n] ? '<sup>[' + n + ']</sup>' : ''; }); };
     var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     var nums = shown(j).map(function (w) { var h = headline(w); return '<tr><td>' + esc(w.title) + (w.label ? '<br><i>' + esc(w.label) + '</i>' : '') + '</td><td><b>' + esc(h.v) + '</b> ' + esc(h.what) + (h.sub ? '<br>' + esc(h.sub) : '') + '</td><td>' +
-      esc(Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && typeof w.inputs[k] !== 'object'; }).map(function (k) { return LAB(k) + ' ' + VAL(w.inputs[k]); }).join('; ')) + '</td></tr>'; }).join('');
+      (function () { var sp = splitInputs(w, j.facts || state.facts), li = function (k) { return esc(LAB(k) + ' ' + VAL(w.inputs[k])); };
+        return (sp.g.length ? 'From you: ' + sp.g.map(li).join('; ') + '. ' : '') + (sp.a.length ? '<i>Assumed: ' + sp.a.map(li).join('; ') + '.</i>' : ''); })() + '</td></tr>'; }).join('');
     var cases = j.cases.filter(function (s) { return by[s]; }).map(function (s) { var c = by[s], m = c.metrics || {}; return '<tr><td><a href="' + location.origin + '/cases/' + s + '/">' + esc(c.title) + '</a></td><td>' + esc((NP[m.nameplate] ? NP[m.nameplate] + '; ' : '') + (d.labels.outcome[c.outcome] || '')) + '</td></tr>'; }).join('');
     var doc = '<html><head><meta charset="utf-8"><title>' + esc(j.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.35}h1{font-size:17pt;margin:0 0 2pt}h2{font-size:12pt;margin:12pt 0 4pt;color:#0A6F80;text-transform:uppercase;letter-spacing:.5pt}' +
       'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top;font-size:9.5pt}th{background:#EEF6F8;text-align:left}.v{font-size:15pt;font-weight:bold;color:#0A6F80}.m{color:#666;font-size:9pt}sup{font-size:7pt}</style></head><body>' +
@@ -314,8 +443,11 @@
       ((j.shared ? j.q : state.q) ? '<p class="m">Question: ' + esc(j.shared ? j.q : state.q) + '</p>' : '') + (state.share ? '<p class="m">Online: <a href="' + esc(state.share.url) + '">' + esc(state.share.url) + '</a></p>' : '') +
       '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>Confidence: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
-      (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
+      (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Inputs in italics were assumed by the AI; check them first. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
       (cases ? '<h2>Closest real cases</h2><table><tr><th>Case</th><th>Design rate; outcome</th></tr>' + cases + '</table>' + (j.cases_pattern ? '<p>' + cite(j.cases_pattern) + '</p>' : '') : '') +
+      (function () { var NS = near(j, d); return NS ? '<h2>Where the project sits</h2><p>' + esc(nearSummary(NS, d).text) + ' <span class="m">Matched on sector and stage among ' + d.cases.length + ' coded public cases; public records lean towards large and failed projects.</span></p>' : ''; })() +
+      ((j.premortem || []).length ? '<h2>Pre-mortem: ' + esc(j.premortem_title) + '</h2><table><tr><th>When</th><th>What happens</th><th>Caught by</th></tr>' + j.premortem.map(function (p) {
+        return '<tr><td>' + esc(p.when) + (p.gate ? '<br><i>Gate ' + p.gate + '</i>' : '') + '</td><td>' + cite(p.what) + (p.case && by[p.case] ? ' <i>(like ' + esc(by[p.case].title) + ')</i>' : '') + '</td><td>' + cite(p.check) + '</td></tr>'; }).join('') + '</table>' : '') +
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Sources</h2><ol class="m">' + j.sources.map(function (s) { return '<li><a href="' + esc(abs(s.url)) + '">' + esc(s.label) + '</a></li>'; }).join('') + '</ol>' +
@@ -360,6 +492,15 @@
       if (on && b.dataset.v !== '') f[k] = /^\d+$/.test(b.dataset.v) ? +b.dataset.v : b.dataset.v; else delete f[k];
       sync(); }); });
     $('#aisec').addEventListener('change', sync); $('#aicap').addEventListener('input', sync);
+    // Arriving from a project file: its facts fill the intake.
+    var pf = null; try { pf = JSON.parse(sessionStorage.getItem('ft-pfacts') || 'null'); } catch (e) {} sessionStorage.removeItem('ft-pfacts');
+    if (pf) {
+      var near = function (k, v) { var best = null; $$('.aic[data-k="' + k + '"]', IN).forEach(function (b) { if (b.dataset.v === '') return; if (!best || Math.abs(+b.dataset.v - v) < Math.abs(+best.dataset.v - v)) best = b; }); return best; };
+      if (pf.sector) $('#aisec').value = pf.sector; if (pf.capex_usd_m) $('#aicap').value = pf.capex_usd_m;
+      ['stage', 'form'].forEach(function (k) { var b = pf[k] && $('.aic[data-k="' + k + '"][data-v="' + pf[k] + '"]', IN); if (b) b.click(); });
+      ['unproven_steps', 'balances_pct'].forEach(function (k) { var b = pf[k] != null && near(k, pf[k]); if (b) b.click(); });
+      sync(); IN.open = true;
+    }
   }
   lib().then(buildIntake).catch(function () {});
 
@@ -371,6 +512,9 @@
       if (!r[0].ok) throw new Error(r[0].j && r[0].j.message || 'This shared briefing could not be opened.');
       var j = r[0].j.answer; j.shared = true; j.q = r[0].j.q || '';
       document.title = j.title + ' | Shared briefing | First Tonne';
+      var hero = F.closest('section'), kk = $('.kick', hero), h1 = $('h1', hero), le = $('.lede', hero);
+      if (kk) kk.innerHTML = 'Your turn &middot; Free &middot; No sign-up'; if (h1) h1.innerHTML = 'Get a briefing on <em>your</em> project';
+      if (le) le.textContent = 'Ask in your own words. You get a verdict, the numbers and the closest real cases in about a minute, with every point linked to its source.';
       show(j, DATA); var mine = MINE()[SM[1]];
       if (mine) { var p2 = document.createElement('p'); p2.className = 'small'; p2.innerHTML = 'You shared this briefing. <button type="button" class="linkbtn" id="ashstop2">Stop sharing</button>'; $('#aans').insertBefore(p2, $('#aans .aact'));
         $('#ashstop2').addEventListener('click', function () { stopShare(SM[1], function () { p2.textContent = 'Sharing stopped. The link no longer works.'; }); }); }

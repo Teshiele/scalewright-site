@@ -551,6 +551,52 @@
    "calc": [
     "pioneer_performance"
    ]
+  },
+  {
+   "id": "sci-5",
+   "q": "We make a cathode precursor by co-precipitation in a 5 litre stirred tank with ammonia and sodium hydroxide, and the particles come out spherical and tight. What changes when we go to a 20 m3 continuous reactor?",
+   "must": [
+    [
+     "particle",
+     "morpholog"
+    ],
+    [
+     "mixing",
+     "tip speed",
+     "power per volume"
+    ],
+    [
+     "residence"
+    ]
+   ],
+   "calc": [
+    "agitation_scaleup"
+   ],
+   "expect": [],
+   "good": "Infers scientist; scale table on mixing/micromixing, residence time distribution, particle size and morphology, ammonia/pH control, impurities; agitation calculator; experiments with what to measure."
+  },
+  {
+   "id": "eng-5",
+   "role": "engineer",
+   "q": "An exothermic hydrogenation runs safely in a 50 litre autoclave. We want 8 m3. Can the jacket keep up, and is gas transfer going to limit us?",
+   "must": [
+    [
+     "jacket",
+     "cooling"
+    ],
+    [
+     "hydrogen"
+    ],
+    [
+     "kla",
+     "mass transfer"
+    ]
+   ],
+   "calc": [
+    "heat_removal"
+   ],
+   "expect": [],
+   "good": "Heat removal calc with stated assumptions, kLa calc, dosing/hydrogen feed control, relief and calorimetry, five design checks."
   }
  ]
 }

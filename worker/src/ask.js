@@ -8,13 +8,13 @@ import * as CALC from '../../source/calc.js';
 const MIN_Q = 15, MAX_Q = 2000;
 const STOP = new Set(KB.stop);
 const CH = KB.chunks;
-const BY_SLUG = Object.fromEntries(LIB.cases.map((c) => [c.slug, c]));
+export const BY_SLUG = Object.fromEntries(LIB.cases.map((c) => [c.slug, c]));
 const CHAPTERS = (LIB.labels.chapters || []);
 const CH_IDS = CHAPTERS.map((c) => c.id);
 const TOOLS = Object.keys(LIB.labels.tool || {});
 const COURSES = LIB.courses || [];
 const COURSE_KEYS = COURSES.map((c) => c.key);
-const ROLES = KB.roles;
+export const ROLES = KB.roles;
 
 export function toks(t) {
   const out = [];
@@ -67,8 +67,8 @@ export function retrieve(query, context) {
   return out;
 }
 
-const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
-const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
+export const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
+export const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
 const CHAPTER_TEXT = CHAPTERS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}`).join('\n');
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 const COURSE_TEXT = COURSES.map((c) => `${c.key}: ${c.name}. ${c.blurb} Best for: ${c.for}`).join('\n');
@@ -84,12 +84,25 @@ ${GATE_TEXT}
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
+Write for the reader's seat. If no seat is given, infer it from the question (a reaction, a mechanism, a material or a measurement suggests a scientist; equipment, a design or start-up suggests an engineer; money, valuation or diligence suggests an investor; a board paper or capital decision suggests a board member; a programme or grant suggests policy) and return it in seat. Each seat wants different depth:
+- scientist: what physically and chemically changes with scale: heat and mass transfer, mixing and blend time, residence time, impurities building up in recycles, crystal form, particle size and morphology, side reactions, reaction heat and thermal stability, analytical methods and what to measure. Questions are "Five experiments to run before you scale" (each a concrete test: what to measure, at what conditions, what result would worry you). Use the physics calculators (scale_ratios, agitation_scaleup, heat_removal, kla_scaleup, reaction_heat) where they fit, with stated assumptions. Keep money to one line.
+- engineer: design basis and data gaps, unit operations at scale, materials of construction, utilities, process safety screening (reaction heat, relief, dust, toxic release), commissioning and start-up with hold points. Questions are "Five design checks". Use the physics calculators and RAND performance where they fit.
+- investor: value at risk, capital and milestones, what the plan assumes, diligence questions, what would change the valuation.
+- board: the decision, capital at risk, the slow case, governance and stop rules.
+- cto-founder: the plan and its sequence, team and partners, funding to the next gate.
+- policy: programme design, portfolio risk, what audits found, conditions to attach to funding.
+For scientist and engineer seats, also fill scale_table: four to six rows, each a scale-sensitive variable for this process (e.g. heat removal, mixing, solids handling, impurity build-up), how it behaves in the lab, what changes at plant scale (with numbers from a calculator where you ran one), and the test that proves it. For other seats leave scale_table empty.
+
 The answer is a briefing for a busy, senior reader who will scan it in ten seconds and act on it. Lead with the decision, then the numbers, then the evidence:
 - verdict: the bottom line in a headline of two to six words (for a decision, the call itself, like "Shrink, don't skip" or "Not yet: prove the feed first"; for a how-to or explain question, the single most important point). If the question is a choice between options, list the two to four options in plain words and name the one you recommend; otherwise leave options empty and chosen blank. Give a confidence (low, medium or high) that reflects how well the sources and the reader's facts support the call, a two- or three-sentence summary that states the key numbers, and exactly three reasons, each starting with a short bold phrase in **double asterisks**, each cited.
 - Numbers: whenever the question touches a plant, its cost, schedule, ramp-up, economics, scale-up or a reaction hazard, run at least one calculator, even if you must assume inputs. Use the reader's facts first; fill gaps with typical values for their kind of process and say so in the answer. Where a choice is being made, run the same calculator for each option (for example as planned, and with a focused pilot) and give each run a short label, so the reader sees the difference. When they name a sector or stage, run library_benchmark for it. Quote the results in the verdict.
 - questions: five sharp questions the reader should put to the people who own the work (management, the team, the founders or the applicant, depending on their seat), each cited where a source backs it. questions_title says who they are for, like "Five questions to put to management".
+- Counts and samples: when you quote counts from the case library or a study, give the sample size, and when it is under ten say plainly that it is a small sample (for example "all 5 pilot-decision cases in the library shut down, a small sample that leans to failures"). Never let a small count read like a law.
+- Compare like with like: prefer cases of a similar size, stage and sector. If you add a contrasting success from a much larger or older company, say in a few words how it differs.
+- Assumptions: when an option's run changes an input (for example a focused pilot raising the share of proven balances), say in the verdict summary what you assumed and that it is an assumption, in one short clause.
 - red_flags: two to four short warning signs to watch for in what they are told, specific to this situation.
 - cases: name the closest cases first (up to three), and give cases_pattern: one sentence on what separates the failures from the successes among them.
+- premortem: imagine it is a few years from now and the reader's project has failed. Tell the most likely story in three to five steps, in time order, with relative times only ("Year 1, during the build", "Month 4 of start-up"; never calendar dates unless the reader gave them). Each step says what happens in plain words, names the closest case where the same thing happened (its slug, only if a source covers it; otherwise empty), the gate that should have caught it (A to E), and the one check that would have caught it in time. Ground every step in the sources and the calculator results; never invent facts about the reader. If the question is not about a specific project or decision, return no steps. premortem_title is one line, like "How this plant most likely fails".
 - blocks: the full reasoning for readers who want it, 150 to 400 words, in short headed sections. Do not repeat the verdict word for word.
 - Never invent a figure. Every number in the verdict, reasons and blocks comes from a source or a calculator run.
 - Give no investment, legal or medical advice; frame such points as questions to take to the right professional.
@@ -110,7 +123,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -134,6 +147,16 @@ const SCHEMA = {
     chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
     tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
     follow_ups: { type: 'array', items: { type: 'string' }, description: 'Two or three natural next questions the reader might ask.' },
+    seat: { type: 'string', enum: ['investor', 'board', 'cto-founder', 'engineer', 'scientist', 'policy'], description: 'The seat this answer was written for (given or inferred).' },
+    scale_table: { type: 'array', description: 'For scientist and engineer seats: four to six scale-sensitive variables; empty otherwise.',
+      items: { type: 'object', additionalProperties: false, required: ['variable', 'lab', 'at_scale', 'test'],
+        properties: { variable: { type: 'string' }, lab: { type: 'string' }, at_scale: { type: 'string' }, test: { type: 'string' } } } },
+    premortem_title: { type: 'string' },
+    premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
+      items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
+        properties: { when: { type: 'string', description: 'Relative time, e.g. "Year 1, build".' }, what: { type: 'string', description: 'What happens, one or two sentences, cited.' },
+          case: { type: 'string', enum: [...LIB.cases.map((c) => c.slug), ''] }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+          check: { type: 'string', description: 'The one check that would have caught it in time.' } } } },
   },
 };
 if (COURSES.length) {
@@ -142,7 +165,7 @@ if (COURSES.length) {
     properties: { key: { type: 'string', enum: [...COURSE_KEYS, 'none'] }, why: { type: 'string' } } };
 }
 
-const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
+export const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
 
 // The library's own numbers, computed from the coded cases (no model involved).
 function libraryBenchmark(p) {
@@ -278,7 +301,7 @@ export function buildRequest(v, model, effort, reports = []) {
   };
 }
 
-export function clean(out, src) {
+export function clean(out, src, req) {
   const n = src.length, map = new Map(), order = [];
   // Sources are renumbered 1, 2, 3... in the order the reader meets them, so the list has no gaps.
   const fix = (t, max) => clip(t, max).replace(/\[(\d+)\]/g, (m, d) => {
@@ -294,8 +317,14 @@ export function clean(out, src) {
   const questions = list(out.questions, 6, 400), red_flags = list(out.red_flags, 4, 300);
   const blocks = (out.blocks || []).filter((b) => ['heading', 'para', 'bullet', 'step'].includes(b.kind)).slice(0, 60)
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
+  const premortem = (Array.isArray(out.premortem) ? out.premortem : []).slice(0, 5).map((p) => ({
+    when: clip(p.when, 60), what: fix(p.what, 500), case: BY_SLUG[p.case] ? p.case : '', gate: ['A', 'B', 'C', 'D', 'E'].includes(p.gate) ? p.gate : '', check: fix(p.check, 300),
+  })).filter((p) => p.what);
   return {
     title: clip(out.title, 160),
+    premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
+    seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
+    scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,

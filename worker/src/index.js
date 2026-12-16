@@ -5,6 +5,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
 import * as ASK from './ask.js';
 import * as SHARE from './share.js';
+import * as REVIEW from './review.js';
+import * as ACC from './account.js';
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
@@ -96,7 +98,7 @@ function allowedOrigin(origin, env) {
 }
 function reply(body, status, origin) {
   const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Origin' };
-  if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type'; h['Access-Control-Max-Age'] = '86400'; }
+  if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'; h['Access-Control-Max-Age'] = '86400'; }
   return new Response(body === null ? null : JSON.stringify(body), { status, headers: h });
 }
 const fail = (message, status, origin) => reply({ message }, status, origin);
@@ -134,6 +136,7 @@ function clean(out) {
 
 // ---------- the Worker ----------
 export default {
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env)); },
   async fetch(request, env) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -150,6 +153,8 @@ export default {
       const rec = await SHARE.read(env, sm[1]);
       return rec ? reply(rec, 200, origin) : fail('This shared briefing does not exist, or its owner stopped sharing it.', 404, origin);
     }
+    // Which optional features are switched on (the site hides sign-in until email is set up).
+    if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), review: true }, 200, origin || '*');
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
     if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 
@@ -173,6 +178,66 @@ export default {
       if (!ok.ok) return fail('You have made a lot of share links today. Please try again tomorrow.', 429, origin);
       const r = await SHARE.create(env, body);
       return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+    }
+    // Accounts: sign-in by emailed link, project files, gate tracker, check-in email settings.
+    if (['/login', '/verify', '/me', '/logout', '/project/save', '/project/delete', '/me/digest', '/me/delete', '/stop'].includes(path)) {
+      if (!ACC.on(env)) return fail('Sign-in is not switched on yet.', 503, origin);
+      try {
+        if (path === '/login') {
+          const ip = request.headers.get('CF-Connecting-IP') || '';
+          if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
+          const day = new Date().toISOString().slice(0, 10), who = await ipKey(ip, day);
+          const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+          const ok = await (await lim.fetch('https://limiter/lg', { method: 'POST', body: JSON.stringify({ day, who }) })).json();
+          if (!ok.ok) return fail('Too many sign-in emails today. Please try again tomorrow.', 429, origin);
+          const r = await ACC.login(env, body);
+          return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+        }
+        if (path === '/verify') { const r = await ACC.verify(env, body); return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin); }
+        if (path === '/stop') return (await ACC.unsubscribe(env, body)) ? reply({ ok: true }, 200, origin) : fail('That link is not valid.', 400, origin);
+        if (path === '/logout') return reply(await ACC.logout(env, request), 200, origin);
+        const u = await ACC.user(env, request);
+        if (!u) return fail('Please sign in again.', 401, origin);
+        const r = path === '/me' ? await ACC.me(env, u) : path === '/project/save' ? await ACC.save(env, u, body)
+          : path === '/project/delete' ? await ACC.removeProject(env, u, body) : path === '/me/digest' ? await ACC.setDigest(env, u, body) : await ACC.deleteAccount(env, u);
+        return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+      } catch (e) {
+        console.log('account failed:', path, e && e.message);
+        return fail('That did not work. Please try again in a few minutes.', 503, origin);
+      }
+    }
+    if (path === '/review') {
+      const v = REVIEW.validate(body);
+      if (v.error) return fail(v.error, 400, origin);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(ip, day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      const take = await (await lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day,
+        cap: +env.REVIEW_CAP || 5, perDay: +env.REVIEW_PER_IP || 2 }) })).json();
+      if (!take.ok) return fail(take.reason === 'cap' ? 'Today’s free reviews have all been used. Please try again tomorrow. The assistant and the case library are still open.'
+        : 'You have used your free reviews for today. Please try again tomorrow.', 429, origin);
+      const giveBack = () => lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day, give: true }) });
+      try {
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+        const reports = await ASK.reportChunks(env.LIBRARY, REVIEW.keywords(v.doc, 14).join(' ') + ' ' + v.focus, 5);
+        const { src, params } = REVIEW.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.REVIEW_EFFORT || env.ASK_EFFORT || 'medium', reports);
+        const { res, working, usage } = await ASK.answer(client, params);
+        if (res.stop_reason === 'refusal') { await giveBack(); return fail('The reviewer could not review this document. Please check it is a scale-up document and try again.', 422, origin); }
+        if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
+        const t = res.content.find((b) => b.type === 'text');
+        const out = REVIEW.clean(JSON.parse(t ? t.text : '{}'), src, v);
+        out.working = working.slice(0, 8);
+        if (!out.findings.length) throw new Error('empty review');
+        // Only counts are logged: never the document, its name or its text.
+        console.log('review ok', JSON.stringify({ kind: v.kind, role: v.role, chars: v.doc.length, calcs: working.map((w) => w.title), usage }));
+        return reply(out, 200, origin);
+      } catch (e) {
+        await giveBack();
+        console.log('review failed:', e && (e.status || ''), e && e.message);
+        return fail('The reviewer is not available right now. Please try again in a few minutes.', 503, origin);
+      }
     }
     const isAsk = path === '/ask';
     let v = null, text = '', shortlist = [];
@@ -212,7 +277,7 @@ export default {
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
-        const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
+        const out = ASK.clean(JSON.parse(t ? t.text : "{}"), src, v);
         out.working = working.slice(0, 8);
         out.facts = v.facts;
         if (!out.blocks.length) throw new Error('empty answer');
@@ -286,6 +351,27 @@ export class Limiter {
       await this.state.storage.put(k, m);
       const old = 'sh:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10);
       await this.state.storage.delete(old);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/lg') {
+      // Sign-in emails: 5 per visitor and 300 in all per day.
+      const k = 'lg:' + q.day, m = (await this.state.storage.get(k)) || { all: 0 };
+      if (m.all >= 300 || (m[q.who] || 0) >= 5) return Response.json({ ok: false });
+      m.all += 1; m[q.who] = (m[q.who] || 0) + 1;
+      await this.state.storage.put(k, m);
+      await this.state.storage.delete('lg:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10));
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/rv') {
+      let r = (await this.state.storage.get('rv')) || { day: q.day, total: 0, ips: {} };
+      if (r.day !== q.day) r = { day: q.day, total: 0, ips: {} };
+      if (q.give) { r.total = Math.max(0, r.total - 1); r.ips[q.who] = Math.max(0, (r.ips[q.who] || 0) - 1); }
+      else {
+        if (r.total >= q.cap) return Response.json({ ok: false, reason: 'cap' });
+        if ((r.ips[q.who] || 0) >= q.perDay) return Response.json({ ok: false, reason: 'ip' });
+        r.total += 1; r.ips[q.who] = (r.ips[q.who] || 0) + 1;
+      }
+      await this.state.storage.put('rv', r);
       return Response.json({ ok: true });
     }
     let s = (await this.state.storage.get('s')) || { day: q.day, total: 0, ips: {} };

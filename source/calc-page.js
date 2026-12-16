@@ -5,13 +5,17 @@ const LAB = (k) => k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpc
 const VAL = (v) => typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
 const root = document.getElementById('calcs');
 const NAMES = { pioneer_cost_growth: 'Pioneer plant cost growth', pioneer_performance: 'Pioneer plant output after start-up', learning_curve: 'Cost of the nth plant',
-  unit_economics: 'Unit economics (levelised cost)', scale_ratios: 'Vessel scale-up ratios', reaction_heat: 'Reaction heat screen' };
+  unit_economics: 'Unit economics (levelised cost)', scale_ratios: 'Vessel scale-up ratios', reaction_heat: 'Reaction heat screen',
+  agitation_scaleup: 'Agitation scale-up', heat_removal: 'Heat removal versus heat release', kla_scaleup: 'Gas-liquid mass transfer (kLa)' };
 const BLURB = { pioneer_cost_growth: 'How far a first-of-a-kind plant estimate may grow, from how much of it is new and how well the project is defined.',
   pioneer_performance: 'What share of design output a first-of-a-kind plant typically makes in the months after start-up.',
   learning_curve: 'What the second, fifth or tenth plant might cost once you have built and run the first.',
   unit_economics: 'Cost per tonne from capex, running costs and utilisation, with margin, payback and two stress tests.',
   scale_ratios: 'What changes for heat removal and mixing when a stirred vessel gets bigger.',
-  reaction_heat: 'How hot an exothermic reaction could get if cooling fails, and the Stoessel criticality class.' };
+  reaction_heat: 'How hot an exothermic reaction could get if cooling fails, and the Stoessel criticality class.',
+  agitation_scaleup: 'Impeller speed, tip speed, power and Reynolds number at the big scale under each common scale-up rule.',
+  heat_removal: 'Whether the jacket can keep up with the reaction, the largest vessel it can cool and the shortest safe dosing time.',
+  kla_scaleup: 'How gas transfer (oxygen, hydrogen) changes from the small vessel to the big one.' };
 root.innerHTML = TOOLS.map((t) => {
   const P = t.input_schema.properties, req0 = new Set(t.input_schema.required);
   const fields = Object.entries(P).map(([k, s]) => {

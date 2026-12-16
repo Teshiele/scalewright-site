@@ -17,6 +17,19 @@ ASK_EFFORT = "medium"
 DAILY_CAP = "22"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
+# Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.
+REVIEW_CAP = "5"
+REVIEW_PER_IP = "2"
+
+# Email sign-in sends from this address (the domain must be verified in Resend). Secret: RESEND_API_KEY.
+MAIL_FROM = "First Tonne <hello@firsttonne.com>"
+SITE_URL = "https://firsttonne.com"
+# Replies to sign-in and check-in emails go to the published contact mailbox.
+MAIL_REPLY_TO = "hello@teshiele.com"
+
+# The monthly check-in: runs daily at 06:00 UTC and writes to readers whose last check-in was 28+ days ago.
+[triggers]
+crons = ["0 6 * * *"]
 
 [[durable_objects.bindings]]
 name = "LIMITER"

@@ -16,7 +16,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '5'
+V = '6'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -182,7 +182,7 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <div class="aif" id="aif"></div></details>
 <div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>
 <div id="atsw" class="tsw"></div>
-<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, while the daily allowance lasts. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI).</p>
+<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, while the daily allowance lasts. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>
 </form></div></section>
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
@@ -190,7 +190,8 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 {rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
 <p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
-TAIL = f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
+ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
+TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
 gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
          'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, 127 public cases and published audits, with every point linked to its source. Free, no sign-up.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
@@ -199,6 +200,66 @@ gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant'
 import shutil
 shutil.copy(os.path.join(HERE, 'ask.js'), OUT + '/assets/js/ask.js')
 shutil.copy(os.path.join(HERE, 'ask.css'), OUT + '/assets/css/ask.css')
+
+# ---------------- the /review/ page: red-team review of a deck, plan, TEA or grant application ----------------
+os.makedirs(OUT + '/assets/vendor/pdfjs', exist_ok=True)
+for fn in ('pdf.min.mjs', 'pdf.worker.min.mjs', 'LICENSE'):
+    shutil.copy(os.path.join(HERE, 'vendor', 'pdfjs', fn), OUT + '/assets/vendor/pdfjs/' + fn)
+shutil.copy(os.path.join(HERE, 'review.js'), OUT + '/assets/js/review.js')
+kind_btns = ''.join(f'<button type="button" class="arole rkind" data-v="{k}" aria-pressed="{"true" if k == "deck" else "false"}">{esc(t)}</button>'
+                    for k, t in [('deck', 'Investor deck'), ('plan', 'Business or project plan'), ('tea', 'Techno-economic analysis'), ('grant', 'Grant or loan application'), ('design', 'Design basis or technical report'), ('other', 'Something else')])
+rrole_btns = ''.join(f'<button type="button" class="arole rrole" data-v="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in ROLE_LABEL.items())
+rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick">Red-team review &middot; Free &middot; No sign-up</p>
+<h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
+<p class="lede w">Give it a deck, a plan, a techno-economic analysis or a grant application. It reads it the way a sceptical diligence lead would: every claim tested against {len(data["cases"])} cases, four books and the full public reports, the numbers rerun with published calculators, and readiness scored against Tesh&rsquo;s Five Gates.</p>
+<form class="aform rform" id="rform" data-api="{esc(api + '/review' if api else '')}" data-sitekey="{esc(site_key)}" data-v="{V}">
+<p class="ail">What is it?</p>
+<div class="aroles" role="group" aria-label="Kind of document">{kind_btns}</div>
+<label class="rdrop" id="rdrop" for="rfile"><input type="file" id="rfile" accept=".pdf,.txt,.md,.csv,.tsv,application/pdf,text/plain" class="sr">
+<b>Choose a PDF or text file</b> <span class="mute">or drop it here. Word, PowerPoint or Excel: save as PDF first.</span></label>
+<p class="small rinfo" id="rinfo" aria-live="polite">The file is read in your browser. Only its text is sent, and you can check and edit that text first.</p>
+<details class="aintake" id="rtextbox"><summary><b>The text that will be sent</b> <span class="mute">check it, delete anything confidential, or paste text here</span></summary>
+<label for="rdoc" class="sr">Document text</label>
+<textarea id="rdoc" rows="12" placeholder="Paste the main text of your document: the plan, the technology, the numbers."></textarea>
+<p class="small mute mb0" id="rcount">0 / 60,000 characters</p></details>
+<details class="aintake"><summary><b>Your seat and what to check most</b> <span class="mute">optional</span></summary>
+<div class="aroles" role="group" aria-label="Your seat">{rrole_btns}</div>
+<label for="rfocus" class="sr">What should it check most?</label>
+<input id="rfocus" maxlength="600" placeholder="Example: is the capex credible, and can we skip the pilot?"></details>
+<div class="mrow"><span class="small mute">Takes about a minute.</span><button class="btn" type="submit">Review it</button></div>
+<div id="rtsw" class="tsw"></div>
+<p class="small mute mb0">Your document is read once to write the review and is not stored, by {gen.BRAND_DOMAIN} or anyone else. Leave out what you could not share with an outside adviser. Charts and pictures are not read, so key numbers need to be in the text. Up to 2 reviews a day each, while the daily allowance lasts.</p>
+</form></div></section>
+<section class="tight" id="rres" hidden><div class="wrap"><div id="rout"></div></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>What you get back</h2>
+<ul><li><b>A verdict</b>: ready for the gate it asks for, nearly, or not yet, with the key numbers.</li>
+<li><b>Findings, most serious first</b>: each quotes the claim and its page, says what is wrong, shows the evidence from the cases, books, reports or a calculator, and gives you the one question to put to the authors.</li>
+<li><b>The numbers, checked</b>: capex, cost per unit, ramp-up and the rest, rerun with the <a href="/calc/">published calculators</a> and marked plausible, optimistic, unsupported or inconsistent.</li>
+<li><b>A gate-by-gate view</b> of what the document shows and what is missing for its stage, against <a href="/read/gates/">Tesh&rsquo;s Five Gates</a>.</li>
+<li><b>A downloadable review</b> you can take into the meeting.</li></ul>
+<p>It works from the same sources as the <a href="/ask/">scale-up assistant</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
+gen.page('/review/', 'Red-team review: a free sceptical read of your scale-up deck, plan or TEA',
+         'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against 127 cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
+         rbody, cur='/review/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/review.js?v={V}" defer></script>',
+         ld=[{'@type': 'WebApplication', 'name': 'Red-team review', 'url': SITE + '/review/', 'applicationCategory': 'BusinessApplication',
+              'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
+if api and os.path.exists(OUT + '/sitemap.xml'):
+    sm = open(OUT + '/sitemap.xml').read()
+    if f'<loc>{SITE}/review/</loc>' not in sm:
+        open(OUT + '/sitemap.xml', 'w').write(sm.replace('</urlset>', f'<url><loc>{SITE}/review/</loc></url>\n</urlset>'))
+
+# ---------------- the /me/ page: project files (shown only once email sign-in is switched on) ----------------
+shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
+mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick">Project file &middot; Free</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Your <em>project</em> file</h1>
+<p class="lede w">Keep your project&rsquo;s facts, your briefings and reviews, and a tracker for each of Tesh&rsquo;s Five Gates in one place. Ask about the project at any time, and get a short check-in each month: new cases in your sector and your next open gate.</p>
+<div id="me"><noscript><p>Project files need JavaScript.</p></noscript></div>
+</div></section>'''
+gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, reviews and gate tracker on First Tonne.',
+         mbody, cur='/me/', head=HEAD, tail=ACC)
+_m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
 # ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
 shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
@@ -210,11 +271,11 @@ cbody = f'''<section class="hero lib-hero"><div class="wrap">
 </div></section>
 <section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>Where the formulas come from</h2>
-<p>The cost growth and start-up performance equations come from RAND&rsquo;s study of 44 pioneer process plants (<a href="https://www.rand.org/pubs/reports/R2569.html" rel="noopener">R-2569, 1981</a>), and the learning curve from RAND&rsquo;s later work on cost improvement (<a href="https://www.rand.org/pubs/reports/R3357.html" rel="noopener">R-3357, 1989</a>). Unit economics use the standard capital recovery method. The scale-up ratios follow geometric similarity. The reaction heat screen uses Stoessel&rsquo;s criticality classes, explained in <a href="/read/08-process-safety-is-a-product-feature/">First of a Kind, Chapter 8</a>.</p>
+<p>The cost growth and start-up performance equations come from RAND&rsquo;s study of 44 pioneer process plants (<a href="https://www.rand.org/pubs/reports/R2569.html" rel="noopener">R-2569, 1981</a>), and the learning curve from RAND&rsquo;s later work on cost improvement (<a href="https://www.rand.org/pubs/reports/R3357.html" rel="noopener">R-3357, 1989</a>). Unit economics use the standard capital recovery method. The scale-up ratios follow geometric similarity. The reaction heat screen uses Stoessel&rsquo;s criticality classes, explained in <a href="/read/08-process-safety-is-a-product-feature/">First of a Kind, Chapter 8</a>. Agitation scale-up uses the standard stirred-vessel rules (constant power per volume, tip speed or blend time), heat removal the jacket heat balance Q&nbsp;=&nbsp;U&middot;A&middot;&Delta;T, and gas-liquid mass transfer the van &rsquo;t Riet (1979) kLa correlation.</p>
 <p>They give base rates and first screens, not forecasts or safety cases. Old data, simple models: use them to ask better questions of an estimate, then get the specialist work done.</p></div></section>'''
 CHEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">'
 gen.page('/calc/', 'Scale-up calculators: pioneer plant cost growth, learning curve, unit economics',
-         'Free calculators for first-of-a-kind plants: RAND pioneer plant cost growth and start-up performance, cost of the nth plant, levelised unit cost, vessel scale-up ratios and a reaction heat screen.',
+         'Free calculators for first-of-a-kind plants: RAND pioneer plant cost growth and start-up performance, cost of the nth plant, levelised unit cost, vessel scale-up, agitation, heat removal, kLa and a reaction heat screen.',
          cbody, cur='/calc/', head=CHEAD, tail=f'\n<script type="module" src="/assets/js/calc-page.js?v={V}"></script>')
 sm_path = OUT + '/sitemap.xml'
 if os.path.exists(sm_path):

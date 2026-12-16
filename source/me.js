@@ -1,0 +1,166 @@
+/* Project files: email sign-in, saved projects with a gate tracker, and "save to project" on briefings and reviews.
+   Loaded on /me/, /ask/ and /review/. Shows nothing until the service says accounts are switched on.
+   The session token lives in this browser's localStorage ('ft-sess'); sign out removes it. */
+(function () {
+  var cfg = document.getElementById('ftacc'); if (!cfg) return;
+  var BASE = cfg.dataset.api, KEY = cfg.dataset.sitekey;
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var sess = function () { try { return localStorage.getItem('ft-sess') || ''; } catch (e) { return ''; } };
+  function call(path, body) {
+    var h = { 'Content-Type': 'application/json' }; if (sess()) h.Authorization = 'Bearer ' + sess();
+    return fetch(BASE + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
+      return r.json().then(function (j) {
+        if (r.status === 401) { try { localStorage.removeItem('ft-sess'); } catch (e) {} }
+        if (!r.ok) throw new Error(j && j.message || 'That did not work. Please try again.');
+        return j;
+      });
+    });
+  }
+  var feat = null;
+  function features() { return feat || (feat = BASE ? fetch(BASE + '/features').then(function (r) { return r.json(); }).catch(function () { return {}; }) : Promise.resolve({})); }
+  var GATES = ['A', 'B', 'C', 'D', 'E'];
+  var GST = [['not-started', 'Not started'], ['working', 'Working on it'], ['passed', 'Passed'], ['n/a', 'Not needed']];
+  var FORM = { solids: 'Solids or powders', liquids: 'Liquids only', gases: 'Gases', mixed: 'Mixed phases' };
+  var today = function () { return new Date().toISOString().slice(0, 10); };
+
+  /* ---------- "Save to project file" on briefings and reviews (window.FTACC.offer) ---------- */
+  window.FTACC = {
+    offer: function (host, entry) {
+      if (!host) return;
+      features().then(function (f) {
+        if (!f.accounts) return;
+        var box = document.createElement('div'); box.className = 'asave';
+        if (!sess()) { box.innerHTML = '<p class="small mb0"><b>Keep this with your project.</b> <a href="/me/">Start a free project file</a>: save briefings and reviews, track your gates, and get a short monthly check-in.</p>'; host.appendChild(box); return; }
+        call('/me').then(function (me) {
+          var pre = sessionStorage.getItem('ft-proj') || '';
+          box.innerHTML = '<p class="small"><b>Save to a project file</b></p><div class="mrow"><select class="asavesel">' +
+            me.projects.map(function (p) { return '<option value="' + esc(p.id) + '"' + (p.id === pre ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+            '<option value="">New project…</option></select><button type="button" class="btn sm">Save</button></div><p class="small mute mb0 asaveout" aria-live="polite"></p>';
+          host.appendChild(box);
+          $('button', box).addEventListener('click', function () {
+            var id = $('select', box).value, out = $('.asaveout', box), p = me.projects.filter(function (x) { return x.id === id; })[0];
+            var e = entry(); e.date = today();
+            var proj = p ? strip(p) : { name: e.projectName || 'My project', facts: e.facts || {}, gates: {}, briefings: [] };
+            proj.briefings = [e].concat(proj.briefings || []).slice(0, 40);
+            if (!p && e.facts) proj.facts = e.facts;
+            call('/project/save', { id: p ? p.id : undefined, project: proj }).then(function (r) {
+              sessionStorage.setItem('ft-proj', r.id);
+              out.innerHTML = 'Saved to <a href="/me/#p=' + esc(r.id) + '">' + esc(proj.name) + '</a>.';
+            }).catch(function (err) { out.textContent = err.message; });
+          });
+        }).catch(function () {});
+      });
+    },
+  };
+  function strip(p) { return { name: p.name, summary: p.summary, facts: p.facts, gates: p.gates, briefings: p.briefings }; }
+
+  /* ---------- the /me/ page ---------- */
+  var M = document.getElementById('me'); if (!M) return;
+  var DATA = null;
+  var lib = function () { return DATA ? Promise.resolve(DATA) : fetch('/cases/data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; return d; }); };
+  var msg = function (t) { M.innerHTML = '<div class="ai"><p class="mb0">' + t + '</p></div>'; };
+  var tsId = null;
+  function token(el) {
+    return new Promise(function (resolve, reject) {
+      if (!KEY || !window.turnstile) return resolve('');
+      try { if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
+        tsId = window.turnstile.render(el, { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('The bot check did not complete. Please try again.')); } });
+      } catch (e) { reject(e); }
+    });
+  }
+  function signin() {
+    M.innerHTML = '<form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
+      '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
+    $('#mlogin').addEventListener('submit', function (e) {
+      e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
+      token($('#mtsw')).then(function (t) { return call('/login', { email: $('#memail').value.trim(), token: t }); })
+        .then(function () { e.target.innerHTML = '<p class="mb0"><b>Check your email.</b> We sent a sign-in link to ' + esc($('#memail') ? $('#memail').value : 'you') + '. It works once, for 20 minutes. You can close this tab.</p>'; })
+        .catch(function (err) { out.textContent = err.message; b.disabled = false; });
+    });
+  }
+  function gateMini(p) {
+    return '<span class="mgates">' + GATES.map(function (g) { var s = (p.gates[g] || {}).status || 'not-started'; return '<i class="' + s.replace('/', '') + '" title="Gate ' + g + ': ' + s + '">' + g + '</i>'; }).join('') + '</span>';
+  }
+  function list(me, d) {
+    var L = d.labels;
+    M.innerHTML = '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
+      (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
+        var f = p.facts || {}; return '<a class="mcard" href="#p=' + esc(p.id) + '"><b>' + esc(p.name) + '</b><span class="small mute">' + esc([L.sector[f.sector], L.stage[f.stage]].filter(Boolean).join(' · ') || 'No facts yet') + '</span>' + gateMini(p) +
+          '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
+        : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
+      '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' +
+      '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
+      '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
+    $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
+    $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
+    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
+    $('#mdel').addEventListener('click', function () {
+      var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete everything'; return; }
+      call('/me/delete').then(function () { localStorage.removeItem('ft-sess'); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+    });
+  }
+  function edit(p, d) {
+    var L = d.labels, f = p.facts || {}, gt = L.gate || {};
+    var opt = function (o, v) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + esc(o[k]) + '</option>'; }).join(''); };
+    M.innerHTML = '<p class="small"><a href="#" id="mback">&larr; All projects</a></p><form class="aform mform" id="mf">' +
+      '<label class="ail" for="mname">Project name</label><input id="mname" maxlength="120" required value="' + esc(p.name) + '" placeholder="e.g. Sodium-ion cathode plant">' +
+      '<label class="ail" for="msum">In a few lines</label><textarea id="msum" rows="3" maxlength="2000" placeholder="The technology, where it is today and the next decision. Leave out anything confidential.">' + esc(p.summary) + '</textarea>' +
+      '<div class="mfacts"><label class="aig"><span class="ail">Sector</span><select id="msec"><option value="">Choose</option>' + opt(L.sector, f.sector) + '</select></label>' +
+      '<label class="aig"><span class="ail">Stage</span><select id="mstage"><option value="">Choose</option>' + opt(L.stage, f.stage) + '</select></label>' +
+      '<label class="aig"><span class="ail">Process</span><select id="mform"><option value="">Choose</option>' + opt(FORM, f.form) + '</select></label>' +
+      '<label class="aig"><span class="ail">Plant estimate, USD million</span><input id="mcap" type="number" min="0" step="any" value="' + (f.capex_usd_m == null ? '' : f.capex_usd_m) + '"></label>' +
+      '<label class="aig"><span class="ail">Steps not yet proven at scale</span><input id="msteps" type="number" min="0" max="20" value="' + (f.unproven_steps == null ? '' : f.unproven_steps) + '"></label>' +
+      '<label class="aig"><span class="ail">Design data from commercial plants, %</span><input id="mbal" type="number" min="0" max="100" value="' + (f.balances_pct == null ? '' : f.balances_pct) + '"></label></div>' +
+      '<h2 class="side-h">Gate tracker</h2><div class="mgt">' + GATES.map(function (g) {
+        var r = p.gates[g] || {}; return '<div class="mgr" data-g="' + g + '"><p class="mgn"><b>Gate ' + g + '</b> <span class="small mute">' + esc(gt[g] || '') + '</span> <a class="small" href="/read/gates/#gate-' + g.toLowerCase() + '">What it takes</a></p>' +
+          '<div class="aroles">' + GST.map(function (s) { return '<button type="button" class="arole" data-s="' + s[0] + '" aria-pressed="' + ((r.status || 'not-started') === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
+          '<div class="mrow"><input class="mnote" maxlength="600" placeholder="Evidence, owner or next step" value="' + esc(r.note || '') + '"><input class="mdate" type="date" value="' + esc(r.date || '') + '" aria-label="Target date"></div></div>'; }).join('') + '</div>' +
+      ((p.briefings || []).length ? '<h2 class="side-h">Saved briefings and reviews</h2><ul class="mbr">' + p.briefings.map(function (b, i) {
+        return '<li><span class="small mute">' + esc(b.date) + ' · ' + (b.kind === 'review' ? 'Review' : 'Briefing') + '</span><br><b>' + (b.link ? '<a href="' + esc(b.link) + '">' + esc(b.title) + '</a>' : esc(b.title)) + '</b>' + (b.headline ? ': ' + esc(b.headline) : '') + (b.q ? '<br><span class="small mute">' + esc(b.q) + '</span>' : '') + ' <button type="button" class="linkbtn small" data-rm="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '') +
+      '<div class="aact"><button class="btn sm" type="submit">Save</button><button type="button" class="btn sm ghost" id="mask">Ask about this project</button><a class="btn sm ghost" href="/review/">Review a document</a>' + (p.id ? '<button type="button" class="btn sm ghost" id="mrm">Delete project</button>' : '') + '</div><p class="small mute mb0" id="mfout" aria-live="polite"></p></form>';
+    $$('.mgr').forEach(function (row) { $$('.arole', row).forEach(function (b) { b.addEventListener('click', function () { $$('.arole', row).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); }); });
+    $$('[data-rm]').forEach(function (b) { b.addEventListener('click', function () { p.briefings.splice(+b.dataset.rm, 1); b.closest('li').remove(); }); });
+    $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; load(); });
+    var gather = function () {
+      var n = function (id) { var v = $(id).value; return v === '' ? null : +v; };
+      var g = {}; $$('.mgr').forEach(function (row) { var b = $('.arole[aria-pressed=true]', row); g[row.dataset.g] = { status: b ? b.dataset.s : 'not-started', note: $('.mnote', row).value, date: $('.mdate', row).value }; });
+      return { name: $('#mname').value.trim(), summary: $('#msum').value.trim(), facts: { sector: $('#msec').value || null, stage: $('#mstage').value || null, form: $('#mform').value || null,
+        capex_usd_m: n('#mcap'), unproven_steps: n('#msteps'), balances_pct: n('#mbal') }, gates: g, briefings: p.briefings || [] };
+    };
+    $('#mf').addEventListener('submit', function (e) {
+      e.preventDefault(); var out = $('#mfout'), body = gather();
+      call('/project/save', { id: p.id, project: body }).then(function (r) { p.id = r.id; history.replaceState(null, '', '#p=' + r.id); out.textContent = 'Saved.'; }).catch(function (err) { out.textContent = err.message; });
+    });
+    $('#mask').addEventListener('click', function () {
+      var b = gather(); sessionStorage.setItem('ft-pfacts', JSON.stringify(b.facts)); if (p.id) sessionStorage.setItem('ft-proj', p.id);
+      sessionStorage.setItem('ft-ask', (b.summary ? b.summary + '\n\n' : '') + 'What should I prove next, and what could sink this at the next gate?'); location.href = '/ask/';
+    });
+    if ($('#mrm')) $('#mrm').addEventListener('click', function () {
+      var b = $('#mrm'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete'; return; }
+      call('/project/delete', { id: p.id }).then(function () { location.hash = ''; load(); });
+    });
+  }
+  function load() {
+    if (!sess()) return signin();
+    msg('<span class="spin"></span> Opening your projects…');
+    Promise.all([call('/me'), lib()]).then(function (r) {
+      var me = r[0], d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
+      var p = h && me.projects.filter(function (x) { return x.id === h[1]; })[0];
+      if (p) edit(p, d); else list(me, d);
+    }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
+  }
+  function start() { features().then(function (f) {
+    if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
+    var q = new URLSearchParams(location.search), stop = q.get('stop');
+    if (stop) { history.replaceState(null, '', '/me/'); return call('/stop', { stop: stop }).then(function () { msg('Done: you will get no more check-in emails. Your project files are kept; <a href="/me/">open them</a> any time.'); }, function (e) { msg(esc(e.message)); }); }
+    var t = location.hash.match(/^#t=([\w-]{20,64})$/);
+    if (t) {
+      history.replaceState(null, '', '/me/'); msg('<span class="spin"></span> Signing you in…');
+      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
+    }
+    load();
+  }); }
+  start();
+  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || !location.hash) load(); });
+})();

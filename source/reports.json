@@ -335,6 +335,232 @@
     "unit-economics",
     "market"
    ]
+  },
+  {
+   "id": "nrel-47764",
+   "publisher": "National Renewable Energy Laboratory",
+   "title": "Process Design and Economics for Biochemical Conversion of Lignocellulosic Biomass to Ethanol (NREL/TP-5100-47764)",
+   "year": "2011",
+   "page": "https://www.osti.gov/biblio/1013269",
+   "pdf": "https://www.osti.gov/servlets/purl/1013269",
+   "stages": [
+    "pilot",
+    "first-plant"
+   ],
+   "sectors": [
+    "fuels",
+    "synbio",
+    "chemicals",
+    "food-ag"
+   ],
+   "fails": [
+    "scale-physics",
+    "unit-economics",
+    "feedstock"
+   ]
+  },
+  {
+   "id": "csb-synthron",
+   "publisher": "US Chemical Safety and Hazard Investigation Board",
+   "title": "Synthron investigation report: runaway reaction and explosion",
+   "year": "2007",
+   "page": "https://www.csb.gov/final-csb-report-on-synthron-explosion-finds-inadequate-safety-controls-for-chemical-reaction-hazards/",
+   "pdf": "https://www.csb.gov/assets/1/20/Synthron_Final_Report1.pdf",
+   "stages": [
+    "pilot",
+    "first-plant",
+    "plant-two"
+   ],
+   "sectors": [
+    "chemicals",
+    "materials"
+   ],
+   "fails": [
+    "safety",
+    "scale-physics"
+   ]
+  },
+  {
+   "id": "fda-process-validation",
+   "publisher": "US Food and Drug Administration",
+   "title": "Process Validation: General Principles and Practices",
+   "year": "2011",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/process-validation-general-principles-and-practices",
+   "pdf": "https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf",
+   "stages": [
+    "pilot",
+    "first-plant",
+    "plant-two"
+   ],
+   "sectors": [
+    "pharma",
+    "medtech",
+    "synbio"
+   ],
+   "fails": [
+    "quality",
+    "scale-physics",
+    "ramp-up"
+   ]
+  },
+  {
+   "id": "fda-pat-2004",
+   "publisher": "US Food and Drug Administration",
+   "title": "PAT: A Framework for Innovative Pharmaceutical Development, Manufacturing, and Quality Assurance",
+   "year": "2004",
+   "page": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/pat-framework-innovative-pharmaceutical-development-manufacturing-and-quality-assurance",
+   "pdf": "https://www.fda.gov/media/71012/download",
+   "stages": [
+    "pilot",
+    "first-plant",
+    "plant-two"
+   ],
+   "sectors": [
+    "pharma",
+    "synbio",
+    "chemicals"
+   ],
+   "fails": [
+    "quality",
+    "ramp-up"
+   ]
+  },
+  {
+   "id": "osha-3132",
+   "publisher": "US Occupational Safety and Health Administration",
+   "title": "Process Safety Management (OSHA 3132)",
+   "year": "2000",
+   "page": "https://www.osha.gov/process-safety-management",
+   "pdf": "https://www.osha.gov/Publications/osha3132.pdf",
+   "stages": [
+    "pilot",
+    "first-plant",
+    "plant-two"
+   ],
+   "sectors": [
+    "chemicals",
+    "fuels",
+    "materials",
+    "heavy-industry",
+    "pharma"
+   ],
+   "fails": [
+    "safety"
+   ]
+  },
+  {
+   "id": "doe-qtr-pi",
+   "publisher": "US Department of Energy",
+   "title": "Quadrennial Technology Review 2015, Technology Assessment 6J: Process Intensification",
+   "year": "2015",
+   "page": "https://www.energy.gov/quadrennial-technology-review-2015",
+   "pdf": "https://www.energy.gov/sites/prod/files/2015/11/f27/QTR2015-6J-Process-Intensification.pdf",
+   "stages": [
+    "lab",
+    "pilot-decision",
+    "pilot"
+   ],
+   "sectors": [
+    "chemicals",
+    "fuels",
+    "materials",
+    "carbon",
+    "water-minerals"
+   ],
+   "fails": [
+    "scale-physics",
+    "unit-economics"
+   ]
+  },
+  {
+   "id": "doe-qtr-heating",
+   "publisher": "US Department of Energy",
+   "title": "Quadrennial Technology Review 2015, Technology Assessment 6I: Process Heating",
+   "year": "2015",
+   "page": "https://www.energy.gov/quadrennial-technology-review-2015",
+   "pdf": "https://www.energy.gov/sites/prod/files/2016/06/f32/QTR2015-6I-Process-Heating.pdf",
+   "stages": [
+    "pilot",
+    "first-plant",
+    "plant-two"
+   ],
+   "sectors": [
+    "chemicals",
+    "heavy-industry",
+    "materials",
+    "fuels"
+   ],
+   "fails": [
+    "scale-physics",
+    "unit-economics"
+   ]
+  },
+  {
+   "id": "doe-amo-pi-2015",
+   "publisher": "US Department of Energy, Advanced Manufacturing Office",
+   "title": "2015 DOE AMO Process Intensification Workshop Report",
+   "year": "2015",
+   "page": "https://www.energy.gov/eere/amo",
+   "pdf": "https://www.energy.gov/sites/prod/files/2016/03/f30/2015%20DOE%20AMO%20Process%20Intensification%20Workshop%20Report_2.pdf",
+   "stages": [
+    "lab",
+    "pilot-decision",
+    "pilot"
+   ],
+   "sectors": [
+    "chemicals",
+    "fuels",
+    "materials"
+   ],
+   "fails": [
+    "scale-physics"
+   ]
+  },
+  {
+   "id": "netl-qgess-cost",
+   "publisher": "National Energy Technology Laboratory",
+   "title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance",
+   "year": "2021",
+   "page": "https://netl.doe.gov/energy-analysis",
+   "pdf": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf",
+   "stages": [
+    "pilot-decision",
+    "pilot",
+    "first-plant"
+   ],
+   "sectors": [
+    "carbon",
+    "hydrogen",
+    "fuels",
+    "nuclear",
+    "solar-wind"
+   ],
+   "fails": [
+    "unit-economics",
+    "financing"
+   ]
+  },
+  {
+   "id": "netl-qgess-scaling",
+   "publisher": "National Energy Technology Laboratory",
+   "title": "Quality Guidelines for Energy System Studies: Capital Cost Scaling Methodology, Revision 4",
+   "year": "2019",
+   "page": "https://netl.doe.gov/energy-analysis",
+   "pdf": "https://netl.doe.gov/projects/files/QualityGuidelinesforEnergySystemStudiesCapitalCostScalingMethodologyRevision4Report_110719.pdf",
+   "stages": [
+    "pilot-decision",
+    "pilot",
+    "first-plant"
+   ],
+   "sectors": [
+    "carbon",
+    "hydrogen",
+    "fuels",
+    "chemicals"
+   ],
+   "fails": [
+    "unit-economics"
+   ]
   }
  ]
 }

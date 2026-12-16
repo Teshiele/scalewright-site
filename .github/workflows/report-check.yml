@@ -1,0 +1,17 @@
+# Checks that every report in source/reports.json downloads and yields text, on any branch except main.
+# Downloads only: nothing is loaded into the live library and no secrets are used.
+name: Check report links
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['source/reports.json', 'source/reports_build.py', '.github/workflows/report-check.yml']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract every report
+        run: sudo apt-get install -y -q poppler-utils && python3 source/reports_build.py build
+      - name: Summary
+        if: always()
+        run: cat build/summary.json || true

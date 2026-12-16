@@ -151,9 +151,72 @@ export function reactionHeat(p) {
     source: { label: 'Stoessel criticality classes (Thermal Safety of Chemical Processes); see First of a Kind, Ch 8', url: '/read/08-process-safety-is-a-product-feature/' } };
 }
 
+// 7. Agitation scale-up: what happens to speed, power, tip speed and Reynolds number under each common rule.
+export function agitationScaleup(p) {
+  const v1 = num(p.from_volume_l, 'from_volume_l', 1e-3), v2 = num(p.to_volume_l, 'to_volume_l', 1e-3);
+  const n1 = num(p.small_speed_rpm, 'small_speed_rpm', 1, 20000), d1 = num(p.small_impeller_diameter_m, 'small_impeller_diameter_m', 0.005, 10);
+  const np = num(p.power_number ?? 1.3, 'power_number', 0.1, 10), rho = num(p.density_kg_m3 ?? 1000, 'density_kg_m3', 300, 3000);
+  const mu = num(p.viscosity_pa_s ?? 0.001, 'viscosity_pa_s', 1e-5, 1000);
+  const rule = ['power_per_volume', 'tip_speed', 'mixing_time'].includes(p.keep_constant) ? p.keep_constant : 'power_per_volume';
+  const L = (v2 / v1) ** (1 / 3), d2 = d1 * L;
+  const n2 = rule === 'power_per_volume' ? n1 * L ** (-2 / 3) : rule === 'tip_speed' ? n1 / L : n1;
+  const at = (n, d, v) => { const ns = n / 60, P = np * rho * ns ** 3 * d ** 5; return { tip: Math.PI * ns * d, pv: P / (v / 1000), P, re: (rho * ns * d * d) / mu }; };
+  const a = at(n1, d1, v1), b = at(n2, d2, v2);
+  const res = { large_speed_rpm: r(n2, 0), large_impeller_diameter_m: r(d2, 2), tip_speed_small_m_s: r(a.tip, 2), tip_speed_large_m_s: r(b.tip, 2),
+    power_per_volume_small_w_m3: r(a.pv, 0), power_per_volume_large_w_m3: r(b.pv, 0), motor_power_large_kw: r(b.P / 1000, 1),
+    reynolds_small: r(a.re, 0), reynolds_large: r(b.re, 0), mixing_time_factor: r(n1 / n2, 2) };
+  const notes = [`Keeping ${rule.replace(/_/g, ' ')} constant, the speed goes from ${r(n1, 0)} to ${r(n2, 0)} rpm in a vessel ${r(L, 2)} times larger in each direction.`];
+  if (rule === 'power_per_volume') notes.push(`Tip speed rises ${r(b.tip / a.tip, 2)} times (shear on crystals, cells or droplets goes up) and blend time grows about ${r(n1 / n2, 2)} times.`);
+  if (rule === 'tip_speed') notes.push(`Power per volume falls to ${r(100 * b.pv / a.pv, 0)}% of the small vessel: suspension, gas dispersion and heat transfer may suffer.`);
+  if (rule === 'mixing_time') notes.push(`Power per volume rises ${r(b.pv / a.pv, 0)} times: usually impractical beyond a few hundred litres.`);
+  if (b.re < 1e4) notes.push('The large vessel is not fully turbulent (Reynolds under 10,000), so the power number and these rules are less reliable.');
+  notes.push('Assumes geometrically similar vessels and turbulent flow; a screen, not a design. Confirm with the impeller supplier and, for sensitive steps, a scale-down test.');
+  return { title: 'Agitation scale-up', inputs: { ...p, keep_constant: rule }, results: res, notes,
+    source: { label: 'Standard stirred-vessel scale-up rules (constant P/V, tip speed or blend time; P = Np·ρ·N³·D⁵)', url: '/calc/' } };
+}
+
+// 8. Heat removal: can the jacket keep up with the heat the reaction releases, and how big can the vessel get?
+export function heatRemoval(p) {
+  const v = num(p.volume_m3, 'volume_m3', 1e-4, 1000), q = num(p.heat_release_w_per_kg, 'heat_release_w_per_kg', 0, 10000);
+  const rho = num(p.density_kg_m3 ?? 1000, 'density_kg_m3', 300, 3000), U = num(p.u_w_m2k ?? 300, 'u_w_m2k', 10, 3000);
+  const dT = num(p.delta_t_k ?? 30, 'delta_t_k', 1, 300), hd = num(p.height_to_diameter ?? 1.2, 'height_to_diameter', 0.5, 4);
+  const D = ((4 * v) / (Math.PI * hd)) ** (1 / 3), A = Math.PI * D * (hd * D) + (Math.PI * D * D) / 4;
+  const cool = U * A * dT, release = q * rho * v;
+  const res = { jacket_area_m2: r(A, 2), area_per_volume_m2_m3: r(A / v, 2), cooling_capacity_kw: r(cool / 1000, 1), heat_release_kw: r(release / 1000, 1),
+    cooling_margin_pct: release > 0 ? r(100 * (cool / release - 1), 0) : null };
+  if (release > 0) res.largest_volume_jacket_can_cool_m3 = r(v * (cool / release) ** 3, 2);
+  if (p.total_heat_kj_per_kg != null) res.shortest_safe_dosing_time_h = r((num(p.total_heat_kj_per_kg, 'total_heat_kj_per_kg', 0, 20000) * 1000 * rho * v) / cool / 3600, 1);
+  const notes = [release > cool ? 'The jacket cannot remove the heat at this rate: the batch will heat up. Slow the dosing, add internal coils or an external loop, or dilute.'
+    : `The jacket removes the heat with ${res.cooling_margin_pct}% to spare at this size.`,
+  'Jacket area grows with volume to the power 2/3, heat release with volume: every scale-up eats into the margin.',
+  'Assumes a vertical cylinder jacketed on the wall and base and a steady heat release; real U values need measurement. A screen, not a safety case.'];
+  return { title: 'Heat removal versus heat release', inputs: p, results: res, notes,
+    source: { label: 'Jacket heat balance Q = U·A·ΔT for a cylindrical vessel (standard heat transfer); see First of a Kind, Ch 8', url: '/read/08-process-safety-is-a-product-feature/' } };
+}
+
+// 9. Gas-liquid mass transfer: kLa at two scales from the van 't Riet correlation.
+export function klaScaleup(p) {
+  const nc = p.medium === 'non-coalescing';
+  const k = (pv, vs) => (nc ? 0.002 * pv ** 0.7 * vs ** 0.2 : 0.026 * pv ** 0.4 * vs ** 0.5);
+  const pv1 = num(p.small_power_per_volume_w_m3, 'small_power_per_volume_w_m3', 1, 1e5), pv2 = num(p.large_power_per_volume_w_m3, 'large_power_per_volume_w_m3', 1, 1e5);
+  const vs1 = num(p.small_gas_velocity_m_s, 'small_gas_velocity_m_s', 1e-4, 0.5), vs2 = num(p.large_gas_velocity_m_s, 'large_gas_velocity_m_s', 1e-4, 0.5);
+  const a = k(pv1, vs1), b = k(pv2, vs2);
+  const res = { kla_small_per_h: r(a * 3600, 0), kla_large_per_h: r(b * 3600, 0), kla_ratio_large_to_small: r(b / a, 2) };
+  if (p.saturation_mmol_l != null) {
+    const cs = num(p.saturation_mmol_l, 'saturation_mmol_l', 0.01, 100);
+    res.max_transfer_small_mmol_l_h = r(a * 3600 * cs, 0); res.max_transfer_large_mmol_l_h = r(b * 3600 * cs, 0);
+  }
+  const notes = [b < a ? `The large vessel transfers gas ${r(100 * (1 - b / a), 0)}% more slowly per volume: a gas-limited step will run slower or need more power or gas.` : 'The large vessel matches or beats the small one on kLa at these settings.',
+    'Superficial gas velocity usually cannot rise in step with volume (foaming, flooding), which is why kLa often falls on scale-up.',
+    'Order-of-magnitude only (about ±30 to 40% in the original fit, water-like liquids, stirred vessels). Viscous or surfactant-rich broths differ.'];
+  return { title: 'Gas-liquid mass transfer (kLa)', inputs: { ...p, medium: nc ? 'non-coalescing' : 'coalescing' }, results: res, notes,
+    source: { label: "van 't Riet (1979) kLa correlation for stirred vessels, Ind. Eng. Chem. Process Des. Dev. 18, 357", url: '/calc/' } };
+}
+
 export const CALCS = {
   pioneer_cost_growth: pioneerCostGrowth, pioneer_performance: pioneerPerformance, learning_curve: learningCurve,
   unit_economics: unitEconomics, scale_ratios: scaleRatios, reaction_heat: reactionHeat,
+  agitation_scaleup: agitationScaleup, heat_removal: heatRemoval, kla_scaleup: klaScaleup,
 };
 
 // Tool definitions for the Claude API (strict JSON schemas).
@@ -185,6 +248,22 @@ export const TOOLS = [
       heat_capacity_kj_per_kg_k: opt(N('Specific heat of the mixture, default 1.8')), process_temp_c: N('Process temperature, deg C'), accumulation_pct: opt(N('Unreacted accumulation at the worst moment, %, default 100')),
       boiling_point_c: opt(N('Boiling point of the mixture, deg C (MTT)')), td24_c: opt(N('Temperature at which decomposition time to maximum rate is 24 h, deg C')) },
       ['reaction_enthalpy_kj_per_mol', 'concentration_mol_per_kg', 'heat_capacity_kj_per_kg_k', 'process_temp_c', 'accumulation_pct', 'boiling_point_c', 'td24_c']) },
+  { name: 'agitation_scaleup', description: 'Stirred-vessel agitation scale-up: impeller speed, tip speed, power per volume, motor power and Reynolds number at the large scale when keeping power per volume, tip speed or blend time constant. Use for mixing, suspension, shear-sensitive or crystallisation steps.',
+    input_schema: o({ from_volume_l: N('Small vessel volume, litres'), to_volume_l: N('Large vessel volume, litres'), small_speed_rpm: N('Impeller speed in the small vessel, rpm'),
+      small_impeller_diameter_m: N('Impeller diameter in the small vessel, m'), power_number: opt(N('Impeller power number, default 1.3 (pitched blade); Rushton about 5, hydrofoil about 0.3')),
+      density_kg_m3: opt(N('Liquid density, default 1000')), viscosity_pa_s: opt(N('Viscosity, Pa.s, default 0.001')),
+      keep_constant: { type: 'string', enum: ['power_per_volume', 'tip_speed', 'mixing_time'], description: 'Which quantity to hold constant' } },
+      ['from_volume_l', 'to_volume_l', 'small_speed_rpm', 'small_impeller_diameter_m', 'power_number', 'density_kg_m3', 'viscosity_pa_s', 'keep_constant']) },
+  { name: 'heat_removal', description: 'Can a jacketed vessel remove the heat an exothermic reaction releases? Cooling capacity (U.A.dT) against heat release, the margin, the largest volume the jacket can cool, and the shortest safe dosing time.',
+    input_schema: o({ volume_m3: N('Reaction volume, m3'), heat_release_w_per_kg: N('Peak heat release rate, W per kg of reaction mass'), density_kg_m3: opt(N('Density, default 1000')),
+      u_w_m2k: opt(N('Overall heat transfer coefficient, W/m2K, default 300')), delta_t_k: opt(N('Temperature difference reactor to coolant, K, default 30')),
+      height_to_diameter: opt(N('Liquid height to vessel diameter, default 1.2')), total_heat_kj_per_kg: opt(N('Total reaction heat, kJ per kg of reaction mass, for the dosing time')) },
+      ['volume_m3', 'heat_release_w_per_kg', 'density_kg_m3', 'u_w_m2k', 'delta_t_k', 'height_to_diameter', 'total_heat_kj_per_kg']) },
+  { name: 'kla_scaleup', description: "Gas-liquid mass transfer at two scales (van 't Riet kLa correlation): kLa small and large and the maximum transfer rate. Use for aerobic fermentation, hydrogenation, oxidation and other gas-liquid steps.",
+    input_schema: o({ small_power_per_volume_w_m3: N('Power per volume in the small vessel, W/m3'), large_power_per_volume_w_m3: N('Power per volume in the large vessel, W/m3'),
+      small_gas_velocity_m_s: N('Superficial gas velocity small, m/s'), large_gas_velocity_m_s: N('Superficial gas velocity large, m/s'),
+      medium: { type: 'string', enum: ['coalescing', 'non-coalescing'], description: 'coalescing (water-like) or non-coalescing (salt or broth)' }, saturation_mmol_l: opt(N('Gas solubility at saturation, mmol/L, e.g. about 0.25 for oxygen from air in water')) },
+      ['small_power_per_volume_w_m3', 'large_power_per_volume_w_m3', 'small_gas_velocity_m_s', 'large_gas_velocity_m_s', 'medium', 'saturation_mmol_l']) },
 ];
 
 export function runTool(name, input) {
