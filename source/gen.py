@@ -246,7 +246,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=35">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=36">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -678,20 +678,50 @@ f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 """,cur='/field-guide/')
 
 # ================= ABOUT =================
+def _about_counts():
+    import glob as _g
+    H = os.path.dirname(os.path.abspath(__file__)); J = lambda p: json.load(open(os.path.join(H, p), encoding='utf-8'))
+    cs = [json.load(open(p, encoding='utf-8')) for p in _g.glob(os.path.join(H, 'cases', '*.json'))]
+    rf = [p for p in _g.glob(os.path.join(H, 'routes', '*.json')) if not p.endswith('families.json')]
+    rp = J('reports.json'); rp = rp['reports'] if isinstance(rp, dict) else rp
+    import library_data as _ld
+    return {'cases': len(cs), 'sectors': len({c['sector'] for c in cs}), 'fams': len(rf),
+            'routes': sum(len(json.load(open(p, encoding='utf-8'))['routes']) for p in rf), 'reports': len(rp),
+            'answers': len(J('answers.json')['answers']),
+            'deliv': sum(sum(len(g['deliverables']) for g in json.load(open(p, encoding='utf-8'))['gates']) for p in _g.glob(os.path.join(H, 'scope', '*.json'))),
+            'chapters': len(_ld.FOAK_CH) + len(_ld.PO_CH) + len(_ld.IW_CH) + len(_ld.SS_CH)}
+_AB = _about_counts()
+_ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span></a>' for u, k, t, d in [
+    ('/', 'Free &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
+    ('/cases/', f'{_AB["cases"]} cases &middot; {_AB["sectors"]} sectors', 'The case library', 'Public scale-ups coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
+    ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} families', 'Process routes', 'For a given chemistry or process, the routes in commercial use, how each one fails at scale and what to test first.'),
+    ('/library/', f'4 books &middot; {_AB["chapters"]} chapters', 'The four books', 'It Works in the Lab, Pilot Optional, First of a Kind and Scaling Sold Separately, from the bench to the second plant. All free to read online.'),
+    ('/scope/', f'{_AB["deliv"]} deliverables &middot; {_AB["answers"]} answers', 'Scope of work and answers', 'What each seat owes the project at each of the five gates, and short answers to the questions people ask most, each with its source.'),
+    ('/tools/', f'{_AB["reports"]} government reports, full text', 'Tools and sources', 'Calculators, the Five Gates scorecard, an estimate checker and a red-team review of your deck or plan, backed by public audit reports.')])
 page('/about/',f'About {AUTHOR}',
- 'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, and the author of First of a Kind.',
-f'''<section class="hero"><div class="wrap g2" style="align-items:start">
-<div><p class="kick">About</p><h1 class="display" style="font-size:clamp(52px,8vw,104px)">Teshiele<br><em>Devprasad</em></h1>
-<p class="lede">Chemical Engineer (MIChemE). Author of <a href="/book/">First of a Kind</a>.</p>{photo('ph-a')}</div>
-<div><p>I&rsquo;ve spent nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
-<p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
-<p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
-<h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
-<p class="mute">I don&rsquo;t do consulting. Everything here is meant to teach: the whole book is free to read online, with its <a href="/tools/">tools</a>, and through 2027 I&rsquo;m teaching it chapter by chapter on LinkedIn. The paperback and Kindle editions are there if you want it on your desk.</p>
-<p class="mute small">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
-<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn{' ghost' if CFG['linkedin'] else ''}" href="/read/">Read the book free</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div>
+ f'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
+f'''<section class="hero ab-hero"><div class="wrap ab-top">
+<div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
+<div><p class="kick">About the founder</p><h1 class="ab-h">Teshiele <em>Devprasad</em></h1>
+<p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div></div></div>
+<div class="ab-story"><p class="ab-lead">I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: from the lab bench and the pilot plant to first-of-a-kind plants, and the teams that design, commission and run them.</p>
+<div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
+<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place, free to use. The books are built on published, cited cases and labelled composite field notes. They name no employer and tell no confidential stories.</p></div>
+</div></div>
+<div class="wrap"><div class="stats lib-stats ab-stats">
+<div><b>~20</b><span>years in R&amp;D and manufacturing</span></div>
+<div><b>3</b><span>industries: advanced materials, petrochemicals, consumer goods</span></div>
+<div><b>4</b><span>books, {_AB["chapters"]} chapters, free to read online</span></div>
+<div><b>{_AB["cases"]}</b><span>scale-ups read and coded from public sources</span></div>
+</div></div></section>
+<section class="tight"><div class="wrap">
+<p class="kick">First Tonne</p><h2 class="sec-h">What this site is</h2>
+<p class="ab-sl">The open reference for scaling deep tech, from the lab to the first full-scale plant and beyond. Every figure names its public source.</p>
+<div class="rcards ab-cards">{_ab_cards}</div>
+<p class="small mute ab-ai">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
+<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div>
 </div></section>
-<section class="alt tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Start here</p><h2 class="mb0">Score your project at the five gates, free.</h2></div><div><a class="btn" href="/scorecard/">Take the scorecard</a></div></div></section>
 ''',cur='/about/')
 
 # ================= PRIVACY =================
