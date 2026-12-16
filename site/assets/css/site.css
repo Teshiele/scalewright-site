@@ -1479,3 +1479,15 @@ body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!i
 .ab-fk{margin:0 0 -16px!important}
 .ab-h{font-size:clamp(36px,3.6vw,52px)!important}
 .ab-fd .ab-ai{margin-top:36px}
+/* About: value by seat (v41) */
+.ab-site{padding-bottom:8px!important}
+.ab-sec{padding-top:48px!important;padding-bottom:48px!important}
+.ab-sec+.ab-sec{border-top:1px solid #151D28}
+.ab-seat{display:flex;flex-direction:column}
+.ab-seat .rc-t{flex:1}
+.ab-go{margin-top:16px;font-size:14px;font-weight:600;color:var(--o)}
+.ab-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ab-tr b{display:block;font-size:21px;line-height:1.3;margin:10px 0 8px;color:var(--paper)}
+.ab-tr p{font-size:16px;line-height:1.6;color:var(--soft);margin:0}
+.ab-fd{padding-top:56px!important}
+@media (max-width:900px){.ab-trust{grid-template-columns:1fr;gap:28px}}
