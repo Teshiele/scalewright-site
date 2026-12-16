@@ -1471,3 +1471,11 @@ body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!i
 .ab-k{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--o)!important;margin:5px 0 0!important;line-height:1.4!important}
 .ab-story .ab-row p:last-child{margin-bottom:0}
 @media (max-width:900px){.ab-row{grid-template-columns:1fr;gap:10px}}
+/* About: site first, founder second (v40) */
+.ab-site{padding-bottom:56px!important}
+.ab-sh{font-size:clamp(34px,3.7vw,54px)!important;line-height:1.1!important;margin:6px 0 14px!important}
+.ab-site .ab-sl{font-size:19px;margin:0 0 32px}
+.ab-fd{padding-top:64px!important;border-top:1px solid #151D28}
+.ab-fk{margin:0 0 -16px!important}
+.ab-h{font-size:clamp(36px,3.6vw,52px)!important}
+.ab-fd .ab-ai{margin-top:36px}
