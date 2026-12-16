@@ -221,7 +221,7 @@ def build(g):
     # ---------- the library page ----------
     page('/library/','The library: field guides to scaling deep tech, from lab to plant',
          'How Teshiele Devprasad&rsquo;s field guides fit together: It Works in the Lab (bench to next scale), Pilot Optional (lab to first plant) and First of a Kind (pilot to profit), on one map of Tesh&rsquo;s Five Gates.'.replace('&rsquo;',"'"),
-         f'''<section class="lib-hero"><div class="wrap"><p class="kick">The Library</p><h1>The whole<br><em>scale-up,</em><br>shelved{ast()}</h1>
+         f'''<section class="lib-hero"><div class="wrap"><p class="kick">The Library</p><h1>The whole<br>scale-up,<br><em>shelved</em>{ast()}</h1>
 <p class="lede">Four books, each owning one stretch of the road from the bench to the second plant.</p>{shelf(True)}</div></section>
 <section class="alt"><div class="wrap">{g.series(intro=False)}</div></section>
 <section class="tight"><div class="wrap g2" style="align-items:center"><div><h2 class="mb0">Not sure where to start?</h2></div><div><a class="btn" href="/path/">Find your path</a></div></div></section>''',cur='/library/')
