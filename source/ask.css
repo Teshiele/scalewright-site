@@ -49,3 +49,23 @@ a.cite:hover{background:var(--o);color:#07090D}
 .afbl{flex-basis:100%;margin:8px 0 0;font-size:13px;color:var(--mute)}
 .afbnote{flex-basis:100%;width:100%;background:#0B0E13;color:var(--paper);border:1px solid #2A3442;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;line-height:1.5;resize:vertical}
 .afbnote:focus{outline:none;border-color:var(--o)}
+
+/* ---- The briefing uses the screen it is given ----
+   The console above is 1380px wide; the answer under it used to sit in a 1160px wrap with a
+   740px text column, so a long briefing ran down a thin middle strip with dead space either
+   side and a right rail that ran out a third of the way down. Now the answer matches the
+   console's width, the cards and tables take that width, prose alone stays at a readable
+   measure, the rail travels with the reader, and the sources run in two columns. */
+#ares>.wrap{max-width:1380px}
+@media (min-width:1100px){
+  .wrap .agrid{grid-template-columns:minmax(0,1fr) 352px;gap:44px}
+  /* the rail keeps the reader company instead of leaving a blank column */
+  .wrap .aside{position:sticky;top:88px;align-self:start}
+  /* cards, tables and charts take the full column; sentences do not */
+  .aans>p,.aans>ol,.aans>ul,.aans>details,.averd .avs,.averd .avr,.ablk>p,.aans .note{max-width:78ch}
+  .asrc ol{columns:2;column-gap:44px}
+  .asrc li{break-inside:avoid}
+}
+/* In the docked panel there is no room for a rail: one column, always. */
+.ftpanel .agrid{grid-template-columns:minmax(0,1fr);gap:24px}
+.ftpanel .aside{position:static}
