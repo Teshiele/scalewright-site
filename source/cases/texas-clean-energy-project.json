@@ -1,0 +1,116 @@
+{
+ "slug": "texas-clean-energy-project",
+ "title": "Texas Clean Energy Project: five years in definition and never financed",
+ "org": "Summit Texas Clean Energy LLC",
+ "tech": "Integrated gasification combined cycle with carbon capture, selling power, urea and CO2 for enhanced oil recovery",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2010–2017",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "leadership",
+  "policy"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "In January 2010 the US Department of Energy awarded Summit Texas Clean Energy a $1.7 billion cooperative agreement under the Clean Coal Power Initiative to build a gasification plant near Odessa that would capture its CO2 and sell power, urea and CO2 for enhanced oil recovery. DOE's share was $350 million, later increased by $100 million. The project never reached construction. A definition phase meant to be short ran more than five years, with about $90 million of federal money shifted into it, while Summit could not secure the private financing for the rest. DOE began terminating the agreement in June 2016 and GAO records the termination in August 2016 with $117,876,707 of DOE funding spent. Summit filed for Chapter 7 bankruptcy in October 2017. A DOE Inspector General audit published in February 2018 found that over $38 million of invoices had been approved without adequate documentation and identified over $2.5 million of potentially unallowable costs, including over $1.2 million of potential lobbying and over $1.3 million of questionable or prohibited travel, with the travel budget itself growing from about $713,000 to over $3 million.",
+ "timeline": [
+  [
+   "January 2010",
+   "DOE awards a $1.7 billion cooperative agreement; DOE's share is $350 million, later raised by $100 million."
+  ],
+  [
+   "2010–2015",
+   "The definition phase runs on for more than five years; about $90 million of federal funds is shifted into it."
+  ],
+  [
+   "June 2016",
+   "DOE's Office of Fossil Energy initiates termination after the project fails to secure financing."
+  ],
+  [
+   "August 2016",
+   "GAO records the project terminated during the definition phase, with $117,876,707 of DOE funding."
+  ],
+  [
+   "October 2017",
+   "Summit Texas Clean Energy files for Chapter 7 bankruptcy."
+  ],
+  [
+   "February 2018",
+   "DOE's Inspector General reports weak oversight, over $38 million invoiced without adequate documentation and over $2.5 million of potentially unallowable costs."
+  ]
+ ],
+ "metrics": {
+  "cost_plan_usd_m": 1700,
+  "cost_final_usd_m": 118,
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "approx": [
+   "cost_final_usd_m"
+  ],
+  "note": "The $1.7 billion is the size of the cooperative agreement in January 2010, not a bid price. The $118 million is the DOE funding spent when the agreement was terminated ($117,876,707 per GAO); Summit's own spending is not stated in these sources."
+ },
+ "lessons": [
+  "A definition phase that keeps extending is the finding, not the delay. Five years without a financial close was the answer.",
+  "Public money that pays for development can keep a project alive long after private money has declined to follow it.",
+  "A funder with milestones still needs to enforce them: DOE kept paying while the milestones were missed.",
+  "Where the money goes is a governance signal. A travel budget that grows from $713,000 to over $3 million says something about the project before the engineering does."
+ ],
+ "questions": [
+  "How long has our pre-investment phase run against its original plan, and what have we learned that justifies the extension?",
+  "Has a private investor, with no grant to protect, put money in on the same terms we are asking for?",
+  "What would make us stop, and who has the authority to call it?",
+  "Could we defend every line of our development spend to an auditor tomorrow?"
+ ],
+ "lesson": "A development phase that keeps extending without a financial close is the answer, not a delay.",
+ "chapters": [
+  10,
+  14,
+  15,
+  16
+ ],
+ "tools": [
+  "decision-paper",
+  "tea"
+ ],
+ "keywords": [
+  "Texas Clean Energy Project",
+  "TCEP",
+  "Summit Power",
+  "IGCC",
+  "carbon capture",
+  "Clean Coal Power Initiative",
+  "DOE",
+  "definition phase",
+  "financing gap",
+  "Inspector General"
+ ],
+ "sources": [
+  {
+   "title": "Carbon Capture and Storage: Actions Needed to Improve DOE Management of Demonstration Projects (GAO-22-105111)",
+   "publisher": "US Government Accountability Office",
+   "date": "2021-12-20",
+   "url": "https://www.gao.gov/assets/gao-22-105111.pdf"
+  },
+  {
+   "title": "The Office of Fossil Energy's Oversight of the Texas Clean Energy Project Under the Clean Coal Power Initiative (DOE-OIG-18-17)",
+   "publisher": "US Department of Energy, Office of Inspector General",
+   "date": "2018-02-08",
+   "url": "https://www.energy.gov/sites/prod/files/2018/02/f48/DOE-OIG-18-17.pdf"
+  }
+ ],
+ "checked": "2026-12-16"
+}

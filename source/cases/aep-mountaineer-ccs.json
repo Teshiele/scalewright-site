@@ -1,0 +1,105 @@
+{
+ "slug": "aep-mountaineer-ccs",
+ "title": "AEP Mountaineer: the capture pilot worked and the commercial plant was shelved anyway",
+ "org": "American Electric Power",
+ "tech": "Chilled ammonia post-combustion CO2 capture on a coal-fired power station, with onsite geological storage",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2009–2011",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "policy",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "roles": [
+  "policy",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "American Electric Power ran a validation-scale CO2 capture plant on a flue gas slipstream at its Mountaineer station in New Haven, West Virginia, from October 2009 to May 2011. It worked. The plant ran over 6,500 hours, captured up to 90 per cent of the CO2 in a stream equivalent to 20 MW, captured more than 50,000 metric tons and permanently stored more than 37,000 metric tons underground, with no federal funding. AEP had been selected in 2009 for up to $334 million of DOE Clean Coal Power Initiative money to scale this to 235 MW of the station's 1,300 MW, capturing about 1.5 million metric tons a year from 2015. On 14 July 2011 AEP finished Phase I and stopped. Its chairman said it was impossible to gain regulatory approval to recover the company's share of the cost without legislation limiting emissions, and called it a classic case of which comes first. GAO later recorded $16,880,268 of DOE funding spent and the project withdrawn at the end of the definition phase, with AEP judging the investment not economically viable without such legislation.",
+ "timeline": [
+  [
+   "2009",
+   "AEP is selected for up to $334 million of DOE Clean Coal Power Initiative funding for a 235 MW commercial-scale capture project."
+  ],
+  [
+   "October 2009",
+   "The validation plant starts up on a 20 MW-equivalent slipstream, with no federal funds."
+  ],
+  [
+   "May 2011",
+   "The validation plant finishes: over 6,500 hours, up to 90 per cent capture, more than 50,000 metric tons captured and more than 37,000 stored."
+  ],
+  [
+   "14 July 2011",
+   "AEP completes Phase I and places commercialisation on hold, citing the inability to recover costs without climate legislation."
+  ],
+  [
+   "December 2021",
+   "GAO records $16,880,268 of DOE funding and the project withdrawn at the end of the definition phase."
+  ]
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "The validation plant itself took no federal money. The $16,880,268 that GAO reports is DOE funding for the commercial-scale project that was never built, out of up to $334 million selected in 2009."
+ },
+ "lessons": [
+  "Proving the technology is not the same as proving the project. The capture plant did everything asked of it and the decision still went the other way.",
+  "If your business case needs a policy that does not exist yet, that policy is a project risk with a name, and it belongs on the risk register at the start.",
+  "Who pays is a gate question. A regulated utility cannot spend its customers' money on technology risk without a regulator agreeing first.",
+  "A pilot that produces a clean dataset and a clear no is a successful pilot."
+ ],
+ "questions": [
+  "If our pilot succeeds completely, who signs the cheque for the next stage, and have we asked them?",
+  "Which part of our business case depends on a regulation, tariff or subsidy that is not yet law?",
+  "Can the customer or regulator who ultimately pays recover the cost, and under what mechanism?",
+  "Would we still build this if the policy never arrives?"
+ ],
+ "lesson": "A pilot can prove the technology and still return a no, when nobody can recover the cost of the next stage.",
+ "chapters": [
+  10,
+  14,
+  21
+ ],
+ "tools": [
+  "decision-paper",
+  "scorecard"
+ ],
+ "keywords": [
+  "AEP",
+  "Mountaineer",
+  "carbon capture",
+  "chilled ammonia",
+  "Clean Coal Power Initiative",
+  "cost recovery",
+  "validation plant",
+  "West Virginia",
+  "climate policy"
+ ],
+ "sources": [
+  {
+   "title": "AEP Places Carbon Capture Commercialization On Hold, Citing Uncertain Status Of Climate Policy, Weak Economy",
+   "publisher": "American Electric Power",
+   "date": "2011-07-14",
+   "url": "https://www.aep.com/news/releases/read/1206/AEP-Places-Carbon-Capture-Commercialization-On-Hold-Citing-Uncertain-Status-Of-Climate-Policy-Weak-Economy"
+  },
+  {
+   "title": "Carbon Capture and Storage: Actions Needed to Improve DOE Management of Demonstration Projects (GAO-22-105111)",
+   "publisher": "US Government Accountability Office",
+   "date": "2021-12-20",
+   "url": "https://www.gao.gov/assets/gao-22-105111.pdf"
+  }
+ ],
+ "checked": "2026-12-16"
+}
