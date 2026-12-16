@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK = '21'
+V_DOCK = '22'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -160,10 +160,10 @@ def nextstep(path):
 
     if ASK:
         return _nx('Your next step','Ask about your scale-up.<br><em>Get an answer with sources.</em>',
-                   'Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from. Free, no sign-up, nothing stored.',
+                   'Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from.',
                    [('/ask/','Ask about your scale-up'),('/cases/match/','Find cases like mine')])
     return _nx('Your next step','Describe your project.<br><em>See who&rsquo;s been here before.</em>',
-               'Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.',
+               'Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first.',
                [('/cases/match/','Find cases like mine'),('/scorecard/','Score your project')])
 
 # The docked assistant. Every page but the assistant's own gets a button and an empty panel; dock.js fills the
@@ -244,7 +244,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=37">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=38">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -298,7 +298,7 @@ GATES=[('A','Lab to next scale','Is there a spec a customer has seen, a first co
 ('D','Commissioning to steady operation','Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?'),
 ('E','First plant to second plant','Does the first plant know its real uptime and cost, and is the learning in documents rather than heads?')]
 def gates_list():
-    return '<ol class="gates">'+''.join(f'<li><span class="l">{l}</span><h3>{t}</h3><p>{q}</p></li>' for l,t,q in GATES)+'</ol>'
+    return '<ol class="gates">'+''.join(f'<li id="gate-{l.lower()}"><span class="l">{l}</span><h3>{t}</h3><p>{q}</p></li>' for l,t,q in GATES)+'</ol>'
 
 WHO=[('Investors','Telling a hard problem from a hopeless one, before the bridge round asks for you.'),
 ('CTOs and founders','Making technical bets with commercial consequences, and explaining them to a board.'),
@@ -312,7 +312,7 @@ def optin(heading='Get the Five Gates scorecard',sub='One page. Fifteen question
     nl=(f'<p class="fine">Want the monthly letter too? <a href="{CFG["newsletter_url"]}" rel="noopener">{CFG["newsletter_name"]}</a> collects each month&rsquo;s posts, one deeper note and one reader question.</p>' if CFG['newsletter_url'] else '')
     return f'''<div class="optin"><p class="kick">Free download</p><h2>{heading}</h2><p>{sub}</p>
 <div class="ctas" style="margin-top:22px"><a class="btn" href="{SCPDF}" download>Download the PDF</a><a class="btn ghost" href="/scorecard/#questions">Use it on this site</a></div>
-<p class="fine">No sign-up, no email. Print it, share it, use it in your next gate review.</p>{nl}</div>'''
+<p class="fine">Print it and use it in your next gate review.</p>{nl}</div>'''
 
 SC=[('A','Lab to next scale',[('Has a customer seen a written specification for the product?','Ch 2, 18'),('Is there a first techno-economic analysis, with every lab input marked as a hypothesis?','Ch 4'),('Are the effects that change with scale listed (mixing, heat and mass transfer, solids, impurities), and is hazard screening done?','Ch 5, 8')]),
 ('B','Pilot to demonstration',[('Did the pilot run long enough, with recycle streams closed, to show what builds up?','Ch 6, 7'),('Are yield, uptime and quality measured rather than estimated, and fed back into the cost model?','Ch 4, 7'),('Has a first customer tested pilot material against their own specification?','Ch 18, 19')]),
@@ -343,7 +343,7 @@ def diagram():
         if TRL[i]: g.append(f'<text x="{x}" y="{y+66}" text-anchor="middle" class="dm">{TRL[i]}</text>')
     for i,(l,_,_) in enumerate(GATES):
         gx=(xs[i]+xs[i+1])/2
-        g.append(f'<rect x="{gx-19}" y="{y-19}" width="38" height="38" rx="2" class="dg"/><text x="{gx}" y="{y+9}" text-anchor="middle" class="dgl">{l}</text>')
+        g.append(f'<a href="#gate-{l.lower()}" aria-label="Gate {l}"><circle cx="{gx}" cy="{y}" r="19" class="dg"/><text x="{gx}" y="{y+6}" text-anchor="middle" class="dgl">{l}</text></a>')
     h=''.join(g)
     v=[]
     for i in range(6):
@@ -352,7 +352,7 @@ def diagram():
         if TRL[i]: v.append(f'<text x="330" y="{yy+6}" text-anchor="end" class="dm">{TRL[i]}</text>')
         if i<5:
             gy=yy+48; l=GATES[i][0]
-            v.append(f'<rect x="22" y="{gy-18}" width="36" height="36" rx="2" class="dg"/><text x="40" y="{gy+8}" text-anchor="middle" class="dgl">{l}</text><text x="70" y="{gy+5}" class="dm">Gate {l}: {GATES[i][1].lower()}</text>')
+            v.append(f'<a href="#gate-{l.lower()}"><circle cx="40" cy="{gy}" r="18" class="dg"/><text x="40" y="{gy+6}" text-anchor="middle" class="dgl">{l}</text><text x="70" y="{gy+5}" class="dm">Gate {l}: {GATES[i][1].lower()}</text></a>')
     vv=f'<line x1="40" y1="30" x2="40" y2="510" class="dl"/>'+''.join(v)
     return (f'<figure class="dia" role="img" aria-label="Tesh’s Five Gates: Lab, gate A, Pilot, gate B, Demo, gate C, first plant build, gate D, first plant running, gate E, plant two. The valley spans roughly readiness levels 4 to 9.">'
             f'<svg class="dia-h" viewBox="0 0 {W} 240" aria-hidden="true">{h}</svg>'
@@ -385,7 +385,7 @@ GATES_FAQ=[
 ('How do the Five Gates relate to technology readiness levels (TRL)?','A readiness level describes where you are; a gate decides whether to spend the money to go further. Typically Gate A sits at TRL 4 to 5, Gate B at TRL 6, Gate C at TRL 7, Gate D at TRL 8 and Gate E at TRL 9. The gates combine readiness levels with Robert Cooper&rsquo;s Stage-Gate model, and ask for evidence on manufacturing and commercial readiness as well as technology. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
 ('What evidence do you need before the final investment decision on a first plant?','At Gate C: a capital estimate of at least AACE Class 3 (budget-approval quality, typically &minus;20% to +30%), offtake terms, permits, an operating team, a ramp-up plan funded in its slow case, and kill criteria written down and agreed before the money is committed. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
 ('What class of cost estimate is the number in a pitch deck?','Almost always AACE Class 5: a screening estimate with 0 to 2% of the project defined, and a range as wide as &minus;50% to +100%. That&rsquo;s fine, as long as nobody presents it as a Class 3 budget estimate. For new technology, plan for the top of the range. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
-('How do I check which gate my project is really at?','Use the free <a href="/scorecard/">Five Gates scorecard</a>: fifteen questions, three per gate, each pointing to the chapter that explains it. It takes about ten minutes, needs no sign-up, and works as a one-page PDF for a gate review.'),
+('How do I check which gate my project is really at?','Use the free <a href="/scorecard/">Five Gates scorecard</a>: fifteen questions, three per gate, each pointing to the chapter that explains it. It takes about ten minutes and works as a one-page PDF for a gate review.'),
 ]
 PROMISE='Everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.'
 
@@ -422,7 +422,7 @@ SER_DIMS=[
 ]
 def series(intro=True):
     cols=''.join(f'<div class="sr-st" style="grid-column:{i+2}"><b>{s}</b><span>{t}</span></div>' for i,(s,t) in enumerate(SER_STAGES))
-    gates=''.join(f'<span class="sr-g" style="left:calc({(c-1)/5*100:.2f}% - 13px)" title="Gate {l}">{l}</span>' for l,c in SER_GATES)
+    gates=''.join(f'<a class="sr-g" href="/five-gates/#gate-{l.lower()}" style="left:calc({(c-1)/5*100:.2f}% - 13px)" title="Gate {l}" aria-label="Gate {l}">{l}</a>' for l,c in SER_GATES)
     rows=''
     for b in SERIES:
         tag=f'<a class="sr-go" href="{b["href"]}">{b["status"]}</a>' if b.get('href') else f'<span class="sr-tag">{b["status"]}</span>'
@@ -434,7 +434,7 @@ def series(intro=True):
           '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, together they cover the whole scale-up of deep tech, from the first bench result to the second plant, and the fourth gives the whole road in short. All four are free to read here.</p></div>') if intro else ''
     return f'''{head if intro else ""}<figure class="series" aria-label="The four-book series mapped onto the scale-up journey from lab to plant two">
 <div class="sr-grid"><div class="sr-st sr-corner"><span>Stage</span></div>{cols}
-<div class="sr-gates" style="grid-column:2/7"><span class="sr-gl">Tesh’s Five Gates</span>{gates}</div>
+<div class="sr-gates" style="grid-column:2/7"><a class="sr-gl" href="/five-gates/">Tesh’s Five Gates &rarr;</a>{gates}</div>
 {rows}</div>
 <figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
 <div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th><th scope="col" class="c4">Brief<br><span>Scaling Sold Separately</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
@@ -486,9 +486,9 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 
 # ================= SCORECARD =================
 page('/scorecard/',"Tesh’s Five Gates scorecard, free",
- 'A free one-page scorecard: fifteen questions to score your deep tech project at each of the five gates from lab to second plant. No sign-up.',
+ 'A free one-page scorecard: fifteen questions to score your deep tech project at each of the five gates from lab to second plant.',
 f'''<section class="hero"><div class="wrap g2" style="align-items:start">
-<div><p class="kick">Free &middot; One page &middot; Ten minutes &middot; No sign-up</p>
+<div><p class="kick">One page &middot; Ten minutes</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Score your<br><em>scale-up.</em></h1>
 <p class="lede">Fifteen questions that tell you which gate your project is really at.</p>
 <ul class="ticks mt40">
@@ -527,7 +527,7 @@ def toolcard(n,title,when,dls,reads):
 page('/tools/','Free tools for deep tech scale-up',
  'Free, downloadable tools from First of a Kind: the Five Gates scorecard, a TEA spreadsheet, gate checklists, a diligence list, a decision paper with kill criteria and an AI tool map.',
 f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
-<p class="kick">Free &middot; No sign-up &middot; Copy and share</p>
+<p class="kick">Checks, calculators and the toolkit</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
 <p class="lede w">Three checks that run in your browser, and the book&rsquo;s toolkit to download.</p>
 </div></section>
@@ -563,9 +563,8 @@ f'''<section class="hero" style="padding-bottom:60px"><div class="wrap">
 {(f'<div class="video mt40">{vid}</div><ul class="chap">'+''.join(f'<li><code>{a}</code>{b}</li>' for a,b in chaps)+'</ul>') if hasvid else diagram()+'<p class="small mute">A 20-minute video walk-through, with one public case at each gate, is being recorded and will appear on this page.</p>'}
 </div></section>
 <section class="alt"><div class="wrap"><p class="kick">Tesh’s Five Gates</p>{gates_list()}</div></section>
-<section><div class="wrap g2">
-<div><p class="kick">Use it on your own project</p><h2 class="big">Don&rsquo;t just read.<br><em>Score.</em></h2>
-<p class="mute">The scorecard puts three questions on each gate. Answer them for your own project and you&rsquo;ll know which gate you&rsquo;re really at.</p>
+<section><div class="wrap"><p class="kick">Use it on your own project</p><h2 class="big">Don&rsquo;t just read. <em>Score.</em></h2></div><div class="wrap g2 mt24">
+<div><p class="mute">The scorecard puts three questions on each gate. Answer them for your own project and you&rsquo;ll know which gate you&rsquo;re really at.</p>
 <p class="mute">The evidence behind each gate is in <a href="/read/gates/">the book&rsquo;s gate checks</a>, free to read online.</p></div>
 <div>{optin()}</div></div></section>
 <section class="alt"><div class="wrap">{GATES_FAQ_HTML}</div></section>
@@ -641,7 +640,7 @@ for r,name,cs in PARTS:
     for c in cs:
         ws=sorted(chweeks.get(n,[]))
         rng=f'Weeks {ws[0]}&ndash;{ws[-1]} &middot; {fmt(START+datetime.timedelta(days=7*(ws[0]-1)))} to {fmt(START+datetime.timedelta(days=7*(ws[-1]-1)+4))}'
-        sy.append(f'<div class="fg-ch" id="ch{n}"><div class="fg-h"><span class="fg-n">{n:02d}</span><div><h3>{c}</h3><p class="mute small mb0">{rng} &middot; <a href="/read/{n:02d}-{READSLUG(c)}/">Read the chapter</a></p></div></div>{chblock(ws)}</div>')
+        sy.append(f'<div class="fg-ch" id="ch{n}"><div class="fg-h"><span class="fg-n">{n:02d}</span><div><h3>{c}</h3><p class="mute small mb0">{rng} <a href="/read/{n:02d}-{READSLUG(c)}/">Read the chapter</a></p></div></div>{chblock(ws)}</div>')
         if n==12: sy.append(special('half','&frac12;','Half-time','The questions readers asked most, and the Five Gates on one page'))
         n+=1
     sy.append('</div>')
@@ -658,18 +657,16 @@ f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 <p class="small mute mb0">{(f"{live} of {total} posts live so far. New links are added every month." if live else f"{total} posts, starting 4 January 2027. Links go live here as each post is published.")}</p></div></div>
 </div></section>
 
-<section class="dark tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">The shortcut</p><h2 class="mb0">Want it all now? Read the whole book.</h2></div>
-<div><p class="mute">Everything in the Field Guide, and a lot that won&rsquo;t fit in a post, is in First of a Kind. Read it free online, chapter by chapter.</p><div class="ctas" style="margin-top:0"><a class="btn" href="/read/">Read it online</a><a class="btn ghost" href="/book/">About the book</a></div></div>
+<section class="dark tight"><div class="wrap"><p class="kick">The shortcut</p><h2 class="big">Want it all now? <em>Read the whole book.</em></h2>
+<div class="fg-sc"><p class="mute">Everything in the Field Guide, and a lot that won&rsquo;t fit in a post, is in First of a Kind. Read it free online, chapter by chapter.</p><div class="ctas" style="margin-top:0"><a class="btn" href="/read/">Read it online</a><a class="btn ghost" href="/book/">About the book</a></div></div>
 </div></section>
 
 <section class="tight"><div class="wrap"><p class="kick">Jump to a chapter</p><ol class="fg-toc">{toc}</ol></div></section>
 
 <section class="alt"><div class="wrap fg">{''.join(sy)}</div></section>
 
-<section><div class="wrap g2">
-<div><p class="kick">Keep going</p><h2 class="big">Score your project<br><em>as you follow.</em></h2>
-<p class="mute">Five Gate posts land through the year, from Gate A in March to Gate E in December. The free scorecard puts all five on one page.</p>
+<section><div class="wrap"><p class="kick">Keep going</p><h2 class="big">Score your project <em>as you follow.</em></h2></div><div class="wrap g2 mt24">
+<div><p class="mute">Five Gate posts land through the year, from Gate A in March to Gate E in December. The free scorecard puts all five on one page.</p>
 {f'<p class="mute">Prefer it in your inbox? {CFG["newsletter_name"]} collects each month&rsquo;s posts, one deeper note and one reader question.</p>' if CFG['newsletter_url'] else ''}
 <div class="ctas">{nl}{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
 <div>{optin()}</div></div></section>
@@ -703,15 +700,10 @@ f'''<section class="hero ab-hero"><div class="wrap ab-top">
 <div><p class="kick">About the founder</p><h1 class="ab-h">Teshiele <em>Devprasad</em></h1>
 <p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
 <div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div></div></div>
-<div class="ab-story"><p class="ab-lead">I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: from the lab bench and the pilot plant to first-of-a-kind plants, and the teams that design, commission and run them.</p>
+<div class="ab-story"><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in senior roles at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
+<p>The work has always followed the same arc: taking novel technologies from the lab to commercial scale. The bench chemistry and the pilot plant, the first-of-a-kind plant and its commissioning, and the teams that design, build and run them, in advanced materials, petrochemicals and consumer goods.</p></div>
 <div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
-<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place, free to use. The books are built on published, cited cases and labelled composite field notes. They name no employer and tell no confidential stories.</p></div>
-</div></div>
-<div class="wrap"><div class="stats lib-stats ab-stats">
-<div><b>~20</b><span>years in R&amp;D and manufacturing</span></div>
-<div><b>3</b><span>industries: advanced materials, petrochemicals, consumer goods</span></div>
-<div><b>4</b><span>books, {_AB["chapters"]} chapters, free to read online</span></div>
-<div><b>{_AB["cases"]}</b><span>scale-ups read and coded from public sources</span></div>
+<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place. The books are built on published, cited cases and labelled composite field notes.</p></div>
 </div></div></section>
 <section class="tight"><div class="wrap">
 <p class="kick">First Tonne</p><h2 class="sec-h">What this site is</h2>
