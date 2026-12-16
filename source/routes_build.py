@@ -1,0 +1,129 @@
+# Process route library: loads source/routes/<family>.json, adds knowledge-base chunks for the assistant and
+# builds the public /routes/ pages. Called from ask.py. Every fact in a family file carries a source id that
+# resolves in that file's source_list; build() refuses to run if one does not.
+import os, json, glob, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MAT = {'commercial-many': 'Commercial, many plants', 'commercial-few': 'Commercial, few plants', 'demo': 'Demonstration',
+       'pilot': 'Pilot', 'lab': 'Lab'}
+def esc(x): return html.escape(str(x), quote=True)
+
+def perf_label(v): return '95%+' if v >= 95 else f'{v}%'
+
+def rand_perf(rd):
+    """RAND R-2569 pioneer plant performance with the route's typical inputs (same equation as calc.js)."""
+    v = 85.77 - 9.69 * rd['new_steps_typical'] + 0.33 * rd['balances_pct_typical'] - 4.12 * rd.get('waste_typical', 1) - 17.91 * (1 if rd['solids'] else 0)
+    return max(0, min(100, round(v)))
+
+def load():
+    fam = json.load(open(os.path.join(HERE, 'routes', 'families.json')))
+    out = {}
+    for p in sorted(glob.glob(os.path.join(HERE, 'routes', '*.json'))):
+        if p.endswith('families.json'): continue
+        d = json.load(open(p))
+        S = d['source_list']
+        for r in d['routes']:
+            for s in r['sources']: assert s in S, f'{p}: route {r["id"]} cites unknown source {s}'
+            r['rand_perf'] = rand_perf(r['rand'])
+        for u in d.get('unexplored', []): assert u['source'] in S, f'{p}: unexplored cites unknown source {u["source"]}'
+        out[d['family']] = d
+    return fam, out
+
+def route_text(d, r):
+    S = d['source_list']
+    rd = r['rand']
+    pats = '; '.join(f'{x["number"]} "{x["title"]}"' + (f' ({x["assignee"]})' if x.get('assignee') else '') for x in r['patents']['examples'])
+    return (f'Process route for {d["title"].lower()}: {r["name"]}. {r["summary"]}\n'
+            f'Unit operations: {", ".join(r["unit_ops"])}. Maturity: {MAT[r["maturity"]]}. Where it runs: {r["commercial_examples"]}\n'
+            f'RAND pioneer performance screen with typical inputs (new steps {rd["new_steps_typical"]}, proven balances {rd["balances_pct_typical"]}%, waste {rd.get("waste_typical", 1)}/5, solids {"yes" if rd["solids"] else "no"}): '
+            f'about {perf_label(r["rand_perf"])} of design output in the second half-year. {rd["note"]}\n'
+            f'Strengths: {"; ".join(r["strengths"])}.\nWatch-outs: {"; ".join(r["watch_outs"])}.\nHow it fails: {"; ".join(r["failure_modes"])}.\n'
+            f'Control: {r["control"]}\nSafety: {r["safety"]}\nPatents: {r["patents"]["note"]}' + (f' Examples: {pats}.' if pats else '') +
+            f'\nFirst tests: {"; ".join(r["first_tests"])}.\nPrimary sources: ' + '; '.join(f'{S[s]["publisher"]}, {S[s]["title"]}' for s in r['sources']) + '.')
+
+def family_text(d):
+    S = d['source_list']
+    return (f'Choosing a process route for {d["title"].lower()}. {d["challenge"]} {d["why_it_matters"]}\n'
+            f'Routes covered: ' + '; '.join(f'{r["name"]} ({MAT[r["maturity"]].lower()}, RAND performance screen about {perf_label(r["rand_perf"])})' for r in d['routes']) + '.\n'
+            'How to choose: ' + ' '.join(f'If {g["if"].lower()}: prefer {g["prefer"]}, because {g["why"][0].lower() + g["why"][1:]}' for g in d['decision_guide']) +
+            '\nThin or unexplored: ' + ' '.join(f'{u["idea"]}: {u["why_thin"]}' for u in d.get('unexplored', [])))
+
+def add_chunks(chunks):
+    fam, F = load()
+    for fid, d in F.items():
+        url = f'/routes/{fid}/'
+        chunks.append(dict(id=len(chunks), kind='route', label=f'Route library: {d["title"]}', url=url, text=family_text(d), family=fid))
+        for r in d['routes']:
+            chunks.append(dict(id=len(chunks), kind='route', label=f'Route library: {r["name"]}', url=url + '#' + r['id'], text=route_text(d, r), family=fid))
+    # compact records for the route_library tool in the Worker
+    lib = {'families': [{'id': f['id'], 'title': f['title'], 'status': 'covered' if f['id'] in F else 'queued'} for f in fam['families']],
+           'records': {fid: {k: d[k] for k in ('family', 'title', 'challenge', 'why_it_matters', 'routes', 'decision_guide', 'unexplored', 'source_list')} for fid, d in F.items()}}
+    return lib
+
+def li(xs): return ''.join(f'<li>{esc(x)}</li>' for x in xs)
+
+def build_pages(gen, OUT, SITE, V, head, api):
+    fam, F = load()
+    groups = fam['groups']
+    for fid, d in F.items():
+        S = d['source_list']
+        cmp_rows = ''.join(f'<tr><td><a href="#{r["id"]}">{esc(r["name"])}</a></td><td>{esc(MAT[r["maturity"]])}</td><td>{perf_label(r["rand_perf"])}</td>'
+                           f'<td>{esc(r["watch_outs"][0])}</td></tr>' for r in d['routes'])
+        secs = ''
+        for r in d['routes']:
+            rd = r['rand']
+            pats = ''.join(f'<li><a href="{esc(x["url"])}" rel="noopener">{esc(x["number"])}</a>: {esc(x["title"])}' + (f' ({esc(x["assignee"])})' if x.get('assignee') else '') + '</li>' for x in r['patents']['examples'])
+            srcs = ''.join(f'<li><a href="{esc(S[s]["url"])}" rel="noopener">{esc(S[s]["title"])}</a>, {esc(S[s]["publisher"])}' + (f', {S[s]["year"]}' if S[s].get('year') else '') + '</li>' for s in r['sources'])
+            secs += f'''<article class="route" id="{r["id"]}"><h2>{esc(r["name"])}</h2>
+<p class="rmeta"><span>{esc(MAT[r["maturity"]])}</span><span>RAND start-up screen: about {perf_label(r["rand_perf"])} of design</span></p>
+<p>{esc(r["summary"])}</p>
+<p><b>Unit operations:</b> {esc(", ".join(r["unit_ops"]))}</p>
+<p><b>Where it runs:</b> {esc(r["commercial_examples"])}</p>
+<div class="rgrid"><div><h3>Strengths</h3><ul>{li(r["strengths"])}</ul></div><div><h3>Watch-outs</h3><ul>{li(r["watch_outs"])}</ul></div>
+<div><h3>How it fails</h3><ul>{li(r["failure_modes"])}</ul></div><div><h3>First tests</h3><ul>{li(r["first_tests"])}</ul></div></div>
+<p><b>Control:</b> {esc(r["control"])}</p><p><b>Safety:</b> {esc(r["safety"])}</p>
+<p><b>Patents:</b> {esc(r["patents"]["note"])}</p>{f"<ul>{pats}</ul>" if pats else ""}
+<p class="rnote"><b>Start-up screen inputs:</b> {rd["new_steps_typical"]} new steps, {rd["balances_pct_typical"]}% proven balances, waste {rd.get("waste_typical", 1)} of 5, solids {"yes" if rd["solids"] else "no"}. {esc(rd["note"])} Change the inputs for your plant in the <a href="/calc/">calculators</a>.</p>
+<details><summary>Sources</summary><ul>{srcs}</ul></details></article>'''
+        guide = ''.join(f'<tr><td>{esc(g["if"])}</td><td>{esc(g["prefer"])}</td><td>{esc(g["why"])}</td></tr>' for g in d['decision_guide'])
+        unx = ''.join(f'<li><b>{esc(u["idea"])}.</b> {esc(u["why_thin"])} (<a href="{esc(S[u["source"]]["url"])}" rel="noopener">source</a>)</li>' for u in d.get('unexplored', []))
+        cases = ''.join(f'<a href="/cases/{c}/">{esc(c.replace("-", " ").title())}</a> ' for c in d.get('related_cases', []))
+        ask = f'<p><a class="btn" href="/ask/?role=engineer">Compare routes for your process</a></p>' if api else ''
+        body = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick"><a href="/routes/">Route library</a> &middot; Updated {esc(d["updated"])}</p>
+<h1 class="display" style="font-size:clamp(36px,5.5vw,68px)">{esc(d["title"])}</h1>
+<p class="lede w">{esc(d["challenge"])}</p>{ask}</div></section>
+<section class="tight"><div class="wrap prose"><h2>Why it is hard to scale</h2><p>{esc(d["why_it_matters"])}</p>{f"<p>Related cases: {cases}</p>" if cases else ""}
+<h2>The routes at a glance</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Main watch-out</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
+<p class="rnote">The start-up screen runs RAND&rsquo;s pioneer plant performance equation (R-2569) with typical inputs for each route: the average share of design output in the second six months after start-up for plants like those RAND studied. It is a base rate for comparing routes, not a chance of success. Your plant&rsquo;s own new steps and proven balances matter more.</p>
+<h2>How to choose</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>If</th><th>Prefer</th><th>Why</th></tr></thead><tbody>{guide}</tbody></table></div>
+{secs}
+<h2>What is thin or unexplored</h2><ul>{unx}</ul>
+<p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
+        gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
+                 body, cur='/routes/', head=head)
+    # index
+    rows = ''
+    for g, gt in groups.items():
+        items = [f for f in fam['families'] if f['group'] == g]
+        if not items: continue
+        rows += f'<h2>{esc(gt)}</h2><ul class="rfam">' + ''.join(
+            (f'<li><a href="/routes/{f["id"]}/"><b>{esc(f["title"])}</b></a> <span class="rlive">{len(F[f["id"]]["routes"])} routes</span><br>{esc(f["challenge"])}</li>' if f['id'] in F
+             else f'<li><b>{esc(f["title"])}</b> <span class="rq">Being researched</span><br>{esc(f["challenge"])}</li>') for f in items) + '</ul>'
+    n = sum(len(d['routes']) for d in F.values())
+    body = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Route library &middot; For engineers and scientists</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>
+<p class="lede w">For each process family: the routes in use, how mature they are, how they fail, the first tests to run, the patents to check and the public sources behind it all. {len(F)} families and {n} routes so far, with {len(fam["families"]) - len(F)} more being researched.</p></div></section>
+<section class="tight"><div class="wrap prose">{rows}
+<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked.</p></div></section>'''
+    gen.page('/routes/', 'Process route library: compare routes, failure modes and first tests',
+             'A free, sourced library of process routes for scale-up: crystallisation, hydrogenation, battery cathode materials and more, with maturity, failure modes, first tests, patents and a RAND start-up screen for each route.',
+             body, cur='/routes/', head=head)
+    sm_path = OUT + '/sitemap.xml'
+    if os.path.exists(sm_path):
+        sm = open(sm_path).read()
+        for u in ['/routes/'] + [f'/routes/{f}/' for f in F]:
+            if f'<loc>{SITE}{u}</loc>' not in sm: sm = sm.replace('</urlset>', f'<url><loc>{SITE}{u}</loc></url>\n</urlset>')
+        open(sm_path, 'w').write(sm)
+    return len(F), n

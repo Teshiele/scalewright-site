@@ -10,13 +10,14 @@ REAL_OUT = os.environ.get('SITE_OUT', '/home/claude/site')
 os.environ['SITE_OUT'] = tempfile.mkdtemp(prefix='gen-scratch-')
 sys.path.insert(0, HERE)
 import gen  # noqa: E402
+import routes_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '6'
+V = '7'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -38,6 +39,8 @@ JOBS = [
   'Plan a pilot or commissioning campaign: the question list it must answer, how long to run and why, what to measure, the slow problems to watch for at this stage, and the hand-over records to keep.'),
  ('engineer', 'safety-screen', 'Check safety at the next scale', 'Describe the chemistry or process and the scale you are moving to.',
   'Write a first hazard screen for scaling this process: hazards to check before leaving glassware, the tests and data needed, design-out options before controls, management of change, and lessons from similar incidents in the library.'),
+ ('engineer', 'compare-routes', 'Compare process routes', 'Describe what you are making, the scale, and the routes or unit operations you are weighing.',
+  'Compare process routes for this step: use the route library passages for the matching family. Name the two to four realistic routes, fill route_table with one row per route, run pioneer_performance for each route with inputs adjusted to the reader\'s plant (label each run with the route), say which route you recommend and what evidence would change that, list the patents to check, and name what is unexplored. If the family is not covered yet, say so and answer from the other sources only.'),
  ('scientist', 'scale-ready', 'Will my lab result survive scale-up?', 'Describe the invention, how you make it now and the result you are proud of.',
   'Apply the Scale-Ready Check from It Works in the Lab: the choices at the bench that decide whether this survives the plant, what to measure and record now, and the experiments a future plant will want to see.'),
  ('policy', 'programme', 'Judge a programme or grant ask', 'Describe the programme, the grant or loan, and what it is meant to achieve.',
@@ -119,6 +122,7 @@ for e in data.get('evidence', []):
            [L['fail'][x] for x in e.get('fails', []) if x in L['fail']]
     chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
                        text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
+ROUTES = routes_build.add_chunks(chunks)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -150,7 +154,7 @@ idx = {w: [math.log(1 + (N - len(p) + .5) / (len(p) + .5)), [x for pair in p for
 # chapters (from cases.py) and the catalogue the model may name
 kb = {'version': V, 'stop': sorted(STOP), 'avgdl': avg, 'dl': dl, 'idx': idx, 'chunks': chunks,
       'jobs': {k: {'role': r, 'title': t, 'instruction': ins} for r, k, t, _, ins in JOBS},
-      'roles': ROLE_LABEL}
+      'roles': ROLE_LABEL, 'routes': ROUTES}
 os.makedirs(OUT + '/ask', exist_ok=True)
 json.dump(kb, open(OUT + '/ask/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 kinds = collections.Counter(c['kind'] for c in chunks)
@@ -282,6 +286,11 @@ if os.path.exists(sm_path):
     sm = open(sm_path).read()
     if f'<loc>{SITE}/calc/</loc>' not in sm:
         sm = sm.replace('</urlset>', f'<url><loc>{SITE}/calc/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+
+# ---------------- the /routes/ pages: the process route library ----------------
+RHEAD = CHEAD
+nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
+print(f'routes: {nfam} families, {nroutes} routes')
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'

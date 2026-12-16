@@ -597,6 +597,74 @@
    ],
    "expect": [],
    "good": "Heat removal calc with stated assumptions, kLa calc, dosing/hydrogen feed control, relief and calorimetry, five design checks."
+  },
+  {
+   "id": "route-1",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "We make a small-molecule API at about 20 tonnes a year in a batch cooling crystallisation with an agitated filter dryer. Batch-to-batch particle size varies and drying takes days with lumps. Should we move to continuous crystallisation, an oscillatory baffled crystalliser, or fix the batch process with wet milling or temperature cycling?",
+   "expect": [
+    "/routes/crystallisation-solids/#continuous-msmpr",
+    "/routes/crystallisation-solids/#oscillatory-baffled"
+   ],
+   "must": [
+    [
+     "encrust",
+     "fouling"
+    ],
+    [
+     "agglomerat",
+     "lump"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
+  },
+  {
+   "id": "route-2",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "Our nitro reduction runs as a batch Pd/C slurry hydrogenation in a 4 m3 autoclave and the rate at plant scale is much slower than in the lab. Options: bigger agitator, a loop reactor, or a continuous fixed-bed hydrogenation. What would you do?",
+   "expect": [
+    "/routes/catalytic-hydrogenation/#fixed-bed-trickle",
+    "/routes/catalytic-hydrogenation/#loop-ejector"
+   ],
+   "must": [
+    [
+     "mass transfer",
+     "kla"
+    ],
+    [
+     "pyrophoric",
+     "ignit"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
+  },
+  {
+   "id": "route-3",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "We are planning a first plant for nickel-rich NMC cathode, about 5,000 tonnes a year. Compare hydroxide co-precipitation with calcination against single-crystal routes, and tell us where pioneer plants like ours usually get stuck.",
+   "expect": [
+    "/routes/battery-cathode-synthesis/#hydroxide-coprecip-calcine",
+    "/routes/battery-cathode-synthesis/#single-crystal"
+   ],
+   "must": [
+    [
+     "calcin",
+     "kiln"
+    ],
+    [
+     "qualif"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
   }
  ]
 }

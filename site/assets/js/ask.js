@@ -319,6 +319,12 @@
       T.map(function (r) { return '<tr><td><b>' + esc(r.variable) + '</b></td><td>' + inline(r.lab, j.sources) + '</td><td>' + inline(r.at_scale, j.sources) + '</td><td>' + inline(r.test, j.sources) + '</td></tr>'; }).join('') +
       '</tbody></table></div></div>';
   }
+  function routeTable(j) {
+    var T = j.route_table || []; if (!T.length) return '';
+    return '<div class="ablk ascale"><p class="kk">Routes compared</p><div class="ascw"><table class="asct"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Strength</th><th>Watch-out</th><th>First test</th></tr></thead><tbody>' +
+      T.map(function (r) { return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.maturity) + '</td><td>' + inline(r.screen, j.sources) + '</td><td>' + inline(r.strength, j.sources) + '</td><td>' + inline(r.watch_out, j.sources) + '</td><td>' + inline(r.first_test, j.sources) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Open the route library</a>.</p></div>';
+  }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
@@ -357,7 +363,7 @@
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
-      verdictCard(j) + (TECH[j.seat] ? scaleTable(j) + numbers(j) + premortemCard(j, d) + constellation(j, d) : numbers(j) + constellation(j, d) + premortemCard(j, d)) +
+      verdictCard(j) + routeTable(j) + (TECH[j.seat] ? scaleTable(j) + numbers(j) + premortemCard(j, d) + constellation(j, d) : numbers(j) + constellation(j, d) + premortemCard(j, d)) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +

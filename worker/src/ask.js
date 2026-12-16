@@ -44,9 +44,9 @@ export function search(q, k1 = 1.4, b = 0.75) {
 }
 
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
-export function retrieve(query, context) {
+export function retrieve(query, context, routeJob) {
   const ranked = search(query);
-  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1 };
+  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1, route: 0 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -55,18 +55,28 @@ export function retrieve(query, context) {
   if (context && context.kind === 'page' && typeof context.url === 'string') {
     CH.forEach((c, i) => { if (c.kind === 'book' && c.url.split('#')[0] === context.url && picked.length < 3) push(i); });
   }
+  // Process routes: if a route passage ranks well (or the reader chose the compare-routes job), bring in that
+  // family's overview and every route in it, so the model compares the whole set rather than one route.
+  const topRoute = ranked.slice(0, 40).find(([i]) => CH[i].kind === 'route');
+  const fam = topRoute ? CH[topRoute[0]].family : null;
+  if (fam && (routeJob || ranked.findIndex(([i]) => i === topRoute[0]) < 15)) {
+    CH.forEach((c, i) => { if (c.kind === 'route' && c.family === fam) push(i); });
+  }
   const used = {};
   for (const [i] of ranked) {
     const kind = CH[i].kind;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
     used[kind] = (used[kind] || 0) + 1; push(i);
-    if (picked.length >= 21) break;
+    if (picked.length >= 30) break;
   }
-  let budget = 42000; const out = [];
+  let budget = 48000; const out = [];
   for (const i of picked) { const t = CH[i].text; if (budget - t.length < 0) continue; budget -= t.length; out.push(CH[i]); }
   return out;
 }
 
+const RL = KB.routes || { families: [] };
+const ROUTE_COVERED = RL.families.filter((f) => f.status === 'covered').map((f) => f.title).join('; ') || 'none yet';
+const ROUTE_QUEUED = RL.families.filter((f) => f.status !== 'covered').map((f) => f.title).join('; ');
 export const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
 export const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
 const CHAPTER_TEXT = CHAPTERS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}`).join('\n');
@@ -81,6 +91,7 @@ How to answer:
 - Structure answers around Tesh's Five Gates where it helps:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
+- Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
@@ -123,7 +134,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -151,6 +162,10 @@ const SCHEMA = {
     scale_table: { type: 'array', description: 'For scientist and engineer seats: four to six scale-sensitive variables; empty otherwise.',
       items: { type: 'object', additionalProperties: false, required: ['variable', 'lab', 'at_scale', 'test'],
         properties: { variable: { type: 'string' }, lab: { type: 'string' }, at_scale: { type: 'string' }, test: { type: 'string' } } } },
+    route_table: { type: 'array', description: 'When comparing process routes: one row per route (two to five); empty otherwise.',
+      items: { type: 'object', additionalProperties: false, required: ['route', 'maturity', 'screen', 'strength', 'watch_out', 'first_test'],
+        properties: { route: { type: 'string' }, maturity: { type: 'string' }, screen: { type: 'string', description: 'RAND start-up screen result for this route, e.g. "about 74% (calc)".' },
+          strength: { type: 'string' }, watch_out: { type: 'string' }, first_test: { type: 'string' } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -274,9 +289,9 @@ export async function reportChunks(db, query, max = 4) {
 
 export function buildRequest(v, model, effort, reports = []) {
   const query = queryText(v);
-  const src = retrieve(query, v.context);
+  const src = retrieve(query, v.context, v.job === 'compare-routes');
   // Report passages go after the book and case passages, inside the same character budget.
-  let room = 52000 - src.reduce((n, c) => n + c.text.length, 0);
+  let room = 60000 - src.reduce((n, c) => n + c.text.length, 0);
   for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
   const sources = src.map((c, i) => `[${i + 1}] ${c.label}\n${c.text}`).join('\n\n');
   const user = [
@@ -325,6 +340,8 @@ export function clean(out, src, req) {
     premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
     seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
     scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
+    route_table: (Array.isArray(out.route_table) ? out.route_table : []).slice(0, 5).map((r) => ({ route: clip(r.route, 90), maturity: clip(r.maturity, 60), screen: fix(r.screen, 80),
+      strength: fix(r.strength, 300), watch_out: fix(r.watch_out, 300), first_test: fix(r.first_test, 300) })).filter((r) => r.route),
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,
