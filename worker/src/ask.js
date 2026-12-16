@@ -84,6 +84,15 @@ ${GATE_TEXT}
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
+Write for the reader's seat. If no seat is given, infer it from the question (a reaction, a mechanism, a material or a measurement suggests a scientist; equipment, a design or start-up suggests an engineer; money, valuation or diligence suggests an investor; a board paper or capital decision suggests a board member; a programme or grant suggests policy) and return it in seat. Each seat wants different depth:
+- scientist: what physically and chemically changes with scale: heat and mass transfer, mixing and blend time, residence time, impurities building up in recycles, crystal form, particle size and morphology, side reactions, reaction heat and thermal stability, analytical methods and what to measure. Questions are "Five experiments to run before you scale" (each a concrete test: what to measure, at what conditions, what result would worry you). Use the physics calculators (scale_ratios, agitation_scaleup, heat_removal, kla_scaleup, reaction_heat) where they fit, with stated assumptions. Keep money to one line.
+- engineer: design basis and data gaps, unit operations at scale, materials of construction, utilities, process safety screening (reaction heat, relief, dust, toxic release), commissioning and start-up with hold points. Questions are "Five design checks". Use the physics calculators and RAND performance where they fit.
+- investor: value at risk, capital and milestones, what the plan assumes, diligence questions, what would change the valuation.
+- board: the decision, capital at risk, the slow case, governance and stop rules.
+- cto-founder: the plan and its sequence, team and partners, funding to the next gate.
+- policy: programme design, portfolio risk, what audits found, conditions to attach to funding.
+For scientist and engineer seats, also fill scale_table: four to six rows, each a scale-sensitive variable for this process (e.g. heat removal, mixing, solids handling, impurity build-up), how it behaves in the lab, what changes at plant scale (with numbers from a calculator where you ran one), and the test that proves it. For other seats leave scale_table empty.
+
 The answer is a briefing for a busy, senior reader who will scan it in ten seconds and act on it. Lead with the decision, then the numbers, then the evidence:
 - verdict: the bottom line in a headline of two to six words (for a decision, the call itself, like "Shrink, don't skip" or "Not yet: prove the feed first"; for a how-to or explain question, the single most important point). If the question is a choice between options, list the two to four options in plain words and name the one you recommend; otherwise leave options empty and chosen blank. Give a confidence (low, medium or high) that reflects how well the sources and the reader's facts support the call, a two- or three-sentence summary that states the key numbers, and exactly three reasons, each starting with a short bold phrase in **double asterisks**, each cited.
 - Numbers: whenever the question touches a plant, its cost, schedule, ramp-up, economics, scale-up or a reaction hazard, run at least one calculator, even if you must assume inputs. Use the reader's facts first; fill gaps with typical values for their kind of process and say so in the answer. Where a choice is being made, run the same calculator for each option (for example as planned, and with a focused pilot) and give each run a short label, so the reader sees the difference. When they name a sector or stage, run library_benchmark for it. Quote the results in the verdict.
@@ -114,7 +123,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -138,6 +147,10 @@ const SCHEMA = {
     chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
     tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
     follow_ups: { type: 'array', items: { type: 'string' }, description: 'Two or three natural next questions the reader might ask.' },
+    seat: { type: 'string', enum: ['investor', 'board', 'cto-founder', 'engineer', 'scientist', 'policy'], description: 'The seat this answer was written for (given or inferred).' },
+    scale_table: { type: 'array', description: 'For scientist and engineer seats: four to six scale-sensitive variables; empty otherwise.',
+      items: { type: 'object', additionalProperties: false, required: ['variable', 'lab', 'at_scale', 'test'],
+        properties: { variable: { type: 'string' }, lab: { type: 'string' }, at_scale: { type: 'string' }, test: { type: 'string' } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -288,7 +301,7 @@ export function buildRequest(v, model, effort, reports = []) {
   };
 }
 
-export function clean(out, src) {
+export function clean(out, src, req) {
   const n = src.length, map = new Map(), order = [];
   // Sources are renumbered 1, 2, 3... in the order the reader meets them, so the list has no gaps.
   const fix = (t, max) => clip(t, max).replace(/\[(\d+)\]/g, (m, d) => {
@@ -310,6 +323,8 @@ export function clean(out, src) {
   return {
     title: clip(out.title, 160),
     premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
+    seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
+    scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,

@@ -107,3 +107,6 @@ a.cite:hover{background:var(--o);color:#07090D}
 .apml li{position:relative;padding:0 0 18px 32px}.apml li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#07090D;border:2px solid #FF5A5A}
 .apmw{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E8C46A}.apmg{margin-left:8px;padding:1px 8px;border:1px solid #2A3340;border-radius:20px;color:var(--mute);letter-spacing:.06em}
 .apmt{margin:4px 0 6px}.apmc{font-size:13px;margin-left:4px}.apmk{margin:0;font-size:14px;padding:8px 12px;border-left:2px solid var(--o);background:rgba(46,233,255,.05);border-radius:0 8px 8px 0}
+.aseat{margin:-4px 0 14px;font-size:14px;color:var(--mute)}.aseat b{color:var(--paper);font-weight:500}
+.ascw{overflow-x:auto}.asct{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}.asct th{text-align:left;font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:8px 10px;border-bottom:1px solid #2A3340}
+.asct td{padding:10px;border-bottom:1px solid #1F2733;vertical-align:top;min-width:140px}.asct td:first-child{min-width:120px}

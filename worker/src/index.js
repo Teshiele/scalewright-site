@@ -212,7 +212,7 @@ export default {
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
-        const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
+        const out = ASK.clean(JSON.parse(t ? t.text : "{}"), src, v);
         out.working = working.slice(0, 8);
         out.facts = v.facts;
         if (!out.blocks.length) throw new Error('empty answer');

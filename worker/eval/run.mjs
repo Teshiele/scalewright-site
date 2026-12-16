@@ -30,13 +30,13 @@ for (const it of Q) {
       const { res, working, usage } = await ASK.answer(client, params);
       const t = res.content.find((b) => b.type === 'text');
       const raw = JSON.parse(t ? t.text : '{}');
-      const out = ASK.clean(raw, src);
+      const out = ASK.clean(raw, src, v);
       const vd = out.verdict || {};
       const text = [out.title, vd.headline, vd.summary, ...(vd.reasons || []), ...out.questions, ...out.red_flags, out.cases_pattern, ...out.blocks.map((b) => b.text)].join('\n');
       const rawCites = (JSON.stringify([raw.title, raw.verdict, raw.questions, raw.red_flags, raw.cases_pattern, raw.blocks]).match(/\[(\d+)\]/g) || []).length;
       const okCites = (text.match(/\[(\d+)\]/g) || []).length;
       const words = text.split(/\s+/).filter(Boolean).length;
-      const low = text.toLowerCase();
+      const low = (text + '\n' + JSON.stringify([out.scale_table, out.premortem])).toLowerCase();
       const mustMiss = (it.must || []).filter((g) => !g.some((w) => low.includes(w.toLowerCase())));
       const calcMiss = (it.calc || []).filter((c) => !working.some((w) => w.name === c));
       const u = usage || {};

@@ -128,6 +128,9 @@
       case 'scale_ratios': return { v: '×' + fmt(r.linear_factor, 1), what: 'linear scale-up factor', sub: 'jacket area per volume falls to ' + fmt(Math.round(r.area_per_volume_ratio_vs_small * 100)) + '% of the small vessel' };
       case 'reaction_heat': return r.criticality_class ? { v: 'Class ' + r.criticality_class, what: 'thermal criticality (Stoessel)', sub: 'MTSR ' + fmt(r.mtsr_c) + ' °C; adiabatic rise ' + fmt(r.adiabatic_temp_rise_k) + ' K' }
         : { v: fmt(r.adiabatic_temp_rise_k) + ' K', what: 'adiabatic temperature rise', sub: 'MTSR ' + fmt(r.mtsr_c) + ' °C' };
+      case 'agitation_scaleup': return { v: fmt(r.large_speed_rpm) + ' rpm', what: 'impeller speed at the large scale', sub: 'tip speed ' + fmt(r.tip_speed_small_m_s, 1) + ' → ' + fmt(r.tip_speed_large_m_s, 1) + ' m/s; blend time ×' + fmt(r.mixing_time_factor, 1) };
+      case 'heat_removal': return { v: (r.cooling_margin_pct >= 0 ? '+' : '') + fmt(r.cooling_margin_pct) + '%', what: 'cooling margin', sub: 'jacket ' + fmt(r.cooling_capacity_kw) + ' kW vs reaction ' + fmt(r.heat_release_kw) + ' kW' + (r.largest_volume_jacket_can_cool_m3 != null ? '; jacket can cool up to ' + fmt(r.largest_volume_jacket_can_cool_m3, 1) + ' m³' : '') };
+      case 'kla_scaleup': return { v: fmt(r.kla_large_per_h) + ' /h', what: 'kLa at the large scale', sub: fmt(r.kla_small_per_h) + ' /h in the small vessel (×' + fmt(r.kla_ratio_large_to_small, 2) + ')' };
       case 'library_benchmark': return { v: fmt(r.reached_design_rate) + ' of ' + fmt(r.nameplate_known), what: 'similar cases reached design rate', sub: fmt(r.never) + ' never did; ' + fmt(r.cases) + ' cases in all' };
     }
     var k = Object.keys(r)[0]; return { v: VAL(r[k]), what: LAB(k) };
@@ -308,6 +311,14 @@
           (p.check ? '<p class="apmk"><b>Caught by:</b> ' + inline(p.check, j.sources) + '</p>' : '') + '</li>';
       }).join('') + '</ol></div>';
   }
+  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'CTO or founder', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
+  var TECH = { engineer: 1, scientist: 1 };
+  function scaleTable(j) {
+    var T = j.scale_table || []; if (!T.length) return '';
+    return '<div class="ablk ascale"><p class="kk">What changes at scale</p><div class="ascw"><table class="asct"><thead><tr><th>Variable</th><th>In the lab</th><th>At plant scale</th><th>The test that proves it</th></tr></thead><tbody>' +
+      T.map(function (r) { return '<tr><td><b>' + esc(r.variable) + '</b></td><td>' + inline(r.lab, j.sources) + '</td><td>' + inline(r.at_scale, j.sources) + '</td><td>' + inline(r.test, j.sources) + '</td></tr>'; }).join('') +
+      '</tbody></table></div></div>';
+  }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
@@ -345,7 +356,8 @@
     var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
-      verdictCard(j) + numbers(j) + constellation(j, d) + premortemCard(j, d) +
+      (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
+      verdictCard(j) + (TECH[j.seat] ? scaleTable(j) + numbers(j) + premortemCard(j, d) + constellation(j, d) : numbers(j) + constellation(j, d) + premortemCard(j, d)) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
