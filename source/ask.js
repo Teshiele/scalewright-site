@@ -40,7 +40,7 @@
   if (state.context) {
     var note = document.createElement('p'); note.className = 'small mute actx';
     note.textContent = state.context.kind === 'case' ? 'Asking about this case: the assistant will read it first.' : 'Asking about the page you came from: the assistant will read it first.';
-    F.insertBefore(note, ta);
+    if (!document.getElementById('ah1')) F.insertBefore(note, ta);
   }
   if (pre) { ta.value = pre; ta.dispatchEvent(new Event('input')); }
 
@@ -435,6 +435,7 @@
   function show(j, d) {
     state.last = j; state.share = null;
     var sh = !!j.shared;
+    if (!sh && !j._hist) saveHist(j);
     // Web sources are marked: they were read on the day, not coded and checked into the library.
     var anyWeb = j.sources.some(function (s) { return s.kind === 'web'; });
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
@@ -463,6 +464,39 @@
     res.hidden = false; if (!sh) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+
+  /* Your briefings: the last six are kept in this browser (localStorage) so they can be reopened on /ask/
+     without asking again. Nothing here leaves the device. */
+  var HK = 'ft-hist';
+  function hist() { try { return JSON.parse(localStorage.getItem(HK) || '[]'); } catch (e) { return []; } }
+  function saveHist(j) {
+    var h = hist().filter(function (x) { return x.title !== j.title; });
+    h.unshift({ t: Date.now(), q: state.q || '', title: j.title, head: (j.verdict || {}).headline || '', j: j });
+    h = h.slice(0, 6);
+    while (h.length) { try { localStorage.setItem(HK, JSON.stringify(h)); break; } catch (e) { h.pop(); } }
+    drawHist();
+  }
+  function drawHist() {
+    var box = $('#ahist'), ol = $('#ahl'); if (!box || !ol) return;
+    var h = hist(); box.hidden = !h.length; var how = $('#ahow'); if (how) how.hidden = !!h.length && !!$('#ahist');
+    ol.innerHTML = h.map(function (x, i) {
+      var d = new Date(x.t), when = d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+      return '<li><button type="button" class="ahi" data-i="' + i + '"><b>' + esc(x.title) + '</b>' + (x.head ? '<span>' + esc(x.head) + '</span>' : '') + '<i>' + esc(when) + '</i></button></li>';
+    }).join('');
+    $$('.ahi', ol).forEach(function (b) { b.addEventListener('click', function () {
+      var x = hist()[+b.dataset.i]; if (!x) return; x.j._hist = true; state.q = x.q;
+      if (x.q) { ta.value = x.q; ta.dispatchEvent(new Event('input')); }
+      lib().then(function (d) { show(x.j, d); });
+    }); });
+  }
+  var clr = $('#ahclr'); if (clr) clr.addEventListener('click', function () { localStorage.removeItem(HK); drawHist(); var how = $('#ahow'); if (how) how.hidden = false; });
+  drawHist();
+  /* a question about a case or a page: say so in the heading */
+  if (state.context && $('#ah1')) {
+    if (state.context.kind === 'case') lib().then(function (d) { var c = d.cases.filter(function (x) { return x.slug === state.context.slug; })[0];
+      if (c) { $('#ah1').innerHTML = 'Ask about <em>' + esc(c.title.split(':')[0]) + '</em>'; $('#alede').textContent = 'The assistant reads this case first, then the rest of the library.'; } }).catch(function () {});
+    else { $('#ah1').innerHTML = 'Ask about <em>this page</em>'; $('#alede').textContent = 'The assistant reads the page you came from first, then the rest of the library.'; }
+  }
   /* opt-in share links: the briefing is stored by the service; the question only if the reader ticks the box */
   function shareBox() {
     return '<div class="ashare" id="asharebox" hidden><p class="mb0"><b>Share this briefing with a link.</b> Anyone with the link can read it. It shows no name. ' +
@@ -613,7 +647,7 @@
       if (!r[0].ok) throw new Error(r[0].j && r[0].j.message || 'This shared briefing could not be opened.');
       var j = r[0].j.answer; j.shared = true; j.q = r[0].j.q || '';
       document.title = j.title + ' | Shared briefing | First Tonne';
-      var hero = F.closest('section'), kk = $('.kick', hero), h1 = $('h1', hero), le = $('.lede', hero);
+      var hero = F.closest('section'), kk = $('.kick', hero), h1 = $('h1', hero), le = $('#alede');
       if (kk) kk.innerHTML = 'Your turn &middot; Free &middot; No sign-up'; if (h1) h1.innerHTML = 'Get a briefing on <em>your</em> project';
       if (le) le.textContent = 'Ask in your own words. You get a verdict, the numbers and the closest real cases in about a minute, with every point linked to its source.';
       show(j, DATA); var mine = MINE()[SM[1]];

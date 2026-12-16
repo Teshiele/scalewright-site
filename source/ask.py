@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '21'
+V = '22'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -199,22 +199,28 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             '<div class="aif" id="aif"></div></details>\n'
             '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>\n'
             '<div id="atsw" class="tsw"></div>\n'
-            + ({True: f'<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>\n',
-                False: '<p class="small mute mb0">Please leave out confidential details. <a href="/ask/">Open the full assistant</a>.</p>\n',
-                'home': '<p class="small mute mb0">Every answer shows its sources. Please leave out confidential details.</p>\n'}[note])
+            + ({True: f'<p class="small mute mb0">Please leave out confidential details. Questions are kept without names, to see what the library misses (<a href="/privacy/">privacy</a>). Free: up to 6 questions a day each.</p>\n',
+                False: '<p class="small mute mb0">Please leave out confidential details. <a href="/ask/">Your past briefings</a>.</p>\n',
+                'home': '<p class="small mute mb0">Every answer shows its sources. Please leave out confidential details. <a href="/ask/">Your past briefings</a></p>\n'}[note])
             + '</form>')
 
-body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
-<p class="kick">Scale-up assistant &middot; Free &middot; No sign-up<span class="beta">Beta</span></p>
-<h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
-<p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Choose your seat and it starts you with the questions people in it usually ask, or just ask in your own words.</p>
-{ask_form()}</div></section>
-<section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
-{EXAMPLE}
-<section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
-<p>The assistant searches the library for the passages that fit your question, then writes its answer from those passages only: the full text of <a href="/library/">all four books</a>, {len(data["cases"])} <a href="/cases/">public cases</a> with their coded numbers, the <a href="/cases/method/#sources">outside studies and audits</a>, <a href="/read/gates/">Tesh&rsquo;s Five Gates</a> and the <a href="/tools/">toolkit</a>. Every point carries a numbered link to where it came from.</p>
-{rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
-<p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
+body = f'''<section class="ask-top"><div class="wrap ask-w">
+<div class="ask-main">
+<p class="kick" id="akick">Scale-up assistant<span class="beta">Beta</span></p>
+<h1 class="ask-h" id="ah1">Ask about your <em>scale-up</em></h1>
+<p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases.</p>
+{ask_form()}</div>
+<aside class="ask-side" id="aside0">
+<div id="ahist" hidden><h2 class="side-h">Your briefings</h2><ol class="ahl" id="ahl"></ol>
+<p class="small mute">Kept in this browser only, never sent anywhere. <button type="button" class="linkbtn" id="ahclr">Clear</button></p></div>
+<div id="ahow"><h2 class="side-h">How it answers</h2><ul class="ahw">
+<li>Reads the library first: {srcs}.</li>
+<li>Runs <a href="/calc/">published calculators</a> when a question needs a number, and shows the working.</li>
+<li>Checks the live web only when your question is newer than the library, and marks those sources.</li>
+<li>Says so when nothing fits. It gives no investment, legal or medical advice.</li></ul>
+<p class="small mute">Also: <a href="/review/">red-team a document</a> &middot; <a href="/estimate/">score an estimate</a> &middot; <a href="/cases/match/">find similar cases</a></p></div>
+</aside></div></section>
+<section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
