@@ -234,3 +234,12 @@ export async function answer(client, params) {
     messages.push({ role: 'user', content: results });
   }
 }
+
+// Answer feedback: a vote and fixed tags only. No free text, so nothing a visitor wrote is kept.
+export const FB_TAGS = ['needed-numbers', 'missing-case', 'too-general', 'something-wrong', 'too-long', 'saved-time'];
+export function feedback(b) {
+  if (!b || !['up', 'down'].includes(b.vote)) return null;
+  return { vote: b.vote, job: KB.jobs[b.job] ? b.job : '', role: ROLES[b.role] ? b.role : '',
+    tags: [...new Set((Array.isArray(b.tags) ? b.tags : []).filter((t) => FB_TAGS.includes(t)))],
+    calcs: [...new Set((Array.isArray(b.calcs) ? b.calcs : []).filter((c) => TOOLS_API.some((t) => t.name === c)))].slice(0, 6) };
+}

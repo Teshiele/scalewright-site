@@ -39,3 +39,7 @@ a.cite:hover{background:var(--o);color:#07090D}
 .calcbox form{display:grid;gap:12px;margin-top:16px}.cf{display:grid;gap:6px;font-size:14px}.cf.cb{display:flex;gap:10px;align-items:flex-start}
 .cf input[type=number],.cf select{background:#07090D;color:var(--paper);border:1px solid #2A3442;border-radius:10px;padding:10px 12px;font:inherit;max-width:260px}
 .cout table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}.cout th{text-align:left;font-weight:500;padding:5px 10px 5px 0;width:60%}.cout td{font-variant-numeric:tabular-nums;color:var(--o)}
+.afb{margin:22px 0 4px;padding:14px 16px;border:1px solid #1F2733;border-radius:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.afb [aria-pressed=true]{border-color:var(--o);color:var(--o)}.afbt{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}.afbt p{flex-basis:100%;margin:6px 0 0}
+.afbtag{background:transparent;color:var(--paper);border:1px solid #2A3442;border-radius:999px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+.afbtag[aria-pressed=true]{background:var(--o);color:#07090D;border-color:var(--o)}.afbok{flex-basis:100%;margin:0}

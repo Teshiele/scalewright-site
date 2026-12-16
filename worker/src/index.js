@@ -136,12 +136,28 @@ export default {
   async fetch(request, env) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
+    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    // Public, anonymous totals of answer feedback (no text, no visitor data).
+    if (request.method === 'GET' && path === '/stats') {
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      return new Response(await (await lim.fetch('https://limiter/fbstats', { method: 'POST', body: '{}' })).text(),
+        { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+    }
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
     if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 
     let body;
     try { body = await request.json(); } catch { return fail('Bad request.', 400, origin); }
-    const isAsk = new URL(request.url).pathname.replace(/\/+$/, '') === '/ask';
+    if (path === '/feedback') {
+      const fb = ASK.feedback(body);
+      if (!fb) return fail('Bad request.', 400, origin);
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      await lim.fetch('https://limiter/fb', { method: 'POST', body: JSON.stringify({ day, who, fb }) });
+      return reply({ ok: true }, 200, origin);
+    }
+    const isAsk = path === '/ask';
     let v = null, text = '', shortlist = [];
     if (isAsk) {
       v = ASK.validate(body);
@@ -223,6 +239,25 @@ export class Limiter {
   constructor(state) { this.state = state; }
   async fetch(request) {
     const url = new URL(request.url), q = await request.json();
+    if (url.pathname === '/fb' || url.pathname === '/fbstats') {
+      const f = (await this.state.storage.get('fb')) || { days: {}, seen: {} };
+      if (url.pathname === '/fbstats') {
+        const tot = {}; Object.values(f.days).forEach((d) => Object.entries(d).forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
+        return Response.json({ since: Object.keys(f.days).sort()[0] || null, totals: tot, by_day: f.days });
+      }
+      const seenKey = q.day + ':' + q.who;
+      if ((f.seen[seenKey] || 0) >= 30) return Response.json({ ok: true });
+      f.seen = Object.fromEntries(Object.entries(f.seen).filter(([k]) => k.startsWith(q.day)));
+      f.seen[seenKey] = (f.seen[seenKey] || 0) + 1;
+      const d = f.days[q.day] || {};
+      const add = (k) => { d[k] = (d[k] || 0) + 1; };
+      add('vote:' + q.fb.vote); add(`job:${q.fb.job || 'free'}:${q.fb.vote}`); if (q.fb.role) add(`role:${q.fb.role}:${q.fb.vote}`);
+      q.fb.tags.forEach((t) => add('tag:' + t)); q.fb.calcs.forEach((c) => add(`calc:${c}:${q.fb.vote}`));
+      f.days[q.day] = d;
+      const keep = Object.keys(f.days).sort().slice(-120); f.days = Object.fromEntries(keep.map((k) => [k, f.days[k]]));
+      await this.state.storage.put('fb', f);
+      return Response.json({ ok: true });
+    }
     let s = (await this.state.storage.get('s')) || { day: q.day, total: 0, ips: {} };
     if (s.day !== q.day) s = { day: q.day, total: 0, ips: {} };
     const v = s.ips[q.who] || { d: 0, h: {} };
