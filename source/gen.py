@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK='20'
+V_DOCK = '21'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -53,15 +53,12 @@ def betastrip():
     return (f'<section class="ftbeta" id="feedback" aria-labelledby="ftbeta-h"><div class="wrap">'
             '<div class="ftb-l"><p class="kick mb0"><span class="beta" style="margin-left:0">Beta</span></p>'
             '<h2 id="ftbeta-h">Tell us what would help</h2>'
-            '<p class="small mute">First Tonne is new and built in the open. Both questions are optional. '
+            '<p class="small mute">First Tonne is new and built in the open. '
             'We keep what you write and the page you were on, with no name or email.</p></div>'
             f'<form class="ftnote" data-api="{API_URL}">'
-            '<div class="ftb-q"><label class="ftl" for="ftnote-t">What did you come for and not find?</label>'
+            '<div class="ftb-q"><label class="ftl" for="ftnote-t">What would make this more useful to you?</label>'
             '<textarea id="ftnote-t" rows="3" maxlength="1000" '
-            'placeholder="The thing you were looking for, or what looked wrong."></textarea></div>'
-            '<div class="ftb-q"><label class="ftl" for="ftnote-w">What would you want a tool like this to do for your scale-up?</label>'
-            '<textarea id="ftnote-w" rows="3" maxlength="1000" '
-            'placeholder="Anything. The thing that would actually save you a week."></textarea></div>'
+            'placeholder="Something you came for and did not find, something that looked wrong, or what you would want it to do for your scale-up."></textarea></div>'
             '<div class="ftb-go"><button class="btn sm" type="submit">Send</button>'
             '<p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></div></form>'
             '</div></section>\n')
@@ -178,10 +175,11 @@ def dock(path):
     if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
-            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
+            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}"'
+            + (' data-pin="1"' if nav_cur(path) in ('/evidence/', '/library/', '/tools/') else '') + '>'
             '<span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
-            '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
+            '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
 NAV_OF=(('/evidence/','/evidence/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
@@ -246,7 +244,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=35">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=37">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -260,7 +258,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read, with no consulting behind it.</p></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read.</p></div>
 <div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/evidence/">The evidence</a></li><li><a href="/path/">Find your path</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The Field Guide</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
@@ -269,10 +267,10 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 var f=document.querySelector('.ftnote');if(f){{
-f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t'),w=document.getElementById('ftnote-w');
-if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
+f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t');
+if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
-send('missing',t.value);send('wish',w.value);
+send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=8" defer></script>{tail}{dock(path)}
 </body>
 </html>
@@ -533,7 +531,7 @@ f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
 <p class="lede w">Three checks that run in your browser, and the book&rsquo;s toolkit to download.</p>
 </div></section>
-<section class="tight"><div class="wrap"><p class="kick">Run in your browser</p><h2 class="mb0">Three checks, <em>nothing sent anywhere.</em></h2>
+<section class="tight" style="padding-top:8px"><div class="wrap"><p class="kick">Run in your browser</p><h2 class="mb0">Three checks, <em>nothing sent anywhere.</em></h2>
 <div class="tgo mt40">
 <a class="tgo-c" href="/calc/"><span class="rc-n">Calculators</span><b>Put a number on it</b><span class="rc-t">Check a first-plant estimate against the RAND pioneer plant studies, or run a learning curve, unit economics, scale ratios or reaction heat. The working is shown.</span><span class="door-go">Open the calculators &rarr;</span></a>
 <a class="tgo-c" href="/estimate/"><span class="rc-n">Cost and schedule</span><b>Score an estimate</b><span class="rc-t">Thirteen checks from the US GAO cost and schedule guides, with the contingency ranges the US DOE&rsquo;s laboratory publishes for each stage of proof.</span><span class="door-go">Score your estimate &rarr;</span></a>
@@ -678,20 +676,50 @@ f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 """,cur='/field-guide/')
 
 # ================= ABOUT =================
+def _about_counts():
+    import glob as _g
+    H = os.path.dirname(os.path.abspath(__file__)); J = lambda p: json.load(open(os.path.join(H, p), encoding='utf-8'))
+    cs = [json.load(open(p, encoding='utf-8')) for p in _g.glob(os.path.join(H, 'cases', '*.json'))]
+    rf = [p for p in _g.glob(os.path.join(H, 'routes', '*.json')) if not p.endswith('families.json')]
+    rp = J('reports.json'); rp = rp['reports'] if isinstance(rp, dict) else rp
+    import library_data as _ld
+    return {'cases': len(cs), 'sectors': len({c['sector'] for c in cs}), 'fams': len(rf),
+            'routes': sum(len(json.load(open(p, encoding='utf-8'))['routes']) for p in rf), 'reports': len(rp),
+            'answers': len(J('answers.json')['answers']),
+            'deliv': sum(sum(len(g['deliverables']) for g in json.load(open(p, encoding='utf-8'))['gates']) for p in _g.glob(os.path.join(H, 'scope', '*.json'))),
+            'chapters': len(_ld.FOAK_CH) + len(_ld.PO_CH) + len(_ld.IW_CH) + len(_ld.SS_CH)}
+_AB = _about_counts()
+_ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span></a>' for u, k, t, d in [
+    ('/', 'Free &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
+    ('/cases/', f'{_AB["cases"]} cases &middot; {_AB["sectors"]} sectors', 'The case library', 'Public scale-ups coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
+    ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} families', 'Process routes', 'For a given chemistry or process, the routes in commercial use, how each one fails at scale and what to test first.'),
+    ('/library/', f'4 books &middot; {_AB["chapters"]} chapters', 'The four books', 'It Works in the Lab, Pilot Optional, First of a Kind and Scaling Sold Separately, from the bench to the second plant. All free to read online.'),
+    ('/scope/', f'{_AB["deliv"]} deliverables &middot; {_AB["answers"]} answers', 'Scope of work and answers', 'What each seat owes the project at each of the five gates, and short answers to the questions people ask most, each with its source.'),
+    ('/tools/', f'{_AB["reports"]} government reports, full text', 'Tools and sources', 'Calculators, the Five Gates scorecard, an estimate checker and a red-team review of your deck or plan, backed by public audit reports.')])
 page('/about/',f'About {AUTHOR}',
- 'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, and the author of First of a Kind.',
-f'''<section class="hero"><div class="wrap g2" style="align-items:start">
-<div><p class="kick">About</p><h1 class="display" style="font-size:clamp(52px,8vw,104px)">Teshiele<br><em>Devprasad</em></h1>
-<p class="lede">Chemical Engineer (MIChemE). Author of <a href="/book/">First of a Kind</a>.</p>{photo('ph-a')}</div>
-<div><p>I&rsquo;ve spent nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: pilot plants, first-of-a-kind projects, and the teams that commission and run them.</p>
-<p class="mute">Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
-<p class="mute">So I wrote them down. <a href="/book/">First of a Kind</a> is a field guide to everything that breaks between the first working prototype and the first plant that pays for itself. It is built on published, cited cases and on labelled composite field notes. It names no employer and tells no confidential stories.</p>
-<h2 style="font-size:24px;margin-top:36px">What this site is, and isn&rsquo;t</h2>
-<p class="mute">I don&rsquo;t do consulting. Everything here is meant to teach: the whole book is free to read online, with its <a href="/tools/">tools</a>, and through 2027 I&rsquo;m teaching it chapter by chapter on LinkedIn. The paperback and Kindle editions are there if you want it on your desk.</p>
-<p class="mute small">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
-<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn{' ghost' if CFG['linkedin'] else ''}" href="/read/">Read the book free</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div>
+ f'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
+f'''<section class="hero ab-hero"><div class="wrap ab-top">
+<div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
+<div><p class="kick">About the founder</p><h1 class="ab-h">Teshiele <em>Devprasad</em></h1>
+<p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div></div></div>
+<div class="ab-story"><p class="ab-lead">I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods: from the lab bench and the pilot plant to first-of-a-kind plants, and the teams that design, commission and run them.</p>
+<div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
+<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place, free to use. The books are built on published, cited cases and labelled composite field notes. They name no employer and tell no confidential stories.</p></div>
+</div></div>
+<div class="wrap"><div class="stats lib-stats ab-stats">
+<div><b>~20</b><span>years in R&amp;D and manufacturing</span></div>
+<div><b>3</b><span>industries: advanced materials, petrochemicals, consumer goods</span></div>
+<div><b>4</b><span>books, {_AB["chapters"]} chapters, free to read online</span></div>
+<div><b>{_AB["cases"]}</b><span>scale-ups read and coded from public sources</span></div>
+</div></div></section>
+<section class="tight"><div class="wrap">
+<p class="kick">First Tonne</p><h2 class="sec-h">What this site is</h2>
+<p class="ab-sl">The open reference for scaling deep tech, from the lab to the first full-scale plant and beyond. Every figure names its public source.</p>
+<div class="rcards ab-cards">{_ab_cards}</div>
+<p class="small mute ab-ai">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
+<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div>
 </div></section>
-<section class="alt tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Start here</p><h2 class="mb0">Score your project at the five gates, free.</h2></div><div><a class="btn" href="/scorecard/">Take the scorecard</a></div></div></section>
 ''',cur='/about/')
 
 # ================= PRIVACY =================

@@ -39,7 +39,7 @@
   var pre = p.get('q') || sessionStorage.getItem('ft-ask'); sessionStorage.removeItem('ft-ask');
   if (state.context) {
     var note = document.createElement('p'); note.className = 'small mute actx';
-    note.textContent = state.context.kind === 'case' ? 'Asking about this case: the assistant will read it first.' : 'Asking about the page you came from: the assistant will read it first.';
+    note.textContent = F.dataset.dock ? 'It reads this page first, then searches the whole library.' : state.context.kind === 'case' ? 'Asking about this case: the assistant will read it first.' : 'Asking about the page you came from: the assistant will read it first.';
     if (!document.getElementById('ah1')) F.insertBefore(note, ta);
   }
   if (pre) { ta.value = pre; ta.dispatchEvent(new Event('input')); }
@@ -637,7 +637,7 @@
     var n = state.facts ? Object.keys(state.facts).length : 0;
     $('#afdn').textContent = n ? n + ' fact' + (n > 1 ? 's' : '') + ' added' : 'Nothing added yet';
     $('#afdskip').hidden = dlgMode !== 'nudge' || n > 0;
-    $('#afdgo').textContent = dlgMode === 'nudge' ? 'Get my briefing' : 'Done';
+    $('#afdgo').textContent = dlgMode === 'nudge' ? $('button[type=submit]', F).textContent : 'Done';
   }
   function factsDialog(mode) {
     warm(); dlgMode = mode;
@@ -646,7 +646,7 @@
       DLG.innerHTML = '<div class="afd-h"><p class="afd-k">Optional &middot; about 20 seconds</p><h2 id="afdh">Run the numbers on <em>your</em> project</h2>'
         + '<p class="afd-l">Tap what you know and skip the rest. The briefing then runs its calculators on your figures, not on typical ones.</p>'
         + '<button type="button" class="afd-x" aria-label="Close">&times;</button></div><div class="afd-b"></div>'
-        + '<div class="afd-f"><span id="afdn"></span><button type="button" class="btn ghost" id="afdskip">Skip, brief me now</button><button type="button" class="btn" id="afdgo">Get my briefing</button></div>';
+        + '<div class="afd-f"><span id="afdn"></span><button type="button" class="btn ghost" id="afdskip">' + (F.dataset.dock ? 'Skip, just ask' : 'Skip, brief me now') + '</button><button type="button" class="btn" id="afdgo">Get my briefing</button></div>';
       document.body.appendChild(DLG);
       var fb = $('#aif'); if (!fb.children.length) fb.innerHTML = '<p class="small mute">Loading the questions…</p>';
       $('.afd-b', DLG).appendChild(fb);
@@ -703,7 +703,7 @@
       + '<div class="awk-bar" aria-hidden="true"><i></i></div>'
       + '<ol class="awk-s" role="status" aria-live="polite">' + STEPS.map(function (s, i) { return '<li' + (i ? '' : ' class="on"') + '>' + esc(s) + '</li>'; }).join('') + '</ol>'
       + '<div class="awk-w" aria-hidden="true"></div>'
-      + '<p class="awk-f">Usually 30 to 60 seconds. Your briefing opens just below when it is ready. <button type="button" class="linkbtn awk-x">Cancel</button></p>';
+      + '<p class="awk-f">' + (F.dataset.dock ? 'Usually 30 to 60 seconds. The answer opens here.' : 'Usually 30 to 60 seconds. Your briefing opens just below when it is ready.') + ' <button type="button" class="linkbtn awk-x">Cancel</button></p>';
     F.parentNode.insertBefore(WK, F); F.hidden = true;
     var t0 = Date.now(), li = $$('.awk-s li', WK), bar = $('.awk-bar i', WK), clk = $('.awk-t', WK), w = $('.awk-w', WK);
     wkT.push(setInterval(function () {

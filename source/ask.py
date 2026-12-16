@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '24'
+V = '25'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -183,7 +183,7 @@ EXAMPLE = answers_build.example_card(
 scope = (f'In the library: {kinds["book"]} passages from four books, {len(data["cases"])} coded cases, {len(data.get("evidence", []))} outside studies'
          + (f' and {len(REPORTS)} full government reports.' if CONF.get('report_library') else '.'))
 
-def ask_form(rows=5, note=True, ctx_attr=''):
+def ask_form(rows=5, note=True, ctx_attr='', btn='Get my briefing', ph='Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?'):
     """The assistant's form. Used by the /ask/ page, by the home page and by the docked panel on every
        other page, so the three cannot drift apart. ctx_attr carries the page it was opened from, and,
        on the home page, data-lazy so that assistant.js only loads the rest on the first interaction."""
@@ -193,10 +193,10 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             f'<div class="aroles" role="group" aria-labelledby="aseatl">{role_btns}</div>\n'
             f'<div class="ajobs" id="ajobs">{job_btns}</div>\n'
             '<label for="aq" class="sr">Your question</label>\n'
-            f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>\n'
+            f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="{esc(ph)}"></textarea>\n'
             '<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>\n'
             '<div class="aif" id="aif"></div></details>\n'
-            '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Get my briefing</button></div>\n'
+            f'<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">{btn}</button></div>\n'
             '<div id="atsw" class="tsw"></div>\n'
             + ({True: f'<p class="small mute mb0">Please leave out confidential details. Questions are kept without names, to see what the library misses (<a href="/privacy/">privacy</a>). Free: up to 6 questions a day each.</p>\n',
                 False: '<p class="small mute mb0">Please leave out confidential details. <a href="/ask/">Your past briefings</a>.</p>\n',
@@ -231,10 +231,16 @@ gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant'
 import shutil
 # The docked assistant panel, fetched by /assets/js/dock.js the first time a visitor opens it on any page.
 # It is the same form as the page above, so there is one assistant, not two.
-panel = ('<div class="ftp-h"><p class="kick mb0">Scale-up assistant</p>'
-         '<button type="button" class="ftp-x" id="ftpx" aria-label="Close the assistant">Close</button></div>'
-         + ask_form(rows=4, note=False, ctx_attr=' data-dock="1"')
-         + '<section id="ares" hidden><div id="aout"></div></section>')
+panel = ('<div class="ftp-h"><div class="ftp-hd"><p class="ftp-k"><span class="ftdot" aria-hidden="true"></span>Ask about this page</p><p class="ftp-t" id="ftpt"></p></div>'
+         '<button type="button" class="ftp-x" id="ftpx" aria-label="Hide the assistant">Close</button></div>'
+         + ask_form(rows=4, note=False, ctx_attr=' data-dock="1"', btn='Ask',
+                    ph='Ask about anything on this page, or how it applies to your own project.')
+         + '<div class="ftp-sug" id="ftpsug"><p class="ftp-sl">Try</p>'
+         + ''.join(f'<button type="button" class="ftq">{q}</button>' for q in (
+             'Sum up this page in five points I can act on',
+             'What on this page matters most for my seat?',
+             'What should I check first on my own project?'))
+         + '</div><section id="ares" hidden><div id="aout"></div></section>')
 open(OUT + '/ask/panel.html', 'w', encoding='utf-8').write(panel)
 shutil.copy(os.path.join(HERE, 'dock.js'), OUT + '/assets/js/dock.js')
 
@@ -383,7 +389,7 @@ _doors = [
     ('/routes/', f'{nroutes} routes in {nfam} families', 'Process routes',
      'For a given chemistry or process, the routes on the table, where each runs commercially, how it fails and what to test first.',
      'Use it when you are choosing how to make something at scale.',
-     [('/routes/water-electrolysis/', 'Water electrolysis'), ('/routes/crystallisation-solids/', 'Crystallisation and solids')]),
+     [('/ask/?role=engineer&q=Should%20my%20process%20run%20batch%20or%20continuous%20at%20full%20scale%3F%20Compare%20the%20routes%20in%20the%20library%20and%20tell%20me%20what%20decides%20it.', 'Batch or continuous?'), ('/ask/?role=engineer&q=Compare%20the%20routes%20for%20my%20process%3A%20which%20are%20proven%20at%20scale%2C%20how%20do%20they%20fail%2C%20and%20what%20should%20I%20test%20first%3F', 'Compare routes for my process')]),
     ('/scope/', f'{ndel} deliverables for {nseat} seats', 'What to deliver at each gate',
      'What an engineer, scientist, investor, board, founder or public funder owes the project at each of the five gates, and what counts as done.',
      'Use it when you need to know what is due before the next decision.',
@@ -396,7 +402,7 @@ _doors = [
 _dh = ''.join(
     f'<article class="door"><p class="door-n">{esc(n)}</p><h2><a href="{h}">{esc(t)}</a></h2>'
     f'<p>{esc(d)}</p><p class="door-u">{esc(u)}</p>'
-    f'<p class="door-l">' + ' '.join(f'<a href="{lh}">{esc(lt)}</a>' for lh, lt in links[:2]) + '</p>'
+    f'<p class="door-l">' + ' '.join(f'<a href="{esc(lh)}">{esc(lt)}</a>' for lh, lt in links[:2]) + '</p>'
     f'<a class="door-go" href="{h}">Open {esc(t[0].lower() + t[1:]) if not t.startswith("Sourced") else "the answers"} &rarr;</a></article>'
     for h, n, t, d, u, links in _doors)
 _ebody = f"""<section class="hero lib-hero ev-hero"><div class="wrap"><p class="kick">The evidence</p>
