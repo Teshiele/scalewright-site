@@ -701,9 +701,9 @@ _ab_seats = ''.join(f'<a class="rcard ab-seat" href="/for/{r}/"><span class="rc-
     ('scientist', 'For scientists', 'Know what has to be true before the pilot.', 'What changes between the flask and the plant, the experiments that take the risk out early, and the cases where a lab result did not hold.', 'Start as a scientist'),
     ('policy', 'For public funders', 'Back projects that get built.', 'Published audit findings on where public money went wrong, cases coded by sector and gate, and the checks that would have caught them.', 'Start as a funder')])
 _ab_trust = ''.join(f'<div class="ab-tr"><span class="rc-k">{k}</span><b>{t}</b><p>{d}</p></div>' for k, t, d in [
-    ('01', 'Every figure names its source', 'Cases, numbers and findings link to the public record they came from. When the record is silent, the field stays empty: nothing is estimated to fill a gap.'),
-    ('02', 'Like compared with like', 'Every case is coded the same way, by stage, gate, failure type and outcome, so a first plant is never benchmarked against a pilot. The codebook is open.'),
-    ('03', 'Written from the plant floor', 'Built by a chemical engineer who has taken new technologies from the lab to commercial scale, and who has sat in the room when the numbers did not hold.')])
+    ('Cited', 'Every figure names its source', 'Cases, numbers and findings link to the public record they came from. When the record is silent, the field stays empty: nothing is estimated to fill a gap.'),
+    ('Comparable', 'Like compared with like', 'Every case is coded the same way, by stage, gate, failure type and outcome, so a first plant is never benchmarked against a pilot. The codebook is open.'),
+    ('Practitioner-built', 'Written from the plant floor', 'Built by a chemical engineer who has taken new technologies from the lab to commercial scale, and who has sat in the room when the numbers did not hold.')])
 page('/about/',f'About First Tonne and {AUTHOR}',
  f'First Tonne helps get new technology to its first plant: ask a question, check the evidence, read the books and run the numbers. Founded by Teshiele Devprasad, a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
 f'''<section class="hero ab-site"><div class="wrap">
