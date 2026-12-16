@@ -1,5 +1,5 @@
 // /calc/: the same calculators the scale-up assistant runs, as plain forms. Nothing is sent anywhere.
-import { TOOLS, runTool } from '/assets/js/calc.js?v=12';
+import { TOOLS, runTool } from '/assets/js/calc.js?v=14';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LAB = (k) => k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpct\b/g, '%').replace(/^./, (c) => c.toUpperCase());
 const VAL = (v) => typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
@@ -16,7 +16,8 @@ const BLURB = { pioneer_cost_growth: 'How far a first-of-a-kind plant estimate m
   agitation_scaleup: 'Impeller speed, tip speed, power and Reynolds number at the big scale under each common scale-up rule.',
   heat_removal: 'Whether the jacket can keep up with the reaction, the largest vessel it can cool and the shortest safe dosing time.',
   kla_scaleup: 'How gas transfer (oxygen, hydrogen) changes from the small vessel to the big one.' };
-root.innerHTML = TOOLS.map((t) => {
+// estimate_score has its own page at /estimate/, because its answer is a scorecard, not a table.
+root.innerHTML = TOOLS.filter((t) => t.name !== 'estimate_score').map((t) => {
   const P = t.input_schema.properties, req0 = new Set(t.input_schema.required);
   const fields = Object.entries(P).map(([k, s]) => {
     const ty = Array.isArray(s.type) ? s.type[0] : s.type, optional = Array.isArray(s.type);

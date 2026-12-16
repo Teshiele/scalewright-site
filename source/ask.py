@@ -18,7 +18,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '12'
+V = '14'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -219,6 +219,7 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Red-team review &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
 <p class="lede w">Give it a deck, a plan, a techno-economic analysis or a grant application. It reads it the way a sceptical diligence lead would: every claim tested against {len(data["cases"])} cases, four books and the full public reports, the numbers rerun with published calculators, and readiness scored against Tesh&rsquo;s Five Gates.</p>
+<p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>
 <form class="aform rform" id="rform" data-api="{esc(api + '/review' if api else '')}" data-sitekey="{esc(site_key)}" data-v="{V}">
 <p class="ail">What is it?</p>
 <div class="aroles" role="group" aria-label="Kind of document">{kind_btns}</div>
@@ -274,6 +275,7 @@ cbody = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Calculators &middot; Free &middot; Runs in your browser</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Check the <em>numbers</em></h1>
 <p class="lede w">The calculators the scale-up assistant uses, open for anyone to run: published equations for first-of-a-kind plants, the cost of later plants, unit economics, vessel scale-up and reaction heat. Nothing you type leaves your browser.</p>
+<p class="lede w">Testing a whole estimate rather than one number? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides first.</p>
 </div></section>
 <section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>Where the formulas come from</h2>
@@ -288,6 +290,27 @@ if os.path.exists(sm_path):
     sm = open(sm_path).read()
     if f'<loc>{SITE}/calc/</loc>' not in sm:
         sm = sm.replace('</urlset>', f'<url><loc>{SITE}/calc/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+
+# ---------------- the /estimate/ page: score an estimate against the published guides ----------------
+open(OUT + '/assets/js/estimate.js', 'w').write(open(os.path.join(HERE, 'estimate.js')).read().replace('__V__', V))
+ebody = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Free &middot; Runs in your browser &middot; Nothing is sent anywhere</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Score your <em>estimate</em></h1>
+<p class="lede w">Thirteen questions, taken from the US Government Accountability Office&rsquo;s guides to reliable cost estimates and schedules, plus the contingency ranges the US Department of Energy&rsquo;s laboratory publishes for processes at each stage of proof. It scores what you answer, names what is missing, and says what each gap costs you.</p>
+</div></section>
+<section class="tight"><div class="wrap" id="escore"><noscript><p>This needs JavaScript. The questions and the method are listed below.</p></noscript></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>What this is, and what it is not</h2>
+<p>It scores the <em>process</em> behind an estimate, not the numbers in it. An estimate can pass every question here and still be wrong, because someone priced a compressor badly. What it catches is the thing that goes wrong far more often on a first-of-a-kind plant: a screening estimate presented as a budget, with no contingency basis, no independent review and no money for the ramp.</p>
+<p>The four characteristics of a reliable estimate come from the <a href="https://www.gao.gov/products/gao-20-195g" rel="noopener">GAO Cost Estimating and Assessment Guide</a>, and four of the ten schedule practices from its <a href="https://www.gao.gov/products/GAO-16-89G" rel="noopener">Schedule Assessment Guide</a>. The contingency ranges are from the <a href="https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf" rel="noopener">NETL cost estimation methodology</a>, which puts process contingency at 40 per cent or more of the associated process capital for a new concept with limited data, falling to 0 to 10 per cent once the process is used commercially, with project contingency of 15 to 30 per cent on top.</p>
+<p>When you are ready to test the numbers themselves, the <a href="/calc/">calculators</a> run the RAND pioneer plant equations on your own figures, and the <a href="/scope/">scope of work</a> says what else belongs in the pack at this gate.</p></div></section>'''
+gen.page('/estimate/', 'Score your cost estimate against the GAO guides',
+         'Free scorecard for a first-of-a-kind plant cost estimate and schedule: the GAO four characteristics, four schedule practices and the published NETL contingency ranges. Runs in your browser.',
+         ebody, cur='/estimate/', head=CHEAD,
+         tail=(f'\n<script>window.FTASK={"true" if api else "false"};</script>' + f'\n<script type="module" src="/assets/js/estimate.js?v={V}"></script>'))
+if os.path.exists(sm_path):
+    sm = open(sm_path).read()
+    if f'<loc>{SITE}/estimate/</loc>' not in sm:
+        sm = sm.replace('</urlset>', f'<url><loc>{SITE}/estimate/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
 
 # ---------------- the /routes/ pages: the process route library ----------------
 RHEAD = CHEAD

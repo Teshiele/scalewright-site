@@ -190,3 +190,9 @@ a.cite:hover{background:var(--o);color:#07090D}
 
 .ablk table{max-width:100%}
 .ablk .ascroll,.ascale .ascroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* /estimate/: the scorecard */
+.efs{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.efs legend{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--o);padding:0 8px}
+.escard .ebig{font:600 34px/1 Grotesk,sans-serif;margin:6px 0 14px;color:var(--paper)}
+.escard .acw{margin:0 0 14px}
