@@ -287,8 +287,7 @@ def build(g, L):
 <div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
-<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">Or start from your seat</p><h2 class="big mb0">Six seats.<br><em>Six ways in.</em></h2></div>
-<p class="lede w">If you would rather read than ask, each seat has a page of its own: the questions people in it ask, the chapters that answer them, and the cases closest to their work.</p></div>
+<section class="tight"><div class="wrap"><p class="kick">Or start from your seat</p><h2 class="sec-h">Six seats, <em>six ways in.</em></h2>
 <ul class="h5s cseats">{seats}</ul>
 <p class="small mute ev-foot">Free, with no consulting behind it: the problems here are common and expensive, and more people should see them coming. <a href="/evidence/">The evidence</a> &middot; <a href="/library/">the four books</a> &middot; <a href="/tools/">the tools</a>.</p></div></section>
 '''
@@ -379,7 +378,7 @@ def build(g, L):
     # ---------------- About this reference ----------------
     src_line = f'{S["n"]} public cases in {S["sect"]} sectors, coded from {S["src"]} cited sources' if HAS else 'public cases'
     ref = f'''<section class="lib-hero rl-hero"><div class="wrap"><p class="kick">About this reference</p><h1>How this<br><em>reference</em> works{ast()}</h1>
-<p class="lede rl-lede">First Tonne is an open reference on scaling deep tech: taking new technology from the first lab result to a plant that pays, and then to the second one. This page sets out what it covers, how it&rsquo;s built, where its facts come from and the standards it holds itself to.</p>
+<p class="lede rl-lede">What First Tonne covers, how it is built, where its facts come from and the standards it keeps.</p>
 <nav class="rl-jump small"><a href="#scope">Scope</a><a href="#method">Method</a><a href="#sources">Sources</a><a href="#standards">Standards</a><a href="#who">Who</a><a href="#cite">How to cite</a></nav></div></section>
 <section class="tight prose-sec" id="scope"><div class="wrap g2" style="align-items:start"><div><p class="kick">Scope</p><h2>What it covers</h2></div><div class="prose">
 <p>Deep tech here means technology that has to be manufactured at scale before it can earn money: new materials, chemicals and fuels, batteries, biomanufacturing, semiconductors, clean energy, carbon capture, food technology and hardware. The reference covers the stretch from a working lab result (roughly technology readiness level 4) to the second commercial plant (level 9 and beyond).</p>

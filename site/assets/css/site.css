@@ -1210,3 +1210,158 @@ section{padding:80px 0}section.tight{padding:56px 0}
 @media (max-width:1000px){.prl{grid-template-columns:minmax(0,1fr)}}
 .prl .prose{min-width:0;overflow-wrap:anywhere}
 .prl .prose table{display:block;overflow-x:auto}
+/* ---- One card style (from the /tools/ browser-tool cards) and one-line page headings, Dec 2026 ---- */
+.door,.card.tool,.rcard{padding:26px 28px;border:1px solid #1E2733;border-radius:16px;background:linear-gradient(180deg,#0D131B,#0A0E14)}
+.door h2,.card.tool h3,.rcard b{font-family:Geist,system-ui,sans-serif!important;font-size:23px!important;line-height:1.25!important;font-weight:600!important;letter-spacing:-.01em!important;margin:0 0 4px!important;color:var(--paper)}
+.door-n,.card.tool .rc-n{font-family:Plex,monospace!important;font-size:12px!important;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin:0 0 12px;display:block}
+.door p,.card.tool p.mute,.rc-t{font-size:16px!important;line-height:1.55!important;color:var(--soft)}
+.door .door-u{color:var(--paper)}
+.card.tool .ctas{gap:10px;flex-wrap:wrap}
+.card.tool .btn{width:auto!important;min-width:0!important;height:auto!important;padding:11px 18px!important;font-size:14px!important;border-radius:999px}
+.card.tool .small{font-size:13.5px}
+/* headings: title on one line, description on one line, on desktop */
+.lib-hero h1,.pth-h h1,.display{font-size:clamp(34px,3.7vw,54px)!important;line-height:1.08!important}
+.lib-hero .lede,.pth-h .lede{font-size:19px!important;line-height:1.5!important;max-width:none!important}
+.big,.sec-h{font-size:clamp(28px,2.9vw,42px)!important;line-height:1.12!important;margin:0 0 28px}
+.sec-h{font-weight:600;letter-spacing:-.01em}
+/* the console's typing area: a slightly lighter well so it reads as the place to type */
+.ccon .aform textarea{background:#101823!important;border:1px solid #22303F!important;border-radius:12px!important;padding:16px 18px!important;transition:border-color .2s,box-shadow .2s,background .2s}
+.ccon .aform textarea:hover{border-color:#2C3D50!important}
+.ccon .aform textarea:focus{background:#121B27!important;border-color:rgba(46,233,255,.55)!important;box-shadow:0 0 0 4px rgba(46,233,255,.10)!important}
+.ccon .aform textarea::placeholder{color:#6F7B89}
+.door h2 a,.door h2 *,.card.tool h3 *{font-family:Geist,system-ui,sans-serif!important;color:var(--paper)}
+.door .door-n{color:var(--o)!important;font-size:12px!important;line-height:1!important}
+.lib-hero .cs-h1{max-width:none!important;font-size:clamp(34px,3.7vw,54px)!important;line-height:1.08!important}
+/* ---- the menu as a glass pill with a sliding glow (desktop only) ---- */
+@media (min-width:901px){
+.nav{position:relative;gap:2px;padding:5px;border:1px solid #1C2532;border-radius:999px;background:rgba(12,17,24,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.nav a{position:relative;z-index:1;padding:10px 18px;border-radius:999px;font-weight:500;letter-spacing:.005em;color:#A9B3C1;transition:color .3s ease}
+.nav a[aria-current]{box-shadow:none!important;color:#EEF2F7}
+.nav a:hover{color:#EEF2F7}
+.nav-pill{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:999px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(46,233,255,.16),rgba(46,233,255,.07));border:1px solid rgba(46,233,255,.38);
+  box-shadow:0 0 22px rgba(46,233,255,.18),inset 0 0 12px rgba(46,233,255,.08);
+  transition:transform .45s cubic-bezier(.3,1.35,.45,1),width .45s cubic-bezier(.3,1.35,.45,1),opacity .3s ease}
+.nav-pill.on{opacity:1}
+.nav-pill.hov{background:linear-gradient(180deg,rgba(46,233,255,.10),rgba(46,233,255,.04));border-color:rgba(46,233,255,.22);box-shadow:0 0 16px rgba(46,233,255,.10)}
+.nav a.nav-ask:before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 1px 0;border-radius:50%;background:var(--o);box-shadow:0 0 10px var(--o);vertical-align:middle;animation:navdot 2.4s ease-in-out infinite}
+.nav a{transform:translateY(0);transition:color .3s ease,transform .25s ease}
+.nav a:active{transform:translateY(1px) scale(.98)}
+}
+@keyframes navdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+@media (prefers-reduced-motion:reduce){.nav-pill{transition:opacity .2s}.nav a.nav-ask:before{animation:none}}
+@media (max-width:760px){.ftdock .ftd-l{display:none}}
+
+/* ---- The briefing flow: nothing on the page moves ----
+   Facts open in a dialog over the page instead of growing the form, and while the engine works the form gives
+   way to a working panel in the same spot and at the same height. */
+.aintake summary{list-style:none;display:flex;align-items:center;gap:8px}
+.aintake summary::-webkit-details-marker{display:none}
+.aintake summary::before{content:"+";font:500 17px/1 Plex,monospace!important;color:var(--o);width:14px}
+.aintake summary:hover b{color:var(--o)}
+dialog.afd{width:min(780px,calc(100vw - 32px));max-height:min(88vh,860px);padding:0;border:1px solid #22303F;border-radius:18px;background:#0B1017;color:var(--paper);box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 40px rgba(46,233,255,.06);flex-direction:column;overflow:hidden}
+dialog.afd[open]{display:flex;animation:afdIn .28s cubic-bezier(.2,.9,.3,1.1)}
+dialog.afd::backdrop{background:rgba(3,5,8,.7);backdrop-filter:blur(5px)}
+@keyframes afdIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.afd-h{position:relative;padding:24px 64px 16px 28px;border-bottom:1px solid #1C2532}
+.afd-k{margin:0 0 6px;font:500 11px/1.3 Plex,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.afd-h h2{margin:0 0 6px;font-size:26px;line-height:1.15}
+.afd-l{margin:0;font-size:15px;line-height:1.5;color:var(--soft)}
+.afd-x{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid #2A3442;background:none;color:var(--paper);font-size:22px;line-height:1;cursor:pointer}
+.afd-x:hover{border-color:var(--o);color:var(--o)}
+.afd-b{padding:20px 28px 22px;overflow:auto;flex:1 1 auto}
+.afd-b .aif{grid-template-columns:1fr 1fr;gap:22px 32px;align-items:start}
+.afd-b .aig select,.afd-b .aig input{max-width:none}
+.afd-f{display:flex;gap:12px;align-items:center;padding:14px 28px;border-top:1px solid #1C2532;background:#090D13}
+.afd-f #afdn{margin-right:auto;font-size:14px;color:var(--mute)}
+.afd-f .btn{min-width:0!important;min-height:46px}
+@media (max-width:700px){
+  dialog.afd{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:18px 18px 0 0;border-bottom:0}
+  .afd-b .aif{grid-template-columns:1fr}.afd-h{padding:20px 56px 14px 18px}.afd-b{padding:16px 18px}
+  .afd-f{flex-wrap:wrap;padding:12px 18px}.afd-f #afdn{flex-basis:100%}.afd-f .btn{flex:1 1 0}
+}
+.aform[hidden]{display:none!important}
+.awk{display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-width:0;padding:18px 22px;box-sizing:border-box}
+.ask-main .awk,.ftpanel .awk{margin-top:22px;padding:22px;background:var(--ink2);border:1px solid #1F2733;border-radius:14px}
+.awk-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.awk-k{margin:0;display:flex;align-items:center;gap:10px;font:500 12px/1 Plex,monospace!important;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.awk-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 12px var(--o);animation:navdot 1.6s ease-in-out infinite}
+.awk-t{font:500 13px/1 Plex,monospace!important;color:var(--mute);font-variant-numeric:tabular-nums}
+.awk-q{margin:0;padding:0 16px;border-top:12px solid #0E141C;border-bottom:12px solid #0E141C;border-left:3px solid var(--o);background:#0E141C;border-radius:0 10px 10px 0;font-size:17px;line-height:1.5;color:var(--paper);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.awk-m{margin:-4px 0 0;font-size:13.5px;color:var(--mute)}
+.awk-bar{height:3px;background:#1A2230;border-radius:3px;overflow:hidden}
+.awk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0A8FA3,var(--o));box-shadow:0 0 10px var(--o);transition:width .3s linear}
+.awk-s{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.awk-s li{position:relative;padding-left:28px;font-size:15px;line-height:1.35;color:#4D5868;transition:color .3s}
+.awk-s li::before{content:"";position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;border:1.5px solid #2A3442;box-sizing:border-box}
+.awk-s li.on{color:var(--paper)}
+.awk-s li.on::before{border-top-color:var(--o);animation:awkSp .9s linear infinite}
+.awk-s li.done{color:var(--soft)}
+.awk-s li.done::before{border-color:var(--o);background:var(--o);box-shadow:0 0 8px var(--glow)}
+.awk-s li.done::after{content:"";position:absolute;left:4.5px;top:4px;width:4px;height:7px;border:solid #05070A;border-width:0 2px 2px 0;transform:rotate(45deg)}
+@keyframes awkSp{to{transform:rotate(360deg)}}
+.awk-w{margin-top:auto;padding:14px 18px;border:1px solid #1F2733;border-radius:12px;background:#0A0E14;min-height:92px;transition:opacity .25s}
+.awk-w.fade{opacity:0}
+.awk-wk{margin:0 0 6px;font:500 11px/1.3 Plex,monospace!important;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.awk-wf{margin:0;font-size:15px;line-height:1.5;color:var(--paper)}
+.awk-ws{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+.awk-f{margin:0;font-size:13.5px;color:var(--mute)}
+.awk-f .linkbtn{padding:0;margin:0 0 0 4px;display:inline;font-size:13.5px}
+.aerr{margin:6px 0 4px;padding:12px 16px;border:1px solid #5A2A2A;background:#1A0F10;border-radius:10px;font-size:15px}
+#ares{scroll-margin-top:90px}
+@media (prefers-reduced-motion:reduce){dialog.afd[open]{animation:none}.awk-dot,.awk-s li.on::before{animation:none}.awk-bar i{transition:none}}
+@media (max-width:700px){.awk{padding:14px}.awk-q{font-size:15.5px}.awk-s li{font-size:14px}}
+.afd-f .btn[hidden]{display:none!important}
+
+/* ---- One card and heading system on every sub-page ----
+   Card titles are Geist like the three checks; page and section titles stay serif. */
+.cc h3,.lb h3,.lb h3 a,.sr-bar h3,.agrp h2,.rcard b{font-family:Geist,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important}
+.cc h3{font-size:19px!important;line-height:1.3!important;margin:12px 0 6px}
+.cc-m{font-family:Plex,monospace!important;font-size:11.5px!important;letter-spacing:.04em;color:var(--mute)}
+.cc-l{font-size:15px!important;line-height:1.5!important;color:var(--soft)}
+.rc-k,.lb-sp{display:block;font-family:Plex,monospace!important;font-size:12px!important;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin:0 0 4px}
+/* Books: the caption under each cover reads like a card */
+.lb{gap:8px}
+.lb h3{font-size:23px!important;line-height:1.25!important;margin:6px 0 2px!important}
+.lb h3 .sr-ast{font-family:Geist,system-ui,sans-serif!important;font-weight:600}
+.lb p{font-size:16px!important;line-height:1.55!important;color:var(--soft)}
+.lb .lb-st{margin-top:6px;font-family:Geist,system-ui,sans-serif!important;font-size:15px!important;font-weight:600;letter-spacing:0!important;text-transform:none!important;color:var(--o)}
+/* the stage map cards on /library/ */
+.sr-bar{border-radius:16px!important;background:linear-gradient(180deg,#0D131B,#0A0E14)!important;padding:24px 28px!important}
+.sr-bar h3{font-size:23px!important;line-height:1.25!important;margin:4px 0 2px!important}
+.sr-sub{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}
+.sr-subt{font-size:14px!important;color:var(--mute)!important;font-style:normal!important}
+.sr-line{font-size:16px!important;line-height:1.55!important;color:var(--soft)!important}
+.sr-go{border-radius:999px!important;padding:8px 16px!important;font-family:Geist,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+/* Every dimension, at every stage */
+.sr-dims h3{font-family:SS4,Georgia,serif!important;font-size:clamp(28px,2.9vw,42px)!important;margin:0 0 24px!important}
+.sr-dims table{font-size:16px}
+.sr-dims thead th{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.12em;color:var(--o)!important;padding-bottom:14px}
+.sr-dims thead th span{display:block;margin-top:6px;font-family:Geist,system-ui,sans-serif!important;font-size:19px!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--paper)!important;line-height:1.25}
+.sr-dims td{color:var(--soft);line-height:1.55;padding:18px 16px!important}
+.sr-dims tbody th{font-family:Geist,system-ui,sans-serif!important;font-size:17px;font-weight:600;color:var(--paper);padding:18px 16px!important}
+.sr-dims tbody tr{transition:background .2s}.sr-dims tbody tr:hover{background:#0C1219}
+/* Answers: one card per topic */
+.agrid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.agrp{gap:10px}
+.agrp h2{font-size:23px!important;line-height:1.25!important;margin:0 0 4px!important;color:var(--paper)}
+.agrp ul{list-style:none;margin:0;padding:0}
+.agrp li{border-top:1px solid #1C2532;padding:10px 0}
+.agrp li a{color:var(--paper);text-decoration:none;font-size:15.5px;line-height:1.45;border:0}
+.agrp li a:hover{color:var(--o)}
+.agrp:hover{transform:none}
+@media (max-width:1000px){.agrid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.agrid2{grid-template-columns:1fr}}
+/* What the library shows so far: a stage per row, laid out like the gates */
+.bstage li{grid-template-columns:96px minmax(0,.8fr) minmax(0,1.6fr);align-items:start}
+.bstage .l{font-variant-numeric:tabular-nums}
+.bstage h3{font-family:SS4,Georgia,serif;font-size:26px;line-height:1.2;margin-top:6px}
+.bstage h3 a{color:var(--paper);text-decoration:none}.bstage h3 a:hover{color:var(--o)}
+.bstage h3 small{display:block;margin-top:8px;font-family:Plex,monospace!important;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bs-d{display:grid;gap:12px;padding-top:8px}
+.bs-d .ob-bar{height:12px;border-radius:6px}
+.bs-d .ob-key{margin-top:10px;font-size:13.5px}
+.bs-x{margin:0;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.bs-br{margin:0;font-size:15.5px;line-height:1.5;color:var(--paper)}
+.bs-br span{display:block;margin-bottom:2px;font-family:Plex,monospace!important;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--o)}
+@media (max-width:760px){.bstage li{grid-template-columns:60px 1fr}.bstage .bs-d{grid-column:1/-1}}

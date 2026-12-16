@@ -187,7 +187,8 @@ def bench(cs):
     return {'n': len(cs), 'outcomes': dict(oc_), 'nameplate': dict(npl), 'nameplate_n': sum(npl.values()),
             'cost_growth_median': median(cg), 'cost_growth_n': len(cg), 'delay_median': median(dl), 'delay_n': len(dl),
             'top_fails': [k for k, _ in fl.most_common(3)]}
-def pc(a, b): return f'{round(100 * a / b)}%' if b else '–'
+# Fewer than 10 is never shown as a rate: a count reads honestly, a percentage of 8 does not.
+def pc(a, b): return '–' if not b else (f'{a} of {b}' if b < 10 else f'{round(100 * a / b)}%')
 def bench_sentences(b, what):
     o = b['outcomes']; n = b['n']; out = []
     ok = o.get('scaled', 0) + o.get('setbacks', 0)
@@ -201,6 +202,19 @@ def bench_sentences(b, what):
     if b['top_fails']:
         out.append('Most common breaks: ' + ', '.join(FAILS[k].lower() for k in b['top_fails']) + '.')
     return out
+
+OB_LAB = [('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'), ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')]
+def stage_row(k):
+    """One stage of the library, laid out like a gate: the count, the stage, how its cases ended, and what broke."""
+    b = BENCH_STAGE[k]; o = b['outcomes']
+    segs = ''.join(f'<i class="ob-{c}" style="flex:{o[c]}" title="{t}: {o[c]}"></i>' for c, t in OB_LAB if o.get(c))
+    key = ''.join(f'<span><i class="ob-{c}"></i>{t} <b>{o[c]}</b></span>' for c, t in OB_LAB if o.get(c))
+    rest = bench_sentences(b, 'cases')[1:]
+    brk = rest.pop() if rest and rest[-1].startswith('Most common breaks') else ''
+    brk_html = (f'<p class="bs-br"><span>Most common breaks</span>{esc(brk.split(": ", 1)[1].rstrip("."))}</p>' if brk else '')
+    return (f'<li><span class="l">{b["n"]}</span><h3><a href="/cases/?stage={k}">{esc(STAGES[k])}</a><small>cases at this stage</small></h3>'
+            f'<div class="bs-d"><div class="ob"><div class="ob-bar">{segs}</div><div class="ob-key">{key}</div></div>'
+            + (f'<p class="bs-x">{esc(" ".join(rest))}</p>' if rest else '') + brk_html + '</div></li>')
 BENCH_STAGE = {k: bench([c for c in CASES if c['stage'] == k]) for k in STAGES}
 EVID = json.load(open(os.path.join(HERE, 'evidence.json'), encoding='utf-8'))
 def evidence_for(stage, sector, fails=()):
@@ -319,7 +333,7 @@ ordered = sorted(CASES, key=lambda c: (list(SECTORS).index(c['sector']), c['titl
 body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">The deep tech case library &middot; Free &middot; Sourced</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Scale-up <em>cases.</em></h1>
-<p class="lede w">{len(CASES)} public stories of deep tech going from the lab to the plant, and what decided them. Each one is tied to the gate where it was won or lost, with the lessons, the questions to ask of your own project, and every source linked and dated.</p>
+<p class="lede w">{len(CASES)} public scale-ups, each tied to the gate where it was won or lost, every source dated.</p>
 <div class="stats lib-stats"><div><b>{len(CASES)}</b><span>cases</span></div><div><b>{nsec}</b><span>sectors</span></div><div><b>{NSRC}</b><span>sources</span></div><div><b>${MONEY_BN}bn</b><span>of plant cost and capital, where published</span></div></div>
 <div class="ctas"><a class="btn" href="/cases/match/">Match my project</a><a class="btn ghost" href="/cases/method/">How cases are coded</a></div>
 </div></section>
@@ -329,7 +343,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="empty" id="empty" hidden>No cases match those filters yet. <button type="button" class="linkbtn" data-clear>Clear filters</button></p>
 </div></div></section>
 <section class="tight"><div class="wrap"><p class="kick">By the numbers</p><h2>What the library shows so far</h2>
-<div class="bnum">{"".join(f'<div class="card"><h3>{esc(STAGES[k])}</h3><p class="small mb0">{esc(" ".join(bench_sentences(BENCH_STAGE[k], "cases at this stage")[:3]))}</p></div>' for k in STAGES if BENCH_STAGE[k]["n"] >= 3)}</div>
+<ol class="gates bstage">{"".join(stage_row(k) for k in STAGES if BENCH_STAGE[k]["n"] >= 3)}</ol>
 <p class="small mute">Benchmarks are computed from the coded fields of every case and change as the library grows. The cases are chosen to teach, so they are not a random sample of all projects. <a href="/cases/method/#codebook">How cases are coded</a>.</p></div></section>
 <section class="tight"><div class="wrap g2 browse"><div><p class="kick">Browse by sector</p><ul class="blist">{by_sector}</ul></div>
 <div><p class="kick">Browse by gate</p><ul class="blist">{by_gate}</ul><p class="small mute">The gates are the five decisions in <a href="/five-gates/">Tesh&rsquo;s Five Gates</a>, from lab to second plant.</p></div></div></section>'''
@@ -421,7 +435,7 @@ ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?rend
 body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Case matcher &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(48px,7.5vw,96px)">Who has been <em>here</em> before?</h1>
-<p class="lede w">Describe your technology and where it is now, in a sentence or two. The matcher finds the closest cases in the library, the gates most at risk and the chapters and tools to read first.</p>
+<p class="lede w">Describe your technology in a sentence or two and see the closest cases and the gates most at risk.</p>
 <form class="mform" id="mform" data-api="{esc(api)}" data-sitekey="{esc(site_key)}">
 <label for="mq" class="sr">Describe your project</label>
 <textarea id="mq" maxlength="1500" rows="5" placeholder="Example: We make a solid-state electrolyte. It works in coin cells and we are about to build a pilot line for 10 Ah pouch cells. A carmaker is interested but wants samples within a year."></textarea>
@@ -467,7 +481,7 @@ VERSION = max(c['checked'] for c in CASES)
 cite = f'Devprasad, T. ({VERSION[:4]}). Deep tech scale-up case library, version {VERSION}. {SITE}/cases/. Licensed CC BY 4.0.'
 body = f'''<section class="hero lib-hero"><div class="wrap"><p class="kick">The case library &middot; Method and codebook</p>
 <h1 class="cs-h1">How cases are chosen, coded and checked</h1>
-<p class="lede w">Every case is a public story told from public sources, coded the same way so cases can be compared and counted. The method is open: use it, cite it, or code your own cases with it.</p>
+<p class="lede w">Public stories from public sources, coded the same way so they can be compared. The method is open.</p>
 <p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
 <section class="alt tight"><div class="wrap prose">
 <h2>What makes a case</h2>

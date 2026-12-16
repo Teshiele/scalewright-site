@@ -592,6 +592,7 @@
   }
   function buildIntake(d) {
     if (!IN) return;
+    var FB = $('#aif');
     var L = d.labels;
     $('#aif').innerHTML =
       '<label class="aig"><span class="ail">Sector</span><select id="aisec"><option value="">Choose</option>' + Object.keys(L.sector).map(function (k) { return '<option value="' + k + '">' + esc(L.sector[k]) + '</option>'; }).join('') + '</select></label>' +
@@ -609,10 +610,11 @@
       if (sec) o.sector = sec; if (cap > 0) o.capex_usd_m = cap;
       state.facts = Object.keys(o).length ? o : null;
       $('#aicount').textContent = state.facts ? Object.keys(o).length + ' added' : 'optional, 20 seconds';
+      if (DLG) dlgSync();
     };
-    $$('.aic', IN).forEach(function (b) { b.addEventListener('click', function () {
+    $$('.aic', FB).forEach(function (b) { b.addEventListener('click', function () {
       var k = b.dataset.k, on = b.getAttribute('aria-pressed') !== 'true';
-      $$('.aic[data-k="' + k + '"]', IN).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+      $$('.aic[data-k="' + k + '"]', FB).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       if (on) b.setAttribute('aria-pressed', 'true');
       if (on && b.dataset.v !== '') f[k] = /^\d+$/.test(b.dataset.v) ? +b.dataset.v : b.dataset.v; else delete f[k];
       sync(); }); });
@@ -620,13 +622,43 @@
     // Arriving from a project file: its facts fill the intake.
     var pf = null; try { pf = JSON.parse(sessionStorage.getItem('ft-pfacts') || 'null'); } catch (e) {} sessionStorage.removeItem('ft-pfacts');
     if (pf) {
-      var near = function (k, v) { var best = null; $$('.aic[data-k="' + k + '"]', IN).forEach(function (b) { if (b.dataset.v === '') return; if (!best || Math.abs(+b.dataset.v - v) < Math.abs(+best.dataset.v - v)) best = b; }); return best; };
+      var near = function (k, v) { var best = null; $$('.aic[data-k="' + k + '"]', FB).forEach(function (b) { if (b.dataset.v === '') return; if (!best || Math.abs(+b.dataset.v - v) < Math.abs(+best.dataset.v - v)) best = b; }); return best; };
       if (pf.sector) $('#aisec').value = pf.sector; if (pf.capex_usd_m) $('#aicap').value = pf.capex_usd_m;
-      ['stage', 'form'].forEach(function (k) { var b = pf[k] && $('.aic[data-k="' + k + '"][data-v="' + pf[k] + '"]', IN); if (b) b.click(); });
+      ['stage', 'form'].forEach(function (k) { var b = pf[k] && $('.aic[data-k="' + k + '"][data-v="' + pf[k] + '"]', FB); if (b) b.click(); });
       ['unproven_steps', 'balances_pct'].forEach(function (k) { var b = pf[k] != null && near(k, pf[k]); if (b) b.click(); });
-      sync(); IN.open = true;
+      sync();
     }
   }
+
+  /* The facts open in a dialog over the page, not inside the form. Opening them in place pushed the button
+     and everything under it down the screen at the moment the reader expected the briefing to start. */
+  var DLG = null, dlgMode = '';
+  function dlgSync() {
+    var n = state.facts ? Object.keys(state.facts).length : 0;
+    $('#afdn').textContent = n ? n + ' fact' + (n > 1 ? 's' : '') + ' added' : 'Nothing added yet';
+    $('#afdskip').hidden = dlgMode !== 'nudge' || n > 0;
+    $('#afdgo').textContent = dlgMode === 'nudge' ? 'Get my briefing' : 'Done';
+  }
+  function factsDialog(mode) {
+    warm(); dlgMode = mode;
+    if (!DLG) {
+      DLG = document.createElement('dialog'); DLG.className = 'afd'; DLG.setAttribute('aria-labelledby', 'afdh');
+      DLG.innerHTML = '<div class="afd-h"><p class="afd-k">Optional &middot; about 20 seconds</p><h2 id="afdh">Run the numbers on <em>your</em> project</h2>'
+        + '<p class="afd-l">Tap what you know and skip the rest. The briefing then runs its calculators on your figures, not on typical ones.</p>'
+        + '<button type="button" class="afd-x" aria-label="Close">&times;</button></div><div class="afd-b"></div>'
+        + '<div class="afd-f"><span id="afdn"></span><button type="button" class="btn ghost" id="afdskip">Skip, brief me now</button><button type="button" class="btn" id="afdgo">Get my briefing</button></div>';
+      document.body.appendChild(DLG);
+      var fb = $('#aif'); if (!fb.children.length) fb.innerHTML = '<p class="small mute">Loading the questions…</p>';
+      $('.afd-b', DLG).appendChild(fb);
+      $('.afd-x', DLG).addEventListener('click', function () { DLG.close(); });
+      DLG.addEventListener('click', function (e) { if (e.target === DLG) DLG.close(); });
+      $('#afdskip').addEventListener('click', function () { DLG.close(); go(); });
+      $('#afdgo').addEventListener('click', function () { DLG.close(); if (dlgMode === 'nudge') go(); });
+    }
+    dlgSync();
+    if (DLG.showModal) DLG.showModal(); else DLG.setAttribute('open', '');
+  }
+  if (IN) $('summary', IN).addEventListener('click', function (e) { e.preventDefault(); factsDialog('edit'); });
   /* The library file is 297KB. Loading it on page load spends that on every visitor who never asks anything,
      so it waits for the first sign of intent: a keystroke, a seat, or opening the facts panel. */
   var libStarted = false;
@@ -636,7 +668,6 @@
   }
   ['focus', 'input'].forEach(function (ev) { ta.addEventListener(ev, warm, { once: true }); });
   $$('.arole').forEach(function (b) { b.addEventListener('click', warm, { once: true }); });
-  if (IN) IN.addEventListener('toggle', warm, { once: true });
   if (pre || p.get('role') || p.get('case') || p.get('page') || state.context) warm();
 
   var SM = location.pathname.match(/^\/b\/([\w-]{6,20})\/?$/);
@@ -656,36 +687,86 @@
     }).catch(function (e) { out.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message) + ' <a href="/ask/">Ask your own question</a>.</p></div>'; });
   }
 
-  var STEPS = ['Searching the four books, the case library and the outside studies…', 'Searching the full text of the government reports…', 'Running the calculators on your numbers…', 'Weighing the evidence and writing your briefing…', 'Checking every source and number…'];
+  var STEPS = ['Searching the four books, the case library and the outside studies', 'Reading the full text of the government reports', 'Running the calculators on your numbers', 'Weighing the evidence and writing the verdict', 'Checking every source and number'];
+  /* While the engine works, the form gives way to a working panel in the same place and at the same height,
+     so nothing on the page moves. It shows the question being answered, honest progress, and one sourced
+     finding at a time from the outside evidence, so the wait is worth something on its own. */
+  var WK = null, wkT = [];
+  function firstSentence(t) { var m = String(t).match(/^.{40,260}?[.!?](?=\s+[A-Z(]|$)/); return m ? m[0] : String(t).slice(0, 220) + '…'; }
+  function startWork(q) {
+    stopWork();
+    var seatB = state.role && $('.arole[data-role="' + state.role + '"]', F), nf = state.facts ? Object.keys(state.facts).length : 0;
+    var meta = [seatB ? 'Asking as ' + esc(seatB.textContent.trim()) : '', nf ? nf + ' project fact' + (nf > 1 ? 's' : '') : '', state.context ? 'Reading the page you came from first' : ''].filter(Boolean).join(' &middot; ');
+    WK = document.createElement('div'); WK.className = 'awk'; WK.style.minHeight = F.offsetHeight + 'px';
+    WK.innerHTML = '<div class="awk-top"><p class="awk-k"><span class="awk-dot"></span>Preparing your briefing</p><span class="awk-t" aria-hidden="true">0:00</span></div>'
+      + '<blockquote class="awk-q">' + esc(q) + '</blockquote>' + (meta ? '<p class="awk-m">' + meta + '</p>' : '')
+      + '<div class="awk-bar" aria-hidden="true"><i></i></div>'
+      + '<ol class="awk-s" role="status" aria-live="polite">' + STEPS.map(function (s, i) { return '<li' + (i ? '' : ' class="on"') + '>' + esc(s) + '</li>'; }).join('') + '</ol>'
+      + '<div class="awk-w" aria-hidden="true"></div>'
+      + '<p class="awk-f">Usually 30 to 60 seconds. Your briefing opens just below when it is ready. <button type="button" class="linkbtn awk-x">Cancel</button></p>';
+    F.parentNode.insertBefore(WK, F); F.hidden = true;
+    var t0 = Date.now(), li = $$('.awk-s li', WK), bar = $('.awk-bar i', WK), clk = $('.awk-t', WK), w = $('.awk-w', WK);
+    wkT.push(setInterval(function () {
+      var s = (Date.now() - t0) / 1000, k = Math.min(Math.floor(s / 8), STEPS.length - 1);
+      clk.textContent = Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2);
+      bar.style.width = (95 * (1 - Math.exp(-s / 28))).toFixed(1) + '%';
+      li.forEach(function (x, i) { x.className = i < k ? 'done' : i === k ? 'on' : ''; });
+    }, 250));
+    $('.awk-x', WK).addEventListener('click', function () { if (state.ctl) { state.cancelled = true; state.ctl.abort(); } });
+    lib().then(function (d) {
+      if (!WK || !w.isConnected) return;
+      var st = state.facts && state.facts.stage, ev = (d.evidence || []).filter(function (e) { return e.finding && (!st || !e.stages || e.stages.indexOf(st) >= 0); });
+      if (ev.length < 3) ev = (d.evidence || []).filter(function (e) { return e.finding; });
+      var i = Math.floor(Math.random() * ev.length);
+      var paint = function () {
+        var e = ev[i++ % ev.length]; w.classList.add('fade');
+        setTimeout(function () { w.innerHTML = '<p class="awk-wk">While you wait &middot; from the evidence</p><p class="awk-wf">' + esc(firstSentence(e.finding)) + '</p><p class="awk-ws">' + esc((e.publisher || '') + (e.year ? ', ' + e.year : '')) + '</p>'; w.classList.remove('fade'); }, 250);
+      };
+      if (ev.length) { paint(); wkT.push(setInterval(paint, 10000)); }
+    }).catch(function () {});
+  }
+  function stopWork() {
+    wkT.forEach(clearInterval); wkT = [];
+    if (WK) { WK.parentNode.removeChild(WK); WK = null; } F.hidden = false;
+  }
+  function fail(html) {
+    var e = $('#aerr', F);
+    if (!e) { e = document.createElement('div'); e.id = 'aerr'; e.className = 'aerr'; e.setAttribute('role', 'alert'); F.insertBefore(e, $('.mrow', F)); }
+    e.innerHTML = '<p class="mb0">' + html + '</p>'; e.hidden = false;
+  }
   /* ask */
   F.addEventListener('submit', function (e) {
     e.preventDefault();
     warm();
     var q = ta.value.trim();
     if (q.length < 15) { count.textContent = 'Please write a sentence or two.'; ta.focus(); return; }
-    if (IN && !state.facts && !nudged && q.length < 260) {
-      nudged = true; IN.open = true; $('#ainudge').hidden = false; IN.scrollIntoView({ behavior: 'smooth', block: 'center' }); return;
-    }
+    if (IN && !state.facts && !nudged && q.length < 260) { nudged = true; factsDialog('nudge'); return; }
+    go();
+  });
+  function go() {
+    var q = ta.value.trim(); if (q.length < 15) return;
+    var er = $('#aerr', F); if (er) er.hidden = true;
     if (!API) { out.innerHTML = '<div class="ai"><p class="mb0">The assistant is switching on shortly. Meanwhile, <a href="/cases/match/">find similar cases</a> or <a href="/library/">read the books</a>.</p></div>'; res.hidden = false; return; }
     var btn = $('button[type=submit]', F); btn.disabled = true; state.q = q;
-    out.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span><span id="astep">' + STEPS[0] + '</span></p><p class="small mute mb0">' + (F.dataset.scope || '') + ' This takes about 30 to 60 seconds.</p></div>'; res.hidden = false;
-    res.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    var si = 0, tick = setInterval(function () { var el = document.getElementById('astep'); if (!el) return clearInterval(tick); si = Math.min(si + 1, STEPS.length - 1); el.textContent = STEPS[si]; }, 7000);
+    startWork(q);
+    // The engine answers inside 95 seconds or says why not, so the page never waits for ever.
+    var ctl = new AbortController(), late = false; state.ctl = ctl; state.cancelled = false;
+    var lateT = setTimeout(function () { late = true; ctl.abort(); }, 150000);
     Promise.all([token(), lib()]).then(function (r) {
-      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        // The engine answers inside 95 seconds or says why not, so the page never waits for ever.
-        signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(150000) : undefined,
+      if (state.cancelled) throw new Error('cancelled');
+      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
         body: JSON.stringify({ q: q, role: state.role, job: state.job, context: state.context, prev: state.prev, facts: state.facts, token: r[0] }) });
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
+        if (state.cancelled) return;
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The assistant is not available right now.');
-        show(x.j, DATA); state.prev = null;
+        stopWork(); show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
-        if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
-          out.innerHTML = '<div class="ai"><p class="mb0">The engine did not come back in time on this one. Please ask it again, or narrow the question. <a href="/cases/match/">Find similar cases instead</a>.</p></div>'; return;
-        }
-        if (err && err.message === 'blocked') { sayBlocked(); out.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
-        out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.</p></div>';
-      }).then(function () { clearInterval(tick); btn.disabled = false; });
-  });
+        stopWork();
+        if (state.cancelled) return;
+        if (late || (err && (err.name === 'TimeoutError' || err.name === 'AbortError'))) { fail('The engine did not come back in time on this one. Please ask it again, or narrow the question. <a href="/cases/match/">Find similar cases instead</a>.'); return; }
+        if (err && err.message === 'blocked') { sayBlocked(); fail(BLOCKED); return; }
+        fail(esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.');
+      }).then(function () { clearTimeout(lateT); btn.disabled = false; state.ctl = null; if (state.cancelled) ta.focus(); });
+  }
 })();

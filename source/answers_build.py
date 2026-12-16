@@ -81,14 +81,14 @@ def build_pages(gen, OUT, SITE, head, api, ch_url):
     rows = ''
     for g in groups:
         items = ''.join(f'<li><a href="/answers/{esc(a["slug"])}/">{esc(a["question"])}</a></li>' for a in byg[g['id']])
-        rows += f'<h2>{esc(g["title"])}</h2><ul>{items}</ul>'
+        rows += f'<div class="rcard agrp"><span class="rc-k">{len(byg[g["id"]])} answers</span><h2>{esc(g["title"])}</h2><ul>{items}</ul></div>'
     faq = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
         {'@type': 'Question', 'name': a['question'], 'acceptedAnswer': {'@type': 'Answer', 'text': a['short']}} for a in d['answers']]}
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Answers &middot; {len(d["answers"])} questions</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Straight <em>answers</em>, with the source</h1>
 <p class="lede w">{esc(d["about"])}</p></div></section>
-<section class="tight"><div class="wrap prose">{rows}
+<section class="tight"><div class="wrap"><div class="rcards agrid2">{rows}</div>
 <p class="rnote">If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
     feed = {'name': 'First Tonne answers', 'url': SITE + '/answers/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': d['about'], 'count': len(d['answers']),
