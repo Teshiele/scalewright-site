@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '22'
+V = '23'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -195,9 +195,9 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             '<label for="aq" class="sr">Your question</label>\n'
             f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>\n'
             '<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>\n'
-            '<p class="small mute ainudge" id="ainudge" hidden>Tap a few facts and the answer will run the numbers for your project. Or press Ask again to go ahead without them.</p>\n'
+            '<p class="small mute ainudge" id="ainudge" hidden>Tap a few facts and the answer will run the numbers for your project. Or press Get my briefing again to go ahead without them.</p>\n'
             '<div class="aif" id="aif"></div></details>\n'
-            '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>\n'
+            '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Get my briefing</button></div>\n'
             '<div id="atsw" class="tsw"></div>\n'
             + ({True: f'<p class="small mute mb0">Please leave out confidential details. Questions are kept without names, to see what the library misses (<a href="/privacy/">privacy</a>). Free: up to 6 questions a day each.</p>\n',
                 False: '<p class="small mute mb0">Please leave out confidential details. <a href="/ask/">Your past briefings</a>.</p>\n',

@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK='19'
+V_DOCK='20'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -179,7 +179,7 @@ def dock(path):
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
             f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
-            '<span class="ftdot" aria-hidden="true"></span>Ask<span class="vh"> about this page</span></button>'
+            '<span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
             '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
