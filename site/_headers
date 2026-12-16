@@ -3,3 +3,5 @@
   Referrer-Policy: strict-origin-when-cross-origin
 /assets/*
   Cache-Control: public, max-age=2592000
+/b/*
+  X-Robots-Tag: noindex

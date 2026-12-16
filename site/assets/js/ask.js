@@ -4,7 +4,7 @@
   var F = document.getElementById('aform'); if (!F) return;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var ta = $('#aq'), count = $('#acount'), res = $('#ares'), out = $('#aout');
-  var API = F.dataset.api, KEY = F.dataset.sitekey;
+  var API = F.dataset.api, KEY = F.dataset.sitekey, BASE = (API || '').replace(/\/ask$/, '');
   var state = { role: '', job: '', context: null, prev: null, last: null }, DATA = null;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function lib() { return DATA ? Promise.resolve(DATA) : fetch('/cases/data.json').then(function (r) { return r.json(); }).then(function (d) { DATA = d; return d; }); }
@@ -209,13 +209,13 @@
     if (!items || !items.length) return '';
     return '<div class="ablk ' + cls + '"><p class="kk">' + esc(title) + '</p><' + tag + '>' + items.map(function (t) { return '<li>' + inline(t, j.sources) + '</li>'; }).join('') + '</' + tag + '></div>';
   }
-  function factsLine() {
-    var f = state.facts, d = DATA; if (!f || !d) return '';
+  function factsLine(j) {
+    var f = j.facts || state.facts, d = DATA; if (!f || !d) return '';
     var L = d.labels, bits = [];
     if (f.sector) bits.push(L.sector[f.sector]); if (f.stage) bits.push(L.stage[f.stage]); if (f.form) bits.push(FORM[f.form]);
     if (f.unproven_steps != null) bits.push(f.unproven_steps + ' unproven step' + (f.unproven_steps === 1 ? '' : 's'));
     if (f.balances_pct != null) bits.push('~' + f.balances_pct + '% balances from commercial plants'); if (f.capex_usd_m != null) bits.push(money(f.capex_usd_m) + ' estimate');
-    return '<p class="afacts">Using your facts: ' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>';
+    return '<p class="afacts">' + (j.shared ? 'Project facts: ' : 'Using your facts: ') + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>';
   }
   var KINDS = [['book', 'book section', 'book sections'], ['report', 'government report page', 'government report pages'], ['evidence', 'outside study', 'outside studies'],
     ['case', 'case', 'cases'], ['gate', 'gate checklist', 'gate checklists'], ['bench', 'case benchmark', 'case benchmarks']];
@@ -226,21 +226,61 @@
     return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + ' sources</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
   }
   function show(j, d) {
-    state.last = j;
+    state.last = j; state.share = null;
+    var sh = !!j.shared;
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
       return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '';
     var fu = j.follow_ups.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + j.follow_ups.map(function (f) { return '<button type="button" class="afq">' + esc(f) + '</button>'; }).join('') + '</div>' : '';
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
-    out.innerHTML = '<div class="agrid"><article class="aans" id="aans"><p class="kick">Briefing</p><h2>' + esc(j.title) + '</h2>' + footprint(j) + factsLine() +
+    var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
+    var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
+    out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
       verdictCard(j) + numbers(j) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
-      '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button><button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
-      fbBox() + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
+      '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
+      (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
-    fbWire(j); editWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
+    if (!sh) fbWire(j); editWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
+    if ($('#ashare')) shareWire(j);
+    $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
-    res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    res.hidden = false; if (!sh) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* opt-in share links: the briefing is stored by the service; the question only if the reader ticks the box */
+  function shareBox() {
+    return '<div class="ashare" id="asharebox" hidden><p class="mb0"><b>Share this briefing with a link.</b> Anyone with the link can read it. It shows no name. ' +
+      'You can stop sharing at any time, and links end after a year.</p>' +
+      '<label class="small"><input type="checkbox" id="ashq"> Include my question</label>' +
+      '<div class="aact" style="margin:4px 0 0"><button type="button" class="btn sm" id="ashgo">Create link</button></div><div id="ashout"></div></div>';
+  }
+  var MINE = function () { try { return JSON.parse(localStorage.getItem('ft-shares') || '{}'); } catch (e) { return {}; } };
+  function shareWire(j) {
+    var box = $('#asharebox'), o = $('#ashout');
+    $('#ashare').addEventListener('click', function () { box.hidden = !box.hidden; });
+    $('#ashgo').addEventListener('click', function () {
+      var go = $('#ashgo'); go.disabled = true; o.innerHTML = '<p class="small mute mb0">Creating the link…</p>';
+      var a = {}; Object.keys(j).forEach(function (k) { if (k !== 'sig' && k !== 'qsig') a[k] = j[k]; });
+      var body = { answer: a, sig: j.sig }; if ($('#ashq').checked) { body.q = state.q; body.qsig = j.qsig; }
+      fetch(BASE + '/share', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().then(function (x) { return { ok: r.ok, x: x }; }); })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.x && r.x.message || 'The link could not be made.');
+          var url = location.origin + '/b/' + r.x.id; state.share = { id: r.x.id, url: url };
+          var m = MINE(); m[r.x.id] = r.x.key; localStorage.setItem('ft-shares', JSON.stringify(m));
+          $('#ashq').disabled = true; go.style.display = 'none';
+          o.innerHTML = '<div class="ashl"><input type="text" readonly value="' + esc(url) + '" aria-label="Share link"><button type="button" class="btn sm" id="ashcp">Copy link</button></div>' +
+            '<p class="small mb0"><a href="https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url) + '" rel="noopener" target="_blank">Share on LinkedIn</a> · <a href="mailto:?subject=' + encodeURIComponent(j.title) + '&body=' + encodeURIComponent(url) + '">Email it</a> · <button type="button" class="linkbtn" id="ashstop">Stop sharing</button></p>';
+          $('#ashcp').addEventListener('click', function () { var b = $('#ashcp'); navigator.clipboard.writeText(url).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1500); }); });
+          $('#ashstop').addEventListener('click', function () { stopShare(r.x.id, function () { state.share = null; o.innerHTML = '<p class="small mb0">Sharing stopped. The link no longer works.</p>'; }); });
+        }).catch(function (e) { go.disabled = false; o.innerHTML = '<p class="small mb0">' + esc(e.message) + '</p>'; });
+    });
+  }
+  function stopShare(id, done) {
+    var m = MINE(); if (!m[id]) return done();
+    fetch(BASE + '/unshare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: id, key: m[id] }) })
+      .then(function () { delete m[id]; localStorage.setItem('ft-shares', JSON.stringify(m)); done(); }).catch(function () {});
   }
   function shown(j) { return (j.working || []).filter(function (w) { return w.name !== 'library_benchmark' || (w.results || {}).nameplate_known >= 3; }); }
   function plain(j) {
@@ -252,6 +292,7 @@
     t += '\nTHE FULL REASONING\n';
     j.blocks.forEach(function (b) { t += (b.kind === 'heading' ? '\n' + b.text.toUpperCase() : b.kind === 'para' ? b.text : '- ' + b.text) + '\n'; });
     t += '\nSources\n' + j.sources.map(function (s) { return '[' + s.n + '] ' + s.label + ' ' + (/^https?:/.test(s.url) ? s.url : location.origin + s.url); }).join('\n');
+    if (state.share) t += '\n\nRead it online: ' + state.share.url;
     return t + '\n\nFrom the scale-up assistant at ' + location.origin + '/ask/ (AI-written; check the sources).';
   }
   function copy() {
@@ -270,7 +311,7 @@
     var doc = '<html><head><meta charset="utf-8"><title>' + esc(j.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.35}h1{font-size:17pt;margin:0 0 2pt}h2{font-size:12pt;margin:12pt 0 4pt;color:#0A6F80;text-transform:uppercase;letter-spacing:.5pt}' +
       'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top;font-size:9.5pt}th{background:#EEF6F8;text-align:left}.v{font-size:15pt;font-weight:bold;color:#0A6F80}.m{color:#666;font-size:9pt}sup{font-size:7pt}</style></head><body>' +
       '<p class="m">Decision note · ' + today + '</p><h1>' + esc(j.title) + '</h1>' +
-      '<p class="m">Question: ' + esc(state.q || '') + '</p>' +
+      ((j.shared ? j.q : state.q) ? '<p class="m">Question: ' + esc(j.shared ? j.q : state.q) + '</p>' : '') + (state.share ? '<p class="m">Online: <a href="' + esc(state.share.url) + '">' + esc(state.share.url) + '</a></p>' : '') +
       '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>Confidence: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
       (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
@@ -321,6 +362,20 @@
     $('#aisec').addEventListener('change', sync); $('#aicap').addEventListener('input', sync);
   }
   lib().then(buildIntake).catch(function () {});
+
+  var SM = location.pathname.match(/^\/b\/([\w-]{6,20})\/?$/);
+  if (SM && BASE) {
+    res.parentNode.insertBefore(res, F.closest('section')); res.hidden = false;
+    out.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span>Opening the shared briefing…</p></div>';
+    Promise.all([fetch(BASE + '/s/' + SM[1]).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); }), lib()]).then(function (r) {
+      if (!r[0].ok) throw new Error(r[0].j && r[0].j.message || 'This shared briefing could not be opened.');
+      var j = r[0].j.answer; j.shared = true; j.q = r[0].j.q || '';
+      document.title = j.title + ' | Shared briefing | First Tonne';
+      show(j, DATA); var mine = MINE()[SM[1]];
+      if (mine) { var p2 = document.createElement('p'); p2.className = 'small'; p2.innerHTML = 'You shared this briefing. <button type="button" class="linkbtn" id="ashstop2">Stop sharing</button>'; $('#aans').insertBefore(p2, $('#aans .aact'));
+        $('#ashstop2').addEventListener('click', function () { stopShare(SM[1], function () { p2.textContent = 'Sharing stopped. The link no longer works.'; }); }); }
+    }).catch(function (e) { out.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message) + ' <a href="/ask/">Ask your own question</a>.</p></div>'; });
+  }
 
   var STEPS = ['Searching the four books, the case library and the outside studies…', 'Searching the full text of the government reports…', 'Running the calculators on your numbers…', 'Weighing the evidence and writing your briefing…', 'Checking every source and number…'];
   /* ask */
