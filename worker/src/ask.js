@@ -248,8 +248,11 @@ function gateReadiness(p) {
     .sort((a, b) => b.cases_failed_this_way_at_this_gate - a.cases_failed_this_way_at_this_gate);
   return { title: `Gate ${p.gate} readiness, ${rec.title.toLowerCase()} seat`, inputs: p,
     results: { gate: p.gate, gate_title: g.title, deliverables_total: g.deliverables.length, in_place: matched.length, open: open.length,
-      cases_decided_at_this_gate: n, in_place_names: matched.map((d) => d.name), gaps_ranked: rank.slice(0, 6) },
-    notes: ['Gaps are ranked by how often cases in the library decided at this gate failed in the way that gap leads to. Counts are from public cases, which over-represent large and failed projects.',
+      cases_decided_at_this_gate: n, sample_too_small_for_a_rate: n < 10,
+      in_place_names: matched.map((d) => d.name), gaps_ranked: rank.slice(0, 6) },
+    notes: [n < 10
+      ? `Only ${n} public cases in the library were decided at this gate, which is too few to give a failure rate. Report the counts as examples, never as a percentage or a likelihood, and say the sample is small. Public records under-report decisions made this early.`
+      : 'Gaps are ranked by how often cases in the library decided at this gate failed in the way that gap leads to. Counts are from public cases, which over-represent large and failed projects.',
       'A deliverable counts as in place only if the reader said so; nothing is assumed.'],
     source: { label: 'First Tonne scope of work and case library', url: `/scope/${p.seat}/` } };
 }

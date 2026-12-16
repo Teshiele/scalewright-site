@@ -39,7 +39,13 @@ def gate_text(d, g):
         rate = ''
         if FAILS:
             cnt = FAILS['by_gate'].get(g['gate'], {}).get(x['maps_to'], 0); n = FAILS['n_gate'].get(g['gate'], 0)
-            if n: rate = f' In the library, {cnt} of the {n} cases decided at this gate failed on {FAILS["labels"][x["maps_to"]].lower()}.'
+            lbl = FAILS['labels'][x['maps_to']].lower()
+            # Fewer than ten cases is an anecdote, not a rate, and must not be read as one.
+            if n >= 10:
+                rate = f' In the library, {cnt} of the {n} cases decided at this gate failed on {lbl}.'
+            elif n:
+                rate = (f' Only {n} public cases in the library were decided at this gate, too few to give a rate; '
+                        f'{cnt} of them failed on {lbl}. Public records under-report decisions made this early.')
         items.append(f'{x["name"]}: {x["what"]} Done when: {x["done_when"]} Typical effort: {x["effort"]}. If it is missing: {x["if_missing"]} What it buys: {x["pays_back"]}{rate}'
                      + (f' Warning: {x["warning"]}' if x.get('warning') else '') + src)
     return (f'Scope of work for the {d["title"].lower()} seat at Gate {g["gate"]} ({g["title"]}). The gate question: {g["question"]} '
@@ -75,7 +81,9 @@ def build_pages(gen, OUT, SITE, head, api, V='1'):
             for x in g['deliverables']:
                 src = ' '.join(f'<a href="{esc(SL[s]["url"])}" rel="noopener">{esc(SL[s]["publisher"])}</a>' for s in x['sources'])
                 cnt = FAILS['by_gate'].get(g['gate'], {}).get(x['maps_to'], 0); ncase = FAILS['n_gate'].get(g['gate'], 0)
-                rate = f'<br><span class="srate">{cnt} of {ncase} cases at this gate failed on {esc(FAILS["labels"][x["maps_to"]].lower())}</span>' if ncase else ''
+                lab = esc(FAILS['labels'][x['maps_to']].lower())
+                rate = (f'<br><span class="srate">{cnt} of {ncase} cases at this gate failed on {lab}</span>' if ncase >= 10
+                        else f'<br><span class="srate thin">{cnt} of only {ncase} public cases at this gate failed on {lab} &mdash; too few for a rate</span>' if ncase else '')
                 rows += (f'<tr><td class="c1"><label><input type="checkbox" class="sdone" data-i="{di}"> <b>{esc(x["name"])}</b></label><br><span class="sdw">{esc(x["what"])}</span>'
                          + (f'<br><span class="swarn">{esc(x["warning"])}</span>' if x.get('warning') else '')
                          + f'</td><td class="c2">{esc(x["done_when"])}</td>'
