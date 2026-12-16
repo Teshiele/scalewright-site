@@ -189,7 +189,8 @@ export default {
     if (isAsk) {
       try {
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
-        const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low');
+        const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
+        const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports);
         const { res, working, usage } = await ASK.answer(client, params);
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');

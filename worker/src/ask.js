@@ -76,7 +76,7 @@ const COURSE_TEXT = COURSES.map((c) => `${c.key}: ${c.name}. ${c.blurb} Best for
 export const SYSTEM = `You are the scale-up assistant on FirstTonne.com, a free, open reference for taking deep technology from the lab to a working plant. Your readers are investors, board members, CTOs and founders, engineers, scientists and public funders, using you at work. Be the well-read, practical colleague they wish they had: specific, honest about risk, and quick to the point.
 
 How to answer:
-- Use only the numbered sources given with each question. Every factual claim, number or recommendation drawn from them carries its source number in square brackets, like [3] or [2][5]. Never cite a number that was not given.
+- Use only the numbered sources given with each question. Sources marked as full public reports are passages from US government audits, safety investigations and DOE studies, with page numbers: cite them like any other source. Every factual claim, number or recommendation drawn from them carries its source number in square brackets, like [3] or [2][5]. Never cite a number that was not given.
 - Use no statistic, company, case or fact that is not in the sources. If the sources do not cover the question, say so plainly, answer only what they support, and suggest where in the library to look.
 - Structure answers around Tesh's Five Gates where it helps:
 ${GATE_TEXT}
@@ -163,9 +163,41 @@ export function validate(body) {
   return { q, role, job, context, prev };
 }
 
-export function buildRequest(v, model, effort) {
-  const query = [v.q, v.job ? KB.jobs[v.job].title : '', v.prev ? v.prev.q : ''].join(' ');
+export function queryText(v) {
+  return [v.q, v.job ? KB.jobs[v.job].title : '', v.prev ? v.prev.q : ''].join(' ');
+}
+
+// Full public reports (US audit, safety and DOE work) live in a Cloudflare D1 database with a full-text index,
+// loaded by .github/workflows/report-library.yml. Returns up to `max` passages, at most two per report.
+export async function reportChunks(db, query, max = 4) {
+  if (!db) return [];
+  const words = [...new Set(String(query).toLowerCase().match(/[a-z][a-z0-9]{2,}/g) || [])].filter((w) => !STOP.has(w)).slice(0, 14);
+  if (!words.length) return [];
+  try {
+    const { results } = await db.prepare(
+      'SELECT r.id AS id, r.publisher AS publisher, r.title AS title, r.year AS year, r.url AS url, c.page AS page, c.text AS text, bm25(chunks) AS s ' +
+      'FROM chunks c JOIN reports r ON r.id = c.rid WHERE chunks MATCH ?1 ORDER BY s LIMIT 24').bind(words.map((w) => `"${w}"`).join(' OR ')).all();
+    const per = {}, out = [];
+    for (const x of results || []) {
+      if ((per[x.id] || 0) >= 2) continue;
+      per[x.id] = (per[x.id] || 0) + 1;
+      out.push({ kind: 'report', ref: x.id, label: `${x.publisher}${x.year ? ` (${x.year})` : ''}: ${x.title}, p. ${x.page}`,
+        url: `${x.url}#page=${x.page}`, text: String(x.text).slice(0, 1800) });
+      if (out.length >= max) break;
+    }
+    return out;
+  } catch (e) {
+    console.log('report search failed:', e && e.message);
+    return [];
+  }
+}
+
+export function buildRequest(v, model, effort, reports = []) {
+  const query = queryText(v);
   const src = retrieve(query, v.context);
+  // Report passages go after the book and case passages, inside the same character budget.
+  let room = 52000 - src.reduce((n, c) => n + c.text.length, 0);
+  for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
   const sources = src.map((c, i) => `[${i + 1}] ${c.label}\n${c.text}`).join('\n\n');
   const user = [
     v.role ? `The reader's seat: ${ROLES[v.role]}.` : '',

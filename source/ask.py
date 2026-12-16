@@ -161,6 +161,11 @@ role_btns = ''.join(f'<button type="button" class="arole" data-role="{k}" aria-p
 job_btns = ''.join(f'<button type="button" class="ajob" data-job="{k}" data-role="{r}" data-ph="{esc(ph)}" hidden>{esc(t)}</button>' for r, k, t, ph, _ in JOBS)
 ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
 srcs = f'{len(data["cases"])} cases, four books, {len(data.get("evidence", []))} outside studies and audits, the gate checklists and the toolkit'
+REPORTS = json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))['reports']
+# Claim the report library on the page only once it is confirmed loaded (cases_config.json "report_library": true).
+rep_list = '; '.join(f'<a href="{esc(r["page"])}" rel="noopener">{esc(r["title"])}</a>' for r in REPORTS)
+rep_para = (f'<p>It can also search the full text of {len(REPORTS)} public reports from US audit offices, the Chemical Safety Board, the Department of Energy and the FDA, '
+            f'and cites them to the page: {rep_list}.</p>\n') if CONF.get('report_library') else ''
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
@@ -177,7 +182,7 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
 <p>The assistant searches the library for the passages that fit your question, then writes its answer from those passages only: the full text of <a href="/library/">all four books</a>, {len(data["cases"])} <a href="/cases/">public cases</a> with their coded numbers, the <a href="/cases/method/#sources">outside studies and audits</a>, <a href="/read/gates/">Tesh&rsquo;s Five Gates</a> and the <a href="/tools/">toolkit</a>. Every point carries a numbered link to where it came from.</p>
-<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
+{rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
 <p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 TAIL = f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
