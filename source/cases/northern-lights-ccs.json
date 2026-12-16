@@ -1,102 +1,109 @@
 {
- "slug": "northern-lights-ccs",
- "title": "Northern Lights: CO2 storage sold as a shared service",
- "org": "Equinor, Shell and TotalEnergies, with the Norwegian state (Longship)",
- "tech": "Ship transport and offshore storage of CO2 from many emitters",
- "sector": "carbon",
- "country": "Norway",
- "years": "2017–2025",
- "stage": "first-plant",
- "gate": "D",
- "gates_at_risk": [],
- "outcome": "too-early",
- "failures": [
-  "what-went-right",
-  "policy"
- ],
- "roles": [
-  "policy",
-  "investor",
-  "board",
-  "engineer"
- ],
- "topics": [
-  "money",
-  "customers"
- ],
- "summary": "Northern Lights is an open-access carbon dioxide transport and storage service: CO2 captured at industrial plants is shipped to a terminal at Øygarden near Bergen and piped into a reservoir under the North Sea. It is part of Norway’s Longship programme, in which the state funds a large share of the cost. The first CO2 was injected in August 2025, and the partners decided to expand capacity before the first phase was full, on the strength of contracts with emitters in several countries.",
- "timeline": [
-  [
-   "2017–2020",
-   "Equinor, Shell and Total develop the project; Norway approves Longship and its funding in 2020."
+  "slug": "northern-lights-ccs",
+  "title": "Northern Lights: CO2 storage sold as a shared service",
+  "org": "Equinor, Shell and TotalEnergies, with the Norwegian state (Longship)",
+  "tech": "Ship transport and offshore storage of CO2 from many emitters",
+  "sector": "carbon",
+  "country": "Norway",
+  "years": "2017–2025",
+  "stage": "first-plant",
+  "gate": "D",
+  "gates_at_risk": [],
+  "outcome": "too-early",
+  "failures": [
+    "what-went-right",
+    "policy"
   ],
-  [
-   "2020–2024",
-   "Builds the terminal, pipeline, wells and dedicated CO2 ships; signs storage contracts with emitters in several countries."
+  "roles": [
+    "policy",
+    "investor",
+    "board",
+    "engineer"
   ],
-  [
-   "2025",
-   "The partners approve a second phase to raise capacity."
+  "topics": [
+    "money",
+    "customers"
   ],
-  [
-   "August 2025",
-   "First CO2 volumes injected and stored."
-  ]
- ],
- "lessons": [
-  "A shared service lets many small emitters use storage none could build alone.",
-  "Public funding of the first-of-a-kind share can create a market others then pay into.",
-  "Sign customers before you build, and expand on contracts, not hopes."
- ],
- "questions": [
-  "Could our first plant be a shared service for many customers?",
-  "Which share of our first-of-a-kind cost is a public good, and who should fund it?",
-  "How many customers have signed before we build?"
- ],
- "lesson": "A shared service lets many small users reach a scale none could build alone.",
- "chapters": [
-  15,
-  20,
-  22
- ],
- "tools": [
-  "decision-paper"
- ],
- "keywords": [
-  "carbon storage",
-  "CCS",
-  "Northern Lights",
-  "Longship",
-  "Equinor",
-  "CO2 shipping",
-  "North Sea",
-  "Norway",
-  "open access",
-  "public funding"
- ],
- "sources": [
-  {
-   "title": "First CO2 volumes stored at Northern Lights",
-   "publisher": "Equinor",
-   "date": "2025-08-25",
-   "url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights"
-  },
-  {
-   "title": "Longship goes into operation: a global breakthrough for carbon capture and storage",
-   "publisher": "Government of Norway",
-   "date": "2025",
-   "url": "https://www.regjeringen.no/en/aktuelt/longship-goes-into-operation-a-global-breakthrough-for-carbon-capture-and-storage/id3109272"
-  },
-  {
-   "title": "Northern Lights stores first carbon dioxide",
-   "publisher": "Journal of Petroleum Technology",
-   "date": "2025",
-   "url": "https://jpt.spe.org/northern-lights-stores-first-carbon-dioxide"
+  "summary": "Northern Lights is an open-access carbon dioxide transport and storage service: CO2 captured at industrial plants is shipped to a terminal at Øygarden near Bergen and piped into a reservoir under the North Sea. It is part of Norway’s Longship programme, in which the state funds a large share of the cost. The first CO2 was injected in August 2025, and the partners decided to expand capacity before the first phase was full, on the strength of contracts with emitters in several countries.",
+  "timeline": [
+    [
+      "2017–2020",
+      "Equinor, Shell and Total develop the project; Norway approves Longship and its funding in 2020."
+    ],
+    [
+      "2020–2024",
+      "Builds the terminal, pipeline, wells and dedicated CO2 ships; signs storage contracts with emitters in several countries."
+    ],
+    [
+      "2025",
+      "The partners approve a second phase to raise capacity."
+    ],
+    [
+      "August 2025",
+      "First CO2 volumes injected and stored."
+    ]
+  ],
+  "lessons": [
+    "A shared service lets many small emitters use storage none could build alone.",
+    "Public funding of the first-of-a-kind share can create a market others then pay into.",
+    "Sign customers before you build, and expand on contracts, not hopes."
+  ],
+  "questions": [
+    "Could our first plant be a shared service for many customers?",
+    "Which share of our first-of-a-kind cost is a public good, and who should fund it?",
+    "How many customers have signed before we build?"
+  ],
+  "lesson": "A shared service lets many small users reach a scale none could build alone.",
+  "chapters": [
+    15,
+    20,
+    22
+  ],
+  "tools": [
+    "decision-paper"
+  ],
+  "keywords": [
+    "carbon storage",
+    "CCS",
+    "Northern Lights",
+    "Longship",
+    "Equinor",
+    "CO2 shipping",
+    "North Sea",
+    "Norway",
+    "open access",
+    "public funding"
+  ],
+  "sources": [
+    {
+      "title": "First CO2 volumes stored at Northern Lights",
+      "publisher": "Equinor",
+      "date": "2025-08-25",
+      "url": "https://www.equinor.com/news/20250825-first-CO2-volumes-stored-at-northern-lights"
+    },
+    {
+      "title": "Longship goes into operation: a global breakthrough for carbon capture and storage",
+      "publisher": "Government of Norway",
+      "date": "2025",
+      "url": "https://www.regjeringen.no/en/aktuelt/longship-goes-into-operation-a-global-breakthrough-for-carbon-capture-and-storage/id3109272"
+    },
+    {
+      "title": "Northern Lights stores first carbon dioxide",
+      "publisher": "Journal of Petroleum Technology",
+      "date": "2025",
+      "url": "https://jpt.spe.org/northern-lights-stores-first-carbon-dioxide"
+    },
+    {
+      "title": "The Longship project is near completion",
+      "publisher": "Government of Norway",
+      "date": "2024-10-07",
+      "url": "https://www.regjeringen.no/en/whats-new/the-longship-project-is-near-completion/id3056421/"
+    }
+  ],
+  "checked": "2026-12-16",
+  "gate_note": "The first plant was built as a shared service with public co-funding and signed customers.",
+  "metrics": {
+    "public_money": "yes",
+    "note": "The public record gives cost only for Longship as a whole (capture at Brevik plus Northern Lights): about NOK 30 billion, of which about NOK 20 billion from the state (Government of Norway, 7 October 2024). Northern Lights’ own cost is not split out, so no cost is coded. Initial storage capacity 1.5 Mt CO2 a year, pipeline sized for 5 Mt; ready to receive CO2 from autumn 2024, first CO2 stored August 2025."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "The first plant was built as a shared service with public co-funding and signed customers.",
- "metrics": {
-  "public_money": "yes"
- }
 }

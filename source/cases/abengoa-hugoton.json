@@ -1,100 +1,113 @@
 {
- "slug": "abengoa-hugoton",
- "title": "Abengoa Hugoton: a cellulosic plant sold for a fraction of its cost",
- "org": "Abengoa Bioenergy",
- "tech": "Enzymatic hydrolysis of crop residues to ethanol",
- "sector": "fuels",
- "country": "United States",
- "years": "2011–2016",
- "stage": "first-plant",
- "gate": "D",
- "gates_at_risk": [
-  "C"
- ],
- "outcome": "shut-down",
- "failures": [
-  "ramp-up",
-  "feedstock",
-  "financing",
-  "partner"
- ],
- "roles": [
-  "investor",
-  "engineer",
-  "board",
-  "policy"
- ],
- "topics": [
-  "money"
- ],
- "summary": "Abengoa opened a commercial cellulosic ethanol plant in Hugoton, Kansas, in 2014 with a federal loan guarantee. It struggled to reach design output from corn stover, and when its Spanish parent ran into a financial crisis the plant was idled and then sold in bankruptcy in 2016 for about $48 million, far below its cost.",
- "timeline": [
-  [
-   "2011",
-   "Construction begins with a federal loan guarantee of about $132 million."
+  "slug": "abengoa-hugoton",
+  "title": "Abengoa Hugoton: a cellulosic plant sold for a fraction of its cost",
+  "org": "Abengoa Bioenergy",
+  "tech": "Enzymatic hydrolysis of crop residues to ethanol",
+  "sector": "fuels",
+  "country": "United States",
+  "years": "2011–2016",
+  "stage": "first-plant",
+  "gate": "D",
+  "gates_at_risk": [
+    "C"
   ],
-  [
-   "October 2014",
-   "The plant opens, designed to make about 25 million gallons a year from crop residue."
+  "outcome": "shut-down",
+  "failures": [
+    "ramp-up",
+    "feedstock",
+    "financing",
+    "partner"
   ],
-  [
-   "2015",
-   "The parent company’s financial crisis halts support; the plant is idled."
+  "roles": [
+    "investor",
+    "engineer",
+    "board",
+    "policy"
   ],
-  [
-   "December 2016",
-   "Sold in a bankruptcy auction for about $48 million."
-  ]
- ],
- "lessons": [
-  "A first plant needs a sponsor with the balance sheet to survive a slow ramp-up.",
-  "Crop residue arrives in bales, with dirt and moisture, on a harvest calendar; logistics are part of the process.",
-  "When a parent company’s finances fail, a subsidiary’s first plant is the first thing cut."
- ],
- "questions": [
-  "Who funds our ramp-up if it takes twice as long as planned?",
-  "Have we run our process on feedstock as it really arrives, including dirt, moisture and seasonal swings?",
-  "How exposed is our project to the financial health of its sponsor?"
- ],
- "lesson": "A first plant needs a sponsor that can survive a slow ramp-up.",
- "chapters": [
-  10,
-  12,
-  15
- ],
- "tools": [
-  "tea",
-  "decision-paper"
- ],
- "keywords": [
-  "cellulosic ethanol",
-  "corn stover",
-  "enzymes",
-  "hydrolysis",
-  "biomass",
-  "Kansas",
-  "loan guarantee",
-  "bankruptcy",
-  "feedstock logistics"
- ],
- "sources": [
-  {
-   "title": "Kansas cellulosic plant sells for $48M",
-   "publisher": "DTN Progressive Farmer",
-   "date": "2016-12-01",
-   "url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2016/12/01/abengoa-completes-sale-us-ethanol-2"
-  },
-  {
-   "title": "Hugoton ethanol plant sold as company deals with bankruptcy",
-   "publisher": "Manufacturing.net (AP)",
-   "date": "2016",
-   "url": "https://www.manufacturing.net/chemical-processing/news/13126442/hugoton-ethanol-plant-sold-as-company-deals-with-bankruptcy"
+  "topics": [
+    "money"
+  ],
+  "summary": "Abengoa opened a commercial cellulosic ethanol plant in Hugoton, Kansas, in 2014 with a federal loan guarantee. It struggled to reach design output from corn stover, and when its Spanish parent ran into a financial crisis the plant was idled and then sold in bankruptcy in 2016 for about $48 million, far below its cost.",
+  "timeline": [
+    [
+      "2011",
+      "Construction begins with a federal loan guarantee of about $132 million."
+    ],
+    [
+      "October 2014",
+      "The plant opens, designed to make about 25 million gallons a year from crop residue."
+    ],
+    [
+      "2015",
+      "The parent company’s financial crisis halts support; the plant is idled."
+    ],
+    [
+      "December 2016",
+      "Sold in a bankruptcy auction for about $48 million."
+    ]
+  ],
+  "lessons": [
+    "A first plant needs a sponsor with the balance sheet to survive a slow ramp-up.",
+    "Crop residue arrives in bales, with dirt and moisture, on a harvest calendar; logistics are part of the process.",
+    "When a parent company’s finances fail, a subsidiary’s first plant is the first thing cut."
+  ],
+  "questions": [
+    "Who funds our ramp-up if it takes twice as long as planned?",
+    "Have we run our process on feedstock as it really arrives, including dirt, moisture and seasonal swings?",
+    "How exposed is our project to the financial health of its sponsor?"
+  ],
+  "lesson": "A first plant needs a sponsor that can survive a slow ramp-up.",
+  "chapters": [
+    10,
+    12,
+    15
+  ],
+  "tools": [
+    "tea",
+    "decision-paper"
+  ],
+  "keywords": [
+    "cellulosic ethanol",
+    "corn stover",
+    "enzymes",
+    "hydrolysis",
+    "biomass",
+    "Kansas",
+    "loan guarantee",
+    "bankruptcy",
+    "feedstock logistics"
+  ],
+  "sources": [
+    {
+      "title": "Kansas cellulosic plant sells for $48M",
+      "publisher": "DTN Progressive Farmer",
+      "date": "2016-12-01",
+      "url": "https://www.dtnpf.com/agriculture/web/ag/news/article/2016/12/01/abengoa-completes-sale-us-ethanol-2"
+    },
+    {
+      "title": "Hugoton ethanol plant sold as company deals with bankruptcy",
+      "publisher": "Manufacturing.net (AP)",
+      "date": "2016",
+      "url": "https://www.manufacturing.net/chemical-processing/news/13126442/hugoton-ethanol-plant-sold-as-company-deals-with-bankruptcy"
+    },
+    {
+      "title": "Abengoa Bioenergy",
+      "publisher": "US Department of Energy, Loan Programs Office",
+      "date": "2017-06",
+      "url": "https://www.energy.gov/lpo/abengoa-bioenergy"
+    },
+    {
+      "title": "Secretary Moniz dedicates innovative commercial-scale cellulosic biofuel plant",
+      "publisher": "US Department of Energy",
+      "date": "2014-10-17",
+      "url": "https://www.energy.gov/node/972431"
+    }
+  ],
+  "checked": "2026-12-16",
+  "gate_note": "The plant was built and starting up, but never reached steady output before its funding disappeared.",
+  "metrics": {
+    "public_money": "yes",
+    "nameplate": "never",
+    "note": "DOE support: a $97 million cost-shared grant (EERE) and a $132.4 million loan guarantee closed September 2011, which DOE’s Loan Programs Office records as fully repaid in March 2015. Nameplate 25 million gallons a year; dedicated 17 October 2014; sold out of bankruptcy for $48 million in December 2016. The public record does not give the plant’s total cost, so no cost growth is coded."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "The plant was built and starting up, but never reached steady output before its funding disappeared.",
- "metrics": {
-  "public_money": "yes",
-  "nameplate": "never"
- }
 }

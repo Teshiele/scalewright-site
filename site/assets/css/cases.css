@@ -158,3 +158,13 @@
 #library>.wrap{max-width:1380px}
 @media (min-width:1280px){#library .cgrid{grid-template-columns:repeat(4,1fr)}}
 .cmore{text-align:center;margin:26px 0 0}
+/* calm layout (2026-12-16): four across on wide screens, one side card on case pages */
+@media (min-width:1240px){.cgrid{grid-template-columns:repeat(4,1fr)}}
+.cs-side{position:static}
+.cs-side .side-h~.side-h{margin-top:22px}
+.cs-next{margin:40px 0 0;padding-top:20px;border-top:1px solid #1A222D;font-size:15px;line-height:1.7;color:var(--soft)}
+.cs-next .kick{display:inline;margin-right:10px}
+/* the timeline draws in step by step */
+.mo .tl li.rv{transform:translateX(-10px)}.mo .tl li.rv.in{transform:none}
+@media (max-width:960px){.cs-grid{grid-template-columns:minmax(0,1fr)}}
+.cs-main{min-width:0;overflow-wrap:anywhere}

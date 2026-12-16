@@ -1,100 +1,107 @@
 {
- "slug": "quest-ccs",
- "title": "Shell Quest: carbon capture that beat its storage plan",
- "org": "Shell Canada (Athabasca Oil Sands Project partners)",
- "tech": "Capture of CO2 from hydrogen production at an oil sands upgrader, stored in a saline aquifer",
- "sector": "carbon",
- "country": "Canada",
- "years": "2012–2020",
- "stage": "first-plant",
- "gate": "D",
- "gates_at_risk": [],
- "outcome": "scaled",
- "failures": [
-  "what-went-right",
-  "policy"
- ],
- "roles": [
-  "engineer",
-  "policy",
-  "investor"
- ],
- "topics": [
-  "money"
- ],
- "summary": "Quest captures CO2 from hydrogen units at Shell’s Scotford upgrader near Edmonton, Alberta, and stores it about two kilometres underground in a saline formation. It was built with large provincial and federal grants and designed for about a million tonnes a year. Since starting in 2015 it has run close to plan, reached five million tonnes stored ahead of its fifth anniversary, and publishes detailed annual reports with the Alberta government.",
- "timeline": [
-  [
-   "2012",
-   "Final investment decision, supported by Alberta and Canadian government funding."
+  "slug": "quest-ccs",
+  "title": "Shell Quest: carbon capture that beat its storage plan",
+  "org": "Shell Canada (Athabasca Oil Sands Project partners)",
+  "tech": "Capture of CO2 from hydrogen production at an oil sands upgrader, stored in a saline aquifer",
+  "sector": "carbon",
+  "country": "Canada",
+  "years": "2012–2020",
+  "stage": "first-plant",
+  "gate": "D",
+  "gates_at_risk": [],
+  "outcome": "scaled",
+  "failures": [
+    "what-went-right",
+    "policy"
   ],
-  [
-   "2015",
-   "Operations begin at about one million tonnes of CO2 a year."
+  "roles": [
+    "engineer",
+    "policy",
+    "investor"
   ],
-  [
-   "2019",
-   "Reaches four million tonnes stored, ahead of schedule."
+  "topics": [
+    "money"
   ],
-  [
-   "2020",
-   "Passes five million tonnes stored."
-  ]
- ],
- "lessons": [
-  "Capture from a concentrated CO2 stream (here, hydrogen production) is the easier first case.",
-  "Choose a well-characterised storage formation close to the source.",
-  "Publish performance data openly; it builds the case for the next project."
- ],
- "questions": [
-  "Is our first application the easiest one, with the most concentrated input?",
-  "How well characterised is our storage or disposal route?",
-  "What performance data will we publish, and to whom?"
- ],
- "lesson": "Start with the easiest application: the most concentrated stream.",
- "chapters": [
-  4,
-  20,
-  13
- ],
- "tools": [
-  "checklists"
- ],
- "keywords": [
-  "carbon capture",
-  "CCS",
-  "Quest",
-  "Shell",
-  "Alberta",
-  "hydrogen",
-  "oil sands",
-  "saline aquifer",
-  "public funding"
- ],
- "sources": [
-  {
-   "title": "Quest CCS facility captures and stores five million tonnes of CO2 ahead of fifth anniversary",
-   "publisher": "Shell Canada (Cision)",
-   "date": "2020-07",
-   "url": "https://www.newswire.ca/news-releases/quest-ccs-facility-captures-and-stores-five-million-tonnes-of-co2-ahead-of-fifth-anniversary-819805232.html"
-  },
-  {
-   "title": "Shell carbon capture plant hits 4 million ton milestone early",
-   "publisher": "Bloomberg",
-   "date": "2019-05-23",
-   "url": "https://www.bloomberg.com/news/articles/2019-05-23/shell-carbon-capture-plant-hits-4-million-ton-milestone-early"
-  },
-  {
-   "title": "Quest annual summary report 2022",
-   "publisher": "Government of Alberta",
-   "date": "2023",
-   "url": "https://open.alberta.ca/dataset/356aeeda-134c-4779-971c-931573400ddf/resource/8a1b4350-9634-4e66-a983-8c16199fa2e7/download/quest-annual-summary-report-2022-alberta-department-of-energy.pdf"
+  "summary": "Quest captures CO2 from hydrogen units at Shell’s Scotford upgrader near Edmonton, Alberta, and stores it about two kilometres underground in a saline formation. It was built with large provincial and federal grants and designed for about a million tonnes a year. Since starting in 2015 it has run close to plan, reached five million tonnes stored ahead of its fifth anniversary, and publishes detailed annual reports with the Alberta government.",
+  "timeline": [
+    [
+      "2012",
+      "Final investment decision, supported by Alberta and Canadian government funding."
+    ],
+    [
+      "2015",
+      "Operations begin at about one million tonnes of CO2 a year."
+    ],
+    [
+      "2019",
+      "Reaches four million tonnes stored, ahead of schedule."
+    ],
+    [
+      "2020",
+      "Passes five million tonnes stored."
+    ]
+  ],
+  "lessons": [
+    "Capture from a concentrated CO2 stream (here, hydrogen production) is the easier first case.",
+    "Choose a well-characterised storage formation close to the source.",
+    "Publish performance data openly; it builds the case for the next project."
+  ],
+  "questions": [
+    "Is our first application the easiest one, with the most concentrated input?",
+    "How well characterised is our storage or disposal route?",
+    "What performance data will we publish, and to whom?"
+  ],
+  "lesson": "Start with the easiest application: the most concentrated stream.",
+  "chapters": [
+    4,
+    20,
+    13
+  ],
+  "tools": [
+    "checklists"
+  ],
+  "keywords": [
+    "carbon capture",
+    "CCS",
+    "Quest",
+    "Shell",
+    "Alberta",
+    "hydrogen",
+    "oil sands",
+    "saline aquifer",
+    "public funding"
+  ],
+  "sources": [
+    {
+      "title": "Quest CCS facility captures and stores five million tonnes of CO2 ahead of fifth anniversary",
+      "publisher": "Shell Canada (Cision)",
+      "date": "2020-07",
+      "url": "https://www.newswire.ca/news-releases/quest-ccs-facility-captures-and-stores-five-million-tonnes-of-co2-ahead-of-fifth-anniversary-819805232.html"
+    },
+    {
+      "title": "Shell carbon capture plant hits 4 million ton milestone early",
+      "publisher": "Bloomberg",
+      "date": "2019-05-23",
+      "url": "https://www.bloomberg.com/news/articles/2019-05-23/shell-carbon-capture-plant-hits-4-million-ton-milestone-early"
+    },
+    {
+      "title": "Quest annual summary report 2022",
+      "publisher": "Government of Alberta",
+      "date": "2023",
+      "url": "https://open.alberta.ca/dataset/356aeeda-134c-4779-971c-931573400ddf/resource/8a1b4350-9634-4e66-a983-8c16199fa2e7/download/quest-annual-summary-report-2022-alberta-department-of-energy.pdf"
+    },
+    {
+      "title": "Shell Canada Energy Quest Project",
+      "publisher": "Natural Resources Canada, Clean Energy Fund",
+      "date": "",
+      "url": "https://www.nrcan.gc.ca/energy/funding/cef/18168"
+    }
+  ],
+  "checked": "2026-12-16",
+  "gate_note": "The first plant was chosen around a concentrated CO2 source and a well-understood reservoir.",
+  "metrics": {
+    "nameplate": "reached",
+    "public_money": "yes",
+    "note": "In Canadian dollars: project total C$1,310 million, with C$120 million from the federal Clean Energy Fund and C$745 million from the Province of Alberta (Natural Resources Canada); commercial operations began November 2015. More than 1 Mt CO2 a year captured from the upgrader’s hydrogen units. The public record does not give an original sanctioned estimate to compare against, so no cost growth is coded."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "The first plant was chosen around a concentrated CO2 source and a well-understood reservoir.",
- "metrics": {
-  "nameplate": "reached",
-  "public_money": "yes"
- }
 }
