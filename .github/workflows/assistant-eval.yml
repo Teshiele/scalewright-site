@@ -32,7 +32,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           echo "TAIL STARTED $(date -u +%H:%M:%S)"
-          timeout 210 npx wrangler tail case-matcher --format pretty || true
+          timeout 320 npx wrangler tail case-matcher --format pretty || true
           echo "TAIL ENDED $(date -u +%H:%M:%S)"
   eval:
     if: github.event_name != 'workflow_dispatch' || inputs.mode != 'tail'
