@@ -29,14 +29,33 @@
   }
   // rotating word in the home kicker, drawn in the wordmark style: tonne, wafer, dose, gigawatt-hour
   d.querySelectorAll('.rot[data-words]').forEach(function (r) {
-    // the header mark only rotates where there is room for "gigawatt-hour" beside the menu
-    if (r.classList.contains('lrot') && window.innerWidth < 760) return;
     var w = r.getAttribute('data-words').split('|'), i = 0, b = r.querySelector('b');
+    var lg = r.classList.contains('lrot'), longest = w.slice().sort(function (a, c) { return c.length - a.length; })[0];
+    // The header mark rotates only where the LONGEST word still clears the nav or the
+    // menu button. Measured, not guessed at a breakpoint, because the nav changes length.
+    function fits() {
+      if (!lg) return true;
+      var a = r.parentNode.parentNode, nav = d.querySelector('.hd .nav'), mb = d.querySelector('.hd .menu');
+      var stop = (mb && mb.offsetParent) ? mb : nav;
+      if (!a || !stop) return false;
+      var cur = b.innerHTML; b.innerHTML = ftw(longest);
+      var room = stop.getBoundingClientRect().left - a.getBoundingClientRect().right;
+      b.innerHTML = cur;
+      return room > 28;
+    }
     var first = b.querySelector('.ftw'); if (first) play(first);
-    setInterval(function () {
+    var tick = null;
+    function start() { if (tick) return; tick = setInterval(function () {
+      if (!fits()) { stop(); return; }
       b.classList.add('out');
       setTimeout(function () { i = (i + 1) % w.length; b.innerHTML = ftw(w[i]); b.classList.remove('out'); }, 320);
-    }, 3200);
+    }, 3200); }
+    function stop() { if (tick) { clearInterval(tick); tick = null; } if (i) { i = 0; b.innerHTML = ftw(w[0]); } }
+    function check() { if (fits()) start(); else stop(); }
+    // the wordmark font can land after this runs, and it changes the measurement,
+    // so on the header wait for it rather than measure the fallback face
+    if (lg && d.fonts && d.fonts.ready) d.fonts.ready.then(check); else check();
+    if (lg) { var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(check, 200); }); }
   });
   var SEL = '.rt,.cc,.nm,.bm-i,.tq,.lb,.rq li,.idx div,.spine>*,.rl-read li,.rl-tools li,.tool,.pth-a,.pth-p,.pth-side>div,.std li,.fl li,.bp-part,.card,.scg,section h2.big,section .lede.w';
   var els = [].slice.call(d.querySelectorAll(SEL)).filter(function (e) { return !e.closest('.lib-hero .wrap>h1'); });
