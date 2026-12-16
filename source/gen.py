@@ -28,7 +28,7 @@ AUTHOR='Teshiele Devprasad'
 V_DOCK = '22'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
-BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
+BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
 # one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
 NAV=[('/','Ask'),('/evidence/','Evidence'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]

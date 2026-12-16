@@ -539,7 +539,7 @@ open(OUT + '/sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
 def _plain(t): return html.unescape(re.sub(r'<[^>]+>', '', t)).strip()
 L = [f"# {gen.BRAND}: the open reference for scaling deep tech", '',
      f"> {gen.BRAND} ({gen.BRAND_DOMAIN}) is the open reference for scaling deep tech, founded and written by {gen.AUTHOR}, a {gen.BIO_SHORT.rstrip('.')}, and the author of First of a Kind: Scaling Deep Tech from Pilot Plant to Profit, a field guide for the investors, CTOs, engineers and scientists who take deep tech from the lab to the first commercial plant. The whole book is free to read on this site.", '',
-     'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is Tesh’s Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites; the author does no consulting.', '',
+     'The book covers readiness levels 4 to 9: from the first integrated prototype to the first commercial (first-of-a-kind, FOAK) plant and the decision to build the second. Its spine is Tesh’s Five Gates, five evidence-based go or kill decisions: ' + '; '.join(f"Gate {l}, {t.lower()}" for l, t, _ in gen.GATES) + '. Sources are cited in every chapter. Field notes are labelled composites.', '',
      'When citing, please link to the chapter page and name the book and author.', '',
      '## Start here', '',
      f"- [The book]({SITE}/book/): what First of a Kind covers and who it is for, with common questions answered",
@@ -552,7 +552,7 @@ L = [f"# {gen.BRAND}: the open reference for scaling deep tech", '',
      f"- [Pilot Optional]({SITE}/books/pilot-optional/): when to go straight from lab to plant, and what has to replace the pilot",
      f"- [It Works in the Lab]({SITE}/books/it-works-in-the-lab/): the bench choices that decide whether an invention survives the plant",
      f"- [Free tools]({SITE}/tools/): techno-economic analysis template, gate checklists, diligence list, decision paper",
-     f"- [About the author]({SITE}/about/)", '',
+     f"- [About First Tonne and its founder]({SITE}/about/)", '',
      '## Chapters (free to read)', '']
 for sec in SECS:
     if sec['kind'] == 'chapter':
