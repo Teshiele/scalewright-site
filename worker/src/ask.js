@@ -8,13 +8,13 @@ import * as CALC from '../../source/calc.js';
 const MIN_Q = 15, MAX_Q = 2000;
 const STOP = new Set(KB.stop);
 const CH = KB.chunks;
-const BY_SLUG = Object.fromEntries(LIB.cases.map((c) => [c.slug, c]));
+export const BY_SLUG = Object.fromEntries(LIB.cases.map((c) => [c.slug, c]));
 const CHAPTERS = (LIB.labels.chapters || []);
 const CH_IDS = CHAPTERS.map((c) => c.id);
 const TOOLS = Object.keys(LIB.labels.tool || {});
 const COURSES = LIB.courses || [];
 const COURSE_KEYS = COURSES.map((c) => c.key);
-const ROLES = KB.roles;
+export const ROLES = KB.roles;
 
 export function toks(t) {
   const out = [];
@@ -67,8 +67,8 @@ export function retrieve(query, context) {
   return out;
 }
 
-const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
-const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
+export const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
+export const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
 const CHAPTER_TEXT = CHAPTERS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}`).join('\n');
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 const COURSE_TEXT = COURSES.map((c) => `${c.key}: ${c.name}. ${c.blurb} Best for: ${c.for}`).join('\n');
@@ -165,7 +165,7 @@ if (COURSES.length) {
     properties: { key: { type: 'string', enum: [...COURSE_KEYS, 'none'] }, why: { type: 'string' } } };
 }
 
-const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
+export const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
 
 // The library's own numbers, computed from the coded cases (no model involved).
 function libraryBenchmark(p) {

@@ -5,11 +5,11 @@
 name: Assistant quality test
 on:
   push:
-    paths: ['worker/eval/**', 'worker/src/ask.js', 'source/calc.js', 'site/ask/kb.json', 'site/cases/data.json', '.github/workflows/assistant-eval.yml']
+    paths: ['worker/eval/**', 'worker/src/ask.js', 'worker/src/review.js', 'source/calc.js', 'site/ask/kb.json', 'site/cases/data.json', '.github/workflows/assistant-eval.yml']
   workflow_dispatch:
     inputs:
       mode:
-        description: 'search (free) or full (paid, about USD 2 to 3)'
+        description: 'search (free), full (paid, about USD 2 to 3) or review (paid, about USD 0.3: the document reviewer)'
         default: search
       only:
         description: 'Optional: question ids to run, comma separated (e.g. inv-1,eng-2)'
@@ -22,9 +22,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - name: Prepare
-        run: cp site/cases/data.json worker/src/library.json && cp site/ask/kb.json worker/src/kb.json && cd worker && npm install --no-audit --no-fund && npx esbuild src/ask.js --bundle --platform=node --format=esm --outfile=eval/.ask.mjs --log-level=warning
+        run: cp site/cases/data.json worker/src/library.json && cp site/ask/kb.json worker/src/kb.json && cd worker && npm install --no-audit --no-fund && npx esbuild src/ask.js --bundle --platform=node --format=esm --outfile=eval/.ask.mjs --log-level=warning && npx esbuild src/review.js --bundle --platform=node --format=esm --outfile=eval/.review.mjs --log-level=warning
       - name: Search check (free)
-        if: github.event_name == 'push' || inputs.mode != 'full'
+        if: github.event_name == 'push' || inputs.mode == 'search' || inputs.mode == ''
         working-directory: worker
         run: node eval/run.mjs --search
       - name: Full test (paid)
@@ -33,6 +33,12 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node eval/run.mjs ${{ inputs.only != '' && format('--only {0}', inputs.only) || '' }}
+      - name: Document review test (paid)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'review'
+        working-directory: worker
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node eval/review.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: assistant-eval-report, path: worker/eval/out/, if-no-files-found: ignore }

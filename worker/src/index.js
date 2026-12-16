@@ -5,6 +5,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
 import * as ASK from './ask.js';
 import * as SHARE from './share.js';
+import * as REVIEW from './review.js';
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
@@ -174,6 +175,39 @@ export default {
       const r = await SHARE.create(env, body);
       return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
     }
+    if (path === '/review') {
+      const v = REVIEW.validate(body);
+      if (v.error) return fail(v.error, 400, origin);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(ip, day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      const take = await (await lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day,
+        cap: +env.REVIEW_CAP || 5, perDay: +env.REVIEW_PER_IP || 2 }) })).json();
+      if (!take.ok) return fail(take.reason === 'cap' ? 'Today’s free reviews have all been used. Please try again tomorrow. The assistant and the case library are still open.'
+        : 'You have used your free reviews for today. Please try again tomorrow.', 429, origin);
+      const giveBack = () => lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day, give: true }) });
+      try {
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+        const reports = await ASK.reportChunks(env.LIBRARY, REVIEW.keywords(v.doc, 14).join(' ') + ' ' + v.focus, 5);
+        const { src, params } = REVIEW.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.REVIEW_EFFORT || env.ASK_EFFORT || 'medium', reports);
+        const { res, working, usage } = await ASK.answer(client, params);
+        if (res.stop_reason === 'refusal') { await giveBack(); return fail('The reviewer could not review this document. Please check it is a scale-up document and try again.', 422, origin); }
+        if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
+        const t = res.content.find((b) => b.type === 'text');
+        const out = REVIEW.clean(JSON.parse(t ? t.text : '{}'), src, v);
+        out.working = working.slice(0, 8);
+        if (!out.findings.length) throw new Error('empty review');
+        // Only counts are logged: never the document, its name or its text.
+        console.log('review ok', JSON.stringify({ kind: v.kind, role: v.role, chars: v.doc.length, calcs: working.map((w) => w.title), usage }));
+        return reply(out, 200, origin);
+      } catch (e) {
+        await giveBack();
+        console.log('review failed:', e && (e.status || ''), e && e.message);
+        return fail('The reviewer is not available right now. Please try again in a few minutes.', 503, origin);
+      }
+    }
     const isAsk = path === '/ask';
     let v = null, text = '', shortlist = [];
     if (isAsk) {
@@ -286,6 +320,18 @@ export class Limiter {
       await this.state.storage.put(k, m);
       const old = 'sh:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10);
       await this.state.storage.delete(old);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/rv') {
+      let r = (await this.state.storage.get('rv')) || { day: q.day, total: 0, ips: {} };
+      if (r.day !== q.day) r = { day: q.day, total: 0, ips: {} };
+      if (q.give) { r.total = Math.max(0, r.total - 1); r.ips[q.who] = Math.max(0, (r.ips[q.who] || 0) - 1); }
+      else {
+        if (r.total >= q.cap) return Response.json({ ok: false, reason: 'cap' });
+        if ((r.ips[q.who] || 0) >= q.perDay) return Response.json({ ok: false, reason: 'ip' });
+        r.total += 1; r.ips[q.who] = (r.ips[q.who] || 0) + 1;
+      }
+      await this.state.storage.put('rv', r);
       return Response.json({ ok: true });
     }
     let s = (await this.state.storage.get('s')) || { day: q.day, total: 0, ips: {} };

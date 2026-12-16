@@ -17,6 +17,9 @@ ASK_EFFORT = "medium"
 DAILY_CAP = "22"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
+# Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.
+REVIEW_CAP = "5"
+REVIEW_PER_IP = "2"
 
 [[durable_objects.bindings]]
 name = "LIMITER"
