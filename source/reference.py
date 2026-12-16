@@ -220,7 +220,7 @@ def build(g, L):
     ncs = f'{S["n"]} public cases coded the same way, ' if HAS else ''
     idx = ('<dl class="idx">' + (f'<div><dt>{S["n"]}</dt><dd><a href="/cases/">Public cases</a>, coded by stage, gate and outcome</dd></div>' if HAS else '') +
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, all free to read online</dd></div>'
-           f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
+           f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a> to check your own numbers</dd></div></dl>')
     seats = ''.join(f'<li><a href="/for/{k}/"><b>{r["name"]}</b><span>{r["short"]}</span><i aria-hidden="true">&rarr;</i></a></li>' for k, r in R.items())
     # ---------------- home: the console (mock-up) ----------------
     SEAT_SHORT = {'investor': 'Investor', 'board': 'Board', 'cto-founder': 'Founder',
@@ -289,7 +289,7 @@ def build(g, L):
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 <section class="tight"><div class="wrap"><p class="kick">Or start from your seat</p><h2 class="sec-h">Six seats, <em>six ways in.</em></h2>
 <ul class="h5s cseats">{seats}</ul>
-<p class="small mute ev-foot">Free to use, because the problems here are common and expensive, and more people should see them coming. <a href="/evidence/">The evidence</a> &middot; <a href="/library/">the four books</a> &middot; <a href="/tools/">the tools</a>.</p></div></section>
+<p class="small mute ev-foot">Open, because the problems here are common and expensive, and more people should see them coming. <a href="/evidence/">The evidence</a> &middot; <a href="/library/">the four books</a> &middot; <a href="/tools/">the tools</a>.</p></div></section>
 '''
     page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
@@ -350,7 +350,7 @@ def build(g, L):
                 ('evidence', f'{len(r["bench"])} benchmarks', 'published figures, every one with its source'),
             ] + ([('cases', f'{len(mine)} cases', f'tagged for {r["name"].lower()}, all coded the same way')] if HAS and mine else []) + [
                 ('read', f'{len(r["read"])} chapters', 'to read first, from the four free books'),
-                ('tools', f'{len(r["tools"])} tools', 'free, no sign-up, nothing stored'),
+                ('tools', f'{len(r["tools"])} tools', 'run in your browser'),
             ])
         askbtn = f'<a class="btn" href="/ask/?role={k}">Ask as {r["name"].lower()[:-1] if r["name"].lower().endswith("s") else r["name"].lower()}</a>' if g.ASK else ''
         body = f'''<section class="lib-hero rl-hero"><div class="wrap rl-g">
@@ -395,7 +395,7 @@ def build(g, L):
 <p>Every case links to its sources and shows when it was last checked. In the books, every claim that is not common knowledge carries a citation, and quotations are checked against the original.</p>
 <p>Nothing on this site comes from confidential material, and no current or former employer&rsquo;s projects are described.</p></div></div></section>
 <section class="alt tight" id="standards"><div class="wrap g2" style="align-items:start"><div><p class="kick">Editorial standards</p><h2>What you can rely on</h2></div><div class="prose">
-<ul><li><b>Cited and dated.</b> Facts link to sources; case pages show when they were last checked.</li><li><b>Composites are labelled.</b> The books use &ldquo;field notes&rdquo; to show how things typically go. They are clearly marked composites, never disguised true stories about real people or companies.</li><li><b>Fair to both sides.</b> The chapters set out the strongest case against their own advice.</li><li><b>Corrections.</b> If something is wrong, write to <a href="mailto:{CFG.get("contact_email") or "hello@teshiele.com"}">{CFG.get("contact_email") or "hello@teshiele.com"}</a>. Errors are fixed and the page&rsquo;s date is updated.</li><li><b>Independent.</b> No sponsors and no paid placements. The books are sold; everything else is free, with no sign-up.</li><li><b>AI, used openly.</b> AI tools help with research, drafting and checking. Every source is opened and every claim is reviewed by the author before it is published.</li></ul></div></div></section>
+<ul><li><b>Cited and dated.</b> Facts link to sources; case pages show when they were last checked.</li><li><b>Composites are labelled.</b> The books use &ldquo;field notes&rdquo; to show how things typically go. They are clearly marked composites, never disguised true stories about real people or companies.</li><li><b>Fair to both sides.</b> The chapters set out the strongest case against their own advice.</li><li><b>Corrections.</b> If something is wrong, write to <a href="mailto:{CFG.get("contact_email") or "hello@teshiele.com"}">{CFG.get("contact_email") or "hello@teshiele.com"}</a>. Errors are fixed and the page&rsquo;s date is updated.</li><li><b>Independent.</b> No sponsors and no paid placements.</li><li><b>AI, used openly.</b> AI tools help with research, drafting and checking. Every source is opened and every claim is reviewed by the author before it is published.</li></ul></div></div></section>
 <section class="tight" id="who"><div class="wrap g2" style="align-items:center"><div><p class="kick">Who is behind it</p><h2>Founded by Teshiele Devprasad</h2><p class="mute">{g.BIO_SHORT}</p><p><a class="btn ghost" href="/about/">About the author</a></p></div><div>{g.photo('ph-a')}</div></div></section>
 <section class="alt tight" id="cite"><div class="wrap g2" style="align-items:start"><div><p class="kick">How to cite</p><h2>Using this reference</h2></div><div class="prose">
 <p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; First Tonne case library, FirstTonne.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>

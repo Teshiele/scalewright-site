@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '25'
+V = '26'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -224,7 +224,7 @@ HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
 gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
-         f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source. Free, no sign-up.',
+         f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
          ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
@@ -265,7 +265,7 @@ kind_btns = ''.join(f'<button type="button" class="arole rkind" data-v="{k}" ari
                     for k, t in [('deck', 'Investor deck'), ('plan', 'Business or project plan'), ('tea', 'Techno-economic analysis'), ('grant', 'Grant or loan application'), ('design', 'Design basis or technical report'), ('other', 'Something else')])
 rrole_btns = ''.join(f'<button type="button" class="arole rrole" data-v="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in ROLE_LABEL.items())
 rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
-<p class="kick">Red-team review &middot; Free &middot; No sign-up<span class="beta">Beta</span></p>
+<p class="kick">Red-team review<span class="beta">Beta</span></p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
 <p class="lede w">A sceptical diligence read of your deck, plan, TEA or grant application, tested against the library.</p>
 <p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>
@@ -436,7 +436,7 @@ if os.path.exists(ll_path):
     _seats = [(os.path.basename(x)[:-5], json.load(open(x, encoding='utf-8'))['title'])
               for x in sorted(glob.glob(os.path.join(HERE, 'scope', '*.json')))]
     W = ['', '<!-- work:start -->', '## Tools, process routes and scope of work', '',
-         'Free, no sign-up. The calculators and the estimate scorer run in the reader\u2019s own browser; nothing is sent anywhere.', '',
+         'The calculators and the estimate scorer run in the reader\u2019s own browser; nothing is sent anywhere.', '',
          f'- [Scale-up calculators]({SITE}/calc/): RAND pioneer plant cost growth and start-up performance, learning curve, levelised unit cost, vessel and agitation scale-up, heat removal, kLa, reaction heat screen',
          f'- [Score your cost estimate]({SITE}/estimate/): thirteen checks from the GAO cost estimating and schedule guides, with the NETL process and project contingency ranges',
          f'- [Red-team a document]({SITE}/review/): paste or upload a deck, plan or techno-economic analysis and get the questions a sceptical engineer would ask']

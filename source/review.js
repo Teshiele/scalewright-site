@@ -105,7 +105,7 @@
   /* The bot-check script is blocked on some networks; say so rather than inviting a retry that cannot work. */
   var BLOCKED = '<b>The bot check cannot load on this network.</b> This page uses Cloudflare Turnstile to keep '
     + 'automated traffic out, and some office, campus and government networks block it. The AI part will not work '
-    + 'from here, however many times you try. Everything else on the site does, with no check and no sign-up: the '
+    + 'from here, however many times you try. Everything else on the site does, with no check: the '
     + '<a href="/cases/">case library</a>, the <a href="/routes/">process routes</a>, the '
     + '<a href="/answers/">sourced answers</a>, the <a href="/calc/">calculators</a> and '
     + '<a href="/estimate/">scoring your own estimate</a>. On a phone off the office network, it works normally.';

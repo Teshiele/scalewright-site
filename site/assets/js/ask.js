@@ -67,7 +67,7 @@
      succeed. Say what happened, and point at the parts of the site that need no check at all. */
   var BLOCKED = '<b>The bot check cannot load on this network.</b> The assistant uses Cloudflare Turnstile to keep '
     + 'automated traffic out, and some office, campus and government networks block it. Asking a question will not work '
-    + 'from here, however many times you try. Everything else on the site does, with no check and no sign-up: the '
+    + 'from here, however many times you try. Everything else on the site does, with no check: the '
     + '<a href="/cases/">case library</a>, the <a href="/routes/">process routes</a>, the '
     + '<a href="/answers/">sourced answers</a>, the <a href="/calc/">calculators</a> and '
     + '<a href="/estimate/">scoring your own estimate</a>. On a phone off the office network, the assistant works normally.';
@@ -679,7 +679,7 @@
       var j = r[0].j.answer; j.shared = true; j.q = r[0].j.q || '';
       document.title = j.title + ' | Shared briefing | First Tonne';
       var hero = F.closest('section'), kk = $('.kick', hero), h1 = $('h1', hero), le = $('#alede');
-      if (kk) kk.innerHTML = 'Your turn &middot; Free &middot; No sign-up'; if (h1) h1.innerHTML = 'Get a briefing on <em>your</em> project';
+      if (kk) kk.innerHTML = 'Your turn'; if (h1) h1.innerHTML = 'Get a briefing on <em>your</em> project';
       if (le) le.textContent = 'Ask in your own words. You get a verdict, the numbers and the closest real cases in about a minute, with every point linked to its source.';
       show(j, DATA); var mine = MINE()[SM[1]];
       if (mine) { var p2 = document.createElement('p'); p2.className = 'small'; p2.innerHTML = 'You shared this briefing. <button type="button" class="linkbtn" id="ashstop2">Stop sharing</button>'; $('#aans').insertBefore(p2, $('#aans .aact'));

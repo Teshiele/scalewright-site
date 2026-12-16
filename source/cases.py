@@ -433,7 +433,7 @@ MATCH_SOURCES = _match_sources()
 api = CONF.get('matcher_api', '').strip(); site_key = CONF.get('turnstile_sitekey', '').strip()
 ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
 body = f'''<section class="hero lib-hero"><div class="wrap">
-<p class="kick">Case matcher &middot; Free &middot; No sign-up</p>
+<p class="kick">Case matcher</p>
 <h1 class="display" style="font-size:clamp(48px,7.5vw,96px)">Who has been <em>here</em> before?</h1>
 <p class="lede w">Describe your technology in a sentence or two and see the closest cases and the gates most at risk.</p>
 <form class="mform" id="mform" data-api="{esc(api)}" data-sitekey="{esc(site_key)}">
@@ -449,7 +449,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <p>It is a starting point for your own thinking, not advice. Read the cases and their sources before relying on them.</p></div></section>
 {MATCH_SOURCES}'''
 gen.page('/cases/match/', 'Case matcher: find deep tech scale-up cases like your project',
-         'Describe your deep tech project and find the most similar scale-up cases, the gates at risk, and the book chapters and tools to read first. Free, no sign-up.',
+         'Describe your deep tech project and find the most similar scale-up cases, the gates at risk, and the book chapters and tools to read first.',
          body, cur='/cases/', head=HEAD + ts, tail=TAIL,
          ld=[{'@type': 'WebApplication', 'name': 'Deep tech case matcher', 'url': SITE + '/cases/match/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])

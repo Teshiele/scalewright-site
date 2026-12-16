@@ -153,14 +153,14 @@ def build(g):
         sc=''.join(f'<button type="button" class="chip" data-k="stage" data-v="{a}" aria-pressed="false">{n}</button>' for a,_,n,_,_ in STAGES)
         tc=''.join(f'<button type="button" class="chip" data-k="topic" data-v="{a}" aria-pressed="false">{n}</button>' for a,n in TOPICS)
         nos=''.join(f'<li><b>{rn}:</b> '+' &middot; '.join(f'<a href="/path/{ra}/{sa}/">{sn}</a>' for sa,_,sn,_,_ in STAGES)+'</li>' for ra,_,rn,_ in ROLES)
-        return f'''<div class="pk" id="find"><h2>Find your path{ast()}</h2><p class="sub">Two taps. You&rsquo;ll get the book to start with, the chapters to read first, the gate to check and the tools for your stage.</p>
+        return f'''<div class="pk" id="find">{'' if full else f'<h2>Find your path{ast()}</h2>'}<p class="sub">Two taps. You&rsquo;ll get the book to start with, the chapters to read first, the gate to check and the tools for your stage.</p>
 <div class="pk-row"><span class="pk-l">I am</span><div class="chips">{rc}</div></div>
 <div class="pk-row"><span class="pk-l">My project is</span><div class="chips">{sc}</div></div>
 <div class="pk-row"><span class="pk-l">Most on my mind <small>(optional)</small></span><div class="chips">{tc}</div></div>
-<div class="pk-go"><span>No sign-up. Nothing is stored; your choices live only in the link.</span><a class="btn" id="pk-go" href="/path/" aria-disabled="true">Show my reading path</a></div>
+<div class="pk-go"><span>Your choices live only in the link.</span><a class="btn" id="pk-go" href="/path/" aria-disabled="true">Show my reading path</a></div>
 <noscript><ul class="pk-ns">{nos}</ul></noscript></div>'''
     # /path/ index: picker plus every path as plain links
-    allp=''.join(f'<div class="pth-ix"><h3>{rn}</h3><ul>'+''.join(f'<li><a href="/path/{ra}/{sa}/">{sn}</a></li>' for sa,_,sn,_,_ in STAGES)+'</ul></div>' for ra,_,rn,_ in ROLES)
+    allp=''.join(f'<div class="pth-ix"><p class="rc-n">{rn}</p><ul>'+''.join(f'<li><a href="/path/{ra}/{sa}/">{sn}</a></li>' for sa,_,sn,_,_ in STAGES)+'</ul></div>' for ra,_,rn,_ in ROLES)
     page('/path/','Find your path through the deep tech scale-up library',
          'Pick your role and your project&rsquo;s stage, and get the book, chapters, gate and tools to start with, from Teshiele Devprasad&rsquo;s field guides on scaling deep tech.'.replace('&rsquo;',"'"),
          f'<section class="lib-hero"><div class="wrap"><p class="kick">Find your path</p><h1>Where should<br><em>you start?</em></h1>{picker(True)}</div></section>'
