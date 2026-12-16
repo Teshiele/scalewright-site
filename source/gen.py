@@ -244,7 +244,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=42">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=43">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -727,14 +727,14 @@ f'''<section class="hero ab-site"><div class="wrap">
 <div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
 <div><h2 class="ab-h">Teshiele <em>Devprasad</em></h2>
 <p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
-<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div></div></div>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div>
+<div class="ctas ab-ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div></div>
 <div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods. I&rsquo;ve held senior roles at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
 <p>The work has always followed one arc: novel technologies taken from the lab to commercial scale. The bench chemistry and the pilot plant, the first-of-a-kind plant and its commissioning, and the teams that design, build and run them.</p></div></div>
 <div class="ab-row"><p class="ab-k">Why First Tonne</p><div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
 <p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place. The books are built on published, cited cases and labelled composite field notes.</p></div></div>
 </div>
 <p class="small mute ab-ai">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
-<div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div>
 </div></section>
 ''',cur='/about/')
 
