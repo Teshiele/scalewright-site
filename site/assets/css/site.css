@@ -1491,3 +1491,6 @@ body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!i
 .ab-tr p{font-size:16px;line-height:1.6;color:var(--soft);margin:0}
 .ab-fd{padding-top:56px!important}
 @media (max-width:900px){.ab-trust{grid-template-columns:1fr;gap:28px}}
+/* About: no orphan words, AI note on one line (v42) */
+.ab-story p,.ab-tr p,.ab-seat .rc-t,.ab-cards .rc-t{text-wrap:pretty}
+.ab-fd .ab-ai{max-width:none!important}
