@@ -1,0 +1,490 @@
+{
+ "family": "electrode-manufacturing",
+ "title": "Battery electrode and cell manufacturing (wet coating, dry electrode, formation)",
+ "challenge": "Hit yield and throughput on coating, drying, calendering and formation, where scrap and time in the plant decide the economics.",
+ "industries": [
+  "batteries",
+  "mobility",
+  "energy storage"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Cell plants rarely fail on chemistry. They fail on yield and time. Fraunhofer FFB and RWTH Aachen report scrap of 15 to 30% in a cell plant's first years and still about 10% after five, at about EUR 30,000 a day for each point at full rate. The cost and energy sit in two places: drying with solvent recovery plus the dry room take about three quarters of the energy per cell in the pilot data quoted by Liu and co-authors, and formation and aging take about a third of the cost and up to a quarter of the floor, with cells waiting days to weeks before a defect made at coating is found. Every route here is an attempt to remove one of those two weights: water or dry processing to remove the solvent, faster formation to remove the wait. None is free, and the sources read show the dry and fast routes are still proven on far fewer cells than the incumbent.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "nmp-slurry-cathode",
+   "name": "Solvent slurry with NMP and PVDF (the incumbent cathode line)",
+   "summary": "Active material, carbon and PVDF binder are mixed into a slurry in NMP, coated onto aluminium foil, dried in a long convection oven, and the NMP is condensed and recovered. It is the line every gigafactory buys first, which is why its weak points are so well measured: drying and the dry room dominate the energy bill, and the solvent loop is a plant of its own.",
+   "unit_ops": [
+    "slurry mixing",
+    "slot-die coating",
+    "convection drying",
+    "NMP condensation and recovery",
+    "calendering",
+    "slitting",
+    "vacuum drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The reference process in the Argonne BatPaC cost model used by Liu and co-authors (a 67 Ah NMC622/graphite cell, 100,000 vehicle packs a year): coating and drying are about 15% of manufacturing cost and solvent recovery a further 4.6%. On a 32 Ah pilot line the same review reports drying and solvent recovery at about 47% of the energy per cell and the dry room at about 29%; coating itself is about 1%.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Every step is bought equipment with a long record. The RAND screen still counts solids handling, which is fair: slurry rheology and coating defects are where a new line loses its first year."
+   },
+   "strengths": [
+    "Equipment, suppliers and operators exist at scale; the risk is in running it, not in inventing it",
+    "Works for every cathode chemistry in use today, including the nickel-rich ones that water damages",
+    "Line speeds are well characterised: coating 35 to 80 m/min, calendering 60 to 100 m/min in the Liu review"
+   ],
+   "watch_outs": [
+    "NMP is toxic with strict emission rules, so recovery is mandatory; the Liu review reports 20 to 30% loss on reuse",
+    "Drying and solvent recovery are the largest energy users in the cell plant, so a cheap power assumption carries the case",
+    "The dryer is long and fixed: a line built for one coat weight and speed does not easily take a thicker electrode"
+   ],
+   "failure_modes": [
+    "Binder migration to the surface during fast drying, which weakens adhesion and raises resistance",
+    "Cracking and edge defects in thick coatings",
+    "Scrap during ramp-up: Fraunhofer FFB and RWTH report 15 to 30% early in a cell plant's life and about 10% still after five years"
+   ],
+   "control": "Slurry viscosity and solids content, coat weight across the web, dryer zone temperatures and air flow, residual NMP, calendered thickness and porosity. Defects are cheapest to catch at coating; the Fraunhofer estimate puts each point of reject rate at about EUR 30,000 a day at full rate.",
+   "safety": "NMP exposure limits and emissions; solvent vapour in the dryer and recovery loop; dust from dry active-material handling, which includes nickel and cobalt compounds. The dry room is a utility, but its failure is a quality event across the whole line.",
+   "patents": {
+    "note": "The slurry route itself is long out of patent. Current filings sit on binders, dryer designs and in-line inspection, so check the specific equipment and binder you license.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the dryer at the target line speed and coat weight and measure residual solvent and adhesion, not just appearance",
+    "Measure scrap by defect type on the first hundred rolls and price it at the plant's full rate",
+    "Model the energy for drying, solvent recovery and the dry room at your site's power price before trusting a cost per kWh"
+   ],
+   "sources": [
+    "liu-iscience-2021",
+    "ffb-rampup-2024",
+    "degen-2023"
+   ]
+  },
+  {
+   "id": "aqueous-anode",
+   "name": "Water-based anode slurry (graphite with CMC and SBR)",
+   "summary": "The anode side already runs on water: graphite (and now silicon blends) with a cellulose thickener and a rubber binder, coated on copper. No solvent recovery, so the dryer is simpler. The open question is moisture, because graphite holds more water than a cathode and water ends up in the cell.",
+   "unit_ops": [
+    "slurry mixing in water",
+    "slot-die coating on copper",
+    "drying",
+    "calendering",
+    "vacuum drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Both the Liu review and the Rolandi review treat water-based CMC/SBR anodes as established practice for graphite and silicon-containing anodes. Neither names plants; the point is that it is the default, not an option.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 0,
+    "note": "The standard anode route. A silicon-rich anode changes the binder and the swelling, which is where new steps creep back in."
+   },
+   "strengths": [
+    "No toxic solvent and no recovery plant",
+    "Lower drying temperature than an NMP line",
+    "Decades of production experience on graphite"
+   ],
+   "watch_outs": [
+    "Graphite retains more moisture than cathodes, so the post-drying step matters; the Liu review cites an argon-purge post-drying that reached 326 ppm moisture in 20 minutes at 20 C",
+    "Silicon blends swell, which stresses a binder chosen for graphite",
+    "Copper foil is thin and tears; web handling becomes a yield issue at speed"
+   ],
+   "failure_modes": [
+    "Residual water reacting in the cell and consuming lithium at formation",
+    "Coating cracks from capillary stress during drying",
+    "Delamination after calendering when elastic recovery is high"
+   ],
+   "control": "Moisture after vacuum drying, coat weight, porosity after calendering, and adhesion. Water content is the number that links this step to formation yield.",
+   "safety": "Few process hazards compared with the cathode line; dust from graphite and silicon handling, and the hydrogen risk if silicon slurries react with water, which needs checking for each silicon grade.",
+   "patents": {
+    "note": "The CMC/SBR combination is old practice. New filings cover silicon-tolerant binders and pre-lithiation.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure moisture in the finished electrode and track it against first-cycle loss in formation",
+    "Check slurry stability over the hours the line actually holds it",
+    "For silicon blends, test adhesion after calendering and after the first cycles, not just as coated"
+   ],
+   "sources": [
+    "liu-iscience-2021",
+    "rolandi-2024"
+   ]
+  },
+  {
+   "id": "aqueous-cathode",
+   "name": "Water-based cathode slurry",
+   "summary": "The same slurry line with water in place of NMP. The prize is the solvent recovery plant and its energy; the price is chemistry, because nickel-rich layered oxides react with water.",
+   "unit_ops": [
+    "pH-controlled slurry mixing",
+    "coating on aluminium (often carbon-coated)",
+    "drying",
+    "calendering"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The Rolandi review reports pilot-line upscaling of a water-based NMC811 route and a 5 kg slurry demonstration, but no industrial production for nickel-rich cathodes. The Liu review notes a water-based cathode binder from PPG. LiFePO4 is named as the easier candidate.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "Two new steps in effect: slurry pH control and protection of the particle or the foil. The balances are lab and pilot numbers."
+   },
+   "strengths": [
+    "Removes NMP and its recovery plant; Wood and co-authors at Oak Ridge estimate USD 3 to 6 million of capital saved for a plant of 100,000 ten-kWh packs a year",
+    "Reviews report about an order of magnitude less energy to fabricate than NMP electrodes",
+    "Lower drying temperatures and shorter drying"
+   ],
+   "watch_outs": [
+    "The same Oak Ridge study puts all electrode manufacturing at only 8 to 9% of pack cost, so the saving is in capital and environment more than in cost per kWh",
+    "Nickel-rich cathodes leach lithium in water, forming LiOH and Li2CO3, and the slurry pH rises above 9",
+    "High pH corrodes the aluminium foil and releases hydrogen"
+   ],
+   "failure_modes": [
+    "Surface degradation of the active material and a resistive rock-salt layer, which costs capacity",
+    "Foil corrosion and gas at the coating head",
+    "Cracking during drying from capillary stress",
+    "Capacity below the NMP electrode even with pH control, as the Liu review reports for phosphoric acid additions"
+   ],
+   "control": "Slurry pH and the time the slurry is held before coating, foil condition, residual moisture, and first-cycle capacity against an NMP control.",
+   "safety": "Removes the NMP exposure and emission hazard. Hydrogen from foil corrosion in a high-pH slurry is the new one to check.",
+   "patents": {
+    "note": "Active ground: binders, pH modifiers and particle coatings for aqueous cathode processing. Search on the specific binder and coating before choosing one.",
+    "examples": []
+   },
+   "first_tests": [
+    "Hold the slurry for the line's real residence time and track pH, gas and viscosity",
+    "Compare first-cycle capacity and impedance growth against the same material coated from NMP",
+    "Price the whole case on capital saved, not on cost per kWh"
+   ],
+   "sources": [
+    "rolandi-2024",
+    "wood-drying-2017",
+    "liu-iscience-2021"
+   ]
+  },
+  {
+   "id": "dry-ptfe-film",
+   "name": "Dry electrode: PTFE fibrillation and calendered film",
+   "summary": "No solvent at all. Active material, carbon and PTFE are mixed under high shear so the PTFE draws into fibres that hold the powder, then the mix is calendered into a free-standing film and laminated onto foil. It removes the dryer and the solvent plant and allows thick electrodes; it moves the difficulty into powder mixing and into PTFE's chemistry.",
+   "unit_ops": [
+    "dry powder blending",
+    "high-shear fibrillation (jet mill, extruder or roller mill)",
+    "calendering to film",
+    "lamination onto current collector"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Maxwell Technologies used the method for ultracapacitor electrodes and announced a battery dry electrode in 2017; Tesla acquired Maxwell in 2019 and presented the 4680 cell in 2020, with electrodes up to 250 micrometres and 6 mAh per square centimetre reported in the Wang review. Bosch, Toyota and TU Dresden are also named as active. The sources read do not say how much production uses dry electrodes today, so treat volume claims as the company's own.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 0,
+    "note": "Fibrillation and free-standing film handling are new steps for a cell plant, and the whole route is solids handling, which RAND weights heavily."
+   },
+   "strengths": [
+    "No dryer, no solvent recovery and no NMP, the two biggest energy users in the incumbent line",
+    "Thick electrodes: the Wang review cites dry LNMO electrodes stable to 9.5 mAh per square centimetre where wet ones declined above 4",
+    "Maxwell reported a 4 mAh per square centimetre NMC111/graphite full cell keeping 90% capacity after 1,500 cycles (company data via the Liu review)"
+   ],
+   "watch_outs": [
+    "PTFE reacts with lithium at the anode, forming LiF and costing lithium; one study cited reports initial reversible capacity below 70%",
+    "Fibrillation depends on shear, temperature (strongest above about 30 C) and feed rate, so mixing is now the critical step",
+    "Higher impedance at the foil interface is a reported weakness"
+   ],
+   "failure_modes": [
+    "Powder shedding during calendering and after cycling",
+    "Uneven adhesion when fibres are too coarse or too many",
+    "First-cycle lithium loss on the anode side from PTFE"
+   ],
+   "control": "Shear energy and temperature in fibrillation, film thickness and density from the calender, adhesion to foil, and first-cycle efficiency. Impedance after lamination is the early warning.",
+   "safety": "Fine dry powders of nickel and cobalt compounds handled in bulk, without a solvent to keep them down; dust control and exposure become the main process hazard.",
+   "patents": {
+    "note": "Dense and owned. The Maxwell family is now listed under Tesla; check freedom to operate before choosing PTFE fibrillation for cells.",
+    "examples": [
+     {
+      "number": "US7791860B2",
+      "title": "Particle based electrodes and methods of making same",
+      "assignee": "Maxwell Technologies Inc (now listed as Tesla Inc)",
+      "year": 2010,
+      "url": "https://patents.google.com/patent/US7791860"
+     },
+     {
+      "number": "US10741843B2",
+      "title": "Dry energy storage device electrode and methods of making the same",
+      "assignee": "Maxwell Technologies, Inc. (now listed as Tesla, Inc.)",
+      "url": "https://patents.google.com/patent/US10741843"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure first-cycle efficiency on both electrodes against a wet-coated control, to size the PTFE penalty",
+    "Run the fibrillation step at production shear and feed rate, not lab batches, and map film strength against them",
+    "Test adhesion and impedance after lamination and again after 100 cycles"
+   ],
+   "sources": [
+    "wang-materials-2023",
+    "liu-iscience-2021"
+   ]
+  },
+  {
+   "id": "dry-powder-deposition",
+   "name": "Dry powder deposition (electrostatic spray or powder printing, then hot pressing)",
+   "summary": "A second solvent-free family: charged powder is sprayed or printed onto the foil and fixed by heat and pressure, usually with a PVDF binder that melts rather than dissolves. It avoids the PTFE chemistry problem but has not shown the thickness control a production line needs.",
+   "unit_ops": [
+    "dry blending with thermoplastic binder",
+    "electrostatic spray or powder printing",
+    "hot pressing or hot rolling"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "University work (Worcester Polytechnic Institute and co-workers): a dry-printed electrode reported 650 cycles and 80% capacity after 500, an expected saving of about 20% and production time cut from hours to minutes. No production use is reported in the sources read.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 0,
+    "note": "New deposition, new fixing step and new binder behaviour, with lab-scale balances only."
+   },
+   "strengths": [
+    "No solvent and no dryer",
+    "Uses PVDF, so it avoids the anode-side PTFE reaction",
+    "Fast: hours to minutes in the published work"
+   ],
+   "watch_outs": [
+    "The Wang review lists thickness control, upgradability, compatibility with existing lines and efficiency against wet processing as unsolved",
+    "The 20% saving is the authors' expectation, not a plant result",
+    "Melt-extrusion variants need high de-binding and sintering temperatures"
+   ],
+   "failure_modes": [
+    "Uneven coat weight across the web",
+    "Poor adhesion after hot pressing at line speed",
+    "Binder distribution that differs from slurry-cast electrodes, changing rate capability"
+   ],
+   "control": "Coat weight uniformity, press temperature and pressure, adhesion, and porosity after pressing.",
+   "safety": "Fine charged powders in air, which adds ignition and dust exposure questions to the usual metal-oxide handling.",
+   "patents": {
+    "note": "University and start-up filings exist on dry powder coating methods; none was verified for this page.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure coat-weight variation across the full web width at the target speed",
+    "Compare rate capability with a slurry-cast electrode of the same loading",
+    "Check dust ignition properties of the powder blend"
+   ],
+   "sources": [
+    "liu-dryprint-2017",
+    "wang-materials-2023"
+   ]
+  },
+  {
+   "id": "formation-conventional",
+   "name": "Conventional formation and aging",
+   "summary": "Every cell is charged slowly for its first cycles to grow the protective layers on both electrodes, then held for days to weeks so cells that leak current can be found and binned. It is the cheapest step in energy and among the most expensive in time, space and capital.",
+   "unit_ops": [
+    "electrolyte wetting",
+    "slow formation cycling",
+    "degassing (pouch cells)",
+    "high-temperature and room-temperature aging",
+    "open-circuit voltage checks and grading"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Wood, Li and An at Oak Ridge: wetting and formation take 3 to 7 days and aging can add up to two more weeks, and these end-of-line steps can occupy up to 25% of the plant floor. In the BatPaC case in the Liu review, formation and aging are about 32% of manufacturing cost but only about 0.5% of energy.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 0,
+    "note": "Mature practice. The risk is not the step but how long it hides a defect made upstream."
+   },
+   "strengths": [
+    "Well understood and built by many equipment makers",
+    "It is also the plant's quality gate: aging finds cells with high self-discharge before they ship",
+    "Low energy use for the cost it carries"
+   ],
+   "watch_outs": [
+    "Up to a third of manufacturing cost in the BatPaC case and up to a quarter of floor space",
+    "Weeks of work in progress, so a fault upstream is found long after thousands more cells are made",
+    "Scrap discovered at grading is the most expensive scrap in the plant, carrying every upstream cost"
+   ],
+   "failure_modes": [
+    "High self-discharge cells found only after weeks of aging",
+    "Gas in pouch cells from residual moisture or electrolyte decomposition",
+    "Capacity spread that forces wide binning and lowers sellable yield"
+   ],
+   "control": "Formation current and voltage limits, temperature, gas volume, open-circuit voltage drift during aging, and the grading rules that bin cells.",
+   "safety": "Thousands of charged cells in one hall: thermal runaway in one cell must not spread, so rack spacing, detection and suppression are part of the design. Charged cells also carry energy into storage.",
+   "patents": {
+    "note": "Formation equipment and protocols are patented by cell and equipment makers; protocols in particular are often kept as know-how rather than filed.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the time from coating to a graded cell, and how many cells are in progress when a defect is found",
+    "Track self-discharge at aging back to coating and moisture data, so the cause is found upstream",
+    "Size the formation hall from the real cycle time, not the equipment brochure"
+   ],
+   "sources": [
+    "wood-joule-2019",
+    "liu-iscience-2021"
+   ]
+  },
+  {
+   "id": "formation-fast",
+   "name": "Fast formation protocols",
+   "summary": "Change the formation recipe rather than the equipment: higher current in a narrower voltage window, fewer cycles, so cells leave the hall in hours rather than days. Published work suggests the faster recipe can also give a longer life, which is unusual for a cost cut.",
+   "unit_ops": [
+    "formation cycling with a revised current and voltage window",
+    "early resistance diagnostic",
+    "aging and grading"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Weng and co-authors (Michigan and Stanford) compared a 14-hour fast protocol with a 56-hour baseline on 40 NMC/graphite pouch cells: fast-formed cells lasted more than 100 cycles longer to 70% capacity, and a ten-second resistance at 5% state of charge predicted life (correlation -0.84). The Liu review reports an Oak Ridge protocol 8.5 times faster than a three-cycle 0.05C baseline, about 14 hours. Plant adoption is not reported in the sources read.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 0,
+    "note": "One changed step, but the evidence is from tens of pouch cells, not a production line."
+   },
+   "strengths": [
+    "Cuts the longest step in the plant with the equipment already installed",
+    "Published results show no life penalty, and in one study a gain",
+    "An early resistance check can flag a poor cell within about three cycles"
+   ],
+   "watch_outs": [
+    "Forty cells in one chemistry and format are a lead, not a qualification",
+    "The best window depends on the chemistry; a lower cut-off voltage that halved formation time for LCO/graphite is described as controversial in the Liu review",
+    "Fast formation does not shorten aging, which is what finds self-discharge"
+   ],
+   "failure_modes": [
+    "A protocol tuned on one chemistry applied to another",
+    "Thinner or less stable SEI on cells that are not as uniform as the lab set",
+    "Saving formation time but leaving the aging bottleneck in place"
+   ],
+   "control": "Formation current, voltage window and temperature; low state-of-charge resistance as an early lifetime signal; capacity fade on a retained sample.",
+   "safety": "As conventional formation; higher currents raise heat in the racks, so check cell temperature in a full rack, not one cell.",
+   "patents": {
+    "note": "Formation recipes are mostly held as know-how; academic protocols are published openly.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run fast and baseline formation side by side on cells from the same production lot, with enough cells per group to see a difference",
+    "Measure low state-of-charge resistance after formation and track it against cycle life",
+    "Check that aging and grading, not formation, are now the time limit"
+   ],
+   "sources": [
+    "weng-arxiv-2022",
+    "liu-iscience-2021",
+    "wood-esm-2020"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are building your first cell line and need it to work",
+   "prefer": "nmp-slurry-cathode",
+   "why": "The incumbent is the only route with years of plant data and equipment you can buy. Spend the novelty budget on yield, because scrap is what sinks new plants."
+  },
+  {
+   "if": "Capital and permitting are tight and your cathode is LFP or lower-nickel",
+   "prefer": "aqueous-cathode",
+   "why": "Water removes the NMP recovery plant, estimated at USD 3 to 6 million of capital in the Oak Ridge study, and the chemistry is kinder than with nickel-rich layered oxides."
+  },
+  {
+   "if": "You want thick, high-loading electrodes and can live with a powder-handling plant",
+   "prefer": "dry-ptfe-film",
+   "why": "It removes the dryer entirely and has shown loadings wet coating struggles with. Size the anode-side PTFE loss and check the Maxwell and Tesla patents first."
+  },
+  {
+   "if": "Formation is your bottleneck and you have a line running",
+   "prefer": "formation-fast",
+   "why": "It changes the recipe, not the hall. Prove it on your own chemistry with enough cells per group, and remember aging, not formation, may then be the limit."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Removing the wetting, formation and aging wait through particle coatings",
+   "why_thin": "Wood, Li and An propose surface coatings on active material powders as a way to shorten or remove these steps, but the sources read show no production data.",
+   "source": "wood-joule-2019"
+  },
+  {
+   "idea": "Early lifetime prediction from one resistance reading",
+   "why_thin": "A ten-second resistance at 5% state of charge predicted cycle life in 40 pouch cells. It has not been shown on a production population, where it could replace weeks of aging tests.",
+   "source": "weng-arxiv-2022"
+  },
+  {
+   "idea": "Energy per kWh of cell as a design target",
+   "why_thin": "Degen and co-authors put today's cell plants at 20 to 40 kWh of energy per kWh of cells, with up to 66% saving possible by 2040, but few plant cases publish their own figure.",
+   "source": "degen-2023"
+  }
+ ],
+ "source_list": {
+  "liu-iscience-2021": {
+   "title": "Current and future lithium-ion battery manufacturing",
+   "publisher": "iScience 24(4) 102332 (Liu, Zhang, Wang and Wang)",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8050716"
+  },
+  "wood-joule-2019": {
+   "title": "Formation Challenges of Lithium-Ion Battery Manufacturing",
+   "publisher": "Joule 3(12) 2884-2888 (Wood, Li and An), Oak Ridge National Laboratory",
+   "year": 2019,
+   "url": "https://www.ornl.gov/publication/formation-challenges-lithium-ion-battery-manufacturing"
+  },
+  "wood-esm-2020": {
+   "title": "Perspectives on the relationship between materials chemistry and roll-to-roll electrode manufacturing for high-energy lithium-ion batteries",
+   "publisher": "Energy Storage Materials 29 (Wood et al.), Oak Ridge National Laboratory",
+   "year": 2020,
+   "url": "https://www.osti.gov/pages/servlets/purl/1630512"
+  },
+  "weng-arxiv-2022": {
+   "title": "Predicting the impact of formation protocols on battery lifetime immediately after manufacturing",
+   "publisher": "arXiv 2203.14158 (Weng, Mohtat, Attia, Sulzer, Lee, Less and Stefanopoulou)",
+   "year": 2022,
+   "url": "https://arxiv.org/pdf/2203.14158"
+  },
+  "wood-drying-2017": {
+   "title": "Technical and economic analysis of solvent-based lithium-ion electrode drying with water and NMP",
+   "publisher": "Drying Technology 36(2) (Wood, Quass, Li, Ahmed, Ventola and Daniel)",
+   "year": 2017,
+   "url": "https://www.osti.gov/pages/biblio/1459888-technical-economic-analysis-solvent-based-lithium-ion-electrode-drying-water-nmp"
+  },
+  "rolandi-2024": {
+   "title": "Unlocking sustainable power: advances in aqueous processing and water-soluble binders for NMC cathodes in high-voltage Li-ion batteries",
+   "publisher": "Royal Society of Chemistry (Rolandi, de Meatza, Casado, Forsyth, Mecerreyes and Pozo-Gonzalo), review",
+   "year": 2024,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2024/su/d4su00098f"
+  },
+  "wang-materials-2023": {
+   "title": "A Polytetrafluoroethylene-Based Solvent-Free Procedure for the Manufacturing of Lithium-Ion Batteries",
+   "publisher": "Materials 16(22) 7232, review",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10673244"
+  },
+  "liu-dryprint-2017": {
+   "title": "Scalable Dry Printing Manufacturing to Enable Long-Life and High Energy Lithium-Ion Batteries",
+   "publisher": "Advanced Materials Technologies 2(10) (Liu, Ludwig et al.)",
+   "year": 2017,
+   "url": "https://www.osti.gov/pages/biblio/1375822-scalable-dry-printing-manufacturing-enable-long-life-high-energy-lithium-ion-batteries"
+  },
+  "ffb-rampup-2024": {
+   "title": "Mastering Ramp-up of Battery Production (white paper; press release)",
+   "publisher": "Fraunhofer FFB and PEM, RWTH Aachen University",
+   "year": 2024,
+   "url": "https://www.ffb.fraunhofer.de/en/press/news/the-ramp-up-of-a-gigafactory-in-battery-cell-production.html"
+  },
+  "degen-2023": {
+   "title": "Nature study takes a close look at the optimization of the energy consumption of battery cell factories (on Degen et al., Nature Energy, doi 10.1038/s41560-023-01355-z)",
+   "publisher": "Fraunhofer FFB",
+   "year": 2023,
+   "url": "https://www.ffb.fraunhofer.de/en/press/nature_study_energy_consumption_of_battery_cell_factories.html"
+  }
+ }
+}
