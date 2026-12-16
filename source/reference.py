@@ -219,23 +219,26 @@ def build(g, L):
                   'engineer': 'Engineer', 'scientist': 'Scientist', 'policy': 'Public funder'}
     # The assistant is the page, not a destination. Everything else is proof that it has something to read,
     # and a way in for people who would rather browse than ask. The full menu stays in the header and footer.
-    ex = [('Should we skip the pilot and go straight to a plant?', 'cto-founder'),
-          ('Is this first-plant cost estimate believable?', 'board'),
-          ('What should I check before investing in this?', 'investor'),
+    ex = [('Skip the pilot and go straight to a plant?', 'cto-founder'),
+          ('Is this cost estimate believable?', 'board'),
+          ('What do I check before investing?', 'investor'),
           ('Will this lab result survive scale-up?', 'scientist')]
     exq = ''.join(f'<a class="cq" href="/ask/?role={r}&amp;q={urllib.parse.quote(q)}">{esc(q)}</a>' for q, r in ex)
-    proof = (f'<p class="cproof small mute mb0"><b>{S["n"]}</b> public cases &middot; <b>{S["src"]}</b> cited sources &middot; '
-             f'<b>{len(BOOKS)}</b> books, free in full &middot; <b>{len(g.TOOLS)}</b> tools &middot; no sign-up, nothing stored</p>') if HAS else ''
+    proof = (f'<p class="cproof small mute mb0">Behind it: <b>{S["n"]}</b> scale-ups read and coded &middot; '
+             f'<b>{S["src"]}</b> cited sources &middot; <b>27</b> government audits in full &middot; '
+             f'<b>{len(BOOKS)}</b> books on this problem alone</p>') if HAS else ''
     home = f'''<section class="lib-hero chero"><div class="wrap">
 <p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they cost a plant</em>{ast()}</h1>
-<p class="lede chero-l">Ask about your own project. The answer comes from four books on scaling deep tech, {S["n"] if HAS else "real"} public cases and the audits behind them, with its sources shown.</p>
-{(f"""<form class="cmain" action="/ask/" method="get" onsubmit="try{{{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}}}catch(e){{{{}}}}">
+<p class="lede chero-l">Ask about your own project. You get the decision you are actually facing, what it cost the people who got it wrong, and a source for every line of it.</p>
+{(f"""<form class="ccard" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
+<div class="cc-s"><span class="cc-sl">Answer me as a</span> {' '.join(f'<a href="/ask/?role={k}">{SEAT_SHORT.get(k, r["name"])}</a>' for k, r in R.items())}</div>
 <label class="vh" for="h5q">Ask about your scale-up</label>
-<div class="cmain-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: we have a working pilot and the board wants a 20,000 tonne plant. What should we prove first?"><button class="btn" type="submit">Ask</button></div>
-<p class="small mute mb0 cmain-s"><span>Or start from a seat:</span> {' '.join(f'<a href="/ask/?role={k}">{SEAT_SHORT.get(k, r["name"])}</a>' for k, r in R.items())}</p>
+<textarea id="h5q" rows="3" maxlength="1500" placeholder="We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?" onkeydown="if(event.key==='Enter'&amp;&amp;!event.shiftKey){{event.preventDefault();this.form.requestSubmit()}}"></textarea>
+<div class="cc-f"><p class="cc-h mb0">Reads the library, then answers with its sources. Free, no sign-up, nothing kept.</p>
+<button class="cc-go" type="submit">Ask<span aria-hidden="true">&rarr;</span></button></div>
 </form>
-<div class="cqs" aria-label="Example questions">{exq}</div>""" if g.ASK and HAS else '')}
+<div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
 {proof}
 <p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p>
 </div></section>
