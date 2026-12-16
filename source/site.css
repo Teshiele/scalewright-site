@@ -1090,7 +1090,18 @@ body.ftp-on{overflow:hidden}
 @media (max-width:420px){.lg-y{font-size:.52em;margin-right:.3em}}
 @media (max-width:359px){.lg-y{display:none}}
 /* the money row in the console rail: one line for the figure, so the rail stays even */
-.crr-m b{font-size:19px!important;white-space:nowrap}
+.crr-m b{white-space:nowrap}
 /* the second word of the header mark rotates: tonne, wafer, dose, gigawatt-hour */
 .lgw{display:inline-block;white-space:nowrap}
 .lrot b{font-size:inherit!important;line-height:1;text-shadow:none!important}
+/* the header bar runs wider than the body column, so the mark has room when it
+   rotates to "gigawatt-hour"; it lines up with the console card on the home page */
+.hd .wrap{max-width:1380px}
+/* the nav is nine items long, so it crowds the mark well before the old 860px
+   breakpoint: hand over to the menu button at 1140 instead */
+@media (max-width:1140px){.menu{display:block}.nav{display:none;position:absolute;top:72px;left:0;right:0;background:var(--ink);flex-direction:column;align-items:flex-start;padding:20px 28px 28px;gap:20px;border-bottom:1px solid var(--line)}.nav.open{display:flex}.nav a{font-size:18px}}
+/* the console's typing area takes up whatever height the library rail leaves,
+   so the facts row and the Ask button sit at the foot of the card */
+.ccon .cc-main{display:flex}
+.ccon .cc-main>.aform{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.ccon .cc-main>.aform textarea{flex:1 1 auto}

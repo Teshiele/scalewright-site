@@ -268,7 +268,7 @@ def build(g, L):
 <aside class="cc-rail" aria-label="What the assistant reads">
 <p class="cc-rl">The library</p>
 <div class="crr"><b>{S["n"]}</b><span>scale-ups, read and coded</span></div>
-<div class="crr crr-m"><b>USD&nbsp;{S["money_bn"]}bn</b><span>of plant cost and capital, where published</span></div>
+<div class="crr crr-m"><b>${S["money_bn"]}bn</b><span>of plant cost and capital, where published</span></div>
 <div class="crr"><b>{S["src"]}</b><span>cited sources, {S["sect"]} sectors</span></div>
 <div class="crr"><b>27</b><span>government audits, full text</span></div>
 <div class="crr"><b>{sum(len(b["ch"]) for b in BOOKS)}</b><span>chapters of scale-up method, cited throughout</span></div>

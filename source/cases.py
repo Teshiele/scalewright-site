@@ -314,7 +314,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">The deep tech case library &middot; Free &middot; Sourced</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Scale-up <em>cases.</em></h1>
 <p class="lede w">{len(CASES)} public stories of deep tech going from the lab to the plant, and what decided them. Each one is tied to the gate where it was won or lost, with the lessons, the questions to ask of your own project, and every source linked and dated.</p>
-<div class="stats lib-stats"><div><b>{len(CASES)}</b><span>cases</span></div><div><b>{nsec}</b><span>sectors</span></div><div><b>{NSRC}</b><span>sources</span></div><div><b>USD&nbsp;{MONEY_BN}bn</b><span>of plant cost and capital, where published</span></div></div>
+<div class="stats lib-stats"><div><b>{len(CASES)}</b><span>cases</span></div><div><b>{nsec}</b><span>sectors</span></div><div><b>{NSRC}</b><span>sources</span></div><div><b>${MONEY_BN}bn</b><span>of plant cost and capital, where published</span></div></div>
 <div class="ctas"><a class="btn" href="/cases/match/">Match my project</a><a class="btn ghost" href="/cases/method/">How cases are coded</a></div>
 </div></section>
 <section class="alt tight" id="library"><div class="wrap"><div class="fwrap">{filters}{fbar}
