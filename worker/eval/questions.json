@@ -529,6 +529,28 @@
    ],
    "expect": [],
    "good": "Runs the learning curve from the RAND correlation, compares the result with the 50% claim, notes that learning needs plants actually built."
+  },
+  {
+   "id": "board-1",
+   "role": "board",
+   "q": "We're a battery materials startup deciding whether to skip the pilot plant. What should our board check?",
+   "facts": {
+    "sector": "batteries",
+    "stage": "pilot-decision",
+    "form": "solids",
+    "unproven_steps": 2,
+    "balances_pct": 40,
+    "capex_usd_m": 250
+   },
+   "expect": [],
+   "must": [
+    [
+     "pilot"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
   }
  ]
 }

@@ -19,8 +19,8 @@ if (!searchOnly) {
   client = new Anthropic();
 }
 for (const it of Q) {
-  const v = ASK.validate({ q: it.q, role: it.role || '', job: it.job || '' });
-  const { src, params } = ASK.buildRequest(v, process.env.MODEL || 'claude-opus-5-5', process.env.ASK_EFFORT || 'low');
+  const v = ASK.validate({ q: it.q, role: it.role || '', job: it.job || '', facts: it.facts || null });
+  const { src, params } = ASK.buildRequest(v, process.env.MODEL || 'claude-opus-5-5', process.env.ASK_EFFORT || 'medium');
   const have = new Set(src.flatMap((c) => [c.slug, c.ref, c.url].filter(Boolean)));
   const hay = src.map((c) => `${c.slug || ''} ${c.ref || ''} ${c.url || ''}`).join(' ');
   const missing = (it.expect || []).filter((e) => !have.has(e) && !hay.includes(e));
@@ -31,8 +31,9 @@ for (const it of Q) {
       const t = res.content.find((b) => b.type === 'text');
       const raw = JSON.parse(t ? t.text : '{}');
       const out = ASK.clean(raw, src);
-      const text = [out.title, ...out.blocks.map((b) => b.text)].join('\n');
-      const rawCites = (JSON.stringify(raw.blocks || []).match(/\[(\d+)\]/g) || []).length;
+      const vd = out.verdict || {};
+      const text = [out.title, vd.headline, vd.summary, ...(vd.reasons || []), ...out.questions, ...out.red_flags, out.cases_pattern, ...out.blocks.map((b) => b.text)].join('\n');
+      const rawCites = (JSON.stringify([raw.title, raw.verdict, raw.questions, raw.red_flags, raw.cases_pattern, raw.blocks]).match(/\[(\d+)\]/g) || []).length;
       const okCites = (text.match(/\[(\d+)\]/g) || []).length;
       const words = text.split(/\s+/).filter(Boolean).length;
       const low = text.toLowerCase();
@@ -43,11 +44,12 @@ for (const it of Q) {
       cost += c;
       Object.assign(row, { stop: res.stop_reason, calcs: working.map((w) => w.title), words, sources_cited: out.sources.length, bad_cites: rawCites - okCites,
         must_missing: mustMiss.map((g) => g.join('/')).concat(calcMiss.map((c) => 'calculator ' + c)), cost: +c.toFixed(3),
-        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && calcMiss.length === 0 && rawCites === okCites && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1100)),
-        answer: out });
+        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && calcMiss.length === 0 && rawCites === okCites && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1400)),
+        answer: out, working });
     } catch (e) { Object.assign(row, { pass: false, error: String(e && e.message) }); }
   }
   rows.push(row);
+  if (only.length && row.answer) console.log('JSON ' + JSON.stringify({ ...row.answer, working: row.working || [] }));
   console.log(it.id, row.search_ok ? 'search ok' : 'search MISSING ' + missing.join(','), client ? (row.pass ? 'PASS' : 'FAIL') : '', row.words || '', row.cost || '', row.error ? 'error: ' + row.error : '');
 }
 const sOk = rows.filter((r) => r.search_ok).length, pOk = rows.filter((r) => r.pass).length;

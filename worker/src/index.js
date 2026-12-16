@@ -196,7 +196,7 @@ export default {
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
         const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
-        out.working = working.slice(0, 6);
+        out.working = working.slice(0, 8);
         if (!out.blocks.length) throw new Error('empty answer');
         console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
         return reply(out, 200, origin);
