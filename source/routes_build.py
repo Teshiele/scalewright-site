@@ -1,7 +1,7 @@
 # Process route library: loads source/routes/<family>.json, adds knowledge-base chunks for the assistant and
 # builds the public /routes/ pages. Called from ask.py. Every fact in a family file carries a source id that
 # resolves in that file's source_list; build() refuses to run if one does not.
-import os, json, glob, html
+import os, json, glob, html, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAT = {'commercial-many': 'Commercial, many plants', 'commercial-few': 'Commercial, few plants', 'demo': 'Demonstration',
@@ -74,7 +74,8 @@ def build_pages(gen, OUT, SITE, V, head, api):
             rd = r['rand']
             pats = ''.join(f'<li><a href="{esc(x["url"])}" rel="noopener">{esc(x["number"])}</a>: {esc(x["title"])}' + (f' ({esc(x["assignee"])})' if x.get('assignee') else '') + '</li>' for x in r['patents']['examples'])
             srcs = ''.join(f'<li><a href="{esc(S[s]["url"])}" rel="noopener">{esc(S[s]["title"])}</a>, {esc(S[s]["publisher"])}' + (f', {S[s]["year"]}' if S[s].get('year') else '') + '</li>' for s in r['sources'])
-            secs += f'''<article class="route" id="{r["id"]}"><h2>{esc(r["name"])}</h2>
+            secs += f'''<details class="route" id="{r["id"]}"{" open" if r is d["routes"][0] else ""}>
+<summary><h2 class="rsum-n">{esc(r["name"])}</h2><span class="rsum-m">{esc(MAT[r["maturity"]])} &middot; start-up screen about {perf_label(r["rand_perf"])} of design</span></summary>
 <p class="rmeta"><span>{esc(MAT[r["maturity"]])}</span><span>RAND start-up screen: about {perf_label(r["rand_perf"])} of design</span></p>
 <p>{esc(r["summary"])}</p>
 <p><b>Unit operations:</b> {esc(", ".join(r["unit_ops"]))}</p>
@@ -84,7 +85,8 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <p><b>Control:</b> {esc(r["control"])}</p><p><b>Safety:</b> {esc(r["safety"])}</p>
 <p><b>Patents:</b> {esc(r["patents"]["note"])}</p>{f"<ul>{pats}</ul>" if pats else ""}
 <p class="rnote"><b>Start-up screen inputs:</b> {rd["new_steps_typical"]} new steps, {rd["balances_pct_typical"]}% proven balances, waste {rd.get("waste_typical", 1)} of 5, solids {"yes" if rd["solids"] else "no"}. {esc(rd["note"])} Change the inputs for your plant in the <a href="/calc/">calculators</a>.</p>
-<details><summary>Sources</summary><ul>{srcs}</ul></details></article>'''
+<details class="rsrc"><summary>Sources</summary><ul>{srcs}</ul></details></details>'''
+        nav = ''.join(f'<li><a href="#{r["id"]}">{esc(r["name"])}</a><span>{esc(MAT[r["maturity"]])}</span></li>' for r in d['routes'])
         guide = ''.join(f'<tr><td>{esc(g["if"])}</td><td>{esc(g["prefer"])}</td><td>{esc(g["why"])}</td></tr>' for g in d['decision_guide'])
         unx = ''.join(f'<li><b>{esc(u["idea"])}.</b> {esc(u["why_thin"])} (<a href="{esc(S[u["source"]]["url"])}" rel="noopener">source</a>)</li>' for u in d.get('unexplored', []))
         cases = ''.join(f'<a href="/cases/{c}/">{esc(c.replace("-", " ").title())}</a> ' for c in d.get('related_cases', []))
@@ -97,11 +99,15 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <h2>The routes at a glance</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Main watch-out</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <p class="rnote">The start-up screen runs RAND&rsquo;s pioneer plant performance equation (R-2569) with typical inputs for each route: the average share of design output in the second six months after start-up for plants like those RAND studied. It is a base rate for comparing routes, not a chance of success. Your plant&rsquo;s own new steps and proven balances matter more.</p>
 <h2>How to choose</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>If</th><th>Prefer</th><th>Why</th></tr></thead><tbody>{guide}</tbody></table></div>
-{secs}
+</div></section>
+<section class="tight rsec"><div class="wrap"><div class="rlayout">
+<nav class="rnav" aria-label="The routes on this page"><p class="rnav-h">The routes</p><ol>{nav}</ol><p class="rnav-a"><button type="button" class="linkbtn" id="ropen">Open all</button></p></nav>
+<div class="rbody prose">{secs}</div></div></div></section>
+<section class="tight"><div class="wrap prose">
 <h2>What is thin or unexplored</h2><ul>{unx}</ul>
 <p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
         gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
-                 body, cur='/routes/', head=head)
+                 body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/routes.js?v={V}" defer></script>')
     # index
     rows = ''
     for g, gt in groups.items():
@@ -130,6 +136,8 @@ def build_pages(gen, OUT, SITE, V, head, api):
                                        'sources': [{'id': s, **d['source_list'][s]} for s in r['sources']]} for r in d['routes']]}
                         for fid, d in F.items()]}
     os.makedirs(OUT + '/routes', exist_ok=True)
+    os.makedirs(OUT + '/assets/js', exist_ok=True)
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes.js'), OUT + '/assets/js/routes.js')
     json.dump(feed, open(OUT + '/routes/routes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     ds = {'@type': 'Dataset', '@id': SITE + '/routes/#dataset', 'name': 'Process route library for scale-up', 'url': SITE + '/routes/',
           'description': f'{n} process routes across {len(F)} process families, each with its maturity, where it runs commercially, the RAND pioneer plant start-up screen, failure modes, control and safety notes, patents to check, first tests to run, and dated public sources.',

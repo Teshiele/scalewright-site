@@ -9,6 +9,8 @@
   var F = $('#filters');
   if (F) {
     var cards = $$('#cgrid .cc'), sels = $$('select[data-f]', F), q = $('#q'), shown = $('#shown'), clear = $('#clear'), empty = $('#empty');
+    var FIRST = 24, all = false, more = $('#cmore');
+    if (more) $('button', more).addEventListener('click', function () { all = true; apply(); });
     var params = new URLSearchParams(location.search);
     sels.forEach(function (s) { var v = params.get(s.dataset.f); if (v && $('option[value="' + v + '"]', s)) s.value = v; });
     if (params.get('q')) q.value = params.get('q');
@@ -22,6 +24,12 @@
       });
       shown.textContent = n; empty.hidden = n > 0;
       var active = Object.keys(want).length || terms.length; clear.hidden = !active;
+      /* With no filter set, show the first FIRST cards and a button for the rest, so the library is
+         not a 17,000px wall. Any filter or search shows every match. Without JavaScript, all show. */
+      var lim = (!active && !all) ? FIRST : Infinity, k = 0;
+      cards.forEach(function (c) { if (!c.hidden) { k++; if (k > lim) c.hidden = true; } });
+      if (more) more.hidden = !(lim !== Infinity && n > lim);
+      shown.textContent = Math.min(n, lim);   /* the bar says what is on screen */
       var p = new URLSearchParams(); Object.keys(want).forEach(function (k) { p.set(k, want[k]); }); if (terms.length) p.set('q', q.value.trim());
       history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '') + location.hash);
     }
