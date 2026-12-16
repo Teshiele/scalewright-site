@@ -48,7 +48,7 @@ for (const it of Q) {
     } catch (e) { Object.assign(row, { pass: false, error: String(e && e.message) }); }
   }
   rows.push(row);
-  console.log(it.id, row.search_ok ? 'search ok' : 'search MISSING ' + missing.join(','), client ? (row.pass ? 'PASS' : 'FAIL') : '', row.words || '', row.cost || '');
+  console.log(it.id, row.search_ok ? 'search ok' : 'search MISSING ' + missing.join(','), client ? (row.pass ? 'PASS' : 'FAIL') : '', row.words || '', row.cost || '', row.error ? 'error: ' + row.error : '');
 }
 const sOk = rows.filter((r) => r.search_ok).length, pOk = rows.filter((r) => r.pass).length;
 let md = `# Assistant quality test\n\nSearch: ${sOk}/${rows.length} found the expected sources.\n`;

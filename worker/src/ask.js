@@ -143,8 +143,10 @@ const STAGE_KEYS = Object.keys(LIB.labels.stage), SECTOR_KEYS = Object.keys(LIB.
 export const TOOLS_API = [...CALC.TOOLS, {
   name: 'library_benchmark', description: 'Counts from the case library for a stage and/or sector: outcomes, how many reached design rate, median cost growth and delay where coded.',
   input_schema: { type: 'object', additionalProperties: false, required: ['stage', 'sector'],
-    properties: { stage: { type: ['string', 'null'], enum: [...STAGE_KEYS, null] }, sector: { type: ['string', 'null'], enum: [...SECTOR_KEYS, null] } } },
-}].map((t) => ({ ...t, strict: true }));
+    properties: { stage: { anyOf: [{ type: 'string', enum: STAGE_KEYS }, { type: 'null' }] }, sector: { anyOf: [{ type: 'string', enum: SECTOR_KEYS }, { type: 'null' }] } } },
+}].map((t) => (t.name === 'unit_economics' ? t : { ...t, strict: true }));
+// The API allows at most 16 nullable (union-typed) parameters across strict tools; unit_economics has 6 optional
+// inputs, so it runs without strict (runTool strips nulls and reports bad input as a tool error).
 export function runTool(name, input) {
   if (name === 'library_benchmark') return libraryBenchmark(input || {});
   return CALC.runTool(name, input);
