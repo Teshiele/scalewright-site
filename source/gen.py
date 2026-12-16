@@ -53,15 +53,12 @@ def betastrip():
     return (f'<section class="ftbeta" id="feedback" aria-labelledby="ftbeta-h"><div class="wrap">'
             '<div class="ftb-l"><p class="kick mb0"><span class="beta" style="margin-left:0">Beta</span></p>'
             '<h2 id="ftbeta-h">Tell us what would help</h2>'
-            '<p class="small mute">First Tonne is new and built in the open. Both questions are optional. '
+            '<p class="small mute">First Tonne is new and built in the open. '
             'We keep what you write and the page you were on, with no name or email.</p></div>'
             f'<form class="ftnote" data-api="{API_URL}">'
-            '<div class="ftb-q"><label class="ftl" for="ftnote-t">What did you come for and not find?</label>'
+            '<div class="ftb-q"><label class="ftl" for="ftnote-t">What would make this more useful to you?</label>'
             '<textarea id="ftnote-t" rows="3" maxlength="1000" '
-            'placeholder="The thing you were looking for, or what looked wrong."></textarea></div>'
-            '<div class="ftb-q"><label class="ftl" for="ftnote-w">What would you want a tool like this to do for your scale-up?</label>'
-            '<textarea id="ftnote-w" rows="3" maxlength="1000" '
-            'placeholder="Anything. The thing that would actually save you a week."></textarea></div>'
+            'placeholder="Something you came for and did not find, something that looked wrong, or what you would want it to do for your scale-up."></textarea></div>'
             '<div class="ftb-go"><button class="btn sm" type="submit">Send</button>'
             '<p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></div></form>'
             '</div></section>\n')
@@ -270,10 +267,10 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 var f=document.querySelector('.ftnote');if(f){{
-f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t'),w=document.getElementById('ftnote-w');
-if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
+f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t');
+if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
-send('missing',t.value);send('wish',w.value);
+send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=8" defer></script>{tail}{dock(path)}
 </body>
 </html>

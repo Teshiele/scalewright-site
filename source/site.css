@@ -1118,7 +1118,7 @@ body.ftp-on{overflow:hidden}
 .ftbeta .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
 .ftbeta h2{font-size:26px;margin:10px 0 8px}
 .ftbeta .ftb-l .small{max-width:34ch;margin:0}
-.ftbeta .ftnote{margin:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;align-items:end}
+.ftbeta .ftnote{margin:0;max-width:none;display:grid;grid-template-columns:1fr;gap:12px 22px;align-items:end}
 .ftbeta .ftl{margin:0 0 6px;font-size:14px;color:var(--soft)}
 .ftbeta .ftb-go{grid-column:1/-1;display:flex;align-items:center;gap:16px}
 .ftbeta .ftb-go .btn{margin:0}
