@@ -244,7 +244,7 @@ export default {
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The reviewer could not review this document. Please check it is a scale-up document and try again.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
-        const out = REVIEW.clean(JSON.parse(t ? t.text : '{}'), src, v);
+        const out = REVIEW.clean(ASK.parseJson(t ? t.text : '{}'), src, v);
         out.working = working.slice(0, 8);
         if (!out.findings.length) throw new Error('empty review');
         // Only counts are logged: never the document, its name or its text.
@@ -300,7 +300,7 @@ export default {
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
-        const out = ASK.clean(JSON.parse(t ? t.text : "{}"), src, v);
+        const out = ASK.clean(ASK.parseJson(t ? t.text : '{}'), src, v);
         out.working = working.slice(0, 8);
         out.facts = v.facts;
         if (!out.blocks.length) throw new Error('empty answer');
