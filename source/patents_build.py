@@ -9,6 +9,7 @@
 # Nothing here is legal advice: statuses are Google's assumptions, and the page says so.
 import os, json, glob, html, datetime
 
+ENABLED = False  # on hold (Tesh, 2026-12-17); set True to bring Patent watch back
 HERE = os.path.dirname(os.path.abspath(__file__))
 esc = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
