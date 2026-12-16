@@ -16,7 +16,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '2'
+V = '3'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -175,6 +175,9 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <div class="ajobs" id="ajobs">{job_btns}</div>
 <label for="aq" class="sr">Your question</label>
 <textarea id="aq" maxlength="2000" rows="5" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>
+<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>
+<p class="small mute ainudge" id="ainudge" hidden>Tap a few facts and the answer will run the numbers for your project. Or press Ask again to go ahead without them.</p>
+<div class="aif" id="aif"></div></details>
 <div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>
 <div id="atsw" class="tsw"></div>
 <p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, while the daily allowance lasts. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI).</p>
