@@ -1,0 +1,583 @@
+{
+ "family": "gas-solid-catalysis",
+ "title": "Gas-solid catalytic reactors",
+ "challenge": "Hold a solid catalyst and a gas at the right temperature and contact time, remove or supply the heat of reaction, and keep the catalyst working for the whole cycle, at a scale where none of those things behave as they did in the lab.",
+ "industries": [
+  "refining and petrochemicals",
+  "chemicals",
+  "hydrogen and syngas",
+  "emissions control",
+  "fuels"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "This is the family where the reactor, not the chemistry, decides whether the plant works. The catalyst is usually proven in a lab tube that is effectively isothermal and free of bypassing; the plant is neither. Cocco and Chew (2024) report that scale-up of a fluidised bed can take more than ten years, that fluid catalytic cracking and fluid coking were scaled at roughly 20 to 150 and 40 times from pilot to commercial scale, and that two 5 m diameter Fischer-Tropsch bubbling beds in Texas gave much lower yields than expected, traced to slugging in the pilot reactor. RAND's pioneer plant work penalises solids handling heavily, and most routes in this family handle solids somewhere.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "adiabatic-multibed",
+   "name": "Adiabatic fixed beds in series, with cooling or quench between them",
+   "summary": "Two to four packed beds with no heat removal inside the bed. The gas heats up as it reacts, then is cooled between beds by a heat exchanger or by injecting cold feed, so the next bed starts near the best temperature again.",
+   "unit_ops": [
+    "packed catalyst bed",
+    "interbed heat exchanger or quench injection",
+    "recycle compressor"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard arrangement for equilibrium-limited synthesis under pressure: ammonia converters are built this way, and US4230669A (Pullman, 1980) describes three annular beds with interchangers warming the feed from each bed's effluent, bypassing up to about 20 per cent of that effluent around the coolers to set the temperature instead of using quench gas, at 20 to 95 atmospheres and 315 to 400 degrees C per bed.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "Where the chemistry is known, this route carries almost no process novelty: the equilibrium and the kinetics are usually the best characterised thing in the project. Novelty moves into the catalyst, not the reactor.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Simple vessels, no cooling surface inside the catalyst, so mechanically robust and cheap per unit volume",
+    "Easy to inspect and reload; bed depths and loading practice are well understood",
+    "Temperature is set between beds, where you can measure and control it, rather than inside the bed"
+   ],
+   "watch_outs": [
+    "Each bed runs along an adiabatic line, so conversion per bed is capped by the temperature rise you can accept",
+    "Quench dilutes the feed and lowers the driving force, which is why interchange is preferred where capital allows",
+    "Pressure drop grows as catalyst breaks up or fouls, and the recycle compressor usually sets the economics"
+   ],
+   "failure_modes": [
+    "Maldistribution across a wide shallow bed, which sends part of the flow through hot catalyst and part through cold",
+    "Catalyst sintering in the first bed, where the temperature rise is largest, which then shifts duty onto later beds",
+    "Bed slumping or channelling after thermal cycling, raising pressure drop and starving part of the bed"
+   ],
+   "control": "Inlet temperature to each bed, the split between interchange and bypass, pressure and recycle ratio. Axial thermocouple strings in each bed are the main instrument: the shape of the profile, not a single reading, tells you whether the bed is working evenly.",
+   "safety": "Stored chemical energy and high-pressure inventory. On shutdown and restart the hazards shift from the reaction to the handling: spent catalyst in a reduced state is often pyrophoric, so inert entry, purging and passivation are the parts of the procedure that hurt people.",
+   "patents": {
+    "note": "The reactor concept has long been public. What is still protected is internals: flow distributors, interchanger geometry and the bypass arrangement used to set bed inlet temperature.",
+    "examples": [
+     {
+      "number": "US4230669A",
+      "title": "Radial ammonia converter",
+      "assignee": "Pullman Inc.",
+      "year": 1980,
+      "url": "https://patents.google.com/patent/US4230669A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the adiabatic temperature rise at the real feed composition, not the ideal one, and check it against the catalyst's upper limit",
+    "Run a bed-depth and particle-size sweep to see how pressure drop and conversion trade off",
+    "Age a catalyst sample at the first bed's peak temperature for the intended cycle length, then re-measure activity"
+   ],
+   "sources": [
+    "us4230669",
+    "afpm-21-03"
+   ]
+  },
+  {
+   "id": "cooled-multitubular",
+   "name": "Cooled multitubular fixed bed in a molten-salt bath",
+   "summary": "The catalyst sits inside thousands of narrow tubes surrounded by a circulating molten salt or boiling water. Heat comes out through the tube wall continuously, which keeps a strongly exothermic reaction from running away and protects selectivity.",
+   "unit_ops": [
+    "multitubular reactor",
+    "molten salt or steam drum cooling circuit",
+    "catalyst loading and dilution"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route for selective gas-phase oxidations and other strongly exothermic reactions. BASF's US7226567B1 states that for circular tube bundles over 4 m external diameter such reactors typically hold 10,000 to 50,000 catalyst tubes, preferably 10,000 to 30,000, with the heat transfer medium carried radially around them; Kapteijn and Moulijn (2020) cite 20,000 to 30,000 tubes as typical for packed-bed multitubular units.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "note": "The step itself is usually proven, but the heat balance is the part least often proven at scale: a lab tube is effectively isothermal and tells you little about the hot spot a 12 m industrial tube will carry.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Heat is removed where it is made, so selectivity is protected and the hot spot can be held within the catalyst's limit",
+    "Tube-scale testing is possible: a single full-length tube is a legitimate pilot, which is rare in this family",
+    "Design rules for tube pitch and coolant circulation are public and mature"
+   ],
+   "watch_outs": [
+    "Hot spots move down the tube as the catalyst ages, so the peak you design for is not the peak you will see in year three",
+    "Thousands of tubes must be loaded to the same pressure drop or flow self-selects the loosest ones",
+    "Capital cost per unit of catalyst is high, and the bundle fixes your capacity for its life"
+   ],
+   "failure_modes": [
+    "Thermal runaway in the hot spot. Heynderickx and Thybaut (2025) apply the Barkelew criterion to exactly this geometry and find the critical couples up to 50 per cent lower than Barkelew's original report, so inherited runaway limits can be optimistic",
+    "Uneven tube loading, which gives a spread of outlet compositions that no control system can correct",
+    "Salt-side fouling or circulation loss, which removes the cooling that the design depends on"
+   ],
+   "control": "Coolant temperature is the primary handle, feed concentration the second. Catalyst is often diluted with inert at the inlet to flatten the hot spot. Multipoint thermocouples in representative tubes, read as profiles over months, are how ageing is tracked.",
+   "safety": "Two independent hazards: the reaction, which can run away if cooling is lost or feed concentration drifts; and the molten salt, which is a hot oxidiser that reacts violently with organics and with water. Both deserve their own protection layers, and the runaway criterion should be re-derived for the real kinetics rather than taken from a textbook chart.",
+   "patents": {
+    "note": "Active area. Tube pitch, bundle geometry, baffling of the coolant and start-up procedures are all patented, and new reactors are usually licensed with the catalyst.",
+    "examples": [
+     {
+      "number": "US7226567B1",
+      "title": "Multi-tube fixed-bed reactor, especially for catalytic gas phase reactions",
+      "assignee": "BASF",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7226567B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run one full-length tube, not a short isothermal reactor, and record the hot spot's position and height",
+    "Apply the Barkelew criterion to your own measured kinetics and heat of reaction, then mark the feed concentration you will not exceed",
+    "Measure the pressure drop spread across a sample of loaded tubes before accepting a loading method",
+    "Age the catalyst and re-run the tube: the question is where the hot spot sits at end of cycle"
+   ],
+   "sources": [
+    "us7226567",
+    "kapteijn-moulijn-2020",
+    "heynderickx-2025"
+   ]
+  },
+  {
+   "id": "radial-flow-fixed-bed",
+   "name": "Radial-flow fixed bed",
+   "summary": "Gas flows sideways through an annulus of catalyst between two perforated screens, instead of along the vessel. The flow path is short and the flow area large, so pressure drop falls far enough to allow small catalyst particles in a big reactor.",
+   "unit_ops": [
+    "annular catalyst basket",
+    "centre pipe and outer screen",
+    "catalyst loading and withdrawal nozzles"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Used where the gas volume is large and pressure drop is the binding constraint, including ammonia converters and catalytic reforming. US4230669A (Pullman, 1980) describes a three-bed annular ammonia converter and states that small catalyst, 1.5 to 6 mm, is preferred; the same geometry underpins the stacked moving-bed reformers described by Penn State's refining course.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "note": "No new chemistry, but the flow distribution is harder to prove than in an axial bed and is often where the balance closes badly on the first run.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Low pressure drop at high gas rates, which directly cuts compressor duty on a recycle loop",
+    "Allows smaller catalyst particles, so less diffusion limitation and more of the catalyst actually works",
+    "Compact for a given catalyst volume, which matters inside a pressure shell"
+   ],
+   "watch_outs": [
+    "Flow distribution depends on the pressure profile in the centre pipe and annulus, and is easy to get wrong by a few per cent in ways that are invisible from outside",
+    "Catalyst settles in service and can open a gap at the top of the basket, which then passes unconverted gas",
+    "Screens blind with fines and the pressure drop advantage disappears"
+   ],
+   "failure_modes": [
+    "Bypassing over a settled bed, giving a slow unexplained loss of conversion that survives every catalyst change",
+    "Screen damage during loading or unloading, which lets catalyst into the product line",
+    "Uneven residence time across the annulus, which widens the product distribution in a selectivity-sensitive reaction"
+   ],
+   "control": "Little direct control once built. The levers are catalyst size and shape, loading density and the decision to top up catalyst at turnaround. Tracer tests and differential pressure across the basket are the instruments that matter.",
+   "safety": "Confined-space and inert-entry work dominates. Baskets are entered for screen inspection, and spent catalyst is often pyrophoric, so the hazard sits in the turnaround rather than in normal running.",
+   "patents": {
+    "note": "Basket, screen and distributor geometry are patented; the radial concept itself is long public. Check the licensor's internals patents before copying a geometry.",
+    "examples": [
+     {
+      "number": "US4230669A",
+      "title": "Radial ammonia converter",
+      "assignee": "Pullman Inc.",
+      "year": 1980,
+      "url": "https://patents.google.com/patent/US4230669A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cold-flow model of the basket at the real velocity, with pressure taps along the centre pipe and annulus",
+    "Settling test on the real catalyst over thermal cycles, measuring how much the bed drops",
+    "Fines generation test from loading, transport and handling, then a screen blinding estimate"
+   ],
+   "sources": [
+    "us4230669",
+    "eser-psu-reforming"
+   ]
+  },
+  {
+   "id": "bubbling-fluid-bed",
+   "name": "Bubbling or turbulent fluidised bed",
+   "summary": "Fine catalyst is suspended by the upflowing gas, so the bed behaves like a boiling liquid: nearly uniform temperature, easy heat removal through immersed tubes, and catalyst that can be added or withdrawn while running.",
+   "unit_ops": [
+    "fluidised bed reactor",
+    "gas distributor",
+    "internal cooling coils",
+    "cyclones and catalyst fines recovery"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Long-established for strongly exothermic gas-solid catalysis where temperature uniformity matters. Cocco and Chew (2024) report that fluid catalytic cracking and fluid coking were scaled at roughly 20 to 150 and 40 times respectively from pilot to commercial scale, and that two 5 m diameter Fischer-Tropsch bubbling beds in Texas were found to have much lower yields than expected, a shortfall tied to slugging at the pilot reactor.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "The solids penalty is the point. Gas bypassing through bubbles means conversion is set by hydrodynamics as much as by kinetics, and hydrodynamics is what changes with diameter.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Close to isothermal, which suits reactions that would run away or lose selectivity in a packed bed",
+    "Very high heat transfer to immersed surfaces, so the duty can be taken out in a compact volume",
+    "Catalyst can be replaced continuously, so activity does not decay through a cycle"
+   ],
+   "watch_outs": [
+    "Gas that travels in bubbles does not contact catalyst, so conversion can be far below the kinetic prediction and gets worse as bubbles grow",
+    "Attrition makes fines, and fines leave through the cyclones: catalyst consumption is an operating cost, not a one-off charge",
+    "Erosion of internals and cyclone inlets is routine and sets the inspection interval"
+   ],
+   "failure_modes": [
+    "Slugging in a small-diameter pilot that cannot occur in the plant, or bubble growth in the plant that could not occur in the pilot, so the pilot predicts the wrong thing in either direction",
+    "Defluidisation from agglomeration or from losing the distributor pressure drop, which can take the bed out in minutes",
+    "Distributor plate damage, which lets bubbles form at the grid and short-circuits the bed"
+   ],
+   "control": "Superficial velocity, bed inventory and height, catalyst make-up rate and the distributor pressure drop ratio. Oloruntoba et al. (2022) note the turbulent regime runs at roughly 0.6 to 1.2 m/s superficial velocity. Pressure fluctuation spectra, not just averages, are the instrument that shows regime changes early.",
+   "safety": "Fine catalyst and the gases it handles. Loss of fluidisation in an exothermic duty turns a well-mixed bed into a hot spot, and restart after a trip is the dangerous evolution. Treat dust explosibility and hot catalyst handling as separate hazards from the reaction itself.",
+   "patents": {
+    "note": "Distributor, internals and cyclone arrangements are patented; the regime is public. Catalyst formulation and attrition resistance are where the real protection usually sits.",
+    "examples": []
+   },
+   "first_tests": [
+    "Cold-flow unit at the plant diameter if you can afford it, and at the plant velocity if you cannot. Cocco and Chew (2024) warn large cold-flow campaigns take 6 to 12 months and are expensive, so plan them early rather than late",
+    "Attrition test on the real catalyst, converted into an annual make-up cost before the business case is signed",
+    "Pressure fluctuation measurement at each scale, compared on the same basis, rather than relying on visual bubble observation",
+    "Defluidisation test: find the conditions where the bed stops, deliberately, at small scale"
+   ],
+   "sources": [
+    "cocco-chew-2024",
+    "oloruntoba-2022",
+    "ruedisueli-2012"
+   ]
+  },
+  {
+   "id": "riser-ccr",
+   "name": "Riser reactor with continuous catalyst regeneration",
+   "summary": "Catalyst and feed travel up a transport-line reactor together for a few seconds, then separate. The coked catalyst goes to a regenerator where the coke is burned off, and the hot regenerated catalyst returns to the riser, carrying the heat the reaction needs.",
+   "unit_ops": [
+    "riser reactor",
+    "reactor and regenerator cyclones",
+    "stripper",
+    "regenerator",
+    "standpipes and slide valves",
+    "air blower"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The architecture of fluid catalytic cracking and of methanol-to-olefins. Oloruntoba et al. (2022) describe a cracking and regeneration cycle taking a maximum of about one minute, spent catalyst carrying 0.5 to 1.5 wt per cent coke, regenerated catalyst at about 0.1 wt per cent carbon on average and under 0.05 wt per cent in two-stage designs, regenerator beds near 715 degrees C and flue gas at 700 to 800 degrees C, with roughly 7 x 10 to the 10th kg of catalyst circulated between shutdowns 3 to 5 years apart.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "Two coupled fluidised systems plus continuous solids circulation. Both the heat balance and the solids inventory must close at once, and neither can be proven on a bench.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Catalyst that deactivates in seconds becomes usable, because it is replaced continuously",
+    "The regenerator's combustion heat supplies the reaction's heat, so the unit is close to thermally self-sufficient",
+    "Short, uniform contact time, which protects selectivity in a reaction whose products also react"
+   ],
+   "watch_outs": [
+    "The heat balance couples the two vessels: a change in feed carbon changes the regenerator temperature, which changes the catalyst circulation, which changes conversion",
+    "Regeneration itself is the limit. Oloruntoba et al. (2022) note that silica alumina catalysts are sensitive to high temperature and long residence time, so not all coke can be stripped, and water from burning hydrogen causes hydrothermal damage",
+    "Afterburn, air maldistribution and spent catalyst short-circuiting all degrade the regenerator; one study found short-circuiting left regenerated catalyst above 1 wt per cent carbon"
+   ],
+   "failure_modes": [
+    "Thermal runaway in the regenerator on high Conradson carbon feed",
+    "Slide valve or standpipe upset that reverses flow between reactor and regenerator, which is a safety event rather than a process one",
+    "Catalyst circulation loss, which stops the heat supply and the reaction at the same time"
+   ],
+   "control": "Catalyst circulation rate via the slide valves, regenerator air rate, feed preheat and the air to coke ratio, which Oloruntoba et al. (2022) say refiners should hold between 10 and 12 per cent. Carbon on regenerated catalyst and the regenerator temperature profile are the health indicators.",
+   "safety": "The defining hazard is a flammable mixture forming where it should not. AFPM Bulletin 21-03 (2021) records hydrocarbon reaching a cool regenerator and air reaching the reactor during start-up, shutdown, blower trips and utility loss, with pyrophoric iron sulfide as an ignition source; its events include a 1963 explosion that launched a 165 ton regenerator head about 125 ft, and a 1999 event where about 5 cubic metres of torch oil soaked the catalyst and exploded roughly 20 minutes after air was reintroduced. Both slide valves closed is not gas tight: positive differential pressure, catalyst levels and reactor steam are the real safeguards.",
+   "patents": {
+    "note": "Dense with patents from the refining majors on regenerator internals, combustors, stripper design and riser termination. Assume freedom to operate work is needed before copying any internal.",
+    "examples": [
+     {
+      "number": "US5032251A",
+      "title": "Process and apparatus for fast fluidized bed regeneration of catalyst in a bubbling bed catalyst regenerator",
+      "assignee": "Mobil Oil",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US5032251A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Close the heat balance on paper first, then on a circulating pilot: the question is whether coke yield supports the regenerator temperature you need",
+    "Measure coke on spent catalyst and carbon on regenerated catalyst at the intended severity, not at a convenient one",
+    "Attrition and hydrothermal ageing on the real catalyst at the real regenerator temperature and steam partial pressure",
+    "Walk the start-up and shutdown sequences against AFPM Bulletin 21-03's event list before the hazard review closes"
+   ],
+   "sources": [
+    "oloruntoba-2022",
+    "afpm-21-03",
+    "us5032251",
+    "cocco-chew-2024"
+   ]
+  },
+  {
+   "id": "moving-bed-ccr",
+   "name": "Moving bed with continuous catalyst regeneration",
+   "summary": "Catalyst moves slowly downward through stacked reactors under gravity while gas flows radially through it. Catalyst is withdrawn from the bottom, regenerated in a separate vessel and returned to the top, so activity stays constant instead of decaying through a cycle.",
+   "unit_ops": [
+    "stacked radial-flow reactors",
+    "interstage heaters",
+    "catalyst lift and lock hoppers",
+    "continuous regenerator"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for catalytic reforming of naphtha. Penn State's refining course describes stacked reactors with catalyst trickling from the top reactor to the bottom by gravity, partly deactivated catalyst withdrawn at the bottom and re-injected at the top after coke is burned off with air, with recycled hydrogen to suppress coking, at 50 to 300 psig, 925 to 975 degrees F, 4000 to 8000 scf of hydrogen per barrel of feed and 2 to 3 per hour LHSV.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "The reaction side is well proven; the solids handling is not, and it is the solids loop that defines whether the plant runs. Catalyst transport between pressure levels is the step that most often needs its own development programme.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Constant activity and selectivity, so the plant does not drift between turnarounds",
+    "Allows operation at low pressure, where the reaction equilibrium is favourable but coking would otherwise be unmanageable",
+    "Catalyst inventory is largely decoupled from reactor sizing, because it circulates"
+   ],
+   "watch_outs": [
+    "Catalyst must flow by gravity without bridging, and must survive the mechanical handling: crush strength and attrition are selection criteria, not afterthoughts",
+    "Transferring catalyst between pressure levels through lock hoppers is where most of the mechanical complexity and most of the downtime sits",
+    "Regenerator chloride and water management governs catalyst life, and Penn State's course notes unit performance depends on the regenerator being able to completely regenerate the catalyst"
+   ],
+   "failure_modes": [
+    "Bridging or hanging in a transfer leg, which starves the lower reactor of fresh catalyst and is hard to see from the control room",
+    "Fines accumulation that blinds screens and raises pressure drop across the annular beds",
+    "Loss of regeneration quality, which shows up as a slow conversion decline that no reactor change fixes"
+   ],
+   "control": "Catalyst circulation rate, reactor inlet temperatures from the interstage heaters, hydrogen recycle ratio and pressure. Carbon on regenerated catalyst and the chloride balance are the slow indicators that decide catalyst life.",
+   "safety": "Hot hydrogen at pressure, plus a moving solids inventory. Catalyst transfer and lock hopper operations are where inert gas and hydrocarbon can mix, and spent catalyst handling again brings pyrophoric risk.",
+   "patents": {
+    "note": "Licensor territory: reactor stacking, catalyst transfer, lock hopper sequencing and regenerator design are all patented, and the process is normally bought as a package.",
+    "examples": []
+   },
+   "first_tests": [
+    "Mechanical flow test of the real catalyst through the real transfer geometry, including after thermal and chemical ageing",
+    "Crush strength and attrition before and after regeneration cycles, since fresh catalyst data flatters the design",
+    "Regenerator chloride and water balance closed on a pilot loop, not calculated",
+    "Confirm catalyst flow is uniform across the annulus with a tracer or a staged withdrawal test"
+   ],
+   "sources": [
+    "eser-psu-reforming",
+    "afpm-21-03"
+   ]
+  },
+  {
+   "id": "structured-monolith",
+   "name": "Structured catalyst: monolith, foam or coated plate",
+   "summary": "The catalyst is a thin layer coated onto an ordered structure, such as a ceramic or metal monolith, an open-cell foam or a stack of corrugated sheets. Channel size sets the pressure drop and coating thickness sets the diffusion path, so the two can be chosen independently.",
+   "unit_ops": [
+    "structured substrate",
+    "washcoating",
+    "reactor housing or tube inserts"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Established in emissions control and moving into process duties. Kapteijn and Moulijn (2020) report a CATACEL-type stack as operational at commercial scale with claimed improvements of about 20 per cent lower pressure drop, which they mark as a manufacturer claim rather than a verified result, and they note foam reactor performance at large scale still needs pilot studies.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "note": "The chemistry may be mature but the hardware is not, and the heat and mass balances depend on a coating whose uniformity at full size is usually unproven.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Much better heat transfer than a packed bed. Kapteijn and Moulijn (2020) measured an overall coefficient of 500 against 250 W per square metre per K for an aluminium monolith versus a packed bed in o-xylene oxidation, which let the reactor run at least 20 degrees C hotter on average without exceeding the limit; in methane steam reforming the wall-to-centreline cold spot was 50 degrees C for a foam against 130 degrees C for the packed bed at 800 degrees C",
+    "Low pressure drop from high voidage, and a short diffusion path in a thin coating",
+    "Can shorten reactors sharply: the same review suggests structured internals could allow reactors about 2.5 m long instead of 10 to 15 m, and far fewer tubes than the 20,000 to 30,000 typical of packed beds"
+   ],
+   "watch_outs": [
+    "Low catalyst inventory. Washcoated monoliths hold at most about 25 vol per cent catalyst, against about 55 vol per cent if the structure is filled with particles, so a drop in activity has less margin to absorb it",
+    "A monolith has no radial mass transport between channels, so any maldistribution at the inlet persists to the outlet; foams allow radial mixing but pack unevenly",
+    "Ceramic monoliths behave as virtually adiabatic reactors because they conduct heat poorly; metal structures conduct better, but the main resistance moves to the structure-to-wall contact"
+   ],
+   "failure_modes": [
+    "Coating loss or cracking in service, which removes activity without any obvious change in pressure drop",
+    "Channel blockage or inlet maldistribution, which cannot self-correct downstream",
+    "Manufacturing variation at scale: the review notes classical manufacture of monoliths, foams and corrugated sheets limits structural variation, and that ceramic alternatives face problems such as shrinkage during carbonisation"
+   ],
+   "control": "Little in-service adjustment. The design choices are channel diameter, around 0.5 mm being suggested for washcoated reactors, coating thickness, which should be under about 50 micrometres where diffusion limits the reaction, and the structure-to-wall contact. Inlet distribution is the one thing worth instrumenting heavily.",
+   "safety": "Generally safer than the packed bed it replaces, because the hot spot is smaller and the inventory lower. The new hazards are mechanical: coating dust during manufacture and handling, and the consequences of a structure shifting inside a housing.",
+   "patents": {
+    "note": "Active and commercially contested. Substrate geometry, coating methods and the fixing of structures inside tubes are all patented, often by catalyst and substrate suppliers rather than process licensors.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure coating uniformity and adhesion on full-size pieces, not coupons, and repeat after thermal cycling",
+    "Measure the overall heat transfer coefficient in the real housing, since the structure-to-wall contact dominates it",
+    "Inlet distribution test at the real flow, because a monolith cannot correct it",
+    "Compare activity per reactor volume, not per gram of catalyst, against the packed bed it is meant to replace"
+   ],
+   "sources": [
+    "kapteijn-moulijn-2020"
+   ]
+  },
+  {
+   "id": "reverse-flow",
+   "name": "Reverse-flow reactor",
+   "summary": "A packed bed whose feed direction is reversed every few minutes. The bed's own solid mass stores heat from the last cycle and preheats the incoming gas, so a weakly exothermic or dilute feed can sustain reaction temperature without external heating.",
+   "unit_ops": [
+    "packed bed with inert heat-storage sections",
+    "switching valves",
+    "cycle controller"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Cole et al. (2025) list established and proposed applications: oxidation of volatile organic compound emissions, sulfuric acid production, reduction of NOx emissions from nitric acid production, steam methane reforming for hydrogen, and partial oxidation of methane to syngas.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "note": "The reactor is simple but it never reaches steady state, so conventional steady-state balances do not describe it. The novelty is in the control of the cycle, not in the chemistry.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Runs autothermally on feeds too dilute to sustain reaction in a conventional bed, which removes a fuel bill",
+    "Simple vessel, no internal heat exchange surface",
+    "Cole et al. (2025) report faster reaction rates, less waste, better mixing and more efficient heat transfer than fixed-bed designs"
+   ],
+   "watch_outs": [
+    "It is an unsteady-state reactor. Performance is defined over a cycle, so start-up, shutdown and feed swings behave in ways steady-state intuition gets wrong",
+    "The heat front can wash out, extinguishing the reactor, or creep up until the catalyst overheats; both are cycle-time problems rather than temperature-control problems",
+    "Switching valves are the single point of failure and cycle millions of times over a life"
+   ],
+   "failure_modes": [
+    "Extinction after a drop in feed concentration, which then needs external heat to restart",
+    "Overheating in the bed centre when feed concentration rises, since there is no way to remove heat except through the cycle",
+    "Valve leakage, which lets untreated feed bypass the bed, invisible unless the outlet is monitored continuously"
+   ],
+   "control": "Switching period is the main handle, with feed concentration and an optional mid-bed withdrawal. The control problem is to hold the heat front in the bed across the real range of feed concentration, and it should be designed against the full range, not the design point.",
+   "safety": "The bed holds a large stored heat inventory and, in emissions duty, a flammable feed. The hazard cases are a stalled cycle leaving a hot bed with fresh feed, and valve failure in a position that lets feed and air mix where they should not.",
+   "patents": {
+    "note": "Cycle control strategies and valve arrangements are patented, and most commercial units are supplied as packages by regenerative oxidiser vendors. Treat vendor destruction efficiency figures as vendor claims until tested on your own feed.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map the feed concentration range over which the reactor stays lit, at the intended cycle time, and find both extinction and overheating limits deliberately",
+    "Cycle a representative valve to the intended life and inspect for leakage",
+    "Run the real feed, not a clean surrogate: catalyst poisons and condensables behave differently in a cycling thermal front"
+   ],
+   "sources": [
+    "cole-2025"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Equilibrium-limited synthesis under pressure, well known catalyst, large recycle",
+   "prefer": "adiabatic-multibed or radial-flow-fixed-bed",
+   "why": "Conversion is set by equilibrium, not by heat removal, so the real cost is compression; a low pressure drop bed pays for itself on the recycle compressor."
+  },
+  {
+   "if": "Strongly exothermic, selectivity falls away from a narrow temperature band",
+   "prefer": "cooled-multitubular",
+   "why": "Heat must come out where it is made. It also gives you the one honest pilot in this family, a single full-length tube."
+  },
+  {
+   "if": "The catalyst deactivates in seconds or minutes",
+   "prefer": "riser-ccr",
+   "why": "Only continuous regeneration makes such a catalyst usable, and the regenerator can supply the reaction heat. Accept that you are building two coupled fluidised systems."
+  },
+  {
+   "if": "The catalyst deactivates over days and the reaction wants low pressure",
+   "prefer": "moving-bed-ccr",
+   "why": "Constant activity without a cycle decline, at the cost of a solids transfer system that will need its own development programme."
+  },
+  {
+   "if": "Temperature uniformity matters more than conversion per pass, and the duty is large",
+   "prefer": "bubbling-fluid-bed",
+   "why": "Near-isothermal operation and high heat transfer, but size the cold-flow work and the attrition cost into the plan from the start."
+  },
+  {
+   "if": "Pressure drop or reactor length is the binding constraint and the duty is proven",
+   "prefer": "structured-monolith",
+   "why": "Far better heat transfer and much shorter reactors, at the price of low catalyst inventory and hardware that is not yet proven at your scale."
+  },
+  {
+   "if": "The feed is too dilute to sustain reaction on its own",
+   "prefer": "reverse-flow",
+   "why": "The bed stores its own heat and runs autothermally. Design the cycle against the whole feed range, not the design point."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Scale-up tools for fluidised beds that are better than the ones used in 1990",
+   "why_thin": "Cocco and Chew (2024) state that scale-up tools have not significantly changed, call the scale-up of that era largely Edisonian, and note at least 34 mutually contradicting bubble models existed by 1970.",
+   "source": "cocco-chew-2024"
+  },
+  {
+   "idea": "Runaway limits for cooled multitubular reactors derived from real kinetics rather than inherited charts",
+   "why_thin": "Heynderickx and Thybaut (2025) find critical couples on the Barkelew diagram up to 50 per cent lower than the original report, which means widely used limits can be unsafe or needlessly conservative depending on the system.",
+   "source": "heynderickx-2025"
+  },
+  {
+   "idea": "Foam and structured reactors proven at commercial scale for process duties",
+   "why_thin": "Kapteijn and Moulijn (2020) say foam reactor performance at large scale still needs pilot studies, and that manufacturing limits the structural variation available.",
+   "source": "kapteijn-moulijn-2020"
+  },
+  {
+   "idea": "Regeneration that reaches very low carbon on catalyst in an industrial unit",
+   "why_thin": "Oloruntoba et al. (2022) note a claimed 0.05 wt per cent carbon result has no industrial success on it yet.",
+   "source": "oloruntoba-2022"
+  }
+ ],
+ "source_list": {
+  "oloruntoba-2022": {
+   "title": "State-of-the-Art Review of Fluid Catalytic Cracking (FCC) Catalyst Regeneration Intensification Technologies",
+   "publisher": "Energies 15(6), 2061 (Oloruntoba, Zhang and Hsu)",
+   "year": 2022,
+   "url": "https://www.mdpi.com/1996-1073/15/6/2061"
+  },
+  "cocco-chew-2024": {
+   "title": "Fluidized Bed Scale-Up for Sustainability Challenges. 1. Tomorrow's Tools",
+   "publisher": "Industrial & Engineering Chemistry Research 63(6), 2519-2533 (Cocco and Chew), Chalmers repository copy",
+   "year": 2024,
+   "url": "https://research.chalmers.se/publication/539978/file/539978_Fulltext.pdf"
+  },
+  "heynderickx-2025": {
+   "title": "Steady-State Simulation of a Fixed-Bed Reactor for the Total Oxidation of Volatile Organic Components: Application of the Barkelew Criterion",
+   "publisher": "ChemEngineering 9(3), 46 (Heynderickx and Thybaut)",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2305-7084/9/3/46"
+  },
+  "kapteijn-moulijn-2020": {
+   "title": "Structured catalysts and reactors - Perspectives for demanding applications",
+   "publisher": "Catalysis Today 383, 5-14 (Kapteijn and Moulijn), TU Delft repository copy",
+   "year": 2020,
+   "url": "https://pure.tudelft.nl/ws/portalfiles/portal/84973691/1_s2.0_S0920586120306829_main.pdf"
+  },
+  "cole-2025": {
+   "title": "Process Intensification in Reverse Flow Reactors to Boost Various Industrial Applications: A Review",
+   "publisher": "Chemical Engineering and Processing - Process Intensification 208, 110097 (Cole, Ani, Jasim, Zeitoun and Smith), Missouri S&T record",
+   "year": 2025,
+   "url": "https://scholarsmine.mst.edu/che_bioeng_facwork/1949"
+  },
+  "eser-psu-reforming": {
+   "title": "Continuous Catalyst Regeneration (FSC 432 Petroleum Refining, Lesson 8)",
+   "publisher": "Pennsylvania State University, College of Earth and Mineral Sciences (Semih Eser)",
+   "year": null,
+   "url": "https://courses.ems.psu.edu/fsc432/node/647"
+  },
+  "afpm-21-03": {
+   "title": "Flammable Mixture Accumulation in FCC Units During Non-Routine Operations (Process Safety Bulletin #21-03)",
+   "publisher": "American Fuel & Petrochemical Manufacturers",
+   "year": 2021,
+   "url": "https://afpm.org/sites/default/files/issue_resources/Safety%20Bulletin_Accumulation%20of%20Flammable%20Mixture%20in%20FCC%20Units%20During%20Non-Normal%20Operations_Final_June%202021.pdf"
+  },
+  "us4230669": {
+   "title": "US4230669A, Radial ammonia converter",
+   "publisher": "Google Patents (Pullman Inc., later assigned to M. W. Kellogg)",
+   "year": 1980,
+   "url": "https://patents.google.com/patent/US4230669A/en"
+  },
+  "us5032251": {
+   "title": "US5032251A, Process and apparatus for fast fluidized bed regeneration of catalyst in a bubbling bed catalyst regenerator",
+   "publisher": "Google Patents (Mobil Oil)",
+   "year": 1991,
+   "url": "https://patents.google.com/patent/US5032251A/en"
+  },
+  "us7226567": {
+   "title": "US7226567B1, Multi-tube fixed-bed reactor, especially for catalytic gas phase reactions",
+   "publisher": "Google Patents (BASF)",
+   "year": 2007,
+   "url": "https://patents.google.com/patent/US7226567B1/en"
+  },
+  "ruedisueli-2012": {
+   "title": "Scale-up of bubbling fluidized bed reactors - A review",
+   "publisher": "Review by Ruedisueli, Schildhauer, Biollaz and van Ommen, vol. 217, 21-38, DOI 10.1016/j.powtec.2011.10.004; TU Delft repository record",
+   "year": 2012,
+   "url": "https://repository.tudelft.nl/record/uuid:45c7d826-3ac9-4a7d-bc93-14ce8cc04886"
+  }
+ }
+}
