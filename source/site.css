@@ -842,8 +842,8 @@ body.ftp-on{overflow:hidden}
 .chero{display:flex;flex-direction:column;padding:0 0 46px;min-height:calc(100vh - 72px)}
 .chero-t{padding:16px 0 14px;text-align:center;flex:none}
 .chero .rot-k{justify-content:center;margin-bottom:7px;font-size:12px}
-.chero .chero-h{margin:0;font-size:clamp(25px,3vw,40px)!important;line-height:1.14!important}
-.chero>.wrap{width:100%;box-sizing:border-box}
+.chero .chero-h{margin:0;font-size:clamp(23px,2.85vw,39px)!important;line-height:1.14!important;text-wrap:balance}
+.chero>.wrap{width:100%;max-width:1380px;box-sizing:border-box}
 .cwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;min-width:0}
 .cc-body,.cc-main,.cc-tick{min-width:0}
 .ccard{position:relative;border-radius:18px;text-align:left;
@@ -855,9 +855,9 @@ body.ftp-on{overflow:hidden}
 .cc-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 9px var(--o);flex:none}
 .cc-t{font:500 12px/1 Plex,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
 .cc-live{margin-left:auto;font:400 12px/1 Plex,monospace;letter-spacing:.04em;color:var(--mute);text-align:right}
-.cc-body{display:grid;grid-template-columns:260px 1fr}
+.cc-body{display:grid;grid-template-columns:300px 1fr}
 /* the instrument rail: every figure read from the coded case files */
-.cc-rail{padding:16px 18px;border-right:1px solid #16202C;
+.cc-rail{padding:18px 22px;border-right:1px solid #16202C;
   background:linear-gradient(#0A0F16,#0A0F16) padding-box,
     repeating-linear-gradient(0deg,rgba(46,233,255,.05) 0 1px,transparent 1px 22px),
     repeating-linear-gradient(90deg,rgba(46,233,255,.05) 0 1px,transparent 1px 22px)}
@@ -880,9 +880,9 @@ body.ftp-on{overflow:hidden}
 .cc-rm:hover{color:var(--o)}
 /* the assistant itself, wearing the console's clothes */
 .cc-main{min-width:0}
-.ccon .aform{margin:0;max-width:none;background:none;border:0;border-radius:0;padding:16px 18px 12px}
+.ccon .aform{margin:0;max-width:none;background:none;border:0;border-radius:0;padding:18px 22px 14px}
 .ccon .aseat-l{margin:0 0 8px}
-.ccon .aform textarea{border:0;background:none;padding:2px 2px 10px;min-height:92px;resize:none;font-size:18px}
+.ccon .aform textarea{border:0;background:none;padding:4px 2px 12px;min-height:150px;resize:none;font-size:19px}
 .ccon .aform textarea:focus{box-shadow:none}
 .ccon .aintake{margin:4px 0 10px;background:#0B1119}
 .ccon .mrow{padding-top:12px;border-top:1px solid #16202C}
@@ -905,6 +905,8 @@ body.ftp-on{overflow:hidden}
 .cq:hover{border-color:var(--o);color:var(--paper);background:rgba(46,233,255,.07)}
 .cqs-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);align-self:center;margin-right:3px}
 .chome-a{padding-top:18px;padding-bottom:30px}
+.cnums{margin-top:30px}
+.cseats{max-width:none}
 /* narrow: the question comes first, the instruments read as proof underneath it */
 @media (max-width:1040px){.cc-body{display:flex;flex-direction:column}
   .cc-main{order:1}
@@ -925,46 +927,3 @@ body.ftp-on{overflow:hidden}
   .cqs{justify-content:flex-start}.cq{font-size:14px}}
 @media print{.ftdock,.ftpanel,.ftscrim{display:none}}
 
-/* ---- home as a console: the assistant is the page ---- */
-.chero{padding-top:38px;padding-bottom:60px}
-.chero .wrap{max-width:860px;text-align:center}
-.chero h1{margin:0 0 16px}
-.chero .rot-k{justify-content:center}
-.chero-l{max-width:64ch;margin:0 auto 22px}
-.ccard{position:relative;margin:0 0 20px;text-align:left;padding:18px 18px 14px;border-radius:20px;
-  border:1px solid rgba(46,233,255,.38);background:linear-gradient(180deg,#0D141D,#0A0E14);
-  box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 60px rgba(46,233,255,.07)}
-.ccard:focus-within{border-color:var(--o);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 3px rgba(46,233,255,.16)}
-.ccon{padding:0;overflow:hidden;text-align:left}
-.cc-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #16202C;background:#0B1119}
-.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 9px var(--o);flex:none}
-.cc-t{font:500 12px/1 Plex,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
-.cc-live{margin-left:auto;font:400 12px/1 Plex,monospace;letter-spacing:.06em;color:var(--mute);text-align:right}
-/* the real assistant form, wearing the console's clothes */
-.ccon .aform{margin:0;max-width:none;background:none;border:0;border-radius:0;padding:16px 16px 12px}
-.ccon .aseat-l{margin:0 0 8px}
-.ccon .aform textarea{border:0;background:none;padding:2px 2px 10px;min-height:92px;resize:none;font-size:18px}
-.ccon .aform textarea:focus{box-shadow:none}
-.ccon .aintake{margin:4px 0 10px;background:#0B1119}
-.ccon .mrow{padding-top:12px;border-top:1px solid #16202C}
-.ccon .mrow .btn{border-radius:999px;padding:13px 28px}
-.aseat-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
-.chome-a{padding-top:10px;padding-bottom:30px}
-.cqs-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);align-self:center;margin-right:3px}
-.cqs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 26px}
-.cq{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#0C1219;
-  color:#BAC3D0;font:400 14.5px/1.3 Grotesk,sans-serif;text-decoration:none;text-align:left}
-.cq:hover{border-color:var(--o);color:var(--paper);background:rgba(46,233,255,.07)}
-.cproof{margin-bottom:14px;font-size:14.5px}
-.cproof b{color:#EEF2F7;font-weight:600}
-.cnums{margin-top:30px}
-.cseats{max-width:none}
-@media (max-width:760px){.chero{padding-top:40px;padding-bottom:48px}
-  .ccard{border-radius:16px}
-  .cc-bar{flex-wrap:wrap;row-gap:4px;padding:10px 14px}
-  .cc-live{margin-left:0;width:100%;text-align:left;font-size:11px}
-  .ccon .aform{padding:14px 14px 10px}
-  .ccon .aform textarea{font-size:16.5px;min-height:110px}
-  .ccon .mrow #acount{white-space:nowrap}
-  .cc-live{font-size:11px}
-  .cqs{justify-content:flex-start}.cq{font-size:14px}}

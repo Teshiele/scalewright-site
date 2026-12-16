@@ -224,9 +224,6 @@ def build(g, L):
           ('What do I check before investing?', 'investor'),
           ('Will this lab result survive scale-up?', 'scientist')]
     exq = ''.join(f'<a class="cq" href="/ask/?role={r}&amp;q={urllib.parse.quote(q)}">{esc(q)}</a>' for q, r in ex)
-    proof = (f'<p class="cproof small mute mb0">Behind it: <b>{S["n"]}</b> scale-ups read and coded &middot; '
-             f'<b>{S["src"]}</b> cited sources &middot; <b>27</b> government audits in full &middot; '
-             f'<b>{len(BOOKS)}</b> books on this problem alone</p>') if HAS else ''
     # ---- the console's instrument panel: every number below is read from the coded case files ----
     GN = {'A': 'Lab to next scale', 'B': 'Pilot to demonstration', 'C': 'Final investment decision',
           'D': 'Commissioning to steady operation', 'E': 'First plant to second plant'}
@@ -242,9 +239,9 @@ def build(g, L):
             m = c.get('metrics') or {}
             if m.get('cost_growth_pct') is not None: i, f = 0, f'final cost +{m["cost_growth_pct"]}%'
             elif m.get('delay_years'): i, f = 1, f'{m["delay_years"]} years late'
-            elif m.get('fatalities'): i, f = 2, f'{m["fatalities"]} killed'
-            elif m.get('cost_final_usd_m'): i, f = 3, f'USD {m["cost_final_usd_m"]:,.0f}m spent'
-            elif m.get('nameplate') == 'never': i, f = 4, 'never reached design rate'
+            elif m.get('cost_final_usd_m'): i, f = 2, f'USD {m["cost_final_usd_m"]:,.0f}m spent'
+            elif m.get('nameplate') == 'never': i, f = 3, 'never reached design rate'
+            elif m.get('nameplate') == 'partly': i, f = 4, 'never ran at full rate'
             else: continue
             buckets[i].append((c['slug'], c['title'].split(':')[0], c['gate'], OUT[c['outcome']], f))
     tick = [x for row in itertools.zip_longest(*buckets) for x in row if x][:30]
