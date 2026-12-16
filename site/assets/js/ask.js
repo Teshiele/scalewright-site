@@ -56,7 +56,7 @@
   /* rendering */
   function inline(t, srcs) {
     var by = {}; (srcs || []).forEach(function (s) { by[s.n] = s; });
-    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<span class="calctag" title="Calculated with a published equation">$1</span>').replace(/\[(\d+)\]/g, function (m, n) {
+    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<span class="calctag" title="Calculated with a published equation">$1</span>').replace(/\(calc\)/g, '<span class="calctag" title="Calculated with a published equation">calc</span>').replace(/\[(\d+)\]/g, function (m, n) {
       var s = by[n]; return s ? '<a class="cite" href="' + esc(s.url) + '" title="' + esc(s.label) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + n + '</a>' : '';
     });
   }
