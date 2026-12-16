@@ -5,3 +5,7 @@
   Cache-Control: public, max-age=2592000
 /b/*
   X-Robots-Tag: noindex
+/assets/vendor/pdfjs/pdf.min.mjs
+  Content-Type: text/javascript; charset=utf-8
+/assets/vendor/pdfjs/pdf.worker.min.mjs
+  Content-Type: text/javascript; charset=utf-8
