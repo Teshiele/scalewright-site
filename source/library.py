@@ -212,7 +212,7 @@ def build(g):
 </div></section>
 <section><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
-<p class="mute">No consulting. The books are free to read here, with their tools, because the problems in them are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
+<p class="mute">The books are free to read here, with their tools, because the problems in them are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{g.optin()}</div></div></section>'''
     import reference as _ref

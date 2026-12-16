@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK='20'
+V_DOCK = '21'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -178,10 +178,11 @@ def dock(path):
     if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
-            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
+            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}"'
+            + (' data-pin="1"' if nav_cur(path) in ('/evidence/', '/library/', '/tools/') else '') + '>'
             '<span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
-            '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
+            '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
 NAV_OF=(('/evidence/','/evidence/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
@@ -246,7 +247,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=36">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=37">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -260,7 +261,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read, with no consulting behind it.</p></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read.</p></div>
 <div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/evidence/">The evidence</a></li><li><a href="/path/">Find your path</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The Field Guide</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>

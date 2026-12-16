@@ -85,26 +85,58 @@
     }).then(function () { loaded = true; loading = false; })
       .catch(function () {
         loading = false;
-        P.innerHTML = '<div class="ftp-h"><p class="kick mb0">Scale-up assistant</p>'
+        P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Ask about this page</p>'
           + '<button type="button" class="ftp-x" onclick="document.getElementById(\'ftdock\').click()">Close</button></div>'
           + '<p>The assistant could not load here. <a href="/ask/">Open it on its own page</a>.</p>';
       });
   }
 
+  /* On the Evidence, Books and Tools pages the assistant stays open beside the page on a wide screen, so asking
+     about what you are reading is always one click away. The page gives it room instead of sitting under it.
+     Hide tucks it back into the corner button, and that choice is remembered. */
+  var PIN = B.dataset.pin === '1', MQ = window.matchMedia ? window.matchMedia('(min-width:1200px)') : { matches: false };
+  function pinned() { var off = null; try { off = localStorage.getItem('ft-dock'); } catch (e) {} return PIN && MQ.matches && off !== 'off'; }
+  function headline() {
+    var h = document.querySelector('main h1'); var t = h ? h.textContent.replace(/\s+/g, ' ').trim() : document.title.split('|')[0].trim();
+    return t.length > 80 ? t.slice(0, 78) + '…' : t;
+  }
+  function dress() {
+    var t = P.querySelector('#ftpt'); if (t) t.textContent = headline();
+    var x = P.querySelector('#ftpx'); if (x) x.textContent = document.body.classList.contains('ftp-dock') ? 'Hide' : 'Close';
+    [].slice.call(P.querySelectorAll('.ftq')).forEach(function (b) {
+      if (b.dataset.on) return; b.dataset.on = '1';
+      b.addEventListener('click', function () { var t = P.querySelector('#aq'); if (!t) return; t.value = b.textContent; t.dispatchEvent(new Event('input')); t.focus(); });
+    });
+  }
+  function applyPin() {
+    if (pinned()) {
+      document.body.classList.remove('ftp-on'); SC.hidden = true;
+      document.body.classList.add('ftp-dock'); P.hidden = false; B.setAttribute('aria-expanded', 'true');
+      load().then(dress);
+    } else if (document.body.classList.contains('ftp-dock')) {
+      document.body.classList.remove('ftp-dock'); P.hidden = true; B.setAttribute('aria-expanded', 'false');
+    }
+  }
+  function setPref(v) { try { if (v) localStorage.removeItem('ft-dock'); else localStorage.setItem('ft-dock', 'off'); } catch (e) {} }
+
   function open_() {
+    if (PIN && MQ.matches) { setPref(true); applyPin(); load().then(function () { var t = P.querySelector('#aq'); if (t) t.focus(); }); return; }
     lastFocus = document.activeElement;
     document.body.classList.add('ftp-on');
     P.hidden = false; SC.hidden = false; B.setAttribute('aria-expanded', 'true');
-    load().then(function () { var t = P.querySelector('#aq'); if (t) t.focus(); });
+    load().then(function () { dress(); var t = P.querySelector('#aq'); if (t) t.focus(); });
   }
   function close() {
+    if (document.body.classList.contains('ftp-dock')) { setPref(false); applyPin(); B.focus(); return; }
     document.body.classList.remove('ftp-on');
     P.hidden = true; SC.hidden = true; B.setAttribute('aria-expanded', 'false');
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   B.addEventListener('click', function () { return P.hidden ? open_() : close(); });
   SC.addEventListener('click', close);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !P.hidden) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.body.classList.contains('ftp-on')) close(); });
+  if (MQ.addEventListener) MQ.addEventListener('change', applyPin);
+  applyPin();
 
   /* a link anywhere on the page can open the panel instead of navigating away */
   document.addEventListener('click', function (e) {

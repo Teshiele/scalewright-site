@@ -1394,3 +1394,41 @@ dialog.afd::backdrop{background:rgba(3,5,8,.7);backdrop-filter:blur(5px)}
 .ab-stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 @media (max-width:900px){.ab-story{grid-template-columns:1fr;gap:20px}.ab-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:620px){.ab-id{grid-template-columns:1fr;gap:20px}.ab-story .ab-lead{font-size:18px}.ab-stats b{font-size:40px!important}.ab-stats>div{padding:18px 14px!important}}
+
+/* ---- Ask about this page: a soft side panel ----
+   On Evidence, Books and Tools pages wider than 1200px it stays open beside the page (the page makes room);
+   elsewhere it slides in over the page from the corner button. */
+.ftpanel{border-radius:22px 0 0 22px;border:1px solid #1C2634;border-right:0;background:linear-gradient(180deg,#0C121A,#090D13);padding:20px 22px 40px;width:min(440px,100vw)}
+.ftp-h{align-items:flex-start;border-bottom:1px solid #1A2330;padding-bottom:14px;margin-bottom:14px}
+.ftp-hd{min-width:0}
+.ftp-k{margin:0;display:flex;align-items:center;gap:9px;font-family:Plex,monospace!important;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
+.ftp-k .ftdot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 10px var(--o);flex:none;animation:navdot 1.8s ease-in-out infinite}
+.ftp-t{margin:6px 0 0;font-size:15px;line-height:1.35;color:var(--paper);font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ftp-x{flex:none;padding:7px 13px}
+.ftpanel .aform{background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+.ftpanel .aseat-l{margin:0 0 8px;font-size:11px}
+.ftpanel .aroles{gap:6px;margin-bottom:10px}
+.ftpanel .arole{font-size:13px;padding:6px 11px}
+.ftpanel .actx{font-size:13px;margin:4px 0 8px}
+.ftpanel .aform textarea{min-height:120px;font-size:15.5px;border-radius:14px;background:#101823;border:1px solid #22303F;padding:12px 14px}
+.ftpanel .aform textarea:focus{border-color:var(--o);box-shadow:0 0 0 3px rgba(46,233,255,.14)}
+.ftpanel .aintake{border-radius:12px;padding:10px 14px;margin:10px 0 4px}
+.ftpanel .aintake summary{font-size:14px}
+.ftpanel .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.ftpanel .mrow .btn{min-width:0!important;min-height:44px;padding:0 26px!important}
+.ftpanel .awk{padding:16px;border-radius:16px}
+.ftpanel .awk-q{font-size:15px}.ftpanel .awk-s li{font-size:14px}
+.ftpanel #ares{margin-top:18px}
+.ftpanel .aans{padding:18px;border-radius:14px}
+.ftpanel .aans h2{font-size:22px}
+@media (min-width:1200px){
+  body.ftp-dock{padding-right:456px}
+  body.ftp-dock .ftpanel{top:14px;right:14px;bottom:14px;width:428px;border-radius:22px;border:1px solid #1C2634;box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 40px rgba(46,233,255,.05);z-index:30}
+  body.ftp-dock .ftdock,body.ftp-dock .ftscrim{display:none!important}
+}
+@media (max-width:760px){.ftpanel{border-radius:0;border:0}}
+.ftp-sug{margin:22px 0 0;padding-top:16px;border-top:1px solid #1A2330;display:flex;flex-direction:column;gap:8px}
+.ftp-sl{margin:0 0 2px;font-family:Plex,monospace!important;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ftq{text-align:left;background:#0E141C;border:1px solid #1E2733;border-radius:12px;padding:10px 14px;color:var(--paper);font-size:14px;line-height:1.4;cursor:pointer;transition:border-color .2s,transform .2s}
+.ftq:hover,.ftq:focus-visible{border-color:var(--o);transform:translateX(2px)}
+.ftpanel #ares:not([hidden])~.ftp-sug,.ftpanel .ftp-sug:has(~#ares:not([hidden])){display:none}
