@@ -183,9 +183,11 @@ const SCHEMA = {
       items: { type: 'object', additionalProperties: false, required: ['kind', 'text'],
         properties: { kind: { type: 'string', enum: ['heading', 'para', 'bullet', 'step'] }, text: { type: 'string' } } },
     },
-    cases: { type: 'array', items: { type: 'string', enum: LIB.cases.map((c) => c.slug) } },
-    chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
-    tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
+    // These are plain strings, not enums: a list of 138 case slugs in the grammar grows with the library and
+    // tips the compiled grammar over the API's size limit. Every id is checked against the library in clean().
+    cases: { type: 'array', description: 'Up to three case slugs, copied exactly from the list of cases above.' , items: { type: 'string' } },
+    chapters: { type: 'array', description: 'Up to three chapter ids, copied exactly from the list of chapters above.', items: { type: 'string' } },
+    tools: { type: 'array', description: 'Up to two tool keys, copied exactly from the list of tools above.', items: { type: 'string' } },
     follow_ups: { type: 'array', description: 'Two or three next questions worth asking, each one this site can answer well from its own material.',
       items: { type: 'object', additionalProperties: false, required: ['question', 'why'],
         properties: { question: { type: 'string', description: 'The question, in the reader\'s own words, under 90 characters.' },
@@ -215,7 +217,7 @@ const SCHEMA = {
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
         properties: { when: { type: 'string', description: 'Relative time, e.g. "Year 1, build".' }, what: { type: 'string', description: 'What happens, one or two sentences, cited.' },
-          case: { type: 'string', enum: [...LIB.cases.map((c) => c.slug), ''] }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+          case: { type: 'string', description: 'The closest case slug, copied exactly from the list above; blank if none fits.' }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
           check: { type: 'string', description: 'The one check that would have caught it in time.' } } } },
   },
 };

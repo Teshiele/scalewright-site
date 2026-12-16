@@ -12,6 +12,16 @@ const Q = JSON.parse(fs.readFileSync(new URL('./questions.json', import.meta.url
   .filter((q) => !only.length || only.includes(q.id));
 const id = (c) => c.slug || c.id || c.url || c.label;
 
+// Guard: the compiled grammar has a size limit, and a schema enum that grows with the library
+// (case slugs, chapter ids) silently walks the whole assistant into a 400. Ids are checked in clean()
+// instead, so no enum here should be library-sized.
+function bigEnums(node, path = 'schema', out = []) {
+  if (!node || typeof node !== 'object') return out;
+  if (Array.isArray(node.enum) && node.enum.length > 20) out.push(`${path} (${node.enum.length} values)`);
+  for (const [k, v] of Object.entries(node)) if (v && typeof v === 'object') bigEnums(v, `${path}.${k}`, out);
+  return out;
+}
+
 const rows = [];
 let client = null, cost = 0;
 if (!searchOnly) {
@@ -52,6 +62,13 @@ for (const it of Q) {
   if (only.length && row.answer) console.log('JSON ' + JSON.stringify({ ...row.answer, working: row.working || [] }));
   console.log(it.id, row.search_ok ? 'search ok' : 'search MISSING ' + missing.join(','), client ? (row.pass ? 'PASS' : 'FAIL') : '', row.words || '', row.cost || '', row.error ? 'error: ' + row.error : '');
 }
+const probe = ASK.buildRequest(ASK.validate({ q: 'A grammar size check.', role: '', job: '', facts: null }), 'claude-opus-5-5', 'low');
+const grammar = JSON.stringify(probe.params.output_config.format.schema).length;
+const big = bigEnums(probe.params.output_config.format.schema);
+console.log(`grammar: output schema ${(grammar / 1024).toFixed(1)} KB, tools ${(JSON.stringify(probe.params.tools || []).length / 1024).toFixed(1)} KB`);
+if (big.length) { console.log('GRAMMAR FAIL: library-sized enums in the output schema: ' + big.join(', ')); process.exitCode = 1; }
+else if (grammar > 10000) { console.log('GRAMMAR FAIL: the output schema is ' + grammar + ' bytes; the API compiles it into a grammar and rejected about 13,000.'); process.exitCode = 1; }
+
 const sOk = rows.filter((r) => r.search_ok).length, pOk = rows.filter((r) => r.pass).length;
 let md = `# Assistant quality test\n\nSearch: ${sOk}/${rows.length} found the expected sources.\n`;
 if (client) md += `Answers: ${pOk}/${rows.length} passed. Cost about USD ${cost.toFixed(2)}.\n`;
