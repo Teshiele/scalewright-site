@@ -1,0 +1,45 @@
+{
+ "slug": "envia-systems",
+ "title": "Envia Systems: a 400 Wh/kg cell that faded by the 25th cycle",
+ "org": "Envia Systems",
+ "tech": "High energy lithium-ion cell with a silicon-carbon anode",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2012–2013",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": ["A", "B"],
+ "outcome": "shut-down",
+ "failures": ["misrepresentation", "quality", "partner"],
+ "roles": ["scientist", "engineer", "investor", "cto-founder"],
+ "topics": ["ip", "customers"],
+ "summary": "In February 2012 Envia announced a prototype cell at about 400 watt-hours per kilogram, validated by the US Naval Surface Warfare Center's Crane Division, which had cycled the cell 22 times. A Crane report dated 28 June 2012 ran the same cell to 409 cycles: energy density fell to 290 Wh/kg by the 25th cycle, 266 by the 100th, 237 by the 300th and 222 by the 409th, about 55 percent of the headline. General Motors signed a licensing agreement in November 2012 and could not reproduce the results in its own tests in February 2013. GM also established that the silicon-carbon anode material was bought from Shin-Etsu rather than developed by Envia. GM wrote in August 2013 that the contract had been based on inaccurate statements and cancelled it; the board dismissed the chief executive two days later.",
+ "timeline": [
+  ["27 February 2012", "Envia announces a cell at about 400 Wh/kg, validated after 22 cycles."],
+  ["28 June 2012", "Crane report over 409 cycles shows 222 Wh/kg at the end of life."],
+  ["30 November 2012", "GM licensing agreement signed."],
+  ["February 2013", "GM's own tests fail to reproduce the result."],
+  ["22 July 2013", "GM states the anode material is not Envia's."],
+  ["28–30 August 2013", "Contract cancelled; the chief executive is dismissed."]
+ ],
+ "lessons": [
+  "A validated number is only valid for the test that was run; 22 cycles is not a life test.",
+  "A customer with a laboratory will repeat your measurement, and that is the measurement that counts.",
+  "Know whose material is inside your device before you license the device."
+ ],
+ "questions": [
+  "How many cycles, hours or batches does our headline number survive, and what does it read at end of life?",
+  "Could our customer reproduce this result in their own laboratory next month?",
+  "Which parts of our performance come from a bought-in material, and what do we actually own?"
+ ],
+ "lesson": "A validated number is only valid for the test that was run; 22 cycles is not a life test.",
+ "chapters": [6, 19, 9],
+ "tools": ["diligence", "checklists"],
+ "keywords": ["lithium-ion", "energy density", "silicon anode", "cycle life", "validation", "licensing", "ARPA-E", "Shin-Etsu"],
+ "sources": [
+  {"title": "Envia: The mysterious story of the battery startup that promised GM a 200-mile electric car", "publisher": "Quartz", "date": "2013-12-18", "url": "https://qz.com/158373/envia-the-mysterious-story-of-the-battery-startup-that-promised-gm-a-200-mile-electric-car"},
+  {"title": "Collapse Of Battery Startup Envia: What Really Happened", "publisher": "Green Car Reports", "date": "2013-12-19", "url": "https://www.greencarreports.com/news/1089261_collapse-of-battery-startup-envia-what-really-happened"}
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The cell met its claim for 22 cycles and lost nearly half of it by 409."
+}
