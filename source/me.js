@@ -63,7 +63,10 @@
   var tsId = null;
   function token(el) {
     return new Promise(function (resolve, reject) {
-      if (!KEY || !window.turnstile) return resolve('');
+      if (!KEY) return resolve('');
+      /* Some networks block challenges.cloudflare.com, so the check never loads. Say what is wrong rather than
+         asking the visitor to try again at something that cannot succeed. */
+      if (!window.turnstile) return reject(new Error('The bot check cannot load on this network, so signing in will not work from here. Some office, campus and government networks block it. The case library, the routes, the answers and the calculators all work without it.'));
       try { if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
         tsId = window.turnstile.render(el, { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('The bot check did not complete. Please try again.')); } });
       } catch (e) { reject(e); }

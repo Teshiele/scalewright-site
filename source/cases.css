@@ -38,7 +38,16 @@
 .filters select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%235F6269' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:32px}
 .filters input:focus,.filters select:focus{outline:none;border-color:var(--o);box-shadow:0 0 0 3px rgba(194,65,12,.15)}
 .filters .on{border-color:var(--o)}
-.fcount{grid-column:1/-1;margin:4px 0 0;font:500 13px/1.4 Plex,monospace;letter-spacing:.06em;color:var(--mute)}
+/* The count follows the reader down the grid, so 138 cards are never an unanchored fall. */
+.fwrap{position:relative}
+.fbar{position:sticky;top:72px;z-index:4;margin:0 0 18px;padding:9px 0}
+/* the bar sits inside the content column, so a full-bleed backing keeps cards from showing through */
+.fbar:before{content:"";position:absolute;left:50%;transform:translateX(-50%);width:100vw;top:0;bottom:0;background:#0B0F15;border-bottom:1px solid var(--line);z-index:-1}
+.fcount{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin:0;font:500 13px/1.4 Plex,monospace;letter-spacing:.06em;color:var(--mute)}
+.fback{color:var(--o);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+@media (max-width:860px){.fbar{top:72px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+#filters{scroll-margin-top:86px}
 .linkbtn{background:none;border:0;padding:0;margin-left:12px;font:inherit;color:var(--o);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .empty{padding:30px 0;color:var(--soft)}
 .lib-stats{margin:30px 0 6px;max-width:640px}
@@ -107,6 +116,9 @@
 .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--o);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-3px;margin-right:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .tsw{min-height:0}
+/* when the bot-check script is blocked by the network, the box carries the explanation instead */
+.tsw-off{min-height:0;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-left:3px solid var(--o);border-radius:10px;background:rgba(255,255,255,.03)}
+.tsw-off p{color:var(--text)}
 /* coded data, benchmarks, codebook */
 .bnum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0 10px}
 .bnum h3{font-size:18px;margin:0 0 6px}
@@ -121,7 +133,21 @@
 .mbench ul{margin:6px 0 0;padding-left:18px}
 .lib-stats{grid-template-columns:repeat(4,1fr);max-width:none}
 @media (max-width:760px){.lib-stats{grid-template-columns:repeat(2,1fr)}.lib-stats div{padding:22px 18px;border-bottom:1px solid var(--line)}.lib-stats b{font-size:42px}}
-.cs-hero{padding-top:48px}
+.cs-hero{padding-top:48px;padding-bottom:56px}
+/* The summary and the coded numbers side by side: the right half was empty and "What happened" sat below the fold. */
+.cs-hg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+.cs-hn{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);padding:20px 22px}
+.cs-hn .kick{margin:0 0 14px}
+.cs-hn .facts{margin:0 0 14px}
+@media (max-width:960px){.cs-hg{grid-template-columns:1fr;gap:28px}}
 @media (max-width:760px){.cs-hero{padding:22px 0 40px}.cs-h1{font-size:34px;line-height:1.06}.crumb{font-size:12px;margin-bottom:14px}.crumb span[aria-current]{display:none}.crumb span:nth-last-child(2){display:none}}
 .mcourse{margin-top:24px;border-left:3px solid var(--accent,#C2410C)}
 .mcourse h3{margin:4px 0 8px}
+
+/* ---- what public funding bought ---- */
+.pf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 44px;margin:26px 0 22px}
+.pf-g .kick{margin:0 0 12px}
+.pf-h{margin-top:34px}
+.pf-l{margin:14px 0 0;padding-left:22px}
+.pf-l li{margin-bottom:9px;line-height:1.5}
+@media (max-width:760px){.pf-g{grid-template-columns:1fr;gap:20px}}

@@ -117,7 +117,7 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <p class="lede w">For each process family: the routes in use, how mature they are, how they fail, the first tests to run, the patents to check and the public sources behind it all. {len(F)} families and {n} routes so far, with {len(fam["families"]) - len(F)} more being researched.</p></div></section>
 <section class="tight"><div class="wrap prose">{rows}
 <p>Also for engineers: <a href="/scope/engineer/">what an engineer should deliver at each gate</a>.</p>
-<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked. The whole library, with every source, is also machine-readable at <a href="/routes/routes.json">/routes/routes.json</a> (CC BY 4.0).</p></div></section>'''
+<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked.</p></div></section>'''
     # machine-readable feed, so the library can be read, quoted and cited without scraping the pages
     feed = {'name': 'First Tonne process route library', 'url': SITE + '/routes/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': 'Process routes by family, with maturity, where each runs commercially, the RAND pioneer start-up screen, failure modes, control, safety, patents, first tests and the public source behind every claim.',

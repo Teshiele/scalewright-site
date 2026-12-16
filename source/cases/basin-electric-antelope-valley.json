@@ -1,0 +1,106 @@
+{
+ "slug": "basin-electric-antelope-valley",
+ "title": "Basin Electric: a FEED study that did its job and said no",
+ "org": "Basin Electric Power Cooperative",
+ "tech": "Post-combustion CO2 capture on a lignite-fired power station, for enhanced oil recovery",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2009–2010",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "market",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "roles": [
+  "board",
+  "policy",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Basin Electric, a rural electric cooperative, spent about $6.2 million on a front-end engineering and design study for capturing CO2 from one of the two units at its Antelope Valley Station in North Dakota, about half of it funded by a $2.7 million North Dakota Industrial Commission grant. The study looked at capturing roughly a quarter of that unit's CO2, with the system designed for 90 per cent capture of the stream it treated. Its original technology partner, Powerspan, was dropped in December 2009 when it could not deliver enough pilot data, and HTC Purenergy took over with Doosan Power Systems. In December 2010 the board put the project on indefinite hold. A demonstration could cost as much as $500 million, there was no developed market to sell the CO2 into, and chief executive Ron Harper said a revenue stream such as enhanced oil recovery was imperative to make it viable, adding that Basin Electric was not willing to place the burden of developing capture technology on its rural members. The cooperative declined to take up a $100 million DOE Clean Coal Power Initiative loan and a US Department of Agriculture loan of up to $300 million. GAO later recorded Basin Electric as withdrawing before signing a cooperative agreement, with no DOE funding spent, because it could not develop a workable business plan even with about $100 million of potential DOE money available.",
+ "timeline": [
+  [
+   "January 2009",
+   "The US Department of Agriculture says it will lend up to $300 million; Basin is also awarded $100 million under DOE's Clean Coal Power Initiative."
+  ],
+  [
+   "December 2009",
+   "Powerspan is dropped as technology partner after failing to deliver enough pilot data; HTC Purenergy takes over with Doosan Power Systems."
+  ],
+  [
+   "2009–2010",
+   "A $6.2 million FEED study runs, about half funded by a $2.7 million North Dakota Industrial Commission grant."
+  ],
+  [
+   "December 2010",
+   "The board puts the project on indefinite hold: a demonstration could cost as much as $500 million and there is no CO2 market to sell into."
+  ],
+  [
+   "December 2021",
+   "GAO records Basin Electric as having withdrawn before signing a cooperative agreement, with no DOE funding spent."
+  ]
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Public money paid for about half of the $6.2 million FEED study. The $100 million DOE loan and the US Department of Agriculture loan of up to $300 million were available but not taken up."
+ },
+ "lessons": [
+  "A front-end study is bought to produce a decision, not a project. Paying for one and then declining to build is the study working.",
+  "A capture or conversion plant with nobody to sell the product to is a cost centre. Find the buyer before the gate, not after.",
+  "A partner who cannot produce pilot data when asked is telling you something; Basin changed partner rather than carry the gap forward.",
+  "Who ultimately bears the risk decides the answer. A cooperative owned by its members had a different threshold from a listed utility."
+ ],
+ "questions": [
+  "Is this study designed to produce a decision, including a credible no?",
+  "Who buys the output, at what price, and is that contract signable today?",
+  "Has our technology partner produced the pilot data we asked for, or explanations instead?",
+  "Whose money is at risk if this goes wrong, and have they agreed to carry it?"
+ ],
+ "lesson": "A front-end study is bought to produce a decision, and a well-argued no is the study working.",
+ "chapters": [
+  10,
+  14,
+  18
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "Basin Electric",
+  "Antelope Valley Station",
+  "carbon capture",
+  "FEED study",
+  "enhanced oil recovery",
+  "Powerspan",
+  "HTC Purenergy",
+  "North Dakota",
+  "cooperative"
+ ],
+ "sources": [
+  {
+   "title": "Basin Electric CO2 Capture Project on Indefinite Hold",
+   "publisher": "POWER Magazine",
+   "date": "2010-12-22",
+   "url": "https://www.powermag.com/basin-electric-co2-capture-project-on-indefinite-hold/"
+  },
+  {
+   "title": "Carbon Capture and Storage: Actions Needed to Improve DOE Management of Demonstration Projects (GAO-22-105111)",
+   "publisher": "US Government Accountability Office",
+   "date": "2021-12-20",
+   "url": "https://www.gao.gov/assets/gao-22-105111.pdf"
+  }
+ ],
+ "checked": "2026-12-16"
+}

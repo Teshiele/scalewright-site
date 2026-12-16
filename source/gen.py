@@ -25,16 +25,21 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-UPDATED='2026-12-15'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
+V_DOCK='15'
+UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Free tools'),('/about/','About')]
+NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
 # Scope of work by seat and gate (built by ask.py via scope_build.py)
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scope')): NAV.insert(2,('/scope/','Scope'))
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scope')): NAV.insert(2,('/scope/','What to deliver'))
+# The process route library (built by ask.py via routes_build.py)
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'routes')): NAV.insert(2,('/routes/','Routes'))
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
-try: ASK = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
-except Exception: ASK = False
+try:
+    _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
+    ASK = bool(_CC.get('matcher_api', '').strip()); TS_KEY = _CC.get('turnstile_sitekey', '').strip()
+except Exception: ASK = False; TS_KEY = ''
 if ASK: NAV.insert(0,('/ask/','Ask'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
@@ -90,16 +95,69 @@ def ftw(t,cls=''):
         n+=1
     return f'<span class="ftw{(" "+cls) if cls else ""}" aria-hidden="true">'+''.join(out)+'</span>'
 
+def _nx(kick,h2,text,ctas):
+    """One closing band: a kicker, a two-line heading, a sentence and up to two buttons."""
+    btns=''.join(f'<a class="btn{"" if i==0 else " ghost"}" href="{h}">{t}</a>' for i,(h,t) in enumerate(ctas))
+    return (f'<section class="nx"><div class="wrap nx-in"><div><p class="kick">{kick}</p><h2>{h2}</h2></div>'
+            f'<div><p class="mute">{text}</p><div class="ctas">{btns}</div></div></div></section>\n')
+
 def nextstep(path):
-    """One clear next step at the end of most pages, so every page leads somewhere."""
-    if path in ('/','/cases/match/','/404.html','/ask/') or path.startswith('/read/'): return ''
+    """One clear next step at the end of most pages. It is matched to the kind of page, because the same
+       band on every page stops being read. Pages that already end in their own call to action are skipped."""
+    if path in ('/','/cases/match/','/404.html','/ask/','/estimate/','/review/') or path.startswith('/read/'): return ''
+
+    # A case page: the reader has just read one story and wants the pattern behind it.
+    if path.startswith('/cases/') and path.count('/')==3 and path not in ('/cases/method/',):
+        return _nx('Where to next','See the pattern,<br><em>not just the story.</em>',
+                   'One case is an anecdote. The library codes every case the same way, so you can line this one up against the others at its gate, in its sector and at its stage.',
+                   [('/cases/','Browse all the cases'),('/cases/match/','Find cases like mine')])
+
+    # The case index and its filtered views.
+    if path.startswith('/cases/'):
+        return _nx('Where to next','Start from <em>your</em> project,<br>not from the list.',
+                   'Describe what you are building and the matcher picks the cases closest to it, with the decisions most at risk at your gate. Instant, no AI, nothing stored.',
+                   [('/cases/match/','Find cases like mine'),('/cases/method/','How the cases are coded')])
+
+    # A process family in the route library.
+    if path.startswith('/routes/') and path!='/routes/':
+        return _nx('Where to next','Compare the routes,<br><em>then check the gate.</em>',
+                   'Every family in the library lists its routes, what each one is good and bad at, the branches nobody has published, and the sources behind all of it.',
+                   [('/routes/','All the process families'),('/estimate/','Score your estimate')])
+
+    # A sourced answer.
+    if path.startswith('/answers/') and path!='/answers/':
+        return _nx('Where to next','A figure is not <em>your</em> figure.',
+                   'The answer above is the base rate from published studies. To see what it means for your own numbers, score your estimate against the same cost and schedule guides in thirteen questions.',
+                   [('/estimate/','Score your estimate'),('/answers/','All the answers')])
+
+    # The toolkit and the calculators.
+    if path in ('/tools/','/calc/','/scorecard/'):
+        return _nx('Where to next','Put a number<br><em>on your own project.</em>',
+                   'Score your cost and schedule estimate against the published guides, or compare the process routes for your chemistry. Both are free and neither asks who you are.',
+                   [('/estimate/','Score your estimate'),('/routes/','Compare process routes')])
+
     if ASK:
-        return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Ask about your scale-up.<br><em>Get an answer with sources.</em></h2></div>'
-                '<div><p class="mute">Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from. Free, no sign-up, nothing stored.</p>'
-                '<div class="ctas"><a class="btn" href="/ask/">Ask about your scale-up</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div></section>\n')
-    return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Describe your project.<br><em>See who&rsquo;s been here before.</em></h2></div>'
-            '<div><p class="mute">Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.</p>'
-            '<div class="ctas"><a class="btn" href="/cases/match/">Find cases like mine</a><a class="btn ghost" href="/scorecard/">Score your project</a></div></div></div></section>\n')
+        return _nx('Your next step','Ask about your scale-up.<br><em>Get an answer with sources.</em>',
+                   'Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from. Free, no sign-up, nothing stored.',
+                   [('/ask/','Ask about your scale-up'),('/cases/match/','Find cases like mine')])
+    return _nx('Your next step','Describe your project.<br><em>See who&rsquo;s been here before.</em>',
+               'Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.',
+               [('/cases/match/','Find cases like mine'),('/scorecard/','Score your project')])
+
+# The docked assistant. Every page but the assistant's own gets a button and an empty panel; dock.js fills the
+# panel with the same form that /ask/ carries, the first time a visitor opens it. Nothing loads until then.
+NODOCK = ('/', '/ask/', '/review/', '/404.html')   # the home page is the assistant already
+def dock(path):
+    if not ASK: return ''
+    # The home page carries the assistant inline, so it needs the loader but no button or panel.
+    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
+    if path in NODOCK or path.startswith('/read/'): return ''
+    return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
+            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
+            '<span class="ftdot" aria-hidden="true"></span>Ask about this page</button>'
+            '\n<div class="ftscrim" id="ftscrim" hidden></div>'
+            '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
+            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
@@ -121,12 +179,12 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=21">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=23">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo lg" href="/" aria-label="First Tonne, home">{ftw("first tonne")}</a>
+<a class="logo lg" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first tonne")}</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -135,14 +193,14 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 {nextstep(path)}</main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/routes/">The route library</a></li><li><a href="/answers/">Sourced answers</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/estimate/">Score your estimate</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''

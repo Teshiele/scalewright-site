@@ -1,9 +1,9 @@
 # The open reference: the home page, one landing page per role (/for/<role>/) and /reference/ (About this reference).
 # Called from library.build() with the library helpers. Numbers come from the coded case files in source/cases/*.json.
-import os, json, glob, collections, html
+import os, json, glob, collections, html, itertools, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=5">'
+CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=9">'
 OUT = collections.OrderedDict([('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'),
                                ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')])
 FAILS = {'scale-physics': 'Scale-up physics', 'feedstock': 'Feedstock and supply chain', 'unit-economics': 'Unit economics and cost curve',
@@ -214,50 +214,120 @@ def build(g, L):
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, all free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     seats = ''.join(f'<li><a href="/for/{k}/"><b>{r["name"]}</b><span>{r["short"]}</span><i aria-hidden="true">&rarr;</i></a></li>' for k, r in R.items())
-    home = f'''<section class="lib-hero home3 h5"><div class="wrap h5g{" h5ask" if g.ASK and HAS else ""}">
-<div class="h5l">
+    # ---------------- home: the console (mock-up) ----------------
+    SEAT_SHORT = {'investor': 'Investor', 'board': 'Board', 'cto-founder': 'Founder',
+                  'engineer': 'Engineer', 'scientist': 'Scientist', 'policy': 'Public funder'}
+    # The assistant is the page, not a destination. Everything else is proof that it has something to read,
+    # and a way in for people who would rather browse than ask. The full menu stays in the header and footer.
+    ex = [('Skip the pilot and go straight to a plant?', 'cto-founder'),
+          ('Is this cost estimate believable?', 'board'),
+          ('What do I check before investing?', 'investor'),
+          ('Will this lab result survive scale-up?', 'scientist')]
+    exq = ''.join(f'<a class="cq" href="/ask/?role={r}&amp;q={urllib.parse.quote(q)}">{esc(q)}</a>' for q, r in ex)
+    # ---- the console's instrument panel: every number below is read from the coded case files ----
+    GN = {'A': 'Lab to next scale', 'B': 'Pilot to demonstration', 'C': 'Final investment decision',
+          'D': 'Commissioning to steady operation', 'E': 'First plant to second plant'}
+    gmax = max(S['gate'].values()) if HAS else 1
+    rail_gates = ''.join(
+        f'<a class="cgr" href="/cases/?gate={l}" title="Gate {l}: {esc(GN[l])}"><span class="cgr-l">{l}</span>'
+        f'<span class="cgr-b"><i style="width:{round(100 * S["gate"][l] / gmax)}%"></i></span>'
+        f'<span class="cgr-n">{S["gate"][l]}</span></a>' for l in 'ABCDE') if HAS else ''
+    # the strongest coded facts first, then interleaved so the ticker does not read as one repeated line
+    buckets = [[], [], [], [], []]
+    if HAS:
+        for c in CS:
+            m = c.get('metrics') or {}
+            if m.get('cost_growth_pct') is not None: i, f = 0, f'final cost +{m["cost_growth_pct"]}%'
+            elif m.get('delay_years'): i, f = 1, f'{m["delay_years"]} years late'
+            elif m.get('cost_final_usd_m'): i, f = 2, f'USD {m["cost_final_usd_m"]:,.0f}m spent'
+            elif m.get('nameplate') == 'never': i, f = 3, 'never reached design rate'
+            elif m.get('nameplate') == 'partly': i, f = 4, 'never ran at full rate'
+            else: continue
+            buckets[i].append((c['slug'], c['title'].split(':')[0], c['gate'], OUT[c['outcome']], f))
+    tick = [x for row in itertools.zip_longest(*buckets) for x in row if x][:30]
+    ticker = ''.join(
+        f'<a class="ctk" href="/cases/{sl}/"><b>{esc(t)}</b><span>Gate {g}</span><span>{esc(o)}</span><em>{esc(f)}</em></a>'
+        for sl, t, g, o, f in tick)
+
+    home = f'''<section class="lib-hero chero"><div class="wrap chero-t">
 <p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
-<h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-<p class="lede h5-l">A free guide to taking new technology from the lab to its first full-scale plant, built on real projects that worked and ones that didn&rsquo;t.</p>
+<h1 class="chero-h">Make better deep tech scale-up decisions, <em>before they cost a plant</em>{ast()}</h1>
 </div>
-<div class="h5b">{(f"""<form class="h5m" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
-<label for="h5q">Ask about your scale-up</label>
-<div class="h5m-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: we&rsquo;re deciding whether to skip the pilot for a bio-based chemical. What should the board ask?"><button class="btn" type="submit">Ask</button></div>
-<p class="h5-roles small mb0"><span class="mute">Or start as:</span> {' '.join(f'<a href="/ask/?role={k}">{r["name"]}</a>' for k, r in R.items())}</p>
-<p class="small mute mb0">Answers from the four books, {S['n']} real cases and public evidence, with sources. Free, no sign-up, nothing stored.</p></form>""" if g.ASK else f"""<form class="h5m" action="/cases/match/" method="get" onsubmit="try{{sessionStorage.setItem('ft-mq',document.getElementById('h5q').value)}}catch(e){{}}">
-<label for="h5q">Try it now: what are you scaling, and where is it?</label>
-<div class="h5m-r"><input id="h5q" maxlength="300" autocomplete="off" placeholder="e.g. a new battery material, moving from lab to pilot"><button class="btn" type="submit">See who&rsquo;s been here</button></div>
-<p class="small mute mb0">Matches your project to {S['n']} real cases, with their sources. Free, no sign-up, nothing stored.</p></form>""") if HAS else ''}
-<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
-<div class="h5r"><p class="kick">What it does for you</p><ul class="h5s">{seats}</ul></div>
+<div class="wrap cwrap">
+{(f"""<div class="ccard ccon">
+<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span>
+<span class="cc-live">Reads the library, then answers with its sources</span></div>
+<div class="cc-body">
+<aside class="cc-rail" aria-label="What the assistant reads">
+<p class="cc-rl">The library</p>
+<div class="crr"><b>{S["n"]}</b><span>scale-ups, read and coded</span></div>
+<div class="crr"><b>{S["src"]}</b><span>cited sources, {S["sect"]} sectors</span></div>
+<div class="crr"><b>27</b><span>government audits, full text</span></div>
+<div class="crr"><b>{len(BOOKS)}</b><span>books on this problem alone</span></div>
+<p class="cc-rl">Where they were decided</p>
+<div class="cgs">{rail_gates}</div>
+<p class="cc-rl">How they ended</p>
+{outcome_bar(S["oc"], S["n"], compact=True)}
+<a class="cc-rm" href="/cases/method/">Nothing guessed. How it is coded &rarr;</a>
+</aside>
+<div class="cc-main">
+<!--FT-ASK-FORM-->
+</div>
+</div>
+<div class="cc-tick"><div class="cc-tk">{ticker}{ticker}</div></div>
+</div>
+<div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
 </div></section>
-<section class="hiw tight"><div class="wrap"><p class="kick">How it works</p><h2 class="big mb0">Three steps.<br><em>About ten minutes.</em></h2>
-<ol class="hiw-s">
-<li><span class="hiw-n">1</span><h3>Say where you stand</h3><p>Pick your seat, or describe your project in a sentence. Investor, board, founder, engineer, scientist or public funder.</p><a href="/path/">Find your path &rarr;</a></li>
-<li><span class="hiw-n">2</span><h3>See what happened to projects like yours</h3><p>{S['n'] if HAS else 'Real'} real scale-ups, coded the same way from {S['src'] if HAS else 'public'} public sources: what worked, what broke, and at which decision.</p>{'<a href="/ask/">Ask about your project &rarr;</a>' if g.ASK else '<a href="/cases/match/">Find cases like mine &rarr;</a>'}</li>
-<li><span class="hiw-n">3</span><h3>Check your next decision</h3><p>Score your project against Tesh&rsquo;s Five Gates, then read the chapters that close the gaps. All four books are free to read here.</p><a href="/scorecard/">Score your project &rarr;</a></li>
-</ol></div></section>
-{numbers()}
-<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The method &middot; Tesh&rsquo;s Five Gates</p><h2 class="big mb0">Five decisions.<br><em>One map.</em></h2></div><p class="lede w">Every scale-up passes the same five decisions, whatever the technology. The cases are coded against them, the books are organised around them, and the scorecard tells you which one you&rsquo;re really at.</p></div>{gate_map()}
-<div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/five-gates/">Tesh&rsquo;s Five Gates in full</a></div></div></section>
-{f"""<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">From the case library</p><h2 class="big mb0">Learn from<br><em>other people&rsquo;s</em> plants.</h2></div><div><p class="lede w">Successes and failures, side by side, each with the lesson it teaches and the sources behind it. Or describe your project and find the cases closest to it.</p><div class="ctas"><a class="btn" href="/cases/">All {S['n']} cases</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div><div class="cgrid hc">{feat}</div></div></section>""" if HAS else ''}
-<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The core texts</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up and stands on its own, and the fourth gives the whole road in short. All four are free to read here in full. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
-<section class="tight"><div class="wrap"><p class="kick">Start with a question</p><h2 class="big mb0">What&rsquo;s keeping<br>you <em>up?</em></h2><div class="tqs">{qs}</div></div></section>
-<section class="dark tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
-<div><p class="lede w">The reference, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>
-<div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a>{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
-</div></section>
-<section><div class="wrap g2" style="align-items:center">
+<section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
+{f'''<section class="dark tight"><div class="wrap">
+<div class="g2"><div><p class="kick">What sits behind the answers</p><h2 class="big mb0">{S["n"]} scale-ups,<br><em>coded the same way.</em></h2></div>
+<p class="lede w">Every case comes from public sources only, coded by stage, gate, outcome and what went wrong. Nothing is guessed, and each answer shows which cases and reports it used. <a href="/cases/method/">How the coding works</a>.</p></div>
+<div class="nums-g cnums">
+<div class="nm"><b>{S["n"]}</b><span>public cases, in {S["sect"]} sectors, from {S["src"]} cited sources</span><a href="/cases/">Browse them</a></div>
+<div class="nm"><b>{S["np_reached"]} of {S["np_n"]}</b><span>plants with public data reached their design rate. {S["np_never"]} never did.</span><a href="/cases/?gate=D">The plant gate</a></div>
+<div class="nm"><b>About 2&times;</b><span>Pioneer plants finally cost about twice their earliest estimate (RAND, 44 plants).</span><a href="/calc/">Put a number on yours</a></div>
+<div class="nm"><b>5</b><span>gates every scale-up passes, whatever the technology. The library is coded against them.</span><a href="/five-gates/">Tesh&rsquo;s Five Gates</a></div>
+</div>
+{dots(CS, 'Where the public record catches them: every case, by the gate where it was decided')}
+</div></section>''' if HAS else ''}
+<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">Or read it yourself</p><h2 class="big mb0">Six seats.<br><em>Six ways in.</em></h2></div>
+<p class="lede w">If you would rather read than ask, each seat has a page of its own: the questions people in it ask, the chapters that answer them, and the cases closest to their work.</p></div>
+<ul class="h5s cseats">{seats}</ul>
+<div class="ctas"><a class="btn ghost" href="/library/">The four books</a><a class="btn ghost" href="/tools/">The tools</a><a class="btn ghost" href="/field-guide/">The Field Guide</a></div></div></section>
+<section class="alt"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
 <p class="mute">No consulting. The reference is free, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{g.optin()}</div></div></section>'''
     page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
-         home, tail=PICK_JS, bodycls='lib', head=CASES_CSS if HAS else '')
+         home, tail=PICK_JS, bodycls='lib',
+         # the home page IS the assistant, so its stylesheet is part of the page; ask.js still waits
+         # for the first interaction. ask.css carries the same version as gen.V_DOCK.
+         head=(CASES_CSS if HAS else '') + (f'<link rel="stylesheet" href="/assets/css/ask.css?v={g.V_DOCK}">' if g.ASK and HAS else ''))
 
     # ---------------- one landing page per role ----------------
+    # Fix: a visitor should see one real, sourced answer before being asked to type a question into a text box.
+    # These are the answers from the library that fit each seat; the card is built from the answer page's own content.
+    EX_FOR = {'investor': ('does-diligence-catch-misrepresentation', 'Before you ask'),
+              'board': ('first-of-a-kind-plant-cost-overrun', 'Before you ask'),
+              'cto-founder': ('pilot-plant-or-not', 'Before you ask'),
+              'engineer': ('what-changes-when-you-scale-a-reaction', 'Before you ask'),
+              'scientist': ('how-often-do-lab-results-replicate', 'Before you ask'),
+              'policy': ('does-public-money-get-first-plants-built', 'Before you ask')}
+    EX = {}
+    try:
+        import answers_build
+        for _k, (_slug, _kick) in EX_FOR.items():
+            EX[_k] = answers_build.example_card(
+                g, _slug, _kick,
+                tail_html=('<p class="lede w mt40">Ask your own question and you get more than this: a verdict with its '
+                           'confidence, the calculators run on your numbers, the closest cases with their coded metrics, '
+                           'the questions to put to management and the red flags.</p>'
+                           f'<div class="ctas"><a class="btn" href="/ask/?role={_k}">Ask about your own project</a>'
+                           '<a class="btn ghost" href="/answers/">All the answers</a></div>') if g.ASK else '')
+    except Exception as e:
+        print('  (no example answers on the seat pages:', e, ')')
     urls = ['/reference/']
     for k, r in R.items():
         qrows = ''
@@ -281,11 +351,23 @@ def build(g, L):
             reads += f'<li><a href="{L["ch_url"](b, n, t)}"><span class="n" style="color:{b["ink"]}">{n:02d}</span><div><b>{t}</b><span class="w">{line}</span><span class="bk" style="color:{b["ink"]}">{b["title"]}</span></div></a></li>'
         paths = ' '.join(f'<a class="chip" href="/path/{k}/{sa}/">{sn}</a>' for sa, _, sn, _, _ in STAGES)
         tl = ''.join(f'<li><a href="/tools/#tool-{TOOLS[t][0]}"><b>{TOOLS[t][1]}</b><span>{TOOLS[t][2]}</span></a></li>' for t in r['tools'] if t in TOOLS)
-        body = f'''<section class="lib-hero rl-hero"><div class="wrap">
+        guide_rows = ''.join(
+            f'<li><a href="#{anc}"><b>{lab}</b><span>{line}</span></a></li>'
+            for anc, lab, line in [
+                ('questions', f'{len(r["qs"])} questions', 'the ones that decide it, each with where the answer is'),
+                ('evidence', f'{len(r["bench"])} benchmarks', 'published figures, every one with its source'),
+            ] + ([('cases', f'{len(mine)} cases', f'tagged for {r["name"].lower()}, all coded the same way')] if HAS and mine else []) + [
+                ('read', f'{len(r["read"])} chapters', 'to read first, from the four free books'),
+                ('tools', f'{len(r["tools"])} tools', 'free, no sign-up, nothing stored'),
+            ])
+        askbtn = f'<a class="btn" href="/ask/?role={k}">Ask as {r["name"].lower()[:-1] if r["name"].lower().endswith("s") else r["name"].lower()}</a>' if g.ASK else ''
+        body = f'''<section class="lib-hero rl-hero"><div class="wrap rl-g">
+<div>
 <p class="kick">The open reference for scaling deep tech</p>
 <h1>{r["h1"]}{ast()}</h1>
 <p class="lede rl-lede">{r["lede"]}</p>
-<nav class="rl-jump small"><a href="#questions">Your questions</a><a href="#evidence">The evidence</a><a href="#cases">Cases</a><a href="#read">What to read</a><a href="#tools">Tools</a></nav>
+</div>
+<aside class="rl-side"><p class="kick">In this guide</p><ul class="rl-side-l">{guide_rows}</ul>{askbtn}</aside>
 </div></section>
 <section class="tight" id="questions"><div class="wrap"><p class="kick">Your questions</p><h2 class="big mb0">The questions<br><em>you&rsquo;re asking.</em></h2>
 <ol class="rq">{qrows}</ol></div></section>
@@ -295,6 +377,7 @@ def build(g, L):
 <p class="mute">Then pick your project&rsquo;s stage for a full reading path, with the gate to check.</p><div class="chips rl-paths">{paths}</div></div>
 <ol class="rl-read">{reads}</ol></div></section>
 <section class="tight" id="tools"><div class="wrap g2" style="align-items:start"><div><p class="kick">Tools</p><h2 class="big mb0">Free, and<br><em>ready to use.</em></h2></div><ul class="rl-tools">{tl}</ul></div></section>
+{EX.get(k, '')}
 <section class="alt tight"><div class="wrap"><p class="kick">Somebody else at the table?</p><h2 class="mb0">The same reference, from the other seats</h2>{tiles(k)}</div></section>'''
         ld = None
         page(f'/for/{k}/', f'Scaling deep tech: a guide for {r["name"].lower()}',
@@ -326,7 +409,8 @@ def build(g, L):
 <section class="tight" id="who"><div class="wrap g2" style="align-items:center"><div><p class="kick">Who is behind it</p><h2>Founded by Teshiele Devprasad</h2><p class="mute">{g.BIO_SHORT}</p><p><a class="btn ghost" href="/about/">About the author</a></p></div><div>{g.photo('ph-a')}</div></div></section>
 <section class="alt tight" id="cite"><div class="wrap g2" style="align-items:start"><div><p class="kick">How to cite</p><h2>Using this reference</h2></div><div class="prose">
 <p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; First Tonne case library, FirstTonne.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
-<p>Each source keeps its own copyright; follow the links to the originals.</p></div></div></section>'''
+<p>Each source keeps its own copyright; follow the links to the originals.</p>
+<p>If you want the underlying data rather than the pages, the case library, the process routes, the scope of work and the answers are each published as JSON under a Creative Commons Attribution 4.0 licence: <a href="/cases/index.json">/cases/index.json</a>, <a href="/routes/routes.json">/routes/routes.json</a>, <a href="/scope/scope.json">/scope/scope.json</a> and <a href="/answers/answers.json">/answers/answers.json</a>.</p></div></div></section>'''
     page('/reference/', 'About this reference: scope, method, sources and editorial standards',
          'How First Tonne works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
          ref, cur='/about/')

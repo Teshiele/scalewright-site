@@ -31,7 +31,8 @@
       apply();
       if (shown.textContent === '0') { var rn = roleSel.options[roleSel.selectedIndex].text.replace(/\s*\(\d+\)$/, ''); roleSel.value = '';
         var note = document.createElement('p'); note.className = 'small mute'; note.textContent = 'No cases at this stage are tagged for ' + rn.toLowerCase() + ' yet, so all cases at this stage are shown.';
-        shown.parentNode.parentNode.insertBefore(note, shown.parentNode.nextSibling); }
+        /* the count now lives in a sticky bar, so the note goes above the grid instead of inside it */
+        var g = document.getElementById('cgrid'); if (g) g.parentNode.insertBefore(note, g); }
     }
     function reset() { sels.forEach(function (s) { s.value = ''; }); q.value = ''; apply(); }
     sels.forEach(function (s) { s.addEventListener('change', apply); });
@@ -234,16 +235,33 @@
   });
 
   /* ---------- AI readout (only when the site is configured with a matcher API) ---------- */
-  var tsId = null;
+  var tsId = null, tsBlocked = false;
   function token() {
     return new Promise(function (resolve, reject) {
-      if (!M.dataset.sitekey || !window.turnstile) return resolve('');
+      if (!M.dataset.sitekey) return resolve('');
+      if (!window.turnstile) return reject(new Error('blocked'));
       var box = $('#tsw');
       try {
         if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
         tsId = window.turnstile.render(box, { sitekey: M.dataset.sitekey, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
       } catch (e) { reject(e); }
     });
+  }
+  /* The bot-check script is blocked on some networks. The instant match above needs no check and still works,
+     so hide the AI button rather than leave it there to fail. */
+  var BLOCKED = '<b>The bot check cannot load on this network.</b> Some office, campus and government networks block '
+    + 'Cloudflare Turnstile, which guards the AI readout. The instant match above does not use it and is unaffected.';
+  function sayBlocked() {
+    if (tsBlocked) return; tsBlocked = true;
+    var go = $('#aigo'); if (go) go.disabled = true;
+    var w = $('#tsw'); if (w) { w.className = 'tsw tsw-off'; w.innerHTML = '<p class="small mb0">' + BLOCKED + '</p>'; }
+  }
+  if (M.dataset.sitekey) {
+    var tsN = 0, tsT = setInterval(function () {
+      if (window.turnstile) return clearInterval(tsT);
+      if (++tsN < 16) return;
+      clearInterval(tsT); sayBlocked();
+    }, 500);
   }
   function ai() {
     var go = $('#aigo'); go.disabled = true;
@@ -255,6 +273,7 @@
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The full readout is not available right now. The instant match above still stands.');
         aiout.innerHTML = readout(x.j); go.remove();
       }).catch(function (e) {
+        if (e && e.message === 'blocked') { sayBlocked(); aiout.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
         aiout.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message && e.message !== 'check' ? e.message : 'The bot check did not complete. Please try again.') + '</p></div>';
         go.disabled = false;
       });

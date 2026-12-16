@@ -63,15 +63,96 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- cases:start -->
 ## Deep tech case library
 
-134 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
+138 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
 
 - [Case library](https://firsttonne.com/cases/): all cases, with filters
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
 - [Method and codebook](https://firsttonne.com/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library
 - [Data as CSV](https://firsttonne.com/cases/cases.csv): every case with its coded fields (CC BY 4.0)
+- [What public funding bought](https://firsttonne.com/cases/public-funding/): the 39 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
 
 - [A123 Systems: a celebrated cell maker undone by one bad batch and one customer](https://firsttonne.com/cases/a123-systems/): A plant built for a few young customers carries their risk as well as yours. (Batteries and energy storage; 2001–2013; Gate D; Acquired or absorbed)
 - [Ambri: a grid battery that could not fund its factory](https://firsttonne.com/cases/ambri-liquid-metal/): The jump from pilot to factory needs a funding plan, not hope. (Batteries and energy storage; 2010–2024; Gate C; Shut down)
@@ -102,10 +183,13 @@ When citing, please link to the chapter page and name the book and author.
 - [ITER: a fusion experiment built by 35 nations, a decade behind](https://firsttonne.com/cases/iter-fusion/): With many partners supplying parts, integration and quality control are the hardest job. (Nuclear fission and fusion; 2006–present; Gate C; Too early to call)
 - [NuScale and UAMPS: the first US small modular reactor that never got built](https://firsttonne.com/cases/nuscale-uamps/): A certified design is not a financed plant. (Nuclear fission and fusion; 2015–2023; Gate C; Shut down)
 - [Oklo Aurora: a licence application denied for missing information](https://firsttonne.com/cases/oklo-aurora-licence/): A regulator can stop a project without ever reaching a view on whether the technology is safe. (Nuclear fission and fusion; 2020–2022; Gate C; Too early to call)
+- [Oklo Aurora: a licence application denied for missing information, not for being unsafe](https://firsttonne.com/cases/oklo-aurora-nrc-denial/): A regulator can stop you for an incomplete application without ever judging whether your technology works. (Nuclear fission and fusion; 2020–2022; Gate B; Too early to call)
 - [Olkiluoto 3: Europe’s first EPR, 14 years late](https://firsttonne.com/cases/olkiluoto-3/): A fixed price on a first plant moves the risk into a dispute. (Nuclear fission and fusion; 2003–2023; Gate D; Scaled after setbacks)
 - [Transatomic Power: a reactor claim corrected by 35 times](https://firsttonne.com/cases/transatomic-power/): A headline performance number is a physics calculation before it is a pitch; have someone outside the company check it. (Nuclear fission and fusion; 2014–2018; Gate A; Shut down)
 - [V.C. Summer: two reactors abandoned after billions spent](https://firsttonne.com/cases/vc-summer/): Bad news hidden from the board makes a hard project fatal. (Nuclear fission and fusion; 2008–2017; Gate D; Shut down)
 - [Vogtle 3 and 4: the first new US reactors in decades, years late and billions over](https://firsttonne.com/cases/vogtle-3-4/): Modules only save time if the module factory is already proven. (Nuclear fission and fusion; 2009–2024; Gate D; Scaled after setbacks)
+- [AEP Mountaineer: the capture pilot worked and the commercial plant was shelved anyway](https://firsttonne.com/cases/aep-mountaineer-ccs/): A pilot can prove the technology and still return a no, when nobody can recover the cost of the next stage. (Carbon capture and removal; 2009–2011; Gate B; Shut down)
+- [Basin Electric: a FEED study that did its job and said no](https://firsttonne.com/cases/basin-electric-antelope-valley/): A front-end study is bought to produce a decision, and a well-argued no is the study working. (Carbon capture and removal; 2009–2010; Gate B; Shut down)
 - [Boundary Dam 3: the first full-scale coal carbon capture unit and its long ramp](https://firsttonne.com/cases/boundary-dam-ccs/): Plan and pay for the learning that a first unit always needs. (Carbon capture and removal; 2011–2024; Gate D; Scaled after setbacks)
 - [CarbonCure: CO2 into concrete through a retrofit](https://firsttonne.com/cases/carboncure/): A retrofit into existing plants avoids building a first-of-a-kind plant. (Carbon capture and removal; 2012–present; Gate E; Scaled)
 - [Climeworks: direct air capture plants that captured far less than their nameplate](https://firsttonne.com/cases/climeworks-orca-mammoth/): Nameplate is a hope; publish actual output and the reasons for the gap. (Carbon capture and removal; 2021–2026; Gate D; Too early to call)
@@ -116,6 +200,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Petra Nova: carbon capture that worked, then stopped when oil prices fell](https://firsttonne.com/cases/petra-nova/): If your revenue depends on another market, your plant inherits its risk. (Carbon capture and removal; 2014–2023; Gate D; Scaled after setbacks)
 - [Shell Quest: carbon capture that beat its storage plan](https://firsttonne.com/cases/quest-ccs/): Start with the easiest application: the most concentrated stream. (Carbon capture and removal; 2012–2020; Gate D; Scaled)
 - [Sleipner: CO2 stored under the North Sea since 1996](https://firsttonne.com/cases/sleipner-ccs/): A stable price on the alternative turns an option into a business case. (Carbon capture and removal; 1991–present; Gate E; Scaled)
+- [Texas Clean Energy Project: five years in definition and never financed](https://firsttonne.com/cases/texas-clean-energy-project/): A development phase that keeps extending without a financial close is the answer, not a delay. (Carbon capture and removal; 2010–2017; Gate C; Shut down)
 - [The UK’s two cancelled CCS competitions](https://firsttonne.com/cases/uk-ccs-competitions/): Agree the budget with whoever holds the money before launching a programme. (Carbon capture and removal; 2007–2015; Gate C; Shut down)
 - [Abengoa Hugoton: a cellulosic plant sold for a fraction of its cost](https://firsttonne.com/cases/abengoa-hugoton/): A first plant needs a sponsor that can survive a slow ramp-up. (Low-carbon fuels and biofuels; 2011–2016; Gate D; Shut down)
 - [Cold fusion: a reviewable claim that never became reproducible](https://firsttonne.com/cases/cold-fusion-1989/): When a claimed mechanism is real, the by-products scale with the effect. (Low-carbon fuels and biofuels; 1989-2004; Gate A; Shut down)
@@ -228,6 +313,7 @@ Evidence-backed process routes by family: what each route is, where it runs comm
 - [Catalytic hydrogenation](https://firsttonne.com/routes/catalytic-hydrogenation/): Add hydrogen across a bond selectively and safely, at a rate the plant can cool, with a catalyst you can recover.
 - [Battery cathode materials: precipitation and calcination](https://firsttonne.com/routes/battery-cathode-synthesis/): Make cathode powder with tight composition, particle size, tap density and low impurities, at tonnes a day, with reproducible electrochemistry.
 - [Fast or strongly exothermic liquid-phase reactions (nitration, oxidation, organometallics, polymerisation)](https://firsttonne.com/routes/exothermic-liquid-reactions/): Run a fast, hot reaction at scale without a runaway, with the selectivity seen in the lab.
+- [Heterogeneous gas-phase catalysis (fixed, fluidised and moving beds)](https://firsttonne.com/routes/gas-solid-catalysis/): Choose a reactor that removes heat, manages catalyst deactivation and regeneration, and scales from a tube to a plant.
 - [Downstream bioprocessing (cell removal, product recovery and purification)](https://firsttonne.com/routes/downstream-bioprocessing/): Recover a dilute product from broth at a cost the market will bear; usually most of the cost of a bio-based product.
 - [Carbon capture from flue gas and air (solvents, sorbents, membranes, DAC)](https://firsttonne.com/routes/carbon-capture-solvents/): Capture CO2 at a cost per tonne that holds with real flue gas, impurities and solvent or sorbent loss.
 

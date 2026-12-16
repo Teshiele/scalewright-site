@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '8'  # bump to bust caches of cases.css / cases.js
+V = '9'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -238,15 +238,27 @@ for c in CASES:
     ev_html = (f'<h2 class="side-h">Outside evidence</h2>' + ''.join(f'<p class="small">{esc(e["finding"])} <span class="mute">(<a href="{esc(e["url"])}" rel="noopener">{esc(e["publisher"])}, {esc(e["year"])}</a>)</span></p>' for e in evs) +
                '<p class="small mute mb0"><a href="/cases/method/#sources">All data sources</a></p>') if evs else ''
     peers = bench_sentences(bs, f'cases that reached the {STAGES[c["stage"]].lower()} stage')
-    numbers = (f'<div class="card"><h2 class="side-h">The numbers</h2>' + (f'<dl class="facts">{mrows}</dl>' if mrows else '') +
+    numbers = (f'<div class="card" id="numbers"><h2 class="side-h">The numbers</h2>' + (f'<dl class="facts">{mrows}</dl>' if mrows else '') +
                (f'<p class="small mute">{esc(mt["note"])}</p>' if mt.get('note') else '') +
                f'<p class="small mute">{known} of {len(METRICS)} coded fields are public for this case. Blank means no public source gives it; nothing is estimated. <a href="/cases/method/#codebook">How cases are coded</a>.</p>'
                f'<h2 class="side-h">How it compares</h2><p class="small mb0">{esc(" ".join(peers[:3]))}</p>' + ev_html + '</div>')
-    body = f'''<section class="hero cs-hero"><div class="wrap">{ch}
+    HERO_M = [k for k in METRICS if k in mt and k != 'note'][:4]
+    hero_n = (('<div class="cs-hn"><p class="kick">Coded from public sources</p><dl class="facts">'
+               + ''.join(f'<div><dt>{esc(METRICS[k][0])}</dt><dd>{esc(fmt_metric(k, mt[k], mt))}</dd></div>' for k in HERO_M)
+               + f'</dl><p class="small mute mb0"><a href="#numbers">All {known} coded fields</a> &middot; '
+                 f'<a href="/cases/method/#codebook">how cases are coded</a></p></div>') if HERO_M else
+              ('<div class="cs-hn"><p class="kick">At a glance</p><dl class="facts">'
+               + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts[:4])
+               + '</dl><p class="small mute mb0">No public source gives this case&rsquo;s cost or schedule figures, '
+                 'so none are shown. <a href="/cases/method/#codebook">How cases are coded</a>.</p></div>'))
+    body = f'''<section class="hero cs-hero"><div class="wrap cs-hg">
+<div>{ch}
 <p class="kick">Deep tech case &middot; {esc(sec_name)} &middot; {esc(c["years"])}</p>
 <h1 class="cs-h1">{esc(c["title"])}</h1>
 <div class="cs-badges">{badge(c["outcome"])}{gchip(c["gate"])}<span class="stg">{esc(STAGES[c["stage"]])}</span></div>
 <p class="lede cs-lede">{esc(c["summary"])}</p>
+</div>
+{hero_n}
 </div></section>
 <section class="alt tight"><div class="wrap cs-grid">
 <div class="cs-main">
@@ -285,7 +297,10 @@ filters = ('<div class="filters" id="filters">'
   + opt('gate', 'Gate', [(l, f'Gate {l}, {t.lower()}') for l, t in GATE_SHORT.items()], gc)
   + opt('fail', 'What broke', FAILS.items(), fc) + opt('outcome', 'Outcome', OUTCOMES.items(), oc)
   + opt('stage', 'Stage', STAGES.items(), stc) + opt('role', 'Most useful to', ROLES.items(), rc)
-  + f'<p class="fcount" aria-live="polite"><span id="shown">{len(CASES)}</span> of {len(CASES)} cases <button type="button" class="linkbtn" id="clear" hidden>Clear filters</button></p></div>')
+  + '</div>')
+fbar = (f'<div class="fbar"><p class="fcount" aria-live="polite"><span id="shown">{len(CASES)}</span> of {len(CASES)} cases'
+        f' <a class="fback" href="#filters">Change filters</a>'
+        f' <button type="button" class="linkbtn" id="clear" hidden>Clear filters</button></p></div>')
 by_sector = ''.join(f'<li><a href="/cases/sector/{k}/">{esc(v[0])}</a> <span>{sc[k]}</span></li>' for k, v in SECTORS.items() if sc[k])
 by_gate = ''.join(f'<li><a href="/cases/gate/{l.lower()}/"><b>Gate {l}</b> {esc(t)}</a> <span>{gc[l]}</span></li>' for l, t in GATE_SHORT.items())
 nsec = sum(1 for k in SECTORS if sc[k])
@@ -297,10 +312,10 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <div class="stats lib-stats"><div><b>{len(CASES)}</b><span>cases</span></div><div><b>{nsec}</b><span>sectors</span></div><div><b>{NSRC}</b><span>sources</span></div><div><b>5</b><span>gates</span></div></div>
 <div class="ctas"><a class="btn" href="/cases/match/">Match my project</a><a class="btn ghost" href="/cases/method/">How cases are coded</a></div>
 </div></section>
-<section class="alt tight" id="library"><div class="wrap">{filters}
+<section class="alt tight" id="library"><div class="wrap"><div class="fwrap">{filters}{fbar}
 <div class="cgrid" id="cgrid">{''.join(card(c) for c in ordered)}</div>
 <p class="empty" id="empty" hidden>No cases match those filters yet. <button type="button" class="linkbtn" data-clear>Clear filters</button></p>
-</div></section>
+</div></div></section>
 <section class="tight"><div class="wrap"><p class="kick">By the numbers</p><h2>What the library shows so far</h2>
 <div class="bnum">{"".join(f'<div class="card"><h3>{esc(STAGES[k])}</h3><p class="small mb0">{esc(" ".join(bench_sentences(BENCH_STAGE[k], "cases at this stage")[:3]))}</p></div>' for k in STAGES if BENCH_STAGE[k]["n"] >= 3)}</div>
 <p class="small mute">Benchmarks are computed from the coded fields of every case and change as the library grows. The cases are chosen to teach, so they are not a random sample of all projects. <a href="/cases/method/#codebook">How cases are coded</a>.</p></div></section>
@@ -336,6 +351,40 @@ for l, t, q in gen.GATES:
     cs = sorted([c for c in CASES if l == c['gate'] or l in c.get('gates_at_risk', [])], key=lambda c: (c['gate'] != l, c['title']))
     hub(f'/cases/gate/{l.lower()}/', f'Tesh&rsquo;s Five Gates &middot; Gate {l}', f'Gate {l}: {t}', f'The question at this gate: {q} These cases were won or lost here.',
         cs, f'Gate {l}', f'<p class="small"><a href="/read/gates/#gate-{l.lower()}">The full Gate {l} check in the book</a></p>')
+
+# ---------------- what public funding bought ----------------
+# A view the policy seat and public funders ask for, cut from the cases already coded: every case in the
+# library where public money is recorded. These cases are in the library because something about them is
+# publicly documented, so the mix of outcomes is NOT a sample of publicly funded projects and no success or
+# failure rate can be read off it. The page says so, in those words.
+PUB = sorted([c for c in CASES if c.get('metrics', {}).get('public_money') == 'yes'],
+             key=lambda c: (c['gate'], c['title']))
+if PUB:
+    po = collections.Counter(c['outcome'] for c in PUB)
+    pg = collections.Counter(c['gate'] for c in PUB)
+    spent = [(c, c['metrics'].get('cost_final_usd_m')) for c in PUB if c.get('metrics', {}).get('cost_final_usd_m')]
+    ocl = ' '.join(f'<a class="chip" href="/cases/?outcome={k}">{esc(v)} ({po[k]})</a>' for k, v in OUTCOMES.items() if po[k])
+    gcl = ' '.join(f'<a class="chip" href="/cases/gate/{l.lower()}/">Gate {l} ({pg[l]})</a>' for l, _, _ in gen.GATES if pg[l])
+    spl = ''.join(f'<li><a href="/cases/{c["slug"]}/">{esc(c["title"])}</a> &mdash; '
+                  f'{esc(fmt_metric("cost_final_usd_m", v, c["metrics"]))}'
+                  + (f', against a plan of {esc(fmt_metric("cost_plan_usd_m", c["metrics"]["cost_plan_usd_m"], c["metrics"]))}'
+                     if c['metrics'].get('cost_plan_usd_m') else '') + '</li>'
+                  for c, v in sorted(spent, key=lambda x: -x[1])[:10])
+    extra = f'''<div class="pf-g">
+<div><p class="kick">How they ended</p><div class="chips">{ocl}</div></div>
+<div><p class="kick">Where they were decided</p><div class="chips">{gcl}</div></div>
+</div>
+<div class="rnote"><b>Read this as a shelf, not as a statistic.</b> These {len(PUB)} cases are in the library because
+something about them is publicly documented &mdash; an audit, an investigation, a termination notice, a filing. Projects
+that went quietly well leave fewer public records, so the mix of outcomes above is not a sample of publicly funded
+projects and no success or failure rate can be read off it. The counts are what this library holds, nothing more.
+<a href="/cases/method/#codebook">How cases are coded</a>.</div>
+{f"<h2 class='pf-h'>What these projects cost in the end</h2><p class='small mute'>The final or latest cost a public source states. This is the whole project cost, not the public share: how much of it was public money, and on what terms, is on each case&rsquo;s own page with its sources.</p><ol class='pf-l'>{spl}</ol>" if spl else ""}'''
+    hub('/cases/public-funding/', f'Public money &middot; {len(PUB)} cases', 'What public funding bought',
+        f'Every case in the library where public money is recorded: grants, loan guarantees, cooperative agreements and state '
+        f'support. What each project set out to build, where it got to, the gate it stopped at, and the audit, investigation '
+        f'or filing that says so.',
+        PUB, 'Public funding', extra)
 
 # ---------------- matcher ----------------
 def _match_sources():
@@ -509,7 +558,8 @@ for src, dst in (('cases.css', 'assets/css/cases.css'), ('cases.js', 'assets/js/
     open(os.path.join(OUT, dst), 'w', encoding='utf-8').write(open(os.path.join(HERE, src), encoding='utf-8').read())
 
 # ---------------- sitemap and llms.txt (append, idempotent) ----------------
-urls = ['/cases/', '/cases/match/', '/cases/method/'] + [f'/cases/{c["slug"]}/' for c in ordered] + \
+urls = ['/cases/', '/cases/match/', '/cases/method/'] + (['/cases/public-funding/'] if PUB else []) + \
+       [f'/cases/{c["slug"]}/' for c in ordered] + \
        [f'/cases/sector/{k}/' for k in SECTORS if sc[k]] + [f'/cases/gate/{l.lower()}/' for l in GATE_SHORT]
 last = {f'/cases/{c["slug"]}/': c['checked'] for c in CASES}
 sm_path = OUT + '/sitemap.xml'
@@ -525,7 +575,8 @@ L = ['', '<!-- cases:start -->', '## Deep tech case library', '',
      f'- [Case library]({SITE}/cases/): all cases, with filters',
      f'- [Case matcher]({SITE}/cases/match/): describe a project and find the closest cases',
      f'- [Method and codebook]({SITE}/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library',
-     f'- [Data as CSV]({SITE}/cases/cases.csv): every case with its coded fields (CC BY 4.0)', '']
+     f'- [Data as CSV]({SITE}/cases/cases.csv): every case with its coded fields (CC BY 4.0)'] + (
+     [f'- [What public funding bought]({SITE}/cases/public-funding/): the {len(PUB)} cases where public money is recorded, what was promised, what was spent and at which gate it stopped'] if PUB else []) + ['']
 for c in ordered:
     L.append(f'- [{c["title"]}]({SITE}/cases/{c["slug"]}/): {c["lesson"]} ({SECTORS[c["sector"]][0]}; {c["years"]}; Gate {c["gate"]}; {OUTCOMES[c["outcome"]]})')
 L += ['<!-- cases:end -->', '']

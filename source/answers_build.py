@@ -89,7 +89,7 @@ def build_pages(gen, OUT, SITE, head, api, ch_url):
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Straight <em>answers</em>, with the source</h1>
 <p class="lede w">{esc(d["about"])}</p></div></section>
 <section class="tight"><div class="wrap prose">{rows}
-<p class="rnote">Every answer and its sources are also machine-readable at <a href="/answers/answers.json">/answers/answers.json</a> (CC BY 4.0). If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
+<p class="rnote">If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
     feed = {'name': 'First Tonne answers', 'url': SITE + '/answers/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': d['about'], 'count': len(d['answers']),
             'records': [{'slug': a['slug'], 'question': a['question'], 'answer': a['short'], 'url': SITE + f'/answers/{a["slug"]}/',
@@ -115,3 +115,32 @@ def build_pages(gen, OUT, SITE, head, api, ch_url):
             if f'<loc>{SITE}{u}</loc>' not in sm: sm = sm.replace('</urlset>', f'<url><loc>{SITE}{u}</loc></url>\n</urlset>')
         open(sm_path, 'w').write(sm)
     return d
+
+
+def example_card(gen, slug, kick, tail_html='', ch_url=None):
+    """One real answer from the library, rendered in full, so a visitor can see what an answer looks like
+       before they commit a question to a text box. Nothing here is generated: it is the answer page's own
+       content, with its own sources. Returns '' if the slug is not in the library."""
+    d, EV, CASES = load(len(gen.CHS))
+    a = next((x for x in d['answers'] if x['slug'] == slug), None)
+    if a is None: return ''
+    pts = ''.join(f'<li>{esc(p)}</li>' for p in a['points'])
+    srcs = ''
+    for sid in a['evidence']:
+        pub, title, year, surl, finding = src_of(d, EV, sid)
+        srcs += (f'<li><a href="{esc(surl)}" rel="noopener">{esc(title)}</a>, {esc(pub)}'
+                 + (f', {esc(year)}' if year else '') + '</li>')
+    cl = ''.join(f'<li><a href="/cases/{esc(c)}/">{esc(CASES[c]["title"])}</a></li>' for c in a.get('cases', []))
+    return f'''<section class="alt tight"><div class="wrap">
+<p class="kick">{esc(kick)}</p>
+<h2 class="big mb0">What an answer<br><em>looks like.</em></h2>
+<div class="exa">
+<h3 class="exa-q">{esc(a["question"])}</h3>
+<p class="exa-a">{esc(a["short"])}</p>
+<div class="exa-g">
+<div><h4>What it means for your project</h4><ul>{pts}</ul></div>
+<div><h4>Where this comes from</h4><ul class="exa-s">{srcs}</ul>
+{f"<h4>Cases in the library</h4><ul>{cl}</ul>" if cl else ""}</div>
+</div>
+<p class="small mute mb0">Every answer carries its sources like this, and nothing on the site states a figure that is not in one of them. <a href="/answers/{esc(a["slug"])}/">Read this answer in full</a> &middot; <a href="/answers/">All {len(d["answers"])} answers</a></p>
+</div>{tail_html}</div></section>'''
