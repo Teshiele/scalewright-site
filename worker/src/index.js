@@ -4,6 +4,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
 import * as ASK from './ask.js';
+import * as SHARE from './share.js';
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
@@ -95,7 +96,7 @@ function allowedOrigin(origin, env) {
 }
 function reply(body, status, origin) {
   const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', Vary: 'Origin' };
-  if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type'; h['Access-Control-Max-Age'] = '86400'; }
+  if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type'; h['Access-Control-Max-Age'] = '86400'; }
   return new Response(body === null ? null : JSON.stringify(body), { status, headers: h });
 }
 const fail = (message, status, origin) => reply({ message }, status, origin);
@@ -143,6 +144,12 @@ export default {
       return new Response(await (await lim.fetch('https://limiter/fbstats', { method: 'POST', body: '{}' })).text(),
         { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
     }
+    // A shared briefing (opt-in by the person who asked; no visitor data).
+    const sm = request.method === 'GET' && path.match(/^\/s\/([\w-]{6,20})$/);
+    if (sm) {
+      const rec = await SHARE.read(env, sm[1]);
+      return rec ? reply(rec, 200, origin) : fail('This shared briefing does not exist, or its owner stopped sharing it.', 404, origin);
+    }
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
     if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 
@@ -156,6 +163,16 @@ export default {
       const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
       await lim.fetch('https://limiter/fb', { method: 'POST', body: JSON.stringify({ day, who, fb }) });
       return reply({ ok: true }, 200, origin);
+    }
+    if (path === '/share' || path === '/unshare') {
+      if (path === '/unshare') return (await SHARE.remove(env, body)) ? reply({ ok: true }, 200, origin) : fail('That link was not found.', 404, origin);
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      const ok = await (await lim.fetch('https://limiter/sh', { method: 'POST', body: JSON.stringify({ day, who }) })).json();
+      if (!ok.ok) return fail('You have made a lot of share links today. Please try again tomorrow.', 429, origin);
+      const r = await SHARE.create(env, body);
+      return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
     }
     const isAsk = path === '/ask';
     let v = null, text = '', shortlist = [];
@@ -197,9 +214,12 @@ export default {
         const t = res.content.find((b) => b.type === 'text');
         const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
         out.working = working.slice(0, 8);
+        out.facts = v.facts;
         if (!out.blocks.length) throw new Error('empty answer');
+        // Signed so that only answers written here can be turned into share links.
+        const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
         console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
-        return reply(out, 200, origin);
+        return reply({ ...out, sig, qsig }, 200, origin);
       } catch (e) {
         await giveBack();
         console.log('ask failed:', e && (e.status || ''), e && e.message);
@@ -257,6 +277,15 @@ export class Limiter {
       f.days[q.day] = d;
       const keep = Object.keys(f.days).sort().slice(-120); f.days = Object.fromEntries(keep.map((k) => [k, f.days[k]]));
       await this.state.storage.put('fb', f);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/sh') {
+      const k = 'sh:' + q.day, m = (await this.state.storage.get(k)) || {};
+      if ((m[q.who] || 0) >= 20) return Response.json({ ok: false });
+      m[q.who] = (m[q.who] || 0) + 1;
+      await this.state.storage.put(k, m);
+      const old = 'sh:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10);
+      await this.state.storage.delete(old);
       return Response.json({ ok: true });
     }
     let s = (await this.state.storage.get('s')) || { day: q.day, total: 0, ips: {} };
