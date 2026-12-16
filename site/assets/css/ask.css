@@ -75,3 +75,4 @@ a.cite:hover{background:var(--o);color:#07090D}
 .acases table{width:100%;border-collapse:collapse;font-size:14px}.acases th{font:500 10px/1.2 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 6px 8px 0}
 .acases td{padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.35}.acases .small{margin:12px 0 0;color:var(--soft)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.dot.r{background:#FF6B5A}.dot.a{background:#FFC531}.dot.g{background:#41E1A0}
+@media (max-width:600px){.avopts{flex-direction:column}.averd{padding:16px}.aans .anv{font-size:30px}}

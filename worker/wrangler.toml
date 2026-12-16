@@ -14,7 +14,7 @@ PREVIEW_ORIGIN_RE = "^https://deploy-preview-[0-9]+--scalewrightadvisory\\.netli
 MODEL = "claude-opus-5-5"
 # Thinking depth for the assistant (medium: board-grade briefings; see DAILY_CAP for the budget).
 ASK_EFFORT = "medium"
-DAILY_CAP = "35"
+DAILY_CAP = "22"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
 

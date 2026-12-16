@@ -146,6 +146,7 @@
     W.forEach(function (w, i) {
       var key = w.name + '|' + (w.name === 'library_benchmark' ? JSON.stringify(w.inputs) : '');
       if (seen[key]) return; seen[key] = 1;
+      if (w.name === 'library_benchmark' && !((w.results || {}).nameplate_known >= 3)) return; // too few cases to show as a figure
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
       cards.push(numCard(w, others, i));
     });
