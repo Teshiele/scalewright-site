@@ -3,3 +3,6 @@
   base = ""
   publish = "site"
   command = "echo 'Pre-built static site, nothing to build'"
+  # Skip the Netlify build (and its 15 credits) when a push to main does not change the built site,
+  # e.g. Worker or workflow fixes. $CACHED_COMMIT_REF is the last deployed commit.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- site/"
