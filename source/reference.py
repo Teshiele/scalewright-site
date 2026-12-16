@@ -3,7 +3,7 @@
 import os, json, glob, collections, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=5">'
+CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=9">'
 OUT = collections.OrderedDict([('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'),
                                ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')])
 FAILS = {'scale-physics': 'Scale-up physics', 'feedstock': 'Feedstock and supply chain', 'unit-economics': 'Unit economics and cost curve',
@@ -222,14 +222,14 @@ def build(g, L):
 </div>
 <div class="h5b">{(f"""<form class="h5m" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
 <label for="h5q">Ask about your scale-up</label>
-<div class="h5m-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: we&rsquo;re deciding whether to skip the pilot for a bio-based chemical. What should the board ask?"><button class="btn" type="submit">Ask</button></div>
-<p class="h5-roles small mb0"><span class="mute">Or start as:</span> {' '.join(f'<a href="/ask/?role={k}">{r["name"]}</a>' for k, r in R.items())}</p>
+<div class="h5m-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: should we skip the pilot and go to a plant?"><button class="btn" type="submit">Ask</button></div>
+<p class="h5-roles small mb0"><span class="mute">Or ask the assistant as:</span> {' '.join(f'<a href="/ask/?role={k}">{r["name"]}</a>' for k, r in R.items())}</p>
 <p class="small mute mb0">Answers from the four books, {S['n']} real cases and public evidence, with sources. Free, no sign-up, nothing stored.</p></form>""" if g.ASK else f"""<form class="h5m" action="/cases/match/" method="get" onsubmit="try{{sessionStorage.setItem('ft-mq',document.getElementById('h5q').value)}}catch(e){{}}">
 <label for="h5q">Try it now: what are you scaling, and where is it?</label>
 <div class="h5m-r"><input id="h5q" maxlength="300" autocomplete="off" placeholder="e.g. a new battery material, moving from lab to pilot"><button class="btn" type="submit">See who&rsquo;s been here</button></div>
 <p class="small mute mb0">Matches your project to {S['n']} real cases, with their sources. Free, no sign-up, nothing stored.</p></form>""") if HAS else ''}
 <p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
-<div class="h5r"><p class="kick">What it does for you</p><ul class="h5s">{seats}</ul></div>
+<div class="h5r"><p class="kick">What it does for you</p><p class="small mute h5s-h">Six seats, six guides. Each one opens a page of its own.</p><ul class="h5s">{seats}</ul></div>
 </div></section>
 <section class="hiw tight"><div class="wrap"><p class="kick">How it works</p><h2 class="big mb0">Three steps.<br><em>About ten minutes.</em></h2>
 <ol class="hiw-s">
@@ -258,6 +258,27 @@ def build(g, L):
          home, tail=PICK_JS, bodycls='lib', head=CASES_CSS if HAS else '')
 
     # ---------------- one landing page per role ----------------
+    # Fix: a visitor should see one real, sourced answer before being asked to type a question into a text box.
+    # These are the answers from the library that fit each seat; the card is built from the answer page's own content.
+    EX_FOR = {'investor': ('does-diligence-catch-misrepresentation', 'Before you ask'),
+              'board': ('first-of-a-kind-plant-cost-overrun', 'Before you ask'),
+              'cto-founder': ('pilot-plant-or-not', 'Before you ask'),
+              'engineer': ('what-changes-when-you-scale-a-reaction', 'Before you ask'),
+              'scientist': ('how-often-do-lab-results-replicate', 'Before you ask'),
+              'policy': ('does-public-money-get-first-plants-built', 'Before you ask')}
+    EX = {}
+    try:
+        import answers_build
+        for _k, (_slug, _kick) in EX_FOR.items():
+            EX[_k] = answers_build.example_card(
+                g, _slug, _kick,
+                tail_html=('<p class="lede w mt40">Ask your own question and you get more than this: a verdict with its '
+                           'confidence, the calculators run on your numbers, the closest cases with their coded metrics, '
+                           'the questions to put to management and the red flags.</p>'
+                           f'<div class="ctas"><a class="btn" href="/ask/?role={_k}">Ask about your own project</a>'
+                           '<a class="btn ghost" href="/answers/">All the answers</a></div>') if g.ASK else '')
+    except Exception as e:
+        print('  (no example answers on the seat pages:', e, ')')
     urls = ['/reference/']
     for k, r in R.items():
         qrows = ''
@@ -281,11 +302,23 @@ def build(g, L):
             reads += f'<li><a href="{L["ch_url"](b, n, t)}"><span class="n" style="color:{b["ink"]}">{n:02d}</span><div><b>{t}</b><span class="w">{line}</span><span class="bk" style="color:{b["ink"]}">{b["title"]}</span></div></a></li>'
         paths = ' '.join(f'<a class="chip" href="/path/{k}/{sa}/">{sn}</a>' for sa, _, sn, _, _ in STAGES)
         tl = ''.join(f'<li><a href="/tools/#tool-{TOOLS[t][0]}"><b>{TOOLS[t][1]}</b><span>{TOOLS[t][2]}</span></a></li>' for t in r['tools'] if t in TOOLS)
-        body = f'''<section class="lib-hero rl-hero"><div class="wrap">
+        guide_rows = ''.join(
+            f'<li><a href="#{anc}"><b>{lab}</b><span>{line}</span></a></li>'
+            for anc, lab, line in [
+                ('questions', f'{len(r["qs"])} questions', 'the ones that decide it, each with where the answer is'),
+                ('evidence', f'{len(r["bench"])} benchmarks', 'published figures, every one with its source'),
+            ] + ([('cases', f'{len(mine)} cases', f'tagged for {r["name"].lower()}, all coded the same way')] if HAS and mine else []) + [
+                ('read', f'{len(r["read"])} chapters', 'to read first, from the four free books'),
+                ('tools', f'{len(r["tools"])} tools', 'free, no sign-up, nothing stored'),
+            ])
+        askbtn = f'<a class="btn" href="/ask/?role={k}">Ask as {r["name"].lower()[:-1] if r["name"].lower().endswith("s") else r["name"].lower()}</a>' if g.ASK else ''
+        body = f'''<section class="lib-hero rl-hero"><div class="wrap rl-g">
+<div>
 <p class="kick">The open reference for scaling deep tech</p>
 <h1>{r["h1"]}{ast()}</h1>
 <p class="lede rl-lede">{r["lede"]}</p>
-<nav class="rl-jump small"><a href="#questions">Your questions</a><a href="#evidence">The evidence</a><a href="#cases">Cases</a><a href="#read">What to read</a><a href="#tools">Tools</a></nav>
+</div>
+<aside class="rl-side"><p class="kick">In this guide</p><ul class="rl-side-l">{guide_rows}</ul>{askbtn}</aside>
 </div></section>
 <section class="tight" id="questions"><div class="wrap"><p class="kick">Your questions</p><h2 class="big mb0">The questions<br><em>you&rsquo;re asking.</em></h2>
 <ol class="rq">{qrows}</ol></div></section>
@@ -295,6 +328,7 @@ def build(g, L):
 <p class="mute">Then pick your project&rsquo;s stage for a full reading path, with the gate to check.</p><div class="chips rl-paths">{paths}</div></div>
 <ol class="rl-read">{reads}</ol></div></section>
 <section class="tight" id="tools"><div class="wrap g2" style="align-items:start"><div><p class="kick">Tools</p><h2 class="big mb0">Free, and<br><em>ready to use.</em></h2></div><ul class="rl-tools">{tl}</ul></div></section>
+{EX.get(k, '')}
 <section class="alt tight"><div class="wrap"><p class="kick">Somebody else at the table?</p><h2 class="mb0">The same reference, from the other seats</h2>{tiles(k)}</div></section>'''
         ld = None
         page(f'/for/{k}/', f'Scaling deep tech: a guide for {r["name"].lower()}',

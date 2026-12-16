@@ -42,15 +42,38 @@
   if (pre) { ta.value = pre; ta.dispatchEvent(new Event('input')); }
 
   /* bot check */
-  var tsId = null;
+  var tsId = null, tsBlocked = false;
   function token() {
     return new Promise(function (resolve, reject) {
-      if (!KEY || !window.turnstile) return resolve('');
+      if (!KEY) return resolve('');
+      if (!window.turnstile) return reject(new Error('blocked'));
       try {
         if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
         tsId = window.turnstile.render($('#atsw'), { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
       } catch (e) { reject(e); }
     });
+  }
+  /* Some office, campus and government networks block challenges.cloudflare.com, so the bot-check script never
+     arrives. Without this the visitor presses Ask, waits, and is told to try again at something that cannot
+     succeed. Say what happened, and point at the parts of the site that need no check at all. */
+  var BLOCKED = '<b>The bot check cannot load on this network.</b> The assistant uses Cloudflare Turnstile to keep '
+    + 'automated traffic out, and some office, campus and government networks block it. Asking a question will not work '
+    + 'from here, however many times you try. Everything else on the site does, with no check and no sign-up: the '
+    + '<a href="/cases/">case library</a>, the <a href="/routes/">process routes</a>, the '
+    + '<a href="/answers/">sourced answers</a>, the <a href="/calc/">calculators</a> and '
+    + '<a href="/estimate/">scoring your own estimate</a>. On a phone off the office network, the assistant works normally.';
+  function sayBlocked() {
+    if (tsBlocked) return; tsBlocked = true;
+    var btn = $('button[type=submit]', F); if (btn) btn.disabled = true;
+    var w = $('#atsw');
+    if (w) { w.className = 'tsw tsw-off'; w.innerHTML = '<p class="small mb0">' + BLOCKED + '</p>'; }
+  }
+  if (KEY) {
+    var tsN = 0, tsT = setInterval(function () {
+      if (window.turnstile) return clearInterval(tsT);
+      if (++tsN < 16) return;  /* give the script 8 seconds on a slow connection */
+      clearInterval(tsT); sayBlocked();
+    }, 500);
   }
 
   /* rendering */
@@ -555,7 +578,17 @@
       sync(); IN.open = true;
     }
   }
-  lib().then(buildIntake).catch(function () {});
+  /* The library file is 297KB. Loading it on page load spends that on every visitor who never asks anything,
+     so it waits for the first sign of intent: a keystroke, a seat, or opening the facts panel. */
+  var libStarted = false;
+  function warm() {
+    if (libStarted) return; libStarted = true;
+    lib().then(buildIntake).catch(function () {});
+  }
+  ['focus', 'input'].forEach(function (ev) { ta.addEventListener(ev, warm, { once: true }); });
+  $$('.arole').forEach(function (b) { b.addEventListener('click', warm, { once: true }); });
+  if (IN) IN.addEventListener('toggle', warm, { once: true });
+  if (pre || p.get('role') || p.get('case') || p.get('page')) warm();
 
   var SM = location.pathname.match(/^\/b\/([\w-]{6,20})\/?$/);
   if (SM && BASE) {
@@ -578,6 +611,7 @@
   /* ask */
   F.addEventListener('submit', function (e) {
     e.preventDefault();
+    warm();
     var q = ta.value.trim();
     if (q.length < 15) { count.textContent = 'Please write a sentence or two.'; ta.focus(); return; }
     if (IN && !state.facts && !nudged && q.length < 260) {
@@ -596,6 +630,7 @@
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The assistant is not available right now.');
         show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
+        if (err && err.message === 'blocked') { sayBlocked(); out.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.</p></div>';
       }).then(function () { clearInterval(tick); btn.disabled = false; });
   });

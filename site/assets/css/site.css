@@ -745,7 +745,8 @@ html.mo .ftw.pre{visibility:hidden}
 .h5-p span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#2EE9FF;box-shadow:0 0 8px #2EE9FF;margin:0 9px 2px 0;vertical-align:middle}
 .h5-p b{color:#EEF2F7;font-weight:600}
 .h5-by{margin:18px 0 0;color:#8E98AA;font-size:15px}
-.h5r .kick{margin:0 0 14px}
+.h5r .kick{margin:0 0 6px}
+.h5s-h{margin:0 0 14px}
 .h5s{list-style:none;margin:0;padding:0;border:1px solid rgba(46,233,255,.4);border-radius:16px;background:linear-gradient(180deg,rgba(46,233,255,.07),rgba(46,233,255,.02));box-shadow:0 0 40px rgba(46,233,255,.08);overflow:hidden}
 .h5s li+li{border-top:1px solid #1A2430}
 .h5s a{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:16px 22px;text-decoration:none;color:inherit;transition:background .2s}
@@ -789,4 +790,28 @@ html.mo .ftw.pre{visibility:hidden}
 .h5-roles a:hover{border-color:#2EE9FF;box-shadow:0 0 12px rgba(46,233,255,.25)}
 .askit{margin:28px 0 8px}
 .match-cta .btn+.btn{margin-top:8px}
-@media (max-width:900px){.h5g.h5ask{grid-template-areas:"l" "b" "r"}}
+@media (max-width:900px){.h5g.h5ask{grid-template-areas:"l" "b" "r";row-gap:22px}.h5g.h5ask .h5m{margin-top:0}.h5g.h5ask .h5-l{margin-bottom:0}}
+
+/* ---- the seat hero's right-hand panel: what is on this page, and one tap to ask as that seat ---- */
+.rl-g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.rl-side{align-self:start}
+.rl-side .kick{margin:0 0 14px}
+.rl-side-l{list-style:none;margin:0 0 22px;padding:0;border:1px solid rgba(46,233,255,.4);border-radius:16px;background:linear-gradient(180deg,rgba(46,233,255,.07),rgba(46,233,255,.02));box-shadow:0 0 40px rgba(46,233,255,.08);overflow:hidden}
+.rl-side-l li+li{border-top:1px solid #1A2430}
+.rl-side-l a{display:block;padding:14px 20px;text-decoration:none;color:inherit;transition:background .2s}
+.rl-side-l a:hover{background:rgba(46,233,255,.08)}
+.rl-side-l b{display:block;font-weight:600;font-size:17px;color:#EEF2F7}
+.rl-side-l span{display:block;color:#BAC3D0;font-size:14.5px;line-height:1.45;margin-top:2px}
+@media (max-width:900px){.rl-g{grid-template-columns:1fr;gap:32px}}
+
+/* ---- one real answer, shown before the visitor is asked to type a question ---- */
+.exa{border:1px solid var(--line);border-left:3px solid var(--o);border-radius:16px;background:var(--ink2);padding:28px 30px;margin-top:30px;max-width:980px}
+.exa-q{font:600 clamp(20px,2.4vw,27px)/1.25 'Source Serif 4',Georgia,serif;margin:0 0 14px;color:var(--paper)}
+.exa-a{font-size:clamp(17px,1.5vw,19px);line-height:1.55;margin:0 0 24px;color:var(--soft)}
+.exa-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 44px;border-top:1px solid var(--line);padding-top:22px}
+.exa-g h4{font:500 12px Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--o);margin:0 0 10px}
+.exa-g h4+ul+h4{margin-top:20px}
+.exa-g ul{margin:0;padding-left:20px}
+.exa-g li{margin-bottom:8px;font-size:15.5px;line-height:1.5;color:var(--soft)}
+.exa>p:last-child{margin-top:22px}
+@media (max-width:760px){.exa{padding:22px 20px}.exa-g{grid-template-columns:1fr;gap:4px}.exa-g>div+div{margin-top:18px}}

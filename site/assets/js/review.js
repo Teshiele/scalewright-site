@@ -85,15 +85,36 @@
   dz.addEventListener('drop', function (ev) { var f = ev.dataTransfer && ev.dataTransfer.files[0]; if (f) load(f); });
 
   /* bot check */
-  var tsId = null;
+  var tsId = null, tsBlocked = false;
   function token() {
     return new Promise(function (resolve, reject) {
-      if (!KEY || !window.turnstile) return resolve('');
+      if (!KEY) return resolve('');
+      if (!window.turnstile) return reject(new Error('blocked'));
       try {
         if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
         tsId = window.turnstile.render($('#rtsw'), { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
       } catch (e) { reject(e); }
     });
+  }
+  /* The bot-check script is blocked on some networks; say so rather than inviting a retry that cannot work. */
+  var BLOCKED = '<b>The bot check cannot load on this network.</b> This page uses Cloudflare Turnstile to keep '
+    + 'automated traffic out, and some office, campus and government networks block it. The AI part will not work '
+    + 'from here, however many times you try. Everything else on the site does, with no check and no sign-up: the '
+    + '<a href="/cases/">case library</a>, the <a href="/routes/">process routes</a>, the '
+    + '<a href="/answers/">sourced answers</a>, the <a href="/calc/">calculators</a> and '
+    + '<a href="/estimate/">scoring your own estimate</a>. On a phone off the office network, it works normally.';
+  function sayBlocked() {
+    if (tsBlocked) return; tsBlocked = true;
+    var btn = $('button[type=submit]', F); if (btn) btn.disabled = true;
+    var w = $('#rtsw');
+    if (w) { w.className = 'tsw tsw-off'; w.innerHTML = '<p class="small mb0">' + BLOCKED + '</p>'; }
+  }
+  if (KEY) {
+    var tsN = 0, tsT = setInterval(function () {
+      if (window.turnstile) return clearInterval(tsT);
+      if (++tsN < 16) return;
+      clearInterval(tsT); sayBlocked();
+    }, 500);
   }
 
   /* rendering */
@@ -220,6 +241,7 @@
         if (!x.ok) throw new Error(x.j && x.j.message || 'The reviewer is not available right now.');
         return lib().then(function (d) { show(x.j, d); });
       }).catch(function (err) {
+        if (err && err.message === 'blocked') { sayBlocked(); out.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err && err.message === 'check' ? 'The bot check did not complete. Please try again.' : (err && err.message) || 'Something went wrong. Please try again.') + '</p></div>';
       }).then(function () { clearInterval(tick); btn.disabled = false; });
   });

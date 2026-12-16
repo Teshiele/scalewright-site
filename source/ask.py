@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '14'
+V = '15'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -175,12 +175,17 @@ REPORTS = json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))[
 rep_list = '; '.join(f'<a href="{esc(r["page"])}" rel="noopener">{esc(r["title"])}</a>' for r in REPORTS)
 rep_para = (f'<p>It can also search the full text of {len(REPORTS)} public reports from US audit offices, the Chemical Safety Board, the Department of Energy and the FDA, '
             f'and cites them to the page: {rep_list}.</p>\n') if CONF.get('report_library') else ''
+EXAMPLE = answers_build.example_card(
+    gen, 'first-of-a-kind-plant-cost-overrun', 'Before you ask',
+    tail_html='<p class="lede w mt40">Your own question gets more than this: a verdict with its confidence, the '
+              'calculators run on your numbers, the closest cases with their coded metrics, the questions to put to '
+              'management, the red flags, and a one-page board paper to download.</p>')
 scope = (f'In the library: {kinds["book"]} passages from four books, {len(data["cases"])} coded cases, {len(data.get("evidence", []))} outside studies'
          + (f' and {len(REPORTS)} full government reports.' if CONF.get('report_library') else '.'))
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
-<p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Pick your seat for a ready-made job, or just ask.</p>
+<p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Choose your seat and it starts you with the questions people in it usually ask, or just ask in your own words.</p>
 <form class="aform" id="aform" data-api="{esc(api + '/ask' if api else '')}" data-scope="{esc(scope)}" data-sitekey="{esc(site_key)}">
 <div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>
 <div class="ajobs" id="ajobs">{job_btns}</div>
@@ -191,9 +196,10 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <div class="aif" id="aif"></div></details>
 <div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>
 <div id="atsw" class="tsw"></div>
-<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, while the daily allowance lasts. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>
+<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>
 </form></div></section>
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
+{EXAMPLE}
 <section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
 <p>The assistant searches the library for the passages that fit your question, then writes its answer from those passages only: the full text of <a href="/library/">all four books</a>, {len(data["cases"])} <a href="/cases/">public cases</a> with their coded numbers, the <a href="/cases/method/#sources">outside studies and audits</a>, <a href="/read/gates/">Tesh&rsquo;s Five Gates</a> and the <a href="/tools/">toolkit</a>. Every point carries a numbered link to where it came from.</p>
 {rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
