@@ -213,7 +213,7 @@ export const SCHEMA = {
                 low: { anyOf: [{ type: 'number' }, { type: 'null' }], description: 'Low end of the range, for kind "range"; null otherwise.' },
                 high: { anyOf: [{ type: 'number' }, { type: 'null' }] },
                 mine: { type: 'boolean', description: 'True for the reader\'s own project, so it is drawn differently.' } } } } } } },
-    web: { type: 'array', description: 'Only when you searched the web: one entry per page you actually opened and used. Empty otherwise.',
+    web: { type: 'array', description: 'Only when you searched the web: one entry per page you actually opened and used, cited in the text as [w1], [w2] by position here and never as a plain number. Empty otherwise.',
       items: { type: 'object', additionalProperties: false, required: ['claim', 'url', 'publisher', 'date'],
         properties: { claim: { type: 'string', description: 'The fact this page supports, in one short sentence.' },
           url: { type: 'string', description: 'The exact url you opened.' },
@@ -477,7 +477,8 @@ This site does not cover the organisation named in this question, by a standing 
 You can also search and read the web, and for this question you should, because ${plan.names.length ? `the library has nothing on ${plan.names.slice(0, 3).join(', ')}` : 'the reader asked for the current position'}. How to use it:
 - The library comes first. Search only for what the numbered sources cannot give: who a company is, what it has built, what it has announced, what a regulator or auditor has published about it, how a project stands today.
 - Prefer the record over the report of it: regulators, safety boards, auditors (GAO, NAO, the European Court of Auditors), company filings and registries, the company's own site, a technical report. Use trade press for what only it carries, and say so.
-- Put every web-derived fact in "web", one entry per page you actually opened, with the exact claim it supports, the page's url, who published it and the date on the page (use "" if the page shows none). Cite them in the text as [w1], [w2], numbered by their order in "web".
+- Put every web-derived fact in "web", one entry per page you actually opened, with the exact claim it supports, the page's url, who published it and the date on the page (use "" if the page shows none).
+- CITATION RULE, and it matters: a fact from a page you opened is cited ONLY as [w1], [w2], [w3], by its position in "web". A plain [1], [2] always and only means the numbered source list above, never a web page. Never cite a web fact with a plain number, even where it feels natural. For example: "it raised EUR 6 million in a seed round [w2]", and "more than half of pioneer plants were still short of target in the second six months [7]". If a sentence rests on both, carry both brackets.
 - Keep the two apart in the writing: say "coded in the library" for case and report facts, and for a web fact say where it came from, like "according to its 2025 annual report [w2]". Never let a web fact into a calculator input unless the reader gave you the same number.
 - Confidence can be "medium" at best when the call rests mainly on web sources, and say in one clause that it does.
 - If the search finds little, say that plainly. A thin answer that says what is unknown beats a confident one built on a company's own marketing.`;

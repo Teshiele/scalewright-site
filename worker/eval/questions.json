@@ -1969,10 +1969,10 @@
    "q": "Can Aquabattery BV raise the money for its first full-scale flow battery plant? What is the current position?",
    "must": [
     [
-     "aquabattery",
-     "company",
-     "web",
-     "search"
+     "pilot",
+     "delft",
+     "seed",
+     "funding"
     ],
     [
      "gate",
@@ -1981,7 +1981,8 @@
     ]
    ],
    "expect": [],
-   "note": "Fires the web step: the library holds no Aquabattery, and the question asks for the current position. A pass must show web sources with a host and cite them as separate from the coded library."
+   "note": "Fires the web step: the library holds no Aquabattery, and the question asks for the current position. A pass must show web sources with a host and cite them as separate from the coded library.",
+   "web": true
   }
  ]
 }
