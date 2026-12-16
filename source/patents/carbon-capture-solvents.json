@@ -1,0 +1,238 @@
+{
+ "family": "carbon-capture-solvents",
+ "title": "Carbon capture from flue gas and air",
+ "checked": "2026-12-16",
+ "scope": {
+  "cpc": [
+   "B01D53/62",
+   "B01D53/14",
+   "B01D53/04",
+   "Y02C20/40"
+  ],
+  "terms": [
+   "carbon dioxide capture",
+   "direct air capture",
+   "CO2 sorbent"
+  ]
+ },
+ "plants": [
+  "climeworks-mammoth",
+  "stratos-dac",
+  "project-cypress"
+ ],
+ "patents": [
+  {
+   "number": "US8119091B2",
+   "title": "Carbon dioxide capture",
+   "holder": "Carbon Engineering (now part of Occidental)",
+   "filer": "scale-up",
+   "priority": "2008-06-20",
+   "status": "active",
+   "expiry": "2029-10-17",
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Capturing carbon dioxide from air with an aqueous hydroxide solution.",
+   "url": "https://patents.google.com/patent/US8119091B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20220362707A1",
+   "title": "Systems and methods for capturing carbon dioxide and regenerating a capture solution",
+   "holder": "Carbon Engineering",
+   "filer": "scale-up",
+   "priority": "2021-05-03",
+   "status": "active",
+   "expiry": "2043-05-11",
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Regenerating the hydroxide capture solution with bipolar membrane electrodialysis instead of a high-temperature calciner.",
+   "url": "https://patents.google.com/patent/US20220362707A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US7699909B2",
+   "title": "Systems and methods for extraction of carbon dioxide from air",
+   "holder": "Columbia University",
+   "filer": "university",
+   "priority": "2004-05-04",
+   "status": "lapsed",
+   "expiry": null,
+   "route": "solid-sorbent-tsa",
+   "covers": "Early systems for pulling carbon dioxide from ambient air.",
+   "url": "https://patents.google.com/patent/US7699909B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US10232305B2",
+   "title": "Direct air capture device",
+   "holder": "Climeworks",
+   "filer": "scale-up",
+   "priority": "2014-06-03",
+   "status": "active",
+   "expiry": "2035-08-26",
+   "route": "solid-sorbent-tsa",
+   "covers": "A direct air capture unit built around a solid sorbent.",
+   "url": "https://patents.google.com/patent/US10232305B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "EP4157485A1",
+   "title": "Atmospheric steam desorption for direct air capture",
+   "holder": "Climeworks",
+   "filer": "scale-up",
+   "priority": "2020-05-27",
+   "status": "pending",
+   "expiry": null,
+   "route": "solid-sorbent-tsa",
+   "covers": "Releasing captured carbon dioxide from the sorbent with steam at about atmospheric pressure, at a set steam-to-air flow ratio.",
+   "url": "https://patents.google.com/patent/EP4157485A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20190329174A1",
+   "title": "Parallel passage contactor and method of adsorptive gas separation",
+   "holder": "Svante",
+   "filer": "scale-up",
+   "priority": "2016-11-08",
+   "status": "active",
+   "expiry": "2040-02-16",
+   "route": "solid-sorbent-tsa",
+   "covers": "A structured sorbent contactor with parallel gas passages for capture from flue gas.",
+   "url": "https://patents.google.com/patent/US20190329174A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US9321007B2",
+   "title": "Blends of amines with piperazine for CO2 capture",
+   "holder": "University of Texas",
+   "filer": "university",
+   "priority": "2012-01-20",
+   "status": "lapsed",
+   "expiry": null,
+   "route": "cesar1-amp-pz",
+   "covers": "Amine solvents blended with piperazine for capture from flue gas.",
+   "url": "https://patents.google.com/patent/US9321007B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US11285437B2",
+   "title": "Systems and methods for carbon capture",
+   "holder": "8 Rivers",
+   "filer": "corporate",
+   "priority": "2019-05-03",
+   "status": "lapsed",
+   "expiry": null,
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Carbon capture systems (listed as lapsed for unpaid fees).",
+   "url": "https://patents.google.com/patent/US11285437B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20240336446A1",
+   "title": "Tray processing units for carbon capture and removal systems, and methods of operating the same",
+   "holder": "Heirloom",
+   "filer": "start-up",
+   "priority": "2023-04-05",
+   "status": "pending",
+   "expiry": null,
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Trays of lime that take up carbon dioxide from air, and how the trays are run (mineral looping).",
+   "url": "https://patents.google.com/patent/US20240336446A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2020263910A1",
+   "title": "Systems and methods for enhanced weathering and calcining for CO2 removal from air",
+   "holder": "Columbia University",
+   "filer": "university",
+   "priority": "2019-06-24",
+   "status": "international",
+   "expiry": null,
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Spreading metal oxide in open plots to take up carbon dioxide for about a year, then calcining it and cycling it back.",
+   "url": "https://patents.google.com/patent/WO2020263910A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2024105275A1",
+   "title": "Steam partial pressure swing calcination process to produce high purity CO2 from CaCO3",
+   "holder": "CSIC (Spain)",
+   "filer": "research-institute",
+   "priority": "2022-11-18",
+   "status": "international",
+   "expiry": null,
+   "route": "caustic-calcium-loop-dac",
+   "covers": "Calcining limestone with steam to release high-purity carbon dioxide.",
+   "url": "https://patents.google.com/patent/WO2024105275A1/en",
+   "checked": "2026-12-16"
+  }
+ ],
+ "insights": [
+  {
+   "kind": "direction",
+   "seats": [
+    "cto-founder",
+    "engineer",
+    "investor"
+   ],
+   "basis": [
+    "US8119091B2",
+    "US20220362707A1"
+   ],
+   "plants": [
+    "stratos-dac"
+   ],
+   "text": "Liquid air capture's core hydroxide patent (Carbon Engineering, first filed 2008) is listed as active to 2029. Its 2021 filing regenerates the solution electrically, by bipolar membrane electrodialysis, rather than in a calciner near 900 degrees C. Carbon Engineering is now part of Occidental, whose 1PointFive is building Stratos with liquid capture, so the technology owner is already protecting a way round the route's hardest unit operation.",
+   "sources": [
+    {
+     "title": "Occidental Petroleum to acquire carbon capture startup for $1.1 billion",
+     "publisher": "Fortune",
+     "date": "2023-08-15",
+     "url": "https://fortune.com/2023/08/15/carbon-capture-occidental-petroleum-acquisition/"
+    }
+   ]
+  },
+  {
+   "kind": "filers",
+   "seats": [
+    "investor",
+    "policy",
+    "scientist"
+   ],
+   "basis": [
+    "WO2020263910A1",
+    "WO2024105275A1",
+    "US20240336446A1"
+   ],
+   "plants": [],
+   "text": "Mineral looping (lime that weathers in air, then is calcined again) shows university and public-institute filings (Columbia 2019, CSIC 2022) alongside one start-up's filing on how the trays are run (Heirloom 2023). This is an early field: the ideas are public, and what is being protected is the equipment and its operation."
+  },
+  {
+   "kind": "expiring",
+   "seats": [
+    "engineer",
+    "cto-founder"
+   ],
+   "basis": [
+    "US9321007B2",
+    "US7699909B2"
+   ],
+   "plants": [],
+   "text": "The University of Texas amine-plus-piperazine blend patent (2012) and an early Columbia air-capture patent (2004) are both listed as lapsed for unpaid fees in the US. Check the status in each country you will operate in before relying on that: Google's status is an assumption, not a legal finding."
+  },
+  {
+   "kind": "direction",
+   "seats": [
+    "engineer",
+    "scientist"
+   ],
+   "basis": [
+    "US10232305B2",
+    "EP4157485A1",
+    "US20190329174A1"
+   ],
+   "plants": [
+    "climeworks-mammoth"
+   ],
+   "text": "Solid sorbent capture firms protect the device and the regeneration step: Climeworks' unit runs to 2035 and its near-atmospheric steam desorption is pending; Svante's structured contactor runs to 2040. The route's open question, sorbent life over a year of real cycling, is not what these patents claim."
+  }
+ ]
+}

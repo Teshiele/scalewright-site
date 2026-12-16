@@ -135,6 +135,11 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
     today = datetime.date.today().isoformat()
     os.makedirs(OUT + '/watch', exist_ok=True); os.makedirs(OUT + '/funding', exist_ok=True)
     WHEAD = head + '<script src="/assets/js/watch.js?v=1" defer></script>'
+    PATFAM = {}
+    for f in sorted(glob.glob(os.path.join(HERE, 'patents', '*.json'))):
+        if f.endswith('.trend.json'): continue
+        d = json.load(open(f, encoding='utf-8'))
+        for s in d.get('plants', []): PATFAM.setdefault(s, []).append((d['family'], d['title']))
     CFG = f'<div id="ftw" data-api="{html.escape(api or "")}" hidden></div>'
     def wpage(path, title, desc, body, **kw): return gen.page(path, title, desc, body + CFG, **kw)
     CH = changes(plants)
@@ -196,7 +201,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
  <aside class="pw-side">
   <h2 class="pw-h">What moved</h2><ol class="pw-ups">{recent}</ol>
   <h2 class="pw-h">Funding deadlines</h2><ul class="pw-fund">{fund}</ul><p><a class="door-go" href="/funding/">All open calls &rarr;</a></p>
-  <h2 class="pw-h">Keep up</h2><p class="small">Follow plants on this page and they stay marked on this device. <a href="/watch/feed.xml">RSS feed</a> &middot; <a href="/watch/plants.json">Data (JSON)</a>.</p>
+  <h2 class="pw-h">Keep up</h2><p class="small">Follow plants on this page and they stay marked on this device. <a href="/watch/feed.xml">RSS feed</a> &middot; <a href="/watch/plants.json">Data (JSON)</a>.</p><p class="small">Who holds the patents behind these plants: <a href="/patents/">Patent watch</a>.</p>
   <p class="small pw-mail" hidden><a href="/me/">Sign in</a> to get a weekly email of what moved and the deadlines in your sector.</p>
  </aside>
 </div>
@@ -249,6 +254,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
 <aside class="pw-side">
  {world_svg(W, plants, focus=p["slug"])}
  {f'<h2 class="pw-h">What to watch for</h2><ul class="pw-wl">{wl}</ul><p class="small mute">Each links to the cases in the library where that went wrong.</p>' if wl else ''}
+ {''.join(f'<h2 class="pw-h">Patents in this field</h2><p><a href="/patents/{f}/">{esc(t)}</a>: who holds what, what has expired, the white space.</p>' for f, t in PATFAM.get(p['slug'], []))}
  {f'<h2 class="pw-h">The case so far</h2><p><a href="/cases/{esc(case["slug"])}/">{esc(case["title"])}</a></p>' if case else ''}
  {f'<h2 class="pw-h">Same sector</h2><ul class="pw-same">{sl}</ul>' if sl else ''}
  <h2 class="pw-h">Sources</h2><ul class="pw-srcs small">{srcs}</ul>

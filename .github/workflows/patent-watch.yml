@@ -1,0 +1,38 @@
+# Patent watch, monthly: filing counts, most active filers and new filers per route family from the EPO's
+# Open Patent Services, coded to routes by Claude. Opens a pull request with source/patents/*.trend.json;
+# nothing goes live until it is merged and the site is rebuilt. Skips quietly until the EPO key is saved.
+name: Patent watch
+on:
+  schedule:
+    - cron: '23 5 3 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  trend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Anthropic SDK
+        run: cd worker && npm install --no-audit --no-fund
+      - name: Fetch counts and new filers
+        env:
+          EPO_OPS_KEY: ${{ secrets.EPO_OPS_KEY }}
+          EPO_OPS_SECRET: ${{ secrets.EPO_OPS_SECRET }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node tools/patents_ops.mjs
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$(git status --porcelain source/patents)" ]; then echo "No changes."; exit 0; fi
+          b="patent-watch-$(date +%Y-%m)"
+          git config user.name "Teshiele"
+          git config user.email "48448169+Teshiele@users.noreply.github.com"
+          git checkout -b "$b"
+          git add source/patents/*.trend.json
+          git commit -m "Patent watch: monthly filing counts and new filers"
+          git push -f origin "$b"
+          gh api repos/${{ github.repository }}/pulls -f title="Patent watch: monthly counts ($(date +%B\ %Y))" -f head="$b" -f base=main \
+            -f body="Monthly filing counts, most active filers and new filers from EPO Open Patent Services. Rebuild the site (ask.py) after merging so the patent pages show them." || true

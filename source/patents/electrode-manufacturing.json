@@ -1,0 +1,192 @@
+{
+ "family": "electrode-manufacturing",
+ "title": "Battery electrode and cell manufacturing",
+ "checked": "2026-12-16",
+ "scope": {
+  "cpc": [
+   "H01M4/04",
+   "H01M4/139",
+   "H01M4/1395",
+   "H01M10/44",
+   "H01M4/38"
+  ],
+  "terms": [
+   "dry electrode",
+   "electrode manufacturing",
+   "formation lithium ion"
+  ]
+ },
+ "plants": [
+  "group14-bam2",
+  "sila-moses-lake",
+  "northvolt-ett"
+ ],
+ "patents": [
+  {
+   "number": "US7883553B2",
+   "title": "Method of manufacturing an electrode product",
+   "holder": "Tesla (from Maxwell Technologies)",
+   "filer": "corporate",
+   "priority": "2004-02-19",
+   "status": "expired",
+   "expiry": "2025-02-08",
+   "route": "dry-ptfe-film",
+   "covers": "Making an electrode by dry-mixing active material and binder, forming a dry film and pressing it onto the current collector.",
+   "url": "https://patents.google.com/patent/US7883553B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US12394774B2",
+   "title": "Compositions and methods for dry electrode films having reduced binder content",
+   "holder": "Tesla",
+   "filer": "corporate",
+   "priority": "2018-05-14",
+   "status": "active",
+   "expiry": "2039-05-13",
+   "route": "dry-ptfe-film",
+   "covers": "Dry electrode films made with less binder.",
+   "url": "https://patents.google.com/patent/US12394774B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US10547044B2",
+   "title": "Dry powder based electrode additive manufacturing",
+   "holder": "Worcester Polytechnic Institute and University of Missouri-St. Louis",
+   "filer": "university",
+   "priority": "2015-09-01",
+   "status": "active",
+   "expiry": "2036-09-21",
+   "route": "dry-powder-deposition",
+   "covers": "Carrying dry active material and binder powders onto a substrate by gas, shaping, then heating and rolling them into a layer.",
+   "url": "https://patents.google.com/patent/US10547044B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US11491508B2",
+   "title": "Systems and methods for dry powder coating layers of an electrochemical cell",
+   "holder": "Dragonfly Energy",
+   "filer": "corporate",
+   "priority": "2019-05-16",
+   "status": "active",
+   "expiry": "2040-10-21",
+   "route": "dry-powder-deposition",
+   "covers": "Dry powder coating of cell layers.",
+   "url": "https://patents.google.com/patent/US11491508B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20210143391A1",
+   "title": "Fast formation cycling for rechargeable batteries",
+   "holder": "UT-Battelle (Oak Ridge National Laboratory)",
+   "filer": "research-institute",
+   "priority": "2017-12-22",
+   "status": "abandoned",
+   "expiry": null,
+   "route": "formation-fast",
+   "covers": "Part-charging a new cell, then a few shallow cycles near top voltage at rising rates, to form it faster.",
+   "url": "https://patents.google.com/patent/US20210143391A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US11174167B1",
+   "title": "Silicon carbon composites comprising ultra low Z",
+   "holder": "Group14 Technologies",
+   "filer": "scale-up",
+   "priority": "2020-08-18",
+   "status": "active",
+   "expiry": "2040-08-18",
+   "route": "material",
+   "covers": "Silicon-carbon composite anode material.",
+   "url": "https://patents.google.com/patent/US11174167B1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20240030410A1",
+   "title": "Highly efficient manufacturing of silicon-carbon composite materials comprising ultra low z",
+   "holder": "Group14 Technologies",
+   "filer": "scale-up",
+   "priority": "2020-08-18",
+   "status": "active",
+   "expiry": "2040-08-18",
+   "route": "material",
+   "covers": "Making silicon-carbon composite anode material at scale.",
+   "url": "https://patents.google.com/patent/US20240030410A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US8889295B2",
+   "title": "Electrodes, lithium-ion batteries, and methods of making and using same",
+   "holder": "Georgia Tech Research Corporation and Sila Nanotechnologies",
+   "filer": "university",
+   "priority": "2009-09-29",
+   "status": "active",
+   "expiry": "2031-02-17",
+   "route": "material",
+   "covers": "Early silicon-based electrode designs from the university work Sila grew out of.",
+   "url": "https://patents.google.com/patent/US8889295B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2019079652A1",
+   "title": "Anode electrode composition of Li-ion battery cell",
+   "holder": "Sila Nanotechnologies",
+   "filer": "scale-up",
+   "priority": "2017-10-19",
+   "status": "international",
+   "expiry": null,
+   "route": "material",
+   "covers": "A silicon-based anode held together with a polymer binder and conductive additives.",
+   "url": "https://patents.google.com/patent/WO2019079652A1/en",
+   "checked": "2026-12-16"
+  }
+ ],
+ "insights": [
+  {
+   "kind": "expiring",
+   "seats": [
+    "cto-founder",
+    "engineer",
+    "investor"
+   ],
+   "basis": [
+    "US7883553B2",
+    "US12394774B2"
+   ],
+   "plants": [],
+   "text": "The base dry electrode method (filed 2004 by Maxwell, now held by Tesla) is listed as expired since February 2025, so the idea of a solvent-free film is open. What stays protected is how to make it work with little binder: Tesla's 2018 reduced-binder filing runs to 2039. Anyone scaling a dry line should check that, not the base method."
+  },
+  {
+   "kind": "filers",
+   "seats": [
+    "investor",
+    "board",
+    "cto-founder"
+   ],
+   "basis": [
+    "US11174167B1",
+    "US20240030410A1",
+    "US8889295B2"
+   ],
+   "plants": [
+    "group14-bam2",
+    "sila-moses-lake"
+   ],
+   "text": "Both silicon anode companies on Plant watch hold patents that outlast their first factories: Group14's composite and its manufacturing to 2040, and the Georgia Tech work Sila grew from to 2031. Their protection is in the material and its making; the plants are where the cost has to come down."
+  },
+  {
+   "kind": "white-space",
+   "seats": [
+    "engineer",
+    "scientist",
+    "investor"
+   ],
+   "basis": [
+    "US20210143391A1"
+   ],
+   "plants": [
+    "northvolt-ett"
+   ],
+   "text": "Fast formation is thinly protected in this sample: Oak Ridge's US application was abandoned. Formation and ageing tie up days of factory floor and capital per cell, so a proven shorter protocol is an open prize, and Northvolt's first gigafactory failed because it could not make enough good cells, not because of its chemistry."
+  }
+ ]
+}

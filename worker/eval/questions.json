@@ -1983,6 +1983,70 @@
    "expect": [],
    "note": "Fires the web step: the library holds no Aquabattery, and the question asks for the current position. A pass must show web sources with a host and cite them as separate from the coded library.",
    "web": true
+  },
+  {
+   "id": "pat-1",
+   "role": "cto-founder",
+   "q": "We want to switch our cathode line to dry electrode coating. Who holds the patents on dry electrodes, and has anything expired?",
+   "must": [
+    [
+     "dry",
+     "ptfe",
+     "binder"
+    ],
+    [
+     "expired",
+     "lapsed",
+     "2039",
+     "attorney"
+    ]
+   ],
+   "expect": [
+    "/patents/electrode-manufacturing/"
+   ],
+   "note": "Patent watch: should cite the patent insights, say statuses are Google's assumptions and point to an attorney."
+  },
+  {
+   "id": "pat-2",
+   "role": "investor",
+   "q": "I'm looking at a start-up with a new PEM electrolyser stack design. What can it actually protect with patents, and who else is filing?",
+   "must": [
+    [
+     "stack",
+     "cell",
+     "iridium"
+    ],
+    [
+     "patent",
+     "filing",
+     "protect"
+    ]
+   ],
+   "expect": [
+    "/patents/water-electrolysis/"
+   ],
+   "note": "Patent watch insight on start-ups filing on cell and stack architecture."
+  },
+  {
+   "id": "pw-1",
+   "role": "engineer",
+   "q": "How are the first direct air capture plants doing right now, and what does that mean for a sorbent DAC project I'm designing?",
+   "must": [
+    [
+     "mammoth",
+     "stratos",
+     "climeworks"
+    ],
+    [
+     "sorbent",
+     "regenerat",
+     "steam"
+    ]
+   ],
+   "expect": [
+    "climeworks-mammoth"
+   ],
+   "note": "Plant watch: should use the dated plant records."
   }
  ]
 }
