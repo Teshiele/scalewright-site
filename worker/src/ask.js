@@ -604,6 +604,12 @@ export function clean(out, src, req, opened = null) {
 // Runs the model, letting it call calculators for up to MAX_ROUNDS rounds, then returns the final message
 // and the calculator working (inputs, results, notes, source) for display.
 const MAX_ROUNDS = 4;
+// A reader is sitting on the page, and the page says 30 to 60 seconds. So the whole answer is
+// written to a clock, not to a round count: research gets RESEARCH_MS, and if it overruns, the
+// model is asked to write its answer from what it has within ANSWER_MS. Without this a single
+// question could sit in the browser for ten minutes and then fail, which is what it did.
+const RESEARCH_MS = 60000;
+const ANSWER_MS = 35000;
 // Every page the model actually opened in this request, so a url it wrote from memory can be
 // told apart from one it read. Server tools answer inside the response, so the urls are in the blocks.
 export function openedUrls(content, into = new Set()) {
@@ -619,20 +625,39 @@ export function openedUrls(content, into = new Set()) {
   return into;
 }
 
-export async function answer(client, params) {
+export async function answer(client, params, budgetMs = RESEARCH_MS) {
   const messages = [...params.messages];
   const working = [];
   const opened = new Set();
+  const t0 = Date.now(), left = () => budgetMs - (Date.now() - t0);
   let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, web_searches: 0 };
-  for (let round = 0; ; round++) {
-    const last = round >= MAX_ROUNDS;
-    const res = await client.beta.messages.create({ ...params, messages, ...(last ? { tool_choice: { type: 'none' } } : {}) });
+  // One call. `fin` closes the turn: no more tool calls, so the model must write the answer
+  // from what it already has. Retries are off because a retry spends the budget twice.
+  const call = (fin, timeout) => client.beta.messages.create(
+    { ...params, messages, ...(fin ? { tool_choice: { type: 'none' } } : {}) }, { timeout, maxRetries: 0 });
+  const take = (res) => {
     for (const k in usage) usage[k] += (res.usage && res.usage[k]) || 0;
     usage.web_searches += ((res.usage || {}).server_tool_use || {}).web_search_requests || 0;
     openedUrls(res.content, opened);
+  };
+  for (let round = 0; ; round++) {
+    // The budget is wall-clock, not rounds: research that runs long is cut off and the model is
+    // asked for the answer it can already write, because a reader is waiting on the page.
+    const last = round >= MAX_ROUNDS || left() <= 0;
+    let res;
+    try {
+      res = await call(last, last ? ANSWER_MS : Math.max(20000, left()));
+    } catch (e) {
+      // Out of time mid-research: one last call for the answer alone. Anything else is a real error.
+      if (last || !(e && (e.name === 'APIConnectionTimeoutError' || /timed? ?out/i.test(String(e.message))))) throw e;
+      res = await call(true, ANSWER_MS);
+      take(res);
+      return { res, working, usage, opened, cut: true };
+    }
+    take(res);
     // A long server-side search can pause the turn; carry on from where it stopped.
     if (res.stop_reason === 'pause_turn' && !last) { messages.push({ role: 'assistant', content: res.content }); continue; }
-    if (res.stop_reason !== 'tool_use' || last) return { res, working, usage, opened };
+    if (res.stop_reason !== 'tool_use' || last) return { res, working, usage, opened, cut: last && round > 0 && left() <= 0 };
     messages.push({ role: 'assistant', content: res.content });
     const results = [];
     for (const b of res.content) {

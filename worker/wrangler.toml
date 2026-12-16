@@ -26,7 +26,7 @@ ASK_EFFORT = "medium"
 # It only fires when the question names something the library does not hold, or asks for the
 # current position, so ordinary questions cost nothing extra. Searches bill at USD 10 per 1,000.
 WEB_RESEARCH = "trusted-first"
-WEB_MAX_SEARCHES = "5"
+WEB_MAX_SEARCHES = "3"
 # What is recorded about a question. "no": derived signals only. "optin": the wording only when the
 # reader ticks the box. "yes": the wording of every question, which the privacy page must say.
 KEEP_QUESTIONS = "yes"

@@ -633,12 +633,17 @@
     var si = 0, tick = setInterval(function () { var el = document.getElementById('astep'); if (!el) return clearInterval(tick); si = Math.min(si + 1, STEPS.length - 1); el.textContent = STEPS[si]; }, 7000);
     Promise.all([token(), lib()]).then(function (r) {
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        // The engine answers inside 95 seconds or says why not, so the page never waits for ever.
+        signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(150000) : undefined,
         body: JSON.stringify({ q: q, role: state.role, job: state.job, context: state.context, prev: state.prev, facts: state.facts, token: r[0] }) });
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The assistant is not available right now.');
         show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
+        if (err && (err.name === 'TimeoutError' || err.name === 'AbortError')) {
+          out.innerHTML = '<div class="ai"><p class="mb0">The engine did not come back in time on this one. Please ask it again, or narrow the question. <a href="/cases/match/">Find similar cases instead</a>.</p></div>'; return;
+        }
         if (err && err.message === 'blocked') { sayBlocked(); out.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.</p></div>';
       }).then(function () { clearInterval(tick); btn.disabled = false; });
