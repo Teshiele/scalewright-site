@@ -838,6 +838,93 @@ body.ftp-on{overflow:hidden}
   .ftpanel{width:100vw;padding:18px 18px 56px}}
 @media print{.ftdock,.ftpanel,.ftscrim{display:none}}
 
+/* ---- home as a console: a headline band, then an instrument panel that fills the screen ---- */
+.chero{display:flex;flex-direction:column;padding:0 0 46px;min-height:calc(100vh - 72px)}
+.chero-t{padding:16px 0 14px;text-align:center;flex:none}
+.chero .rot-k{justify-content:center;margin-bottom:7px;font-size:12px}
+.chero .chero-h{margin:0;font-size:clamp(25px,3vw,40px)!important;line-height:1.14!important}
+.chero>.wrap{width:100%;box-sizing:border-box}
+.cwrap{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0;min-width:0}
+.cc-body,.cc-main,.cc-tick{min-width:0}
+.ccard{position:relative;border-radius:18px;text-align:left;
+  border:1px solid rgba(46,233,255,.34);background:linear-gradient(180deg,#0D141D,#0A0E14);
+  box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 70px rgba(46,233,255,.06)}
+.ccard:focus-within{border-color:var(--o);box-shadow:0 24px 70px rgba(0,0,0,.5),0 0 0 3px rgba(46,233,255,.14)}
+.ccon{padding:0;overflow:hidden}
+.cc-bar{display:flex;align-items:center;gap:10px;padding:11px 18px;border-bottom:1px solid #16202C;background:#0B1119}
+.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 9px var(--o);flex:none}
+.cc-t{font:500 12px/1 Plex,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
+.cc-live{margin-left:auto;font:400 12px/1 Plex,monospace;letter-spacing:.04em;color:var(--mute);text-align:right}
+.cc-body{display:grid;grid-template-columns:260px 1fr}
+/* the instrument rail: every figure read from the coded case files */
+.cc-rail{padding:16px 18px;border-right:1px solid #16202C;
+  background:linear-gradient(#0A0F16,#0A0F16) padding-box,
+    repeating-linear-gradient(0deg,rgba(46,233,255,.05) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(46,233,255,.05) 0 1px,transparent 1px 22px)}
+.cc-rl{font:500 10.5px/1 Plex,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--o);margin:0 0 9px}
+.cc-rl+.cc-rl,.crr+.cc-rl,.cgs+.cc-rl,.ob+.cc-rl{margin-top:16px}
+.crr{display:flex;align-items:baseline;gap:9px;margin:0 0 7px}
+.crr b{font:600 23px/1 Plex,monospace;color:var(--paper);min-width:48px}
+.crr span{font-size:12.5px;line-height:1.3;color:var(--mute)}
+.cgs{display:grid;gap:5px}
+.cgr{display:grid;grid-template-columns:12px 1fr 24px;align-items:center;gap:8px;text-decoration:none}
+.cgr-l{font:500 11px/1 Plex,monospace;color:var(--mute)}
+.cgr-b{height:7px;border-radius:3px;background:#121A24;overflow:hidden}
+.cgr-b i{display:block;height:100%;background:linear-gradient(90deg,rgba(46,233,255,.5),var(--o));border-radius:3px}
+.cgr-n{font:500 11.5px/1 Plex,monospace;color:var(--soft);text-align:right}
+.cgr:hover .cgr-l,.cgr:hover .cgr-n{color:var(--o)}
+.cc-rail .ob{margin:0}
+.cc-rail .ob-bar{height:8px}
+.cc-rail .ob-key{font-size:11px;gap:4px 10px;margin-top:8px}
+.cc-rm{display:inline-block;margin-top:14px;font:400 12px/1.35 Plex,monospace;color:var(--mute)}
+.cc-rm:hover{color:var(--o)}
+/* the assistant itself, wearing the console's clothes */
+.cc-main{min-width:0}
+.ccon .aform{margin:0;max-width:none;background:none;border:0;border-radius:0;padding:16px 18px 12px}
+.ccon .aseat-l{margin:0 0 8px}
+.ccon .aform textarea{border:0;background:none;padding:2px 2px 10px;min-height:92px;resize:none;font-size:18px}
+.ccon .aform textarea:focus{box-shadow:none}
+.ccon .aintake{margin:4px 0 10px;background:#0B1119}
+.ccon .mrow{padding-top:12px;border-top:1px solid #16202C}
+.ccon .mrow .btn{border-radius:999px;padding:13px 28px}
+.aseat-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+/* the ticker: real coded facts from the library, scrolling under the console */
+.cc-tick{border-top:1px solid #16202C;background:#080C12;overflow:hidden;padding:9px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.cc-tk{display:flex;width:max-content;padding-left:18px;animation:cctk 160s linear infinite}
+.cc-tick:hover .cc-tk{animation-play-state:paused}
+.ctk{display:inline-flex;align-items:baseline;gap:9px;padding:0 20px;border-right:1px solid #16202C;
+  font:400 12px/1.4 Plex,monospace;color:var(--mute);text-decoration:none;white-space:nowrap}
+.ctk b{font-weight:500;color:var(--soft)}
+.ctk em{font-style:normal;color:var(--o)}
+.ctk:hover b,.ctk:hover em{color:var(--paper)}
+@keyframes cctk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.cc-tk{animation:none}}
+.cqs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0}
+.cq{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#0C1219;
+  color:#BAC3D0;font:400 14.5px/1.3 Grotesk,sans-serif;text-decoration:none;text-align:left}
+.cq:hover{border-color:var(--o);color:var(--paper);background:rgba(46,233,255,.07)}
+.cqs-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);align-self:center;margin-right:3px}
+.chome-a{padding-top:18px;padding-bottom:30px}
+/* narrow: the question comes first, the instruments read as proof underneath it */
+@media (max-width:1040px){.cc-body{display:flex;flex-direction:column}
+  .cc-main{order:1}
+  .cc-rail{order:2;border-right:0;border-top:1px solid #16202C;
+    display:grid;grid-template-columns:repeat(2,1fr);gap:0 24px;align-items:start}
+  .cc-rail .cc-rl:first-child,.cc-rail .crr{grid-column:1}
+  .cc-rm{grid-column:1/-1}}
+@media (max-width:760px){.chero{min-height:0;padding-bottom:36px}
+  .chero-t{padding:20px 0 14px}
+  .cwrap{gap:12px}
+  .ccard{border-radius:16px}
+  .cc-bar{flex-wrap:wrap;row-gap:4px;padding:10px 14px}
+  .cc-live{margin-left:0;width:100%;text-align:left;font-size:11px}
+  .cc-rail{grid-template-columns:1fr;padding:14px}
+  .ccon .aform{padding:14px 14px 10px}
+  .ccon .aform textarea{font-size:16.5px;min-height:110px}
+  .ccon .mrow #acount{white-space:nowrap}
+  .cqs{justify-content:flex-start}.cq{font-size:14px}}
+@media print{.ftdock,.ftpanel,.ftscrim{display:none}}
+
 /* ---- home as a console: the assistant is the page ---- */
 .chero{padding-top:38px;padding-bottom:60px}
 .chero .wrap{max-width:860px;text-align:center}
@@ -878,5 +965,6 @@ body.ftp-on{overflow:hidden}
   .cc-live{margin-left:0;width:100%;text-align:left;font-size:11px}
   .ccon .aform{padding:14px 14px 10px}
   .ccon .aform textarea{font-size:16.5px;min-height:110px}
+  .ccon .mrow #acount{white-space:nowrap}
   .cc-live{font-size:11px}
   .cqs{justify-content:flex-start}.cq{font-size:14px}}

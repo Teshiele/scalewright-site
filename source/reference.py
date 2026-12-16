@@ -1,6 +1,6 @@
 # The open reference: the home page, one landing page per role (/for/<role>/) and /reference/ (About this reference).
 # Called from library.build() with the library helpers. Numbers come from the coded case files in source/cases/*.json.
-import os, json, glob, collections, html, urllib.parse
+import os, json, glob, collections, html, itertools, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=9">'
@@ -227,17 +227,59 @@ def build(g, L):
     proof = (f'<p class="cproof small mute mb0">Behind it: <b>{S["n"]}</b> scale-ups read and coded &middot; '
              f'<b>{S["src"]}</b> cited sources &middot; <b>27</b> government audits in full &middot; '
              f'<b>{len(BOOKS)}</b> books on this problem alone</p>') if HAS else ''
-    home = f'''<section class="lib-hero chero"><div class="wrap">
+    # ---- the console's instrument panel: every number below is read from the coded case files ----
+    GN = {'A': 'Lab to next scale', 'B': 'Pilot to demonstration', 'C': 'Final investment decision',
+          'D': 'Commissioning to steady operation', 'E': 'First plant to second plant'}
+    gmax = max(S['gate'].values()) if HAS else 1
+    rail_gates = ''.join(
+        f'<a class="cgr" href="/cases/?gate={l}" title="Gate {l}: {esc(GN[l])}"><span class="cgr-l">{l}</span>'
+        f'<span class="cgr-b"><i style="width:{round(100 * S["gate"][l] / gmax)}%"></i></span>'
+        f'<span class="cgr-n">{S["gate"][l]}</span></a>' for l in 'ABCDE') if HAS else ''
+    # the strongest coded facts first, then interleaved so the ticker does not read as one repeated line
+    buckets = [[], [], [], [], []]
+    if HAS:
+        for c in CS:
+            m = c.get('metrics') or {}
+            if m.get('cost_growth_pct') is not None: i, f = 0, f'final cost +{m["cost_growth_pct"]}%'
+            elif m.get('delay_years'): i, f = 1, f'{m["delay_years"]} years late'
+            elif m.get('fatalities'): i, f = 2, f'{m["fatalities"]} killed'
+            elif m.get('cost_final_usd_m'): i, f = 3, f'USD {m["cost_final_usd_m"]:,.0f}m spent'
+            elif m.get('nameplate') == 'never': i, f = 4, 'never reached design rate'
+            else: continue
+            buckets[i].append((c['slug'], c['title'].split(':')[0], c['gate'], OUT[c['outcome']], f))
+    tick = [x for row in itertools.zip_longest(*buckets) for x in row if x][:30]
+    ticker = ''.join(
+        f'<a class="ctk" href="/cases/{sl}/"><b>{esc(t)}</b><span>Gate {g}</span><span>{esc(o)}</span><em>{esc(f)}</em></a>'
+        for sl, t, g, o, f in tick)
+
+    home = f'''<section class="lib-hero chero"><div class="wrap chero-t">
 <p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
-<h1>Make better<br>scale-up decisions,<br><em>before they cost a plant</em>{ast()}</h1>
-<p class="lede chero-l">Ask about your own project. You get the decision you are actually facing, what it cost the people who got it wrong, and a source for every line of it.</p>
+<h1 class="chero-h">Make better deep tech scale-up decisions, <em>before they cost a plant</em>{ast()}</h1>
+</div>
+<div class="wrap cwrap">
 {(f"""<div class="ccard ccon">
 <div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span>
-<span class="cc-live">{S["n"]} cases &middot; {S["src"]} sources &middot; 27 audits &middot; {len(BOOKS)} books loaded</span></div>
+<span class="cc-live">Reads the library, then answers with its sources</span></div>
+<div class="cc-body">
+<aside class="cc-rail" aria-label="What the assistant reads">
+<p class="cc-rl">The library</p>
+<div class="crr"><b>{S["n"]}</b><span>scale-ups, read and coded</span></div>
+<div class="crr"><b>{S["src"]}</b><span>cited sources, {S["sect"]} sectors</span></div>
+<div class="crr"><b>27</b><span>government audits, full text</span></div>
+<div class="crr"><b>{len(BOOKS)}</b><span>books on this problem alone</span></div>
+<p class="cc-rl">Where they were decided</p>
+<div class="cgs">{rail_gates}</div>
+<p class="cc-rl">How they ended</p>
+{outcome_bar(S["oc"], S["n"], compact=True)}
+<a class="cc-rm" href="/cases/method/">Nothing guessed. How it is coded &rarr;</a>
+</aside>
+<div class="cc-main">
 <!--FT-ASK-FORM-->
 </div>
+</div>
+<div class="cc-tick"><div class="cc-tk">{ticker}{ticker}</div></div>
+</div>
 <div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
-<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p>
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 {f'''<section class="dark tight"><div class="wrap">
