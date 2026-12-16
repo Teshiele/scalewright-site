@@ -1,0 +1,89 @@
+# Scope of work by seat and gate: loads source/scope/<seat>.json, adds knowledge-base chunks and builds the
+# /scope/ pages. Called from ask.py. Refuses to run if a deliverable cites a source the seat file does not list.
+import os, json, glob, html
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+def esc(x): return html.escape(str(x), quote=True)
+
+def load():
+    out = {}
+    for p in sorted(glob.glob(os.path.join(HERE, 'scope', '*.json'))):
+        d = json.load(open(p))
+        S = d['source_list']
+        for g in d['gates']:
+            for x in g['deliverables']:
+                for s in x['sources']: assert s in S, f'{p}: {x["name"]} cites unknown source {s}'
+        out[d['seat']] = d
+    return out
+
+def gate_text(d, g):
+    S = d['source_list']
+    items = []
+    for x in g['deliverables']:
+        src = ' Sources: ' + '; '.join(f'{S[s]["publisher"]}, {S[s]["title"]}' for s in x['sources']) + '.' if x['sources'] else ''
+        items.append(f'{x["name"]}: {x["what"]} Done when: {x["done_when"]} Typical effort: {x["effort"]}.' + (f' Warning: {x["warning"]}' if x.get('warning') else '') + src)
+    return (f'Scope of work for the {d["title"].lower()} seat at Gate {g["gate"]} ({g["title"]}). The gate question: {g["question"]} '
+            f'What this seat owns: {g["your_job"]}\nDeliverables:\n- ' + '\n- '.join(items) +
+            f'\nWhat usually goes missing: {g["usually_missing"]}\nQuestions to ask: {" ".join(g["questions"])}')
+
+def add_chunks(chunks):
+    S = load()
+    for sid, d in S.items():
+        url = f'/scope/{sid}/'
+        chunks.append(dict(id=len(chunks), kind='scope', label=f'Scope of work: {d["title"]} seat, overview', url=url, seat=sid,
+                           text=f'{d["intro"]} {d["how_to_use"]} Gates covered: ' + '; '.join(f'Gate {g["gate"]} {g["title"]} ({len(g["deliverables"])} deliverables)' for g in d['gates'])))
+        for g in d['gates']:
+            chunks.append(dict(id=len(chunks), kind='scope', label=f'Scope of work: {d["title"]} seat, Gate {g["gate"]}', url=url + f'#gate-{g["gate"].lower()}',
+                               seat=sid, text=gate_text(d, g)))
+    return {'seats': [{'id': k, 'title': v['title']} for k, v in S.items()]}
+
+def build_pages(gen, OUT, SITE, head, api):
+    S = load()
+    for sid, d in S.items():
+        SL = d['source_list']
+        secs = ''
+        for g in d['gates']:
+            rows = ''
+            for x in g['deliverables']:
+                src = ' '.join(f'<a href="{esc(SL[s]["url"])}" rel="noopener">{esc(SL[s]["publisher"])}</a>' for s in x['sources'])
+                rows += (f'<tr><td><b>{esc(x["name"])}</b><br><span class="sdw">{esc(x["what"])}</span>'
+                         + (f'<br><span class="swarn">{esc(x["warning"])}</span>' if x.get('warning') else '')
+                         + f'</td><td>{esc(x["done_when"])}</td><td>{esc(x["effort"])}<br><span class="ssrc">{src}</span></td></tr>')
+            secs += f'''<article class="route" id="gate-{g["gate"].lower()}"><h2>Gate {g["gate"]}: {esc(g["title"])}</h2>
+<p class="rmeta"><span>{len(g["deliverables"])} deliverables</span></p>
+<p class="sq">{esc(g["question"])}</p><p><b>What you own:</b> {esc(g["your_job"])}</p>
+<div class="tablewrap"><table class="rtab"><thead><tr><th>Deliverable</th><th>Done when</th><th>Effort and source</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p><b>What usually goes missing.</b> {esc(g["usually_missing"])}</p>
+<p><b>Three questions to ask:</b></p><ul>{"".join(f"<li>{esc(q)}</li>" for q in g["questions"])}</ul></article>'''
+        srcs = ''.join(f'<li><a href="{esc(v["url"])}" rel="noopener">{esc(v["title"])}</a>, {esc(v["publisher"])}' + (f', {v["year"]}' if v.get('year') else '') + '</li>' for v in SL.values())
+        ask = '<p><a class="btn" href="/ask/?role=' + sid + '">Ask about your project</a></p>' if api else ''
+        nav = ''.join(f'<a class="btn sm ghost" href="#gate-{g["gate"].lower()}">Gate {g["gate"]}</a> ' for g in d['gates'])
+        body = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick"><a href="/scope/">Scope of work</a> &middot; Updated {esc(d["updated"])}</p>
+<h1 class="display" style="font-size:clamp(36px,5.5vw,68px)">The <em>{esc(d["title"].lower())}</em> seat, gate by gate</h1>
+<p class="lede w">{esc(d["intro"])}</p>{ask}</div></section>
+<section class="tight"><div class="wrap prose"><p class="rnote">{esc(d["how_to_use"])}</p><p>{nav}</p>
+{secs}
+<h2>Sources</h2><ul>{srcs}</ul>
+<p class="rnote">Compiled from public audit and regulator guidance and from the coded cases on this site. Practice standards that sit behind paywalls (AACE, CCPS, ISO, IChemE) are named and summarised, never reproduced. This is a scoping aid, not a design, safety or compliance case.</p></div></section>'''
+        gen.page(f'/scope/{sid}/', f'What a {d["title"].lower()} should deliver at each scale-up gate',
+                 f'The {d["title"].lower()} seat gate by gate: the deliverables, what counts as done, typical effort, what usually goes missing, and the public sources behind each.',
+                 body, cur='/scope/', head=head)
+    items = ''.join(f'<li><a href="/scope/{k}/"><b>The {esc(v["title"].lower())} seat</b></a> <span class="rlive">{sum(len(g["deliverables"]) for g in v["gates"])} deliverables</span><br>{esc(v["intro"])}</li>' for k, v in S.items())
+    body = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Scope of work &middot; By seat and gate</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">What you <em>owe</em> the project</h1>
+<p class="lede w">For each seat, at each of the five gates: the deliverables, what counts as done, how long it takes, and what usually goes missing. Built from public audit and regulator guidance and from what was absent in the cases that failed.</p></div></section>
+<section class="tight"><div class="wrap prose"><ul class="rfam">{items}</ul>
+<p>Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
+<p class="rnote">More seats are being written. Each one is published only once its sources are checked.</p></div></section>'''
+    gen.page('/scope/', 'Scope of work by seat and gate: what each role should deliver',
+             'What an engineer, scientist, investor, board member, founder or funder should deliver at each scale-up gate, what counts as done, and what usually goes missing.',
+             body, cur='/scope/', head=head)
+    sm = OUT + '/sitemap.xml'
+    if os.path.exists(sm):
+        t = open(sm).read()
+        for u in ['/scope/'] + [f'/scope/{k}/' for k in S]:
+            if f'<loc>{SITE}{u}</loc>' not in t: t = t.replace('</urlset>', f'<url><loc>{SITE}{u}</loc></url>\n</urlset>')
+        open(sm, 'w').write(t)
+    return len(S), sum(sum(len(g['deliverables']) for g in v['gates']) for v in S.values())

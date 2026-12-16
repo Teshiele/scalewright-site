@@ -11,13 +11,14 @@ os.environ['SITE_OUT'] = tempfile.mkdtemp(prefix='gen-scratch-')
 sys.path.insert(0, HERE)
 import gen  # noqa: E402
 import routes_build  # noqa: E402
+import scope_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '7'
+V = '8'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -123,6 +124,7 @@ for e in data.get('evidence', []):
     chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
                        text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
 ROUTES = routes_build.add_chunks(chunks)
+SCOPE = scope_build.add_chunks(chunks)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -154,7 +156,7 @@ idx = {w: [math.log(1 + (N - len(p) + .5) / (len(p) + .5)), [x for pair in p for
 # chapters (from cases.py) and the catalogue the model may name
 kb = {'version': V, 'stop': sorted(STOP), 'avgdl': avg, 'dl': dl, 'idx': idx, 'chunks': chunks,
       'jobs': {k: {'role': r, 'title': t, 'instruction': ins} for r, k, t, _, ins in JOBS},
-      'roles': ROLE_LABEL, 'routes': ROUTES}
+      'roles': ROLE_LABEL, 'routes': ROUTES, 'scope': SCOPE}
 os.makedirs(OUT + '/ask', exist_ok=True)
 json.dump(kb, open(OUT + '/ask/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 kinds = collections.Counter(c['kind'] for c in chunks)
@@ -290,7 +292,8 @@ if os.path.exists(sm_path):
 # ---------------- the /routes/ pages: the process route library ----------------
 RHEAD = CHEAD
 nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
-print(f'routes: {nfam} families, {nroutes} routes')
+nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api)
+print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables')
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'

@@ -46,7 +46,7 @@ export function search(q, k1 = 1.4, b = 0.75) {
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
 export function retrieve(query, context, routeJob) {
   const ranked = search(query);
-  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1, route: 0 };
+  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1, route: 0, scope: 3 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -76,6 +76,7 @@ export function retrieve(query, context, routeJob) {
 
 const RL = KB.routes || { families: [] };
 const ROUTE_COVERED = RL.families.filter((f) => f.status === 'covered').map((f) => f.title).join('; ') || 'none yet';
+const SCOPE_SEATS = ((KB.scope || {}).seats || []).map((x) => x.title).join('; ') || 'none yet';
 const ROUTE_QUEUED = RL.families.filter((f) => f.status !== 'covered').map((f) => f.title).join('; ');
 export const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
 export const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
@@ -92,6 +93,7 @@ How to answer:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
 - Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
+- Scope of work: when the reader asks what they should be doing, what to deliver, what is expected at a gate, or how to plan their next months, use the "Scope of work" passages for their seat. Give the deliverables for the gate they are at, what counts as done for each, and name what usually goes missing there, cited. Never present a deliverable as a legal or compliance requirement unless the source says so. Seats scoped so far: ${SCOPE_SEATS}.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
