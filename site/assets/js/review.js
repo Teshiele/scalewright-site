@@ -160,6 +160,8 @@
       '<p class="note">Written by an AI model from the text of your document, the sources listed and published calculators. It did not see charts or pictures. It can be wrong: check the sources, and treat it as a first, sceptical read, not advice. Your document was not stored.</p></article>' +
       '<aside class="aside">' + (cases ? '<div class="ablk"><h2 class="side-h">Closest cases</h2><ul class="rcases">' + cases + '</ul></div>' : '') +
       '<div class="ablk"><h2 class="side-h">Next</h2><ul class="rcases"><li><a href="/ask/">Ask a follow-up question</a></li><li><a href="/calc/">Rerun the numbers yourself</a></li><li><a href="/read/gates/">Read the gate checklists</a></li></ul></div></aside></div>';
+    if (window.FTACC) { var sv = document.createElement('div'); $('.aact', out).parentNode.insertBefore(sv, $('.aact', out).nextSibling);
+      window.FTACC.offer(sv, function () { return { title: j.title, headline: (RATE[v.rating] || RATE.unclear)[0] + ': ' + v.headline, kind: 'review', q: '', link: '', facts: null }; }); }
     $('#rcopy').addEventListener('click', function () { var b = $('#rcopy'); navigator.clipboard.writeText(plain(j)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
     $('#rword').addEventListener('click', function () { word(j, by); });
   }
@@ -215,7 +217,7 @@
         body: JSON.stringify({ doc: doc, kind: st.kind, role: st.role, focus: $('#rfocus').value.trim(), pages: st.pages, token: r[0] }) });
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
-        if (!x.ok) throw new Error(x.j && x.j.error || 'The reviewer is not available right now.');
+        if (!x.ok) throw new Error(x.j && x.j.message || 'The reviewer is not available right now.');
         return lib().then(function (d) { show(x.j, d); });
       }).catch(function (err) {
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err && err.message === 'check' ? 'The bot check did not complete. Please try again.' : (err && err.message) || 'Something went wrong. Please try again.') + '</p></div>';

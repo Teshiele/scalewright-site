@@ -19,7 +19,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 async function send(env, to, subject, html, text) {
   const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM || 'First Tonne <hello@firsttonne.com>', to: [to], subject, html, text }),
+    body: JSON.stringify({ from: env.MAIL_FROM || 'First Tonne <hello@firsttonne.com>', to: [to], subject, html, text, ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}) }),
   });
   if (!r.ok) throw new Error('mail ' + r.status);
 }

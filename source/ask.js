@@ -363,6 +363,8 @@
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
+    if (!sh && window.FTACC) { var sv = document.createElement('div'); $('.aact').parentNode.insertBefore(sv, $('.aact').nextSibling);
+      window.FTACC.offer(sv, function () { return { title: j.title, headline: (j.verdict || {}).headline || '', kind: 'briefing', q: state.q || '', link: state.share ? '/b/' + state.share.id : '', facts: j.facts || state.facts || null }; }); }
     if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -490,6 +492,15 @@
       if (on && b.dataset.v !== '') f[k] = /^\d+$/.test(b.dataset.v) ? +b.dataset.v : b.dataset.v; else delete f[k];
       sync(); }); });
     $('#aisec').addEventListener('change', sync); $('#aicap').addEventListener('input', sync);
+    // Arriving from a project file: its facts fill the intake.
+    var pf = null; try { pf = JSON.parse(sessionStorage.getItem('ft-pfacts') || 'null'); } catch (e) {} sessionStorage.removeItem('ft-pfacts');
+    if (pf) {
+      var near = function (k, v) { var best = null; $$('.aic[data-k="' + k + '"]', IN).forEach(function (b) { if (b.dataset.v === '') return; if (!best || Math.abs(+b.dataset.v - v) < Math.abs(+best.dataset.v - v)) best = b; }); return best; };
+      if (pf.sector) $('#aisec').value = pf.sector; if (pf.capex_usd_m) $('#aicap').value = pf.capex_usd_m;
+      ['stage', 'form'].forEach(function (k) { var b = pf[k] && $('.aic[data-k="' + k + '"][data-v="' + pf[k] + '"]', IN); if (b) b.click(); });
+      ['unproven_steps', 'balances_pct'].forEach(function (k) { var b = pf[k] != null && near(k, pf[k]); if (b) b.click(); });
+      sync(); IN.open = true;
+    }
   }
   lib().then(buildIntake).catch(function () {});
 

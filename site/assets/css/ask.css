@@ -137,3 +137,20 @@ a.cite:hover{background:var(--o);color:#07090D}
 .rverd .avh{font:600 clamp(26px,3.4vw,38px)/1.1 'Source Serif 4',Georgia,serif;color:var(--paper);margin:4px 0 12px}
 .rg .small,.rfh q,.rfind .small{color:#AEB8C4}.rfh .rq{font-size:15px;font-style:italic;color:#AEB8C4}.aans .rfind{padding-left:0;margin-left:0}
 #rout .aans{min-width:0}#rout .tablewrap{overflow-x:auto}#rout .rnum{min-width:520px}
+/* project files (/me/) and "save to project" */
+.asave{border:1px solid #1F2733;border-radius:12px;padding:12px 16px;margin:0 0 18px;background:#0A0E14}.asave p{margin:0 0 8px}.asave select{max-width:100%}
+#me{margin-top:26px}.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px}.mhead h2{margin:0}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin:0 0 28px}
+.mcard{display:flex;flex-direction:column;gap:6px;border:1px solid #1F2733;border-radius:12px;padding:14px 16px;background:#0A0E14;text-decoration:none;color:inherit}.mcard:hover{border-color:var(--o)}
+.mgates{display:flex;gap:4px}.mgates i{font:500 11px/1 'IBM Plex Mono',monospace;font-style:normal;width:24px;height:22px;display:grid;place-items:center;border-radius:6px;border:1px solid #2A3644;color:var(--mute)}
+.mgates i.working{border-color:#FFC531;color:#FFC531}.mgates i.passed{border-color:#41E1A0;color:#0A0E14;background:#41E1A0}.mgates i.na{opacity:.45}
+.macct{border-top:1px solid #1F2733;padding-top:18px;margin-top:10px}.mcheck{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px}.mcheck input{margin-top:4px}
+.mform input,.mform select,.mform textarea{width:100%}.mform .ail{display:block;margin:14px 0 6px}
+.mfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 14px;margin:8px 0 18px}
+.mgt{display:grid;gap:10px;margin:0 0 20px}.mgr{border:1px solid #1F2733;border-radius:12px;padding:12px 14px;background:#0A0E14}.mgn{margin:0 0 8px}
+.mgr .aroles{margin:0 0 8px}.mgr .mrow{gap:8px}.mgr .mnote{flex:1}.mgr .mdate{width:auto;flex:0 0 160px}
+.mbr{padding-left:18px}.mbr li{margin:0 0 10px}
+@media (max-width:600px){.mgr .mrow{flex-direction:column;align-items:stretch}.mgr .mdate{flex:auto;width:100%}}
+#me input:not([type=checkbox]),#me select,.rform #rfocus,.asave select{background:#07090D;color:var(--paper);border:1px solid #2A3442;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;color-scheme:dark}
+#me input:focus,#me select:focus,.rform #rfocus:focus{outline:none;border-color:var(--o)}#me .aig input,#me .aig select{max-width:none}
+#me textarea{min-height:90px}#me .mrow input#memail{flex:1;min-width:0}

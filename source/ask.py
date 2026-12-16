@@ -190,7 +190,8 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 {rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
 <p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
-TAIL = f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
+ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
+TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
 gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
          'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, 127 public cases and published audits, with every point linked to its source. Free, no sign-up.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
@@ -240,13 +241,25 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p>It works from the same sources as the <a href="/ask/">scale-up assistant</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
 gen.page('/review/', 'Red-team review: a free sceptical read of your scale-up deck, plan or TEA',
          'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against 127 cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
-         rbody, cur='/review/', head=HEAD, tail=f'\n<script src="/assets/js/review.js?v={V}" defer></script>',
+         rbody, cur='/review/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/review.js?v={V}" defer></script>',
          ld=[{'@type': 'WebApplication', 'name': 'Red-team review', 'url': SITE + '/review/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 if api and os.path.exists(OUT + '/sitemap.xml'):
     sm = open(OUT + '/sitemap.xml').read()
     if f'<loc>{SITE}/review/</loc>' not in sm:
         open(OUT + '/sitemap.xml', 'w').write(sm.replace('</urlset>', f'<url><loc>{SITE}/review/</loc></url>\n</urlset>'))
+
+# ---------------- the /me/ page: project files (shown only once email sign-in is switched on) ----------------
+shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
+mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick">Project file &middot; Free</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Your <em>project</em> file</h1>
+<p class="lede w">Keep your project&rsquo;s facts, your briefings and reviews, and a tracker for each of Tesh&rsquo;s Five Gates in one place. Ask about the project at any time, and get a short check-in each month: new cases in your sector and your next open gate.</p>
+<div id="me"><noscript><p>Project files need JavaScript.</p></noscript></div>
+</div></section>'''
+gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, reviews and gate tracker on First Tonne.',
+         mbody, cur='/me/', head=HEAD, tail=ACC)
+_m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
 # ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
 shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
