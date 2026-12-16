@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '20'
+V = '21'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -364,6 +364,48 @@ nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
 def _ch_url(n): return f'/read/{n:02d}-' + re.sub(r'[^a-z0-9]+', '-', gen.CHS[n - 1].lower()).strip('-') + '/'
 ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
 print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
+
+# ---------------- /evidence/: one door into the four libraries ----------------
+# Tesh, 2026-12-16: nine menu items left new visitors lost. The menu now has five, and this page is the
+# single way into the cases, the routes, the scope of work and the answers, each with one line on when to use it.
+_cd = json.load(open(OUT + '/cases/data.json', encoding='utf-8'))
+_ncase = len(_cd['cases']) if isinstance(_cd, dict) and 'cases' in _cd else len(_cd)
+_doors = [
+    ('/cases/', f'{_ncase} cases', 'The case library',
+     'Real scale-ups, coded the same way: what happened, the gate where it was decided, the numbers where they are public.',
+     'Use it when you want to know who has been here before.',
+     [('/cases/match/', 'Find cases like mine'), ('/cases/?gate=D', 'Plants that struggled to start up')]),
+    ('/routes/', f'{nroutes} routes in {nfam} families', 'Process routes',
+     'For a given chemistry or process, the routes on the table, where each runs commercially, how it fails and what to test first.',
+     'Use it when you are choosing how to make something at scale.',
+     [('/routes/water-electrolysis/', 'Water electrolysis'), ('/routes/crystallisation-solids/', 'Crystallisation and solids')]),
+    ('/scope/', f'{ndel} deliverables for {nseat} seats', 'What to deliver at each gate',
+     'What an engineer, scientist, investor, board, founder or public funder owes the project at each of the five gates, and what counts as done.',
+     'Use it when you need to know what is due before the next decision.',
+     [('/scope/engineer/', 'For engineers'), ('/scope/investor/', 'For investors')]),
+    ('/answers/', f'{len(ANS["answers"])} answers', 'Sourced answers',
+     'Short answers to the questions people ask most, each with the figure and the study, audit or investigation behind it.',
+     'Use it when you need one number you can quote.',
+     [('/answers/first-of-a-kind-plant-cost-overrun/', 'How much do first plants overrun?'), ('/answers/how-long-to-reach-nameplate/', 'How long to reach nameplate?')]),
+]
+_dh = ''.join(
+    f'<article class="door"><p class="door-n">{esc(n)}</p><h2><a href="{h}">{esc(t)}</a></h2>'
+    f'<p>{esc(d)}</p><p class="door-u">{esc(u)}</p>'
+    f'<p class="door-l">' + ' '.join(f'<a href="{lh}">{esc(lt)}</a>' for lh, lt in links[:2]) + '</p>'
+    f'<a class="door-go" href="{h}">Open {esc(t[0].lower() + t[1:]) if not t.startswith("Sourced") else "the answers"} &rarr;</a></article>'
+    for h, n, t, d, u, links in _doors)
+_ebody = f"""<section class="hero lib-hero ev-hero"><div class="wrap"><p class="kick">The evidence</p>
+<h1 class="cs-h1">Four libraries, <em>one question each.</em></h1>
+<p class="lede w">Everything here comes from public sources, and every figure names its source. Pick the one that matches what you need to know right now.</p></div></section>
+<section class="tight ev-sec"><div class="wrap"><div class="doors">{_dh}</div>
+<p class="ev-foot small mute">Not sure where to start? {'<a href="/ask/">Ask a question</a> and the assistant will draw on all four. Or ' if api else ''}<a href="/path/">find the reading path for your seat</a>.</p></div></section>"""
+gen.page('/evidence/', 'The evidence: cases, process routes, deliverables and sourced answers',
+         f'One way into the First Tonne libraries: {_ncase} coded scale-up cases, {nroutes} process routes, {ndel} gate deliverables by seat and {len(ANS["answers"])} sourced answers.',
+         _ebody, head=RHEAD)
+if os.path.exists(sm_path := OUT + '/sitemap.xml'):
+    _sm = open(sm_path).read()
+    if f'<loc>{SITE}/evidence/</loc>' not in _sm:
+        open(sm_path, 'w').write(_sm.replace('</urlset>', f'<url><loc>{SITE}/evidence/</loc></url>\n</urlset>'))
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'

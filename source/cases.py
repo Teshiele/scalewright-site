@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '11'  # bump to bust caches of cases.css / cases.js
+V = '12'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -236,17 +236,24 @@ for c in CASES:
              ('Decided at', f'<a href="/cases/gate/{c["gate"].lower()}/">Gate {c["gate"]}</a>')]
     dl = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts)
     mt = c.get('metrics', {})
-    mrows = ''.join(f'<div><dt>{esc(METRICS[k][0])}</dt><dd>{esc(fmt_metric(k, mt[k], mt))}</dd></div>' for k in METRICS if k in mt)
+    # the first four coded numbers already sit in the hero, so the side card lists only the rest
+    _hero_keys = [k for k in METRICS if k in mt and k != 'note'][:4]
+    mrows = ''.join(f'<div><dt>{esc(METRICS[k][0])}</dt><dd>{esc(fmt_metric(k, mt[k], mt))}</dd></div>' for k in METRICS if k in mt and k not in _hero_keys and k != 'note')
     known = sum(1 for k in METRICS if k in mt)
     bs = BENCH_STAGE[c['stage']]
     evs = evidence_for(c['stage'], c['sector'], c['failures'])[:2]
-    ev_html = (f'<h2 class="side-h">Outside evidence</h2>' + ''.join(f'<p class="small">{esc(e["finding"])} <span class="mute">(<a href="{esc(e["url"])}" rel="noopener">{esc(e["publisher"])}, {esc(e["year"])}</a>)</span></p>' for e in evs) +
-               '<p class="small mute mb0"><a href="/cases/method/#sources">All data sources</a></p>') if evs else ''
+    # One side card (Tesh, 2026-12-16: four stacked cards read as clutter). The comparison and the outside
+    # evidence are part of the story, so they move into the main column; the reading list becomes one line.
+    ev_html = ''.join(f'<p>{esc(e["finding"])} <span class="mute small">(<a href="{esc(e["url"])}" rel="noopener">{esc(e["publisher"])}, {esc(e["year"])}</a>)</span></p>' for e in evs)
     peers = bench_sentences(bs, f'cases that reached the {STAGES[c["stage"]].lower()} stage')
-    numbers = (f'<div class="card" id="numbers"><h2 class="side-h">The numbers</h2>' + (f'<dl class="facts">{mrows}</dl>' if mrows else '') +
+    numbers = ((f'<h2 class="side-h">More numbers</h2><dl class="facts">{mrows}</dl>' if mrows else '') +
                (f'<p class="small mute">{esc(mt["note"])}</p>' if mt.get('note') else '') +
-               f'<p class="small mute">{known} of {len(METRICS)} coded fields are public for this case. Blank means no public source gives it; nothing is estimated. <a href="/cases/method/#codebook">How cases are coded</a>.</p>'
-               f'<h2 class="side-h">How it compares</h2><p class="small mb0">{esc(" ".join(peers[:3]))}</p>' + ev_html + '</div>')
+               f'<p class="small mute mb0">{known} of {len(METRICS)} coded fields are public. Nothing is estimated. <a href="/cases/method/#codebook">How cases are coded</a>.</p>')
+    compare = (f'<h2>How it compares</h2><p>{esc(" ".join(peers[:3]))}</p>' + ev_html +
+               '<p class="small mute"><a href="/cases/method/#sources">All data sources</a></p>')
+    readnext = ('<p class="cs-next"><span class="kick">Read next</span> ' + ' &middot; '.join(
+                   [f'<a href="{ch_url(n)}">Ch {n}. {esc(CHS[n-1])}</a>' for n in c['chapters']] +
+                   [f'<a href="{TOOLS[t][1]}">{esc(TOOLS[t][0])}</a>' for t in c.get('tools', [])]) + '</p>')
     HERO_M = [k for k in METRICS if k in mt and k != 'note'][:4]
     hero_n = (('<div class="cs-hn"><p class="kick">Coded from public sources</p><dl class="facts">'
                + ''.join(f'<div><dt>{esc(METRICS[k][0])}</dt><dd>{esc(fmt_metric(k, mt[k], mt))}</dd></div>' for k in HERO_M)
@@ -272,12 +279,11 @@ for c in CASES:
 <h3 class="cs-h3">What broke{' or held' if c['outcome'] in ('scaled', 'setbacks') else ''}</h3><ul class="ftags">{fails}</ul>
 <h2>Lessons</h2><ol class="lessons">{lessons}</ol>
 <h2>Ask of your own project</h2><ul class="ticks qs">{qs}</ul>
+{compare}
+{readnext}
 </div>
-<aside class="cs-side"><div class="card"><h2 class="side-h">At a glance</h2><dl class="facts">{dl}</dl></div>
-{numbers}
-<div class="card"><h2 class="side-h">In the book</h2><ul class="side-l">{chaps}</ul>{f'<h2 class="side-h">Tools</h2><ul class="side-l">{tools}</ul>' if tools else ''}
-<h2 class="side-h">Most useful to</h2><p class="small mb0">{esc(roles)}.</p></div>
-<div class="card match-cta"><h2 class="side-h">Working on something similar?</h2><p class="small">Describe your project and see which cases are closest to it.</p><a class="btn sm" href="/cases/match/">Match my project</a>{f'<a class="btn sm ghost" href="/ask/?case={c["slug"]}">Ask about this case</a>' if gen.ASK else ''}</div>
+<aside class="cs-side"><div class="card"><h2 class="side-h">At a glance</h2><dl class="facts">{dl}</dl>
+{numbers}</div>
 </aside></div></section>
 <section class="tight"><div class="wrap"><p class="kick">Similar cases</p>{grid(sim)}</div></section>
 <section class="alt tight"><div class="wrap cs-src"><h2>Sources</h2><ol class="srcs">{srcs}</ol>

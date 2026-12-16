@@ -1,3 +1,18 @@
+/* "On this page" lists: mark the section in view. Works with or without motion. */
+(function () {
+  var nav = document.querySelector('.prl-nav'); if (!nav || !('IntersectionObserver' in window)) return;
+  var links = {}, hs = [];
+  nav.querySelectorAll('a[href^="#"]').forEach(function (a) { var h = document.getElementById(a.getAttribute('href').slice(1)); if (h) { links[h.id] = a.parentNode; hs.push(h); } });
+  var cur = null;
+  function set(id) { if (cur === id) return; if (cur && links[cur]) links[cur].classList.remove('on'); cur = id; if (links[id]) links[id].classList.add('on'); }
+  var io = new IntersectionObserver(function () {
+    var best = hs[0].id;
+    hs.forEach(function (h) { if (h.getBoundingClientRect().top < innerHeight * 0.35) best = h.id; });
+    set(best);
+  }, { rootMargin: '-20% 0px -60% 0px' });
+  hs.forEach(function (h) { io.observe(h); });
+  set(hs[0].id);
+})();
 /* Motion for FirstTonne.com: fade-ins, count-up numbers, filling case dots. Off when the reader prefers reduced motion. */
 (function () {
   if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -57,7 +72,7 @@
     if (lg && d.fonts && d.fonts.ready) d.fonts.ready.then(check); else check();
     if (lg) { var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(check, 200); }); }
   });
-  var SEL = '.rt,.cc,.nm,.bm-i,.tq,.lb,.rq li,.idx div,.spine>*,.rl-read li,.rl-tools li,.tool,.pth-a,.pth-p,.pth-side>div,.std li,.fl li,.bp-part,.card,.scg,section h2.big,section .lede.w';
+  var SEL = '.cseats li,.door,.rcard,.tgo-c,.fg-ch,.tl li,.cs-side .card,.cs-main>h2,.prl-nav,.ev-foot,.rq-g,.rt,.cc,.nm,.bm-i,.tq,.lb,.rq li,.idx div,.spine>*,.rl-read li,.rl-tools li,.tool,.pth-a,.pth-p,.pth-side>div,.std li,.fl li,.bp-part,.card,.scg,section h2.big,section .lede.w';
   var els = [].slice.call(d.querySelectorAll(SEL)).filter(function (e) { return !e.closest('.lib-hero .wrap>h1'); });
   els.forEach(function (e) {
     var sib = e.parentNode ? [].indexOf.call(e.parentNode.children, e) : 0;
@@ -68,7 +83,7 @@
     els.push(c); c.classList.add('rv');
   });
   // numbers that count up
-  var NUM = '.nm b,.idx dt,.proof b,.cs-n b,.bm-i b';
+  var NUM = '.door-n,.nm b,.idx dt,.proof b,.cs-n b,.bm-i b';
   function count(el) {
     var txt = el.textContent, parts = txt.split(/(\d[\d,]*)/);
     if (parts.length < 2 || el.dataset.counted) return; el.dataset.counted = 1;
@@ -89,5 +104,12 @@
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(function (e) { io.observe(e); });
+  // a thin progress line under the header on long pages, so a reader can see how far there is to go
+  if (root.scrollHeight > innerHeight * 3 && !d.querySelector('.ccon')) {
+    var bar = d.createElement('div'); bar.className = 'rdbar'; bar.setAttribute('aria-hidden', 'true'); d.body.appendChild(bar);
+    var raf = 0;
+    function prog() { raf = 0; var m = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (m > 0 ? Math.min(1, scrollY / m) : 0) + ')'; }
+    addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(prog); }, { passive: true }); prog();
+  }
   d.querySelectorAll(NUM).forEach(function (n) { if (!n.closest('.rv')) io.observe(n); });
 })();

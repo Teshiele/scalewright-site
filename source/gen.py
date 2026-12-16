@@ -29,12 +29,9 @@ V_DOCK='19'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
-# Scope of work by seat and gate (built by ask.py via scope_build.py)
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scope')): NAV.insert(2,('/scope/','What to deliver'))
-# The process route library (built by ask.py via routes_build.py)
-if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'routes')): NAV.insert(2,('/routes/','Routes'))
+# Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
+# one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
+NAV=[('/evidence/','Evidence'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
@@ -181,12 +178,51 @@ def dock(path):
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
             f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
-            '<span class="ftdot" aria-hidden="true"></span>Ask about this page</button>'
+            '<span class="ftdot" aria-hidden="true"></span>Ask<span class="vh"> about this page</span></button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
             '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
+NAV_OF=(('/evidence/','/evidence/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
+        ('/ask/','/ask/'),('/review/','/ask/'),('/me/','/ask/'),
+        ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'),
+        ('/tools/','/tools/'),('/calc/','/tools/'),('/estimate/','/tools/'),('/scorecard/','/tools/'),('/five-gates/','/tools/'),('/field-guide/','/tools/'),
+        ('/about/','/about/'),('/reference/','/about/'),('/privacy/','/about/'))
+def nav_cur(path):
+    for pre,item in NAV_OF:
+        if path.startswith(pre): return item
+    return None
+
+def _slug(t):
+    import re as _re
+    return _re.sub(r'[^a-z0-9]+','-',html.unescape(_re.sub(r'<[^>]+>','',t)).lower()).strip('-')[:60] or 's'
+def contents_rail(body):
+    """Long prose sections get a contents list down the left, so the side space does a job and the reader
+    can see where they are (Tesh, 2026-12-16). Lists of eight or more items run in two columns on wide screens.
+    Built here so every page that goes through page() gets it, with no change to the page builders."""
+    import re as _re
+    def one(m):
+        attrs, inner = m.group(1), m.group(2)
+        hs = list(_re.finditer(r'<h2([^>]*)>(.*?)</h2>', inner, _re.S))
+        if len(hs) < 4 or len(inner) < 4000: return m.group(0)
+        items, seen = [], set()
+        def addid(h):
+            a, t = h.group(1), h.group(2)
+            mid = _re.search(r'id="([^"]+)"', a)
+            i = mid.group(1) if mid else _slug(t)
+            while i in seen: i += '-2'
+            seen.add(i); items.append((i, _re.sub(r'<[^>]+>', '', t)))
+            return h.group(0) if mid else f'<h2 id="{i}"{a}>{t}</h2>'
+        inner = _re.sub(r'<h2([^>]*)>(.*?)</h2>', addid, inner, flags=_re.S)
+        inner = _re.sub(r'<ul>((?:(?!</ul>).)*?)</ul>', lambda u: (f'<ul class="long">{u.group(1)}</ul>' if u.group(1).count('<li') >= 8 else u.group(0)), inner, flags=_re.S)
+        nav = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t in items)
+        return (f'<section{attrs}><div class="wrap prl"><nav class="prl-nav" aria-label="On this page"><p class="prl-h">On this page</p><ol>{nav}</ol></nav>'
+                f'<div class="prose">{inner}</div></div></section>')
+    return _re.sub(r'<section([^>]*)><div class="wrap prose">(.*?)</div></section>', one, body, flags=_re.S)
+
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
+    cur=nav_cur(path) or cur
+    body=contents_rail(body)
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
@@ -206,7 +242,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=30">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=31">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -217,13 +253,13 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div></header>
 <main id="main">
 {body}
-{nextstep(path)}</main>
+</main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/routes/">The route library</a></li><li><a href="/answers/">Sourced answers</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/estimate/">Score your estimate</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read, with no consulting behind it.</p></div>
+<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/evidence/">The evidence</a></li><li><a href="/path/">Find your path</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The Field Guide</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
-<div><h4>More</h4>{betanote()}<ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
@@ -233,7 +269,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getEl
 if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
 send('missing',t.value);send('wish',w.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=6" defer></script>{tail}{dock(path)}
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=7" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
@@ -394,7 +430,7 @@ def series(intro=True):
     dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td><td>{e}</td></tr>' for d,a,b,c,e in SER_DIMS)
     head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Four books.<br><em>One journey.</em></h2></div>'
           '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, together they cover the whole scale-up of deep tech, from the first bench result to the second plant, and the fourth gives the whole road in short. All four are free to read here.</p></div>') if intro else ''
-    return f'''{head}<figure class="series" aria-label="The four-book series mapped onto the scale-up journey from lab to plant two">
+    return f'''{head if intro else ""}<figure class="series" aria-label="The four-book series mapped onto the scale-up journey from lab to plant two">
 <div class="sr-grid"><div class="sr-st sr-corner"><span>Stage</span></div>{cols}
 <div class="sr-gates" style="grid-column:2/7"><span class="sr-gl">Tesh’s Five Gates</span>{gates}</div>
 {rows}</div>
@@ -421,7 +457,6 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <p class="lede w">There are good books on starting a company from a lab, and good books on running large capital projects. This one lives in between: from the first integrated prototype to the first commercial plant, and the decision to build the second.</p></div>
 {parts()}</div></section>
 
-<section class="alt" id="series"><div class="wrap">{series()}</div></section>
 
 <section class="alt"><div class="wrap"><p class="kick">How every chapter works</p><h2 class="big">Built to be <em>used,</em><br>not just read.</h2>
 <div class="g3 mt40">
@@ -433,7 +468,6 @@ f'''<section class="hero"><div class="ast" aria-hidden="true">*</div><div class=
 <div class="card"><span class="n">06</span><h3>Gate checklist</h3><p class="mute">Boxes ticked with evidence, not promises. Rolled up into a master Toolkit at the back.</p></div>
 </div></div></section>
 
-<section><div class="wrap">{''.join([])}<p class="kick">Who it's for</p><h2 class="big">Four readers.<br><em>One table.</em></h2>{who()}</div></section>
 
 <section class="alt"><div class="wrap g2">
 <div><p class="kick">In the Toolkit</p><h2>Lift these straight into your next board paper.</h2>
@@ -495,12 +529,15 @@ f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
 <p class="lede w">Every tool from the book&rsquo;s Toolkit, ready to use on your own project. Download, print, copy into your next board paper. Each one links to the chapter that explains it.</p>
 </div></section>
-<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">In your browser</p><h2 class="mb0">Scale-up <em>calculators.</em></h2></div><div><p class="mute">Check a first-plant cost estimate against the RAND pioneer plant studies, run a learning curve, unit economics, scale ratios or reaction heat, or compare with the case library. The working is shown. Nothing leaves your browser.</p><div class="ctas"><a class="btn" href="/calc/">Open the calculators</a></div></div></div></section>
-<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">In your browser</p><h2 class="mb0">Score an <em>estimate.</em></h2></div><div><p class="mute">Thirteen checks from the US Government Accountability Office&rsquo;s cost estimating and schedule guides, with the contingency ranges the US Department of Energy&rsquo;s laboratory publishes for a process at each stage of proof. It says what is missing and what each gap costs you.</p><div class="ctas"><a class="btn" href="/estimate/">Score your estimate</a></div></div></div></section>
-<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">In your browser</p><h2 class="mb0">Red-team a <em>document.</em></h2></div><div><p class="mute">Paste or upload a deck, a plan or a techno-economic analysis and get the questions a sceptical engineer would ask, against the case library and the public record. The file is read in your browser and never stored.</p><div class="ctas"><a class="btn" href="/review/">Review a document</a></div></div></div></section>
-<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Reference</p><h2 class="mb0">Process <em>routes.</em></h2></div><div><p class="mute">For each process family: the routes in use, how mature each one is, where it runs commercially, how it fails, the first tests to run and the patents to check, with the public sources behind it. Alongside it, the scope of work says what your seat owes the project at each gate.</p><div class="ctas"><a class="btn" href="/routes/">The route library</a><a class="btn ghost" href="/scope/">Scope of work</a></div></div></div></section>
-<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">Sourced</p><h2 class="mb0">Straight <em>answers.</em></h2></div><div><p class="mute">The questions people actually ask about scaling deep tech, each answered in a paragraph with the study, audit or investigation it comes from: cost overruns on first plants, how much contingency to carry, how long a ramp takes, what public money does and does not get built, and what breaks at scale.</p><div class="ctas"><a class="btn" href="/answers/">Read the answers</a></div></div></div></section>
-<section class="alt"><div class="wrap"><div class="g2 tools">{''.join(toolcard(*t) for t in TOOLS)}</div></div></section>
+<section class="tight"><div class="wrap"><p class="kick">Run in your browser</p><h2 class="mb0">Three checks, <em>nothing sent anywhere.</em></h2>
+<div class="tgo mt40">
+<a class="tgo-c" href="/calc/"><span class="rc-n">Calculators</span><b>Put a number on it</b><span class="rc-t">Check a first-plant estimate against the RAND pioneer plant studies, or run a learning curve, unit economics, scale ratios or reaction heat. The working is shown.</span><span class="door-go">Open the calculators &rarr;</span></a>
+<a class="tgo-c" href="/estimate/"><span class="rc-n">Cost and schedule</span><b>Score an estimate</b><span class="rc-t">Thirteen checks from the US GAO cost and schedule guides, with the contingency ranges the US DOE&rsquo;s laboratory publishes for each stage of proof.</span><span class="door-go">Score your estimate &rarr;</span></a>
+<a class="tgo-c" href="/review/"><span class="rc-n">Decks, plans, TEAs</span><b>Red-team a document</b><span class="rc-t">Get the questions a sceptical engineer would ask, against the case library and the public record. Read in your browser, never stored.</span><span class="door-go">Review a document &rarr;</span></a>
+</div>
+<p class="small mute ev-foot">Also here: <a href="/five-gates/">Tesh&rsquo;s Five Gates</a> &middot; <a href="/scorecard/">the scorecard</a> &middot; <a href="/field-guide/">the free Field Guide</a>. The libraries of cases, routes and answers are under <a href="/evidence/">Evidence</a>.</p></div></section>
+<section class="alt tight"><div class="wrap"><p class="kick">Download</p><h2>The book&rsquo;s <em>toolkit.</em></h2>
+<div class="g2 tools">{''.join(toolcard(*t) for t in TOOLS)}</div></div></section>
 """,cur='/tools/')
 
 # ================= FIVE GATES =================
@@ -598,13 +635,14 @@ def special(key,label,title,blurb):
 sy=[special('launch','00','Launch week','Who the Field Guide is for, and the seven places scale-up fails')]
 n=1
 for r,name,cs in PARTS:
-    sy.append(f'<div class="fg-part"><span class="pn">Part {r}</span><h2 class="big mb0">{name}</h2></div>')
+    sy.append(f'<div class="fg-part"><span class="pn">Part {r}</span><h2 class="big mb0">{name}</h2></div><div class="fg-grid">')
     for c in cs:
         ws=sorted(chweeks.get(n,[]))
         rng=f'Weeks {ws[0]}&ndash;{ws[-1]} &middot; {fmt(START+datetime.timedelta(days=7*(ws[0]-1)))} to {fmt(START+datetime.timedelta(days=7*(ws[-1]-1)+4))}'
         sy.append(f'<div class="fg-ch" id="ch{n}"><div class="fg-h"><span class="fg-n">{n:02d}</span><div><h3>{c}</h3><p class="mute small mb0">{rng} &middot; <a href="/read/{n:02d}-{READSLUG(c)}/">Read the chapter</a></p></div></div>{chblock(ws)}</div>')
         if n==12: sy.append(special('half','&frac12;','Half-time','The questions readers asked most, and the Five Gates on one page'))
         n+=1
+    sy.append('</div>')
 toc=''.join(f'<li><a href="#ch{i+1}"><span>{i+1:02d}</span>{c}</a></li>' for i,c in enumerate(CHS))
 nl=(f'<a class="btn ghost" href="{CFG["newsletter_url"]}" rel="noopener">Get {CFG["newsletter_name"]}, monthly</a>' if CFG['newsletter_url'] else '')
 page('/field-guide/','The Field Guide: scaling deep tech, free, one chapter a fortnight',

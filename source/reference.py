@@ -3,7 +3,7 @@
 import os, json, glob, collections, html, itertools, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=9">'
+CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=12">'
 OUT = collections.OrderedDict([('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'),
                                ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')])
 FAILS = {'scale-physics': 'Scale-up physics', 'feedstock': 'Feedstock and supply chain', 'unit-economics': 'Unit economics and cost curve',
@@ -287,30 +287,11 @@ def build(g, L):
 <div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
-{f'''<section class="tight crev"><div class="wrap"><div class="g2" style="align-items:start">
-<div><p class="kick">Or bring your own document</p><h2 class="big mb0">Have it <em>pulled apart.</em></h2></div>
-<div><p class="lede w">Paste or upload a deck, a plan or a techno-economic analysis and get the questions a sceptical engineer would ask: what the numbers assume, what the cases say happened to projects that assumed the same, and what is missing before the next gate. The file is read in your browser and never stored.</p>
-<div class="ctas"><a class="btn" href="/review/">Review a document</a><a class="btn ghost" href="/estimate/">Score an estimate</a></div></div></div></section>''' if g.ASK else ''}
-{f'''<section class="dark tight"><div class="wrap">
-<div class="g2"><div><p class="kick">What sits behind the answers</p><h2 class="big mb0">{S["n"]} scale-ups,<br><em>coded the same way.</em></h2></div>
-<p class="lede w">Every case comes from public sources only, coded by stage, gate, outcome and what went wrong. Nothing is guessed, and each answer shows which cases and reports it used. <a href="/cases/method/">How the coding works</a>.</p></div>
-<div class="nums-g cnums">
-<div class="nm"><b>{S["n"]}</b><span>public cases, in {S["sect"]} sectors, from {S["src"]} cited sources</span><a href="/cases/">Browse them</a></div>
-<div class="nm"><b>{S["np_reached"]} of {S["np_n"]}</b><span>plants with public data reached their design rate. {S["np_never"]} never did.</span><a href="/cases/?gate=D">The plant gate</a></div>
-<div class="nm"><b>About 2&times;</b><span>Pioneer plants finally cost about twice their earliest estimate (RAND, 44 plants).</span><a href="/calc/">Put a number on yours</a></div>
-<div class="nm"><b>5</b><span>gates every scale-up passes, whatever the technology. The library is coded against them.</span><a href="/five-gates/">Tesh&rsquo;s Five Gates</a></div>
-</div>
-{dots(CS, 'Where the public record catches them: every case, by the gate where it was decided')}
-</div></section>''' if HAS else ''}
-<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">Or read it yourself</p><h2 class="big mb0">Six seats.<br><em>Six ways in.</em></h2></div>
+<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">Or start from your seat</p><h2 class="big mb0">Six seats.<br><em>Six ways in.</em></h2></div>
 <p class="lede w">If you would rather read than ask, each seat has a page of its own: the questions people in it ask, the chapters that answer them, and the cases closest to their work.</p></div>
 <ul class="h5s cseats">{seats}</ul>
-<div class="ctas"><a class="btn ghost" href="/library/">The four books</a><a class="btn ghost" href="/tools/">The tools</a><a class="btn ghost" href="/field-guide/">The Field Guide</a></div></div></section>
-<section class="alt"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
-<p class="mute">No consulting. The reference is free, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
-<p><a href="/about/">More about me</a></p></div>
-<div>{g.optin()}</div></div></section>'''
+<p class="small mute ev-foot">Free, with no consulting behind it: the problems here are common and expensive, and more people should see them coming. <a href="/evidence/">The evidence</a> &middot; <a href="/library/">the four books</a> &middot; <a href="/tools/">the tools</a>.</p></div></section>
+'''
     page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
          home, tail=PICK_JS, bodycls='lib',
@@ -388,9 +369,7 @@ def build(g, L):
 <section class="alt tight" id="read"><div class="wrap g2" style="align-items:start"><div><p class="kick">What to read</p><h2 class="big">Start with<br><em>these chapters.</em></h2>
 <p class="mute">Then pick your project&rsquo;s stage for a full reading path, with the gate to check.</p><div class="chips rl-paths">{paths}</div></div>
 <ol class="rl-read">{reads}</ol></div></section>
-<section class="tight" id="tools"><div class="wrap g2" style="align-items:start"><div><p class="kick">Tools</p><h2 class="big mb0">Free, and<br><em>ready to use.</em></h2></div><ul class="rl-tools">{tl}</ul></div></section>
-{EX.get(k, '')}
-<section class="alt tight"><div class="wrap"><p class="kick">Somebody else at the table?</p><h2 class="mb0">The same reference, from the other seats</h2>{tiles(k)}</div></section>'''
+{EX.get(k, '')}'''
         ld = None
         page(f'/for/{k}/', f'Scaling deep tech: a guide for {r["name"].lower()}',
              html.unescape(f'For {r["name"].lower()}: the questions that decide a deep tech scale-up, cited benchmarks, public cases and the chapters to read first. From the open reference by Teshiele Devprasad.'),

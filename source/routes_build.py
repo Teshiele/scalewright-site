@@ -108,22 +108,22 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
         gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
                  body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/routes.js?v={V}" defer></script>')
-    # index
-    rows = ''
+    # index: the families that are written up, as cards; the queue, as a short list by group underneath
+    live = ''.join(f'<a class="rcard" href="/routes/{f["id"]}/"><span class="rc-n">{len(F[f["id"]]["routes"])} routes &middot; {esc(groups.get(f["group"], ""))}</span>'
+                   f'<b>{esc(f["title"])}</b><span class="rc-t">{esc(f["challenge"])}</span></a>'
+                   for f in fam['families'] if f['id'] in F)
+    queue = ''
     for g, gt in groups.items():
-        items = [f for f in fam['families'] if f['group'] == g]
-        if not items: continue
-        rows += f'<h2>{esc(gt)}</h2><ul class="rfam">' + ''.join(
-            (f'<li><a href="/routes/{f["id"]}/"><b>{esc(f["title"])}</b></a> <span class="rlive">{len(F[f["id"]]["routes"])} routes</span><br>{esc(f["challenge"])}</li>' if f['id'] in F
-             else f'<li><b>{esc(f["title"])}</b> <span class="rq">Being researched</span><br>{esc(f["challenge"])}</li>') for f in items) + '</ul>'
+        q = [f for f in fam['families'] if f['group'] == g and f['id'] not in F]
+        if q: queue += f'<div class="rq-g"><h3>{esc(gt)}</h3><ul>' + ''.join(f'<li title="{esc(f["challenge"])}">{esc(f["title"])}</li>' for f in q) + '</ul></div>'
+    rows = (f'<div class="rcards">{live}</div>'
+            f'<div class="rqueue"><h2>Being researched</h2><p class="mute small">Each family is added only once its sources are checked.</p><div class="rq-cols">{queue}</div></div>')
     n = sum(len(d['routes']) for d in F.values())
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Route library &middot; For engineers and scientists</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>
 <p class="lede w">For each process family: the routes in use, how mature they are, how they fail, the first tests to run, the patents to check and the public sources behind it all. {len(F)} families and {n} routes so far, with {len(fam["families"]) - len(F)} more being researched.</p></div></section>
-<section class="tight"><div class="wrap prose">{rows}
-<p>Also for engineers: <a href="/scope/engineer/">what an engineer should deliver at each gate</a>.</p>
-<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked.</p></div></section>'''
+<section class="tight"><div class="wrap">{rows}</div></section>'''
     # machine-readable feed, so the library can be read, quoted and cited without scraping the pages
     feed = {'name': 'First Tonne process route library', 'url': SITE + '/routes/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': 'Process routes by family, with maturity, where each runs commercially, the RAND pioneer start-up screen, failure modes, control, safety, patents, first tests and the public source behind every claim.',
