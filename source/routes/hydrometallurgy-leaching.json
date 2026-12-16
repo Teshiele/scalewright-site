@@ -1,0 +1,449 @@
+{
+ "family": "hydrometallurgy-leaching",
+ "title": "Leaching and hydrometallurgy (ores, concentrates, black mass)",
+ "challenge": "Dissolve the value metals selectively, handle residues and water, and close the reagent loop.",
+ "industries": [
+  "gold",
+  "copper",
+  "zinc",
+  "nickel and cobalt",
+  "battery metals"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Leaching is tested in bottles and short columns on a few samples. The plant leaches a whole orebody, with its clays, carbonates and changing mineralogy, for decades, and has to store every tonne of residue. The mature routes (heap leaching, zinc RLE, pressure oxidation) mostly fail on ore variability, water and residues. HPAL, the route for laterite nickel, has the worst public ramp-up record in the family. Battery black mass leaching is covered in the battery recycling family.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "heap-leach-cyanide",
+   "name": "Heap leaching of gold ore with cyanide",
+   "summary": "Crushed or run-of-mine low-grade ore is stacked on a lined pad and irrigated with dilute cyanide; gold is recovered from the pregnant solution, typically on carbon. Cheap per tonne, slow and with modest recovery.",
+   "unit_ops": [
+    "crushing or run-of-mine",
+    "agglomeration (optional)",
+    "lined pad stacking",
+    "irrigation",
+    "pregnant and barren solution ponds",
+    "carbon adsorption or zinc precipitation",
+    "rinsing and cyanide detoxification at closure"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "EPA describes heap and valley-fill leaching as the usual route for gold ores below about 0.04 oz/t, with tank cyanidation used above that (EPA, 1994).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "Standard practice; the risk is the ore's behaviour on the pad (permeability, clay, recovery), not new process steps."
+   },
+   "strengths": [
+    "Treats low-grade ore without grinding",
+    "Liners and double-lined ponds are standard: EPA knew of no gold heap leach operating without a liner (EPA, 1994)",
+    "Simple, modular expansion by adding pad area"
+   ],
+   "watch_outs": [
+    "Recovery is typically 60 to 80 per cent (EPA, 1994)",
+    "A leach cycle runs weeks to months, about 3 months on average, so cash comes slowly (EPA, 1994)",
+    "Spent heaps keep residual cyanide and need rinsing and detoxification (EPA, 1994)"
+   ],
+   "failure_modes": [
+    "Recovery on the pad well below column tests because fines, clay or poor agglomeration block percolation",
+    "Solution leaks or pond overflow in storms",
+    "Closure costs for rinsing spent heaps that were under-provisioned"
+   ],
+   "control": "Solution application rate and chemistry, pregnant solution grade, pad moisture and percolation, leak detection under liners, and a water balance that covers the design storm.",
+   "safety": "Cyanide handling and hydrogen cyanide gas if pH falls; wildlife exposure at ponds (EPA notes netting, fencing or sealed tanks); geotechnical stability of the heap.",
+   "patents": {
+    "note": "Heap leaching of gold is old practice. No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run large column tests at the planned crush size and height, not bottle rolls only",
+    "Test agglomeration and permeability under load",
+    "Build the site water balance with extreme rainfall before sizing ponds"
+   ],
+   "sources": [
+    "epa-gold-trd-1994"
+   ]
+  },
+  {
+   "id": "copper-heap-bioleach",
+   "name": "Heap bioleaching of copper sulfide ore to SX-EW",
+   "summary": "Low-grade secondary copper sulfide ore is stacked, acidified and aerated so that iron- and sulfur-oxidising microbes speed dissolution; the copper goes to solvent extraction and electrowinning.",
+   "unit_ops": [
+    "crushing and acid agglomeration",
+    "stacking on lined pads",
+    "aeration and irrigation",
+    "pregnant leach solution collection",
+    "solvent extraction and electrowinning"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Roberto and Schippers estimate about 16 per cent of Chilean copper in 2010 came from bioleaching, but output has fallen sharply as mines switched to concentrate; Carmen de Andacollo dropped from about 58,000 t a year to about 1,000 t (Roberto and Schippers, 2022). SX-EW overall made 20 per cent of world mine copper in 2022 (USGS).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Established, but each ore's mineralogy decides kinetics; primary sulfides such as chalcopyrite leach poorly."
+   },
+   "strengths": [
+    "Uses existing SX-EW capacity and avoids smelting",
+    "Treats ore too low-grade for flotation"
+   ],
+   "watch_outs": [
+    "Slow and works only on suitable mineralogy, so flotation has increasingly replaced it (Roberto and Schippers, 2022)",
+    "Chloride leaching with seawater is displacing sulfate bioleaching in Chile, partly because chloride is toxic to many acidophiles (Roberto and Schippers, 2022)"
+   ],
+   "failure_modes": [
+    "Ore types that leach far slower than the test columns",
+    "Heap temperature and aeration that do not sustain the microbes",
+    "Copper output falling as the oxide and secondary ore runs out"
+   ],
+   "control": "Heap temperature and aeration, solution pH and ferric/ferrous ratio, copper grade in pregnant solution, and percolation.",
+   "safety": "Sulfuric acid handling; flammable solvent in the SX plant downstream; heap stability.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Columns on each ore type at the planned height and crush size, run for months",
+    "Mineralogy by ore type to separate secondary from primary sulfides",
+    "Check what chloride in the available water does to the microbes"
+   ],
+   "sources": [
+    "roberto-schippers-2022",
+    "usgs-copper-2022"
+   ]
+  },
+  {
+   "id": "zinc-rle",
+   "name": "Zinc roast, leach and electrowin (RLE) with iron precipitation",
+   "summary": "Zinc sulfide concentrate is roasted, leached in a neutral stage and a hot acid stage to dissolve zinc ferrite, iron is removed as jarosite, goethite or hematite, and the purified solution is electrowon.",
+   "unit_ops": [
+    "fluid bed roasting and acid plant",
+    "neutral leach",
+    "hot acid leach",
+    "iron precipitation (jarosite, goethite or hematite)",
+    "solution purification",
+    "electrowinning",
+    "residue disposal"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "A TU Delft literature overview reports that RLE makes more than 90 per cent of the world's zinc (Shi, 2020).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 3,
+    "note": "Mature route; the open problem is the iron residue, not the leach."
+   },
+   "strengths": [
+    "The dominant, well-understood route (Shi, 2020)",
+    "Hot acid leach at about 85 to 95 C recovers zinc tied up as ferrite (Shi, 2020)"
+   ],
+   "watch_outs": [
+    "Jarosite is cheap but makes large volumes of iron residue; goethite makes moderate volumes of toxic residue; hematite gives a usable product but needs high temperature and pressure (Shi, 2020)",
+    "Each iron route loses at least 1 per cent of zinc to residue (Shi, 2020)",
+    "Residues go to ponds and tailings dams, which tightening rules make harder (Shi, 2020)"
+   ],
+   "failure_modes": [
+    "Residue storage running out or losing its permit",
+    "Impurities in a new concentrate that the purification circuit was not designed for",
+    "Iron precipitation off target, raising zinc losses to residue"
+   ],
+   "control": "Acid and iron balance across the leach stages, iron precipitate quality, impurity levels before electrowinning, and zinc in residue.",
+   "safety": "Sulfur dioxide and sulfuric acid from roasting, arsine and stibine risk in purification, hydrogen in electrowinning cells, and toxic residue storage.",
+   "patents": {
+    "note": "The core route is decades old. No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Characterise the concentrate's impurities against the purification design",
+    "Agree the residue route (and its permit) before choosing jarosite, goethite or hematite",
+    "Measure zinc in residue in a continuous pilot"
+   ],
+   "sources": [
+    "shi-zinc-eu-2020"
+   ]
+  },
+  {
+   "id": "pox-refractory-gold",
+   "name": "Pressure oxidation (POX) of refractory gold concentrate",
+   "summary": "Sulfide concentrate that locks up gold is oxidised in oxygen-fed autoclaves, flashed, washed and neutralised, and the gold is then recovered by conventional cyanidation.",
+   "unit_ops": [
+    "concentrate pretreatment",
+    "multi-compartment autoclaves with oxygen",
+    "flash and heat recovery",
+    "counter-current washing",
+    "lime neutralisation",
+    "cyanidation (CIL)",
+    "residue disposal"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Porgera, Papua New Guinea: three autoclaves commissioned in August 1991 and a fourth in 1993, for a nominal 1,500 t/d of concentrate, according to the vendor's own case study (Sherritt Technologies, vendor claim).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Proven, but autoclaves are capital-heavy, and each concentrate's sulfur and carbonate content changes the heat and acid balance."
+   },
+   "strengths": [
+    "Oxidises sulfides that otherwise keep gold from cyanide",
+    "Mature equipment and design methods, with miniplant testing before design (vendor case study)"
+   ],
+   "watch_outs": [
+    "High capital and oxygen plant cost",
+    "Washing and neutralisation are needed to remove acid and cyanicides before leaching (Sherritt, vendor case study)"
+   ],
+   "failure_modes": [
+    "Autoclave scaling and agitator or lining wear that cut availability",
+    "Concentrate with different sulfur or carbonate than tested, upsetting the heat balance",
+    "Oxygen plant outages stopping the whole circuit"
+   ],
+   "control": "Autoclave temperature, oxygen overpressure, sulfide oxidation in discharge, free acid, and wash efficiency before cyanidation.",
+   "safety": "High-pressure, high-temperature slurry vessels and oxygen service; flash vessel hazards; acid and cyanide handling downstream.",
+   "patents": {
+    "note": "Early process patents have expired. Google Patents lists this status; it is Google's assumption, not a legal conclusion.",
+    "examples": [
+     {
+      "number": "US4552589A",
+      "url": "https://patents.google.com/patent/US4552589A",
+      "title": "Process for the recovery of gold from refractory ores by pressure oxidation",
+      "assignee": "Getty Oil (later American Barrick)",
+      "year": 1985,
+      "note": "Priority 1984; Google lists it as expired."
+     }
+    ]
+   },
+   "first_tests": [
+    "Continuous miniplant autoclave runs on representative concentrate blends",
+    "Map sulfur and carbonate variability across the orebody and its effect on heat balance",
+    "Size the oxygen plant with redundancy in mind"
+   ],
+   "sources": [
+    "sherritt-porgera",
+    "gp-us4552589"
+   ]
+  },
+  {
+   "id": "tank-biooxidation-gold",
+   "name": "Stirred-tank biooxidation (BIOX-type) of refractory gold concentrate",
+   "summary": "Microbes oxidise sulfide concentrate in aerated stirred tanks at atmospheric pressure over several days, releasing gold for cyanidation. Lower pressure than POX, but slower and sensitive to the microbes' health.",
+   "unit_ops": [
+    "concentrate preparation",
+    "aerated bioreactor tanks with cooling",
+    "counter-current decantation washing",
+    "neutralisation",
+    "cyanidation",
+    "thiocyanate and cyanide treatment"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "BIOX has produced over 30 million oz of gold in about 30 years and about 1.1 million oz in 2020; Olimpiada in Russia has used a similar process since 2001 (Roberto and Schippers, 2022).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Proven at a limited number of sites; the living culture adds a variable that mechanical routes do not have."
+   },
+   "strengths": [
+    "Atmospheric pressure, so no autoclaves",
+    "A long production record (Roberto and Schippers, 2022)"
+   ],
+   "watch_outs": [
+    "Thiocyanate is toxic to the microbes at about 1 ppm and levels above 5,000 ppm have been seen in BIOX circuits, so water treatment matters (Roberto and Schippers, 2022)",
+    "High cyanide consumption downstream; a newer sequential process reportedly cut it by nearly 50 per cent in test work (Roberto and Schippers, 2022)"
+   ],
+   "failure_modes": [
+    "Culture upset from recycled water carrying thiocyanate or cyanide",
+    "Cooling capacity too small for the heat released by oxidation in a hot climate",
+    "Concentrate changes that slow oxidation below design"
+   ],
+   "control": "Tank temperature and dissolved oxygen, sulfide oxidation per stage, pH, and thiocyanate in recycled water.",
+   "safety": "Acid and cyanide handling, arsenic in residues from arsenopyrite concentrates, and large aeration and cooling duties.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Continuous pilot with the real water recycle, not fresh water",
+    "Measure heat release to size cooling for the hottest month",
+    "Test cyanide consumption on the oxidised residue"
+   ],
+   "sources": [
+    "roberto-schippers-2022"
+   ]
+  },
+  {
+   "id": "hpal-nickel-laterite",
+   "name": "High-pressure acid leaching (HPAL) of nickel laterite",
+   "summary": "Laterite ore slurry is leached with sulfuric acid in titanium-lined autoclaves at high temperature and pressure; nickel and cobalt are recovered as mixed hydroxide or sulfide precipitate. Known for hard ramp-ups.",
+   "unit_ops": [
+    "ore preparation and slurrying",
+    "preheating",
+    "autoclaves with acid injection",
+    "flash and let-down",
+    "counter-current decantation",
+    "neutralisation",
+    "mixed hydroxide or sulfide precipitation",
+    "tailings"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Goro (New Caledonia), Ravensthorpe (Western Australia), Ambatovy (Madagascar) and a newer group in Indonesia, including a 37,000 t a year MHP plant on Obi Island (S&P Global, 2021).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 3,
+    "note": "Every orebody's mineralogy changes acid use and scaling; the public record of ramp-ups is poor."
+   },
+   "strengths": [
+    "Treats laterite ore, the large nickel resource, to battery-grade intermediates",
+    "Newer Indonesian plants have been built quickly (S&P Global, 2021)"
+   ],
+   "watch_outs": [
+    "Goro's capex rose from US$1.5 billion to US$4.5 billion, ramp-up took two years longer than expected and nameplate was barely reached (S&P Global, 2021)",
+    "Ravensthorpe was designed for 50,000 t a year of nickel (BHP, 2008); after its 2020 restart, temperature-control problems cut guidance to 13,000 to 15,000 t (S&P Global, 2021)",
+    "Most existing HPAL plants are coal-fed and emit up to three times more greenhouse gas than nickel from high-grade sulfide (S&P Global, 2021)",
+    "Tailings disposal method issues delayed Indonesian projects (S&P Global, 2021)"
+   ],
+   "failure_modes": [
+    "Autoclave scaling that forces shutdowns for descaling (the subject of a 1995 Goro patent on keeping leaching running while one autoclave is cleaned)",
+    "Ramp-ups years late with nameplate never reached",
+    "Tailings and emissions blocking permits or sales"
+   ],
+   "control": "Autoclave temperature and acid addition, free acid at discharge, scale build-up, slurry density, and nickel extraction per autoclave.",
+   "safety": "Very high pressure and temperature acid slurry, steam flash, titanium fires, large sulfuric acid and sulfur handling, and tailings dam stability.",
+   "patents": {
+    "note": "Basic HPAL is decades old; patents cover autoclave arrangements and scale management. Google Patents lists this status; it is Google's assumption, not a legal conclusion.",
+    "examples": [
+     {
+      "number": "US5575981A",
+      "url": "https://patents.google.com/patent/US5575981",
+      "title": "Method for acidic leaching of lateritic ores",
+      "assignee": "Goro Nickel",
+      "year": 1996,
+      "note": "Bypass so one autoclave can be descaled while leaching continues; priority 1995; Google lists it as expired."
+     }
+    ]
+   },
+   "first_tests": [
+    "Continuous pilot autoclave on blends across the orebody, run long enough to measure scaling",
+    "Measure acid consumption by ore type; it drives operating cost",
+    "Agree the tailings method and the power source with regulators and buyers before the final investment decision"
+   ],
+   "sources": [
+    "spglobal-hpal-2021",
+    "bhp-ravensthorpe-2008",
+    "gp-us5575981"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Low-grade oxide gold ore",
+   "prefer": "heap-leach-cyanide",
+   "why": "Cheapest per tonne; accept 60 to 80 per cent recovery and test percolation at scale."
+  },
+  {
+   "if": "Low-grade secondary copper sulfide with SX-EW nearby",
+   "prefer": "copper-heap-bioleach",
+   "why": "Uses existing SX-EW, but check mineralogy; primary sulfides leach poorly."
+  },
+  {
+   "if": "Zinc sulfide concentrate",
+   "prefer": "zinc-rle",
+   "why": "The dominant route. Choose the iron residue route with its permit in hand."
+  },
+  {
+   "if": "Refractory gold concentrate, capital available and scale large",
+   "prefer": "pox-refractory-gold",
+   "why": "Robust, fast oxidation; size oxygen and plan for scaling and wear."
+  },
+  {
+   "if": "Refractory gold concentrate where autoclaves are hard to justify",
+   "prefer": "tank-biooxidation-gold",
+   "why": "Atmospheric pressure; design the water circuit for thiocyanate and the cooling for the hottest month."
+  },
+  {
+   "if": "Nickel and cobalt from laterite",
+   "prefer": "hpal-nickel-laterite",
+   "why": "The main route to battery-grade nickel from laterite, with a hard ramp-up record. Budget time and money for it."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Published ramp-up curves for HPAL plants against design",
+   "why_thin": "Public reporting gives anecdotes of delays and overruns, not month-by-month data.",
+   "source": "spglobal-hpal-2021"
+  },
+  {
+   "idea": "Bioleaching that works on primary copper sulfides at heap scale",
+   "why_thin": "Output from bioleaching has fallen and the review points to chloride leaching replacing it.",
+   "source": "roberto-schippers-2022"
+  },
+  {
+   "idea": "Zinc iron residues that become saleable products at scale",
+   "why_thin": "Hematite is the usable option but the most costly; most residue is still stored.",
+   "source": "shi-zinc-eu-2020"
+  }
+ ],
+ "source_list": {
+  "epa-gold-trd-1994": {
+   "title": "Technical Resource Document: Extraction and Beneficiation of Ores and Minerals, Volume 2: Gold (EPA 530-R-94-013)",
+   "publisher": "US Environmental Protection Agency, Office of Solid Waste",
+   "year": 1994,
+   "url": "https://archive.epa.gov/epawaste/nonhaz/industrial/special/web/pdf/goldch1.pdf"
+  },
+  "roberto-schippers-2022": {
+   "title": "Progress in bioleaching: part B, applications of microbial processes by the minerals industries",
+   "publisher": "F. F. Roberto and A. Schippers, Applied Microbiology and Biotechnology 106, 5913-5928",
+   "year": 2022,
+   "url": "https://link.springer.com/article/10.1007/s00253-022-12085-9"
+  },
+  "usgs-copper-2022": {
+   "title": "Copper (2022 Minerals Yearbook, advance release)",
+   "publisher": "US Geological Survey (D. M. Flanagan)",
+   "year": 2026,
+   "url": "https://pubs.usgs.gov/myb/vol1/2022/myb1-2022-copper.pdf"
+  },
+  "shi-zinc-eu-2020": {
+   "title": "An Overview of the Zinc Smelting Industry in the European Union (student literature overview)",
+   "publisher": "H. Shi, Delft University of Technology",
+   "year": 2020,
+   "url": "https://repository.tudelft.nl/file/File_efddfc89-b9dd-4771-b8b7-8ae2693712fc"
+  },
+  "sherritt-porgera": {
+   "title": "Refractory Gold Pressure Oxidation Technology at Porgera, PNG (vendor case study)",
+   "publisher": "Sherritt Technologies",
+   "year": null,
+   "url": "https://s2.q4cdn.com/343762060/files/doc_downloads/case-studies/Sherritt-Technologies-Refractory-Gold-POX-at-Porgera.pdf"
+  },
+  "spglobal-hpal-2021": {
+   "title": "Rising EV-grade nickel demand fuels interest in risky HPAL process",
+   "publisher": "S&P Global (H. Ribeiro, J. Holman and L. Tang)",
+   "year": 2021,
+   "url": "https://www.spglobal.com/energy/en/news-research/blog/metals/030321-nickel-hpal-technology-ev-batteries-emissions-environment-mining"
+  },
+  "bhp-ravensthorpe-2008": {
+   "title": "BHP Billiton Form 6-K: Australian site tour, Ravensthorpe Nickel Operation",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "year": 2008,
+   "url": "https://www.sec.gov/Archives/edgar/data/0000811809/000119312508223071/d6k.htm"
+  },
+  "gp-us4552589": {
+   "title": "US4552589A Process for the recovery of gold from refractory ores by pressure oxidation",
+   "publisher": "Google Patents",
+   "year": 1985,
+   "url": "https://patents.google.com/patent/US4552589A"
+  },
+  "gp-us5575981": {
+   "title": "US5575981A Method for acidic leaching of lateritic ores (Goro Nickel)",
+   "publisher": "Google Patents",
+   "year": 1996,
+   "url": "https://patents.google.com/patent/US5575981"
+  }
+ }
+}
