@@ -19,7 +19,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '15'
+V = '16'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -205,7 +205,7 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             + '</form>')
 
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
-<p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
+<p class="kick">Scale-up assistant &middot; Free &middot; No sign-up<span class="beta">Beta</span></p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
 <p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Choose your seat and it starts you with the questions people in it usually ask, or just ask in your own words.</p>
 {ask_form()}</div></section>
@@ -254,7 +254,7 @@ kind_btns = ''.join(f'<button type="button" class="arole rkind" data-v="{k}" ari
                     for k, t in [('deck', 'Investor deck'), ('plan', 'Business or project plan'), ('tea', 'Techno-economic analysis'), ('grant', 'Grant or loan application'), ('design', 'Design basis or technical report'), ('other', 'Something else')])
 rrole_btns = ''.join(f'<button type="button" class="arole rrole" data-v="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in ROLE_LABEL.items())
 rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
-<p class="kick">Red-team review &middot; Free &middot; No sign-up</p>
+<p class="kick">Red-team review &middot; Free &middot; No sign-up<span class="beta">Beta</span></p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
 <p class="lede w">Give it a deck, a plan, a techno-economic analysis or a grant application. It reads it the way a sceptical diligence lead would: every claim tested against {len(data["cases"])} cases, four books and the full public reports, the numbers rerun with published calculators, and readiness scored against Tesh&rsquo;s Five Gates.</p>
 <p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>

@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK='15'
+V_DOCK='16'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -39,8 +39,25 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'route
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
     ASK = bool(_CC.get('matcher_api', '').strip()); TS_KEY = _CC.get('turnstile_sitekey', '').strip()
-except Exception: ASK = False; TS_KEY = ''
+    API_URL = _CC.get('matcher_api', '').strip()
+except Exception: ASK = False; TS_KEY = ''; API_URL = ''
 if ASK: NAV.insert(0,('/ask/','Ask'))
+def betanote():
+    """A small beta mark and a box for a sentence about the site, in every footer while the
+    assistant is in testing. It posts to the Worker's /note route; nothing is stored in the page."""
+    if not ASK: return ''
+    return ('<p class="small mute" style="margin:0 0 10px"><b>Beta</b> &middot; '
+            '<a href="#" class="ftnote-open">Tell us what would help</a></p>'
+            f'<form class="ftnote" hidden data-api="{API_URL}">'
+            '<label class="ftl" for="ftnote-t">What did you come for and not find?</label>'
+            '<textarea id="ftnote-t" rows="2" maxlength="1000" '
+            'placeholder="The thing you were looking for, or what looked wrong."></textarea>'
+            '<label class="ftl" for="ftnote-w">What would you want a tool like this to do for your scale-up?</label>'
+            '<textarea id="ftnote-w" rows="3" maxlength="1000" '
+            'placeholder="Anything. The thing that would actually save you a week."></textarea>'
+            '<button class="btn sm" type="submit">Send</button>'
+            '<p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></form>')
+
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
@@ -179,7 +196,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=23">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=24">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -196,11 +213,17 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
 <div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/routes/">The route library</a></li><li><a href="/answers/">Sourced answers</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/estimate/">Score your estimate</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
-<div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>More</h4>{betanote()}<ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}{dock(path)}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+var o=document.querySelector('.ftnote-open'),f=document.querySelector('.ftnote');if(o&&f){{o.addEventListener('click',function(e){{e.preventDefault();f.hidden=!f.hidden;if(!f.hidden)f.querySelector('textarea').focus()}});
+f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t'),w=document.getElementById('ftnote-w');
+if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
+var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
+send('missing',t.value);send('wish',w.value);
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
@@ -631,7 +654,7 @@ f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
 <h2>Case library and case matcher</h2>
 <p>The case library at /cases/ is static pages. The instant case match runs in your browser, and what you type is not sent anywhere.</p>
-{'<p>If you press &ldquo;Get the full readout&rdquo;, your description is sent to a small service run on Cloudflare, which passes it to an AI model from Anthropic to write the answer. A Cloudflare Turnstile check runs first to keep bots out. The service keeps the question, with no name or account attached to it, and we read those questions to see what the library fails to answer and what to research next. We do not sell them, pass them on or use them to profile anyone, and you can ask for a question to be removed by writing to us. To limit how often each visitor can use it, it keeps a count against a scrambled form of your IP address that changes every day and is deleted after the day ends. Anthropic processes the text under its own commercial terms and privacy policy. If you rate an answer, we record your Yes or No and any tags you tap against that answer, so we can see which kinds of answer work. We also record what each answer drew on: how many cases and reports it used, whether it had to search the web, and what it could not find. None of that is linked to you. Please don&rsquo;t include confidential details.</p><p>If you press &ldquo;Share link&rdquo; on a briefing, the service stores that briefing, and your question only if you tick the box, so that anyone with the link can read it. It shows no name. Your browser keeps a private key that lets you stop sharing; pressing &ldquo;Stop sharing&rdquo; deletes the stored copy, and every shared briefing is deleted after a year. We count how often a link is opened, with no data about who opened it.</p><p>If you use &ldquo;Review a document&rdquo;, the text of your document is read in your own browser and only that text, which you can check and edit first, is sent to the service and on to Anthropic to write the review. It is not stored by us. Charts and pictures are not sent.</p><p>Project files are optional. If you start one, we keep your email address so we can send you a sign-in link (there is no password), and we keep what you save in it: the project&rsquo;s name and facts, your gate tracker and the briefings and reviews you choose to save. Sign-in emails and the monthly check-in are sent through Resend, an email service. The check-in goes out at most once a month; you can stop it with one click from any check-in or on your project page. You can delete any project, or your whole account and everything in it, at any time from your project page; deletion is immediate.</p>' if _MATCHER else ''}
+{'<p>If you press &ldquo;Get the full readout&rdquo;, your description is sent to a small service run on Cloudflare, which passes it to an AI model from Anthropic to write the answer. A Cloudflare Turnstile check runs first to keep bots out. The service keeps the question, with no name or account attached to it, and we read those questions to see what the library fails to answer and what to research next. We do not sell them, pass them on or use them to profile anyone, and you can ask for a question to be removed by writing to us. To limit how often each visitor can use it, it keeps a count against a scrambled form of your IP address that changes every day and is deleted after the day ends. Anthropic processes the text under its own commercial terms and privacy policy. If you rate an answer, we record your Yes or No and any tags you tap against that answer, so we can see which kinds of answer work. If you write something in the &ldquo;what was missing&rdquo; box, or in the beta box in the footer, we keep what you wrote, with the page it was written on, and read it. Neither box asks for your name or address, so please don&rsquo;t put one in. We also record what each answer drew on: how many cases and reports it used, whether it had to search the web, and what it could not find. None of that is linked to you. Please don&rsquo;t include confidential details.</p><p>If you press &ldquo;Share link&rdquo; on a briefing, the service stores that briefing, and your question only if you tick the box, so that anyone with the link can read it. It shows no name. Your browser keeps a private key that lets you stop sharing; pressing &ldquo;Stop sharing&rdquo; deletes the stored copy, and every shared briefing is deleted after a year. We count how often a link is opened, with no data about who opened it.</p><p>If you use &ldquo;Review a document&rdquo;, the text of your document is read in your own browser and only that text, which you can check and edit first, is sent to the service and on to Anthropic to write the review. It is not stored by us. Charts and pictures are not sent.</p><p>Project files are optional. If you start one, we keep your email address so we can send you a sign-in link (there is no password), and we keep what you save in it: the project&rsquo;s name and facts, your gate tracker and the briefings and reviews you choose to save. Sign-in emails and the monthly check-in are sent through Resend, an email service. The check-in goes out at most once a month; you can stop it with one click from any check-in or on your project page. You can delete any project, or your whole account and everything in it, at any time from your project page; deletion is immediate.</p>' if _MATCHER else ''}
 <h2>Embedded video</h2>
 <p>If a video is added to this site, it may be played through a third-party player (such as YouTube in privacy-enhanced mode, or Vimeo with tracking turned off). That provider may set cookies once you press play, under its own privacy policy.</p>
 <h2>Purchases and other sites</h2>

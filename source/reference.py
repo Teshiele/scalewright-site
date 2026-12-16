@@ -255,7 +255,7 @@ def build(g, L):
 </div>
 <div class="wrap cwrap">
 {(f"""<div class="ccard ccon">
-<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span>
+<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span><span class="beta">Beta</span>
 <span class="cc-live">Reads the library, then answers with its sources</span></div>
 <div class="cc-body">
 <aside class="cc-rail" aria-label="What the assistant reads">

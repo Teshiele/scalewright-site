@@ -52,3 +52,18 @@ export async function rate(env, rid, vote, tags) {
       .bind(vote === 'up' || vote === 'down' ? vote : null, JSON.stringify((tags || []).slice(0, 8)), id).run();
   } catch (e) { console.log('rate failed:', e && e.message); }
 }
+
+// A sentence someone typed about an answer, or about the site from the footer. This is the most
+// useful thing the testing phase collects, so it is stored whole, up to 1,000 characters.
+export async function note(env, { kind, rid, vote, page, note: text }) {
+  try {
+    const t = String(text || '').trim().slice(0, 1000);
+    if (!env.APP || t.length < 2) return false;
+    await env.APP.prepare('INSERT INTO notes (ts, day, kind, rid, vote, page, note) VALUES (?,?,?,?,?,?,?)')
+      .bind(Date.now(), new Date().toISOString().slice(0, 10), String(kind || 'answer').slice(0, 20),
+        Number.isInteger(Number(rid)) && Number(rid) > 0 ? Number(rid) : null,
+        vote === 'up' || vote === 'down' ? vote : null, String(page || '').slice(0, 200), t).run();
+    console.log('note', JSON.stringify({ kind, chars: t.length, with_answer: !!rid }));
+    return true;
+  } catch (e) { console.log('note failed:', e && e.message); return false; }
+}

@@ -186,7 +186,21 @@ export default {
       const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
       await lim.fetch('https://limiter/fb', { method: 'POST', body: JSON.stringify({ day, who, fb }) });
       if (body.rid) void wu(ctx, SIGNAL.rate(env, body.rid, fb.vote, fb.tags));
+      if (body.note) void wu(ctx, SIGNAL.note(env, { kind: 'answer', rid: body.rid, vote: fb.vote, page: body.page, note: body.note }));
       return reply({ ok: true }, 200, origin);
+    }
+    // The beta feedback box in the footer: a sentence about the site, with no answer behind it.
+    if (path === '/note') {
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      const ok = await (await lim.fetch('https://limiter/nt', { method: 'POST', body: JSON.stringify({ day, who }) })).json();
+      if (!ok.ok) return fail('Thank you, that is enough notes from here today.', 429, origin);
+      // kind says which box it came from: 'missing' (what they could not find) or 'wish'
+      // (what they would want this to do). Anything else is recorded as a plain site note.
+      const kind = ['missing', 'wish'].includes(body.kind) ? body.kind : 'site';
+      const saved = await SIGNAL.note(env, { kind, rid: null, vote: null, page: body.page, note: body.note });
+      return saved ? reply({ ok: true }, 200, origin) : fail('That note could not be saved.', 400, origin);
     }
     if (path === '/share' || path === '/unshare') {
       if (path === '/unshare') return (await SHARE.remove(env, body)) ? reply({ ok: true }, 200, origin) : fail('That link was not found.', 404, origin);
@@ -378,6 +392,13 @@ export class Limiter {
       f.days[q.day] = d;
       const keep = Object.keys(f.days).sort().slice(-120); f.days = Object.fromEntries(keep.map((k) => [k, f.days[k]]));
       await this.state.storage.put('fb', f);
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/nt') {
+      const k = 'nt:' + q.day, m = (await this.state.storage.get(k)) || {};
+      if ((m[q.who] || 0) >= 10) return Response.json({ ok: false });
+      m[q.who] = (m[q.who] || 0) + 1;
+      await this.state.storage.put(k, m);
       return Response.json({ ok: true });
     }
     if (url.pathname === '/sh') {
