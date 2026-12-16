@@ -122,7 +122,7 @@ def build_pages(gen, OUT, SITE, V, head, api):
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Route library &middot; For engineers and scientists</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>
-<p class="lede w">For each process family: the routes in use, how mature they are, how they fail, the first tests to run, the patents to check and the public sources behind it all. {len(F)} families and {n} routes so far, with {len(fam["families"]) - len(F)} more being researched.</p></div></section>
+<p class="lede w">The routes in use for each process, how they fail and what to test first: {len(F)} families, {n} routes so far.</p></div></section>
 <section class="tight"><div class="wrap">{rows}</div></section>'''
     # machine-readable feed, so the library can be read, quoted and cited without scraping the pages
     feed = {'name': 'First Tonne process route library', 'url': SITE + '/routes/', 'license': 'https://creativecommons.org/licenses/by/4.0/',

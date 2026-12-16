@@ -122,7 +122,7 @@ def build_pages(gen, OUT, SITE, head, api, V='1'):
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Scope of work &middot; By seat and gate</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">What you <em>owe</em> the project</h1>
-<p class="lede w">For each seat, at each of the five gates: the deliverables, what counts as done, how long it takes, and what usually goes missing. Built from public audit and regulator guidance and from what was absent in the cases that failed.</p></div></section>
+<p class="lede w">What each seat owes the project at each of the five gates, and what usually goes missing.</p></div></section>
 <section class="tight"><div class="wrap prose"><ul class="rfam">{items}</ul>
 <p>Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
 <p class="rnote">More seats are being written. Each one is published only once its sources are checked.</p></div></section>'''

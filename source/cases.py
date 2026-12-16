@@ -319,7 +319,7 @@ ordered = sorted(CASES, key=lambda c: (list(SECTORS).index(c['sector']), c['titl
 body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">The deep tech case library &middot; Free &middot; Sourced</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Scale-up <em>cases.</em></h1>
-<p class="lede w">{len(CASES)} public stories of deep tech going from the lab to the plant, and what decided them. Each one is tied to the gate where it was won or lost, with the lessons, the questions to ask of your own project, and every source linked and dated.</p>
+<p class="lede w">{len(CASES)} public scale-ups, each tied to the gate where it was won or lost, every source dated.</p>
 <div class="stats lib-stats"><div><b>{len(CASES)}</b><span>cases</span></div><div><b>{nsec}</b><span>sectors</span></div><div><b>{NSRC}</b><span>sources</span></div><div><b>${MONEY_BN}bn</b><span>of plant cost and capital, where published</span></div></div>
 <div class="ctas"><a class="btn" href="/cases/match/">Match my project</a><a class="btn ghost" href="/cases/method/">How cases are coded</a></div>
 </div></section>
@@ -421,7 +421,7 @@ ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?rend
 body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Case matcher &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(48px,7.5vw,96px)">Who has been <em>here</em> before?</h1>
-<p class="lede w">Describe your technology and where it is now, in a sentence or two. The matcher finds the closest cases in the library, the gates most at risk and the chapters and tools to read first.</p>
+<p class="lede w">Describe your technology in a sentence or two and see the closest cases and the gates most at risk.</p>
 <form class="mform" id="mform" data-api="{esc(api)}" data-sitekey="{esc(site_key)}">
 <label for="mq" class="sr">Describe your project</label>
 <textarea id="mq" maxlength="1500" rows="5" placeholder="Example: We make a solid-state electrolyte. It works in coin cells and we are about to build a pilot line for 10 Ah pouch cells. A carmaker is interested but wants samples within a year."></textarea>
@@ -467,7 +467,7 @@ VERSION = max(c['checked'] for c in CASES)
 cite = f'Devprasad, T. ({VERSION[:4]}). Deep tech scale-up case library, version {VERSION}. {SITE}/cases/. Licensed CC BY 4.0.'
 body = f'''<section class="hero lib-hero"><div class="wrap"><p class="kick">The case library &middot; Method and codebook</p>
 <h1 class="cs-h1">How cases are chosen, coded and checked</h1>
-<p class="lede w">Every case is a public story told from public sources, coded the same way so cases can be compared and counted. The method is open: use it, cite it, or code your own cases with it.</p>
+<p class="lede w">Public stories from public sources, coded the same way so they can be compared. The method is open.</p>
 <p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
 <section class="alt tight"><div class="wrap prose">
 <h2>What makes a case</h2>

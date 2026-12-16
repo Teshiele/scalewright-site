@@ -31,15 +31,15 @@ BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
 # one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
-NAV=[('/evidence/','Evidence'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
+NAV=[('/','Ask'),('/evidence/','Evidence'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
     ASK = bool(_CC.get('matcher_api', '').strip()); TS_KEY = _CC.get('turnstile_sitekey', '').strip()
     API_URL = _CC.get('matcher_api', '').strip()
 except Exception: ASK = False; TS_KEY = ''; API_URL = ''
-# The home page is the console, and the docked Ask button is on every other page, so Ask is not a menu item.
-# /ask/ stays as the briefing workspace: deep links, shared briefings and your past briefings.
+# 'Ask' in the menu goes to the home page, which is the console: not everyone thinks to click the logo.
+# /ask/ is the briefing workspace (deep links, shared briefings, your past briefings) and counts as Ask.
 def betanote():
     """The small beta mark in the footer's More column, pointing at the feedback strip above it."""
     if not ASK: return ''
@@ -185,11 +185,12 @@ def dock(path):
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
 NAV_OF=(('/evidence/','/evidence/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
-        ('/ask/','/ask/'),('/review/','/ask/'),('/me/','/ask/'),
+        ('/ask/','/'),('/review/','/'),('/me/','/'),('/b/','/'),
         ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'),
         ('/tools/','/tools/'),('/calc/','/tools/'),('/estimate/','/tools/'),('/scorecard/','/tools/'),('/five-gates/','/tools/'),('/field-guide/','/tools/'),
         ('/about/','/about/'),('/reference/','/about/'),('/privacy/','/about/'))
 def nav_cur(path):
+    if path=='/': return '/'
     for pre,item in NAV_OF:
         if path.startswith(pre): return item
     return None
@@ -224,6 +225,8 @@ def contents_rail(body):
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     cur=nav_cur(path) or cur
     body=contents_rail(body)
+    # Page and section titles read on one line: a <br> inside a heading becomes a space.
+    import re as _hre; body=_hre.sub(r'<(h1|h2 class="big[^"]*")([^>]*)>(.*?)</(h1|h2)>',lambda m:m.group(0).replace('<br>',' '),body,flags=_hre.S)
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
@@ -243,7 +246,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=31">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=32">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -489,7 +492,7 @@ page('/scorecard/',"Tesh’s Five Gates scorecard, free",
 f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 <div><p class="kick">Free &middot; One page &middot; Ten minutes &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">Score your<br><em>scale-up.</em></h1>
-<p class="lede">Fifteen questions across the five gates where scale-up projects most often get waved through. Answer honestly and you&rsquo;ll know which gate you&rsquo;re really at, and what it&rsquo;ll take to pass it.</p>
+<p class="lede">Fifteen questions that tell you which gate your project is really at.</p>
 <ul class="ticks mt40">
 <li>Three questions per gate, A to E, from lab to second plant</li>
 <li>Works for a founder checking their homework, or an investor checking someone else&rsquo;s</li>
@@ -522,13 +525,13 @@ TOOLS=[
 def toolcard(n,title,when,dls,reads):
     d=''.join(f'<a class="btn{"" if i==0 else " ghost"}" href="{u}"{"" if u.startswith("/scorecard") else " download"}>{l}</a>' for i,(l,u) in enumerate(dls))
     r=' &middot; '.join(f'<a href="{u}">{l}</a>' for l,u in reads)
-    return f'<div class="card tool" id="tool-{n}"><span class="n">{n}</span><h3>{title}</h3><p class="mute">{when}</p><div class="ctas">{d}</div><p class="small mute mb0">In the book: {r}</p></div>'
+    return f'<div class="card tool" id="tool-{n}"><span class="rc-n">Tool {n}</span><h3>{title}</h3><p class="mute">{when}</p><div class="ctas">{d}</div><p class="small mute mb0">In the book: {r}</p></div>'
 page('/tools/','Free tools for deep tech scale-up',
  'Free, downloadable tools from First of a Kind: the Five Gates scorecard, a TEA spreadsheet, gate checklists, a diligence list, a decision paper with kill criteria and an AI tool map.',
 f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
 <p class="kick">Free &middot; No sign-up &middot; Copy and share</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
-<p class="lede w">Every tool from the book&rsquo;s Toolkit, ready to use on your own project. Download, print, copy into your next board paper. Each one links to the chapter that explains it.</p>
+<p class="lede w">Three checks that run in your browser, and the book&rsquo;s toolkit to download.</p>
 </div></section>
 <section class="tight"><div class="wrap"><p class="kick">Run in your browser</p><h2 class="mb0">Three checks, <em>nothing sent anywhere.</em></h2>
 <div class="tgo mt40">
@@ -558,7 +561,7 @@ page('/five-gates/',"Tesh’s Five Gates",
 f'''<section class="hero" style="padding-bottom:60px"><div class="wrap">
 <p class="kick">{'Free video &middot; About 20 minutes' if hasvid else 'The framework from First of a Kind'}</p>
 <h1 class="display" style="font-size:clamp(52px,8vw,110px)">Tesh’s Five <em>Gates</em></h1>
-<p class="lede w">For deep tech investors, CTOs, engineers and scientists. Five handovers from lab to second plant, where projects most often get waved through on a promise instead of evidence.</p>
+<p class="lede w">Five handovers from lab to second plant, where projects get waved through on a promise.</p>
 {(f'<div class="video mt40">{vid}</div><ul class="chap">'+''.join(f'<li><code>{a}</code>{b}</li>' for a,b in chaps)+'</ul>') if hasvid else diagram()+'<p class="small mute">A 20-minute video walk-through, with one public case at each gate, is being recorded and will appear on this page.</p>'}
 </div></section>
 <section class="alt"><div class="wrap"><p class="kick">Tesh’s Five Gates</p>{gates_list()}</div></section>
@@ -651,7 +654,7 @@ page('/field-guide/','The Field Guide: scaling deep tech, free, one chapter a fo
 f"""<section class="hero"><div class="wrap g2" style="align-items:end">
 <div><p class="kick">Free &middot; 2027 &middot; One chapter a fortnight</p>
 <h1 class="display" style="font-size:clamp(56px,9vw,120px)">The Field<br><em>Guide</em></h1>
-<p class="lede">A free course in public on taking deep tech from pilot plant to profit. All 24 chapters of First of a Kind, in book order, from 4 January to Christmas. Follow along all year and you'll have the whole argument.</p></div>
+<p class="lede">A free course in public: all 24 chapters of First of a Kind, a week at a time, from 4 January.</p></div>
 <div><div class="card"><p class="kick">Every week</p>
 <ul class="fg-rh"><li><b>Tuesday</b><span>The story: why this chapter's problem bites</span></li><li><b>Thursday</b><span>The tool: something worth saving</span></li><li><b>Monthly</b><span>The Gate Review newsletter: the month in one issue</span></li></ul>
 <p class="small mute mb0">{(f"{live} of {total} posts live so far. New links are added every month." if live else f"{total} posts, starting 4 January 2027. Links go live here as each post is published.")}</p></div></div>

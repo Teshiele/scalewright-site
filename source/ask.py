@@ -262,7 +262,7 @@ rrole_btns = ''.join(f'<button type="button" class="arole rrole" data-v="{k}" ar
 rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Red-team review &middot; Free &middot; No sign-up<span class="beta">Beta</span></p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
-<p class="lede w">Give it a deck, a plan, a techno-economic analysis or a grant application. It reads it the way a sceptical diligence lead would: every claim tested against {len(data["cases"])} cases, four books and the full public reports, the numbers rerun with published calculators, and readiness scored against Tesh&rsquo;s Five Gates.</p>
+<p class="lede w">A sceptical diligence read of your deck, plan, TEA or grant application, tested against the library.</p>
 <p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>
 <form class="aform rform" id="rform" data-api="{esc(api + '/review' if api else '')}" data-sitekey="{esc(site_key)}" data-v="{V}">
 <p class="ail">What is it?</p>
@@ -305,7 +305,7 @@ shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
 mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Project file &middot; Free</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Your <em>project</em> file</h1>
-<p class="lede w">Keep your project&rsquo;s facts, your briefings and reviews, and a tracker for each of Tesh&rsquo;s Five Gates in one place. Ask about the project at any time, and get a short check-in each month: new cases in your sector and your next open gate.</p>
+<p class="lede w">Your project&rsquo;s facts, briefings, reviews and a gate tracker in one place, with a monthly check-in.</p>
 <div id="me"><noscript><p>Project files need JavaScript.</p></noscript></div>
 </div></section>'''
 gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, reviews and gate tracker on First Tonne.',
@@ -318,7 +318,7 @@ open(OUT + '/assets/js/calc-page.js', 'w').write(open(os.path.join(HERE, 'calc-p
 cbody = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Calculators &middot; Free &middot; Runs in your browser</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Check the <em>numbers</em></h1>
-<p class="lede w">The calculators the scale-up assistant uses, open for anyone to run: published equations for first-of-a-kind plants, the cost of later plants, unit economics, vessel scale-up and reaction heat. Nothing you type leaves your browser.</p>
+<p class="lede w">The assistant&rsquo;s calculators, open to anyone. Nothing you type leaves your browser.</p>
 <p class="lede w">Testing a whole estimate rather than one number? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides first.</p>
 </div></section>
 <section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
@@ -342,7 +342,7 @@ open(OUT + '/assets/js/estimate.js', 'w').write(open(os.path.join(HERE, 'estimat
 ebody = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Free &middot; Runs in your browser &middot; Nothing is sent anywhere</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Score your <em>estimate</em></h1>
-<p class="lede w">Thirteen questions, taken from the US Government Accountability Office&rsquo;s guides to reliable cost estimates and schedules, plus the contingency ranges the US Department of Energy&rsquo;s laboratory publishes for processes at each stage of proof. It scores what you answer, names what is missing, and says what each gap costs you.</p>
+<p class="lede w">Thirteen checks from US GAO and DOE guidance that score your estimate and name each gap.</p>
 </div></section>
 <section class="tight"><div class="wrap" id="escore"><noscript><p>This needs JavaScript. The questions and the method are listed below.</p></noscript></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>What this is, and what it is not</h2>
@@ -402,7 +402,7 @@ _dh = ''.join(
     for h, n, t, d, u, links in _doors)
 _ebody = f"""<section class="hero lib-hero ev-hero"><div class="wrap"><p class="kick">The evidence</p>
 <h1 class="cs-h1">Four libraries, <em>one question each.</em></h1>
-<p class="lede w">Everything here comes from public sources, and every figure names its source. Pick the one that matches what you need to know right now.</p></div></section>
+<p class="lede w">Every figure names its public source. Pick the library that fits your question.</p></div></section>
 <section class="tight ev-sec"><div class="wrap"><div class="doors">{_dh}</div>
 <p class="ev-foot small mute">Not sure where to start? {'<a href="/ask/">Ask a question</a> and the assistant will draw on all four. Or ' if api else ''}<a href="/path/">find the reading path for your seat</a>.</p></div></section>"""
 gen.page('/evidence/', 'The evidence: cases, process routes, deliverables and sourced answers',
