@@ -93,6 +93,9 @@ How to answer:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
 - Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
+- What to show: set layout to the cards worth showing for this seat and this question, best first, and leave the rest out. A card you cannot fill properly is worse than no card: a verdict on a question that was not a choice, a pre-mortem with no project, a numbers panel with one assumed input. A scientist asking about an impurity does not need a verdict card or a pre-mortem; a board member deciding on sanction needs the verdict first. Keep questions and flags only when you have real ones.
+- Charts: give nought to three charts, and only where a picture beats a sentence: routes compared on the same screen, gate readiness against how often cases failed at that gate, the reader's cost growth against the case distribution, a ramp-up curve. Every value must come from a calculator run, from gate_readiness or from the coded cases, and the note must say which. Never chart a number you estimated, and never chart two things measured differently on one axis. If you give charts, include "charts" in layout.
+- Ask next: in follow_ups, give two or three questions that this site can answer well from its own material, each with one clause on what the reader would get from it. Do not offer a question the sources cannot answer, and do not pad: two good ones beat three.
 - Scope of work: when the reader asks what they should be doing, what to deliver, what is expected at a gate, or how to plan their next months, use the "Scope of work" passages for their seat. Run gate_readiness for their seat and gate, passing everything they have told you is already in place; lead with the ranked gaps it returns, and for each say what it costs to leave open and what having it buys, cited. Give what counts as done for each deliverable, in their own situation rather than in general. Never present a deliverable as a legal or compliance requirement unless the source says so. Seats scoped so far: ${SCOPE_SEATS}.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
@@ -136,7 +139,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -159,7 +162,10 @@ const SCHEMA = {
     cases: { type: 'array', items: { type: 'string', enum: LIB.cases.map((c) => c.slug) } },
     chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
     tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
-    follow_ups: { type: 'array', items: { type: 'string' }, description: 'Two or three natural next questions the reader might ask.' },
+    follow_ups: { type: 'array', description: 'Two or three next questions worth asking, each one this site can answer well from its own material.',
+      items: { type: 'object', additionalProperties: false, required: ['question', 'why'],
+        properties: { question: { type: 'string', description: 'The question, in the reader\'s own words, under 90 characters.' },
+          why: { type: 'string', description: 'What they would get from asking it, one short clause, under 90 characters.' } } } },
     seat: { type: 'string', enum: ['investor', 'board', 'cto-founder', 'engineer', 'scientist', 'policy'], description: 'The seat this answer was written for (given or inferred).' },
     scale_table: { type: 'array', description: 'For scientist and engineer seats: four to six scale-sensitive variables; empty otherwise.',
       items: { type: 'object', additionalProperties: false, required: ['variable', 'lab', 'at_scale', 'test'],
@@ -168,6 +174,19 @@ const SCHEMA = {
       items: { type: 'object', additionalProperties: false, required: ['route', 'maturity', 'screen', 'strength', 'watch_out', 'first_test'],
         properties: { route: { type: 'string' }, maturity: { type: 'string' }, screen: { type: 'string', description: 'RAND start-up screen result for this route, e.g. "about 74% (calc)".' },
           strength: { type: 'string' }, watch_out: { type: 'string' }, first_test: { type: 'string' } } } },
+    layout: { type: 'array', description: 'The cards to show, in order, best first. Leave out any card that would be thin or irrelevant for this seat and question.',
+      items: { type: 'string', enum: ['verdict', 'routes', 'scale', 'numbers', 'charts', 'premortem', 'constellation', 'questions', 'flags'] } },
+    charts: { type: 'array', description: 'Nought to three charts. Every value must come from a calculator run, from gate_readiness, or from the coded cases. Never a number you estimated.',
+      items: { type: 'object', additionalProperties: false, required: ['kind', 'title', 'unit', 'note', 'series'],
+        properties: { kind: { type: 'string', enum: ['bar', 'range'] }, title: { type: 'string', description: 'Under 60 characters.' },
+          unit: { type: 'string', description: 'What the numbers are, e.g. "%", "cases", "months"; blank if none.' },
+          note: { type: 'string', description: 'Where the numbers came from, e.g. "pioneer_performance, one run per route".' },
+          series: { type: 'array', description: 'Two to eight bars.',
+            items: { type: 'object', additionalProperties: false, required: ['label', 'value', 'low', 'high', 'mine'],
+              properties: { label: { type: 'string', description: 'Under 40 characters.' }, value: { type: 'number' },
+                low: { anyOf: [{ type: 'number' }, { type: 'null' }], description: 'Low end of the range, for kind "range"; null otherwise.' },
+                high: { anyOf: [{ type: 'number' }, { type: 'null' }] },
+                mine: { type: 'boolean', description: 'True for the reader\'s own project, so it is drawn differently.' } } } } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -360,6 +379,8 @@ export function buildRequest(v, model, effort, reports = []) {
   };
 }
 
+const LAYOUT_KEYS = ['verdict', 'routes', 'scale', 'numbers', 'charts', 'premortem', 'constellation', 'questions', 'flags'];
+
 export function clean(out, src, req) {
   const n = src.length, map = new Map(), order = [];
   // Sources are renumbered 1, 2, 3... in the order the reader meets them, so the list has no gaps.
@@ -376,6 +397,13 @@ export function clean(out, src, req) {
   const questions = list(out.questions, 6, 400), red_flags = list(out.red_flags, 4, 300);
   const blocks = (out.blocks || []).filter((b) => ['heading', 'para', 'bullet', 'step'].includes(b.kind)).slice(0, 60)
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
+  const num = (x) => (typeof x === 'number' && isFinite(x) ? Math.round(x * 100) / 100 : null);
+  const charts = (Array.isArray(out.charts) ? out.charts : []).slice(0, 3).map((c) => ({
+    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: clip(c && c.note, 160),
+    series: (Array.isArray(c && c.series) ? c.series : []).slice(0, 8).map((r) => ({
+      label: clip(r && r.label, 60), value: num(r && r.value), low: num(r && r.low), high: num(r && r.high), mine: !!(r && r.mine),
+    })).filter((r) => r.label && r.value !== null),
+  })).filter((c) => c.title && c.series.length >= 2);
   const premortem = (Array.isArray(out.premortem) ? out.premortem : []).slice(0, 5).map((p) => ({
     when: clip(p.when, 60), what: fix(p.what, 500), case: BY_SLUG[p.case] ? p.case : '', gate: ['A', 'B', 'C', 'D', 'E'].includes(p.gate) ? p.gate : '', check: fix(p.check, 300),
   })).filter((p) => p.what);
@@ -394,7 +422,11 @@ export function clean(out, src, req) {
     chapters: [...new Set((out.chapters || []).filter((c) => CH_IDS.includes(c)))].slice(0, 3),
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
     course: out.course && COURSE_KEYS.includes(out.course.key) ? { key: out.course.key, why: clip(out.course.why, 400) } : null,
-    follow_ups: (out.follow_ups || []).slice(0, 3).map((f) => clip(f, 200)).filter(Boolean),
+    follow_ups: (Array.isArray(out.follow_ups) ? out.follow_ups : []).slice(0, 3)
+      .map((f) => (typeof f === 'string' ? { question: clip(f, 160), why: '' } : { question: clip(f && f.question, 160), why: clip(f && f.why, 160) }))
+      .filter((f) => f.question),
+    layout: [...new Set((Array.isArray(out.layout) ? out.layout : []).filter((k) => LAYOUT_KEYS.includes(k)))],
+    charts,
     working: [],
   };
 }
