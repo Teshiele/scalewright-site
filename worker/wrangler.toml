@@ -7,6 +7,12 @@ compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# Keep the Worker's own logs for three days, so a failed request can be read after the fact.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+
 [vars]
 ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://teshiele.com,https://www.teshiele.com"
 # Netlify deploy previews may also call the matcher.
@@ -20,7 +26,7 @@ ASK_EFFORT = "medium"
 # It only fires when the question names something the library does not hold, or asks for the
 # current position, so ordinary questions cost nothing extra. Searches bill at USD 10 per 1,000.
 WEB_RESEARCH = "trusted-first"
-WEB_MAX_SEARCHES = "5"
+WEB_MAX_SEARCHES = "3"
 # What is recorded about a question. "no": derived signals only. "optin": the wording only when the
 # reader ticks the box. "yes": the wording of every question, which the privacy page must say.
 KEEP_QUESTIONS = "yes"

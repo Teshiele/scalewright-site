@@ -338,7 +338,12 @@ export default {
       } catch (e) {
         await giveBack();
         console.log('ask failed:', e && (e.status || ''), e && e.message);
-        return fail('The assistant is not available right now. Please try again in a few minutes.', 503, origin);
+        // A clock problem and a broken engine are different things, and a reader who waited
+        // deserves to be told which one they hit.
+        const slow = e && (e.name === 'APIConnectionTimeoutError' || /timed? ?out|aborted/i.test(String(e.message)));
+        return fail(slow
+          ? 'This one took longer than the engine is allowed to wait. Please ask it again, or narrow the question: it usually comes back in under a minute.'
+          : 'The assistant is not available right now. Please try again in a few minutes.', 503, origin);
       }
     }
 
