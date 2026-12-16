@@ -141,7 +141,7 @@ function clean(out) {
 
 // ---------- the Worker ----------
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env)); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -213,7 +213,7 @@ export default {
       return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
     }
     // Accounts: sign-in by emailed link, project files, gate tracker, check-in email settings.
-    if (['/login', '/verify', '/me', '/logout', '/project/save', '/project/delete', '/me/digest', '/me/delete', '/stop'].includes(path)) {
+    if (['/login', '/verify', '/me', '/logout', '/project/save', '/project/delete', '/me/digest', '/me/watch', '/me/delete', '/stop'].includes(path)) {
       if (!ACC.on(env)) return fail('Sign-in is not switched on yet.', 503, origin);
       try {
         if (path === '/login') {
@@ -232,7 +232,7 @@ export default {
         const u = await ACC.user(env, request);
         if (!u) return fail('Please sign in again.', 401, origin);
         const r = path === '/me' ? await ACC.me(env, u) : path === '/project/save' ? await ACC.save(env, u, body)
-          : path === '/project/delete' ? await ACC.removeProject(env, u, body) : path === '/me/digest' ? await ACC.setDigest(env, u, body) : await ACC.deleteAccount(env, u);
+          : path === '/project/delete' ? await ACC.removeProject(env, u, body) : path === '/me/digest' ? await ACC.setDigest(env, u, body) : path === '/me/watch' ? await ACC.saveWatch(env, u, body) : await ACC.deleteAccount(env, u);
         return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
       } catch (e) {
         console.log('account failed:', path, e && e.message);

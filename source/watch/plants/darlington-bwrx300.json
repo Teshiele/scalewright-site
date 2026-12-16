@@ -1,0 +1,65 @@
+{
+ "slug": "darlington-bwrx300",
+ "name": "Darlington New Nuclear, Unit 1",
+ "org": "Ontario Power Generation",
+ "tech": "GE Vernova Hitachi BWRX-300 small modular boiling water reactor",
+ "sector": "nuclear",
+ "country": "Canada",
+ "place": "Clarington, Ontario",
+ "lat": 43.87,
+ "lon": -78.72,
+ "status": "building",
+ "gate": "D",
+ "capacity": "300 MWe per unit; one unit building, three more planned",
+ "target": "Grid connection by end of 2030; decision on units 2 to 4 expected in 2028",
+ "case": "",
+ "watch": [
+  "unit-economics",
+  "policy"
+ ],
+ "why": "The first grid-scale SMR under construction in North America. Its cost per unit is the number every other SMR project will be compared with.",
+ "updates": [
+  {
+   "date": "2025-04-04",
+   "status": "planned",
+   "text": "The regulator (CNSC) granted the licence to construct one BWRX-300, valid to 31 March 2035, with three regulatory hold points.",
+   "src": [
+    "cnsc"
+   ]
+  },
+  {
+   "date": "2026-03-30",
+   "status": "building",
+   "text": "The first hold point, for the reactor building foundation, was removed. OPG applied for a 20-year operating licence on 25 March 2026.",
+   "src": [
+    "cnsc"
+   ]
+  },
+  {
+   "date": "2026-06-05",
+   "status": "building",
+   "text": "Basemat placed in the reactor shaft on 22 April. Project envelope C$20.9 billion for four units; C$6.1 billion for the first unit plus C$1.6 billion for common systems.",
+   "src": [
+    "ans-2026-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cnsc",
+   "title": "Darlington New Nuclear Project",
+   "publisher": "Canadian Nuclear Safety Commission",
+   "date": "2026-12-04",
+   "url": "https://www.cnsc-ccsn.gc.ca/eng/reactors/new-reactor-power-plant-projects/new-reactor-power-plant-facilities/darlington-new-nuclear-project/"
+  },
+  {
+   "id": "ans-2026-06",
+   "title": "North American construction is back, smaller and faster, at OPG's Darlington",
+   "publisher": "American Nuclear Society, Nuclear News",
+   "date": "2026-06-05",
+   "url": "https://ans.org/news/2026-06-05/article-8047/north-american-construction-is-back-smaller-and-faster-at-opgs-darlington/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

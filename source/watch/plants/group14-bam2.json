@@ -1,0 +1,58 @@
+{
+ "slug": "group14-bam2",
+ "name": "BAM-2 silicon-carbon materials factory",
+ "org": "Group14 Technologies",
+ "tech": "Silicon-carbon composite anode material from silane",
+ "sector": "batteries",
+ "country": "United States",
+ "place": "Moses Lake, Washington",
+ "lat": 47.17,
+ "lon": -119.24,
+ "status": "building",
+ "gate": "D",
+ "capacity": "Up to 4,000 tonnes a year at full capacity (two modules)",
+ "target": "First module now targeted for mid-2027 (was late 2024, then early 2026)",
+ "case": "",
+ "watch": [
+  "timing",
+  "financing"
+ ],
+ "why": "A plant whose start date has moved three times. It shows how a first plant waits on customers and capital, not only construction.",
+ "updates": [
+  {
+   "date": "2025-02-06",
+   "status": "building",
+   "text": "Production, first expected in late 2024, was put back to the second quarter of 2025 while construction contracts were renegotiated.",
+   "src": [
+    "cbh-2025-02"
+   ],
+   "approx": true
+  },
+  {
+   "date": "2026-10-29",
+   "status": "building",
+   "text": "Target now mid-2027 for the first module, with no firm date for the second. Group14 raised USD 169 million and plans a factory in Spain for mid-2029; headcount about 383 after layoffs and furloughs at Moses Lake.",
+   "src": [
+    "gw-2026-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cbh-2025-02",
+   "title": "Group14 projects production delayed",
+   "publisher": "Columbia Basin Herald",
+   "date": "2025-02-06",
+   "url": "https://columbiabasinherald.com/news/2025/feb/06/group14-projects-production-delayed"
+  },
+  {
+   "id": "gw-2026-10",
+   "title": "Seattle-area startup Group14 raises USD 169M, plans battery materials factory in Spain",
+   "publisher": "GeekWire",
+   "date": "2026-10-29",
+   "url": "https://www.geekwire.com/2026/seattle-area-startup-group14-raises-169m-plans-battery-materials-factory-in-spain/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

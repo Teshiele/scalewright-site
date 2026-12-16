@@ -1,0 +1,50 @@
+{
+ "slug": "twelve-airplant-one",
+ "name": "AirPlant One e-jet fuel plant",
+ "org": "Twelve",
+ "tech": "Power-to-liquid: CO2 electrolysis to syngas, then jet-range hydrocarbons",
+ "sector": "fuels",
+ "country": "United States",
+ "place": "Moses Lake, Washington",
+ "lat": 47.13,
+ "lon": -119.28,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "About 50,000 gallons of e-jet fuel a year at initial capacity",
+ "target": "Opened June 2026; output figures not yet published",
+ "case": "",
+ "watch": [
+  "ramp-up",
+  "unit-economics"
+ ],
+ "why": "The first commercial-scale US plant making jet fuel from CO2 and power. It is small; the question is what its real output and cost per gallon turn out to be.",
+ "updates": [
+  {
+   "date": "2026-06-10",
+   "status": "commissioning",
+   "text": "Ribbon-cutting: AirPlant One opened, designed for about 50,000 gallons a year at initial capacity. Alaska Airlines and Microsoft are offtakers; Microsoft also invested through its Climate Innovation Fund.",
+   "src": [
+    "gnw-2026-06",
+    "twelve-2026-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "gnw-2026-06",
+   "title": "Twelve opens America's first commercial E-Jet fuel plant",
+   "publisher": "GlobeNewswire (company release)",
+   "date": "2026-06-11",
+   "url": "https://www.globenewswire.com/news-release/2026/06/11/3310665/0/en/Twelve-Opens-America-s-First-Commercial-E-Jet-Fuel-Plant-Designed-by-Canadian-Engineers.html"
+  },
+  {
+   "id": "twelve-2026-06",
+   "title": "AirPlant One opens in Moses Lake",
+   "publisher": "Twelve",
+   "date": "2026-06-10",
+   "url": "https://www.twelve.co/post/airplant-one-opens-in-moses-lake-america-s-first-commercial-e-jet-fuel-plant-begins-operations"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-16"
+}

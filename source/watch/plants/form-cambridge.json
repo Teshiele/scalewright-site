@@ -1,0 +1,57 @@
+{
+ "slug": "form-cambridge",
+ "name": "Cambridge Energy Storage Project",
+ "org": "Form Energy with Great River Energy",
+ "tech": "Iron-air battery, 100-hour discharge",
+ "sector": "batteries",
+ "country": "United States",
+ "place": "Cambridge, Minnesota",
+ "lat": 45.57,
+ "lon": -93.22,
+ "status": "building",
+ "gate": "D",
+ "capacity": "1.5 MW / 150 MWh",
+ "target": "Commercial operation targeted by end of 2026 (Dec 2026 report); MIT Technology Review in Oct 2026 said 2027",
+ "case": "",
+ "watch": [
+  "ramp-up",
+  "timing"
+ ],
+ "why": "The first grid deployment of a multi-day iron-air battery, from a company that has promised far more factory output than it has today.",
+ "updates": [
+  {
+   "date": "2026-10-06",
+   "status": "building",
+   "text": "MIT Technology Review reported the 150 MWh system as set to come online in 2027, factory capacity of 2 GWh a year against 80 GWh promised, and more than USD 2 billion raised excluding grants.",
+   "src": [
+    "mittr-2026-10"
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "status": "building",
+   "text": "The project did not reach operation in 2025 and was awaiting its remaining modules, with commercial operation targeted by the end of 2026.",
+   "src": [
+    "gcn-2026-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mittr-2026-10",
+   "title": "2026 climate tech companies to watch: Form Energy",
+   "publisher": "MIT Technology Review",
+   "date": "2026-10-06",
+   "url": "https://www.technologyreview.com/2026/10/06/1145020/2026-climate-tech-companies-to-watch-form-energy-iron-batteries/amp/"
+  },
+  {
+   "id": "gcn-2026-12",
+   "title": "Cambridge, Minnesota iron-air battery: built, awaiting remaining modules",
+   "publisher": "GCN",
+   "date": "2026-12-07",
+   "url": "https://gcn.com/battery-cambridge-minnesota-built-discharge-power/23812/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

@@ -31,3 +31,5 @@ CREATE INDEX IF NOT EXISTS signals_gap ON signals (no_case_match, unknown_names)
 CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL,
   kind TEXT NOT NULL, rid INTEGER, vote TEXT, page TEXT, note TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS notes_day ON notes (day);
+-- Plant watch: what each signed-in reader follows, and whether they asked for the weekly email (off until they tick it).
+CREATE TABLE IF NOT EXISTS watch_prefs (user_id TEXT PRIMARY KEY, body TEXT NOT NULL, weekly INTEGER NOT NULL DEFAULT 0, last_weekly TEXT);

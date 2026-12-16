@@ -1,0 +1,57 @@
+{
+ "slug": "stratos-dac",
+ "name": "STRATOS direct air capture plant",
+ "org": "1PointFive (Occidental)",
+ "tech": "Liquid solvent direct air capture with geological storage",
+ "sector": "carbon",
+ "country": "United States",
+ "place": "Ector County, Texas",
+ "lat": 31.85,
+ "lon": -102.55,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Designed for up to 500,000 tonnes of CO2 a year when fully operational",
+ "target": "Occidental said it will open at the end of 2026 (Aug 2026)",
+ "case": "",
+ "watch": [
+  "timing",
+  "ramp-up"
+ ],
+ "why": "The largest direct air capture plant yet built, originally due at the end of 2024. Its first year of measured tonnes will set expectations for the whole field.",
+ "updates": [
+  {
+   "date": "2026-03-03",
+   "status": "commissioning",
+   "text": "Phase one was \"in the final stage of startup\" after wet commissioning and Class VI storage permits, and expected online in the second quarter of 2026.",
+   "src": [
+    "ogj-2026-03"
+   ]
+  },
+  {
+   "date": "2026-08-07",
+   "status": "commissioning",
+   "text": "Occidental said the plant will open at the end of 2026. It had been slated to begin operating at the end of 2024.",
+   "src": [
+    "eenews-2026-08"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ogj-2026-03",
+   "title": "Oxy's 1PointFive expects STRATOS DAC plant online in second quarter 2026",
+   "publisher": "Oil & Gas Journal",
+   "date": "2026-03-03",
+   "url": "https://www.ogj.com/energy-transition/news/55361290/oxys-1pointfive-expects-stratos-dac-plant-online-in-second-quarter-2026"
+  },
+  {
+   "id": "eenews-2026-08",
+   "title": "World's largest carbon removal plant to open at the end of 2026",
+   "publisher": "E&E News",
+   "date": "2026-08-07",
+   "url": "https://www.eenews.net/articles/worlds-largest-carbon-removal-plant-to-open-at-the-end-of-2026/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

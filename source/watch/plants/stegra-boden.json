@@ -1,0 +1,72 @@
+{
+ "slug": "stegra-boden",
+ "name": "Stegra green steel mill",
+ "org": "Stegra (formerly H2 Green Steel)",
+ "tech": "Hydrogen direct reduction of iron ore and electric steelmaking, with its own electrolysers",
+ "sector": "heavy-industry",
+ "country": "Sweden",
+ "place": "Boden",
+ "lat": 65.82,
+ "lon": 21.69,
+ "status": "building",
+ "gate": "D",
+ "capacity": "2.5 million tonnes of steel a year at first, with plans to double it",
+ "target": "Production previously postponed to early 2027; schedule under revision (Dec 2026)",
+ "case": "stegra-boden",
+ "watch": [
+  "financing",
+  "unit-economics"
+ ],
+ "why": "The first large green steel mill in Europe. Whether it gets finished, and on what money, is the test of whether first plants this size can be financed privately.",
+ "updates": [
+  {
+   "date": "2026-04-14",
+   "status": "building",
+   "text": "Raised EUR 1.4 billion (about USD 1.65 billion) from new and existing investors led by the Wallenberg family. It had already raised about EUR 6.5 billion in loans and equity. The start-up timeline was \"under review\".",
+   "src": [
+    "canary-2026-04"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "status": "building",
+   "text": "Sought more capital again after costs came in \"significantly higher than assumed\", citing ramp-up costs after work was scaled back earlier in 2026, and inflation. A new CEO and board chair were named.",
+   "src": [
+    "esgtoday-2026-10"
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "status": "building",
+   "text": "The Swedish government said it will study expanding state participation and hired an adviser to assess Stegra's finances. Dagens industri reported a gap of about SEK 30 billion to finish construction. Production had already slipped to early 2027.",
+   "src": [
+    "gmk-2026-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "canary-2026-04",
+   "title": "Stegra lands funding to complete world's first major green-steel mill",
+   "publisher": "Canary Media",
+   "date": "2026-04-14",
+   "url": "https://www.canarymedia.com/articles/green-steel/stegra-funding-complete-mill"
+  },
+  {
+   "id": "esgtoday-2026-10",
+   "title": "Stegra Seeks More Capital (Again) for Green Steel Megaplant on \"Significantly Higher than Assumed\" Costs",
+   "publisher": "ESG Today",
+   "date": "2026-10-01",
+   "url": "https://www.esgtoday.com/stegra-seeks-more-capital-to-build-green-steel-megaplant-on-significantly-higher-than-assumed-costs/"
+  },
+  {
+   "id": "gmk-2026-12",
+   "title": "Swedish government to consider increasing state participation in Stegra",
+   "publisher": "GMK Center",
+   "date": "2026-12-02",
+   "url": "https://gmk.center/en/news/swedish-government-to-consider-increasing-state-participation-in-stegra/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

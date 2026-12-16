@@ -55,6 +55,31 @@
   };
   function strip(p) { return { name: p.name, summary: p.summary, facts: p.facts, gates: p.gates, briefings: p.briefings }; }
 
+  /* ---------- Plant watch: the plants this reader follows, kept with the account ---------- */
+  function localFollow() { try { var f = JSON.parse(localStorage.getItem('ft-follow')) || {}; return { plants: f.plants || [], sectors: f.sectors || [] }; } catch (e) { return { plants: [], sectors: [] }; } }
+  function syncWatch(me) {
+    // Follows made on this device before signing in join the account, and the account's follows come to this device.
+    var a = me.watch || { plants: [], sectors: [] }, l = localFollow();
+    var u = function (x, y) { return x.concat(y.filter(function (v) { return x.indexOf(v) < 0; })); };
+    var plants = u(a.plants || [], l.plants), sectors = u(a.sectors || [], l.sectors);
+    try { localStorage.setItem('ft-follow', JSON.stringify({ plants: plants, sectors: sectors })); } catch (e) {}
+    me.watch = { plants: plants, sectors: sectors, weekly: !!a.weekly };
+    if (plants.length !== (a.plants || []).length || sectors.length !== (a.sectors || []).length) call('/me/watch', { plants: plants, sectors: sectors }).catch(function () {});
+    return me;
+  }
+  function watchBox(me) {
+    var w = me.watch || { plants: [] };
+    return '<div class="macct mwatch"><h2 class="side-h">Plants you follow</h2><div id="mwl" class="small">' + (w.plants.length ? 'Loading…' : 'None yet. Open <a href="/watch/">Plant watch</a> and press Follow on the plants that matter to you.') + '</div>' +
+      '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Email me every week: what moved at the plants I follow, funding deadlines coming up and new cases. Nothing new, no email.</label></div>';
+  }
+  function paintWatch(me) {
+    var el = $('#mwl'), w = me.watch || { plants: [] }; if (!el || !w.plants.length) return;
+    fetch('/watch/plants.json').then(function (r) { return r.json(); }).then(function (d) {
+      var by = {}; d.plants.forEach(function (p) { by[p.slug] = p; });
+      el.innerHTML = '<ul class="pw-same">' + w.plants.filter(function (s) { return by[s]; }).map(function (s) { var p = by[s];
+        return '<li><a href="/watch/' + esc(s) + '/">' + esc(p.name) + '</a> <span class="mute">· ' + esc(p.org) + ' · last news ' + esc(p.last || '') + '</span></li>'; }).join('') + '</ul>';
+    }).catch(function () { el.textContent = ''; });
+  }
   /* ---------- the /me/ page ---------- */
   var M = document.getElementById('me'); if (!M) return;
   var DATA = null;
@@ -95,10 +120,13 @@
         var f = p.facts || {}; return '<a class="mcard" href="#p=' + esc(p.id) + '"><b>' + esc(p.name) + '</b><span class="small mute">' + esc([L.sector[f.sector], L.stage[f.stage]].filter(Boolean).join(' · ') || 'No facts yet') + '</span>' + gateMini(p) +
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
+      watchBox(me) +
       '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' +
       '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
       '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
+    var wk = $('#mwk'); if (wk) wk.addEventListener('change', function (e) { var w = me.watch || {}; call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
+    paintWatch(me);
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
     $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
     $('#mdel').addEventListener('click', function () {
@@ -151,7 +179,7 @@
     if (!sess()) return signin();
     msg('<span class="spin"></span> Opening your projects…');
     Promise.all([call('/me'), lib()]).then(function (r) {
-      var me = r[0], d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
+      var me = syncWatch(r[0]), d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
       var p = h && me.projects.filter(function (x) { return x.id === h[1]; })[0];
       if (p) edit(p, d); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });

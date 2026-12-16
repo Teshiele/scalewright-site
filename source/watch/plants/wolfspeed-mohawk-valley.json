@@ -1,0 +1,65 @@
+{
+ "slug": "wolfspeed-mohawk-valley",
+ "name": "Mohawk Valley 200 mm silicon carbide fab",
+ "org": "Wolfspeed",
+ "tech": "Silicon carbide power device fab on 200 mm wafers",
+ "sector": "semis",
+ "country": "United States",
+ "place": "Marcy, New York",
+ "lat": 43.17,
+ "lon": -75.29,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "All device production now on 200 mm wafers here",
+ "target": "Running, but under-utilised (May 2026)",
+ "case": "wolfspeed-mohawk-valley",
+ "watch": [
+  "ramp-up",
+  "market"
+ ],
+ "why": "The first 200 mm silicon carbide fab, now carrying the company's whole device output after a Chapter 11 restructuring.",
+ "updates": [
+  {
+   "date": "2025-09-29",
+   "status": "operating",
+   "text": "Wolfspeed emerged from its prepackaged Chapter 11 case.",
+   "src": [
+    "bw-2026-02"
+   ]
+  },
+  {
+   "date": "2026-02-04",
+   "status": "operating",
+   "text": "About USD 76 million of quarterly revenue came from the Mohawk Valley fab after the Durham 150 mm fab shut; company-wide under-utilisation cost USD 48 million.",
+   "src": [
+    "bw-2026-02"
+   ]
+  },
+  {
+   "date": "2026-05-11",
+   "status": "operating",
+   "text": "All device production moved to 200 mm wafers at Mohawk Valley, which supplied 90% of power product revenue; under-utilisation still weighed USD 46 million on gross margin.",
+   "src": [
+    "st-2026-05"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bw-2026-02",
+   "title": "Wolfspeed reports financial results for the second quarter of fiscal 2026",
+   "publisher": "Business Wire (company release)",
+   "date": "2026-02-04",
+   "url": "https://www.businesswire.com/news/home/20260204660401/en/Wolfspeed-Reports-Financial-Results-for-the-Second-Quarter-of-Fiscal-2026"
+  },
+  {
+   "id": "st-2026-05",
+   "title": "Wolfspeed fiscal Q3 2026 results",
+   "publisher": "Semiconductor Today",
+   "date": "2026-05-11",
+   "url": "https://semiconductor-today.com/news_items/2026/may/wolfspeed-110526.shtml"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

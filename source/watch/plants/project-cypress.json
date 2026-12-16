@@ -1,0 +1,58 @@
+{
+ "slug": "project-cypress",
+ "name": "Project Cypress direct air capture hub",
+ "org": "Battelle with Climeworks and Heirloom",
+ "tech": "Direct air capture hub with geological storage",
+ "sector": "carbon",
+ "country": "United States",
+ "place": "Calcasieu Parish, Louisiana",
+ "lat": 30.23,
+ "lon": -93.37,
+ "status": "paused",
+ "gate": "C",
+ "capacity": "Aim: more than 1 million tonnes of CO2 a year at full capacity",
+ "target": "Stalled; DOE award under review (Mar 2026)",
+ "case": "",
+ "watch": [
+  "policy",
+  "financing"
+ ],
+ "why": "A federally backed hub whose first phase was funded and whose future depends on a policy review, not the technology.",
+ "updates": [
+  {
+   "date": "2024-03-01",
+   "status": "planned",
+   "text": "DOE awarded USD 50.2 million for the initial phase (total initial-phase cost USD 101.4 million), with further funding tied to later phases.",
+   "src": [
+    "doe-2024-03"
+   ],
+   "approx": true
+  },
+  {
+   "date": "2026-03-20",
+   "status": "paused",
+   "text": "E&E News reported preliminary work had stalled, with no partner update in over 500 days, and up to USD 550 million of DOE funding under review.",
+   "src": [
+    "eenews-2026-03"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "doe-2024-03",
+   "title": "Project Cypress fact sheet",
+   "publisher": "US Department of Energy, OCED",
+   "date": "2024-03",
+   "url": "https://www.energy.gov/sites/default/files/2024-03/Project%20Cypress%20Fact%20Sheet_final.pdf"
+  },
+  {
+   "id": "eenews-2026-03",
+   "title": "Carbon removal hubs languish as DOE audits drag on",
+   "publisher": "E&E News",
+   "date": "2026-03-20",
+   "url": "https://www.eenews.net/articles/carbon-removal-hubs-languish-as-doe-audits-drag-on/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

@@ -1,0 +1,56 @@
+{
+ "slug": "lanzajet-freedom-pines",
+ "name": "Freedom Pines Fuels",
+ "org": "LanzaJet",
+ "tech": "Alcohol-to-jet: ethanol dehydration, oligomerisation and hydrotreating",
+ "sector": "fuels",
+ "country": "United States",
+ "place": "Soperton, Georgia",
+ "lat": 32.38,
+ "lon": -82.59,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "At least 10 million gallons a year of jet fuel and renewable diesel",
+ "target": "Started up in late 2025; ramp-up figures not yet published",
+ "case": "lanzajet-freedom-pines",
+ "watch": [
+  "ramp-up"
+ ],
+ "why": "The first commercial ethanol-to-jet plant. It was expected to start in 2023; the case shows why it took two more years.",
+ "updates": [
+  {
+   "date": "2022-12-13",
+   "status": "building",
+   "text": "Construction milestone celebrated; operations were then expected in 2023.",
+   "src": [
+    "bm-2022-12"
+   ]
+  },
+  {
+   "date": "2025-11-17",
+   "status": "ramping",
+   "text": "Startup of operations and production announced, for a plant that required about USD 300 million of investment.",
+   "src": [
+    "et-2025-11"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bm-2022-12",
+   "title": "LanzaJet marks milestone on its Freedom Pines Fuels construction",
+   "publisher": "Biomass Magazine",
+   "date": "2022-12-13",
+   "url": "https://biomassmagazine.com/articles/19581/lanzajet-marks-milestone-on-its-freedom-pines-fuels-construction"
+  },
+  {
+   "id": "et-2025-11",
+   "title": "Sustainable aviation fuel production takes off at LanzaJet's USD 300M Georgia plant",
+   "publisher": "EnergyTech",
+   "date": "2025-11-17",
+   "url": "https://www.energytech.com/emobility/news/55330585/sustainable-aviation-fuel-production-takes-off-at-lanzajets-300m-georgia-plant"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}
