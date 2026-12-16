@@ -244,7 +244,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=38">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=42">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -687,28 +687,52 @@ def _about_counts():
             'chapters': len(_ld.FOAK_CH) + len(_ld.PO_CH) + len(_ld.IW_CH) + len(_ld.SS_CH)}
 _AB = _about_counts()
 _ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span></a>' for u, k, t, d in [
-    ('/', 'Free &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
+    ('/', 'Sourced &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
     ('/cases/', f'{_AB["cases"]} cases &middot; {_AB["sectors"]} sectors', 'The case library', 'Public scale-ups coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
     ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} families', 'Process routes', 'For a given chemistry or process, the routes in commercial use, how each one fails at scale and what to test first.'),
     ('/library/', f'4 books &middot; {_AB["chapters"]} chapters', 'The four books', 'It Works in the Lab, Pilot Optional, First of a Kind and Scaling Sold Separately, from the bench to the second plant. All free to read online.'),
     ('/scope/', f'{_AB["deliv"]} deliverables &middot; {_AB["answers"]} answers', 'Scope of work and answers', 'What each seat owes the project at each of the five gates, and short answers to the questions people ask most, each with its source.'),
     ('/tools/', f'{_AB["reports"]} government reports, full text', 'Tools and sources', 'Calculators, the Five Gates scorecard, an estimate checker and a red-team review of your deck or plan, backed by public audit reports.')])
-page('/about/',f'About {AUTHOR}',
- f'Teshiele Devprasad is a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
-f'''<section class="hero ab-hero"><div class="wrap ab-top">
+_ab_seats = ''.join(f'<a class="rcard ab-seat" href="/for/{r}/"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span><span class="ab-go">{g} &rarr;</span></a>' for r, k, t, d, g in [
+    ('investor', 'For investors', 'Test the claim before the term sheet.', 'Check a scale-up story against public cases that went the same way, run the cost-growth and ramp-up numbers, and get the questions to put to management.', 'Start as an investor'),
+    ('board', 'For boards and executives', 'Know if the number in the paper is believable.', 'Score a cost estimate against government audit practice, see how plants at the same stage really ran, and take a one-page board paper into the meeting.', 'Start as a board member'),
+    ('cto-founder', 'For CTOs and founders', 'See the failure before you fund the plant.', 'A pre-mortem built from real cases, what each gate needs from you, and a red-team read of your own deck or plan before an investor gives you one.', 'Start as a founder'),
+    ('engineer', 'For engineers', 'Choose the route that survives scale.', 'Process routes compared side by side, how each one fails at scale, the heat, mixing and safety checks, and what to test first.', 'Start as an engineer'),
+    ('scientist', 'For scientists', 'Know what has to be true before the pilot.', 'What changes between the flask and the plant, the experiments that take the risk out early, and the cases where a lab result did not hold.', 'Start as a scientist'),
+    ('policy', 'For public funders', 'Back projects that get built.', 'Published audit findings on where public money went wrong, cases coded by sector and gate, and the checks that would have caught them.', 'Start as a funder')])
+_ab_trust = ''.join(f'<div class="ab-tr"><span class="rc-k">{k}</span><b>{t}</b><p>{d}</p></div>' for k, t, d in [
+    ('Cited', 'Every figure names its source', 'Cases, numbers and findings link to the public record they came from. When the record is silent, the field stays empty: nothing is estimated to fill a gap.'),
+    ('Comparable', 'Like compared with like', 'Every case is coded the same way, by stage, gate, failure type and outcome, so a first plant is never benchmarked against a pilot. The codebook is open.'),
+    ('Practitioner-built', 'Written from the plant floor', 'Built by a chemical engineer who has taken new technologies from the lab to commercial scale, and who has sat in the room when the numbers did not hold.')])
+page('/about/',f'About First Tonne and {AUTHOR}',
+ f'First Tonne helps get new technology to its first plant: ask a question, check the evidence, read the books and run the numbers. Founded by Teshiele Devprasad, a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
+f'''<section class="hero ab-site"><div class="wrap">
+<p class="kick">About First Tonne</p><h1 class="ab-sh">Get new technology <em>to its first plant.</em></h1>
+<p class="ab-sl">One place for everyone who decides whether a new technology gets built: the evidence, the method, and a sourced answer to your own question.</p>
+</div></section>
+<section class="tight ab-sec"><div class="wrap">
+<p class="kick">What it does for you</p><h2 class="sec-h">Six seats at the table, <em>one shared picture.</em></h2>
+<div class="rcards ab-cards">{_ab_seats}</div>
+</div></section>
+<section class="tight ab-sec"><div class="wrap">
+<p class="kick">What&rsquo;s inside</p><h2 class="sec-h">The library behind <em>every answer.</em></h2>
+<div class="rcards ab-cards">{_ab_cards}</div>
+</div></section>
+<section class="tight ab-sec"><div class="wrap">
+<p class="kick">Why trust it</p><h2 class="sec-h">Built to be <em>checked.</em></h2>
+<div class="ab-trust">{_ab_trust}</div>
+</div></section>
+<section class="ab-hero ab-fd"><div class="wrap ab-top">
+<p class="kick ab-fk">About the founder</p>
 <div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
-<div><p class="kick">About the founder</p><h1 class="ab-h">Teshiele <em>Devprasad</em></h1>
+<div><h2 class="ab-h">Teshiele <em>Devprasad</em></h2>
 <p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
 <div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div></div></div>
-<div class="ab-story"><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in senior roles at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
-<p>The work has always followed the same arc: taking novel technologies from the lab to commercial scale. The bench chemistry and the pilot plant, the first-of-a-kind plant and its commissioning, and the teams that design, build and run them, in advanced materials, petrochemicals and consumer goods.</p></div>
-<div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
-<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place. The books are built on published, cited cases and labelled composite field notes.</p></div>
-</div></div></section>
-<section class="tight"><div class="wrap">
-<p class="kick">First Tonne</p><h2 class="sec-h">What this site is</h2>
-<p class="ab-sl">The open reference for scaling deep tech, from the lab to the first full-scale plant and beyond. Every figure names its public source.</p>
-<div class="rcards ab-cards">{_ab_cards}</div>
+<div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods. I&rsquo;ve held senior roles at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
+<p>The work has always followed one arc: novel technologies taken from the lab to commercial scale. The bench chemistry and the pilot plant, the first-of-a-kind plant and its commissioning, and the teams that design, build and run them.</p></div></div>
+<div class="ab-row"><p class="ab-k">Why First Tonne</p><div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
+<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place. The books are built on published, cited cases and labelled composite field notes.</p></div></div>
+</div>
 <p class="small mute ab-ai">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
 <div class="ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div>
 </div></section>

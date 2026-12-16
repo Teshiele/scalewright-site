@@ -1462,3 +1462,35 @@ main h2.lh2,.ways h2.lh2,h2.lh2{font-family:SS4,Georgia,serif!important;font-siz
 body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}.cgrid>*{min-width:0}
 .fg-grid .fg-h .fg-n{font-size:13px!important;line-height:1.2;margin:0 0 12px}.fg-h p.small a{display:table;margin-top:6px}
 .ab-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+/* About story: editorial rows, text aligned under the name (v39) */
+.ab-hero{padding-bottom:40px!important}
+.ab-hero+section{padding-top:40px!important}
+.ab-story{display:block!important;padding-top:40px}
+.ab-row{display:grid;grid-template-columns:216px minmax(0,760px);gap:40px;align-items:start}
+.ab-row+.ab-row{margin-top:28px;padding-top:28px;border-top:1px solid #151D28}
+.ab-k{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--o)!important;margin:5px 0 0!important;line-height:1.4!important}
+.ab-story .ab-row p:last-child{margin-bottom:0}
+@media (max-width:900px){.ab-row{grid-template-columns:1fr;gap:10px}}
+/* About: site first, founder second (v40) */
+.ab-site{padding-bottom:56px!important}
+.ab-sh{font-size:clamp(34px,3.7vw,54px)!important;line-height:1.1!important;margin:6px 0 14px!important}
+.ab-site .ab-sl{font-size:19px;margin:0 0 32px}
+.ab-fd{padding-top:64px!important;border-top:1px solid #151D28}
+.ab-fk{margin:0 0 -16px!important}
+.ab-h{font-size:clamp(36px,3.6vw,52px)!important}
+.ab-fd .ab-ai{margin-top:36px}
+/* About: value by seat (v41) */
+.ab-site{padding-bottom:8px!important}
+.ab-sec{padding-top:48px!important;padding-bottom:48px!important}
+.ab-sec+.ab-sec{border-top:1px solid #151D28}
+.ab-seat{display:flex;flex-direction:column}
+.ab-seat .rc-t{flex:1}
+.ab-go{margin-top:16px;font-size:14px;font-weight:600;color:var(--o)}
+.ab-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.ab-tr b{display:block;font-size:21px;line-height:1.3;margin:10px 0 8px;color:var(--paper)}
+.ab-tr p{font-size:16px;line-height:1.6;color:var(--soft);margin:0}
+.ab-fd{padding-top:56px!important}
+@media (max-width:900px){.ab-trust{grid-template-columns:1fr;gap:28px}}
+/* About: no orphan words, AI note on one line (v42) */
+.ab-story p,.ab-tr p,.ab-seat .rc-t,.ab-cards .rc-t{text-wrap:pretty}
+.ab-fd .ab-ai{max-width:none!important}
