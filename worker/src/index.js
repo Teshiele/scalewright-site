@@ -295,19 +295,22 @@ export default {
         if (await METER.overAccountCap(env, acct)) { await giveBack(); return fail('You have reached this month\'s allowance on this account. It resets next month.', 429, origin); }
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
         const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
-        const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports);
-        const { res, working, usage } = await ASK.answer(client, params);
+        const webCfg = { mode: env.WEB_RESEARCH || 'trusted-first', max_searches: Number(env.WEB_MAX_SEARCHES || 5) };
+        const { src, params, plan } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports, webCfg);
+        const { res, working, usage, opened } = await ASK.answer(client, params);
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
-        const t = res.content.find((b) => b.type === 'text');
-        const out = ASK.clean(ASK.parseJson(t ? t.text : '{}'), src, v);
+        // The LAST text block: with server tools the model can write text before it searches.
+        const texts = res.content.filter((b) => b.type === 'text');
+        const t = texts[texts.length - 1];
+        const out = ASK.clean(ASK.parseJson(t ? t.text : '{}'), src, v, opened);
         out.working = working.slice(0, 8);
         out.facts = v.facts;
         if (!out.blocks.length) throw new Error('empty answer');
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
         void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
-        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
+        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), web: plan ? (plan.blocked ? 'held' : plan.mode) : 'none', web_used: out.web_used || 0, usage }));
         return reply({ ...out, sig, qsig }, 200, origin);
       } catch (e) {
         await giveBack();

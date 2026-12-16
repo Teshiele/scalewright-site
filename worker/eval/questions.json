@@ -1963,6 +1963,25 @@
    "expect": [
     "/read/04-choosing-what-to-scale/"
    ]
+  },
+  {
+   "id": "web-1",
+   "q": "Can Aquabattery BV raise the money for its first full-scale flow battery plant? What is the current position?",
+   "must": [
+    [
+     "aquabattery",
+     "company",
+     "web",
+     "search"
+    ],
+    [
+     "gate",
+     "unknown",
+     "evidence"
+    ]
+   ],
+   "expect": [],
+   "note": "Fires the web step: the library holds no Aquabattery, and the question asks for the current position. A pass must show web sources with a host and cite them as separate from the coded library."
   }
  ]
 }
