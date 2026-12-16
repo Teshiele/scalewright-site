@@ -12,6 +12,25 @@ on:
     workflows: ['Build report library']
     types: [completed]
 jobs:
+  tail:
+    # Diagnostic only: streams the live Worker's own logs for three minutes so a failing
+    # request can be read as it happens. Runs only when the workflow is started by hand.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd worker && npm install --no-audit --no-fund
+      - name: Tail the live Worker
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          echo "TAIL STARTED $(date -u +%H:%M:%S)"
+          timeout 200 npx wrangler tail case-matcher --format pretty || true
+          echo "TAIL ENDED $(date -u +%H:%M:%S)"
   deploy:
     runs-on: ubuntu-latest
     env:

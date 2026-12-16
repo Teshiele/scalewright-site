@@ -7,6 +7,12 @@ compatibility_date = "2026-12-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
+# Keep the Worker's own logs for three days, so a failed request can be read after the fact.
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+
 [vars]
 ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://teshiele.com,https://www.teshiele.com"
 # Netlify deploy previews may also call the matcher.
