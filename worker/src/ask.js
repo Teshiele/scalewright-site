@@ -161,7 +161,7 @@ Tools (key: name):
 ${TOOL_TEXT}
 ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
-const SCHEMA = {
+export const SCHEMA = {
   type: 'object', additionalProperties: false,
   required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts'],
   properties: {
@@ -183,9 +183,11 @@ const SCHEMA = {
       items: { type: 'object', additionalProperties: false, required: ['kind', 'text'],
         properties: { kind: { type: 'string', enum: ['heading', 'para', 'bullet', 'step'] }, text: { type: 'string' } } },
     },
-    cases: { type: 'array', items: { type: 'string', enum: LIB.cases.map((c) => c.slug) } },
-    chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
-    tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
+    // These are plain strings, not enums: a list of 138 case slugs in the grammar grows with the library and
+    // tips the compiled grammar over the API's size limit. Every id is checked against the library in clean().
+    cases: { type: 'array', description: 'Up to three case slugs, copied exactly from the list of cases above.' , items: { type: 'string' } },
+    chapters: { type: 'array', description: 'Up to three chapter ids, copied exactly from the list of chapters above.', items: { type: 'string' } },
+    tools: { type: 'array', description: 'Up to two tool keys, copied exactly from the list of tools above.', items: { type: 'string' } },
     follow_ups: { type: 'array', description: 'Two or three next questions worth asking, each one this site can answer well from its own material.',
       items: { type: 'object', additionalProperties: false, required: ['question', 'why'],
         properties: { question: { type: 'string', description: 'The question, in the reader\'s own words, under 90 characters.' },
@@ -215,7 +217,7 @@ const SCHEMA = {
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
         properties: { when: { type: 'string', description: 'Relative time, e.g. "Year 1, build".' }, what: { type: 'string', description: 'What happens, one or two sentences, cited.' },
-          case: { type: 'string', enum: [...LIB.cases.map((c) => c.slug), ''] }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+          case: { type: 'string', description: 'The closest case slug, copied exactly from the list above; blank if none fits.' }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
           check: { type: 'string', description: 'The one check that would have caught it in time.' } } } },
   },
 };
@@ -223,6 +225,15 @@ if (COURSES.length) {
   SCHEMA.required.push('course');
   SCHEMA.properties.course = { type: 'object', additionalProperties: false, required: ['key', 'why'],
     properties: { key: { type: 'string', enum: [...COURSE_KEYS, 'none'] }, why: { type: 'string' } } };
+}
+
+// The model writes the JSON itself (see buildRequest), so be forgiving about a code fence or a stray line.
+export function parseJson(text) {
+  const t = String(text || '').trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  try { return JSON.parse(t); } catch (e) { /* fall through to the braces */ }
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a > -1 && b > a) return JSON.parse(t.slice(a, b + 1));
+  throw new Error('the answer was not JSON');
 }
 
 export const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
@@ -377,6 +388,13 @@ export async function reportChunks(db, query, max = 4) {
   }
 }
 
+// The answer's shape, asked for in words because it cannot go in the grammar (see buildRequest).
+const SHAPE = `
+
+Return one JSON object and nothing else: no prose before or after it, no code fence. It must match this JSON Schema exactly, with every required field present (use an empty string or an empty array where you have nothing to say):
+
+${JSON.stringify(SCHEMA)}`;
+
 export function buildRequest(v, model, effort, reports = []) {
   const query = queryText(v);
   // A reader who asks which route to take has asked to compare routes, whether or not they picked the job.
@@ -400,8 +418,11 @@ export function buildRequest(v, model, effort, reports = []) {
     params: {
       model, max_tokens: 12000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-      output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
-      system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
+      // No json_schema format here: the API compiles the output schema and the tool schemas into one
+      // grammar, and this briefing's schema alongside the calculators is past its size limit. The shape
+      // is asked for in the prompt instead and every field is checked in clean().
+      output_config: { effort },
+      system: [{ type: 'text', text: SYSTEM + SHAPE, cache_control: { type: 'ephemeral' } }],
       tools: TOOLS_API,
       messages: [{ role: 'user', content: [{ type: 'text', text: user, cache_control: { type: 'ephemeral' } }] }],
     },

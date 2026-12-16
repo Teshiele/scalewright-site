@@ -94,6 +94,12 @@ export function queryText(v) {
   return [v.focus, keywords(v.doc).join(' '), v.doc.slice(0, 1500)].join(' ');
 }
 
+const SHAPE = `
+
+Return one JSON object and nothing else: no prose before or after it, no code fence. It must match this JSON Schema exactly, with every required field present (use an empty string or an empty array where you have nothing to say):
+
+${JSON.stringify(SCHEMA)}`;
+
 export function buildRequest(v, model, effort, reports = []) {
   const src = ASK.retrieve(queryText(v), null);
   let room = 40000 - src.reduce((n, c) => n + c.text.length, 0);
@@ -112,8 +118,10 @@ export function buildRequest(v, model, effort, reports = []) {
     params: {
       model, max_tokens: 14000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
-      output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
-      system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
+      // Same as the assistant: the output schema plus the calculators is past the grammar size limit,
+      // so the shape is asked for in the prompt and checked in clean().
+      output_config: { effort },
+      system: [{ type: 'text', text: SYSTEM + SHAPE, cache_control: { type: 'ephemeral' } }],
       tools: ASK.TOOLS_API,
       messages: [{ role: 'user', content: [{ type: 'text', text: user, cache_control: { type: 'ephemeral' } }] }],
     },

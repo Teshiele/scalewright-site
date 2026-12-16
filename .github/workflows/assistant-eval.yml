@@ -33,6 +33,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node eval/run.mjs ${{ inputs.only != '' && format('--only {0}', inputs.only) || '' }}
+      - name: Grammar probe (free unless it passes)
+        if: github.event_name == 'workflow_dispatch' && inputs.mode == 'probe'
+        working-directory: worker
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node eval/grammar-probe.mjs
+
       - name: Document review test (paid)
         if: github.event_name == 'workflow_dispatch' && inputs.mode == 'review'
         working-directory: worker
