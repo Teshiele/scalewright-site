@@ -1,0 +1,456 @@
+{
+ "family": "water-electrolysis",
+ "title": "Water electrolysis (alkaline, PEM, solid oxide, AEM)",
+ "challenge": "Turn electricity and water into hydrogen at industrial scale, at a cost per kilogram that a buyer will pay, on a power supply that does not run flat, with a stack that lives long enough to pay for itself.",
+ "industries": [
+  "hydrogen",
+  "chemicals",
+  "fuels",
+  "steel and heavy industry",
+  "fertiliser"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "The electrochemistry is not where these projects fail. The Department of Energy's own assessment puts the four routes within a factor of 1.5 of each other on stack energy (51 kWh per kilogram for PEM and liquid alkaline, 34 for oxide-ion solid oxide) and a factor of five apart on capital, and sets a target of $1 per kilogram of clean hydrogen in a decade against an interim $2 by 2026. What separates them is how they age and what duty they will take: liquid alkaline is cheapest and longest-lived but struggles with dynamic operation, PEM follows a wind farm but carries about 2 mg of iridium per square centimetre against an ultimate target of 0.125, solid oxide is the most efficient and lasts 20,000 hours, and AEM's published performance comes from 5 square centimetre cells fed caustic. Meanwhile the market is the real screen: the International Energy Agency reports installed electrolysis capacity doubled in 2025 to surpass 4 GW, the project pipeline to 2030 shrank by 10 Mt to 27 Mt, and more than 100 GW of announced capacity could lose any chance of operating by 2030 without an investment decision by the end of 2027. A route choice here is mostly a choice about which degradation you are willing to own.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "liquid-alkaline-atmospheric",
+   "name": "Liquid alkaline, near-atmospheric",
+   "summary": "The oldest industrial route: nickel electrodes in circulating potassium hydroxide, separated by a porous diaphragm, with the gases leaving at close to atmospheric pressure and then being compressed. Everything about it is bought rather than invented, and the price of that is a low current density, so the stack is large for the hydrogen it makes.",
+   "unit_ops": [
+    "water treatment and deionisation",
+    "lye circulation and cooling",
+    "bipolar cell stack with porous diaphragm",
+    "gas and lye separators",
+    "scrubbing and drying",
+    "hydrogen compression"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The Department of Energy's assessment treats liquid alkaline as the mature reference case against which the others are measured: about $500 per kW uninstalled today against $1,000 for PEM and $2,500 for oxide-ion solid oxide, 51 kWh per kg of hydrogen at the stack, a 60,000 hour lifetime and 3.2 mV per thousand hours of voltage decay. Its gas leaves at near-atmospheric pressure. Set against that maturity, the installed base is still small: the International Energy Agency reports installed electrolysis capacity doubled in 2025 to surpass 4 GW, while more than 100 GW of announced capacity could lose any chance of operating by 2030 without investment decisions by the end of 2027.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "The unit operation has been industrial for a century, so the balances carry over well. What does not carry over is the duty: a plant built to follow a wind farm is doing something the chlor-alkali heritage never asked of it."
+   },
+   "strengths": [
+    "No platinum-group metal in the cell, so no iridium supply question to answer at the gigawatt scale that PEM faces",
+    "The cheapest stack of the four routes per kilowatt today, and the longest demonstrated lifetime at 60,000 hours",
+    "Materials, vessels and lye handling are ordinary chemical plant, which is the part of a first plant most likely to go right"
+   ],
+   "watch_outs": [
+    "Low current density, 0.5 A per square centimetre against 2.0 for PEM, which means more cell area and more building for the same output",
+    "The Department of Energy states plainly that liquid alkaline designs struggle with dynamic operation, which is the duty a renewable-powered plant is bought for",
+    "Near-atmospheric gas output moves the compression cost downstream, where it is easy to leave out of an early estimate; pressure-tolerant components near 30 bar are still listed as a development goal, not a product"
+   ],
+   "failure_modes": [
+    "Gas crossover through the diaphragm at low load, which is why a conventional alkaline plant has a minimum turndown it cannot go below without an oxygen-in-hydrogen problem",
+    "Lye carryover and the corrosion that follows it in the gas handling train",
+    "A plant sized on stack cost alone, where the compression, the lye loop and the building swamp the saving"
+   ],
+   "control": "Cell voltage and current density per stack, lye concentration and temperature, differential pressure across the diaphragm, and hydrogen in oxygen as the safety-critical measurement rather than an efficiency one. The honest efficiency number is kWh per kilogram at the fence, not the stack: the Department of Energy separates stack and system efficiency for exactly that reason.",
+   "safety": "Hydrogen and oxygen made on either side of a porous separator, plus hot caustic. The two gas-side hazards are crossover producing a flammable mixture and a pressure imbalance driving one gas into the other's header. Caustic burns and the integrity of the lye loop are the plant-side hazards.",
+   "patents": {
+    "note": "The conventional arrangement is long out of patent. What is current is the cell internals, the diaphragm and the pressure design.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure hydrogen in oxygen across the whole intended turndown range, not at full load, and find the load below which the plant cannot legally run",
+    "Price the compression, the lye loop, the water treatment and the building before comparing stack prices with any other route",
+    "Run the duty cycle the power contract actually implies, including overnight shutdowns, and count the starts a year"
+   ],
+   "sources": [
+    "doe-electrolysis-2024",
+    "iea-hydrogen-2026"
+   ]
+  },
+  {
+   "id": "liquid-alkaline-pressurised",
+   "name": "Pressurised, narrow-gap liquid alkaline",
+   "summary": "The same chemistry pushed towards the Department of Energy's own targets for it: electrodes pressed close to the separator to cut the resistance of the gap, higher current density, and the whole stack held at pressure so the hydrogen leaves ready for use instead of ready for a compressor. It is the industry's answer to PEM on cost without iridium.",
+   "unit_ops": [
+    "water treatment and deionisation",
+    "pressurised lye circulation",
+    "narrow-gap bipolar stack",
+    "pressure-balanced gas and lye separators",
+    "drying and purification"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "This is the design direction in the Department of Energy's table rather than a separate technology: liquid alkaline is to move from 0.5 A per square centimetre at 1.9 V to 2.0 A per square centimetre at 1.7 V, with separator materials, catalysts and cell design named as the work, pressure-tolerant components near 30 bar as a goal, and the uninstalled cost falling from about $500 to $250 and then $150 per kW. The cell arrangement is actively patented: EP3608445C0, an alkaline water electrolyser with diaphragms in a filter-press arrangement, has a 2017 priority date, was granted in December 2024, and lists Kawasaki Motors and ThyssenKrupp Nucera Japan as current assignees.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "The vessels and the lye loop carry over from conventional alkaline; the cell itself does not, and neither does operating the whole thing at pressure. Two unproven steps is the honest count for a first plant built on a vendor's new cell."
+   },
+   "strengths": [
+    "Four times the current density of the conventional cell for the same chemistry, which is where most of the claimed cost reduction comes from",
+    "Hydrogen delivered at pressure, removing a compressor stage and its availability from the plant",
+    "No iridium, so the cost curve does not depend on a platinum-group metal market"
+   ],
+   "watch_outs": [
+    "Closing the electrode gap raises the risk of the two things a diaphragm cell must not do: touch, and leak gas across",
+    "Pressure makes crossover worse, not better, and the Department of Energy still lists pressure-tolerant components as a development goal",
+    "A current density target of 2.0 A per square centimetre at 1.7 V is a laboratory statement about a cell, not a warranty about a stack with hundreds of cells in series"
+   ],
+   "failure_modes": [
+    "Separator failure under differential pressure, which turns a performance problem into a gas-mixing one",
+    "Cell-to-cell variation in a long stack, where the weakest cell sets the limit for all of them and assembly contact resistance is a likely culprit, as found in the PEM stack teardown",
+    "A pressure excursion during a fast shutdown, which is exactly the transient a renewable duty cycle creates"
+   ],
+   "control": "Differential pressure across the separator as a controlled variable rather than a monitored one, individual cell voltages rather than stack voltage alone, lye concentration and temperature, and hydrogen in oxygen at every load.",
+   "safety": "Everything in the conventional route, with stored energy added: hot caustic at pressure, and a flammable gas on the other side of a thin separator. The hazard analysis has to cover loss of lye circulation at pressure and a fast trip from full load.",
+   "patents": {
+    "note": "Cell geometry and diaphragm arrangement are live patent ground, and worth clearing before copying a vendor's internals.",
+    "examples": [
+     {
+      "number": "EP3608445C0",
+      "title": "Alkalischer Wasser-Elektrolyseur und entsprechende Verwendung (English title not given on the record)",
+      "assignee": "Kawasaki Motors Ltd and ThyssenKrupp Nucera Japan Ltd, as listed on the record",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/EP3608445C0/de"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a full-height stack, not a short stack, and log every cell voltage: the question is the spread, not the mean",
+    "Trip it from full load at pressure and measure what the separator and the gas analysers do",
+    "Hold the claimed current density for a few thousand hours and measure crossover at the end, not performance"
+   ],
+   "sources": [
+    "doe-electrolysis-2024",
+    "ep3608445",
+    "kimmel-2025"
+   ]
+  },
+  {
+   "id": "pem",
+   "name": "Proton exchange membrane (PEM)",
+   "summary": "A solid polymer membrane instead of liquid caustic, with iridium oxide on the anode, platinum on the cathode, and titanium porous transport layers either side. It runs at high current density, takes load changes quickly, and delivers hydrogen at pressure, and it pays for all three in platinum-group metal and in a stack that is harder to keep alive at the current densities that justify it.",
+   "unit_ops": [
+    "deionised water polishing to high resistivity",
+    "membrane electrode assembly stack with titanium porous transport layers",
+    "water circulation and cooling",
+    "gas-water separation and dryer",
+    "de-oxygenation and purification",
+    "power electronics for fast ramping"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "REFHYNE put a 10 MW PEM system into Shell's Energy and Chemicals Park Rheinland, inaugurated on 2 July 2021 under a €19.8m project with a €10.0m EU contribution. Its own reporting is the useful part: balance-of-plant problems led to the stacks being replaced with a more efficient design, early testing is reported as over 1,200 hours and 21 tonnes of hydrogen, and a later figure of over 300 tonnes appears without a date and does not reconcile with the first. Revenue came from hydrogen to the refinery and from selling primary control reserve to the German grid. A 100 MW design study for the same site followed. The Department of Energy puts PEM at about $1,000 per kW uninstalled today, 51 kWh per kg at the stack, 2.0 A per square centimetre at 1.9 V, a 40,000 hour lifetime and about 2 mg of iridium per square centimetre.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 1,
+    "note": "The water and gas handling carry over from any electrolysis plant. The stack and its power electronics do not, and REFHYNE's own record is that the balance of plant, not the cell, is what forced the rebuild."
+   },
+   "strengths": [
+    "Fast response to a varying power source, which the Department of Energy names as its advantage over liquid alkaline",
+    "High current density, so a small stack footprint for the output, and differential pressure operation at around 30 bar",
+    "A real megawatt-scale operating record in a refinery, including grid balancing revenue, rather than a projection"
+   ],
+   "watch_outs": [
+    "Iridium: about 2 mg per square centimetre today against an ultimate target of 0.125 mg, which is a factor of sixteen that the cost case assumes and the plant does not yet have",
+    "The headline degradation rate can be the wrong measurement. A German Aerospace Center stack run for about 2,200 hours at 4 A per square centimetre got better, not worse, because the membrane thinned by up to 9 micrometres, and gas crossover rose while the voltage improved",
+    "The two published teardowns disagree about whether the membrane thins or thickens, which means neither is yet a design rule",
+    "PFAS-type membrane polymers are on the Department of Energy's own list to replace, which is a regulatory exposure as much as a technical one"
+   ],
+   "failure_modes": [
+    "Catalyst layer delamination from the porous transport layer: in a 4,000 hour test an uncoated titanium layer lost 330 mV at 0.8 A per square centimetre with 53 to 57 per cent of the anode delaminated under the flow-field lands, while an iridium-coated layer returned to its beginning-of-test performance",
+    "Platinum and iridium migrating into the membrane, found in both published teardowns",
+    "Titanium passivation and titanium deposits from uncoated plates, raising ohmic resistance",
+    "Balance of plant rather than the stack, which is what actually stopped the 10 MW plant"
+   ],
+   "control": "Cell voltage distribution, high-frequency resistance for the ohmic part, hydrogen crossover into the oxygen stream as the honest ageing measure, water resistivity, and the ramp rate the power electronics are allowed to command. Test work runs deionised water at 18.2 megohm centimetres; water quality is a specification, not a utility.",
+   "safety": "Hydrogen at pressure against a thin polymer membrane. Crossover is the hazard that grows quietly with age, which is why it belongs in the control scheme rather than the annual inspection. Oxygen at pressure with titanium and organic contamination is the other hazard pair.",
+   "patents": {
+    "note": "Membranes, catalyst-coated membranes and porous transport layer coatings are dense patent ground; the iridium coating on the transport layer in the 4,000 hour study is the kind of detail that is usually protected.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure hydrogen crossover from the start and trend it, and treat a falling cell voltage as a question rather than good news",
+    "Run the stack at the current density the business case assumes, not the one the datasheet quotes, and take the stack apart afterwards",
+    "Spend the first design review on the balance of plant and the water system, because that is what forced a stack replacement at 10 MW",
+    "Price the plant twice, once at today's iridium loading and once at the target, and see whether the case survives the first"
+   ],
+   "sources": [
+    "doe-electrolysis-2024",
+    "refhyne-cordis",
+    "kimmel-2025",
+    "liu-2023",
+    "nrel-pem-cost"
+   ]
+  },
+  {
+   "id": "aem",
+   "name": "Anion exchange membrane (AEM)",
+   "summary": "The attempt to get PEM's solid membrane and compact cell without PEM's platinum-group metal: an anion-conducting polymer, non-precious oxide anodes, and in principle pure water as the feed. The chemistry works in single cells. What the public record does not yet contain is a stack that holds up.",
+   "unit_ops": [
+    "water or dilute caustic feed and circulation",
+    "anion exchange membrane electrode assembly",
+    "non-precious anode catalyst layer",
+    "gas separation and drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The Department of Energy gives AEM no entry in its technology table, only a preliminary stack cost of about $200 per kW at roughly 20 MW a year of production, and names membrane and ionomer stability, platinum-group-metal-free electrodes and electrode delamination as the barriers. The peer-reviewed record this library could verify is single cells: a 2025 National Renewable Energy Laboratory study ran 5 square centimetre electrodes at 80 °C for over 700 hours, reaching 3.6 A per square centimetre at 2.0 V at best.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 20,
+    "waste_typical": 1,
+    "note": "Almost nothing about this route has a commercial balance behind it. On the pioneer plant screen that is what a very low start-up performance looks like, and it is the right answer: a first plant here is a research project with a flare stack."
+   },
+   "strengths": [
+    "No iridium, and the anode in the published work is cobalt oxide rather than a platinum-group metal",
+    "Keeps the compact solid-membrane cell, so the equipment is PEM-shaped rather than tank-shaped",
+    "Cheapest preliminary stack cost of any of the routes, about $200 per kW, if the durability arrives"
+   ],
+   "watch_outs": [
+    "The headline current densities are caustic-fed. In the same study, at 2.0 V, deionised water gave 0.18 A per square centimetre, 0.1 M potassium hydroxide gave 2.51 and 1.0 M gave 4.19. The pure-water promise and the performance numbers are not from the same experiment",
+    "The cathode in that work still carried 0.25 mg of platinum per square centimetre, so platinum-group-metal-free is a goal rather than a description",
+    "Performance drifted upward over the run partly because the electrolyte pH rose, from 13.92 to 14.39, so even the durability curve is confounded by a changing feed",
+    "Five square centimetres is four orders of magnitude from a megawatt. Nothing in the public record bridges that"
+   ],
+   "failure_modes": [
+    "Membrane and ionomer chemical breakdown in alkali, which is the field's central unsolved problem",
+    "Electrode delamination, named by the Department of Energy as a barrier in its own right",
+    "Early voltage loss at high current density linked in the published work to gas bubble accumulation, transport layer or bipolar plate passivation, and possible changes in the cobalt oxidation state"
+   ],
+   "control": "Electrolyte concentration and pH as controlled variables, not observations, because the published performance moves with them. Beyond that, cell voltage and crossover as for PEM.",
+   "safety": "Caustic plus hydrogen, in a cell designed on the assumption that it would not need caustic. Pressurised designs move water from anode to cathode, which the authors flag as critical to both performance and durability.",
+   "patents": {
+    "note": "Membrane and ionomer chemistry is where the value is, and it is held closely. Treat any vendor performance claim as a claim until you have run their cell on your water.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the vendor's cell on the feed you intend to use, not the one their datasheet used, and compare current density at the same voltage",
+    "Hold a stack, not a cell, at a fixed current for a few thousand hours with the electrolyte concentration controlled, and measure the membrane afterwards",
+    "Ask what the cathode loading is in grams per kilowatt, and whether platinum-group-metal-free means the anode or the cell"
+   ],
+   "sources": [
+    "doe-electrolysis-2024",
+    "hassan-2025"
+   ]
+  },
+  {
+   "id": "soec-oxide-ion",
+   "name": "Oxide-ion solid oxide (O-SOEC), high-temperature steam",
+   "summary": "Split steam rather than water, at 700 to 850 °C, and some of the energy arrives as heat instead of electricity. That is why the stack needs about 34 kWh per kilogram against 51 for the other routes, and why it only makes sense beside something that already has steam and runs flat.",
+   "unit_ops": [
+    "steam raising and superheating, usually from host plant heat",
+    "high-temperature stack modules with seals and interconnects",
+    "air or sweep gas side",
+    "heat recovery train",
+    "hydrogen cooling, drying and compression"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "MultiPLHY built a 2.6 MW electrical unit at Neste's Rotterdam refinery, from twelve Sunfire modules, with a target of 85 per cent electrical efficiency on a lower heating value basis and modules measured above 86 per cent in factory tests, producing at least 60 kg of hydrogen an hour. It was a €9.75m project with a €6.99m EU contribution, ran from 2020 to the end of 2025, and the modules passed factory acceptance at the first attempt. The Department of Energy puts oxide-ion solid oxide at about $2,500 per kW uninstalled today, 34 kWh per kg at the stack, 0.6 A per square centimetre at 1.28 V and a 20,000 hour lifetime, the shortest of the four.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 1,
+    "note": "The steam side can be borrowed from the host plant, which is the only part with a commercial balance behind it. The stack, the seals and the thermal management are new, and the pioneer plant screen is harsh about exactly that combination."
+   },
+   "strengths": [
+    "By far the best stack efficiency, 34 kWh per kg against 51, because the heat does part of the work",
+    "A real multi-megawatt unit in a refinery, with factory-tested efficiency above its own target",
+    "Modular construction, so the scale-up step is a count of modules rather than a bigger vessel"
+   ],
+   "watch_outs": [
+    "Twenty thousand hours is two and a bit years of continuous running, against 40,000 for PEM and 60,000 for liquid alkaline, and the ultimate target of 80,000 is a target",
+    "In MultiPLHY's own lab tests degradation was offset by raising the stack temperature over time at constant current density. That keeps the output flat and spends the stack's remaining life, so a flat production curve is not evidence of a stable stack",
+    "The capital cost today is five times liquid alkaline's per kilowatt, so the efficiency has to be worth a great deal of capital",
+    "The reporting gives no plant operating hours or availability at all, only lab stack hours of up to 8,000 at a few kilowatts to 10-20 kW"
+   ],
+   "failure_modes": [
+    "Seal failure and chromium poisoning from interconnects, both named by the Department of Energy",
+    "Thermal cycling: the stack dislikes being stopped, which collides directly with a variable power supply",
+    "A host plant outage taking the steam away, which is an electrolyser trip caused by something nobody put in the electrolyser's risk register"
+   ],
+   "control": "Stack temperature as a lever as well as a measurement, current density held constant while temperature is trimmed, steam-to-hydrogen ratio, and the heat integration boundary with the host. If temperature is being used to hold performance, that should be reported as degradation, not hidden by it.",
+   "safety": "High temperature, hydrogen, and steam. The hazards are hot surfaces and seals, a hydrogen-rich stream at temperature, and the thermal transient of a trip. The interface with the host plant's steam system is a safety boundary as much as a process one.",
+   "patents": {
+    "note": "Stack, seal and interconnect design are the protected parts; the thermodynamics are public.",
+    "examples": []
+   },
+   "first_tests": [
+    "Ask for the temperature history of every durability test, and recalculate degradation at constant temperature",
+    "Count the starts and stops the duty cycle implies, then run that many thermal cycles on one module before ordering twelve",
+    "Model the plant with the host's steam unavailable, and decide whether the electrolyser trips or has a fired alternative",
+    "Confirm whether the quoted efficiency is stack, system, or system including the thermal input"
+   ],
+   "sources": [
+    "doe-electrolysis-2024",
+    "multiplhy-cordis"
+   ]
+  },
+  {
+   "id": "soec-proton-conducting",
+   "name": "Proton-conducting solid oxide (P-SOEC)",
+   "summary": "Solid oxide at 450 to 650 °C instead of 700 to 850, conducting protons rather than oxide ions, which gives dry hydrogen on the cathode side and a milder materials problem. It is the earliest route here: the Department of Energy's own table gives it no cost, no efficiency and no lifetime.",
+   "unit_ops": [
+    "steam raising",
+    "proton-conducting ceramic cell stack",
+    "sweep gas handling",
+    "hydrogen collection without downstream drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "None that this library can evidence. The Department of Energy's assessment gives an operating range of 450 to 650 °C and names the open problem as balancing proton conductivity against the mechanical strength of the electrolyte, with chromium poisoning as a second barrier. There is no entry for it in the cost, efficiency, current density or lifetime table.",
+   "rand": {
+    "new_steps_typical": 5,
+    "solids": false,
+    "balances_pct_typical": 10,
+    "waste_typical": 2,
+    "note": "There is no commercial balance to carry over. This is included so that a route the assistant will be asked about is described honestly, not so that anyone designs a plant from it."
+   },
+   "strengths": [
+    "Dry hydrogen at the cathode, so the drying train the other routes need is smaller or absent",
+    "A lower temperature than oxide-ion solid oxide, which should ease seals, interconnects and thermal cycling"
+   ],
+   "watch_outs": [
+    "No published cost, efficiency, current density or lifetime in the Department of Energy's table, which is itself the finding",
+    "The central trade-off, conductivity against electrolyte strength, is a materials problem with no announced solution",
+    "Chromium poisoning carries over from the oxide-ion route without the operating experience that goes with it"
+   ],
+   "failure_modes": [
+    "Electrolyte mechanical failure where it has been made thin enough to conduct",
+    "Chromium poisoning from interconnects",
+    "Any failure mode not yet named, which at this maturity is most of them"
+   ],
+   "control": "Not established in public. Treat any control narrative for this route as a hypothesis.",
+   "safety": "Hot ceramics and hydrogen, with the added hazard that the failure modes are not yet characterised, so the hazard study cannot lean on precedent.",
+   "patents": {
+    "note": "Early-stage materials, so patent position is likely to be the main asset of anyone selling it. Check the electrolyte composition claims before funding a pilot.",
+    "examples": []
+   },
+   "first_tests": [
+    "Before anything else, ask for a dated, independent measurement of hours at temperature and current, and treat its absence as the answer",
+    "Characterise the electrolyte's mechanical failure under thermal cycling at the thickness the performance claim needs"
+   ],
+   "sources": [
+    "doe-electrolysis-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The power is firm and cheap, and the plant can run flat",
+   "prefer": "liquid-alkaline-atmospheric",
+   "why": "Cheapest stack, longest demonstrated life, no platinum-group metal. Its one published weakness, dynamic operation, does not apply to you. Price the compression you have moved downstream."
+  },
+  {
+   "if": "The power varies with the weather or the grid price",
+   "prefer": "pem",
+   "why": "The Department of Energy names fast response as PEM's advantage and dynamic operation as liquid alkaline's problem. Budget for iridium at today's loading, not the target, and measure crossover rather than voltage."
+  },
+  {
+   "if": "There is spare steam next door and the plant will run continuously",
+   "prefer": "soec-oxide-ion",
+   "why": "34 kWh per kilogram against 51 is a large prize, but only continuous operation collects it: the lifetime is 20,000 hours and the stack dislikes thermal cycles."
+  },
+  {
+   "if": "The case rests on avoiding iridium entirely",
+   "prefer": "liquid-alkaline-pressurised",
+   "why": "It is the platinum-group-metal-free route with a real industrial heritage. AEM promises the same thing with a compact cell, but the public record there is single cells fed caustic."
+  },
+  {
+   "if": "A vendor is quoting AEM or proton-conducting solid oxide for a first plant",
+   "prefer": "aem",
+   "why": "Read the AEM entry before signing. Treat these as research programmes with a schedule attached: ask for hours at current on a stack, on your feed, measured by someone other than the seller."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Ageing measured as gas crossover rather than as cell voltage",
+   "why_thin": "A stack run for about 2,200 hours at 4 A per square centimetre improved in voltage while its membrane thinned by up to 9 micrometres and crossover rose, which the authors call a negative degradation rate. The industry's standard metric, mV per thousand hours, scored that stack as healthy.",
+   "source": "kimmel-2025"
+  },
+  {
+   "idea": "Whether PEM membranes thin or thicken in service",
+   "why_thin": "One teardown measured membranes falling by 5 to 9 micrometres; another, after 4,000 hours, measured them going from 180.7 to about 198 micrometres with no thinning at all. Both are peer-reviewed. Until that is settled there is no design rule, only two anecdotes.",
+   "source": "liu-2023"
+  },
+  {
+   "idea": "AEM on the feed it is sold on",
+   "why_thin": "At 2.0 V the same cell gave 0.18 A per square centimetre on deionised water and 4.19 on 1.0 M potassium hydroxide. Almost every performance claim for the route comes from the caustic end of that range while the selling point comes from the water end.",
+   "source": "hassan-2025"
+  },
+  {
+   "idea": "Balance of plant as the thing that actually fails",
+   "why_thin": "At 10 MW it was balance-of-plant issues, not the cell, that led to the stacks being replaced. Nearly all published electrolysis research is about the cell.",
+   "source": "refhyne-cordis"
+  },
+  {
+   "idea": "What a solid oxide stack costs in life to hold its output",
+   "why_thin": "Degradation was offset by raising stack temperature over time at constant current density, and no numeric degradation rate is given. Nobody publishes the exchange rate between temperature held and hours lost.",
+   "source": "multiplhy-cordis"
+  },
+  {
+   "idea": "Manufacturing cost at the volumes anyone is actually building",
+   "why_thin": "The modelled PEM stack falls from about $323 per kW at 10 MW a year to about $165 at 10,000 systems a year, while the balance of plant barely moves because it is bought in. Most first plants sit at the expensive end of that curve and are costed from the cheap end.",
+   "source": "nrel-pem-cost"
+  }
+ ],
+ "source_list": {
+  "doe-electrolysis-2024": {
+   "title": "Hydrogen Shot: Water Electrolysis Technology Assessment",
+   "publisher": "US Department of Energy, Hydrogen and Fuel Cell Technologies Office",
+   "year": 2024,
+   "url": "https://www.energy.gov/sites/default/files/2024-12/hydrogen-shot-water-electrolysis-technology-assessment.pdf"
+  },
+  "nrel-pem-cost": {
+   "title": "Manufacturing Cost Analysis for Proton Exchange Membrane Water Electrolyzers (NREL/TP-6A20-72740)",
+   "publisher": "National Renewable Energy Laboratory",
+   "year": null,
+   "url": "https://www.osti.gov/servlets/purl/1557965"
+  },
+  "iea-hydrogen-2026": {
+   "title": "Global Hydrogen Review 2026: Production",
+   "publisher": "International Energy Agency",
+   "year": 2026,
+   "url": "https://www.iea.org/reports/global-hydrogen-review-2026/production"
+  },
+  "refhyne-cordis": {
+   "title": "REFHYNE: Clean Refinery Hydrogen for Europe, periodic reporting (grant agreement 779579)",
+   "publisher": "European Commission, CORDIS",
+   "year": 2024,
+   "url": "https://cordis.europa.eu/project/id/779579/reporting"
+  },
+  "multiplhy-cordis": {
+   "title": "MultiPLHY: Multimegawatt high-temperature electrolyser to generate green hydrogen for production of high-quality biofuels, periodic reporting (grant agreement 875123)",
+   "publisher": "European Commission, CORDIS",
+   "year": 2025,
+   "url": "https://cordis.europa.eu/project/id/875123/reporting"
+  },
+  "kimmel-2025": {
+   "title": "Degradation mechanisms of a proton exchange membrane water electrolyzer stack operating at high current densities",
+   "publisher": "Electrochimica Acta 542, 147395 (Kimmel, Morawietz, Gazdzicki, Gago and Friedrich)",
+   "year": 2025,
+   "url": "https://elib.dlr.de/217704/2/Degradation%20mechanisms%20of%20a%20proton%20exchange%20membrane%20water%20electrolyzer%20stack%20operating%20at%20high%20current%20densities.pdf"
+  },
+  "liu-2023": {
+   "title": "Degradation Effects at the Porous Transport Layer/Catalyst Layer Interface in Polymer Electrolyte Membrane Water Electrolyzer",
+   "publisher": "Journal of the Electrochemical Society 170, 034508 (Liu, Shviro, Bender, Gago and co-workers)",
+   "year": 2023,
+   "url": "https://docs.nrel.gov/docs/fy23osti/86084.pdf"
+  },
+  "hassan-2025": {
+   "title": "Analysis of anion exchange membrane water electrolyzer performance and its evolution over time",
+   "publisher": "iScience 28, 114037 (Noor Ul Hassan, Iyer, Boudreau, Palau, Parrish, Mauger, Pivovar and Alia)",
+   "year": 2025,
+   "url": "https://www.osti.gov/pages/servlets/purl/3014938"
+  },
+  "ep3608445": {
+   "title": "Alkalischer Wasser-Elektrolyseur und entsprechende Verwendung (EP3608445C0)",
+   "publisher": "European Patent Office, via Google Patents",
+   "year": 2024,
+   "url": "https://patents.google.com/patent/EP3608445C0/de"
+  }
+ }
+}
