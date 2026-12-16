@@ -89,10 +89,24 @@ def build_pages(gen, OUT, SITE, head, api, ch_url):
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Straight <em>answers</em>, with the source</h1>
 <p class="lede w">{esc(d["about"])}</p></div></section>
 <section class="tight"><div class="wrap prose">{rows}
-<p class="rnote">If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
+<p class="rnote">Every answer and its sources are also machine-readable at <a href="/answers/answers.json">/answers/answers.json</a> (CC BY 4.0). If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
+    feed = {'name': 'First Tonne answers', 'url': SITE + '/answers/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'about': d['about'], 'count': len(d['answers']),
+            'records': [{'slug': a['slug'], 'question': a['question'], 'answer': a['short'], 'url': SITE + f'/answers/{a["slug"]}/',
+                         'group': a['group'], 'points': a['points'],
+                         'sources': [dict(zip(('publisher', 'title', 'year', 'url', 'finding'), src_of(d, EV, x)), id=x) for x in a['evidence']],
+                         'cases': [{'slug': c, 'title': CASES[c]['title'], 'url': SITE + f'/cases/{c}/'} for c in a.get('cases', [])]}
+                        for a in d['answers']]}
+    os.makedirs(OUT + '/answers', exist_ok=True)
+    json.dump(feed, open(OUT + '/answers/answers.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    ds = {'@type': 'Dataset', '@id': SITE + '/answers/#dataset', 'name': 'Sourced answers on scaling deep tech', 'url': SITE + '/answers/',
+          'description': f'{len(d["answers"])} questions about scaling deep tech, each answered in a short paragraph that carries the figure and names the study, audit or investigation it comes from.',
+          'creator': {'@id': SITE + '/#person'}, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
+          'keywords': ['scale-up', 'deep tech', 'cost overrun', 'contingency', 'ramp-up', 'base rates', 'process safety'],
+          'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/answers/answers.json'}]}
     gen.page('/answers/', 'Answers: sourced figures on scaling deep tech',
              'Short, sourced answers to the questions people ask about scaling deep tech: cost overruns on first plants, contingency, ramp-up time, failure rates, public funding and process safety. Every figure is cited.',
-             body, cur='/answers/', head=head, ld=[faq])
+             body, cur='/answers/', head=head, ld=[faq, ds])
 
     sm_path = OUT + '/sitemap.xml'
     if os.path.exists(sm_path):

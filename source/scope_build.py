@@ -120,14 +120,33 @@ def build_pages(gen, OUT, SITE, head, api, V='1'):
 <p class="lede w">For each seat, at each of the five gates: the deliverables, what counts as done, how long it takes, and what usually goes missing. Built from public audit and regulator guidance and from what was absent in the cases that failed.</p></div></section>
 <section class="tight"><div class="wrap prose"><ul class="rfam">{items}</ul>
 <p>Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
-<p class="rnote">More seats are being written. Each one is published only once its sources are checked.</p></div></section>'''
+<p class="rnote">More seats are being written. Each one is published only once its sources are checked. Every seat, gate and deliverable is also machine-readable at <a href="/scope/scope.json">/scope/scope.json</a> (CC BY 4.0).</p></div></section>'''
+    ndel = sum(sum(len(g['deliverables']) for g in v['gates']) for v in S.values())
+    feed = {'name': 'First Tonne scope of work by seat and gate', 'url': SITE + '/scope/',
+            'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'about': 'What each seat owes the project at each of the five scale-up gates: the deliverable, what counts as done, typical effort, the failure type it guards against, what it costs to leave it open, and the public source behind it.',
+            'seats': len(S), 'deliverables': ndel,
+            'records': [{'seat': k, 'title': v['title'], 'url': SITE + f'/scope/{k}/', 'updated': v['updated'], 'intro': v['intro'],
+                         'gates': [{'gate': g['gate'], 'title': g['title'], 'question': g['question'], 'your_job': g['your_job'],
+                                    'usually_missing': g['usually_missing'], 'questions': g['questions'],
+                                    'deliverables': [dl | {'sources': [{'id': x, **v['source_list'][x]} for x in dl['sources']]} for dl in g['deliverables']]}
+                                   for g in v['gates']]} for k, v in S.items()]}
+    os.makedirs(OUT + '/scope', exist_ok=True)
+    json.dump(feed, open(OUT + '/scope/scope.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    ds = {'@type': 'Dataset', '@id': SITE + '/scope/#dataset', 'name': 'Scope of work by seat and scale-up gate', 'url': SITE + '/scope/',
+          'description': f'{ndel} deliverables across {len(S)} seats and five scale-up gates: what each is, what counts as done, typical effort, the failure type it guards against, what it costs to leave it open, and dated public sources.',
+          'creator': {'@id': SITE + '/#person'}, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
+          'dateModified': max(v['updated'] for v in S.values()),
+          'keywords': ['scope of work', 'stage gate', 'deliverables', 'technology readiness', 'due diligence', 'scale-up'],
+          'variableMeasured': ['seat', 'gate', 'deliverable', 'what counts as done', 'typical effort', 'failure type guarded against'],
+          'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/scope/scope.json'}]}
     gen.page('/scope/', 'Scope of work by seat and gate: what each role should deliver',
              'What an engineer, scientist, investor, board member, founder or funder should deliver at each scale-up gate, what counts as done, and what usually goes missing.',
-             body, cur='/scope/', head=head)
+             body, cur='/scope/', head=head, ld=[ds])
     sm = OUT + '/sitemap.xml'
     if os.path.exists(sm):
         t = open(sm).read()
         for u in ['/scope/'] + [f'/scope/{k}/' for k in S]:
             if f'<loc>{SITE}{u}</loc>' not in t: t = t.replace('</urlset>', f'<url><loc>{SITE}{u}</loc></url>\n</urlset>')
         open(sm, 'w').write(t)
-    return len(S), sum(sum(len(g['deliverables']) for g in v['gates']) for v in S.values())
+    return len(S), ndel

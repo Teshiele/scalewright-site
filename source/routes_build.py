@@ -117,10 +117,30 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <p class="lede w">For each process family: the routes in use, how mature they are, how they fail, the first tests to run, the patents to check and the public sources behind it all. {len(F)} families and {n} routes so far, with {len(fam["families"]) - len(F)} more being researched.</p></div></section>
 <section class="tight"><div class="wrap prose">{rows}
 <p>Also for engineers: <a href="/scope/engineer/">what an engineer should deliver at each gate</a>.</p>
-<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked.</p></div></section>'''
+<p class="rnote">Families marked &ldquo;Being researched&rdquo; are not yet written up. Each family is added only once its sources are checked. The whole library, with every source, is also machine-readable at <a href="/routes/routes.json">/routes/routes.json</a> (CC BY 4.0).</p></div></section>'''
+    # machine-readable feed, so the library can be read, quoted and cited without scraping the pages
+    feed = {'name': 'First Tonne process route library', 'url': SITE + '/routes/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'about': 'Process routes by family, with maturity, where each runs commercially, the RAND pioneer start-up screen, failure modes, control, safety, patents, first tests and the public source behind every claim.',
+            'families': len(F), 'routes': n, 'queued': [f['id'] for f in fam['families'] if f['id'] not in F],
+            'records': [{'family': fid, 'title': d['title'], 'url': SITE + f'/routes/{fid}/', 'updated': d['updated'],
+                         'challenge': d['challenge'], 'decision_guide': d['decision_guide'], 'unexplored': d.get('unexplored', []),
+                         'routes': [{k: r[k] for k in ('id', 'name', 'summary', 'unit_ops', 'maturity', 'commercial_examples', 'rand', 'rand_perf',
+                                                       'strengths', 'watch_outs', 'failure_modes', 'control', 'safety', 'patents', 'first_tests')}
+                                    | {'url': SITE + f'/routes/{fid}/#' + r['id'],
+                                       'sources': [{'id': s, **d['source_list'][s]} for s in r['sources']]} for r in d['routes']]}
+                        for fid, d in F.items()]}
+    os.makedirs(OUT + '/routes', exist_ok=True)
+    json.dump(feed, open(OUT + '/routes/routes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    ds = {'@type': 'Dataset', '@id': SITE + '/routes/#dataset', 'name': 'Process route library for scale-up', 'url': SITE + '/routes/',
+          'description': f'{n} process routes across {len(F)} process families, each with its maturity, where it runs commercially, the RAND pioneer plant start-up screen, failure modes, control and safety notes, patents to check, first tests to run, and dated public sources.',
+          'creator': {'@id': SITE + '/#person'}, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
+          'dateModified': max(d['updated'] for d in F.values()),
+          'keywords': ['process routes', 'unit operations', 'scale-up', 'process design', 'first-of-a-kind plant', 'pioneer plant'],
+          'variableMeasured': ['maturity', 'new process steps', 'solids handling', 'share of proven heat and material balances', 'RAND start-up performance screen'],
+          'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/routes/routes.json'}]}
     gen.page('/routes/', 'Process route library: compare routes, failure modes and first tests',
              'A free, sourced library of process routes for scale-up: crystallisation, hydrogenation, battery cathode materials and more, with maturity, failure modes, first tests, patents and a RAND start-up screen for each route.',
-             body, cur='/routes/', head=head)
+             body, cur='/routes/', head=head, ld=[ds])
     sm_path = OUT + '/sitemap.xml'
     if os.path.exists(sm_path):
         sm = open(sm_path).read()

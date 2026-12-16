@@ -369,7 +369,13 @@ if os.path.exists(ll_path):
           f'- [Answers]({SITE}/answers/): all {len(ANS["answers"])} questions']
     for _a in ANS['answers']:
         W.append(f'- [{_a["question"]}]({SITE}/answers/{_a["slug"]}/): {_a["short"]}')
-    W += ['<!-- work:end -->', '']
+    W += ['', '### Machine-readable data', '',
+          'Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.', '',
+          f'- [{SITE}/cases/index.json]({SITE}/cases/index.json): the coded case library (also as CSV at {SITE}/cases/cases.csv)',
+          f'- [{SITE}/routes/routes.json]({SITE}/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources',
+          f'- [{SITE}/scope/scope.json]({SITE}/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it',
+          f'- [{SITE}/answers/answers.json]({SITE}/answers/answers.json): every answer with its figure and its sources',
+          '<!-- work:end -->', '']
     open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
 
 print(f'ask: {len(chunks)} chunks ({dict(kinds)}), {len(idx)} terms, kb {os.path.getsize(OUT + "/ask/kb.json") // 1024} KB')

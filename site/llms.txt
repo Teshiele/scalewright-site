@@ -266,4 +266,13 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 - [What evidence should a stage gate actually require?](https://firsttonne.com/answers/what-evidence-does-a-gate-need/): Evidence that can be read by someone who was not in the room: a written basis, measured on the real material, at a scale that bears on the next one. The GAO’s review of NASA’s projects treats maturing critical technologies to readiness level 6 by preliminary design review as the marker of good practice, and found nine of eleven projects had done it.
 - [Why is clean hydrogen struggling to reach a final investment decision?](https://firsttonne.com/answers/hydrogen-cost-and-offtake/): Cost, and the offtake that cost prevents. The Department of Energy’s liftoff analysis puts clean hydrogen at 2 to 7 times the cost of fossil hydrogen, about $2 to $7 per kg, and says long-term offtake agreements must be in place before plants come online, with cost the main barrier to signing them. The IEA found low-emissions hydrogen still under 1 per cent of global production in 2024.
 - [Does early-stage public funding actually pull in private money?](https://firsttonne.com/answers/does-early-public-funding-work/): For teams that can show a path past the lab, yes. Since 2009 ARPA-E has put about $3.68 billion into more than 1,500 early energy technology projects, and by 2024 those teams had raised about $11.8 billion of private follow-on funding and formed 150 companies. A survey of 363 NSF Phase II small business projects found about 70 per cent reported sales, 19 per cent expected sales with none yet and 12 per cent had none and expected none.
+
+### Machine-readable data
+
+Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.
+
+- [https://firsttonne.com/cases/index.json](https://firsttonne.com/cases/index.json): the coded case library (also as CSV at https://firsttonne.com/cases/cases.csv)
+- [https://firsttonne.com/routes/routes.json](https://firsttonne.com/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources
+- [https://firsttonne.com/scope/scope.json](https://firsttonne.com/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it
+- [https://firsttonne.com/answers/answers.json](https://firsttonne.com/answers/answers.json): every answer with its figure and its sources
 <!-- work:end -->
