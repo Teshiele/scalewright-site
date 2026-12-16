@@ -1,0 +1,76 @@
+{
+ "slug": "thacker-pass",
+ "name": "Thacker Pass lithium, Phase 1",
+ "org": "Lithium Americas with General Motors",
+ "tech": "Lithium from claystone: mining, acid leaching and carbonate production",
+ "sector": "water-minerals",
+ "country": "United States",
+ "place": "Humboldt County, Nevada",
+ "lat": 41.71,
+ "lon": -118.06,
+ "status": "building",
+ "gate": "D",
+ "capacity": "40,000 tonnes a year of battery-grade lithium carbonate",
+ "target": "Mechanical completion late 2027, ramp-up through 2028",
+ "case": "thacker-pass-lithium",
+ "watch": [
+  "unit-economics",
+  "financing"
+ ],
+ "why": "A first-of-a-kind clay-to-lithium plant financed by a carmaker and a federal loan. The capex jump in November 2026 is the classic FOAK pattern, caught mid-build.",
+ "updates": [
+  {
+   "date": "2025-09-30",
+   "status": "building",
+   "text": "DOE restructured its loan: the US government takes 5% equity in Lithium Americas and 5% in the GM joint venture through warrants, alongside more than USD 100 million of new equity.",
+   "src": [
+    "doe-2025-09"
+   ]
+  },
+  {
+   "date": "2026-05-15",
+   "status": "building",
+   "text": "Detailed engineering over 95% complete, procurement over 70%, more than 1,300 workers on site; tariff exposure estimated at USD 80 to 120 million.",
+   "src": [
+    "en-2026-05"
+   ]
+  },
+  {
+   "date": "2026-11-11",
+   "status": "building",
+   "text": "Capex estimate raised to USD 3.83 billion including contingency, from USD 2.93 billion, driven by labour rates, install rates, tariffs, EPCM costs and added contingency. Mechanical completion still targeted for late 2027. Cumulative DOE loan advances USD 1.448 billion.",
+   "src": [
+    "sec-2026-11"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "doe-2025-09",
+   "title": "Department of Energy restructures Lithium Americas deal",
+   "publisher": "US Department of Energy",
+   "date": "2025-09-30",
+   "url": "https://www.energy.gov/node/4853141"
+  },
+  {
+   "id": "en-2026-05",
+   "title": "Lithium Americas progresses Nevada project, but tariffs weigh on costs",
+   "publisher": "Engineering News",
+   "date": "2026-05-15",
+   "url": "https://www.engineeringnews.co.za/article/lithium-americas-progresses-nevada-project-but-tariffs-weigh-on-costs-2026-05-15"
+  },
+  {
+   "id": "sec-2026-11",
+   "title": "Lithium Americas Corp., Form 8-K exhibit 99.1 (Thacker Pass update)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2026-11-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001966983/000119312526461851/d109046dex991.htm"
+  }
+ ],
+ "metrics": {
+  "cost_plan_usd_m": 2930,
+  "cost_latest_usd_m": 3830
+ },
+ "vendor": false,
+ "checked": "2026-12-16"
+}

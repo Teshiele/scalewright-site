@@ -1,0 +1,67 @@
+{
+ "slug": "natrium-kemmerer",
+ "name": "Natrium, Kemmerer Unit 1",
+ "org": "TerraPower",
+ "tech": "Sodium-cooled fast reactor with molten salt heat storage",
+ "sector": "nuclear",
+ "country": "United States",
+ "place": "Kemmerer, Wyoming",
+ "lat": 41.79,
+ "lon": -110.54,
+ "status": "building",
+ "gate": "D",
+ "capacity": "345 MWe, able to boost to 500 MWe from storage",
+ "target": "Construction complete by 2030; commercial operation targeted for 2030 to 2031",
+ "case": "",
+ "watch": [
+  "feedstock",
+  "policy"
+ ],
+ "why": "The first commercial-scale advanced reactor to get a US construction permit in about ten years. Its fuel supply (HALEU) has already moved the date once.",
+ "updates": [
+  {
+   "date": "2023-04-01",
+   "status": "planned",
+   "text": "Target moved from 2028 to 2030, a slip POWER Magazine attributes mainly to HALEU fuel availability.",
+   "src": [
+    "power-2026-04"
+   ],
+   "approx": true
+  },
+  {
+   "date": "2026-03-04",
+   "status": "planned",
+   "text": "The NRC authorised the construction permit. The project carries up to USD 2 billion of cost-shared support from DOE's Advanced Reactor Demonstration Program; the CEO put the all-in cost at roughly USD 4 billion in 2021.",
+   "src": [
+    "power-2026-04"
+   ]
+  },
+  {
+   "date": "2026-04-23",
+   "status": "building",
+   "text": "Construction officially began. Completion is expected by 2030.",
+   "src": [
+    "power-2026-04",
+    "ans-2026-04"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "power-2026-04",
+   "title": "TerraPower's Kemmerer 1 enters construction: timeline of the Natrium project's road to first power",
+   "publisher": "POWER Magazine",
+   "date": "2026-04-23",
+   "url": "https://www.powermag.com/terrapowers-kemmerer-1-enters-construction-timeline-of-the-natrium-projects-road-to-first-power/"
+  },
+  {
+   "id": "ans-2026-04",
+   "title": "TerraPower begins construction on Natrium power plant in Kemmerer",
+   "publisher": "American Nuclear Society, Nuclear Newswire",
+   "date": "2026-04-24",
+   "url": "https://ans.org/news/2026-04-24/article-7975/terrapower-begins-construction-on-natrium-power-plant-in-kemmerer"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

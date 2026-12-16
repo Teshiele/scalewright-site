@@ -1,0 +1,578 @@
+{
+ "family": "membrane-separation",
+ "title": "Membrane separations (water, gas and solvents)",
+ "challenge": "Turn a coupon result into modules that keep flux and selectivity with real feeds, fouling and ageing.",
+ "industries": [
+  "water and desalination",
+  "oil and gas",
+  "refining and petrochemicals",
+  "pharma and fine chemicals",
+  "bioethanol and solvents",
+  "wastewater"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Membranes are sold on coupon data: a flat sheet, a clean feed, a few hours. The plant runs on real water or gas, with foulants, condensing hydrocarbons, acids and swelling solvents, for years. The mature routes here (seawater RO, nanofiltration, MBR, hydrogen recovery, CO2 removal from natural gas) have long records, and what goes wrong in them is mostly pretreatment and feed analysis. The newer ones (zeolite pervaporation, organic solvent nanofiltration, forward osmosis) still have open questions on lifetime, rejection at real concentrations and whole-system energy. The recurring scale-up mistake is designing from pure-gas or dilute-solution data.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "doe-qtr-pi"
+ ],
+ "routes": [
+  {
+   "id": "seawater-ro",
+   "name": "Seawater reverse osmosis with energy recovery",
+   "summary": "Thin-film composite spiral-wound elements in pressure vessels, a high-pressure pump and an energy recovery device on the brine. The benchmark for desalting water and the most proven membrane process at scale.",
+   "unit_ops": [
+    "intake and screening",
+    "coagulation and media or UF pretreatment",
+    "cartridge filters",
+    "high-pressure pumps",
+    "spiral-wound RO trains",
+    "energy recovery device",
+    "remineralisation and disinfection",
+    "brine outfall"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Large municipal plants worldwide; DOE takes the Carlsbad plant in California as the state of the art at 2.7 kWh/m3 with energy recovery, 50 per cent recovery and 35,000 ppm feed (DOE, 2017).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Standard elements and pumps. The new risk on a new site is the feed water and its pretreatment, not the membrane."
+   },
+   "strengths": [
+    "Elements, pressure vessels and pumps are standard catalogue items from several suppliers",
+    "Energy has a published state of the art: 2.7 kWh/m3 for the RO step, against a thermodynamic minimum of 1.06 at 50 per cent recovery (Rao et al., 2018)",
+    "Modular: capacity is added by adding trains"
+   ],
+   "watch_outs": [
+    "RO is about 90 per cent of a seawater plant's energy in DOE's breakdown, so the power price drives the cost of water",
+    "The state of the art is already about 2.5 times the thermodynamic minimum, so claims of large further energy cuts from a new membrane deserve scrutiny (Rao et al., 2018)",
+    "Intake and brine discharge are where permitting and environmental objections land, not the membranes (Rao et al., 2018)"
+   ],
+   "failure_modes": [
+    "Pretreatment designed on a short water-quality campaign that missed algal blooms or storm turbidity, so elements foul and cleaning frequency climbs",
+    "Biofouling in the feed spacers that shows as a rising pressure drop across the first elements",
+    "Energy recovery or high-pressure pump downtime that forces trains offline because there is no spare"
+   ],
+   "control": "Normalised permeate flow, salt passage and differential pressure per stage, trended daily against start-up, with cleaning triggered on a set decline.",
+   "safety": "High-pressure piping and pumps (seawater RO runs at high pressure); chemical handling for coagulants, antiscalants, acid and cleaning chemicals; chlorine must be removed before polyamide elements.",
+   "patents": {
+    "note": "The thin-film composite polyamide membrane that made modern RO possible is long expired. Current patents cover element construction, spacers, energy recovery devices and membrane chemistry tweaks.",
+    "examples": [
+     {
+      "number": "US4277344A",
+      "url": "https://patents.google.com/patent/US4277344A",
+      "title": "Interfacially synthesized reverse osmosis membrane",
+      "assignee": "Filmtec Corp",
+      "year": 1981,
+      "note": "Inventor John Cadotte; priority 1979; expired."
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a pilot on the actual intake for at least a full seasonal cycle, including bloom and storm periods, before fixing the pretreatment",
+    "Measure silt density index and organic fouling potential on the real feed, not a grab sample",
+    "Model energy with the energy recovery device and pump efficiencies you will actually buy, at the recovery you need"
+   ],
+   "sources": [
+    "doe-desal-bandwidth-2017",
+    "rao-desal-2018"
+   ]
+  },
+  {
+   "id": "nanofiltration",
+   "name": "Nanofiltration (softening, sulfate removal, partial desalting)",
+   "summary": "Looser polyamide membranes that pass most monovalent salt and hold back divalent ions and larger organics, at lower pressure than RO.",
+   "unit_ops": [
+    "UF or media pretreatment",
+    "cartridge filters",
+    "feed pumps",
+    "spiral-wound NF trains",
+    "permeate conditioning"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Offshore sulfate removal for water injection: a 700 barrel-a-day trial on Marathon's Brae Alpha platform from 1987, three 40,000 barrel-a-day units there by 1990, and more than 50 units since in the North Sea, Gulf of Mexico, West Africa and Brazil, as reported by a membrane supplier (JPT, 2012).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Proven where the separation is divalent from monovalent. New only when the feed or the target solute is unusual."
+   },
+   "strengths": [
+    "Lower pressure and energy than RO for the same flow",
+    "Selective: removes sulfate, hardness and colour while passing sodium chloride",
+    "Mature offshore record in a space- and weight-limited setting"
+   ],
+   "watch_outs": [
+    "Rejection depends on charge and concentration, so performance measured on a synthetic feed may not hold on the real one",
+    "The installation history comes mostly from supplier-written accounts; ask for operator data",
+    "Concentrate disposal still has to be solved, and it carries the scale-forming ions"
+   ],
+   "failure_modes": [
+    "Scaling in the last elements when recovery is pushed without antiscalant trials on real water",
+    "Rejection of the target ion drifting as the membrane ages or after aggressive cleaning",
+    "Pretreatment undersized for the platform's real water, so the unit is bypassed to keep injection going"
+   ],
+   "control": "Sulfate (or hardness) in permeate by online analyser, normalised flux and differential pressure per stage.",
+   "safety": "Pressurised equipment and cleaning chemicals; offshore, the weight, footprint and confined-space access of the skid.",
+   "patents": {
+    "note": "Base NF membranes are mature. Patents cover specific membrane chemistries, the sulfate-removal process arrangement and newer selective membranes.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure rejection of the target ion and of the ions you want to pass on the real water at the recovery you plan",
+    "Run antiscalant and cleaning trials before fixing recovery",
+    "Check how rejection changes over a cleaning cycle, not just on new membranes"
+   ],
+   "sources": [
+    "reyntjens-jpt-2012"
+   ]
+  },
+  {
+   "id": "uf-mbr",
+   "name": "Ultrafiltration and membrane bioreactors (MBR)",
+   "summary": "Porous hollow-fibre or flat-sheet membranes that remove particles, bacteria and colloids; immersed in an activated sludge tank, they replace the clarifier.",
+   "unit_ops": [
+    "screening",
+    "biological tank",
+    "immersed or side-stream membrane modules",
+    "air scour blowers",
+    "backwash and chemical cleaning",
+    "sludge handling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Municipal and industrial MBRs at very large scale: one review lists the Beihu plant in Hubei, China at 800 MLD average flow, with Henriksdal in Stockholm expected in 2026 (Rahman et al., 2023).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Mature hardware, but the membrane lives in a slurry, so fouling and cleaning dominate the operating cost."
+   },
+   "strengths": [
+    "Effluent quality is better than conventional activated sludge with a smaller footprint (Rahman et al., 2023)",
+    "Good pretreatment ahead of RO",
+    "Many suppliers and a long full-scale record"
+   ],
+   "watch_outs": [
+    "Energy ranges from 0.4 to 2.3 kWh/m3 depending on design and operation, with membrane aeration a large share (Rahman et al., 2023)",
+    "Several case studies show higher capital and operating cost than conventional activated sludge (Rahman et al., 2023)",
+    "Membrane life is shortened by irrecoverable fouling, so replacement cost belongs in the model from day one"
+   ],
+   "failure_modes": [
+    "Air scour sized on a design flux that is never reached once sludge character changes, so energy runs above plan",
+    "Irrecoverable fouling from fibres, oil or poor screening that shortens membrane life",
+    "Industrial feeds with spikes that the biology and the membrane both see at once"
+   ],
+   "control": "Transmembrane pressure and permeability trended against flux, with maintenance cleans weekly and recovery cleans once or twice a year in typical practice (Rahman et al., 2023).",
+   "safety": "Confined spaces and biological hazards in the tanks; hypochlorite and acid cleaning chemicals; blower noise and heat.",
+   "patents": {
+    "note": "Mature. Patents cover module and aeration designs; check the specific module before you design around it.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a pilot on the real wastewater long enough to see sludge character change and at least one recovery clean",
+    "Measure permeability decline at the flux you plan, not the vendor's design flux",
+    "Build energy from measured aeration demand, not the brochure figure"
+   ],
+   "sources": [
+    "rahman-mbr-2023"
+   ]
+  },
+  {
+   "id": "gas-hydrogen-recovery",
+   "name": "Hollow-fibre gas membranes for hydrogen recovery",
+   "summary": "Glassy polymer hollow fibres that let hydrogen through fast and hold back nitrogen, methane and carbon monoxide; used on purge and off-gas streams.",
+   "unit_ops": [
+    "feed knock-out and filtration",
+    "feed heater",
+    "hollow-fibre permeators",
+    "permeate recompression where needed",
+    "residue to fuel"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Hydrogen recovery and composition control in petrochemical, refinery and ammonia plants were the first widely accepted uses of hollow-fibre gas separators, including hydrogen recovery from ammonia purge gas (Henis and Tripodi, Science, 1983).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Proven on clean, high-pressure hydrogen-rich streams. New when the feed carries heavy hydrocarbons or the hydrogen is at low pressure."
+   },
+   "strengths": [
+    "No moving parts in the separator, small footprint, simple start-up",
+    "Uses the pressure the stream already has",
+    "Decades of operation on refinery and ammonia streams"
+   ],
+   "watch_outs": [
+    "Hydrogen comes out at low pressure on the permeate side, so recompression cost decides the economics",
+    "Heavy hydrocarbons and liquids damage glassy polymers, so feed conditioning matters",
+    "Recovery and purity trade against each other; a single stage rarely gives both"
+   ],
+   "failure_modes": [
+    "Liquid carry-over or condensing hydrocarbons reaching the fibres",
+    "Selectivity loss on mixed gas compared with single-gas test data",
+    "Feed temperature drifting below dew point in winter"
+   ],
+   "control": "Feed temperature above dew point by a margin, permeate pressure, and hydrogen purity by analyser.",
+   "safety": "Hydrogen at pressure (leaks, fire, embrittlement of fittings); flammable residue gas; depressurisation and purge procedures.",
+   "patents": {
+    "note": "The founding composite hollow-fibre patents have expired. Current patents cover polymers, fibre spinning and process arrangements.",
+    "examples": [
+     {
+      "number": "US4230463A",
+      "url": "https://patents.google.com/patent/US4230463",
+      "title": "Multicomponent membranes for gas separations",
+      "assignee": "Monsanto Co",
+      "year": 1980,
+      "note": "Henis and Tripodi; priority 1977; expired."
+     }
+    ]
+   },
+   "first_tests": [
+    "Test the fibre on the real mixed gas, including trace heavy hydrocarbons and water, not pure-gas permeation",
+    "Measure purity and recovery at the permeate pressure you can afford to recompress from",
+    "Run long enough to see any drift in selectivity"
+   ],
+   "sources": [
+    "henis-science-1983",
+    "kadirkhan-co2ch4-2022"
+   ]
+  },
+  {
+   "id": "gas-co2-natural-gas",
+   "name": "Polymer membranes for CO2 removal from natural gas",
+   "summary": "Cellulose acetate or polyimide membranes that strip CO2 from high-pressure gas, often as a bulk step ahead of or instead of amine treating.",
+   "unit_ops": [
+    "feed coalescing and guard beds",
+    "feed heater",
+    "spiral-wound or hollow-fibre modules",
+    "second stage with recompression where methane loss matters",
+    "permeate to fuel, flare or reinjection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Cellulose triacetate membranes are reported to hold about 80 per cent of the natural gas CO2-removal membrane market (Kadirkhan et al., 2022).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Proven, but performance at the real pressure and contaminant load is where projects go wrong."
+   },
+   "strengths": [
+    "No solvent loop and no regeneration heat",
+    "Compact and suited to remote and offshore sites",
+    "Easy to stage and to add area later"
+   ],
+   "watch_outs": [
+    "CO2 plasticises the polymer: cellulose acetate starts at about 11 bar and cellulose triacetate at about 10 bar (Kadirkhan et al., 2022)",
+    "Cellulose acetate selectivity drops below 20 above 25 atm and in mixed gas, losing methane to the permeate (Kadirkhan et al., 2022)",
+    "Ideal (pure-gas) selectivity can be up to four times the true mixed-gas selectivity (Kadirkhan et al., 2022)"
+   ],
+   "failure_modes": [
+    "Heavy hydrocarbons and aromatics condensing on the membrane, especially polyimides, because pretreatment was sized on a dry feed analysis",
+    "Methane loss far above plan because the design used pure-gas data",
+    "Thin selective layers ageing within days or hours rather than over years (Kadirkhan et al., 2022)"
+   ],
+   "control": "Feed dew point margin, CO2 in the sales gas by analyser, and methane in the permeate as the early warning of plasticisation or damage.",
+   "safety": "High-pressure hydrocarbon gas; CO2-rich permeate venting and asphyxiation risk in enclosed modules; flammable feed.",
+   "patents": {
+    "note": "Cellulose acetate for gas separation is mature. Patents cover cross-linked and plasticisation-resistant polymers and module designs.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure mixed-gas permeance and selectivity at the real pressure and CO2 partial pressure",
+    "Expose coupons to the real heavy hydrocarbon and aromatic content, then retest",
+    "Run an ageing test long enough to see whether permeance falls more than the 20 to 30 per cent over three years that the review treats as acceptable"
+   ],
+   "sources": [
+    "kadirkhan-co2ch4-2022"
+   ]
+  },
+  {
+   "id": "zeolite-pervaporation",
+   "name": "Zeolite membranes for pervaporation and vapour permeation (dehydration)",
+   "summary": "Ceramic tubes coated with a thin zeolite NaA layer that pass water and hold back ethanol, isopropanol and other solvents, breaking the azeotrope without an entrainer.",
+   "unit_ops": [
+    "feed vaporiser or heater",
+    "tubular zeolite modules",
+    "vacuum or sweep on the permeate",
+    "permeate condenser",
+    "dry product cooler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The first large-scale plant (Morigami et al., 2001) took 530 l/h of 90 wt per cent solvent to under 0.2 wt per cent water at 120 C, using 16 modules of 125 NaA tubes each. Membranes of this type have since run in commercial bio-ethanol plants (Nakane et al., 2009).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Commercial for dehydration, but membrane lifetime on a real feed is the open question its own makers name."
+   },
+   "strengths": [
+    "Breaks the ethanol-water azeotrope without an entrainer or a second column",
+    "High water selectivity",
+    "Small footprint for the duty"
+   ],
+   "watch_outs": [
+    "Mitsubishi Chemical's own engineers called clarifying lifetime the biggest subject for commercial plants (Nakane et al., 2009)",
+    "NaA is sensitive to acid: sodium exchanges with protons from the feed early in operation",
+    "Brittle ceramic tubes and seals need careful mechanical design"
+   ],
+   "failure_modes": [
+    "Acidic or salty feed (sodium acetate, sulfate) depositing on the membrane and opening cracks and holes (Nakane et al., 2009)",
+    "Early permeance loss from ion exchange in the zeolite",
+    "Water condensing on the membrane during upsets and damaging grain boundaries"
+   ],
+   "control": "Product water content by online analyser, permeate pressure, feed temperature, and feed pH and conductivity as guards.",
+   "safety": "Flammable solvent vapour at temperature; vacuum systems; handling of brittle tubes during change-out.",
+   "patents": {
+    "note": "Patents cover zeolite synthesis on supports, module sealing and acid-resistant zeolites. Check the specific membrane type.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run on the real feed, including its acids and salts, not on clean ethanol-water",
+    "Track permeance over hundreds of hours to see the early ion-exchange drop",
+    "Test feed pretreatment (neutralisation, filtration) as part of the membrane test, not afterwards"
+   ],
+   "sources": [
+    "morigami-naa-2001",
+    "nakane-aiche-2009"
+   ]
+  },
+  {
+   "id": "organic-solvent-nanofiltration",
+   "name": "Organic solvent nanofiltration (OSN)",
+   "summary": "Solvent-stable polymer or ceramic membranes that separate molecules of a few hundred daltons in organic solvents: solvent recovery, catalyst recovery and pharmaceutical purification.",
+   "unit_ops": [
+    "feed filtration",
+    "spiral-wound or tubular OSN modules",
+    "diafiltration solvent supply",
+    "solvent recovery unit",
+    "cascade stages where yield matters"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The first large-scale use was solvent recovery in ExxonMobil's Max-Dewax process; in pharma, a mobile pilot recovered more than 10 tonnes of API over six months, and a Janssen pilot reached 99.7 per cent purity and 90 per cent recovery for up to 120 days (Xiao et al., 2024).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 1,
+    "note": "Few large plants; most data are from pilots and dilute lab solutions."
+   },
+   "strengths": [
+    "Separates at room temperature, so heat-sensitive products survive",
+    "Can recover homogeneous catalysts and solvents",
+    "Large energy savings against distillation are reported, though the figures are modelled comparisons (Xiao et al., 2024)"
+   ],
+   "watch_outs": [
+    "Polymer membranes can swell, age and compact in organic solvents, and some dissolve in polar aprotic solvents without cross-linking (Xiao et al., 2024)",
+    "There is no agreed standard test for molecular weight cut-off, so supplier ratings are not comparable (Xiao et al., 2024)",
+    "Solvent compatibility tables come from the manufacturers"
+   ],
+   "failure_modes": [
+    "Design built on dilute lab data, while real concentrations lower both flux and rejection (Xiao et al., 2024)",
+    "Yield lost through a single stage where a cascade was needed: one cited case went from 58 to 95 per cent API yield with two stages",
+    "Diafiltration solvent use that outweighs the energy saved unless the solvent is recovered"
+   ],
+   "control": "Rejection checked by HPLC on permeate and retentate, flux normalised for temperature, and solvent volume per kilogram of product.",
+   "safety": "Flammable solvents under pressure; static from solvent flow; operator exposure during module change.",
+   "patents": {
+    "note": "Patents cover membrane chemistries (cross-linked polyimides, coated composites) and specific process uses. Check membrane and application.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure flux and rejection at the real solute concentration and solvent mix, not dilute solutions",
+    "Soak coupons in the real solvent for weeks and retest for swelling and drift",
+    "Model a two-stage cascade and the solvent recovery unit before comparing with distillation"
+   ],
+   "sources": [
+    "xiao-osn-2024"
+   ]
+  },
+  {
+   "id": "forward-osmosis",
+   "name": "Forward osmosis (and FO-RO hybrids)",
+   "summary": "Water is pulled through a membrane by a concentrated draw solution instead of pumped through by pressure; the draw then has to be regenerated.",
+   "unit_ops": [
+    "FO membrane modules",
+    "draw solution loop",
+    "draw regeneration (RO, thermal or membrane distillation)",
+    "product polishing"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Several companies sell FO membranes, but a 2016 review found no operating full-scale plant described in the open literature and said one early supplier could no longer supply membranes (Blandin et al., 2016).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "The draw loop is a second process to prove, and its energy is where the claims fail."
+   },
+   "strengths": [
+    "Fouling is more reversible than in RO, so FO suits feeds that RO cannot treat (Shaffer et al., 2015)",
+    "Low hydraulic pressure on the membrane",
+    "Can use low-cost or waste heat to regenerate some draws"
+   ],
+   "watch_outs": [
+    "FO is not inherently low-energy; the authors of a leading review set out to disprove that notion (Shaffer et al., 2015)",
+    "Draw solute leaks back through the membrane into the feed",
+    "Most published work uses small flat-sheet coupons, and more pilot and full-scale testing is needed (Blandin et al., 2016)"
+   ],
+   "failure_modes": [
+    "Energy case built on the FO step alone, leaving out draw regeneration",
+    "Reverse draw flux contaminating the concentrate or product",
+    "Business plans that depended on one membrane supplier"
+   ],
+   "control": "Draw concentration, water flux, reverse solute flux and the energy of the regeneration step, tracked together.",
+   "safety": "Depends on the draw: thermolytic draws (ammonia-carbon dioxide) add toxic gas handling; thermal regeneration adds hot surfaces.",
+   "patents": {
+    "note": "Active patenting on membranes and draw solutions. Check freedom to operate for the specific draw.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure total energy per cubic metre including draw regeneration, and compare with RO on the same feed",
+    "Measure reverse solute flux on the real feed",
+    "Test on the high-fouling feed that justifies FO, not on clean water"
+   ],
+   "sources": [
+    "shaffer-fo-2015",
+    "blandin-fo-ro-2016"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Salty water to potable or process quality",
+   "prefer": "seawater-ro",
+   "why": "The proven benchmark with a published energy state of the art. Spend the effort on intake and pretreatment piloting."
+  },
+  {
+   "if": "Remove divalent ions (sulfate, hardness) and keep most sodium chloride",
+   "prefer": "nanofiltration",
+   "why": "Lower pressure than RO and a long offshore record. Check rejection on the real water."
+  },
+  {
+   "if": "Wastewater where effluent quality or footprint matters more than energy",
+   "prefer": "uf-mbr",
+   "why": "Better effluent than activated sludge, but plan for higher cost and aeration energy."
+  },
+  {
+   "if": "Hydrogen-rich purge or off-gas already at pressure",
+   "prefer": "gas-hydrogen-recovery",
+   "why": "Uses existing pressure; the economics turn on permeate recompression."
+  },
+  {
+   "if": "Bulk CO2 removal from high-pressure natural gas at a remote or offshore site",
+   "prefer": "gas-co2-natural-gas",
+   "why": "No solvent loop. Design on mixed-gas data at real pressure and size pretreatment for heavy hydrocarbons."
+  },
+  {
+   "if": "Dehydrating ethanol, isopropanol or similar past the azeotrope",
+   "prefer": "zeolite-pervaporation",
+   "why": "Commercial, but test lifetime on the real feed with its acids and salts."
+  },
+  {
+   "if": "Recovering solvent, catalyst or API from organic solvent at low temperature",
+   "prefer": "organic-solvent-nanofiltration",
+   "why": "Promising and piloted; prove rejection at real concentration and budget the solvent recovery unit."
+  },
+  {
+   "if": "A feed too fouling for RO, with cheap heat for draw regeneration",
+   "prefer": "forward-osmosis",
+   "why": "A niche case. Compare whole-system energy with RO before choosing it."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Published long-term operating data for zeolite membranes in commercial plants",
+   "why_thin": "The makers themselves call lifetime the open question; the public record is conference abstracts and the first-plant paper.",
+   "source": "nakane-aiche-2009"
+  },
+  {
+   "idea": "Full-scale forward osmosis plants with measured whole-system energy",
+   "why_thin": "A 2016 review found no full-scale configuration described in the open literature.",
+   "source": "blandin-fo-ro-2016"
+  },
+  {
+   "idea": "A standard molecular weight cut-off test for organic solvent nanofiltration",
+   "why_thin": "There is no consensus method, so supplier ratings cannot be compared.",
+   "source": "xiao-osn-2024"
+  },
+  {
+   "idea": "Operator-published performance data for offshore sulfate removal units",
+   "why_thin": "The installation history in the public record was written by a membrane supplier.",
+   "source": "reyntjens-jpt-2012"
+  }
+ ],
+ "source_list": {
+  "doe-desal-bandwidth-2017": {
+   "title": "Bandwidth Study on Energy Use and Potential Energy Savings Opportunities in U.S. Seawater Desalination Systems",
+   "publisher": "US Department of Energy, Advanced Manufacturing Office (prepared by Lawrence Berkeley National Laboratory and Energetics)",
+   "year": 2017,
+   "url": "https://www.energy.gov/sites/default/files/2017/12/f46/Seawater_desalination_bandwidth_study_2017.pdf"
+  },
+  "rao-desal-2018": {
+   "title": "Energy considerations associated with increased adoption of seawater desalination in the United States",
+   "publisher": "Rao et al., Desalination 445, 213-224 (Lawrence Berkeley National Laboratory)",
+   "year": 2018,
+   "url": "https://escholarship.org/content/qt0p4110f5/qt0p4110f5.pdf"
+  },
+  "shaffer-fo-2015": {
+   "title": "Forward osmosis: Where are we now?",
+   "publisher": "Shaffer, Werber, Jaramillo, Lin and Elimelech, Desalination 356, 271-284",
+   "year": 2015,
+   "url": "https://experts.umn.edu/en/publications/forward-osmosis-where-are-we-now/"
+  },
+  "blandin-fo-ro-2016": {
+   "title": "Efficiently Combining Water Reuse and Desalination through Forward Osmosis-Reverse Osmosis (FO-RO) Hybrids: A Critical Review",
+   "publisher": "Blandin et al., Membranes 6(3) 37",
+   "year": 2016,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5041028"
+  },
+  "kadirkhan-co2ch4-2022": {
+   "title": "Recent Advances of Polymeric Membranes in Tackling Plasticization and Aging for Practical Industrial CO2/CH4 Applications: A Review",
+   "publisher": "Kadirkhan et al., Membranes 12(1) 71",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8778184"
+  },
+  "henis-science-1983": {
+   "title": "The Developing Technology of Gas Separating Membranes",
+   "publisher": "Henis and Tripodi (Monsanto), Science 220(4592)",
+   "year": 1983,
+   "url": "https://www.eng.uc.edu/~beaucag/Classes/Properties/Slides/Polymer%20Membranes/1983%20Henis%20Tripodi%20science.220.4592.11.pdf"
+  },
+  "reyntjens-jpt-2012": {
+   "title": "Sulfate Removal: The Adoption of a Water Treatment Technology by the Oil and Gas Industry (written by a membrane supplier)",
+   "publisher": "Journal of Petroleum Technology (SPE), author from Dow Water & Process Solutions",
+   "year": 2012,
+   "url": "https://jpt.spe.org/sulfate-removal-adoption-water-treatment-technology-oil-and-gas-industry"
+  },
+  "rahman-mbr-2023": {
+   "title": "The Advancement in Membrane Bioreactor (MBR) Technology toward Sustainable Industrial Wastewater Management",
+   "publisher": "Rahman et al., Membranes 13(2) 181",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9965322"
+  },
+  "xiao-osn-2024": {
+   "title": "Organic Solvent Nanofiltration in Pharmaceutical Applications",
+   "publisher": "Xiao, Feng, Goundry and Karlsson (AstraZeneca), Org. Process Res. Dev. 28(4) 891-923",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11036530/"
+  },
+  "morigami-naa-2001": {
+   "title": "The first large-scale pervaporation plant using tubular-type module with zeolite NaA membrane",
+   "publisher": "Morigami et al., Separation and Purification Technology 25(1-3) 251-260",
+   "year": 2001,
+   "url": "https://acnpsearch.tweb-dev.unibo.it/singlejournalindex/85762025"
+  },
+  "nakane-aiche-2009": {
+   "title": "Characterization of Deteriorated Zeolite Membrane Used in the Dehydration of Commercial Bio-Ethanol Plants",
+   "publisher": "Nakane et al. (Mitsubishi Chemical), AIChE Annual Meeting, paper 573b",
+   "year": 2009,
+   "url": "https://proceedings.aiche.org/conferences/aiche-annual-meeting/2009/proceeding/paper/573b-characterization-deteriorated-zeolite-membrane-used-dehydration-commercial-bio-ethanol-plants"
+  }
+ }
+}

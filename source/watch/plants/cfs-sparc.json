@@ -1,0 +1,57 @@
+{
+ "slug": "cfs-sparc",
+ "name": "SPARC fusion demonstration machine",
+ "org": "Commonwealth Fusion Systems",
+ "tech": "Compact tokamak with high-temperature superconducting magnets",
+ "sector": "nuclear",
+ "country": "United States",
+ "place": "Devens, Massachusetts",
+ "lat": 42.54,
+ "lon": -71.61,
+ "status": "building",
+ "gate": "B",
+ "capacity": "Demonstration machine (no power sales); the 400 MWe ARC plant near Richmond, Virginia is planned for the early 2030s",
+ "target": "First plasma targeted for 2027",
+ "case": "cfs-sparc-magnet",
+ "watch": [
+  "scale-physics",
+  "timing"
+ ],
+ "why": "A demonstration, not a plant, but every fusion first plant depends on what it shows. Listed because ARC's schedule hangs on it.",
+ "updates": [
+  {
+   "date": "2025-03-25",
+   "status": "building",
+   "text": "Installed the cryostat base; SPARC was then expected to come online in 2027.",
+   "src": [
+    "tc-2025-03"
+   ]
+  },
+  {
+   "date": "2026-01-07",
+   "status": "building",
+   "text": "Installed the first of 18 D-shaped superconducting magnets; the company expects SPARC to be nearly complete by end of 2026 and to make first plasma in 2027.",
+   "src": [
+    "fortune-2026-01"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tc-2025-03",
+   "title": "Bill Gates-backed Commonwealth Fusion Systems hits key reactor construction milestone",
+   "publisher": "TechCrunch",
+   "date": "2025-03-25",
+   "url": "https://techcrunch.com/2025/03/25/bill-gates-backed-commonwealth-fusion-systems-hits-key-reactor-construction-milestone"
+  },
+  {
+   "id": "fortune-2026-01",
+   "title": "Commonwealth Fusion's SPARC, Nvidia and Siemens digital twin",
+   "publisher": "Fortune",
+   "date": "2026-01-07",
+   "url": "https://fortune.com/2026/01/07/fusion-power-commonwealth-sparc-nuclear-fusion-pilot-ai-siemens-nvidia/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

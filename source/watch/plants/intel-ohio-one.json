@@ -1,0 +1,65 @@
+{
+ "slug": "intel-ohio-one",
+ "name": "Ohio One fab, module 1",
+ "org": "Intel",
+ "tech": "Leading-edge logic semiconductor fab",
+ "sector": "semis",
+ "country": "United States",
+ "place": "New Albany, Ohio",
+ "lat": 40.08,
+ "lon": -82.81,
+ "status": "building",
+ "gate": "D",
+ "capacity": "First phase about USD 28 billion of a site Intel once sized at about USD 100 billion",
+ "target": "Module 1 construction complete 2030, operations 2030 to 2031 (was 2025)",
+ "case": "",
+ "watch": [
+  "market",
+  "timing"
+ ],
+ "why": "A plant slowed on purpose to match demand. It shows the other side of FOAK risk: building capacity before the customer is sure.",
+ "updates": [
+  {
+   "date": "2025-02-28",
+   "status": "building",
+   "text": "Intel moved module 1 completion to 2030 with operations between 2030 and 2031, and module 2 to 2031/2032, to align with market demand. The first phase had been planned for 2025.",
+   "src": [
+    "intel-2025-02",
+    "th-2025-02"
+   ]
+  },
+  {
+   "date": "2026-10-22",
+   "status": "building",
+   "text": "The first major structural truss of the first fab was installed; opening remains at least 2030.",
+   "src": [
+    "axios-2026-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "intel-2025-02",
+   "title": "Ohio One construction timeline update",
+   "publisher": "Intel Newsroom",
+   "date": "2025-02-28",
+   "url": "https://newsroom.intel.com/corporate/ohio-one-construction-timeline-update"
+  },
+  {
+   "id": "th-2025-02",
+   "title": "Intel delays USD 100 billion Ohio chipmaking site to next decade",
+   "publisher": "Tom's Hardware",
+   "date": "2025-02-28",
+   "url": "https://www.tomshardware.com/tech-industry/intel-delays-usd100-billion-ohio-site-to-next-decade-first-fab-now-coming-online-in-2030"
+  },
+  {
+   "id": "axios-2026-10",
+   "title": "Intel Ohio One construction milestone",
+   "publisher": "Axios Columbus",
+   "date": "2026-10-22",
+   "url": "https://www.axios.com/local/columbus/2026/10/22/intel-ohio-one-construction-milestone-2026"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

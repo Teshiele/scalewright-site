@@ -1,0 +1,58 @@
+{
+ "slug": "sublime-holyoke",
+ "name": "Holyoke low-carbon cement plant",
+ "org": "Sublime Systems",
+ "tech": "Electrochemical cement made without a kiln",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "place": "Holyoke, Massachusetts",
+ "lat": 42.2,
+ "lon": -72.62,
+ "status": "paused",
+ "gate": "C",
+ "capacity": "30,000 tonnes a year as first announced",
+ "target": "Paused in December 2025; company exploring alternative scale-up plans",
+ "case": "",
+ "watch": [
+  "policy",
+  "financing"
+ ],
+ "why": "A first plant with an offtake from Microsoft that stalled when half its funding, a federal grant, was cancelled.",
+ "updates": [
+  {
+   "date": "2025-05-30",
+   "status": "planned",
+   "text": "DOE terminated 24 awards; Sublime's USD 86 million grant, meant to cover half the plant, was among them.",
+   "src": [
+    "wbur-2025-12"
+   ]
+  },
+  {
+   "date": "2025-12-11",
+   "status": "paused",
+   "text": "Sublime paused work in Holyoke and cut its workforce by 10%, while staying in talks with DOE. Microsoft had agreed to buy up to 622,500 tonnes of its cement over six to nine years.",
+   "src": [
+    "spg-2025-12",
+    "wbur-2025-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wbur-2025-12",
+   "title": "Massachusetts low-carbon cement maker pauses Holyoke plant",
+   "publisher": "WBUR",
+   "date": "2025-12-08",
+   "url": "https://www.wbur.org/news/2025/12/08/massachusetts-low-carbon-cement"
+  },
+  {
+   "id": "spg-2025-12",
+   "title": "US cement maker Sublime Systems pauses Holyoke plant after losing federal grant",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2025-12-11",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/fertilizers/121125-us-cement-maker-sublime-systems-pauses-holyoke-plant-after-losing-federal-grant"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

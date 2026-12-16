@@ -46,7 +46,7 @@ export function search(q, k1 = 1.4, b = 0.75) {
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
 export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
-  const quota = { book: 12, case: 5, evidence: 4, gate: 2, bench: 1, route: 0, scope: 3 };
+  const quota = { book: 12, case: 5, evidence: 4, gate: 2, bench: 1, route: 0, scope: 3, plant: 2 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -54,6 +54,8 @@ export function retrieve(query, context, routeJob, seat) {
   }
   if (context && context.kind === 'page' && typeof context.url === 'string') {
     CH.forEach((c, i) => { if (c.kind === 'book' && c.url.split('#')[0] === context.url && picked.length < 3) push(i); });
+    // A Plant watch page: read that plant's dated record first.
+    CH.forEach((c, i) => { if (c.kind === 'plant' && c.url === context.url) push(i); });
   }
   // Process routes: if a route passage ranks well (or the reader chose the compare-routes job), bring in that
   // family's overview and every route in it, so the model compares the whole set rather than one route.

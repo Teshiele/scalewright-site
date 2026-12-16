@@ -1,0 +1,57 @@
+{
+ "slug": "kairos-hermes",
+ "name": "Hermes and Hermes 2 reactors",
+ "org": "Kairos Power",
+ "tech": "Fluoride salt-cooled high-temperature reactor with TRISO pebble fuel",
+ "sector": "nuclear",
+ "country": "United States",
+ "place": "Oak Ridge, Tennessee",
+ "lat": 35.93,
+ "lon": -84.31,
+ "status": "building",
+ "gate": "B",
+ "capacity": "Hermes: low-power, non-power demonstration. Hermes 2: 50 MWe demonstration for TVA and Google",
+ "target": "Hermes 2 to begin operating by 2030",
+ "case": "",
+ "watch": [
+  "policy",
+  "timing"
+ ],
+ "why": "A step-by-step route (non-power reactor first, then a small power unit) that other advanced reactor developers are watching.",
+ "updates": [
+  {
+   "date": "2024-07-30",
+   "status": "building",
+   "text": "Construction of Hermes started, with DOE investing up to USD 303 million through ARDP; operation then projected for 2027.",
+   "src": [
+    "doe-2024-07"
+   ]
+  },
+  {
+   "date": "2026-04-17",
+   "status": "building",
+   "text": "Ground broken on Hermes 2, now a 50 MWe unit after a TVA power purchase agreement tied to Google; operations expected by 2030.",
+   "src": [
+    "ans-2026-04k"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "doe-2024-07",
+   "title": "Kairos Power starts construction of Hermes reactor",
+   "publisher": "US Department of Energy, Office of Nuclear Energy",
+   "date": "2024-07-30",
+   "url": "https://www.energy.gov/ne/articles/kairos-power-starts-construction-hermes-reactor"
+  },
+  {
+   "id": "ans-2026-04k",
+   "title": "Kairos Power breaks ground on first power-producing reactor in Oak Ridge",
+   "publisher": "American Nuclear Society, Nuclear Newswire",
+   "date": "2026-04-21",
+   "url": "https://www.ans.org/news/2026-04-21/article-7964/kairos-power-breaks-ground-on-first-powerproducing-reactor-in-oak-ridge/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

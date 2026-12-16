@@ -295,6 +295,16 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
+
+
+
+
+
+
+
+
+
+
 <!-- cases:start -->
 ## Deep tech case library
 
@@ -476,6 +486,7 @@ Evidence-backed process routes by family: what each route is, where it runs comm
 - [Battery electrode and cell manufacturing (wet coating, dry electrode, formation)](https://firsttonne.com/routes/electrode-manufacturing/): Hit yield and throughput on coating, calendering, assembly and formation; scrap rates decide the economics.
 - [Carbon capture from flue gas and air (solvents, sorbents, membranes, DAC)](https://firsttonne.com/routes/carbon-capture-solvents/): Capture CO2 at a cost per tonne that holds with real flue gas, impurities and solvent or sorbent loss.
 - [Distillation and its alternatives (dividing wall, reactive distillation, membranes, extraction)](https://firsttonne.com/routes/distillation-intensification/): Separate close boilers or azeotropes with less energy and fewer columns, with data good enough to design from.
+- [Membrane separations (gas, liquid, desalination, nanofiltration)](https://firsttonne.com/routes/membrane-separation/): Turn a coupon result into modules that keep flux and selectivity with real feeds, fouling and ageing.
 
 ### Scope of work by seat
 
@@ -520,6 +531,32 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 - [Why is clean hydrogen struggling to reach a final investment decision?](https://firsttonne.com/answers/hydrogen-cost-and-offtake/): Cost, and the offtake that cost prevents. The Department of Energy’s liftoff analysis puts clean hydrogen at 2 to 7 times the cost of fossil hydrogen, about $2 to $7 per kg, and says long-term offtake agreements must be in place before plants come online, with cost the main barrier to signing them. The IEA found low-emissions hydrogen still under 1 per cent of global production in 2024.
 - [Does early-stage public funding actually pull in private money?](https://firsttonne.com/answers/does-early-public-funding-work/): For teams that can show a path past the lab, yes. Since 2009 ARPA-E has put about $3.68 billion into more than 1,500 early energy technology projects, and by 2024 those teams had raised about $11.8 billion of private follow-on funding and formed 150 companies. A survey of 363 NSF Phase II small business projects found about 70 per cent reported sales, 19 per cent expected sales with none yet and 12 per cent had none and expected none.
 
+### Plant watch and funding calls
+
+A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.
+
+- [Plant watch](https://firsttonne.com/watch/): 19 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
+- [Funding calls](https://firsttonne.com/funding/): 8 open grants, loans and auctions with deadlines
+- [AirPlant One e-jet fuel plant](https://firsttonne.com/watch/twelve-airplant-one/): Twelve, United States; status commissioning
+- [BAM-2 silicon-carbon materials factory](https://firsttonne.com/watch/group14-bam2/): Group14 Technologies, United States; status building
+- [Cambridge Energy Storage Project](https://firsttonne.com/watch/form-cambridge/): Form Energy with Great River Energy, United States; status building
+- [Cape Station enhanced geothermal plant](https://firsttonne.com/watch/fervo-cape-station/): Fervo Energy, United States; status operating
+- [Darlington New Nuclear, Unit 1](https://firsttonne.com/watch/darlington-bwrx300/): Ontario Power Generation, Canada; status building
+- [Freedom Pines Fuels](https://firsttonne.com/watch/lanzajet-freedom-pines/): LanzaJet, United States; status ramping
+- [Hermes and Hermes 2 reactors](https://firsttonne.com/watch/kairos-hermes/): Kairos Power, United States; status building
+- [Holyoke low-carbon cement plant](https://firsttonne.com/watch/sublime-holyoke/): Sublime Systems, United States; status paused
+- [Mammoth direct air capture plant](https://firsttonne.com/watch/climeworks-mammoth/): Climeworks, Iceland; status ramping
+- [Mohawk Valley 200 mm silicon carbide fab](https://firsttonne.com/watch/wolfspeed-mohawk-valley/): Wolfspeed, United States; status operating
+- [Moses Lake silicon anode plant](https://firsttonne.com/watch/sila-moses-lake/): Sila, United States; status ramping
+- [Natrium, Kemmerer Unit 1](https://firsttonne.com/watch/natrium-kemmerer/): TerraPower, United States; status building
+- [Northvolt Ett gigafactory](https://firsttonne.com/watch/northvolt-ett/): Lyten (formerly Northvolt), Sweden; status restarting
+- [Ohio One fab, module 1](https://firsttonne.com/watch/intel-ohio-one/): Intel, United States; status building
+- [Project Cypress direct air capture hub](https://firsttonne.com/watch/project-cypress/): Battelle with Climeworks and Heirloom, United States; status paused
+- [SPARC fusion demonstration machine](https://firsttonne.com/watch/cfs-sparc/): Commonwealth Fusion Systems, United States; status building
+- [STRATOS direct air capture plant](https://firsttonne.com/watch/stratos-dac/): 1PointFive (Occidental), United States; status commissioning
+- [Stegra green steel mill](https://firsttonne.com/watch/stegra-boden/): Stegra (formerly H2 Green Steel), Sweden; status building
+- [Thacker Pass lithium, Phase 1](https://firsttonne.com/watch/thacker-pass/): Lithium Americas with General Motors, United States; status building
+
 ### Machine-readable data
 
 Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.
@@ -528,4 +565,5 @@ Free to reuse under CC BY 4.0, with a credit and a link back. Every record carri
 - [https://firsttonne.com/routes/routes.json](https://firsttonne.com/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources
 - [https://firsttonne.com/scope/scope.json](https://firsttonne.com/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it
 - [https://firsttonne.com/answers/answers.json](https://firsttonne.com/answers/answers.json): every answer with its figure and its sources
+- [https://firsttonne.com/watch/plants.json](https://firsttonne.com/watch/plants.json): every plant on the watch list with its timeline and sources; changes at https://firsttonne.com/watch/changes.json; funding calls at https://firsttonne.com/funding/calls.json
 <!-- work:end -->

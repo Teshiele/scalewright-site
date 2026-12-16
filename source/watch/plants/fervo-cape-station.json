@@ -1,0 +1,56 @@
+{
+ "slug": "fervo-cape-station",
+ "name": "Cape Station enhanced geothermal plant",
+ "org": "Fervo Energy",
+ "tech": "Enhanced geothermal systems with horizontal wells, built in 33 MW blocks",
+ "sector": "geothermal",
+ "country": "United States",
+ "place": "Beaver County, Utah",
+ "lat": 38.4,
+ "lon": -112.95,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "About 100 MW in phase one (three 33 MW blocks); a further 400 MW phase is under construction for 2028",
+ "target": "Remaining phase-one blocks due by 1 January 2027; next phase 2028",
+ "case": "",
+ "watch": [
+  "what-went-right"
+ ],
+ "why": "The first utility-scale enhanced geothermal plant to sell power. The question now is whether blocks two and three, and the 400 MW phase, come in as fast.",
+ "updates": [
+  {
+   "date": "2026-09-24",
+   "status": "commissioning",
+   "text": "The first 33 MW block synchronised to the grid and began exporting power. Offtake is fully contracted at about 900 MW, including a 396 MW agreement with Google.",
+   "src": [
+    "tge-2026-09"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "status": "operating",
+   "text": "Fervo declared commercial operation of the first block six days after synchronising, one day before its contractual date. It says the block took 23 months to build.",
+   "src": [
+    "eg-2026-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tge-2026-09",
+   "title": "Fervo Energy reports first power generation at Cape Station enhanced geothermal site, Utah",
+   "publisher": "ThinkGeoEnergy",
+   "date": "2026-09-24",
+   "url": "https://www.thinkgeoenergy.com/fervo-energy-reports-first-power-generation-at-cape-station-enhanced-geothermal-site-utah/"
+  },
+  {
+   "id": "eg-2026-10",
+   "title": "Fervo Energy declares commercial operation at Cape Station ahead of schedule",
+   "publisher": "Energy Global",
+   "date": "2026-10-05",
+   "url": "https://www.energyglobal.com/other-renewables/05102026/fervo-energy-declares-commercial-operation-at-cape-station-ahead-of-schedule/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

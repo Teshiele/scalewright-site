@@ -1,0 +1,50 @@
+{
+ "slug": "northvolt-ett",
+ "name": "Northvolt Ett gigafactory",
+ "org": "Lyten (formerly Northvolt)",
+ "tech": "Lithium-ion NMC cell manufacturing",
+ "sector": "batteries",
+ "country": "Sweden",
+ "place": "Skelleftea",
+ "lat": 64.75,
+ "lon": 20.95,
+ "status": "restarting",
+ "gate": "D",
+ "capacity": "16 GWh of existing capacity across the Swedish sites",
+ "target": "Commercial cell supply to Northvolt Dwa (Poland) from the second half of 2026",
+ "case": "northvolt",
+ "watch": [
+  "ramp-up",
+  "quality"
+ ],
+ "why": "The best-known gigafactory failure, now restarting under a new owner. Can a different team ramp the same plant?",
+ "updates": [
+  {
+   "date": "2026-02-27",
+   "status": "restarting",
+   "text": "Lyten completed its takeover of Northvolt Ett, Ett Expansion and Northvolt Labs, said it would restart operations immediately, rehire through local unions and hire more than 600 people in 12 months, and supply NMC cells to Northvolt Dwa from the second half of 2026.",
+   "src": [
+    "esn-2026-02",
+    "electrek-2026-02"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "esn-2026-02",
+   "title": "Northvolt's resurrected factory in Sweden will supply BESS cells to new owner this year",
+   "publisher": "Energy-Storage.news",
+   "date": "2026-02-27",
+   "url": "https://www.energy-storage.news/northvolts-resurrected-factory-in-sweden-will-supply-bess-cells-to-new-owner-this-year-add-1gw-data-centre-development/"
+  },
+  {
+   "id": "electrek-2026-02",
+   "title": "Lyten completes takeover of Northvolt battery sites in Sweden",
+   "publisher": "Electrek",
+   "date": "2026-02-27",
+   "url": "https://electrek.co/2026/02/27/lyten-completes-takeover-of-northvolt-battery-sites-in-sweden/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-16"
+}

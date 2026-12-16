@@ -13,13 +13,14 @@ import gen  # noqa: E402
 import routes_build  # noqa: E402
 import scope_build  # noqa: E402
 import answers_build  # noqa: E402
+import watch_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '26'
+V = '27'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -128,6 +129,8 @@ for e in data.get('evidence', []):
                             + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
 ROUTES = routes_build.add_chunks(chunks)
 SCOPE = scope_build.add_chunks(chunks, OUT)
+WPLANTS, WCALLS = watch_build.load(L['sector'], L['fail'], {c['slug'] for c in data['cases']})
+NPLANT = watch_build.add_chunks(chunks, WPLANTS)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -307,6 +310,7 @@ if api and os.path.exists(OUT + '/sitemap.xml'):
 
 # ---------------- the /me/ page: project files (shown only once email sign-in is switched on) ----------------
 shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
+shutil.copy(os.path.join(HERE, 'watch.js'), OUT + '/assets/js/watch.js')
 mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Project file &middot; Free</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Your <em>project</em> file</h1>
@@ -374,6 +378,8 @@ nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
 # ---------------- the /answers/ pages: short sourced answers to common questions ----------------
 def _ch_url(n): return f'/read/{n:02d}-' + re.sub(r'[^a-z0-9]+', '-', gen.CHS[n - 1].lower()).strip('-') + '/'
 ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
+_CBS = {c['slug']: c for c in data['cases']}
+WPL, WCL, WCH = watch_build.build_pages(gen, OUT, SITE, RHEAD, api, L['sector'], L['fail'], _CBS)
 print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # ---------------- /evidence/: one door into the four libraries ----------------
@@ -394,6 +400,10 @@ _doors = [
      'What an engineer, scientist, investor, board, founder or public funder owes the project at each of the five gates, and what counts as done.',
      'Use it when you need to know what is due before the next decision.',
      [('/scope/engineer/', 'For engineers'), ('/scope/investor/', 'For investors')]),
+    ('/watch/', f'{len(WPL)} plants, {len(WCL)} funding calls', 'Plant watch',
+     'The first-of-a-kind plants being built now, on a map, with what moved this week and the open funding calls by deadline.',
+     'Use it to see where the field is today, and come back to see what changed.',
+     [('/watch/', 'What moved this week'), ('/funding/', 'Funding deadlines')]),
     ('/answers/', f'{len(ANS["answers"])} answers', 'Sourced answers',
      'Short answers to the questions people ask most, each with the figure and the study, audit or investigation behind it.',
      'Use it when you need one number you can quote.',
@@ -403,10 +413,10 @@ _dh = ''.join(
     f'<article class="door"><p class="door-n">{esc(n)}</p><h2><a href="{h}">{esc(t)}</a></h2>'
     f'<p>{esc(d)}</p><p class="door-u">{esc(u)}</p>'
     f'<p class="door-l">' + ' '.join(f'<a href="{esc(lh)}">{esc(lt)}</a>' for lh, lt in links[:2]) + '</p>'
-    f'<a class="door-go" href="{h}">Open {esc(t[0].lower() + t[1:]) if not t.startswith("Sourced") else "the answers"} &rarr;</a></article>'
+    f'<a class="door-go" href="{h}">Open {"the answers" if t.startswith("Sourced") else "Plant watch" if t == "Plant watch" else esc(t[0].lower() + t[1:])} &rarr;</a></article>'
     for h, n, t, d, u, links in _doors)
 _ebody = f"""<section class="hero lib-hero ev-hero"><div class="wrap"><p class="kick">The evidence</p>
-<h1 class="cs-h1">Four libraries, <em>one question each.</em></h1>
+<h1 class="cs-h1">Five libraries, <em>one question each.</em></h1>
 <p class="lede w">Every figure names its public source. Pick the library that fits your question.</p></div></section>
 <section class="tight ev-sec"><div class="wrap"><div class="doors">{_dh}</div>
 <p class="ev-foot small mute">Not sure where to start? {'<a href="/ask/">Ask a question</a> and the assistant will draw on all four. Or ' if api else ''}<a href="/path/">find the reading path for your seat</a>.</p></div></section>"""
@@ -457,12 +467,19 @@ if os.path.exists(ll_path):
           f'- [Answers]({SITE}/answers/): all {len(ANS["answers"])} questions']
     for _a in ANS['answers']:
         W.append(f'- [{_a["question"]}]({SITE}/answers/{_a["slug"]}/): {_a["short"]}')
+    W += ['', '### Plant watch and funding calls', '',
+          'A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.', '',
+          f'- [Plant watch]({SITE}/watch/): {len(WPLANTS)} plants on a world map, what moved, follow a plant (RSS: {SITE}/watch/feed.xml)',
+          f'- [Funding calls]({SITE}/funding/): {len(WCALLS)} open grants, loans and auctions with deadlines']
+    for _p in sorted(WPLANTS, key=lambda p: p['name']):
+        W.append(f'- [{_p["name"]}]({SITE}/watch/{_p["slug"]}/): {_p["org"]}, {_p["country"]}; status {_p["status"]}')
     W += ['', '### Machine-readable data', '',
           'Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.', '',
           f'- [{SITE}/cases/index.json]({SITE}/cases/index.json): the coded case library (also as CSV at {SITE}/cases/cases.csv)',
           f'- [{SITE}/routes/routes.json]({SITE}/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources',
           f'- [{SITE}/scope/scope.json]({SITE}/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it',
           f'- [{SITE}/answers/answers.json]({SITE}/answers/answers.json): every answer with its figure and its sources',
+          f'- [{SITE}/watch/plants.json]({SITE}/watch/plants.json): every plant on the watch list with its timeline and sources; changes at {SITE}/watch/changes.json; funding calls at {SITE}/funding/calls.json',
           '<!-- work:end -->', '']
     open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
 

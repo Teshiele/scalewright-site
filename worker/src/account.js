@@ -92,7 +92,23 @@ function cleanProject(p) {
 }
 export async function me(env, u) {
   const { results } = await env.APP.prepare('SELECT id, created, updated, body FROM projects WHERE user_id = ?1 ORDER BY updated DESC').bind(u.id).all();
-  return { email: u.email, digest: !!u.digest, projects: results.map((r) => ({ id: r.id, created: r.created, updated: r.updated, ...JSON.parse(r.body) })) };
+  const w = await env.APP.prepare('SELECT body, weekly FROM watch_prefs WHERE user_id = ?1').bind(u.id).first();
+  return { email: u.email, digest: !!u.digest, projects: results.map((r) => ({ id: r.id, created: r.created, updated: r.updated, ...JSON.parse(r.body) })),
+    watch: { ...(w ? JSON.parse(w.body) : { plants: [], sectors: [] }), weekly: !!(w && w.weekly) } };
+}
+
+// ---------- Plant watch: follows and the weekly email ----------
+const SLUG = /^[a-z0-9][a-z0-9-]{1,60}$/;
+function cleanWatch(b) {
+  const list = (x) => [...new Set((Array.isArray(x) ? x : []).filter((s) => typeof s === 'string' && SLUG.test(s)))].slice(0, 100);
+  return { plants: list(b && b.plants), sectors: list(b && b.sectors).slice(0, 20) };
+}
+export async function saveWatch(env, u, body) {
+  const w = cleanWatch(body);
+  const weekly = body && typeof body.weekly === 'boolean' ? (body.weekly ? 1 : 0) : null;
+  await env.APP.prepare('INSERT INTO watch_prefs (user_id, body, weekly) VALUES (?1, ?2, COALESCE(?3, 0)) ' +
+    'ON CONFLICT(user_id) DO UPDATE SET body = excluded.body, weekly = COALESCE(?3, watch_prefs.weekly)').bind(u.id, JSON.stringify(w), weekly).run();
+  return { ok: true, ...w };
 }
 export async function save(env, u, body) {
   const p = cleanProject(body && body.project), text = JSON.stringify(p);
@@ -120,6 +136,7 @@ export async function setDigest(env, u, body) {
 export async function deleteAccount(env, u) {
   await env.APP.batch([
     env.APP.prepare('DELETE FROM projects WHERE user_id = ?1').bind(u.id),
+    env.APP.prepare('DELETE FROM watch_prefs WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
   ]);
@@ -131,7 +148,8 @@ async function unsubSig(env, id) { return (await sha('first-tonne-unsub|' + id +
 export async function unsubscribe(env, body) {
   const [id, s] = String((body && body.stop) || '').split('.');
   if (!/^[\w-]{8,20}$/.test(id) || s !== (await unsubSig(env, id))) return false;
-  await env.APP.prepare('UPDATE users SET digest = 0 WHERE id = ?1').bind(id).run();
+  // One click stops every email: the monthly check-in and the weekly Plant watch.
+  await env.APP.batch([env.APP.prepare('UPDATE users SET digest = 0 WHERE id = ?1').bind(id), env.APP.prepare('UPDATE watch_prefs SET weekly = 0 WHERE user_id = ?1').bind(id)]);
   return true;
 }
 
@@ -179,5 +197,53 @@ export async function monthly(env) {
     const text = 'Your monthly First Tonne check-in\n\n' + gates.map((g) => `${g.name}: next is Gate ${g.gate}, ${g.text}`).join('\n') +
       (mine.length ? '\n\nNew cases:\n' + mine.map((c) => `${c.title} ${site}/cases/${c.slug}/`).join('\n') : '') + `\n\nStop these emails: ${ulink}\n`;
     try { await send(env, u.email, 'Your monthly First Tonne check-in', html, text); } catch (e) { console.log('check-in email failed', e && e.message); }
+  }
+}
+
+// ---------- the weekly Plant watch email (cron, runs daily) ----------
+// Readers who ticked "email me every week" get, at most once in seven days: what moved at the plants they follow
+// (or at every plant, if they follow none), funding deadlines in the next 45 days for their sectors, and new cases.
+// The site publishes the facts as JSON (/watch/changes.json, /funding/calls.json), so the email can never say
+// anything the site does not. Nothing new means no email.
+const fmt = (d) => { const [y, m, dd] = String(d).split('-'); const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return dd ? `${+dd} ${M[+m - 1]} ${y}` : d; };
+export async function weekly(env) {
+  if (!on(env)) return;
+  const { results: users } = await env.APP.prepare(
+    "SELECT u.id AS id, u.email AS email, w.body AS body, COALESCE(w.last_weekly, date('now', '-7 days')) AS since FROM users u JOIN watch_prefs w ON w.user_id = u.id " +
+    "WHERE w.weekly = 1 AND (w.last_weekly IS NULL OR w.last_weekly <= date('now', '-7 days')) ORDER BY COALESCE(w.last_weekly, '2000') LIMIT 20").all();
+  if (!users.length) return;
+  const site = env.SITE_URL || 'https://firsttonne.com';
+  let ch = [], calls = [];
+  try {
+    const [a, b] = await Promise.all([fetch(site + '/watch/changes.json').then((r) => r.json()), fetch(site + '/funding/calls.json').then((r) => r.json())]);
+    ch = a.changes || []; calls = b.calls || [];
+  } catch (e) { console.log('weekly: feeds unavailable', e && e.message); return; }
+  const today = new Date().toISOString().slice(0, 10), horizon = new Date(Date.now() + 45 * 864e5).toISOString().slice(0, 10);
+  const seen = new Map(((await env.APP.prepare('SELECT slug, first_seen FROM case_seen').all()).results || []).map((r) => [r.slug, r.first_seen]));
+  for (const u of users) {
+    const w = JSON.parse(u.body || '{}'), plants = new Set(w.plants || []), sectors = new Set(w.sectors || []);
+    const since = String(u.since).slice(0, 10);
+    const fresh = ch.filter((c) => (c.added || c.date) > since);
+    const mine = plants.size || sectors.size ? fresh.filter((c) => plants.has(c.plant) || sectors.has(c.sector)) : fresh;
+    const other = plants.size || sectors.size ? fresh.filter((c) => !mine.includes(c)).slice(0, 3) : [];
+    const dl = calls.map((c) => ({ c, d: (c.deadlines || []).filter((x) => x >= today).sort()[0] }))
+      .filter((x) => x.d && x.d <= horizon && (!sectors.size || (x.c.sectors || []).some((s) => s === 'all' || s === 'all-energy' || sectors.has(s))))
+      .sort((a, b) => (a.d < b.d ? -1 : 1)).slice(0, 5);
+    const cases = LIB.cases.filter((c) => (seen.get(c.slug) || '') > since && (!sectors.size || sectors.has(c.sector))).slice(0, 4);
+    await env.APP.prepare('UPDATE watch_prefs SET last_weekly = ?1 WHERE user_id = ?2').bind(today, u.id).run();
+    if (!mine.length && !dl.length && !cases.length) continue;
+    const li = (c) => `<li><a href="${site}/watch/${c.plant}/"><b>${esc(c.name)}</b></a> (${esc(c.org)}), ${esc(fmt(c.date))}: ${esc(c.text)} <span style="color:#777">Source: ${c.sources.map((s) => `<a href="${esc(s.url)}" style="color:#777">${esc(s.publisher)}</a>`).join(', ')}</span></li>`;
+    const ulink = `${site}/me/?stop=${u.id}.${await unsubSig(env, u.id)}`;
+    const html = shell('<p><b>This week on First Tonne Plant watch</b></p>' +
+      (mine.length ? `<p>What moved${plants.size || sectors.size ? ' at the plants you follow' : ''}:</p><ul>${mine.slice(0, 8).map(li).join('')}</ul>` : '') +
+      (other.length ? `<p>Elsewhere on the watch list:</p><ul>${other.map(li).join('')}</ul>` : '') +
+      (dl.length ? `<p>Funding deadlines in the next six weeks:</p><ul>${dl.map((x) => `<li><a href="${site}/funding/#${esc(x.c.id)}">${esc(x.c.title)}</a>: ${esc(fmt(x.d))}. ${esc(x.c.amount)}</li>`).join('')}</ul>` : '') +
+      (cases.length ? `<p>New in the case library:</p><ul>${cases.map((c) => `<li><a href="${site}/cases/${c.slug}/">${esc(c.title)}</a></li>`).join('')}</ul>` : '') +
+      `<p><a href="${site}/watch/">Open Plant watch</a> · <a href="${site}/funding/">All funding calls</a></p>` +
+      `<p style="color:#777;font-size:12px">You get this because you asked for the weekly Plant watch email. <a href="${esc(ulink)}">Stop all emails</a> · <a href="${site}/me/">Change what you follow</a></p>`);
+    const text = 'This week on First Tonne Plant watch\n\n' + mine.slice(0, 8).map((c) => `${c.name} (${c.org}), ${fmt(c.date)}: ${c.text}\n${site}/watch/${c.plant}/`).join('\n\n') +
+      (dl.length ? '\n\nFunding deadlines:\n' + dl.map((x) => `${x.c.title}: ${fmt(x.d)} ${site}/funding/#${x.c.id}`).join('\n') : '') +
+      (cases.length ? '\n\nNew cases:\n' + cases.map((c) => `${c.title} ${site}/cases/${c.slug}/`).join('\n') : '') + `\n\nStop all emails: ${ulink}\n`;
+    try { await send(env, u.email, 'This week on Plant watch', html, text); } catch (e) { console.log('weekly email failed', e && e.message); }
   }
 }

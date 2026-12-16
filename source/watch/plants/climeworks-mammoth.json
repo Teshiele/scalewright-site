@@ -1,0 +1,57 @@
+{
+ "slug": "climeworks-mammoth",
+ "name": "Mammoth direct air capture plant",
+ "org": "Climeworks",
+ "tech": "Solid sorbent direct air capture with mineral storage",
+ "sector": "carbon",
+ "country": "Iceland",
+ "place": "Hellisheidi",
+ "lat": 64.04,
+ "lon": -21.4,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "Nameplate not restated in the sources below; see the case for the history",
+ "target": "New sorbent and mechanical upgrades across all 12 collector containers of one module by end of 2026",
+ "case": "climeworks-orca-mammoth",
+ "watch": [
+  "ramp-up",
+  "scale-physics"
+ ],
+ "why": "The largest operating direct air capture plant, and a public record of how far a first plant can fall short of nameplate before upgrades.",
+ "updates": [
+  {
+   "date": "2026-09-10",
+   "status": "ramping",
+   "text": "Climeworks said net removal output rose more than fivefold in the first half of 2026 and operating costs more than halved over the year.",
+   "src": [
+    "carbonpulse-2026-09"
+   ]
+  },
+  {
+   "date": "2026-09-11",
+   "status": "ramping",
+   "text": "Upgrades to the sorbent and the mechanical design, run on two collector containers for over six months, more than doubled throughput; they are to be rolled out across all 12 containers of one module by end of 2026. These are company figures.",
+   "src": [
+    "carbonherald-2026-09"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "carbonpulse-2026-09",
+   "title": "Climeworks reports fivefold Mammoth output increase, over 50% cut in operating costs",
+   "publisher": "Carbon Pulse",
+   "date": "2026-09-10",
+   "url": "https://carbon-pulse.com/549103/"
+  },
+  {
+   "id": "carbonherald-2026-09",
+   "title": "Climeworks hits new DAC milestone, achieving major CO2 capture increase at lower costs",
+   "publisher": "Carbon Herald",
+   "date": "2026-09-11",
+   "url": "https://carbonherald.com/climeworks-hits-new-dac-milestone-achieving-major-co2-capture-increase-at-lower-costs/"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-16"
+}
