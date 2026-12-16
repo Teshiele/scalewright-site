@@ -89,7 +89,7 @@ def build_pages(gen, OUT, SITE, head, api, ch_url):
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Straight <em>answers</em>, with the source</h1>
 <p class="lede w">{esc(d["about"])}</p></div></section>
 <section class="tight"><div class="wrap prose">{rows}
-<p class="rnote">Every answer and its sources are also machine-readable at <a href="/answers/answers.json">/answers/answers.json</a> (CC BY 4.0). If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
+<p class="rnote">If your question is not here, the assistant answers from the same sources plus the full text of the books and {len(glob.glob(os.path.join(HERE, "cases", "*.json")))} coded cases.</p></div></section>'''
     feed = {'name': 'First Tonne answers', 'url': SITE + '/answers/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': d['about'], 'count': len(d['answers']),
             'records': [{'slug': a['slug'], 'question': a['question'], 'answer': a['short'], 'url': SITE + f'/answers/{a["slug"]}/',

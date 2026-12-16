@@ -326,7 +326,8 @@ def build(g, L):
 <section class="tight" id="who"><div class="wrap g2" style="align-items:center"><div><p class="kick">Who is behind it</p><h2>Founded by Teshiele Devprasad</h2><p class="mute">{g.BIO_SHORT}</p><p><a class="btn ghost" href="/about/">About the author</a></p></div><div>{g.photo('ph-a')}</div></div></section>
 <section class="alt tight" id="cite"><div class="wrap g2" style="align-items:start"><div><p class="kick">How to cite</p><h2>Using this reference</h2></div><div class="prose">
 <p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; First Tonne case library, FirstTonne.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
-<p>Each source keeps its own copyright; follow the links to the originals.</p></div></div></section>'''
+<p>Each source keeps its own copyright; follow the links to the originals.</p>
+<p>If you want the underlying data rather than the pages, the case library, the process routes, the scope of work and the answers are each published as JSON under a Creative Commons Attribution 4.0 licence: <a href="/cases/index.json">/cases/index.json</a>, <a href="/routes/routes.json">/routes/routes.json</a>, <a href="/scope/scope.json">/scope/scope.json</a> and <a href="/answers/answers.json">/answers/answers.json</a>.</p></div></div></section>'''
     page('/reference/', 'About this reference: scope, method, sources and editorial standards',
          'How First Tonne works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
          ref, cur='/about/')

@@ -120,7 +120,7 @@ def build_pages(gen, OUT, SITE, head, api, V='1'):
 <p class="lede w">For each seat, at each of the five gates: the deliverables, what counts as done, how long it takes, and what usually goes missing. Built from public audit and regulator guidance and from what was absent in the cases that failed.</p></div></section>
 <section class="tight"><div class="wrap prose"><ul class="rfam">{items}</ul>
 <p>Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
-<p class="rnote">More seats are being written. Each one is published only once its sources are checked. Every seat, gate and deliverable is also machine-readable at <a href="/scope/scope.json">/scope/scope.json</a> (CC BY 4.0).</p></div></section>'''
+<p class="rnote">More seats are being written. Each one is published only once its sources are checked.</p></div></section>'''
     ndel = sum(sum(len(g['deliverables']) for g in v['gates']) for v in S.values())
     feed = {'name': 'First Tonne scope of work by seat and gate', 'url': SITE + '/scope/',
             'license': 'https://creativecommons.org/licenses/by/4.0/',
