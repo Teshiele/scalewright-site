@@ -25,7 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK='16'
+V_DOCK='19'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -43,20 +43,30 @@ try:
 except Exception: ASK = False; TS_KEY = ''; API_URL = ''
 if ASK: NAV.insert(0,('/ask/','Ask'))
 def betanote():
-    """A small beta mark and a box for a sentence about the site, in every footer while the
-    assistant is in testing. It posts to the Worker's /note route; nothing is stored in the page."""
+    """The small beta mark in the footer's More column, pointing at the feedback strip above it."""
     if not ASK: return ''
-    return ('<p class="small mute" style="margin:0 0 10px"><b>Beta</b> &middot; '
-            '<a href="#" class="ftnote-open">Tell us what would help</a></p>'
-            f'<form class="ftnote" hidden data-api="{API_URL}">'
-            '<label class="ftl" for="ftnote-t">What did you come for and not find?</label>'
-            '<textarea id="ftnote-t" rows="2" maxlength="1000" '
-            'placeholder="The thing you were looking for, or what looked wrong."></textarea>'
-            '<label class="ftl" for="ftnote-w">What would you want a tool like this to do for your scale-up?</label>'
+    return '<p class="small mute" style="margin:0 0 10px"><span class="beta" style="margin-left:0">Beta</span> <a href="#feedback">Send feedback</a></p>'
+
+def betastrip():
+    """An open feedback strip above the footer on every page while the site is in beta. It used to
+    be a closed link in the last footer column, which nobody found. It posts to the Worker's /note
+    route, which keeps the words written and the page they were written on; no name, no email."""
+    if not ASK: return ''
+    return (f'<section class="ftbeta" id="feedback" aria-labelledby="ftbeta-h"><div class="wrap">'
+            '<div class="ftb-l"><p class="kick mb0"><span class="beta" style="margin-left:0">Beta</span></p>'
+            '<h2 id="ftbeta-h">Tell us what would help</h2>'
+            '<p class="small mute">First Tonne is new and built in the open. Both questions are optional. '
+            'We keep what you write and the page you were on, with no name or email.</p></div>'
+            f'<form class="ftnote" data-api="{API_URL}">'
+            '<div class="ftb-q"><label class="ftl" for="ftnote-t">What did you come for and not find?</label>'
+            '<textarea id="ftnote-t" rows="3" maxlength="1000" '
+            'placeholder="The thing you were looking for, or what looked wrong."></textarea></div>'
+            '<div class="ftb-q"><label class="ftl" for="ftnote-w">What would you want a tool like this to do for your scale-up?</label>'
             '<textarea id="ftnote-w" rows="3" maxlength="1000" '
-            'placeholder="Anything. The thing that would actually save you a week."></textarea>'
-            '<button class="btn sm" type="submit">Send</button>'
-            '<p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></form>')
+            'placeholder="Anything. The thing that would actually save you a week."></textarea></div>'
+            '<div class="ftb-go"><button class="btn sm" type="submit">Send</button>'
+            '<p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></div></form>'
+            '</div></section>\n')
 
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
@@ -196,7 +206,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=29">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=30">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -208,7 +218,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <main id="main">
 {body}
 {nextstep(path)}</main>
-<footer class="ft"><div class="wrap">
+{betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
 <div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
 <div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/routes/">The route library</a></li><li><a href="/answers/">Sourced answers</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/estimate/">Score your estimate</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
@@ -218,7 +228,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
-var o=document.querySelector('.ftnote-open'),f=document.querySelector('.ftnote');if(o&&f){{o.addEventListener('click',function(e){{e.preventDefault();f.hidden=!f.hidden;if(!f.hidden)f.querySelector('textarea').focus()}});
+var f=document.querySelector('.ftnote');if(f){{
 f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t'),w=document.getElementById('ftnote-w');
 if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};

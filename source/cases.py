@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '10'  # bump to bust caches of cases.css / cases.js
+V = '11'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -319,6 +319,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 </div></section>
 <section class="alt tight" id="library"><div class="wrap"><div class="fwrap">{filters}{fbar}
 <div class="cgrid" id="cgrid">{''.join(card(c) for c in ordered)}</div>
+<p class="cmore" id="cmore" hidden><button type="button" class="btn ghost">Show all {len(CASES)} cases</button></p>
 <p class="empty" id="empty" hidden>No cases match those filters yet. <button type="button" class="linkbtn" data-clear>Clear filters</button></p>
 </div></div></section>
 <section class="tight"><div class="wrap"><p class="kick">By the numbers</p><h2>What the library shows so far</h2>

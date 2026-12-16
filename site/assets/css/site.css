@@ -1105,3 +1105,21 @@ body.ftp-on{overflow:hidden}
 .ccon .cc-main{display:flex}
 .ccon .cc-main>.aform{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .ccon .cc-main>.aform textarea{flex:1 1 auto}
+
+/* A page header runs straight into its first section. The hero's own bottom padding plus the next
+   section's top padding left 140 to 180px of empty band under every library page header. */
+.lib-hero{padding-bottom:30px}
+.lib-hero+section{padding-top:34px}
+@media (max-width:760px){.lib-hero{padding-bottom:18px}.lib-hero+section{padding-top:24px}}
+
+/* The beta feedback strip: open, above the footer, on every page. */
+.ftbeta{padding:46px 0 50px;border-top:1px solid #16202C;background:linear-gradient(180deg,#0A0F16,#080C12)}
+.ftbeta .wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:start}
+.ftbeta h2{font-size:26px;margin:10px 0 8px}
+.ftbeta .ftb-l .small{max-width:34ch;margin:0}
+.ftbeta .ftnote{margin:0;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px;align-items:end}
+.ftbeta .ftl{margin:0 0 6px;font-size:14px;color:var(--soft)}
+.ftbeta .ftb-go{grid-column:1/-1;display:flex;align-items:center;gap:16px}
+.ftbeta .ftb-go .btn{margin:0}
+.ftbeta .ftnote-ok{margin:0}
+@media (max-width:860px){.ftbeta .wrap{grid-template-columns:1fr;gap:18px}.ftbeta .ftnote{grid-template-columns:1fr}}

@@ -151,3 +151,10 @@
 .pf-l{margin:14px 0 0;padding-left:22px}
 .pf-l li{margin-bottom:9px;line-height:1.5}
 @media (max-width:760px){.pf-g{grid-template-columns:1fr;gap:20px}}
+
+/* The case library index: 142 cards three across made a 17,000px page. It now uses the console's
+   width, four across on a wide screen, and shows the first 24 with a button for the rest. Any filter
+   or search shows every match. */
+#library>.wrap{max-width:1380px}
+@media (min-width:1280px){#library .cgrid{grid-template-columns:repeat(4,1fr)}}
+.cmore{text-align:center;margin:26px 0 0}
