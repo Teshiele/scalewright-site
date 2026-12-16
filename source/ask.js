@@ -47,13 +47,19 @@
   /* bot check */
   var tsId = null, tsBlocked = false;
   function token() {
+    // The check renders in the page and calls back when it passes. If it renders and never
+    // calls back, which happens on some networks and in some browsers, nothing below ever
+    // runs and no request is ever sent, so the page waits for ever. Hence the clock.
     return new Promise(function (resolve, reject) {
       if (!KEY) return resolve('');
       if (!window.turnstile) return reject(new Error('blocked'));
+      var late = setTimeout(function () { reject(new Error('check')); }, 25000);
+      var pass = function (t) { clearTimeout(late); resolve(t); };
+      var stop = function (e) { clearTimeout(late); reject(e); };
       try {
         if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
-        tsId = window.turnstile.render($('#atsw'), { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
-      } catch (e) { reject(e); }
+        tsId = window.turnstile.render($('#atsw'), { sitekey: KEY, size: 'flexible', callback: pass, 'error-callback': function () { stop(new Error('check')); }, 'timeout-callback': function () { stop(new Error('check')); }, 'expired-callback': function () { stop(new Error('check')); } });
+      } catch (e) { stop(e); }
     });
   }
   /* Some office, campus and government networks block challenges.cloudflare.com, so the bot-check script never

@@ -67,9 +67,12 @@
       /* Some networks block challenges.cloudflare.com, so the check never loads. Say what is wrong rather than
          asking the visitor to try again at something that cannot succeed. */
       if (!window.turnstile) return reject(new Error('The bot check cannot load on this network, so signing in will not work from here. Some office, campus and government networks block it. The case library, the routes, the answers and the calculators all work without it.'));
+      var late = setTimeout(function () { reject(new Error('The bot check did not complete. Please try again.')); }, 25000);
+      var pass = function (t) { clearTimeout(late); resolve(t); };
+      var stop = function (e) { clearTimeout(late); reject(e); };
       try { if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
-        tsId = window.turnstile.render(el, { sitekey: KEY, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('The bot check did not complete. Please try again.')); } });
-      } catch (e) { reject(e); }
+        tsId = window.turnstile.render(el, { sitekey: KEY, size: 'flexible', callback: pass, 'error-callback': function () { stop(new Error('The bot check did not complete. Please try again.')); }, 'timeout-callback': function () { stop(new Error('The bot check did not complete. Please try again.')); }, 'expired-callback': function () { stop(new Error('The bot check did not complete. Please try again.')); } });
+      } catch (e) { stop(e); }
     });
   }
   function signin() {

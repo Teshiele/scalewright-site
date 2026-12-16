@@ -241,10 +241,14 @@
       if (!M.dataset.sitekey) return resolve('');
       if (!window.turnstile) return reject(new Error('blocked'));
       var box = $('#tsw');
+      // A check that renders and never calls back would leave the page waiting for ever.
+      var late = setTimeout(function () { reject(new Error('check')); }, 25000);
+      var pass = function (t) { clearTimeout(late); resolve(t); };
+      var stop = function (e) { clearTimeout(late); reject(e); };
       try {
         if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
-        tsId = window.turnstile.render(box, { sitekey: M.dataset.sitekey, size: 'flexible', callback: resolve, 'error-callback': function () { reject(new Error('check')); } });
-      } catch (e) { reject(e); }
+        tsId = window.turnstile.render(box, { sitekey: M.dataset.sitekey, size: 'flexible', callback: pass, 'error-callback': function () { stop(new Error('check')); }, 'timeout-callback': function () { stop(new Error('check')); }, 'expired-callback': function () { stop(new Error('check')); } });
+      } catch (e) { stop(e); }
     });
   }
   /* The bot-check script is blocked on some networks. The instant match above needs no check and still works,
