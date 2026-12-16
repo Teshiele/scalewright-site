@@ -25,3 +25,9 @@ CREATE TABLE IF NOT EXISTS signals (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INT
 CREATE INDEX IF NOT EXISTS signals_day ON signals (day);
 CREATE INDEX IF NOT EXISTS signals_mon ON signals (mon);
 CREATE INDEX IF NOT EXISTS signals_gap ON signals (no_case_match, unknown_names);
+-- What people type in the "what was missing" box. Kept separate from signals so the table can be
+-- added without touching one that already exists. rid joins a note to the briefing it is about;
+-- a note sent from the footer has no rid and carries the page it was written on instead.
+CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL,
+  kind TEXT NOT NULL, rid INTEGER, vote TEXT, page TEXT, note TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS notes_day ON notes (day);

@@ -29,6 +29,8 @@
   }
   // rotating word in the home kicker, drawn in the wordmark style: tonne, wafer, dose, gigawatt-hour
   d.querySelectorAll('.rot[data-words]').forEach(function (r) {
+    // the header mark only rotates where there is room for "gigawatt-hour" beside the menu
+    if (r.classList.contains('lrot') && window.innerWidth < 760) return;
     var w = r.getAttribute('data-words').split('|'), i = 0, b = r.querySelector('b');
     var first = b.querySelector('.ftw'); if (first) play(first);
     setInterval(function () {

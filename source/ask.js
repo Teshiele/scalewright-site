@@ -121,8 +121,10 @@
     ['too-general', 'Too general'], ['too-long', 'Too long'], ['something-wrong', 'Something looks wrong']];
   function fbBox() {
     return '<div class="afb" id="afb"><span class="small">Was this useful?</span> <button type="button" class="btn sm ghost" data-v="up" aria-label="Yes, useful">Yes</button> ' +
-      '<button type="button" class="btn sm ghost" data-v="down" aria-label="No, not useful">No</button><div class="afbt" hidden><p class="small mute">Anything to add? Tap any that apply. We keep only these taps, never your question.</p>' +
+      '<button type="button" class="btn sm ghost" data-v="down" aria-label="No, not useful">No</button><div class="afbt" hidden><p class="small mute">Anything to add? Tap any that apply.</p>' +
       TAGS.map(function (t) { return '<button type="button" class="afbtag" aria-pressed="false" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') +
+      '<label class="afbl" for="afbnote">What was missing, in your own words? Optional.</label>' +
+      '<textarea id="afbnote" class="afbnote" rows="3" maxlength="1000" placeholder="The part it got wrong, or the thing you came for and did not get."></textarea>' +
       '<button type="button" class="btn sm" id="afbsend">Send</button></div><p class="small mute afbok" hidden>Thank you. This shapes what we add next.</p></div>';
   }
   function fbWire(j) {
@@ -134,7 +136,7 @@
     box.querySelector('#afbsend').addEventListener('click', function () {
       var tags = all('.afbtag[aria-pressed=true]').map(function (b) { return b.dataset.t; });
       fetch(API.replace(/\/ask$/, '/feedback'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vote: vote, rid: j.rid || null, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
+        body: JSON.stringify({ vote: vote, rid: j.rid || null, note: (box.querySelector('#afbnote') || {}).value || '', page: location.pathname, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
       box.querySelector('.afbt').hidden = true; all('[data-v]').forEach(function (x) { x.disabled = true; }); box.querySelector('.afbok').hidden = false;
     });
   }

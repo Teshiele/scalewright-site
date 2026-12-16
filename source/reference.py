@@ -121,7 +121,15 @@ def stats(cs):
     fl = collections.Counter(f for c in cs for f in c['failures'] if f in FAILS)
     npl = collections.Counter((c.get('metrics') or {}).get('nameplate') for c in cs)
     np_n = npl['reached'] + npl['partly'] + npl['never']
-    return dict(n=n, src=src, sect=sect, oc=oc, gate=gate, fl=fl, np_reached=npl['reached'], np_n=np_n, np_never=npl['never'])
+    # money read out of the coded cases: one figure per case, never two, so nothing is counted twice.
+    # Final cost if it is public, else the plan, else the capital the company raised. USD millions.
+    money_m, money_n = 0, 0
+    for c in cs:
+        m = c.get('metrics') or {}
+        v = m.get('cost_final_usd_m') or m.get('cost_plan_usd_m') or m.get('capital_raised_usd_m')
+        if v: money_m += v; money_n += 1
+    return dict(n=n, src=src, sect=sect, oc=oc, gate=gate, fl=fl, np_reached=npl['reached'], np_n=np_n, np_never=npl['never'],
+                money_bn=round(money_m / 1000), money_n=money_n)
 
 
 def pc(a, b): return round(100 * a / b) if b else 0
@@ -250,20 +258,20 @@ def build(g, L):
         for sl, t, g, o, f in tick)
 
     home = f'''<section class="lib-hero chero"><div class="wrap chero-t">
-<p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
 <h1 class="chero-h">Make better deep tech scale-up decisions, <em>before they cost a plant</em>{ast()}</h1>
 </div>
 <div class="wrap cwrap">
 {(f"""<div class="ccard ccon">
-<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span>
-<span class="cc-live">Reads the library, then answers with its sources</span></div>
+<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up decision engine</span><span class="beta">Beta</span>
+<span class="cc-live">Coded cases, government reports and published calculators &mdash; and the live web when your question is newer than the library</span></div>
 <div class="cc-body">
 <aside class="cc-rail" aria-label="What the assistant reads">
 <p class="cc-rl">The library</p>
 <div class="crr"><b>{S["n"]}</b><span>scale-ups, read and coded</span></div>
+<div class="crr crr-m"><b>USD&nbsp;{S["money_bn"]}bn</b><span>of plant cost and capital, where published</span></div>
 <div class="crr"><b>{S["src"]}</b><span>cited sources, {S["sect"]} sectors</span></div>
 <div class="crr"><b>27</b><span>government audits, full text</span></div>
-<div class="crr"><b>{len(BOOKS)}</b><span>books on this problem alone</span></div>
+<div class="crr"><b>{sum(len(b["ch"]) for b in BOOKS)}</b><span>chapters of scale-up method, cited throughout</span></div>
 <p class="cc-rl">Where they were decided</p>
 <div class="cgs">{rail_gates}</div>
 <p class="cc-rl">How they ended</p>
