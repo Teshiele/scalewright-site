@@ -97,16 +97,37 @@
         '<p class="small mute">Method: ' + (src.url ? '<a href="' + esc(src.url) + '"' + (/^https?:/.test(src.url) ? ' rel="noopener"' : '') + '>' + esc(src.label) + '</a>' : esc(src.label || '')) + '. Try it yourself on the <a href="/calc/">calculators page</a>.</p></details>';
     }).join('') + '</div>';
   }
+  var TAGS = [['saved-time', 'Saved me time'], ['needed-numbers', 'Needed more numbers'], ['missing-case', 'Missed a case or source'],
+    ['too-general', 'Too general'], ['too-long', 'Too long'], ['something-wrong', 'Something looks wrong']];
+  function fbBox() {
+    return '<div class="afb" id="afb"><span class="small">Was this useful?</span> <button type="button" class="btn sm ghost" data-v="up" aria-label="Yes, useful">Yes</button> ' +
+      '<button type="button" class="btn sm ghost" data-v="down" aria-label="No, not useful">No</button><div class="afbt" hidden><p class="small mute">Anything to add? Tap any that apply. We keep only these taps, never your question.</p>' +
+      TAGS.map(function (t) { return '<button type="button" class="afbtag" aria-pressed="false" data-t="' + t[0] + '">' + t[1] + '</button>'; }).join('') +
+      '<button type="button" class="btn sm" id="afbsend">Send</button></div><p class="small mute afbok" hidden>Thank you. This shapes what we add next.</p></div>';
+  }
+  function fbWire(j) {
+    var box = document.getElementById('afb'); if (!box) return; var vote = '';
+    var all = function (sel) { return Array.prototype.slice.call(box.querySelectorAll(sel)); };
+    all('[data-v]').forEach(function (b) { b.addEventListener('click', function () {
+      vote = b.dataset.v; all('[data-v]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); box.querySelector('.afbt').hidden = false; }); });
+    all('.afbtag').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+    box.querySelector('#afbsend').addEventListener('click', function () {
+      var tags = all('.afbtag[aria-pressed=true]').map(function (b) { return b.dataset.t; });
+      fetch(API.replace(/\/ask$/, '/feedback'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ vote: vote, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
+      box.querySelector('.afbt').hidden = true; all('[data-v]').forEach(function (x) { x.disabled = true; }); box.querySelector('.afbok').hidden = false;
+    });
+  }
   function show(j, d) {
     state.last = j;
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
       return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '';
     var fu = j.follow_ups.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + j.follow_ups.map(function (f) { return '<button type="button" class="afq">' + esc(f) + '</button>'; }).join('') + '</div>' : '';
     out.innerHTML = '<div class="agrid"><article class="aans" id="aans"><p class="kick">Answer</p><h2>' + esc(j.title) + '</h2>' + blocks(j) +
-      '<div class="aact"><button type="button" class="btn sm ghost" id="acopy">Copy</button><button type="button" class="btn sm ghost" id="aword">Download as Word</button></div>' +
+      fbBox() + '<div class="aact"><button type="button" class="btn sm ghost" id="acopy">Copy</button><button type="button" class="btn sm ghost" id="aword">Download as Word</button></div>' +
       working(j) + srcs + '<p class="note">Written by an AI model from the sources listed. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + next(j, d) + fu + '</aside></div>';
-    $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
+    fbWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -121,7 +142,7 @@
     var b = $('#acopy'); navigator.clipboard.writeText(plain(state.last)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
   }
   function word() {
-    var j = state.last, a = $('#aans').cloneNode(true); $$('.aact,.note', a).forEach(function (x) { x.remove(); });
+    var j = state.last, a = $('#aans').cloneNode(true); $$('.aact,.note,.afb', a).forEach(function (x) { x.remove(); });
     $$('a', a).forEach(function (x) { if (!/^https?:/.test(x.getAttribute('href'))) x.setAttribute('href', location.origin + x.getAttribute('href')); });
     var doc = '<html><head><meta charset="utf-8"><title>' + esc(j.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.4}h2{font-size:16pt}h3{font-size:13pt}a.cite{vertical-align:super;font-size:8pt}</style></head><body>' +
       a.innerHTML + '<p style="color:#666;font-size:9pt">From the scale-up assistant at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it.</p></body></html>';
