@@ -170,11 +170,10 @@ const BASE_TOOLS = [...CALC.TOOLS, {
 export const TOOLS_API = BASE_TOOLS.map((t) => {
   const sch = { ...t.input_schema, properties: { run_label: { type: 'string', description: 'Short label for this run, like "As planned" or "With a focused pilot".' }, ...t.input_schema.properties },
     required: ['run_label', ...(t.input_schema.required || [])] };
-  const tool = { ...t, input_schema: sch };
-  return t.name === 'unit_economics' ? tool : { ...tool, strict: true };
+  // Not strict: with the briefing's output schema, strict tools push the compiled grammar past the API's size limit.
+  // runTool checks every input and returns a tool error the model can correct.
+  return { ...t, input_schema: sch };
 });
-// The API allows at most 16 nullable (union-typed) parameters across strict tools; unit_economics has 6 optional
-// inputs, so it runs without strict (runTool strips nulls and reports bad input as a tool error).
 export function runTool(name, input) {
   const { run_label, ...rest } = input || {};
   const w = name === 'library_benchmark' ? libraryBenchmark(rest) : CALC.runTool(name, rest);
