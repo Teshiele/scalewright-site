@@ -1,0 +1,96 @@
+{
+ "slug": "stap-cells-riken",
+ "title": "STAP cells: a stem-cell shortcut that nobody could repeat",
+ "org": "RIKEN Center for Developmental Biology",
+ "tech": "Stimulus-triggered acquisition of pluripotency: making stem cells by stressing ordinary cells",
+ "sector": "pharma",
+ "country": "Japan",
+ "years": "2014",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "leadership"
+ ],
+ "roles": [
+  "scientist",
+  "cto-founder",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "In late January 2014 two Nature papers claimed that ordinary mouse cells could be turned into stem cells simply by stressing them, a method far simpler and cheaper than the established routes. Laboratories elsewhere could not repeat it. RIKEN opened an investigation, which reported on 1 April 2014 that it had examined six items and judged two of them to be research misconduct; others not found to have committed misconduct were still held responsible for administrative negligence. Nature retracted both papers on 2 July 2014. RIKEN then ran its own verification programme, which was due to run to the following March. It was stopped in late November after the lead author's own replication attempts, reported as close to fifty, produced glowing cells only at a very low rate, and RIKEN judged the experiments to have failed.",
+ "timeline": [
+  [
+   "January 2014",
+   "Two Nature papers claim stem cells made by stressing ordinary cells."
+  ],
+  [
+   "1 April 2014",
+   "RIKEN's committee reports: six items examined, two judged research misconduct."
+  ],
+  [
+   "2 July 2014",
+   "Nature retracts both papers."
+  ],
+  [
+   "December 2014",
+   "RIKEN ends the verification programme early; the replication attempts failed."
+  ]
+ ],
+ "lessons": [
+  "A method that is dramatically simpler than the established one is the one to have repeated first, by someone else, on their own bench.",
+  "A formal verification programme answered in months what the literature argued about for a year: budget for it before the result is announced.",
+  "An institution's own investigation can find misconduct and administrative negligence in the same report; supervision is part of the finding."
+ ],
+ "questions": [
+  "Who outside this group has made the result work from the written protocol alone?",
+  "What rate does the method actually give, and is that rate consistent run to run?",
+  "If we ran a formal verification programme now, what would it cost and how long would it take?"
+ ],
+ "lesson": "A result nobody else can repeat from the written protocol is not yet a method.",
+ "chapters": [
+  1,
+  6,
+  16
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "STAP",
+  "stem cells",
+  "pluripotency",
+  "RIKEN",
+  "replication",
+  "retraction",
+  "Nature",
+  "verification"
+ ],
+ "sources": [
+  {
+   "title": "Report on STAP Cell Research Paper Investigation",
+   "publisher": "RIKEN",
+   "date": "2014-04-01",
+   "url": "https://www.riken.jp/en/pr/press/2014/20140401_2/"
+  },
+  {
+   "title": "Two Nature STAP papers are retracted",
+   "publisher": "RIKEN",
+   "date": "2014-07-02",
+   "url": "https://www.riken.jp/en/news_pubs/news/2014/20140702_1/index.html"
+  },
+  {
+   "title": "Vexed Riken halts Obokata's bid to prove stem cell discovery",
+   "publisher": "The Japan Times",
+   "date": "2014-12-19",
+   "url": "https://www.japantimes.co.jp/news/2014/12/19/national/riken-says-obokata-failed-to-replicate-method-for-creating-stem-cells/"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The claim died at the bench: an institutional verification programme could not reproduce it."
+}

@@ -143,10 +143,14 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
+
+
+
+
 <!-- cases:start -->
 ## Deep tech case library
 
-138 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
+142 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
 
 - [Case library](https://firsttonne.com/cases/): all cases, with filters
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
@@ -185,6 +189,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Oklo Aurora: a licence application denied for missing information](https://firsttonne.com/cases/oklo-aurora-licence/): A regulator can stop a project without ever reaching a view on whether the technology is safe. (Nuclear fission and fusion; 2020–2022; Gate C; Too early to call)
 - [Oklo Aurora: a licence application denied for missing information, not for being unsafe](https://firsttonne.com/cases/oklo-aurora-nrc-denial/): A regulator can stop you for an incomplete application without ever judging whether your technology works. (Nuclear fission and fusion; 2020–2022; Gate B; Too early to call)
 - [Olkiluoto 3: Europe’s first EPR, 14 years late](https://firsttonne.com/cases/olkiluoto-3/): A fixed price on a first plant moves the risk into a dispute. (Nuclear fission and fusion; 2003–2023; Gate D; Scaled after setbacks)
+- [Sonofusion: an independent confirmation that was not independent](https://firsttonne.com/cases/taleyarkhan-sonofusion/): A confirmation is only independent if someone outside the group ran it on their own equipment. (Nuclear fission and fusion; 2002-2008; Gate A; Shut down)
 - [Transatomic Power: a reactor claim corrected by 35 times](https://firsttonne.com/cases/transatomic-power/): A headline performance number is a physics calculation before it is a pitch; have someone outside the company check it. (Nuclear fission and fusion; 2014–2018; Gate A; Shut down)
 - [V.C. Summer: two reactors abandoned after billions spent](https://firsttonne.com/cases/vc-summer/): Bad news hidden from the board makes a hard project fatal. (Nuclear fission and fusion; 2008–2017; Gate D; Shut down)
 - [Vogtle 3 and 4: the first new US reactors in decades, years late and billions over](https://firsttonne.com/cases/vogtle-3-4/): Modules only save time if the module factory is already proven. (Nuclear fission and fusion; 2009–2024; Gate D; Scaled after setbacks)
@@ -229,6 +234,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Texas City: the instrument that showed the level falling](https://firsttonne.com/cases/texas-city/): Start-up is the most dangerous time, and instruments get least attention. (Chemicals and bio-based chemicals; 2005–2007; Gate D; Scaled after setbacks)
 - [West Fertilizer: ammonium nitrate stored beside a town](https://firsttonne.com/cases/west-fertilizer/): “Routine” is not “safe”: know what your stored materials can do in a fire. (Chemicals and bio-based chemicals; 2013–2016; Gate E; Shut down)
 - [Amyris: from renewable diesel to squalane to bankruptcy](https://firsttonne.com/cases/amyris/): Yield and titre at full scale decide whether a commodity product is possible. (Synthetic biology and biomanufacturing; 2007–2023; Gate D; Pivoted)
+- [GFAJ-1: the arsenic-life result that took fifteen years to retract](https://firsttonne.com/cases/gfaj-1-arsenic-life/): A result only one laboratory can produce is a hypothesis, however it was announced. (Synthetic biology and biomanufacturing; 2010-2025; Gate A; Shut down)
 - [Genomatica: bio-based BDO licensed into a commercial plant](https://firsttonne.com/cases/genomatica-bdo/): Licensing lets the technology scale on someone else’s balance sheet. (Synthetic biology and biomanufacturing; 2008–2016; Gate D; Scaled)
 - [Humulin: the first genetically engineered medicine, scaled by a partner](https://firsttonne.com/cases/humulin-recombinant-insulin/): License to the partner who already makes, sells and registers the product. (Synthetic biology and biomanufacturing; 1976–1982; Gate D; Scaled)
 - [Solazyme and TerraVia: algae oil that never got cheap enough](https://firsttonne.com/cases/solazyme-terravia/): A plant sized for commodities needs commodity costs from day one. (Synthetic biology and biomanufacturing; 2003–2017; Gate D; Acquired or absorbed)
@@ -269,6 +275,8 @@ When citing, please link to the chapter page and name the book and author.
 - [Penicillin: from mould on a dish to deep-tank fermentation](https://firsttonne.com/cases/penicillin-deep-tank/): Changing the production method can matter more than improving the organism. (Biologics and pharma manufacturing; 1941–1945; Gate D; Scaled)
 - [Pfizer and BioNTech: building vaccine capacity before the trial results](https://firsttonne.com/cases/pfizer-biontech-vaccine/): Scale out with identical units when one big unit is too risky to design quickly. (Biologics and pharma manufacturing; 2020–2021; Gate D; Scaled)
 - [Ritonavir: the crystal form that appeared two years late](https://firsttonne.com/cases/ritonavir-form-ii/): Some properties only show up at scale and over time. (Biologics and pharma manufacturing; 1996–1999; Gate E; Scaled after setbacks)
+- [STAP cells: a stem-cell shortcut that nobody could repeat](https://firsttonne.com/cases/stap-cells-riken/): A result nobody else can repeat from the written protocol is not yet a method. (Biologics and pharma manufacturing; 2014; Gate A; Shut down)
+- [Seoul National University: eleven patient-specific stem cell lines that did not exist](https://firsttonne.com/cases/hwang-snu-cloning/): Confirm that the material is what it is claimed to be before you believe what it is claimed to do. (Biologics and pharma manufacturing; 2004-2006; Gate A; Shut down)
 - [Wegovy: when demand outruns fill-and-finish capacity](https://firsttonne.com/cases/novo-wegovy-supply/): The last step can be the bottleneck for a blockbuster. (Biologics and pharma manufacturing; 2021–2024; Gate E; Scaled after setbacks)
 - [Arrival: reinventing the van and the factory at once](https://firsttonne.com/cases/arrival-microfactories/): Changing the product and how it is made at the same time doubles the risk. (Mobility, aviation and space; 2015–2024; Gate D; Shut down)
 - [Boeing 787: outsourcing the design of a new aircraft](https://firsttonne.com/cases/boeing-787-outsourcing/): Outsourcing design to inexperienced suppliers moves the risk, it does not remove it. (Mobility, aviation and space; 2004–2011; Gate D; Scaled after setbacks)
