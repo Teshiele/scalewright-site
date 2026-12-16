@@ -1,6 +1,6 @@
 # The open reference: the home page, one landing page per role (/for/<role>/) and /reference/ (About this reference).
 # Called from library.build() with the library helpers. Numbers come from the coded case files in source/cases/*.json.
-import os, json, glob, collections, html
+import os, json, glob, collections, html, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CASES_CSS = '<link rel="stylesheet" href="/assets/css/cases.css?v=9">'
@@ -214,41 +214,47 @@ def build(g, L):
            f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, all free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
     seats = ''.join(f'<li><a href="/for/{k}/"><b>{r["name"]}</b><span>{r["short"]}</span><i aria-hidden="true">&rarr;</i></a></li>' for k, r in R.items())
-    home = f'''<section class="lib-hero home3 h5"><div class="wrap h5g{" h5ask" if g.ASK and HAS else ""}">
-<div class="h5l">
+    # ---------------- home: the console (mock-up) ----------------
+    SEAT_SHORT = {'investor': 'Investor', 'board': 'Board', 'cto-founder': 'Founder',
+                  'engineer': 'Engineer', 'scientist': 'Scientist', 'policy': 'Public funder'}
+    # The assistant is the page, not a destination. Everything else is proof that it has something to read,
+    # and a way in for people who would rather browse than ask. The full menu stays in the header and footer.
+    ex = [('Should we skip the pilot and go straight to a plant?', 'cto-founder'),
+          ('Is this first-plant cost estimate believable?', 'board'),
+          ('What should I check before investing in this?', 'investor'),
+          ('Will this lab result survive scale-up?', 'scientist')]
+    exq = ''.join(f'<a class="cq" href="/ask/?role={r}&amp;q={urllib.parse.quote(q)}">{esc(q)}</a>' for q, r in ex)
+    proof = (f'<p class="cproof small mute mb0"><b>{S["n"]}</b> public cases &middot; <b>{S["src"]}</b> cited sources &middot; '
+             f'<b>{len(BOOKS)}</b> books, free in full &middot; <b>{len(g.TOOLS)}</b> tools &middot; no sign-up, nothing stored</p>') if HAS else ''
+    home = f'''<section class="lib-hero chero"><div class="wrap">
 <p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
-<h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-<p class="lede h5-l">A free guide to taking new technology from the lab to its first full-scale plant, built on real projects that worked and ones that didn&rsquo;t.</p>
+<h1>Make better<br>scale-up decisions,<br><em>before they cost a plant</em>{ast()}</h1>
+<p class="lede chero-l">Ask about your own project. The answer comes from four books on scaling deep tech, {S["n"] if HAS else "real"} public cases and the audits behind them, with its sources shown.</p>
+{(f"""<form class="cmain" action="/ask/" method="get" onsubmit="try{{{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}}}catch(e){{{{}}}}">
+<label class="vh" for="h5q">Ask about your scale-up</label>
+<div class="cmain-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: we have a working pilot and the board wants a 20,000 tonne plant. What should we prove first?"><button class="btn" type="submit">Ask</button></div>
+<p class="small mute mb0 cmain-s"><span>Or start from a seat:</span> {' '.join(f'<a href="/ask/?role={k}">{SEAT_SHORT.get(k, r["name"])}</a>' for k, r in R.items())}</p>
+</form>
+<div class="cqs" aria-label="Example questions">{exq}</div>""" if g.ASK and HAS else '')}
+{proof}
+<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p>
+</div></section>
+{f'''<section class="dark tight"><div class="wrap">
+<div class="g2"><div><p class="kick">What sits behind the answers</p><h2 class="big mb0">{S["n"]} scale-ups,<br><em>coded the same way.</em></h2></div>
+<p class="lede w">Every case comes from public sources only, coded by stage, gate, outcome and what went wrong. Nothing is guessed, and each answer shows which cases and reports it used. <a href="/cases/method/">How the coding works</a>.</p></div>
+<div class="nums-g cnums">
+<div class="nm"><b>{S["n"]}</b><span>public cases, in {S["sect"]} sectors, from {S["src"]} cited sources</span><a href="/cases/">Browse them</a></div>
+<div class="nm"><b>{S["np_reached"]} of {S["np_n"]}</b><span>plants with public data reached their design rate. {S["np_never"]} never did.</span><a href="/cases/?gate=D">The plant gate</a></div>
+<div class="nm"><b>About 2&times;</b><span>Pioneer plants finally cost about twice their earliest estimate (RAND, 44 plants).</span><a href="/calc/">Put a number on yours</a></div>
+<div class="nm"><b>5</b><span>gates every scale-up passes, whatever the technology. The library is coded against them.</span><a href="/five-gates/">Tesh&rsquo;s Five Gates</a></div>
 </div>
-<div class="h5b">{(f"""<form class="h5m" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
-<label for="h5q">Ask about your scale-up</label>
-<div class="h5m-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: should we skip the pilot and go to a plant?"><button class="btn" type="submit">Ask</button></div>
-<p class="h5-roles small mb0"><span class="mute">Or ask the assistant as:</span> {' '.join(f'<a href="/ask/?role={k}">{r["name"]}</a>' for k, r in R.items())}</p>
-<p class="small mute mb0">Answers from the four books, {S['n']} real cases and public evidence, with sources. Free, no sign-up, nothing stored.</p></form>""" if g.ASK else f"""<form class="h5m" action="/cases/match/" method="get" onsubmit="try{{sessionStorage.setItem('ft-mq',document.getElementById('h5q').value)}}catch(e){{}}">
-<label for="h5q">Try it now: what are you scaling, and where is it?</label>
-<div class="h5m-r"><input id="h5q" maxlength="300" autocomplete="off" placeholder="e.g. a new battery material, moving from lab to pilot"><button class="btn" type="submit">See who&rsquo;s been here</button></div>
-<p class="small mute mb0">Matches your project to {S['n']} real cases, with their sources. Free, no sign-up, nothing stored.</p></form>""") if HAS else ''}
-<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
-<div class="h5r"><p class="kick">What it does for you</p><p class="small mute h5s-h">Six seats, six guides. Each one opens a page of its own.</p><ul class="h5s">{seats}</ul></div>
-</div></section>
-<section class="hiw tight"><div class="wrap"><p class="kick">How it works</p><h2 class="big mb0">Three steps.<br><em>About ten minutes.</em></h2>
-<ol class="hiw-s">
-<li><span class="hiw-n">1</span><h3>Say where you stand</h3><p>Pick your seat, or describe your project in a sentence. Investor, board, founder, engineer, scientist or public funder.</p><a href="/path/">Find your path &rarr;</a></li>
-<li><span class="hiw-n">2</span><h3>See what happened to projects like yours</h3><p>{S['n'] if HAS else 'Real'} real scale-ups, coded the same way from {S['src'] if HAS else 'public'} public sources: what worked, what broke, and at which decision.</p>{'<a href="/ask/">Ask about your project &rarr;</a>' if g.ASK else '<a href="/cases/match/">Find cases like mine &rarr;</a>'}</li>
-<li><span class="hiw-n">3</span><h3>Check your next decision</h3><p>Score your project against Tesh&rsquo;s Five Gates, then read the chapters that close the gaps. All four books are free to read here.</p><a href="/scorecard/">Score your project &rarr;</a></li>
-</ol></div></section>
-{numbers()}
-<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The method &middot; Tesh&rsquo;s Five Gates</p><h2 class="big mb0">Five decisions.<br><em>One map.</em></h2></div><p class="lede w">Every scale-up passes the same five decisions, whatever the technology. The cases are coded against them, the books are organised around them, and the scorecard tells you which one you&rsquo;re really at.</p></div>{gate_map()}
-<div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/five-gates/">Tesh&rsquo;s Five Gates in full</a></div></div></section>
-{f"""<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">From the case library</p><h2 class="big mb0">Learn from<br><em>other people&rsquo;s</em> plants.</h2></div><div><p class="lede w">Successes and failures, side by side, each with the lesson it teaches and the sources behind it. Or describe your project and find the cases closest to it.</p><div class="ctas"><a class="btn" href="/cases/">All {S['n']} cases</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div><div class="cgrid hc">{feat}</div></div></section>""" if HAS else ''}
-<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The core texts</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up and stands on its own, and the fourth gives the whole road in short. All four are free to read here in full. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
-<section class="tight"><div class="wrap"><p class="kick">Start with a question</p><h2 class="big mb0">What&rsquo;s keeping<br>you <em>up?</em></h2><div class="tqs">{qs}</div></div></section>
-<section class="dark tight"><div class="wrap g2" style="align-items:center">
-<div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
-<div><p class="lede w">The reference, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>
-<div class="ctas"><a class="btn" href="/field-guide/">See the syllabus</a>{f'<a class="btn ghost" href="{CFG["linkedin"]}" rel="noopener">Follow on LinkedIn</a>' if CFG['linkedin'] else ''}</div></div>
-</div></section>
-<section><div class="wrap g2" style="align-items:center">
+{dots(CS, 'Where the public record catches them: every case, by the gate where it was decided')}
+</div></section>''' if HAS else ''}
+<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">Or read it yourself</p><h2 class="big mb0">Six seats.<br><em>Six ways in.</em></h2></div>
+<p class="lede w">If you would rather read than ask, each seat has a page of its own: the questions people in it ask, the chapters that answer them, and the cases closest to their work.</p></div>
+<ul class="h5s cseats">{seats}</ul>
+<div class="ctas"><a class="btn ghost" href="/library/">The four books</a><a class="btn ghost" href="/tools/">The tools</a><a class="btn ghost" href="/field-guide/">The Field Guide</a></div></div></section>
+<section class="alt"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Why it&rsquo;s free</p><h2>Written to teach.</h2>
 <p class="mute">No consulting. The reference is free, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>

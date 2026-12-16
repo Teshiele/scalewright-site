@@ -29,7 +29,10 @@
 
   /* arriving from the home page box, a case page or a chapter */
   var p = new URLSearchParams(location.search);
-  if (p.get('case')) state.context = { kind: 'case', slug: p.get('case') };
+  /* in the docked panel the page itself is the context, set as a data attribute by dock.js */
+  if (F.dataset.ctxCase) state.context = { kind: 'case', slug: F.dataset.ctxCase };
+  else if (F.dataset.ctxPage) state.context = { kind: 'page', url: F.dataset.ctxPage };
+  else if (p.get('case')) state.context = { kind: 'case', slug: p.get('case') };
   else if (p.get('page')) state.context = { kind: 'page', url: p.get('page') };
   if (p.get('role')) setRole(p.get('role'));
   if (p.get('job')) { var jb = $('.ajob[data-job="' + p.get('job') + '"]'); if (jb) jb.click(); }
@@ -588,7 +591,7 @@
   ['focus', 'input'].forEach(function (ev) { ta.addEventListener(ev, warm, { once: true }); });
   $$('.arole').forEach(function (b) { b.addEventListener('click', warm, { once: true }); });
   if (IN) IN.addEventListener('toggle', warm, { once: true });
-  if (pre || p.get('role') || p.get('case') || p.get('page')) warm();
+  if (pre || p.get('role') || p.get('case') || p.get('page') || state.context) warm();
 
   var SM = location.pathname.match(/^\/b\/([\w-]{6,20})\/?$/);
   if (SM && BASE) {

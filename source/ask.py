@@ -182,22 +182,30 @@ EXAMPLE = answers_build.example_card(
               'management, the red flags, and a one-page board paper to download.</p>')
 scope = (f'In the library: {kinds["book"]} passages from four books, {len(data["cases"])} coded cases, {len(data.get("evidence", []))} outside studies'
          + (f' and {len(REPORTS)} full government reports.' if CONF.get('report_library') else '.'))
+
+def ask_form(rows=5, note=True, ctx_attr=''):
+    """The assistant's form. Used by the /ask/ page and by the docked panel on every other page,
+       so the two cannot drift apart. ctx_attr carries the page the panel was opened from."""
+    return (f'<form class="aform" id="aform" data-api="{esc(api + "/ask" if api else "")}" data-scope="{esc(scope)}"'
+            f' data-sitekey="{esc(site_key)}"{ctx_attr}>\n'
+            f'<div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>\n'
+            f'<div class="ajobs" id="ajobs">{job_btns}</div>\n'
+            '<label for="aq" class="sr">Your question</label>\n'
+            f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>\n'
+            '<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>\n'
+            '<p class="small mute ainudge" id="ainudge" hidden>Tap a few facts and the answer will run the numbers for your project. Or press Ask again to go ahead without them.</p>\n'
+            '<div class="aif" id="aif"></div></details>\n'
+            '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>\n'
+            '<div id="atsw" class="tsw"></div>\n'
+            + (f'<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>\n' if note
+               else '<p class="small mute mb0">Please leave out confidential details. Your question is not kept. <a href="/ask/">Open the full assistant</a>.</p>\n')
+            + '</form>')
+
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
 <p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Choose your seat and it starts you with the questions people in it usually ask, or just ask in your own words.</p>
-<form class="aform" id="aform" data-api="{esc(api + '/ask' if api else '')}" data-scope="{esc(scope)}" data-sitekey="{esc(site_key)}">
-<div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>
-<div class="ajobs" id="ajobs">{job_btns}</div>
-<label for="aq" class="sr">Your question</label>
-<textarea id="aq" maxlength="2000" rows="5" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>
-<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>
-<p class="small mute ainudge" id="ainudge" hidden>Tap a few facts and the answer will run the numbers for your project. Or press Ask again to go ahead without them.</p>
-<div class="aif" id="aif"></div></details>
-<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>
-<div id="atsw" class="tsw"></div>
-<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>
-</form></div></section>
+{ask_form()}</div></section>
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 {EXAMPLE}
 <section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
@@ -213,6 +221,14 @@ gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant'
          ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 import shutil
+# The docked assistant panel, fetched by /assets/js/dock.js the first time a visitor opens it on any page.
+# It is the same form as the page above, so there is one assistant, not two.
+panel = ('<div class="ftp-h"><p class="kick mb0">Scale-up assistant</p>'
+         '<button type="button" class="ftp-x" id="ftpx" aria-label="Close the assistant">Close</button></div>'
+         + ask_form(rows=4, note=False, ctx_attr=' data-dock="1"')
+         + '<section id="ares" hidden><div id="aout"></div></section>')
+open(OUT + '/ask/panel.html', 'w', encoding='utf-8').write(panel)
+shutil.copy(os.path.join(HERE, 'dock.js'), OUT + '/assets/js/dock.js')
 shutil.copy(os.path.join(HERE, 'ask.js'), OUT + '/assets/js/ask.js')
 shutil.copy(os.path.join(HERE, 'ask.css'), OUT + '/assets/css/ask.css')
 

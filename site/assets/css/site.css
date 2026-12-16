@@ -815,3 +815,53 @@ html.mo .ftw.pre{visibility:hidden}
 .exa-g li{margin-bottom:8px;font-size:15.5px;line-height:1.5;color:var(--soft)}
 .exa>p:last-child{margin-top:22px}
 @media (max-width:760px){.exa{padding:22px 20px}.exa-g{grid-template-columns:1fr;gap:4px}.exa-g>div+div{margin-top:18px}}
+
+/* ---- docked assistant: a panel on the right, open from any page ---- */
+.ftdock{position:fixed;right:20px;bottom:20px;z-index:40;display:inline-flex;align-items:center;gap:9px;
+  padding:13px 20px;border-radius:999px;border:1px solid rgba(46,233,255,.42);background:#0E1520;color:var(--ink);
+  font:600 15px/1 var(--sans);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 0 1px rgba(46,233,255,.08)}
+.ftdock:hover{border-color:var(--acc);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 24px rgba(46,233,255,.22)}
+.ftdock .ftdot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.ftdock .ftk{font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ftscrim{position:fixed;inset:0;z-index:45;background:rgba(5,7,10,.55)}
+.ftpanel{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);z-index:50;overflow-y:auto;
+  padding:22px 26px 60px;background:#0A0E14;border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.55)}
+.ftp-h{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;
+  padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ftp-x{background:none;border:1px solid var(--line);border-radius:999px;color:var(--mute);
+  padding:7px 14px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ftp-x:hover{color:var(--ink);border-color:var(--acc)}
+.ftpanel .aform{margin:0}
+body.ftp-on{overflow:hidden}
+@media (max-width:760px){.ftdock{right:14px;bottom:14px;padding:12px 17px;font-size:14px}
+  .ftdock .ftk{display:none}
+  .ftpanel{width:100vw;padding:18px 18px 56px}}
+@media print{.ftdock,.ftpanel,.ftscrim{display:none}}
+
+/* ---- home as a console: the assistant is the page ---- */
+.chero{padding-top:64px;padding-bottom:70px}
+.chero .wrap{max-width:860px;text-align:center}
+.chero h1{margin:0 0 20px}
+.chero .rot-k{justify-content:center}
+.chero-l{max-width:62ch;margin:0 auto 32px}
+.cmain{margin:0 0 18px;text-align:left}
+.cmain-r{display:flex;gap:10px;align-items:stretch}
+.cmain-r input{flex:1;min-width:0;font:400 17px/1.4 var(--sans);padding:19px 20px;border-radius:14px;
+  border:1px solid rgba(46,233,255,.45);background:#0C1219;color:var(--ink);box-shadow:0 0 36px rgba(46,233,255,.10)}
+.cmain-r input::placeholder{color:#7F8B99}
+.cmain-r input:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,233,255,.16)}
+.cmain-r .btn{width:auto;min-width:118px;padding-left:28px;padding-right:28px}
+.cmain-s{margin-top:12px;text-align:center}
+.cmain-s span{margin-right:4px}
+.cmain-s a{margin:0 7px;white-space:nowrap}
+.cqs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 26px}
+.cq{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#0C1219;
+  color:#BAC3D0;font:400 14.5px/1.3 var(--sans);text-decoration:none;text-align:left}
+.cq:hover{border-color:var(--acc);color:var(--ink);background:rgba(46,233,255,.07)}
+.cproof{margin-bottom:14px}
+.cproof b{color:#EEF2F7;font-weight:600}
+.cnums{margin-top:30px}
+.cseats{max-width:none}
+@media (max-width:760px){.chero{padding-top:40px;padding-bottom:48px}
+  .cmain-r{flex-direction:column}.cmain-r .btn{width:100%;justify-content:center}
+  .cqs{justify-content:flex-start}.cq{font-size:14px}}

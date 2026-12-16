@@ -25,6 +25,7 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
+V_DOCK='15'
 UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
@@ -35,8 +36,10 @@ if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scope
 # The process route library (built by ask.py via routes_build.py)
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'routes')): NAV.insert(2,('/routes/','Routes'))
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
-try: ASK = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
-except Exception: ASK = False
+try:
+    _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
+    ASK = bool(_CC.get('matcher_api', '').strip()); TS_KEY = _CC.get('turnstile_sitekey', '').strip()
+except Exception: ASK = False; TS_KEY = ''
 if ASK: NAV.insert(0,('/ask/','Ask'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
@@ -141,6 +144,18 @@ def nextstep(path):
                'Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.',
                [('/cases/match/','Find cases like mine'),('/scorecard/','Score your project')])
 
+# The docked assistant. Every page but the assistant's own gets a button and an empty panel; dock.js fills the
+# panel with the same form that /ask/ carries, the first time a visitor opens it. Nothing loads until then.
+NODOCK = ('/', '/ask/', '/review/', '/404.html')   # the home page is the assistant already
+def dock(path):
+    if not ASK or path in NODOCK or path.startswith('/read/'): return ''
+    return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
+            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
+            '<span class="ftdot" aria-hidden="true"></span>Ask about this page</button>'
+            '\n<div class="ftscrim" id="ftscrim" hidden></div>'
+            '\n<aside class="ftpanel" id="ftpanel" aria-label="Scale-up assistant" hidden></aside>'
+            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
+
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
@@ -161,7 +176,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=22">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=23">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -182,7 +197,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
