@@ -16,7 +16,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '3'
+V = '4'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -166,11 +166,13 @@ REPORTS = json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))[
 rep_list = '; '.join(f'<a href="{esc(r["page"])}" rel="noopener">{esc(r["title"])}</a>' for r in REPORTS)
 rep_para = (f'<p>It can also search the full text of {len(REPORTS)} public reports from US audit offices, the Chemical Safety Board, the Department of Energy and the FDA, '
             f'and cites them to the page: {rep_list}.</p>\n') if CONF.get('report_library') else ''
+scope = (f'In the library: {kinds["book"]} passages from four books, {len(data["cases"])} coded cases, {len(data.get("evidence", []))} outside studies'
+         + (f' and {len(REPORTS)} full government reports.' if CONF.get('report_library') else '.'))
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
 <p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Pick your seat for a ready-made job, or just ask.</p>
-<form class="aform" id="aform" data-api="{esc(api + '/ask' if api else '')}" data-sitekey="{esc(site_key)}">
+<form class="aform" id="aform" data-api="{esc(api + '/ask' if api else '')}" data-scope="{esc(scope)}" data-sitekey="{esc(site_key)}">
 <div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>
 <div class="ajobs" id="ajobs">{job_btns}</div>
 <label for="aq" class="sr">Your question</label>

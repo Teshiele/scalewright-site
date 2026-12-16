@@ -56,7 +56,7 @@
   /* rendering */
   function inline(t, srcs) {
     var by = {}; (srcs || []).forEach(function (s) { by[s.n] = s; });
-    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, function (m, n) {
+    return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<span class="calctag" title="Calculated with a published equation">$1</span>').replace(/\[(\d+)\]/g, function (m, n) {
       var s = by[n]; return s ? '<a class="cite" href="' + esc(s.url) + '" title="' + esc(s.label) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + n + '</a>' : '';
     });
   }
@@ -84,8 +84,13 @@
     if (co) h += '<div class="card mcourse"><p class="kick">Go deeper</p><h3><a href="' + esc(co.url) + '">' + esc(co.name) + '</a></h3><p>' + esc(j.course.why || co.blurb) + '</p><a class="btn sm" href="' + esc(co.url) + '">See the course</a></div>';
     return h;
   }
-  var LAB = function (k) { return k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpct\b/g, '%').replace(/ per t$/, ' per tonne').replace(/^./, function (c) { return c.toUpperCase(); }); };
-  var VAL = function (v) { return typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : Array.isArray(v) ? v.join(', ') : v && typeof v === 'object' ? Object.keys(v).map(function (k) { return k + ' ' + v[k]; }).join(', ') : String(v); };
+  var NICE = { new_steps: 'Unproven steps', balances_pct: 'Balances from commercial plants', waste_rating: 'Waste difficulty (0-5)', solids: 'Handles solids',
+    pct_new_equipment: 'New equipment, % of cost', impurities_rating: 'Impurity build-up (0-5)', linked_steps: 'Linked process steps', inclusiveness_pct: 'Estimate completeness, %',
+    project_definition: 'Project definition (2 best, 8 worst)', design_stage: 'Design basis', estimate_usd_m: 'Estimate, USD m', stage: 'Stage', sector: 'Sector' };
+  var NV = { rd: 'R&D design', commercial: 'commercial design' };
+  var LAB = function (k) { if (NICE[k]) return NICE[k]; return LAB0(k); };
+  var LAB0 = function (k) { return k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpct\b/g, '%').replace(/ per t$/, ' per tonne').replace(/^./, function (c) { return c.toUpperCase(); }); };
+  var VAL = function (v) { if (NV[v]) return NV[v]; return typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : Array.isArray(v) ? v.join(', ') : v && typeof v === 'object' ? Object.keys(v).map(function (k) { return k + ' ' + v[k]; }).join(', ') : String(v); };
   var TAGS = [['saved-time', 'Saved me time'], ['needed-numbers', 'Needed more numbers'], ['missing-case', 'Missed a case or source'],
     ['too-general', 'Too general'], ['too-long', 'Too long'], ['something-wrong', 'Something looks wrong']];
   function fbBox() {
@@ -150,7 +155,7 @@
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
       cards.push(numCard(w, others, i));
     });
-    return '<section class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div></section>';
+    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div></div>' : '';
   }
   // "Change them": the same calculator runs in the browser, so the reader can try their own inputs.
   var CALC = null;
@@ -196,13 +201,13 @@
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
-    return '<section class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avc ' + esc(v.confidence) + '">Confidence: ' + esc(v.confidence) + '</span></div>' + opts +
+    return '<div class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avc ' + esc(v.confidence) + '">Confidence: ' + esc(v.confidence) + '</span></div>' + opts +
       (v.summary ? '<p class="avs">' + inline(v.summary, j.sources) + '</p>' : '') +
-      (v.reasons.length ? '<ol class="avr">' + v.reasons.map(function (r) { return '<li>' + inline(r, j.sources) + '</li>'; }).join('') + '</ol>' : '') + '</section>';
+      (v.reasons.length ? '<ol class="avr">' + v.reasons.map(function (r) { return '<li>' + inline(r, j.sources) + '</li>'; }).join('') + '</ol>' : '') + '</div>';
   }
   function listCard(cls, title, items, j, tag) {
     if (!items || !items.length) return '';
-    return '<section class="ablk ' + cls + '"><p class="kk">' + esc(title) + '</p><' + tag + '>' + items.map(function (t) { return '<li>' + inline(t, j.sources) + '</li>'; }).join('') + '</' + tag + '></section>';
+    return '<div class="ablk ' + cls + '"><p class="kk">' + esc(title) + '</p><' + tag + '>' + items.map(function (t) { return '<li>' + inline(t, j.sources) + '</li>'; }).join('') + '</' + tag + '></div>';
   }
   function factsLine() {
     var f = state.facts, d = DATA; if (!f || !d) return '';
@@ -212,13 +217,21 @@
     if (f.balances_pct != null) bits.push('~' + f.balances_pct + '% balances from commercial plants'); if (f.capex_usd_m != null) bits.push(money(f.capex_usd_m) + ' estimate');
     return '<p class="afacts">Using your facts: ' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>';
   }
+  var KINDS = [['book', 'book section', 'book sections'], ['report', 'government report page', 'government report pages'], ['evidence', 'outside study', 'outside studies'],
+    ['case', 'case', 'cases'], ['gate', 'gate checklist', 'gate checklists'], ['bench', 'case benchmark', 'case benchmarks']];
+  function footprint(j) {
+    var c = {}; j.sources.forEach(function (s) { c[s.kind] = (c[s.kind] || 0) + 1; });
+    var calcs = shown(j).length, bits = KINDS.filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + (c[k[0]] === 1 ? k[1] : k[2]); });
+    if (calcs) bits.push(calcs + ' calculation' + (calcs === 1 ? '' : 's'));
+    return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + ' sources</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
+  }
   function show(j, d) {
     state.last = j;
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
       return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '';
     var fu = j.follow_ups.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + j.follow_ups.map(function (f) { return '<button type="button" class="afq">' + esc(f) + '</button>'; }).join('') + '</div>' : '';
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
-    out.innerHTML = '<div class="agrid"><article class="aans" id="aans"><p class="kick">Briefing</p><h2>' + esc(j.title) + '</h2>' + factsLine() +
+    out.innerHTML = '<div class="agrid"><article class="aans" id="aans"><p class="kick">Briefing</p><h2>' + esc(j.title) + '</h2>' + footprint(j) + factsLine() +
       verdictCard(j) + numbers(j) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
@@ -229,10 +242,11 @@
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     res.hidden = false; res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  function shown(j) { return (j.working || []).filter(function (w) { return w.name !== 'library_benchmark' || (w.results || {}).nameplate_known >= 3; }); }
   function plain(j) {
     var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (confidence: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
     (v.reasons || []).forEach(function (r, i) { t += (i + 1) + '. ' + r.replace(/\*\*/g, '') + '\n'; });
-    if ((j.working || []).length) t += '\nTHE NUMBERS\n' + j.working.map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
+    if (shown(j).length) t += '\nTHE NUMBERS\n' + shown(j).map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
     if (j.questions.length) t += '\n' + j.questions_title.toUpperCase() + '\n' + j.questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') + '\n';
     if (j.red_flags.length) t += '\nRED FLAGS\n' + j.red_flags.map(function (q) { return '- ' + q; }).join('\n') + '\n';
     t += '\nTHE FULL REASONING\n';
@@ -248,9 +262,9 @@
     var j = state.last, v = j.verdict || {}, d = DATA, by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });
     var abs = function (u) { return /^https?:/.test(u) ? u : location.origin + u; };
     var cite = function (t) { var by2 = {}; j.sources.forEach(function (s) { by2[s.n] = s; });
-      return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(\d+)\]/g, function (m, n) { return by2[n] ? '<sup>[' + n + ']</sup>' : ''; }); };
+      return esc(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\(calc: ([^)]+)\)/g, '<i>($1)</i>').replace(/\[(\d+)\]/g, function (m, n) { return by2[n] ? '<sup>[' + n + ']</sup>' : ''; }); };
     var today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-    var nums = (j.working || []).map(function (w) { var h = headline(w); return '<tr><td>' + esc(w.title) + (w.label ? '<br><i>' + esc(w.label) + '</i>' : '') + '</td><td><b>' + esc(h.v) + '</b> ' + esc(h.what) + (h.sub ? '<br>' + esc(h.sub) : '') + '</td><td>' +
+    var nums = shown(j).map(function (w) { var h = headline(w); return '<tr><td>' + esc(w.title) + (w.label ? '<br><i>' + esc(w.label) + '</i>' : '') + '</td><td><b>' + esc(h.v) + '</b> ' + esc(h.what) + (h.sub ? '<br>' + esc(h.sub) : '') + '</td><td>' +
       esc(Object.keys(w.inputs || {}).filter(function (k) { return w.inputs[k] !== null && typeof w.inputs[k] !== 'object'; }).map(function (k) { return LAB(k) + ' ' + VAL(w.inputs[k]); }).join('; ')) + '</td></tr>'; }).join('');
     var cases = j.cases.filter(function (s) { return by[s]; }).map(function (s) { var c = by[s], m = c.metrics || {}; return '<tr><td><a href="' + location.origin + '/cases/' + s + '/">' + esc(c.title) + '</a></td><td>' + esc((NP[m.nameplate] ? NP[m.nameplate] + '; ' : '') + (d.labels.outcome[c.outcome] || '')) + '</td></tr>'; }).join('');
     var doc = '<html><head><meta charset="utf-8"><title>' + esc(j.title) + '</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:10.5pt;line-height:1.35}h1{font-size:17pt;margin:0 0 2pt}h2{font-size:12pt;margin:12pt 0 4pt;color:#0A6F80;text-transform:uppercase;letter-spacing:.5pt}' +
@@ -264,7 +278,7 @@
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Sources</h2><ol class="m">' + j.sources.map(function (s) { return '<li><a href="' + esc(abs(s.url)) + '">' + esc(s.label) + '</a></li>'; }).join('') + '</ol>' +
-      '<p class="m">Prepared with the scale-up assistant at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
+      '<p class="m"><b>Prepared with First Tonne</b>, the free scale-up assistant at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
     var url = URL.createObjectURL(new Blob(['﻿', doc], { type: 'application/msword' }));
     var l = document.createElement('a'); l.href = url; l.download = 'Board-paper-' + j.title.replace(/[^\w\- ]+/g, '').slice(0, 50).trim().replace(/\s+/g, '-') + '.doc';
     document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
@@ -274,8 +288,8 @@
   var FORM = { solids: 'Solids or powders', liquids: 'Liquids only', gases: 'Gases', mixed: 'Mixed phases' };
   state.facts = null;
   var IN = $('#aintake'), nudged = false;
-  function chips(name, opts) {
-    return '<div class="aig" role="group" aria-label="' + esc(name) + '"><span class="ail">' + esc(name) + '</span>' + opts.map(function (o) {
+  function chips(name, opts, hint) {
+    return '<div class="aig" role="group" aria-label="' + esc(name) + '"><span class="ail">' + esc(name) + '</span>' + (hint ? '<span class="aih">' + esc(hint) + '</span>' : '') + opts.map(function (o) {
       return '<button type="button" class="aic" aria-pressed="false" data-k="' + o[0] + '" data-v="' + esc(o[1]) + '">' + esc(o[2]) + '</button>'; }).join('') + '</div>';
   }
   function buildIntake(d) {
@@ -283,11 +297,13 @@
     var L = d.labels;
     $('#aif').innerHTML =
       '<label class="aig"><span class="ail">Sector</span><select id="aisec"><option value="">Choose</option>' + Object.keys(L.sector).map(function (k) { return '<option value="' + k + '">' + esc(L.sector[k]) + '</option>'; }).join('') + '</select></label>' +
-      chips('Stage', Object.keys(L.stage).map(function (k) { return ['stage', k, L.stage[k]]; })) +
-      chips('Process', Object.keys(FORM).map(function (k) { return ['form', k, FORM[k]]; })) +
-      chips('Steps not yet proven at full scale', [['unproven_steps', '0', 'None'], ['unproven_steps', '1', '1'], ['unproven_steps', '2', '2'], ['unproven_steps', '3', '3'], ['unproven_steps', '5', '4 or more']]) +
-      chips('Heat and mass balances from commercial plants', [['balances_pct', '15', 'Under 25%'], ['balances_pct', '40', '25 to 50%'], ['balances_pct', '60', '50 to 75%'], ['balances_pct', '85', 'Over 75%']]) +
-      '<label class="aig"><span class="ail">Plant cost estimate, USD million</span><input id="aicap" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 250"></label>';
+      chips('Stage', Object.keys(L.stage).map(function (k) { return ['stage', k, L.stage[k]]; }), 'Where the project is today.') +
+      chips('Process', Object.keys(FORM).map(function (k) { return ['form', k, FORM[k]]; }), 'Powders, slurries, crystals or pellets count as solids. They are the hardest part of most ramp-ups.') +
+      chips('Steps not yet proven at full scale', [['unproven_steps', '0', 'None'], ['unproven_steps', '1', '1'], ['unproven_steps', '2', '2'], ['unproven_steps', '3', '3'], ['unproven_steps', '5', '4 or more'], ['unproven_steps', '', 'Not sure']],
+        'Count the process steps (a reactor, a dryer, a coating line, a separation) that have never run continuously at commercial size anywhere. A step that only ran in your lab or pilot counts.') +
+      chips('Design data from commercial plants', [['balances_pct', '15', 'Under 25%'], ['balances_pct', '40', '25 to 50%'], ['balances_pct', '60', '50 to 75%'], ['balances_pct', '85', 'Over 75%'], ['balances_pct', '', 'Not sure']],
+        'Roughly how much of your design (the heat and mass balances) rests on data from plants already running at scale, rather than lab or pilot data or estimates.') +
+      '<label class="aig"><span class="ail">Plant cost estimate, USD million</span><span class="aih">Your current estimate for the first full-scale plant, if you have one.</span><input id="aicap" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 250"></label>';
     var f = {};
     var sync = function () {
       var o = {}; Object.keys(f).forEach(function (k) { o[k] = f[k]; });
@@ -299,12 +315,14 @@
     $$('.aic', IN).forEach(function (b) { b.addEventListener('click', function () {
       var k = b.dataset.k, on = b.getAttribute('aria-pressed') !== 'true';
       $$('.aic[data-k="' + k + '"]', IN).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
-      if (on) { b.setAttribute('aria-pressed', 'true'); f[k] = /^\d+$/.test(b.dataset.v) ? +b.dataset.v : b.dataset.v; } else delete f[k];
+      if (on) b.setAttribute('aria-pressed', 'true');
+      if (on && b.dataset.v !== '') f[k] = /^\d+$/.test(b.dataset.v) ? +b.dataset.v : b.dataset.v; else delete f[k];
       sync(); }); });
     $('#aisec').addEventListener('change', sync); $('#aicap').addEventListener('input', sync);
   }
   lib().then(buildIntake).catch(function () {});
 
+  var STEPS = ['Searching the four books, the case library and the outside studies…', 'Searching the full text of the government reports…', 'Running the calculators on your numbers…', 'Weighing the evidence and writing your briefing…', 'Checking every source and number…'];
   /* ask */
   F.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -315,8 +333,9 @@
     }
     if (!API) { out.innerHTML = '<div class="ai"><p class="mb0">The assistant is switching on shortly. Meanwhile, <a href="/cases/match/">find similar cases</a> or <a href="/library/">read the books</a>.</p></div>'; res.hidden = false; return; }
     var btn = $('button[type=submit]', F); btn.disabled = true; state.q = q;
-    out.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span>Reading the books, cases and audits, running the numbers, then writing your briefing. This takes about 30 to 60 seconds&hellip;</p></div>'; res.hidden = false;
+    out.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span><span id="astep">' + STEPS[0] + '</span></p><p class="small mute mb0">' + (F.dataset.scope || '') + ' This takes about 30 to 60 seconds.</p></div>'; res.hidden = false;
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var si = 0, tick = setInterval(function () { var el = document.getElementById('astep'); if (!el) return clearInterval(tick); si = Math.min(si + 1, STEPS.length - 1); el.textContent = STEPS[si]; }, 7000);
     Promise.all([token(), lib()]).then(function (r) {
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ q: q, role: state.role, job: state.job, context: state.context, prev: state.prev, facts: state.facts, token: r[0] }) });
@@ -326,6 +345,6 @@
         show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.</p></div>';
-      }).then(function () { btn.disabled = false; });
+      }).then(function () { clearInterval(tick); btn.disabled = false; });
   });
 })();

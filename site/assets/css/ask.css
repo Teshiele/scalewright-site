@@ -76,3 +76,8 @@ a.cite:hover{background:var(--o);color:#07090D}
 .acases td{padding:8px 6px 8px 0;border-top:1px solid var(--line);vertical-align:top;line-height:1.35}.acases .small{margin:12px 0 0;color:var(--soft)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}.dot.r{background:#FF6B5A}.dot.a{background:#FFC531}.dot.g{background:#41E1A0}
 @media (max-width:600px){.avopts{flex-direction:column}.averd{padding:16px}.aans .anv{font-size:30px}}
+.aih{flex-basis:100%;font-size:13px;line-height:1.4;color:var(--mute);margin:-2px 0 4px}
+.afoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin:-6px 0 12px}.afoot b{color:var(--paper);font-weight:500;margin-right:4px}
+.afoot span{border:1px solid rgba(46,233,255,.3);border-radius:999px;padding:3px 9px;color:var(--o)}
+.calctag{display:inline-block;font:500 11px/1.4 'IBM Plex Mono',monospace;color:#41E1A0;border:1px solid rgba(65,225,160,.4);border-radius:4px;padding:0 5px;margin-left:3px;vertical-align:1px;white-space:nowrap}
+.calctag::before{content:'calc · '}
