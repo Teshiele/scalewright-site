@@ -118,13 +118,16 @@ def build_pages(gen, OUT, SITE, head, api, V='1'):
                  f'The {d["title"].lower()} seat gate by gate: the deliverables, what counts as done, typical effort, what usually goes missing, and the public sources behind each.',
                  body, cur='/scope/', head=head, tail=f'\n<script src="/assets/js/scope.js?v={V}" defer></script><script src="/assets/js/routes.js?v={V}" defer></script>')
 
-    items = ''.join(f'<li><a href="/scope/{k}/"><b>The {esc(v["title"].lower())} seat</b></a> <span class="rlive">{sum(len(g["deliverables"]) for g in v["gates"])} deliverables</span><br>{esc(v["intro"])}</li>' for k, v in S.items())
+    def seat_name(t):
+        t = t.replace('Cto', 'CTO').replace('cto', 'CTO')
+        return t[0].upper() + t[1:]
+    items = ''.join(f'<a class="rcard" href="/scope/{k}/"><span class="rc-k">{sum(len(g["deliverables"]) for g in v["gates"])} deliverables &middot; 5 gates</span><b>{esc(seat_name(v["title"]))}</b><span class="rc-t">{esc(v["intro"])}</span><span class="door-go">Open the {esc(seat_name(v["title"]).lower().replace("cto", "CTO"))} seat &rarr;</span></a>' for k, v in S.items())
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Scope of work &middot; By seat and gate</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">What you <em>owe</em> the project</h1>
 <p class="lede w">What each seat owes the project at each of the five gates, and what usually goes missing.</p></div></section>
-<section class="tight"><div class="wrap prose"><ul class="rfam">{items}</ul>
-<p>Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
+<section class="tight"><div class="wrap"><div class="rcards">{items}</div>
+<p class="mt40">Also for engineers and scientists: the <a href="/routes/">process route library</a>.</p>
 <p class="rnote">More seats are being written. Each one is published only once its sources are checked.</p></div></section>'''
     ndel = sum(sum(len(g['deliverables']) for g in v['gates']) for v in S.values())
     feed = {'name': 'First Tonne scope of work by seat and gate', 'url': SITE + '/scope/',

@@ -187,7 +187,8 @@ def bench(cs):
     return {'n': len(cs), 'outcomes': dict(oc_), 'nameplate': dict(npl), 'nameplate_n': sum(npl.values()),
             'cost_growth_median': median(cg), 'cost_growth_n': len(cg), 'delay_median': median(dl), 'delay_n': len(dl),
             'top_fails': [k for k, _ in fl.most_common(3)]}
-def pc(a, b): return f'{round(100 * a / b)}%' if b else '–'
+# Fewer than 10 is never shown as a rate: a count reads honestly, a percentage of 8 does not.
+def pc(a, b): return '–' if not b else (f'{a} of {b}' if b < 10 else f'{round(100 * a / b)}%')
 def bench_sentences(b, what):
     o = b['outcomes']; n = b['n']; out = []
     ok = o.get('scaled', 0) + o.get('setbacks', 0)
@@ -201,6 +202,19 @@ def bench_sentences(b, what):
     if b['top_fails']:
         out.append('Most common breaks: ' + ', '.join(FAILS[k].lower() for k in b['top_fails']) + '.')
     return out
+
+OB_LAB = [('scaled', 'Scaled'), ('setbacks', 'Scaled after setbacks'), ('pivoted', 'Pivoted'), ('absorbed', 'Acquired or absorbed'), ('shut-down', 'Shut down'), ('too-early', 'Too early to call')]
+def stage_row(k):
+    """One stage of the library, laid out like a gate: the count, the stage, how its cases ended, and what broke."""
+    b = BENCH_STAGE[k]; o = b['outcomes']
+    segs = ''.join(f'<i class="ob-{c}" style="flex:{o[c]}" title="{t}: {o[c]}"></i>' for c, t in OB_LAB if o.get(c))
+    key = ''.join(f'<span><i class="ob-{c}"></i>{t} <b>{o[c]}</b></span>' for c, t in OB_LAB if o.get(c))
+    rest = bench_sentences(b, 'cases')[1:]
+    brk = rest.pop() if rest and rest[-1].startswith('Most common breaks') else ''
+    brk_html = (f'<p class="bs-br"><span>Most common breaks</span>{esc(brk.split(": ", 1)[1].rstrip("."))}</p>' if brk else '')
+    return (f'<li><span class="l">{b["n"]}</span><h3><a href="/cases/?stage={k}">{esc(STAGES[k])}</a><small>cases at this stage</small></h3>'
+            f'<div class="bs-d"><div class="ob"><div class="ob-bar">{segs}</div><div class="ob-key">{key}</div></div>'
+            + (f'<p class="bs-x">{esc(" ".join(rest))}</p>' if rest else '') + brk_html + '</div></li>')
 BENCH_STAGE = {k: bench([c for c in CASES if c['stage'] == k]) for k in STAGES}
 EVID = json.load(open(os.path.join(HERE, 'evidence.json'), encoding='utf-8'))
 def evidence_for(stage, sector, fails=()):
@@ -329,7 +343,7 @@ body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="empty" id="empty" hidden>No cases match those filters yet. <button type="button" class="linkbtn" data-clear>Clear filters</button></p>
 </div></div></section>
 <section class="tight"><div class="wrap"><p class="kick">By the numbers</p><h2>What the library shows so far</h2>
-<div class="bnum">{"".join(f'<div class="card"><h3>{esc(STAGES[k])}</h3><p class="small mb0">{esc(" ".join(bench_sentences(BENCH_STAGE[k], "cases at this stage")[:3]))}</p></div>' for k in STAGES if BENCH_STAGE[k]["n"] >= 3)}</div>
+<ol class="gates bstage">{"".join(stage_row(k) for k in STAGES if BENCH_STAGE[k]["n"] >= 3)}</ol>
 <p class="small mute">Benchmarks are computed from the coded fields of every case and change as the library grows. The cases are chosen to teach, so they are not a random sample of all projects. <a href="/cases/method/#codebook">How cases are coded</a>.</p></div></section>
 <section class="tight"><div class="wrap g2 browse"><div><p class="kick">Browse by sector</p><ul class="blist">{by_sector}</ul></div>
 <div><p class="kick">Browse by gate</p><ul class="blist">{by_gate}</ul><p class="small mute">The gates are the five decisions in <a href="/five-gates/">Tesh&rsquo;s Five Gates</a>, from lab to second plant.</p></div></div></section>'''

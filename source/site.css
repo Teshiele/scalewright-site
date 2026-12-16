@@ -1312,3 +1312,56 @@ dialog.afd::backdrop{background:rgba(3,5,8,.7);backdrop-filter:blur(5px)}
 @media (prefers-reduced-motion:reduce){dialog.afd[open]{animation:none}.awk-dot,.awk-s li.on::before{animation:none}.awk-bar i{transition:none}}
 @media (max-width:700px){.awk{padding:14px}.awk-q{font-size:15.5px}.awk-s li{font-size:14px}}
 .afd-f .btn[hidden]{display:none!important}
+
+/* ---- One card and heading system on every sub-page ----
+   Card titles are Geist like the three checks; page and section titles stay serif. */
+.cc h3,.lb h3,.lb h3 a,.sr-bar h3,.agrp h2,.rcard b{font-family:Geist,system-ui,sans-serif!important;font-weight:600!important;letter-spacing:-.01em!important}
+.cc h3{font-size:19px!important;line-height:1.3!important;margin:12px 0 6px}
+.cc-m{font-family:Plex,monospace!important;font-size:11.5px!important;letter-spacing:.04em;color:var(--mute)}
+.cc-l{font-size:15px!important;line-height:1.5!important;color:var(--soft)}
+.rc-k,.lb-sp{display:block;font-family:Plex,monospace!important;font-size:12px!important;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin:0 0 4px}
+/* Books: the caption under each cover reads like a card */
+.lb{gap:8px}
+.lb h3{font-size:23px!important;line-height:1.25!important;margin:6px 0 2px!important}
+.lb h3 .sr-ast{font-family:Geist,system-ui,sans-serif!important;font-weight:600}
+.lb p{font-size:16px!important;line-height:1.55!important;color:var(--soft)}
+.lb .lb-st{margin-top:6px;font-family:Geist,system-ui,sans-serif!important;font-size:15px!important;font-weight:600;letter-spacing:0!important;text-transform:none!important;color:var(--o)}
+/* the stage map cards on /library/ */
+.sr-bar{border-radius:16px!important;background:linear-gradient(180deg,#0D131B,#0A0E14)!important;padding:24px 28px!important}
+.sr-bar h3{font-size:23px!important;line-height:1.25!important;margin:4px 0 2px!important}
+.sr-sub{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.12em;text-transform:uppercase}
+.sr-subt{font-size:14px!important;color:var(--mute)!important;font-style:normal!important}
+.sr-line{font-size:16px!important;line-height:1.55!important;color:var(--soft)!important}
+.sr-go{border-radius:999px!important;padding:8px 16px!important;font-family:Geist,system-ui,sans-serif!important;font-size:14px!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important}
+/* Every dimension, at every stage */
+.sr-dims h3{font-family:SS4,Georgia,serif!important;font-size:clamp(28px,2.9vw,42px)!important;margin:0 0 24px!important}
+.sr-dims table{font-size:16px}
+.sr-dims thead th{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.12em;color:var(--o)!important;padding-bottom:14px}
+.sr-dims thead th span{display:block;margin-top:6px;font-family:Geist,system-ui,sans-serif!important;font-size:19px!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--paper)!important;line-height:1.25}
+.sr-dims td{color:var(--soft);line-height:1.55;padding:18px 16px!important}
+.sr-dims tbody th{font-family:Geist,system-ui,sans-serif!important;font-size:17px;font-weight:600;color:var(--paper);padding:18px 16px!important}
+.sr-dims tbody tr{transition:background .2s}.sr-dims tbody tr:hover{background:#0C1219}
+/* Answers: one card per topic */
+.agrid2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.agrp{gap:10px}
+.agrp h2{font-size:23px!important;line-height:1.25!important;margin:0 0 4px!important;color:var(--paper)}
+.agrp ul{list-style:none;margin:0;padding:0}
+.agrp li{border-top:1px solid #1C2532;padding:10px 0}
+.agrp li a{color:var(--paper);text-decoration:none;font-size:15.5px;line-height:1.45;border:0}
+.agrp li a:hover{color:var(--o)}
+.agrp:hover{transform:none}
+@media (max-width:1000px){.agrid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.agrid2{grid-template-columns:1fr}}
+/* What the library shows so far: a stage per row, laid out like the gates */
+.bstage li{grid-template-columns:96px minmax(0,.8fr) minmax(0,1.6fr);align-items:start}
+.bstage .l{font-variant-numeric:tabular-nums}
+.bstage h3{font-family:SS4,Georgia,serif;font-size:26px;line-height:1.2;margin-top:6px}
+.bstage h3 a{color:var(--paper);text-decoration:none}.bstage h3 a:hover{color:var(--o)}
+.bstage h3 small{display:block;margin-top:8px;font-family:Plex,monospace!important;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.bs-d{display:grid;gap:12px;padding-top:8px}
+.bs-d .ob-bar{height:12px;border-radius:6px}
+.bs-d .ob-key{margin-top:10px;font-size:13.5px}
+.bs-x{margin:0;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.bs-br{margin:0;font-size:15.5px;line-height:1.5;color:var(--paper)}
+.bs-br span{display:block;margin-bottom:2px;font-family:Plex,monospace!important;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--o)}
+@media (max-width:760px){.bstage li{grid-template-columns:60px 1fr}.bstage .bs-d{grid-column:1/-1}}
