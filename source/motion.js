@@ -1,3 +1,27 @@
+/* The menu: a glow pill rests on the current page and slides to whichever item the pointer is on.
+   Desktop only (the phone menu is a list). Works with or without motion; reduced motion just stops the slide. */
+(function () {
+  var nav = document.getElementById('nav'); if (!nav) return;
+  var ask = nav.querySelector('a[href="/"]'); if (ask) ask.classList.add('nav-ask');
+  var pill = document.createElement('span'); pill.className = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); nav.insertBefore(pill, nav.firstChild);
+  var cur = nav.querySelector('a[aria-current]');
+  var desk = window.matchMedia('(min-width:901px)');
+  function put(a, hov) {
+    if (!desk.matches || !a) { pill.classList.remove('on'); return; }
+    pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)';
+    pill.classList.add('on'); pill.classList.toggle('hov', !!hov && a !== cur);
+  }
+  // Place it without sliding in from the left on page load.
+  var t = pill.style.transition; pill.style.transition = 'none'; put(cur); pill.offsetWidth; pill.style.transition = t;
+  nav.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('mouseenter', function () { put(a, true); });
+    a.addEventListener('focus', function () { put(a, true); });
+  });
+  nav.addEventListener('mouseleave', function () { put(cur); });
+  nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) put(cur); });
+  window.addEventListener('resize', function () { put(cur); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { put(cur); });
+})();
 /* "On this page" lists: mark the section in view. Works with or without motion. */
 (function () {
   var nav = document.querySelector('.prl-nav'); if (!nav || !('IntersectionObserver' in window)) return;
