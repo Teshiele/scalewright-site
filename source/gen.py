@@ -196,12 +196,12 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=25">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=26">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo lg" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span><span class="lg-y" aria-hidden="true">your</span>{ftw("first tonne")}</a>
+<a class="logo lg" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span><span class="lg-y" aria-hidden="true">your</span><span class="lgw">{ftw("first")} <span class="rot lrot" data-words="tonne|wafer|dose|gigawatt-hour"><b>{ftw("tonne")}</b></span></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
@@ -223,7 +223,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getEl
 if(!t.value.trim()&&!w.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
 send('missing',t.value);send('wish',w.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}{dock(path)}
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=4" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''

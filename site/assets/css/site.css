@@ -1091,3 +1091,6 @@ body.ftp-on{overflow:hidden}
 @media (max-width:359px){.lg-y{display:none}}
 /* the money row in the console rail: one line for the figure, so the rail stays even */
 .crr-m b{font-size:19px!important;white-space:nowrap}
+/* the second word of the header mark rotates: tonne, wafer, dose, gigawatt-hour */
+.lgw{display:inline-block;white-space:nowrap}
+.lrot b{font-size:inherit!important;line-height:1;text-shadow:none!important}

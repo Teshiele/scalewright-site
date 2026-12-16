@@ -263,7 +263,7 @@ def build(g, L):
 <div class="wrap cwrap">
 {(f"""<div class="ccard ccon">
 <div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up decision engine</span><span class="beta">Beta</span>
-<span class="cc-live">Every answer built from coded cases, public reports and published calculators</span></div>
+<span class="cc-live">Coded cases, government reports and published calculators &mdash; and the live web when your question is newer than the library</span></div>
 <div class="cc-body">
 <aside class="cc-rail" aria-label="What the assistant reads">
 <p class="cc-rl">The library</p>
