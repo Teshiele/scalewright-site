@@ -10,13 +10,16 @@ REAL_OUT = os.environ.get('SITE_OUT', '/home/claude/site')
 os.environ['SITE_OUT'] = tempfile.mkdtemp(prefix='gen-scratch-')
 sys.path.insert(0, HERE)
 import gen  # noqa: E402
+import routes_build  # noqa: E402
+import scope_build  # noqa: E402
+import answers_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '6'
+V = '14'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -38,6 +41,8 @@ JOBS = [
   'Plan a pilot or commissioning campaign: the question list it must answer, how long to run and why, what to measure, the slow problems to watch for at this stage, and the hand-over records to keep.'),
  ('engineer', 'safety-screen', 'Check safety at the next scale', 'Describe the chemistry or process and the scale you are moving to.',
   'Write a first hazard screen for scaling this process: hazards to check before leaving glassware, the tests and data needed, design-out options before controls, management of change, and lessons from similar incidents in the library.'),
+ ('engineer', 'compare-routes', 'Compare process routes', 'Describe what you are making, the scale, and the routes or unit operations you are weighing.',
+  'Compare process routes for this step: use the route library passages for the matching family. Name the two to four realistic routes, fill route_table with one row per route, run pioneer_performance for each route with inputs adjusted to the reader\'s plant (label each run with the route), say which route you recommend and what evidence would change that, list the patents to check, and name what is unexplored. If the family is not covered yet, say so and answer from the other sources only.'),
  ('scientist', 'scale-ready', 'Will my lab result survive scale-up?', 'Describe the invention, how you make it now and the result you are proud of.',
   'Apply the Scale-Ready Check from It Works in the Lab: the choices at the bench that decide whether this survives the plant, what to measure and record now, and the experiments a future plant will want to see.'),
  ('policy', 'programme', 'Judge a programme or grant ask', 'Describe the programme, the grant or loan, and what it is meant to achieve.',
@@ -104,6 +109,7 @@ for p in pages:
 
 data = json.load(open(OUT + '/cases/data.json', encoding='utf-8'))
 L = data['labels']
+NCASE = len(data['cases'])
 for c in data['cases']:
     m = c.get('metrics') or {}
     nums = '; '.join(f'{L["metric"].get(k, k)}: {v}' for k, v in m.items() if k not in ('approx', 'min', 'note'))
@@ -118,7 +124,10 @@ for e in data.get('evidence', []):
     tags = [kindtag] + [L['sector'][x] for x in e.get('sectors', []) if x in L['sector']] + [L['stage'][x] for x in e.get('stages', []) if x in L['stage']] + \
            [L['fail'][x] for x in e.get('fails', []) if x in L['fail']]
     chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
-                       text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
+                       text=e['finding'] + (f'\nAnswers questions like: {e["asked"]}' if e.get('asked') else '')
+                            + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
+ROUTES = routes_build.add_chunks(chunks)
+SCOPE = scope_build.add_chunks(chunks, OUT)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -150,7 +159,7 @@ idx = {w: [math.log(1 + (N - len(p) + .5) / (len(p) + .5)), [x for pair in p for
 # chapters (from cases.py) and the catalogue the model may name
 kb = {'version': V, 'stop': sorted(STOP), 'avgdl': avg, 'dl': dl, 'idx': idx, 'chunks': chunks,
       'jobs': {k: {'role': r, 'title': t, 'instruction': ins} for r, k, t, _, ins in JOBS},
-      'roles': ROLE_LABEL}
+      'roles': ROLE_LABEL, 'routes': ROUTES, 'scope': SCOPE}
 os.makedirs(OUT + '/ask', exist_ok=True)
 json.dump(kb, open(OUT + '/ask/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 kinds = collections.Counter(c['kind'] for c in chunks)
@@ -193,7 +202,7 @@ HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
 gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
-         'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, 127 public cases and published audits, with every point linked to its source. Free, no sign-up.',
+         f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source. Free, no sign-up.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
          ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
@@ -213,6 +222,7 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Red-team review &middot; Free &middot; No sign-up</p>
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
 <p class="lede w">Give it a deck, a plan, a techno-economic analysis or a grant application. It reads it the way a sceptical diligence lead would: every claim tested against {len(data["cases"])} cases, four books and the full public reports, the numbers rerun with published calculators, and readiness scored against Tesh&rsquo;s Five Gates.</p>
+<p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>
 <form class="aform rform" id="rform" data-api="{esc(api + '/review' if api else '')}" data-sitekey="{esc(site_key)}" data-v="{V}">
 <p class="ail">What is it?</p>
 <div class="aroles" role="group" aria-label="Kind of document">{kind_btns}</div>
@@ -240,7 +250,7 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <li><b>A downloadable review</b> you can take into the meeting.</li></ul>
 <p>It works from the same sources as the <a href="/ask/">scale-up assistant</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
 gen.page('/review/', 'Red-team review: a free sceptical read of your scale-up deck, plan or TEA',
-         'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against 127 cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
+         f'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against {NCASE} cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
          rbody, cur='/review/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/review.js?v={V}" defer></script>',
          ld=[{'@type': 'WebApplication', 'name': 'Red-team review', 'url': SITE + '/review/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
@@ -268,6 +278,7 @@ cbody = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Calculators &middot; Free &middot; Runs in your browser</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Check the <em>numbers</em></h1>
 <p class="lede w">The calculators the scale-up assistant uses, open for anyone to run: published equations for first-of-a-kind plants, the cost of later plants, unit economics, vessel scale-up and reaction heat. Nothing you type leaves your browser.</p>
+<p class="lede w">Testing a whole estimate rather than one number? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides first.</p>
 </div></section>
 <section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>Where the formulas come from</h2>
@@ -276,12 +287,48 @@ cbody = f'''<section class="hero lib-hero"><div class="wrap">
 CHEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">'
 gen.page('/calc/', 'Scale-up calculators: pioneer plant cost growth, learning curve, unit economics',
          'Free calculators for first-of-a-kind plants: RAND pioneer plant cost growth and start-up performance, cost of the nth plant, levelised unit cost, vessel scale-up, agitation, heat removal, kLa and a reaction heat screen.',
-         cbody, cur='/calc/', head=CHEAD, tail=f'\n<script type="module" src="/assets/js/calc-page.js?v={V}"></script>')
+         cbody, cur='/calc/', head=CHEAD, tail=f'\n<script type="module" src="/assets/js/calc-page.js?v={V}"></script>',
+         ld=[{'@type': 'WebApplication', 'name': 'Scale-up calculators', 'url': SITE + '/calc/', 'applicationCategory': 'BusinessApplication',
+              'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 sm_path = OUT + '/sitemap.xml'
 if os.path.exists(sm_path):
     sm = open(sm_path).read()
     if f'<loc>{SITE}/calc/</loc>' not in sm:
         sm = sm.replace('</urlset>', f'<url><loc>{SITE}/calc/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+
+# ---------------- the /estimate/ page: score an estimate against the published guides ----------------
+open(OUT + '/assets/js/estimate.js', 'w').write(open(os.path.join(HERE, 'estimate.js')).read().replace('__V__', V))
+ebody = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Free &middot; Runs in your browser &middot; Nothing is sent anywhere</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Score your <em>estimate</em></h1>
+<p class="lede w">Thirteen questions, taken from the US Government Accountability Office&rsquo;s guides to reliable cost estimates and schedules, plus the contingency ranges the US Department of Energy&rsquo;s laboratory publishes for processes at each stage of proof. It scores what you answer, names what is missing, and says what each gap costs you.</p>
+</div></section>
+<section class="tight"><div class="wrap" id="escore"><noscript><p>This needs JavaScript. The questions and the method are listed below.</p></noscript></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>What this is, and what it is not</h2>
+<p>It scores the <em>process</em> behind an estimate, not the numbers in it. An estimate can pass every question here and still be wrong, because someone priced a compressor badly. What it catches is the thing that goes wrong far more often on a first-of-a-kind plant: a screening estimate presented as a budget, with no contingency basis, no independent review and no money for the ramp.</p>
+<p>The four characteristics of a reliable estimate come from the <a href="https://www.gao.gov/products/gao-20-195g" rel="noopener">GAO Cost Estimating and Assessment Guide</a>, and four of the ten schedule practices from its <a href="https://www.gao.gov/products/GAO-16-89G" rel="noopener">Schedule Assessment Guide</a>. The contingency ranges are from the <a href="https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf" rel="noopener">NETL cost estimation methodology</a>, which puts process contingency at 40 per cent or more of the associated process capital for a new concept with limited data, falling to 0 to 10 per cent once the process is used commercially, with project contingency of 15 to 30 per cent on top.</p>
+<p>When you are ready to test the numbers themselves, the <a href="/calc/">calculators</a> run the RAND pioneer plant equations on your own figures, and the <a href="/scope/">scope of work</a> says what else belongs in the pack at this gate.</p></div></section>'''
+gen.page('/estimate/', 'Score your cost estimate against the GAO guides',
+         'Free scorecard for a first-of-a-kind plant cost estimate and schedule: the GAO four characteristics, four schedule practices and the published NETL contingency ranges. Runs in your browser.',
+         ebody, cur='/estimate/', head=CHEAD,
+         tail=(f'\n<script>window.FTASK={"true" if api else "false"};</script>' + f'\n<script type="module" src="/assets/js/estimate.js?v={V}"></script>'),
+         ld=[{'@type': 'WebApplication', 'name': 'Score your cost estimate', 'url': SITE + '/estimate/', 'applicationCategory': 'BusinessApplication',
+              'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
+if os.path.exists(sm_path):
+    sm = open(sm_path).read()
+    if f'<loc>{SITE}/estimate/</loc>' not in sm:
+        sm = sm.replace('</urlset>', f'<url><loc>{SITE}/estimate/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+
+# ---------------- the /routes/ pages: the process route library ----------------
+RHEAD = CHEAD
+nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
+shutil.copy(os.path.join(HERE, 'scope.js'), OUT + '/assets/js/scope.js')
+nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
+
+# ---------------- the /answers/ pages: short sourced answers to common questions ----------------
+def _ch_url(n): return f'/read/{n:02d}-' + re.sub(r'[^a-z0-9]+', '-', gen.CHS[n - 1].lower()).strip('-') + '/'
+ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
+print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'
@@ -289,4 +336,46 @@ if api and os.path.exists(sm_path):
     sm = open(sm_path).read()
     if f'<loc>{SITE}/ask/</loc>' not in sm:
         sm = sm.replace('</urlset>', f'<url><loc>{SITE}/ask/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+# ---------------- llms.txt: the tools, the route library and the scope of work (append, idempotent) ----------------
+# read.py writes llms.txt from scratch and cases.py appends its own block; this adds a third, so an AI
+# assistant reading the site can see the calculators, the scorer, the route library and the scope seats.
+ll_path = OUT + '/llms.txt'
+if os.path.exists(ll_path):
+    ll = open(ll_path, encoding='utf-8').read()
+    ll = re.sub(r'\n?<!-- work:start -->.*?<!-- work:end -->\n?', '\n', ll, flags=re.S).rstrip('\n')
+    _fam = json.load(open(os.path.join(HERE, 'routes', 'families.json'), encoding='utf-8'))['families']
+    fams = [f for f in _fam if f.get('status') == 'deep']
+    _seats = [(os.path.basename(x)[:-5], json.load(open(x, encoding='utf-8'))['title'])
+              for x in sorted(glob.glob(os.path.join(HERE, 'scope', '*.json')))]
+    W = ['', '<!-- work:start -->', '## Tools, process routes and scope of work', '',
+         'Free, no sign-up. The calculators and the estimate scorer run in the reader\u2019s own browser; nothing is sent anywhere.', '',
+         f'- [Scale-up calculators]({SITE}/calc/): RAND pioneer plant cost growth and start-up performance, learning curve, levelised unit cost, vessel and agitation scale-up, heat removal, kLa, reaction heat screen',
+         f'- [Score your cost estimate]({SITE}/estimate/): thirteen checks from the GAO cost estimating and schedule guides, with the NETL process and project contingency ranges',
+         f'- [Red-team a document]({SITE}/review/): paste or upload a deck, plan or techno-economic analysis and get the questions a sceptical engineer would ask']
+    if api:
+        W.append(f'- [Ask the assistant]({SITE}/ask/): a question about your own project, answered from the books, the case library, the route library and public reports, with sources')
+    W += ['', '### Process route library', '',
+          'Evidence-backed process routes by family: what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored.', '',
+          f'- [Route library]({SITE}/routes/): every family, and which are covered']
+    for f in fams:
+        W.append(f'- [{f["title"]}]({SITE}/routes/{f["id"]}/): {f["challenge"]}')
+    W += ['', '### Scope of work by seat', '',
+          'What each seat owes the project at each of Tesh\u2019s Five Gates: the deliverables, what counts as done, what it costs to leave one open, and what the case library shows about failures decided at that gate.', '',
+          f'- [Scope of work]({SITE}/scope/): all six seats']
+    for k, t in _seats:
+        W.append(f'- [{t}]({SITE}/scope/{k}/): the deliverables this seat owes at each gate, what counts as done, and what it costs to leave one open')
+    W += ['', '### Answers', '',
+          'Short, sourced answers to the questions people ask about scaling deep tech. Every figure names the study, audit or investigation it comes from.', '',
+          f'- [Answers]({SITE}/answers/): all {len(ANS["answers"])} questions']
+    for _a in ANS['answers']:
+        W.append(f'- [{_a["question"]}]({SITE}/answers/{_a["slug"]}/): {_a["short"]}')
+    W += ['', '### Machine-readable data', '',
+          'Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.', '',
+          f'- [{SITE}/cases/index.json]({SITE}/cases/index.json): the coded case library (also as CSV at {SITE}/cases/cases.csv)',
+          f'- [{SITE}/routes/routes.json]({SITE}/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources',
+          f'- [{SITE}/scope/scope.json]({SITE}/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it',
+          f'- [{SITE}/answers/answers.json]({SITE}/answers/answers.json): every answer with its figure and its sources',
+          '<!-- work:end -->', '']
+    open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
+
 print(f'ask: {len(chunks)} chunks ({dict(kinds)}), {len(idx)} terms, kb {os.path.getsize(OUT + "/ask/kb.json") // 1024} KB')

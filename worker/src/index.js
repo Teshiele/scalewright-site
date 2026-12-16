@@ -7,6 +7,10 @@ import * as ASK from './ask.js';
 import * as SHARE from './share.js';
 import * as REVIEW from './review.js';
 import * as ACC from './account.js';
+import * as METER from './meter.js';
+
+// waitUntil where the runtime gives us a context, otherwise just let the promise run.
+const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
@@ -137,7 +141,7 @@ function clean(out) {
 // ---------- the Worker ----------
 export default {
   async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env)); },
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
     const path = new URL(request.url).pathname.replace(/\/+$/, '');
@@ -154,6 +158,19 @@ export default {
       return rec ? reply(rec, 200, origin) : fail('This shared briefing does not exist, or its owner stopped sharing it.', 404, origin);
     }
     // Which optional features are switched on (the site hides sign-in until email is set up).
+    // Private: what the assistant has cost, by day and by kind. Needs ADMIN_TOKEN.
+    if (request.method === 'GET' && path === '/spend') {
+      const t = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+      if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN) return fail('Not found.', 404, origin);
+      const rows = env.APP ? await env.APP.prepare(
+        `SELECT day, kind, COUNT(*) AS runs, SUM(cost_micros) AS cost, SUM(in_tok) AS in_tok, SUM(out_tok) AS out_tok,
+                SUM(cache_read) AS cache_read FROM usage_log GROUP BY day, kind ORDER BY day DESC LIMIT 120`,
+      ).all().then((r) => r.results || []).catch(() => []) : [];
+      const month_usd = (await METER.spentThisMonth(env)) / 1e6, today_usd = (await METER.spentToday(env)) / 1e6;
+      return reply({ month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
+        month_cap_usd: Number(env.MONTH_CAP_USD || 0), account_cap_usd: Number(env.ACCOUNT_MONTH_CAP_USD || 0),
+        days: rows.map((r) => ({ ...r, cost_usd: Math.round((r.cost / 1e6) * 1000) / 1000, per_run_usd: Math.round((r.cost / r.runs / 1e6) * 1000) / 1000 })) }, 200, origin || '*');
+    }
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), review: true }, 200, origin || '*');
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
     if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
@@ -231,6 +248,7 @@ export default {
         out.working = working.slice(0, 8);
         if (!out.findings.length) throw new Error('empty review');
         // Only counts are logged: never the document, its name or its text.
+        void wu(ctx, METER.record(env, { kind: 'review', model: params.model, usage, acct: '', rounds: working.length }));
         console.log('review ok', JSON.stringify({ kind: v.kind, role: v.role, chars: v.doc.length, calcs: working.map((w) => w.title), usage }));
         return reply(out, 200, origin);
       } catch (e) {
@@ -270,6 +288,11 @@ export default {
 
     if (isAsk) {
       try {
+        // Cost caps are checked on money spent, not on questions counted, so a heavy
+        // month cannot arrive as a surprise bill.
+        const acct = ACC.on(env) ? ((await ACC.user(env, request).catch(() => null)) || {}).id || '' : '';
+        if (await METER.overMonthCap(env)) { await giveBack(); return fail('The assistant has reached this month\'s budget. It comes back next month; the cases, calculators and scope library are free and unaffected.', 429, origin); }
+        if (await METER.overAccountCap(env, acct)) { await giveBack(); return fail('You have reached this month\'s allowance on this account. It resets next month.', 429, origin); }
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
         const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
         const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports);
@@ -283,6 +306,7 @@ export default {
         if (!out.blocks.length) throw new Error('empty answer');
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
+        void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
         console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
         return reply({ ...out, sig, qsig }, 200, origin);
       } catch (e) {

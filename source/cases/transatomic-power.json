@@ -1,0 +1,102 @@
+{
+ "slug": "transatomic-power",
+ "title": "Transatomic Power: a reactor claim corrected by 35 times",
+ "org": "Transatomic Power",
+ "tech": "Molten salt reactor designed to run on spent nuclear fuel",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2014–2018",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "A",
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "financing",
+  "timing"
+ ],
+ "roles": [
+  "scientist",
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "An MIT spin-out claimed in a March 2014 white paper that its molten salt reactor could generate up to 75 times more electricity per tonne of mined uranium than a light water reactor, and that it could consume existing stockpiles of spent fuel. MIT nuclear professor Kord Smith found an error in the reactor physics in late 2015; he called the claim obviously incorrect on basic physics and compared it to a car doing 2,500 miles per gallon. A November 2016 white paper cut the 75 times claim to more than twice, and the company said the design does not reduce existing spent fuel stockpiles. Oak Ridge National Laboratory verified the revised finding that the design could cut waste by 53 percent. The redesign pushed the demonstration reactor from 2020 to 2021, and in September 2018 the company announced it would wind down and open-source its intellectual property, having raised more than USD 4 million and needing around USD 15 million more.",
+ "timeline": [
+  [
+   "March 2014",
+   "White paper claims up to 75 times more electricity per tonne of mined uranium."
+  ],
+  [
+   "Late 2015",
+   "An MIT professor finds the error in the reactor physics."
+  ],
+  [
+   "November 2016",
+   "Revised white paper cuts the claim to more than twice; spent fuel claim withdrawn."
+  ],
+  [
+   "25 September 2018",
+   "Company announces it will fold and open-source its IP."
+  ]
+ ],
+ "lessons": [
+  "A headline performance number is a physics calculation before it is a pitch; have someone outside the company check it.",
+  "Correcting a claim by a factor of 35 changes the investment case, not just the slide.",
+  "A redesign at the lab stage resets the clock, and the clock is what investors are buying."
+ ],
+ "questions": [
+  "Who outside this company has checked the core performance calculation, and what did they write?",
+  "If our headline advantage shrank by an order of magnitude, would the project still be worth funding?",
+  "What does a redesign now do to our demonstration date and the money that date is based on?"
+ ],
+ "lesson": "A headline performance number is a physics calculation before it is a pitch; have someone outside the company check it.",
+ "chapters": [
+  1,
+  2,
+  16
+ ],
+ "tools": [
+  "diligence",
+  "decision-paper"
+ ],
+ "keywords": [
+  "molten salt reactor",
+  "spent fuel",
+  "reactor physics",
+  "independent review",
+  "white paper",
+  "nuclear startup",
+  "open source",
+  "wind down"
+ ],
+ "metrics": {
+  "capital_raised_usd_m": 4,
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Raised more than USD 4 million; needed around USD 15 million more to continue."
+ },
+ "sources": [
+  {
+   "title": "Nuclear Energy Startup Transatomic Backtracks on Key Promises",
+   "publisher": "MIT Technology Review",
+   "date": "2017-02-24",
+   "url": "https://www.technologyreview.com/2017/02/24/68882/nuclear-energy-startup-transatomic-backtracks-on-key-promises/"
+  },
+  {
+   "title": "Nuclear startup to fold after failing to deliver reactor that ran on spent fuel",
+   "publisher": "MIT Technology Review",
+   "date": "2018-09-25",
+   "url": "https://www.technologyreview.com/2018/09/25/240126/nuclear-startup-to-fold-after-failing-to-deliver-reactor-that-ran-on-spent-fuel/"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The lab claim failed independent review, and the corrected claim could not carry the funding round."
+}

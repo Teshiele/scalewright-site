@@ -485,7 +485,8 @@ for _c in mdata['labels']['chapters']:
     assert os.path.isdir(os.path.join(OUT, _c['url'].strip('/'))), f'missing chapter page {_c["url"]}'
 mdata['courses'] = [{k: co.get(k, d) for k, d in (('key', ''), ('name', ''), ('url', ''), ('blurb', ''), ('for', ''), ('stages', []), ('topics', []))}
                     for co in CONF.get('courses', []) if co.get('live') and co.get('key') and co.get('url')]
-mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')} for e in EVID['evidence']]
+mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')}
+                     | ({'asked': e['asked']} if e.get('asked') else {}) for e in EVID['evidence']]
 json.dump(mdata, open(OUT + '/cases/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 import csv
 with open(OUT + '/cases/cases.csv', 'w', encoding='utf-8', newline='') as fh:

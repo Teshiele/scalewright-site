@@ -1,0 +1,52 @@
+# Tells Bing, Yandex, Seznam and Naver about new and changed pages as soon as they are on main,
+# through IndexNow (https://www.indexnow.org/). Google does not use IndexNow; its crawler follows the
+# sitemap. The key is public by design: it is served at https://firsttonne.com/<key>.txt so the search
+# engines can confirm the site owns it. Nothing here is a secret.
+name: Tell search engines
+on:
+  push:
+    branches: [main]
+    paths: ['site/**']
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Submit every URL in the sitemap instead of only the changed pages'
+        default: 'false'
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Work out which pages changed
+        id: urls
+        run: |
+          KEY=0aad0f987d03e70737b2304ea470b1c5
+          if [ ! -f "site/$KEY.txt" ]; then echo "key file missing; nothing submitted"; echo "n=0" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "${{ github.event.inputs.all }}" = "true" ]; then
+            grep -o '<loc>[^<]*</loc>' site/sitemap.xml | sed 's/<[^>]*>//g' > urls.txt
+          else
+            git diff --name-only --diff-filter=ACM HEAD^ HEAD -- 'site/**/index.html' 'site/index.html' \
+              | sed 's#^site##; s#index.html$##' | sed 's#^#https://firsttonne.com#' > urls.txt || true
+          fi
+          sort -u -o urls.txt urls.txt
+          sed -i '/^$/d' urls.txt
+          head -c 2000 urls.txt
+          echo "n=$(wc -l < urls.txt)" >> $GITHUB_OUTPUT
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.n != '0'
+        run: |
+          KEY=0aad0f987d03e70737b2304ea470b1c5
+          # IndexNow takes up to 10,000 URLs in one request; submit in batches of 500 to stay well inside that.
+          split -l 500 urls.txt batch_
+          for f in batch_*; do
+            python3 -c "import json,sys;u=[l.strip() for l in open(sys.argv[1]) if l.strip()];k=sys.argv[2];print(json.dumps({'host':'firsttonne.com','key':k,'keyLocation':'https://firsttonne.com/'+k+'.txt','urlList':u}))" "$f" "$KEY" > body.json
+            code=$(curl -s -o resp.txt -w '%{http_code}' -X POST 'https://api.indexnow.org/IndexNow' \
+                   -H 'Content-Type: application/json; charset=utf-8' --data-binary @body.json)
+            echo "$f: $(wc -l < $f) URLs, HTTP $code"; cat resp.txt; echo
+            # 200 and 202 are both success. Anything else is reported but does not fail the build:
+            # a search engine being slow must never block a deploy.
+          done
+      - name: Nothing to submit
+        if: steps.urls.outputs.n == '0'
+        run: echo "No changed pages in this push."

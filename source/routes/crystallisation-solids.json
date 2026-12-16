@@ -1,0 +1,494 @@
+{
+ "family": "crystallisation-solids",
+ "title": "Crystallisation, filtration and drying",
+ "challenge": "Make a solid with the right purity, crystal form and particle size, then separate, wash and dry it without losing those properties.",
+ "industries": [
+  "pharma",
+  "fine and specialty chemicals",
+  "battery materials",
+  "food and ingredients",
+  "salts and minerals"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Solids are where pioneer plants underperform. RAND's study of 44 pioneer process plants found that plants processing solids performed markedly worse than those handling only liquids and gases, and unrefined solid feeds lengthen start-up. Crystal form can also change after launch: ritonavir's Form II appeared in 1998, was less than half as soluble, and forced the capsule off the market.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "batch-cool-afd",
+   "name": "Batch cooling or antisolvent crystallisation, then an agitated filter dryer",
+   "summary": "Stirred tank crystallisation with a seeded cooling or antisolvent profile, then filtration, washing and drying in one contained vessel (an agitated Nutsche filter dryer).",
+   "unit_ops": [
+    "stirred-tank crystalliser",
+    "seeding",
+    "agitated filter dryer (AFD)"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for most small-molecule APIs and fine chemicals. Jiang and Braatz (2019) note that most pharmaceutical crystallisation is still run batch.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Usually no new steps if the plant already runs this train. Balances are well proven at lab and kilo scale, but drying behaviour often is not.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "One contained vessel for filtering, washing and drying, which suits potent compounds",
+    "Flexible across products and campaign sizes",
+    "Regulators and CMOs know it well"
+   ],
+   "watch_outs": [
+    "Agglomeration and lumps while drying with the agitator running; Gnanenthiran et al. (2025) describe agglomeration in AFDs as costly and poorly understood, causing off-spec product, equipment damage and longer cycles",
+    "Filtration and drying times grow with scale because cake depth grows while filter area per unit volume falls",
+    "Batch-to-batch drift in particle size when seeding or cooling profiles are not tightly held"
+   ],
+   "failure_modes": [
+    "A new polymorph appears at scale or years later (ritonavir, 1998)",
+    "Hard lumps or crusts from agitating a wet cake, which then need milling",
+    "Cake cracking and poor washing, which leave impurities behind"
+   ],
+   "control": "Seed load and seed size, the cooling or antisolvent addition profile, and in-line monitoring (FBRM or PVM for size, ATR-FTIR or Raman for concentration and form). In the dryer: agitate intermittently and only below a moisture threshold found by testing.",
+   "safety": "Solvent vapour during drying, and dust when the dry powder is discharged. Check the dust's explosibility (Kst, minimum ignition energy) before scale-up; the CSB's Imperial Sugar investigation shows what accumulated combustible dust can do.",
+   "patents": {
+    "note": "Mature field. Patents now protect specific crystal forms and the processes for making them, not the equipment train. Search the API's own form patents before choosing a route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Polymorph screen and a slurry-competition test to find the most stable form at process temperatures",
+    "Filtration test (specific cake resistance) on lab slurry, scaled to the plant filter area",
+    "Small agitated-drying test that records when lumps form against moisture content",
+    "Dust explosibility test on the dried product"
+   ],
+   "sources": [
+    "jiang-braatz-2019",
+    "gnanenthiran-2025",
+    "morissette-2003",
+    "csb-imperial-sugar"
+   ]
+  },
+  {
+   "id": "batch-centrifuge-dryer",
+   "name": "Batch crystallisation, then a centrifuge and a separate dryer",
+   "summary": "Separate steps: a crystalliser, a basket or peeler centrifuge for solid-liquid separation and washing, then a tray, vacuum, paddle or fluid-bed dryer.",
+   "unit_ops": [
+    "stirred-tank crystalliser",
+    "centrifuge",
+    "dryer (tray, paddle, conical or fluid bed)"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Common for larger-volume fine chemicals and ingredients where containment needs are lower.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Proven equipment, but solids are transferred between units, which adds handling steps.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Centrifuges dewater to lower moisture than most filters",
+    "Each step can be sized and optimised separately",
+    "Higher throughput per unit than an AFD"
+   ],
+   "watch_outs": [
+    "Each transfer of wet or dry solids is a chance for spills, exposure and dust",
+    "Crystal breakage in the centrifuge and dryer creates fines"
+   ],
+   "failure_modes": [
+    "Fines blinding the centrifuge cloth",
+    "Dust build-up around open transfers and dryers (the Imperial Sugar pattern)"
+   ],
+   "control": "Feed slurry density and particle size into the centrifuge, wash ratio, and dryer outlet temperature and humidity.",
+   "safety": "Dust explosion and operator exposure at every open transfer. Housekeeping and dust-collection design matter as much as the process.",
+   "patents": {
+    "note": "Equipment is off-patent in general; vendors patent specific designs.",
+    "examples": []
+   },
+   "first_tests": [
+    "Lab centrifuge test for cake moisture and wash efficiency",
+    "Attrition test: particle size before and after the centrifuge and dryer",
+    "Dust explosibility test"
+   ],
+   "sources": [
+    "csb-imperial-sugar",
+    "genck-2011"
+   ]
+  },
+  {
+   "id": "continuous-msmpr",
+   "name": "Continuous stirred crystalliser cascade (MSMPR)",
+   "summary": "One or more stirred tanks in series, fed and emptied continuously at steady state (mixed-suspension, mixed-product-removal). The bulk-chemicals form of this, with evaporation, is the forced-circulation crystalliser.",
+   "unit_ops": [
+    "MSMPR tanks in series",
+    "continuous or semi-continuous filtration",
+    "optional wet mill in a recycle loop"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Forced-circulation and draft-tube-baffle crystallisers have long been standard for salts and bulk chemicals (Genck, 2011). In pharma, Jiang and Braatz (2019) report MSMPR cascades are the most studied continuous design, and FDA guidance Q13 now covers continuous manufacture of drug substances.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "For a company used to batch, the continuous crystalliser and its start-up procedure count as new steps. Steady-state balances at full rate are often only shown in short lab runs.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Steady product quality once at steady state",
+    "Smaller equipment for the same output",
+    "Wet milling or fines dissolution in a loop gives size control"
+   ],
+   "watch_outs": [
+    "Start-up: time and off-spec material before steady state",
+    "Fouling and encrustation of walls, probes and transfer lines; Yang et al. (2021) had to clean lines by hand every 3 hours in a 3-stage pharma cascade",
+    "Slurry transfer between tanks can block or classify (separate big and small crystals)",
+    "Impurities in the feed shift kinetics run to run (Jiang and Braatz, 2019)"
+   ],
+   "failure_modes": [
+    "Encrustation that forces a shutdown",
+    "Blocked transfer lines",
+    "Drift in particle size as surfaces foul"
+   ],
+   "control": "Residence time, the temperature of each stage, and level control. In-line size and concentration measurement with feedback. Duplicate wet mills or transfer lines so one can be cleaned while the other runs.",
+   "safety": "Similar to batch, with lower inventory. Blockages under pressure in transfer lines are the extra hazard.",
+   "patents": {
+    "note": "The basic design is old and unpatentable; activity is in control strategies and specific APIs.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a lab cascade for at least 10 residence times and record fouling and cleaning needs, not just yield",
+    "Measure start-up time to steady state and the off-spec material made",
+    "Spike feed with typical impurities and see how size and form respond"
+   ],
+   "sources": [
+    "jiang-braatz-2019",
+    "yang-2021",
+    "genck-2011",
+    "fda-q13"
+   ]
+  },
+  {
+   "id": "classified-evaporative",
+   "name": "Classified evaporative crystallisers (draft-tube baffle, Oslo type)",
+   "summary": "Large continuous crystallisers that keep fines apart from growing crystals so the product comes out coarser and narrower in size. Draft-tube baffle units use a slow impeller and a settling zone; Oslo types circulate only clear liquor.",
+   "unit_ops": [
+    "evaporator-crystalliser",
+    "fines destruction loop",
+    "elutriation leg",
+    "centrifuge",
+    "dryer"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for salts, fertilisers and inorganic chemicals (Genck, 2011).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Mature, but each new chemistry needs its own growth and nucleation data; vendors usually pilot it.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Coarse product that filters and washes easily",
+    "Design rules exist: settling velocity, fines destruction ratio, circulation rate"
+   ],
+   "watch_outs": [
+    "Scaling on heat-exchanger tubes if the temperature difference is too large",
+    "Vortexing creates local supersaturation and scale",
+    "Long residence times (draft-tube units typically 4 to 6 hours) and slow response to changes"
+   ],
+   "failure_modes": [
+    "Tube scaling and plugging that force washouts",
+    "Excess nucleation giving fines instead of coarse crystals"
+   ],
+   "control": "Keep the heat-exchanger temperature rise small, control slurry density and the fines destruction rate.",
+   "safety": "Steam and vacuum systems; otherwise a mature hazard profile.",
+   "patents": {
+    "note": "Mature; vendor design patents only.",
+    "examples": []
+   },
+   "first_tests": [
+    "Vendor pilot test on the real liquor, including impurities that build up in recycle",
+    "Measure growth and nucleation rates for the design"
+   ],
+   "sources": [
+    "genck-2011"
+   ]
+  },
+  {
+   "id": "oscillatory-baffled",
+   "name": "Continuous oscillatory baffled crystalliser (COBC)",
+   "summary": "A tube with evenly spaced baffles and an oscillating flow, giving plug flow and good mixing at low net flow, so long residence times fit in a compact unit.",
+   "unit_ops": [
+    "oscillatory baffled tube",
+    "seeding",
+    "continuous filtration"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Heriot-Watt spun out NiTech Solutions in 2004; the REF impact case study reports Genzyme using it from 2007, and an AstraZeneca API crystallisation that took 9 h 40 min in batch done in 12 minutes, with no milling needed. McGlone et al. (2015) review the industrial uses.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "Specialist equipment that is new to most plants. Scale-up is described as linear when baffle spacing and open area are kept constant, but high solids loadings are still a problem.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Plug flow gives a narrow residence time and size distribution",
+    "Large cut in cycle time reported for some APIs",
+    "Scales by length or diameter with constant baffle geometry"
+   ],
+   "watch_outs": [
+    "Encrustation: McGlone et al. report unseeded L-glutamic acid encrusted badly enough to shut the unit down",
+    "High solids loadings settle or block",
+    "Few suppliers and few operators who have run it"
+   ],
+   "failure_modes": [
+    "Encrustation on baffles and walls when unseeded",
+    "Blockage at high solids",
+    "Supplier dependence"
+   ],
+   "control": "Oscillation frequency and amplitude, net flow, seeding (strongly recommended), and the temperature profile along the tube.",
+   "safety": "Low inventory. Blockage and pressure build-up are the main extra hazard.",
+   "patents": {
+    "note": "Core designs from the NiTech/Heriot-Watt line and academic groups.",
+    "examples": [
+     {
+      "number": "WO2007060412",
+      "title": "Improved apparatus and method for temperature controlled processes",
+      "assignee": "NiTech Solutions (per REF case study)",
+      "year": 2007,
+      "url": "https://impact.ref.ac.uk/casestudies/CaseStudy.aspx?Id=25835"
+     },
+     {
+      "number": "EP3439773B1",
+      "title": "Modular Oscillatory Flow Plate Reactor",
+      "assignee": "Universidade do Minho; Universidade do Porto",
+      "year": 2022,
+      "url": "https://patentimages.storage.googleapis.com/2c/ea/9d/812bfc551854d4/EP3439773B1.pdf"
+     }
+    ]
+   },
+   "first_tests": [
+    "Seeded and unseeded runs in a lab OBC to see whether it encrusts",
+    "Test at the solids loading the plant needs, not a dilute one",
+    "Check supplier references for your class of product"
+   ],
+   "sources": [
+    "mcglone-2015",
+    "ref-baffled-reactors",
+    "jiang-braatz-2019"
+   ]
+  },
+  {
+   "id": "tubular-slug-flow",
+   "name": "Tubular and slug-flow crystallisers",
+   "summary": "Crystals grow in a narrow tube, either in single-phase flow or in liquid slugs separated by gas or an immiscible liquid that stops back-mixing.",
+   "unit_ops": [
+    "tubular crystalliser",
+    "slug generator",
+    "continuous filtration"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Mostly academic and pilot work. Jiang and Braatz (2019) note tubular units foul on the walls and slug-flow units scale by numbering up (adding parallel tubes).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "note": "New equipment, new control, and scale-up by many parallel tubes.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Very narrow residence time; good for size and form control at small volumes",
+    "Low hold-up of potent compounds"
+   ],
+   "watch_outs": [
+    "Wall fouling and blockage in narrow tubes",
+    "Numbering up means many parallel tubes to keep balanced"
+   ],
+   "failure_modes": [
+    "Blocked tubes",
+    "Uneven flow between parallel tubes"
+   ],
+   "control": "Slug length and velocity, wall temperature profile.",
+   "safety": "Low inventory; blockage is the main hazard.",
+   "patents": {
+    "note": "Academic patents; little commercial patenting seen.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run long enough to see fouling",
+    "Prove that two or more parallel tubes stay balanced"
+   ],
+   "sources": [
+    "jiang-braatz-2019"
+   ]
+  },
+  {
+   "id": "size-control-cycling-milling",
+   "name": "Size control add-ons: temperature cycling and wet milling",
+   "summary": "Ways to fix particle size inside the crystalliser instead of dry milling afterwards. Temperature cycling repeatedly dissolves fines and regrows larger crystals; a rotor-stator wet mill breaks crystals and triggers nucleation.",
+   "unit_ops": [
+    "temperature-cycling programme",
+    "rotor-stator wet mill (in-line or immersion)"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Ajinomoto patented temperature cycling during vacuum concentration in 1998 (US6364914). Yang et al. (2021) report rotor-stator mills are widely used in pharma, and ran one with a Takeda API.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "Added to an existing crystalliser, so usually not a new process step, but the scale-up rules for milling are still being worked out.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Avoids dry milling, its dust and its amorphous content",
+    "Cycling can also help purity, shape and form (Wu et al., 2016)"
+   ],
+   "watch_outs": [
+    "Wet milling heats the slurry and can foul; Yang et al. saw mill flow drop from about 900 to 645 mL/min",
+    "Cycling lengthens the batch",
+    "Milling finer gives slower filtration"
+   ],
+   "failure_modes": [
+    "Too many fines, so filtration and drying slow down",
+    "Form change from heating in a cycle if a metastable form is the target"
+   ],
+   "control": "Mill speed and turnovers; cycle amplitude, number and rate; in-line size measurement.",
+   "safety": "Same as the base crystalliser.",
+   "patents": {
+    "note": "Cycling and milling methods are widely published; check process patents for your product class.",
+    "examples": [
+     {
+      "number": "US6364914B1",
+      "title": "Method of crystallization with the particle size distribution being controlled",
+      "assignee": "Ajinomoto Co., Inc.",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US6364914"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map particle size against mill speed and turnovers",
+    "Run 3 to 5 temperature cycles and measure size, purity and form",
+    "Filtration test on the milled or cycled slurry"
+   ],
+   "sources": [
+    "wu-2016",
+    "yang-2021",
+    "us6364914"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Potent or toxic compound, many products, campaigns under a few tonnes",
+   "prefer": "batch-cool-afd",
+   "why": "Containment and flexibility matter more than throughput; the route is well known to regulators."
+  },
+  {
+   "if": "Hundreds of tonnes a year or more of one product, low containment need",
+   "prefer": "batch-centrifuge-dryer or classified-evaporative",
+   "why": "Higher throughput per unit and lower cake moisture; mature design rules."
+  },
+  {
+   "if": "One high-volume API, tight size spec and a team willing to run continuous",
+   "prefer": "continuous-msmpr",
+   "why": "Steady quality and smaller equipment, now covered by FDA Q13; budget for fouling and start-up."
+  },
+  {
+   "if": "Slow batch crystallisation that needs plug flow and the product can be seeded",
+   "prefer": "oscillatory-baffled",
+   "why": "Reported cycle-time cuts are large, but test encrustation and high solids first."
+  },
+  {
+   "if": "The product needs dry milling today to meet size",
+   "prefer": "size-control-cycling-milling",
+   "why": "Fixing size in the crystalliser removes a dusty step; check filtration afterwards."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Predicting agglomeration in agitated filter dryers at scale",
+   "why_thin": "Gnanenthiran et al. (2025) find the mechanisms poorly understood and most dryer models ignore agglomeration.",
+   "source": "gnanenthiran-2025"
+  },
+  {
+   "idea": "Continuous crystallisers that run for weeks without manual cleaning",
+   "why_thin": "Published runs are hours to days; fouling and line cleaning remain the limit.",
+   "source": "yang-2021"
+  },
+  {
+   "idea": "Oscillatory baffled crystallisers at high solids loading",
+   "why_thin": "Reviews name high solids as an open issue.",
+   "source": "mcglone-2015"
+  }
+ ],
+ "source_list": {
+  "jiang-braatz-2019": {
+   "title": "Designs of continuous-flow pharmaceutical crystallizers: developments and practice",
+   "publisher": "CrystEngComm (Jiang and Braatz)",
+   "year": 2019,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2019/ce/c8ce00042e"
+  },
+  "mcglone-2015": {
+   "title": "Oscillatory flow reactors (OFRs) for continuous manufacturing and crystallization",
+   "publisher": "Organic Process Research & Development (McGlone et al.), Strathclyde repository",
+   "year": 2015,
+   "url": "https://strathprints.strath.ac.uk/54229/1/McGlone_etal_OPRD2015_oscillatory_flow_reactors_OFRs_for_continuous_manufacturing_and_crystallization.pdf"
+  },
+  "ref-baffled-reactors": {
+   "title": "Baffled Reactors for Continuous Reaction and Crystallisation",
+   "publisher": "REF impact case study (Heriot-Watt University)",
+   "year": null,
+   "url": "https://impact.ref.ac.uk/casestudies/CaseStudy.aspx?Id=25835"
+  },
+  "gnanenthiran-2025": {
+   "title": "Undesired agglomeration in agitated filter dryers: A critical review",
+   "publisher": "Powder Technology (Gnanenthiran et al.)",
+   "year": 2025,
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/232804"
+  },
+  "morissette-2003": {
+   "title": "Elucidation of crystal form diversity of the HIV protease inhibitor ritonavir by high-throughput crystallization",
+   "publisher": "PNAS (Morissette et al.)",
+   "year": 2003,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC151315/"
+  },
+  "fda-q13": {
+   "title": "Q13 Continuous Manufacturing of Drug Substances and Drug Products",
+   "publisher": "US FDA",
+   "year": 2023,
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q13-continuous-manufacturing-drug-substances-and-drug-products"
+  },
+  "csb-imperial-sugar": {
+   "title": "Imperial Sugar Company Dust Explosion and Fire",
+   "publisher": "US Chemical Safety Board",
+   "year": 2009,
+   "url": "https://www.csb.gov/imperial-sugar-company-dust-explosion-and-fire/"
+  },
+  "genck-2011": {
+   "title": "A Clearer View Of Crystallizers",
+   "publisher": "Chemical Engineering (Wayne J. Genck)",
+   "year": 2011,
+   "url": "https://www.chemengonline.com/a-clearer-view-of-crystallizers/"
+  },
+  "yang-2021": {
+   "title": "Investigation of Wet Milling and Indirect Ultrasound as Means for Controlling Nucleation in the Continuous Crystallization of an Active Pharmaceutical Ingredient",
+   "publisher": "Organic Process Research & Development (Yang et al.)",
+   "year": 2021,
+   "url": "https://eprints.whiterose.ac.uk/180845/6/acs.oprd.1c00209.pdf"
+  },
+  "wu-2016": {
+   "title": "Application of temperature cycling for crystal quality control during crystallization",
+   "publisher": "CrystEngComm (Wu, Yang and Wu)",
+   "year": 2016,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2016/ce/c5ce02522b"
+  },
+  "us6364914": {
+   "title": "Method of crystallization with the particle size distribution being controlled (US6364914B1)",
+   "publisher": "Google Patents (Ajinomoto)",
+   "year": 1998,
+   "url": "https://patents.google.com/patent/US6364914"
+  }
+ }
+}

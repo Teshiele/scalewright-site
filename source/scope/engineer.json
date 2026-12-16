@@ -1,0 +1,538 @@
+{
+ "seat": "engineer",
+ "title": "Engineer",
+ "updated": "2026-12-16",
+ "intro": "What an engineer owes the project at each of the five gates: the deliverables, what counts as done, and what usually goes missing. Built from public audit and regulator guidance and from what was missing in the cases that failed.",
+ "how_to_use": "Read down your current gate. For each deliverable, ask whether the evidence named under \"done when\" exists in a document someone else could check. If it only exists in someone's head, it is not done.",
+ "gates": [
+  {
+   "gate": "A",
+   "title": "Lab to next scale",
+   "question": "Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?",
+   "your_job": "Turn a result into a process description someone could cost, and say plainly what you do not yet know.",
+   "deliverables": [
+    {
+     "name": "Basis of design, one page",
+     "what": "What the plant makes, from what feed, to what specification, at what rate, inside what battery limits, and the utilities it needs.",
+     "done_when": "A costing engineer who has never met you could price it without asking a question.",
+     "effort": "Days",
+     "sources": [],
+     "maps_to": "unit-economics",
+     "if_missing": "Vendors and estimators fill the gaps with their own assumptions, and the first cost number is argued about rather than used.",
+     "pays_back": "One page settles a dozen later arguments and makes every quote comparable."
+    },
+    {
+     "name": "Mass and energy balance, with its pedigree marked",
+     "what": "The balance, with each stream marked as measured, modelled, or assumed, and the share of equations based on data from plants that already run commercially.",
+     "done_when": "The share based on commercial data is written down. RAND's pioneer plant equation uses exactly this number, and it moves the result more than almost anything else.",
+     "effort": "Weeks",
+     "sources": [
+      "rand-r2569"
+     ],
+     "maps_to": "scale-physics",
+     "if_missing": "Nobody can say which part of the plant is designed on data and which on hope, so the cost estimate carries hidden risk.",
+     "pays_back": "The share based on commercial data is the single biggest lever in RAND's start-up equation: raising it moves expected output more than almost any other input."
+    },
+    {
+     "name": "Scale-sensitivity register",
+     "what": "Every variable that behaves differently at scale: heat removal, mixing and blend time, mass transfer, solids handling, residence time distribution, impurities building up in recycles. For each, what you expect and the test that would settle it.",
+     "done_when": "Each line has a named test, an owner and a date, not a reassurance.",
+     "effort": "Days",
+     "sources": [
+      "rand-r2569"
+     ],
+     "maps_to": "scale-physics",
+     "if_missing": "The surprises arrive during commissioning, when fixing them costs plant time instead of lab time.",
+     "pays_back": "Turns a worry into a booked test with an owner, which is the cheapest form of insurance this project will buy."
+    },
+    {
+     "name": "Reaction hazard screen",
+     "what": "Literature search, a computerised reactivity screen, and thermal test data (DSC, TGA or accelerating rate calorimetry), covering heat and gas generation rates, maximum safe temperature and thermal stability.",
+     "done_when": "The data exist as reports, and the hazard analysis has used them.",
+     "effort": "Weeks, longer if samples must be sent out",
+     "sources": [
+      "csb-reactive-2002"
+     ],
+     "warning": "The CSB studied 167 serious reactive incidents in the US between 1980 and 2001, which killed 108 people. Of the incidents where causal information existed, more than 60% involved inadequate hazard identification or evaluation.",
+     "maps_to": "safety",
+     "if_missing": "You design relief and controls for a reaction you do not understand.",
+     "pays_back": "The CSB found that of the reactive incidents with causal data, more than 60% involved inadequate hazard identification or evaluation. This is the step that moves you out of that group."
+    },
+    {
+     "name": "Critical technology list and a readiness assessment",
+     "what": "Name the few technologies the project cannot work without, and assess each one's maturity honestly, with a plan to mature the ones that are behind.",
+     "done_when": "A reader outside the team can see which parts are proven and which are not. GAO's guide sets out five steps: plan the assessment and pick the team, identify the critical technologies, evaluate them, write the report, then use it.",
+     "effort": "Weeks",
+     "sources": [
+      "gao-tra"
+     ],
+     "warning": "The DOE's own project order asks for critical technologies at TRL 4 before a first-of-a-kind project may pick its alternative, and TRL 7 before its cost and schedule baseline is approved.",
+     "maps_to": "timing",
+     "if_missing": "The project is sold as proven when two or three parts of it are not, and the gap surfaces after the money is committed.",
+     "pays_back": "Separates the parts you can buy from the parts you must still invent, which is what an investor or funder is really asking about."
+    },
+    {
+     "name": "Order-of-magnitude cost model with contingency set by maturity",
+     "what": "A first cost estimate with process contingency set by how proven the technology is, separate from project contingency for incomplete engineering.",
+     "done_when": "The contingency is a number with a reason. NETL, following AACE 16R-90, suggests 40% or more of the process capital for a new concept with limited data, 30 to 70% with bench-scale data, 20 to 35% with small pilot data, 5 to 20% once full-sized modules have run, and 0 to 10% when the process is used commercially.",
+     "effort": "Weeks",
+     "sources": [
+      "netl-qgess-cost"
+     ],
+     "maps_to": "unit-economics",
+     "if_missing": "Contingency is set by negotiation rather than maturity, which usually means too little.",
+     "pays_back": "Published bands tie the number to evidence: 40% or more of process capital for a new concept, falling to 0 to 10% once the process runs commercially."
+    }
+   ],
+   "usually_missing": "At Gate A the honest list of what changes with scale. In the library, the cases decided at this gate failed most often on scale-up physics and on timing, a small sample of 3.",
+   "questions": [
+    "Which three numbers in the balance come from a plant that already runs, and which come from a correlation?",
+    "What is the maximum safe temperature, and how do we know?",
+    "Which single test, if it failed, would stop this project? When is it booked?"
+   ]
+  },
+  {
+   "gate": "B",
+   "title": "Pilot to demonstration",
+   "question": "Did the pilot run long enough, with recycles closed, to show what builds up? Has a customer tested the material?",
+   "your_job": "Answer the scale-sensitivity register with data from the real feed, on a rig that recycles what the plant will recycle.",
+   "deliverables": [
+    {
+     "name": "Pilot objectives tied to the register",
+     "what": "One objective per open line in the scale-sensitivity register, with the measurement that closes it and the result that would worry you.",
+     "done_when": "Every run has a question it answers. Runs without a question are demonstrations, not experiments.",
+     "effort": "Days to write, months to run",
+     "sources": [],
+     "maps_to": "scale-physics",
+     "if_missing": "The pilot produces data nobody needed and misses the question that mattered.",
+     "pays_back": "Every run earns its cost, and you can tell when the pilot is finished."
+    },
+    {
+     "name": "A closed-recycle campaign of stated length",
+     "what": "Run with recycles closed for long enough to see what accumulates: enough residence times or turnovers that concentrations stop moving.",
+     "done_when": "You can show the trend of the thing that builds up, flat or still rising, and say which.",
+     "effort": "Weeks to months",
+     "sources": [
+      "rand-r2569"
+     ],
+     "maps_to": "feedstock",
+     "if_missing": "What builds up in the recycle appears for the first time in the plant, months after start-up, as a slow poisoning nobody designed for.",
+     "pays_back": "The most common difference between a pilot that predicted the plant and one that did not."
+    },
+    {
+     "name": "Impurity and by-product map from the real feed",
+     "what": "What the actual feed contains, including seasonal or supplier variation, and what each impurity does to the process and the product.",
+     "done_when": "The map is built from the feed you will buy, not a purified version of it.",
+     "effort": "Weeks",
+     "sources": [
+      "rand-r2569"
+     ],
+     "warning": "RAND found that plants using unrefined or variable solid feedstocks took longer to start up than those on clean feeds.",
+     "maps_to": "feedstock",
+     "if_missing": "The plant is designed for a feed you will never buy.",
+     "pays_back": "RAND found plants on unrefined or variable solid feeds take longer to start up; knowing the variation early lets you design for it instead of discovering it."
+    },
+    {
+     "name": "Equipment design data",
+     "what": "The numbers a vendor needs: filtration rates and cake resistance, drying curves, heat transfer coefficients, kLa, settling and rheology, erosion and corrosion.",
+     "done_when": "Each vendor can quote without adding their own safety factor on top of yours.",
+     "effort": "Weeks",
+     "sources": [],
+     "maps_to": "scale-physics",
+     "if_missing": "Vendors add their own safety factors on top of yours, and you buy equipment that is both oversized and still wrong.",
+     "pays_back": "Honest data usually buys smaller, cheaper equipment than guessed data."
+    },
+    {
+     "name": "Materials of construction evidence",
+     "what": "Coupon or loop tests in the real process fluid, at the real temperature, for long enough to see corrosion rates.",
+     "done_when": "You have rates, not a materials table from a handbook.",
+     "effort": "Months",
+     "sources": [],
+     "maps_to": "ramp-up",
+     "if_missing": "Corrosion shows up as unplanned outages in year one and a reline in year two.",
+     "pays_back": "A few months of coupon tests against years of lost availability."
+    },
+    {
+     "name": "Technology maturation plan for what is still behind",
+     "what": "For each critical technology that missed its readiness goal, the activities that will close the gap.",
+     "done_when": "The plan names activities, not intentions, and the next assessment checks whether the concerns were resolved.",
+     "effort": "Days",
+     "sources": [
+      "gao-tra"
+     ],
+     "maps_to": "timing",
+     "if_missing": "Immature parts of the project drift without an owner until they become the critical path.",
+     "pays_back": "Turns the readiness assessment from a score into a plan someone is accountable for."
+    },
+    {
+     "name": "Customer sample made on the pilot, and their test result in writing",
+     "what": "Material from the pilot, tested by the customer against their specification, in their process.",
+     "done_when": "You hold their result, not their encouragement.",
+     "effort": "Months, set by their queue",
+     "sources": [],
+     "maps_to": "quality",
+     "if_missing": "You find out at the plant that your product does not work in their process, which is the most expensive place to learn it.",
+     "pays_back": "Quality and customer qualification is one of the most common failures in the library at Gates D and E, and this is where it is cheapest to find."
+    }
+   ],
+   "usually_missing": "Runs that are too short, on clean feed, with recycles open. Quality and customer qualification is one of the most common failures later, at Gates D and E, and it is cheapest to find here.",
+   "questions": [
+    "How many residence times did the longest closed-recycle run last?",
+    "Which impurity concentrates, and where does it leave the process?",
+    "What did the customer's own test say, in writing?"
+   ]
+  },
+  {
+   "gate": "C",
+   "title": "Final investment decision",
+   "question": "Is the estimate good enough, the ramp-up funded in its slow case, and are the kill criteria written down?",
+   "your_job": "Freeze a design good enough to estimate, then make the estimate and the schedule honest about what is not known.",
+   "deliverables": [
+    {
+     "name": "Design frozen to a stated maturity",
+     "what": "The design complete enough that scope, cost and schedule can be baselined, with the late changes listed and closed.",
+     "done_when": "The maturity is stated as a number. The DOE's project order asks for 90% design completion for its higher-hazard nuclear facilities, and 80 to 90% design maturity for non-nuclear projects, before the performance baseline is approved.",
+     "effort": "Months",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "unit-economics",
+     "if_missing": "You baseline cost and schedule against a design that is still moving, so the baseline is wrong on day one.",
+     "pays_back": "DOE asks for 80 to 90% design maturity before approving a baseline for non-nuclear projects, for exactly this reason."
+    },
+    {
+     "name": "A cost estimate that meets the four tests",
+     "what": "An estimate that is comprehensive, well documented, accurate and credible, built through the twelve steps: purpose, plan, technical baseline, work breakdown structure, ground rules and assumptions, data, point estimate, sensitivity, risk and uncertainty, documentation, presentation, and update against actuals.",
+     "done_when": "Someone else could rebuild the estimate from the documentation. GAO has found estimates whose confidence levels were meaningless because nobody understood the method behind them.",
+     "effort": "Months",
+     "sources": [
+      "gao-cost"
+     ],
+     "maps_to": "unit-economics",
+     "if_missing": "The estimate cannot be defended or rebuilt, and nobody knows how confident to be in it.",
+     "pays_back": "GAO has found estimates with meaningless confidence levels because nobody understood the method; documentation is what makes a number usable."
+    },
+    {
+     "name": "An independent estimate by someone outside the chain",
+     "what": "A second estimate by a party not reporting to the project.",
+     "done_when": "It exists and the differences are explained. The DOE's order states the project owner must never be the sole cost estimator, and the second estimator must sit outside the line manager's chain of command.",
+     "effort": "Weeks",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "unit-economics",
+     "if_missing": "Optimism in the estimate is never tested by anyone whose job does not depend on the project going ahead.",
+     "pays_back": "DOE forbids the owner being the sole estimator. The difference between the two estimates is usually the most informative number in the pack."
+    },
+    {
+     "name": "A schedule built on the ten practices, with a risk analysis",
+     "what": "All activities captured from the work breakdown structure, logically sequenced, resourced, with realistic durations, traceable horizontally and vertically, a valid critical path, reasonable float, a schedule risk analysis, updates from actual progress, and a maintained baseline.",
+     "done_when": "The critical path is real and the risk analysis has moved the dates.",
+     "effort": "Weeks",
+     "sources": [
+      "gao-schedule"
+     ],
+     "maps_to": "timing",
+     "if_missing": "The critical path is decorative, float hides the real risk, and the first slip is a surprise.",
+     "pays_back": "A schedule risk analysis turns a date into a range, which is the only honest form a first-plant date comes in."
+    },
+    {
+     "name": "Hazard analysis on the design, and the relief basis",
+     "what": "A team hazard study on the frozen design, with the relief and vent design basis documented, and recommendations tracked to closure.",
+     "done_when": "Every recommendation has an owner and a closing date, and none are open at start-up.",
+     "effort": "Weeks",
+     "sources": [
+      "osha-psm",
+      "csb-reactive-2002"
+     ],
+     "maps_to": "safety",
+     "if_missing": "Recommendations are still open when hazardous material is introduced, which is how most process incidents begin.",
+     "pays_back": "Closing them before start-up is both the legal expectation for covered processes and the cheapest point to change a design."
+    },
+    {
+     "name": "A ramp-up plan with its slow case funded",
+     "what": "The output curve you expect month by month, and the one you would survive, with the cash to match.",
+     "done_when": "The slow case is in the funding plan, not in a footnote. RAND's pioneer plant equation gives a base rate for the second six months after start-up from new steps, proven balances, waste handling and whether solids are handled.",
+     "effort": "Weeks",
+     "sources": [
+      "rand-r2569"
+     ],
+     "maps_to": "financing",
+     "if_missing": "The money runs out during the slow months, which is when it is hardest to raise.",
+     "pays_back": "Of the 25 library cases decided at Gate C, 11 failed on a financing gap. Funding the slow case is the direct answer to the most common way this gate fails."
+    },
+    {
+     "name": "Kill criteria and key performance parameters",
+     "what": "The measurable results that mean continue, and the ones that mean stop, with dates and a named decider.",
+     "done_when": "They are written down before the money is committed.",
+     "effort": "Days",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "leadership",
+     "if_missing": "Stopping becomes a personal decision rather than a pre-agreed one, so the project continues past the point anyone would have chosen in advance.",
+     "pays_back": "Written in advance, they cost nothing. Written afterwards, they are an argument."
+    }
+   ],
+   "usually_missing": "Of the 25 cases in the library decided at Gate C, 11 failed on a financing gap, 8 on unit economics and 8 on scale-up physics. Ten of the 25 are coded as what went right, so this gate separates projects more than any other.",
+   "questions": [
+    "What is the process contingency, and what maturity justifies it?",
+    "Who made the second estimate, and why do the two differ?",
+    "What is the slow ramp case, and is it funded?"
+   ]
+  },
+  {
+   "gate": "D",
+   "title": "Commissioning to steady operation",
+   "question": "Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?",
+   "your_job": "Hand a plant to operators who can run it, and find out what actually limits it.",
+   "deliverables": [
+    {
+     "name": "Pre-startup safety review",
+     "what": "Before hazardous material is introduced, confirm that construction and equipment match the design specification, that safety, operating, maintenance and emergency procedures are in place and adequate, that the hazard analysis recommendations are resolved or implemented, and that every operator's training is complete.",
+     "done_when": "All four are signed off. This is a legal requirement for covered processes in the US, not good practice.",
+     "effort": "Weeks",
+     "sources": [
+      "osha-psm"
+     ],
+     "maps_to": "safety",
+     "if_missing": "Hazardous material enters a plant whose procedures, training or hazard actions are not finished.",
+     "pays_back": "Four signatures that are legally required for covered US processes, and the last cheap chance to catch a construction deviation."
+    },
+    {
+     "name": "Operating procedures for every phase",
+     "what": "Written instructions for initial start-up, normal operation, temporary operation, emergency shutdown, emergency operation, normal shutdown and start-up after turnaround, with operating limits and the consequences of deviation.",
+     "done_when": "The operators have used them on the plant and corrected them. Procedures certified annually as current and accurate.",
+     "effort": "Months",
+     "sources": [
+      "osha-psm"
+     ],
+     "maps_to": "ramp-up",
+     "if_missing": "Operators improvise during start-up, stoppage and restart, which is when most of the damage happens.",
+     "pays_back": "Ramp-up and operations is the largest failure type in the library: 33 of the 61 cases decided at Gate D. Procedures that operators have actually used are the direct defence."
+    },
+    {
+     "name": "Training and competence records",
+     "what": "Initial training in the process and its procedures, with refresher training at least every three years, and a record showing each operator understood it.",
+     "done_when": "The record exists for every person on every shift, including contractors with access.",
+     "effort": "Months",
+     "sources": [
+      "osha-psm"
+     ],
+     "maps_to": "ramp-up",
+     "if_missing": "The plant runs well on the shift that commissioned it and badly on every other.",
+     "pays_back": "Competence spread across shifts is what turns a good week into a good year."
+    },
+    {
+     "name": "Mechanical integrity programme",
+     "what": "Written procedures, trained staff and documented inspection and testing for pressure vessels, piping, relief systems, controls, pumps and emergency shutdown systems, with deficiencies corrected before further use.",
+     "done_when": "The first inspection cycle is scheduled and resourced, not planned.",
+     "effort": "Months",
+     "sources": [
+      "osha-psm"
+     ],
+     "maps_to": "ramp-up",
+     "if_missing": "Equipment fails on a schedule nobody planned, and the first year is spent reacting.",
+     "pays_back": "Inspection cycles bought in advance are the cheapest availability you will ever buy."
+    },
+    {
+     "name": "Management of change in force",
+     "what": "A written procedure covering the technical basis, safety impact, procedure updates, timing and authorisation for any change to chemicals, technology, equipment or procedures, with affected staff trained before the change.",
+     "done_when": "It is being used for the changes commissioning always generates.",
+     "effort": "Days to write, continuous to run",
+     "sources": [
+      "osha-psm",
+      "csb-reactive-2002"
+     ],
+     "maps_to": "safety",
+     "if_missing": "The hundred small changes commissioning always generates accumulate into a plant nobody has analysed.",
+     "pays_back": "Found in the CSB's reactive incidents as a repeated contributing factor; it costs a form and a signature."
+    },
+    {
+     "name": "Commissioning sequence with hold points, and a performance test run",
+     "what": "The order of systems handed over, the hold points that stop the sequence, and a sustained run at rate against the acceptance criteria.",
+     "done_when": "A readiness-to-operate assessment is complete and the transition to operations plan is agreed. The DOE requires both before it approves the start of operations.",
+     "effort": "Months",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "ramp-up",
+     "if_missing": "Systems are handed over when the contractor wants, not when they are ready, and the plant limps.",
+     "pays_back": "Hold points give you the right to say not yet while it is still someone else's cost."
+    },
+    {
+     "name": "Process qualification, where the product is regulated",
+     "what": "Qualify the facility and equipment across all anticipated ranges, including start-ups, stoppages and interventions, then run commercial-scale batches under a written protocol with a sampling plan and statistical acceptance criteria.",
+     "done_when": "Commercial-scale lots have been made by routine staff under normal conditions. The FDA is explicit that laboratory and pilot data add assurance but do not replace commercial-scale batches.",
+     "effort": "Months",
+     "sources": [
+      "fda-process-validation"
+     ],
+     "maps_to": "quality",
+     "if_missing": "Product cannot be sold, however well the plant runs.",
+     "pays_back": "The FDA is explicit that laboratory and pilot data add assurance but do not replace commercial-scale batches."
+    },
+    {
+     "name": "Downtime logged weekly, by cause",
+     "what": "Every stop, its duration and its cause, ranked, from the first day of operation.",
+     "done_when": "The weekly list exists and the top three causes have owners.",
+     "effort": "Continuous",
+     "sources": [],
+     "maps_to": "ramp-up",
+     "if_missing": "You argue about why the plant is slow instead of knowing.",
+     "pays_back": "The ranked list is the input to every improvement decision for the next two years, and it costs a spreadsheet."
+    }
+   ],
+   "usually_missing": "This is where the library is thickest and worst: of 61 cases decided at Gate D, 33 failed on ramp-up and operations, 21 on a financing gap and 16 on quality and customer qualification. Ramp-up failures are not usually a surprise in the chemistry; they are a surprise in how often the plant stops.",
+   "questions": [
+    "Who wrote the operating procedures, and which operator has tested them on the plant?",
+    "What stopped the plant last week, and for how long?",
+    "Which hazard analysis recommendations are still open?"
+   ]
+  },
+  {
+   "gate": "E",
+   "title": "First plant to second plant",
+   "question": "Does the first plant know its real uptime and cost, and is the learning in documents rather than heads?",
+   "your_job": "Turn a year of operation into a design that is cheaper and more reliable, and make sure it is written down.",
+   "deliverables": [
+    {
+     "name": "Measured uptime and cost per unit",
+     "what": "Actual availability and cost, measured over at least a full operating cycle, against the design basis.",
+     "done_when": "The numbers come from the plant's own records, not the model.",
+     "effort": "Months of data",
+     "sources": [],
+     "maps_to": "unit-economics",
+     "if_missing": "The second plant is costed from the model that was already wrong about the first.",
+     "pays_back": "Real numbers are the only credible basis for plant two, and the only honest answer to an investor's first question."
+    },
+    {
+     "name": "Downtime ranked by cause, and the design changes it implies",
+     "what": "The top causes of lost output, with the change to the next plant that removes each.",
+     "done_when": "The top five changes are costed and in the next design basis.",
+     "effort": "Weeks",
+     "sources": [],
+     "maps_to": "ramp-up",
+     "if_missing": "Plant two repeats plant one's worst problems in new paint.",
+     "pays_back": "The top five changes, costed, are the highest-return engineering in the whole programme."
+    },
+    {
+     "name": "Ongoing verification that the process stays in control",
+     "what": "A programme that collects and statistically trends data on incoming materials, in-process material and finished product, reviewed by trained people, with sampling adjusted from qualification levels once variability is understood.",
+     "done_when": "The trending is running and someone is accountable for reading it.",
+     "effort": "Continuous",
+     "sources": [
+      "fda-process-validation"
+     ],
+     "maps_to": "quality",
+     "if_missing": "Drift is noticed by a customer complaint rather than by you.",
+     "pays_back": "Trending catches the slow problems while they are still adjustments."
+    },
+    {
+     "name": "As-built documentation and the record of what was actually built",
+     "what": "Turnover documentation, the code of record, and the updated design basis, so that plant two starts from what exists rather than what was drawn.",
+     "done_when": "A new engineer can find the current drawing without asking who changed it.",
+     "effort": "Months",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "leadership",
+     "if_missing": "Plant two is designed from drawings of a plant that was never built that way.",
+     "pays_back": "The difference between learning that compounds and learning that leaves with people."
+    },
+    {
+     "name": "A lessons-learned report, written promptly",
+     "what": "What went differently from plan, why, and what the next project should do.",
+     "done_when": "It is written within weeks of completion, while people are still there. The DOE requires lessons learned within 90 days of both the start of construction and project completion.",
+     "effort": "Days",
+     "sources": [
+      "doe-413-3b"
+     ],
+     "maps_to": "leadership",
+     "if_missing": "The learning leaves with the commissioning team.",
+     "pays_back": "DOE requires it within 90 days, while the people are still there. After that it is archaeology."
+    },
+    {
+     "name": "A cost estimate for plant two with its learning rate stated",
+     "what": "The next plant's cost, with the progress ratio you are assuming and the reason for it.",
+     "done_when": "The assumed learning is a number someone can argue with. Learning comes only from plants actually built and run.",
+     "effort": "Weeks",
+     "sources": [
+      "rand-r3357"
+     ],
+     "maps_to": "unit-economics",
+     "if_missing": "Savings are assumed rather than argued, and plant two is approved on a number nobody owns.",
+     "pays_back": "Learning only comes from plants actually built and run; stating the progress ratio makes the assumption contestable."
+    }
+   ],
+   "usually_missing": "Of the 34 cases decided at Gate E, 15 are coded as what went right, but 9 still failed on quality and customer qualification, 8 on market and demand, 7 on unit economics and 7 on a safety or environmental incident. Surviving the first plant does not settle whether the second one should be built.",
+   "questions": [
+    "What is our real availability, and what is the single biggest cause of lost time?",
+    "What would we change in plant two, and what does each change cost?",
+    "If the people who commissioned this plant left tomorrow, what would be lost?"
+   ]
+  }
+ ],
+ "source_list": {
+  "rand-r2569": {
+   "title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants (R-2569)",
+   "publisher": "RAND Corporation (Merrow, Phillips and Myers)",
+   "year": 1981,
+   "url": "https://www.rand.org/pubs/reports/R2569.html"
+  },
+  "rand-r3357": {
+   "title": "Cost improvement correlation for process plants (R-3357)",
+   "publisher": "RAND Corporation (Merrow)",
+   "year": 1989,
+   "url": "https://www.rand.org/pubs/reports/R3357.html"
+  },
+  "gao-tra": {
+   "title": "Technology Readiness Assessment Guide (GAO-20-48G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/GAO-20-48G"
+  },
+  "gao-cost": {
+   "title": "Cost Estimating and Assessment Guide (GAO-20-195G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/gao-20-195g"
+  },
+  "gao-schedule": {
+   "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
+   "publisher": "US Government Accountability Office",
+   "year": null,
+   "url": "https://www.gao.gov/products/GAO-16-89G"
+  },
+  "doe-413-3b": {
+   "title": "DOE O 413.3B, Program and Project Management for the Acquisition of Capital Assets",
+   "publisher": "US Department of Energy",
+   "year": null,
+   "url": "https://www.wbdg.org/FFC/DOE/DOEDIR/DOE_O_413.3B_Chg_6.pdf"
+  },
+  "osha-psm": {
+   "title": "Process Safety Management (OSHA 3132)",
+   "publisher": "US Occupational Safety and Health Administration",
+   "year": 2000,
+   "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"
+  },
+  "csb-reactive-2002": {
+   "title": "Improving Reactive Hazard Management, hazard investigation report",
+   "publisher": "US Chemical Safety Board",
+   "year": 2002,
+   "url": "https://www.csb.gov/assets/1/20/ReactiveHazardInvestigationReport.pdf"
+  },
+  "netl-qgess-cost": {
+   "title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance",
+   "publisher": "National Energy Technology Laboratory (US DOE)",
+   "year": 2021,
+   "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"
+  },
+  "fda-process-validation": {
+   "title": "Process Validation: General Principles and Practices",
+   "publisher": "US Food and Drug Administration",
+   "year": 2011,
+   "url": "https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf"
+  }
+ }
+}

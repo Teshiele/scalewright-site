@@ -1,0 +1,756 @@
+{
+ "about": "Short, sourced answers to the questions people actually ask about scaling deep tech. Every figure comes from a public study, audit or investigation named on the page, or from the coded case library. Nothing here is modelled or estimated.",
+ "groups": [
+  {
+   "id": "cost",
+   "title": "Cost and estimates"
+  },
+  {
+   "id": "time",
+   "title": "Time, ramp-up and operations"
+  },
+  {
+   "id": "odds",
+   "title": "Odds and base rates"
+  },
+  {
+   "id": "money",
+   "title": "Public money and funding"
+  },
+  {
+   "id": "safety",
+   "title": "Safety and quality"
+  },
+  {
+   "id": "science",
+   "title": "From the lab"
+  }
+ ],
+ "answers": [
+  {
+   "slug": "first-of-a-kind-plant-cost-overrun",
+   "group": "cost",
+   "question": "How much do first-of-a-kind plants overrun their cost estimates?",
+   "short": "RAND’s study of 44 pioneer process plants found the earliest cost estimates averaged less than half the final cost. A 2025 study of 662 energy projects built since 1936 found an average overrun of 40 per cent, and about 100 per cent for nuclear plants. Reviews of large projects find nine in ten overrun, often by 50 per cent or more in real terms.",
+   "points": [
+    "The RAND figure is for the earliest estimate, before the plant is defined. A later estimate with a defined site and a finished design is a different number.",
+    "Overrun is worse the further the plant departs from earlier plants, and worse again when it handles solids.",
+    "An average is not your project. What the studies agree on is the direction of the error, not its size."
+   ],
+   "evidence": [
+    "rand-pioneer-cost",
+    "sovacool-2025",
+    "flyvbjerg-2014"
+   ],
+   "cases": [
+    "kemper-county",
+    "vogtle-3-4",
+    "northvolt"
+   ],
+   "chapters": [
+    10,
+    15
+   ],
+   "tools": [
+    [
+     "Score your estimate",
+     "/estimate/"
+    ],
+    [
+     "Run the RAND cost growth equation",
+     "/calc/"
+    ]
+   ]
+  },
+  {
+   "slug": "contingency-for-a-pioneer-plant",
+   "group": "cost",
+   "question": "What contingency should a first-of-a-kind plant carry?",
+   "short": "The US Department of Energy’s laboratory publishes ranges rather than a single number: process contingency of 40 per cent or more of the associated process capital for a new concept with limited data, 30 to 70 per cent after bench-scale tests, 20 to 35 per cent after a pilot, 5 to 20 per cent for a commercially demonstrated module and 0 to 10 per cent once the process is used commercially, with project contingency of 15 to 30 per cent on top for a budget-class estimate.",
+   "points": [
+    "Process contingency and project contingency are separate. A single blended percentage usually means one of them is missing.",
+    "The ranges are keyed to how far the process has been proven, so the number follows the evidence, not the negotiation.",
+    "A 15 per cent total on a process that has only run at bench scale sits well below every published range."
+   ],
+   "evidence": [
+    "rand-pioneer-cost"
+   ],
+   "cases": [
+    "kemper-county",
+    "petra-nova"
+   ],
+   "chapters": [
+    10,
+    16
+   ],
+   "tools": [
+    [
+     "Score your estimate",
+     "/estimate/"
+    ]
+   ],
+   "sources": [
+    "netl-qgess",
+    "gao-cost-guide"
+   ]
+  },
+  {
+   "slug": "what-an-aace-estimate-class-means",
+   "group": "cost",
+   "question": "What does an AACE Class 4 or Class 5 estimate actually mean?",
+   "short": "The classes describe how much of the project is defined and how wide the answer therefore is. As published in the Department of Energy laboratory’s methodology, a Class 5 estimate rests on 0 to 2 per cent project definition with an expected accuracy range of minus 25 to plus 50 per cent; a Class 4 estimate rests on 1 to 15 per cent definition with minus 15 to plus 30 per cent.",
+   "points": [
+    "A class is a statement about definition, not about effort. More work on an undefined project does not move it up a class.",
+    "If someone quotes a class and a range that do not match the published pairing, one of the two is wrong.",
+    "A board paper that carries a single number from a Class 5 estimate has dropped the only honest part of it."
+   ],
+   "evidence": [
+    "rand-pioneer-cost"
+   ],
+   "cases": [
+    "kemper-county"
+   ],
+   "chapters": [
+    10
+   ],
+   "tools": [
+    [
+     "Score your estimate",
+     "/estimate/"
+    ]
+   ],
+   "sources": [
+    "netl-qgess"
+   ]
+  },
+  {
+   "slug": "how-long-to-reach-nameplate",
+   "group": "time",
+   "question": "How long does a first plant take to reach nameplate capacity?",
+   "short": "There is no single figure, and the studies explain why. RAND found start-up time rises with the number of commercially unproven process steps and with unrefined solid feedstocks, and falls with the share of heat and material balances carried over from earlier commercial units. In its pioneer plant study, more than half the plants were still missing their production goals in the second six months after start-up.",
+   "points": [
+    "Ramp-up is predicted by what is new in the plant, not by the calendar in the plan.",
+    "Of the plants in our library where the public record says what happened, 18 of 55 never reached nameplate and 30 did.",
+    "A twelve month ramp is a claim about how little is new. Ask what is new, then ask again."
+   ],
+   "evidence": [
+    "rand-startup",
+    "rand-pioneer-cost"
+   ],
+   "cases": [
+    "britishvolt",
+    "tesla-model-3-ramp",
+    "petra-nova"
+   ],
+   "chapters": [
+    10,
+    11
+   ],
+   "tools": [
+    [
+     "Run the RAND start-up screen",
+     "/calc/"
+    ]
+   ]
+  },
+  {
+   "slug": "how-late-do-energy-projects-run",
+   "group": "time",
+   "question": "How late do energy and industrial projects run?",
+   "short": "A 2025 study of 662 energy projects built in 83 countries between 1936 and 2024 found they ran on average almost two years late as well as 40 per cent over budget, with nuclear the worst and solar and transmission the best. The GAO’s 2024 review of NASA’s major projects found 14.5 years of combined schedule slip across the portfolio.",
+   "points": [
+    "Delay and overrun travel together, because most of the cost of delay is the cost of the team and the interest.",
+    "The worst records belong to the largest and most complex projects, which is the category a first-of-a-kind plant is usually in.",
+    "Construction slips most when the project was poorly defined at the start of detailed engineering."
+   ],
+   "evidence": [
+    "sovacool-2025",
+    "gao-nasa-2024",
+    "rand-startup"
+   ],
+   "cases": [
+    "olkiluoto-3",
+    "flamanville-3",
+    "vogtle-3-4"
+   ],
+   "chapters": [
+    10,
+    15
+   ]
+  },
+  {
+   "slug": "why-deep-tech-scale-ups-fail",
+   "group": "odds",
+   "question": "Why do deep tech scale-ups fail?",
+   "short": "In our library of 130 public cases, coded the same way, the three most common things that broke were the financing gap, the ramp-up and operations, and the unit economics. Of the 130, 44 shut down, 27 scaled after setbacks and 31 scaled. Most of them did not fail because the science was wrong.",
+   "points": [
+    "The failure is rarely the invention. It is usually money, time or a cost per unit that never came down.",
+    "The gate where a project is decided changes what kills it: at the lab stage the library’s commonest failure is misrepresentation, at the first plant it is the ramp.",
+    "Our counts come from public records, which under-report decisions made early, so the early gates hold fewer cases than they should."
+   ],
+   "evidence": [
+    "rand-pioneer-cost",
+    "iea-commercialisation"
+   ],
+   "cases": [
+    "kior",
+    "britishvolt",
+    "solyndra"
+   ],
+   "chapters": [
+    1,
+    2
+   ],
+   "tools": [
+    [
+     "Browse the case library",
+     "/cases/"
+    ],
+    [
+     "Download the data (CC BY)",
+     "/cases/cases.csv"
+    ]
+   ]
+  },
+  {
+   "slug": "how-many-clean-energy-technologies-reach-market",
+   "group": "odds",
+   "question": "How many clean energy technologies actually reach the market?",
+   "short": "Of almost 400 pre-commercial clean energy designs the International Energy Agency tracks, about 40 per cent moved up at least one readiness level since 2020 and only 3 per cent moved up two levels in five years. About 115 of the technologies it tracks are commercially available but not widely adopted.",
+   "points": [
+    "Moving up a readiness level is slow even for the technologies that are moving at all.",
+    "Being commercially available is not the finish line; a third of the tracked set is available and still not adopted.",
+    "The IEA’s 2021 net zero pathway depends on technologies then at demonstration or prototype stage for almost half of the 2050 emission cuts."
+   ],
+   "evidence": [
+    "iea-commercialisation",
+    "iea-nze-2021"
+   ],
+   "cases": [
+    "hybrit",
+    "boston-metal-moe"
+   ],
+   "chapters": [
+    1,
+    24
+   ]
+  },
+  {
+   "slug": "how-many-announced-projects-get-built",
+   "group": "odds",
+   "question": "How many announced projects actually get built?",
+   "short": "Announcements run far ahead of commitments. In 2025 the IEA found projects with a final investment decision made up only 9 per cent of the announced low-emissions hydrogen pipeline to 2030. For electrolyser factories it found almost 170 GW a year of capacity announced for 2030 with less than 10 per cent at a final investment decision or in construction. In carbon capture, 77 facilities were operating in October 2025 against 610 in development.",
+   "points": [
+    "A pipeline figure counts intentions. A final investment decision counts money.",
+    "The hydrogen pipeline’s potential 2030 output fell from 49 to 37 million tonnes a year in twelve months, with electrolysis behind more than 80 per cent of the drop.",
+    "If your plan depends on someone else’s announced plant, find out which side of the decision it is on."
+   ],
+   "evidence": [
+    "iea-hydrogen-2025",
+    "iea-manufacturing-2023",
+    "gccsi-2025"
+   ],
+   "cases": [
+    "nel-heroya",
+    "itm-power"
+   ],
+   "chapters": [
+    12,
+    18
+   ]
+  },
+  {
+   "slug": "does-public-money-get-first-plants-built",
+   "group": "money",
+   "question": "Does public money get first-of-a-kind plants built?",
+   "short": "Sometimes, and the audits are blunt about when it does not. The GAO found the US Department of Energy put about $1.1 billion into 11 carbon capture demonstrations: of 8 coal projects only one ever operated and it stopped in 2020, and about $472 million went on 4 plants that were never built. EU auditors found €1 billion of recovery funding for 6 carbon capture projects produced no commercial-scale demonstration. The UK cancelled two competitions, after £68 million and after £100 million.",
+   "points": [
+    "The common finding is not that the money was wasted on bad science. It is that the programmes were launched before the terms were settled.",
+    "In the UK case the auditor found the budget had not been agreed with the Treasury before launch, and the risk sharing asked of projects was hard to accept.",
+    "ARPA-E is the other side of the ledger: about $3.68 billion into more than 1,500 early projects, with about $11.8 billion of private follow-on funding by 2024."
+   ],
+   "evidence": [
+    "gao-ccs-demos-2021",
+    "eca-ccs-2018",
+    "nao-ccs-2017",
+    "arpae-2024"
+   ],
+   "cases": [
+    "uk-ccs-competitions",
+    "futuregen",
+    "kemper-county"
+   ],
+   "chapters": [
+    14,
+    22
+   ],
+   "tools": [
+    [
+     "Scope of work for a public funder",
+     "/scope/policy/"
+    ]
+   ]
+  },
+  {
+   "slug": "why-grant-programmes-pay-out-slowly",
+   "group": "money",
+   "question": "Why do clean technology grant programmes pay out so slowly?",
+   "short": "Because the projects are not ready and the offices are not staffed for it. EU auditors found the Innovation Fund had allocated €11.6 billion to 208 projects but paid out only €331.8 million by June 2025, with cancellations and delays caused by projects that were not mature enough. The GAO found the US demonstrations office, holding about $27 billion, lacked full performance management and a workforce plan, and that awards took about 7 to 13 months from selection.",
+   "points": [
+    "Allocation is not payment. A programme can be fully committed and almost entirely unspent.",
+    "Immature projects are the stated cause on the European side, so the gate criteria are doing the damage, not the paperwork.",
+    "If your plan assumes grant money arrives on the award date, the audits say add a year."
+   ],
+   "evidence": [
+    "eca-innovation-fund-2026",
+    "gao-oced-2024",
+    "gao-lpo-2025"
+   ],
+   "cases": [
+    "uk-ccs-competitions"
+   ],
+   "chapters": [
+    14
+   ],
+   "tools": [
+    [
+     "Scope of work for a public funder",
+     "/scope/policy/"
+    ]
+   ]
+  },
+  {
+   "slug": "how-much-does-a-first-plant-cost",
+   "group": "money",
+   "question": "What does a first commercial plant cost in deep tech?",
+   "short": "It depends entirely on the sector, and the public figures are wide. The US Department of Energy puts first-of-a-kind advanced nuclear at roughly $6,000 to $10,000 per kW, falling about 40 per cent by the nth unit. For biomanufacturing, the US National Security Commission on Emerging Biotechnology puts precommercial plants at about $100 to $200 million and commercial plants at up to $2 billion, taking two to five years to build.",
+   "points": [
+    "The first unit is not the technology’s cost. The nuclear work says 5 to 10 committed orders are needed before costs come down.",
+    "Delay is capital: the same work estimates a five-year delay raises the capital needed by about 50 per cent.",
+    "A cost per unit of output quoted for the nth plant tells you nothing about financing the first one."
+   ],
+   "evidence": [
+    "doe-liftoff-nuclear-2023",
+    "nsceb-2025",
+    "doe-liftoff-hydrogen"
+   ],
+   "cases": [
+    "nuscale-uamps",
+    "stegra-boden"
+   ],
+   "chapters": [
+    15,
+    17
+   ],
+   "tools": [
+    [
+     "Learning curve and unit economics",
+     "/calc/"
+    ]
+   ]
+  },
+  {
+   "slug": "how-often-do-lab-results-replicate",
+   "group": "science",
+   "question": "How often do published lab results replicate?",
+   "short": "Less often than a funding decision assumes. Scientists at Amgen tried to confirm 53 landmark preclinical cancer studies and could reproduce the findings of only 6, about 11 per cent. A published result is a hypothesis to re-run in your own hands, not a fact to build a plant on.",
+   "points": [
+    "The question to ask is not whether the result is published but whether a second laboratory has produced it.",
+    "An impurity or an artefact can produce the effect you hoped for, which is what happened with the LK-99 superconductor claim.",
+    "Independent review of the core calculation is cheap next to the round it unlocks: one company corrected its headline claim by a factor of 35 after an outside professor checked the physics."
+   ],
+   "evidence": [
+    "begley-ellis-2012"
+   ],
+   "cases": [
+    "lk-99-superconductor",
+    "amgen-reproducibility",
+    "transatomic-power"
+   ],
+   "chapters": [
+    1,
+    6,
+    16
+   ],
+   "tools": [
+    [
+     "Scope of work for a scientist",
+     "/scope/scientist/"
+    ]
+   ]
+  },
+  {
+   "slug": "what-changes-when-you-scale-a-reaction",
+   "group": "science",
+   "question": "What changes when you scale a reaction up?",
+   "short": "The chemistry does not change; the physics around it does. Mixing takes longer, the surface area available to remove heat falls relative to the volume that generates it, and a feed that was pure in the lab arrives with impurities. The CSB’s investigation of the T2 Laboratories explosion found a company that had scaled a process up without recognising its runaway hazard, and noted that most chemical engineering courses do not teach reactive hazards.",
+   "points": [
+    "Compare characteristic times: how fast the reaction happens against how fast the vessel can mix and cool.",
+    "Solids are the recurring penalty in the RAND data, and the one most often left out of the lab work.",
+    "Four people died at T2 Laboratories after a cooling failure, on a process that had run before at smaller scale."
+   ],
+   "evidence": [
+    "csb-t2-2009",
+    "rand-pioneer-cost"
+   ],
+   "cases": [
+    "t2-laboratories",
+    "ritonavir-form-ii"
+   ],
+   "chapters": [
+    5,
+    8
+   ],
+   "tools": [
+    [
+     "Heat removal and reaction heat screens",
+     "/calc/"
+    ],
+    [
+     "Compare process routes",
+     "/routes/"
+    ]
+   ]
+  },
+  {
+   "slug": "combustible-dust-risk-at-scale",
+   "group": "safety",
+   "question": "How dangerous is combustible dust at plant scale?",
+   "short": "The US Chemical Safety Board counted 281 combustible dust incidents at US facilities between 1980 and 2005, which killed 119 workers and injured 718. The dust came from food, plastics, metals, chemicals and pharmaceuticals, so any plant handling a fine powder at scale has the hazard. The 2008 sugar dust explosion at Port Wentworth killed 14 and injured 36.",
+   "points": [
+    "At Imperial Sugar the CSB found dust collection and conveyors poorly designed and maintained, dust left to accumulate, and a management that had known of the hazard for years.",
+    "A powder that is harmless in a flask is a different material by the tonne.",
+    "Test the dust’s explosibility before the plant is designed, not before it is commissioned."
+   ],
+   "evidence": [
+    "csb-dust-2006",
+    "csb-imperial-sugar-2009"
+   ],
+   "cases": [
+    "imperial-sugar",
+    "west-fertilizer"
+   ],
+   "chapters": [
+    8,
+    11
+   ],
+   "tools": [
+    [
+     "Scope of work for an engineer",
+     "/scope/engineer/"
+    ]
+   ]
+  },
+  {
+   "slug": "is-my-process-covered-by-safety-regulations",
+   "group": "safety",
+   "question": "If my process is not covered by process safety rules, is it safe?",
+   "short": "No. The Chemical Safety Board found 167 serious reactive chemical incidents in the US between 1980 and 2001, causing 108 deaths, and fewer than half involved chemicals covered by the main US process safety rules. A process can be outside the regulations and still kill people.",
+   "points": [
+    "Regulatory scope follows lists of named chemicals. Reactivity does not.",
+    "The question is what your process can do if cooling fails, not which list it appears on.",
+    "A first plant is usually the first time anyone has run that combination at that scale anywhere."
+   ],
+   "evidence": [
+    "csb-reactive-2003",
+    "csb-t2-2009"
+   ],
+   "cases": [
+    "t2-laboratories",
+    "flixborough"
+   ],
+   "chapters": [
+    8
+   ],
+   "tools": [
+    [
+     "Scope of work for an engineer",
+     "/scope/engineer/"
+    ]
+   ]
+  },
+  {
+   "slug": "when-do-regulators-need-scale-up-data",
+   "group": "safety",
+   "question": "When do regulators need your scale-up data?",
+   "short": "Earlier than most teams expect. FDA guidance treats process validation as a life cycle: design the commercial process using development and scale-up knowledge, qualify it to show it reproducibly makes good product, then keep verifying it in routine production. The scale-up data are part of the regulatory case, not just engineering notes.",
+   "points": [
+    "Work done for engineering reasons is also evidence, if it is recorded in a form a regulator can read.",
+    "A regulator can stop a project without ever forming a view on the technology: the NRC refused one advanced reactor licence for missing information on accidents and safety classification, making no safety finding either way.",
+    "Being first through a regulatory route means you pay to define it."
+   ],
+   "evidence": [
+    "fda-process-validation-2011"
+   ],
+   "cases": [
+    "oklo-aurora-licence",
+    "emergent-baltimore"
+   ],
+   "chapters": [
+    19,
+    20
+   ],
+   "tools": [
+    [
+     "Scope of work by seat",
+     "/scope/"
+    ]
+   ]
+  },
+  {
+   "slug": "how-long-does-a-new-mine-take",
+   "group": "time",
+   "question": "How long does a new mine take to supply a new technology?",
+   "short": "The International Energy Agency found that major mines which started production between 2010 and 2019 took on average over 16 years from discovery to first output: more than 12 years of exploration and feasibility work, then 4 to 5 years of construction.",
+   "points": [
+    "A technology plan that depends on a new mine is a plan with a sixteen year item in it.",
+    "The constraint is usually permitting and financing, not digging.",
+    "Second sources and substitution are design decisions, and they are cheapest to make early."
+   ],
+   "evidence": [
+    "iea-minerals-2021"
+   ],
+   "cases": [
+    "thacker-pass-lithium",
+    "molycorp-mountain-pass",
+    "lynas-lamp"
+   ],
+   "chapters": [
+    12
+   ]
+  },
+  {
+   "slug": "fermentation-capacity-bottleneck",
+   "group": "odds",
+   "question": "Why is it so hard to find fermentation capacity?",
+   "short": "The Good Food Institute found that access to fermentation capacity, with the right equipment at each scale, has become a bottleneck for alternative protein companies, leaving contract manufacturers, new plants or retrofitting existing sites such as breweries as the options. The US National Security Commission on Emerging Biotechnology found US bio-based companies often scale abroad because pilot and demonstration capacity at home is scarce, with long waits at public pilot facilities.",
+   "points": [
+    "The scarce thing is not tankage but tankage with the right equipment at your scale.",
+    "Retrofitting an existing site cuts cost and lead time, and constrains what your process can be.",
+    "If the queue for a public pilot plant is a year, that year belongs in the plan."
+   ],
+   "evidence": [
+    "gfi-fermentation-2023",
+    "nsceb-2025"
+   ],
+   "cases": [
+    "solar-foods-factory-01",
+    "upside-foods-rubicon"
+   ],
+   "chapters": [
+    7,
+    22
+   ],
+   "tools": [
+    [
+     "Compare process routes",
+     "/routes/"
+    ]
+   ]
+  },
+  {
+   "slug": "drug-development-success-rate",
+   "group": "odds",
+   "question": "What share of drugs that enter Phase I get approved?",
+   "short": "Across 12,728 phase transitions in 9,704 drug development programmes between 2011 and 2020, only 7.9 per cent of drugs that entered Phase I went on to approval. The attrition is spread across every phase, so a programme that clears one trial has not cleared the odds.",
+   "points": [
+    "The attrition is the business model, which is why a portfolio is priced differently from a project.",
+    "Manufacturing is not usually what kills a programme, but it is what delays a launch once one survives.",
+    "The FDA’s shortages work names the market’s failure to reward mature quality systems as a root cause of supply failure."
+   ],
+   "evidence": [
+    "bio-clinical-2021",
+    "fda-shortages-2019"
+   ],
+   "cases": [
+    "novo-wegovy-supply",
+    "genzyme-allston"
+   ],
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "slug": "does-diligence-catch-misrepresentation",
+   "group": "odds",
+   "question": "Does diligence catch a company that is overstating its technology?",
+   "short": "Not reliably. The Department of Energy’s inspector general found a borrower gave inaccurate or misleading information while seeking and drawing a $535 million federal loan guarantee, and that the lender’s diligence was less than fully effective at spotting unreliable data. Public lenders face the same risk as private ones.",
+   "points": [
+    "The claims that survive diligence are the ones nobody re-measured.",
+    "In our library, misrepresentation is the commonest failure among cases decided at the lab stage.",
+    "A customer with a laboratory is the real test: one battery company’s 400 Wh/kg cell read 222 by its 409th cycle, and the deal ended."
+   ],
+   "evidence": [
+    "doe-ig-solyndra",
+    "gao-lpo-2025",
+    "begley-ellis-2012"
+   ],
+   "cases": [
+    "theranos",
+    "envia-systems",
+    "nikola-trucks"
+   ],
+   "chapters": [
+    16
+   ],
+   "tools": [
+    [
+     "Scope of work for an investor",
+     "/scope/investor/"
+    ],
+    [
+     "Red-team a document",
+     "/review/"
+    ]
+   ]
+  },
+  {
+   "slug": "what-is-a-pioneer-plant",
+   "group": "cost",
+   "question": "What is a pioneer plant?",
+   "short": "A plant that uses a process which has not been run commercially before, at a scale nobody has run it at. RAND’s 1981 study of 44 such plants, built by 34 oil, chemical and minerals companies, is where most of the published base rates for cost growth and start-up performance come from, and its findings are keyed to how far the plant departs from earlier plants.",
+   "points": [
+    "The word is not about size. A small plant doing something new is a pioneer plant; a large copy of an existing one is not.",
+    "The predictors RAND found are countable: new steps, solids, the share of balances carried from earlier commercial units, waste handling.",
+    "They give base rates and first screens, not forecasts. Use them to ask better questions of an estimate."
+   ],
+   "evidence": [
+    "rand-pioneer-cost",
+    "rand-startup"
+   ],
+   "cases": [
+    "kemper-county",
+    "range-fuels"
+   ],
+   "chapters": [
+    10
+   ],
+   "tools": [
+    [
+     "Run the pioneer plant equations",
+     "/calc/"
+    ]
+   ]
+  },
+  {
+   "slug": "pilot-plant-or-not",
+   "group": "time",
+   "question": "Do we need a pilot plant?",
+   "short": "A pilot plant is a machine for answering questions, so the test is which questions you have and whether anything else can answer them. RAND’s predictors say what raises the risk of skipping: commercially unproven steps, unrefined or solid feedstocks, and a low share of heat and material balances carried over from earlier commercial units.",
+   "points": [
+    "Skipping is a real option when the uncertainty is small and the alternative evidence exists. It is not a schedule saving on its own.",
+    "The questions a pilot answers are usually about the slow problems: fouling, catalyst life, impurity build-up over weeks.",
+    "Write down what would change your mind before you decide, not after."
+   ],
+   "evidence": [
+    "rand-startup",
+    "rand-pioneer-cost"
+   ],
+   "cases": [
+    "kior",
+    "penicillin-deep-tank"
+   ],
+   "chapters": [
+    7
+   ],
+   "tools": [
+    [
+     "Scope of work by seat",
+     "/scope/"
+    ]
+   ]
+  },
+  {
+   "slug": "what-evidence-does-a-gate-need",
+   "group": "science",
+   "question": "What evidence should a stage gate actually require?",
+   "short": "Evidence that can be read by someone who was not in the room: a written basis, measured on the real material, at a scale that bears on the next one. The GAO’s review of NASA’s projects treats maturing critical technologies to readiness level 6 by preliminary design review as the marker of good practice, and found nine of eleven projects had done it.",
+   "points": [
+    "A gate that accepts a presentation is not a gate.",
+    "Score readiness on more than one scale and believe the lowest score.",
+    "Our scope of work lists, seat by seat and gate by gate, what counts as done for each deliverable."
+   ],
+   "evidence": [
+    "gao-nasa-2024",
+    "fda-process-validation-2011"
+   ],
+   "cases": [
+    "oklo-aurora-licence"
+   ],
+   "chapters": [
+    2,
+    16
+   ],
+   "tools": [
+    [
+     "Scope of work by seat",
+     "/scope/"
+    ],
+    [
+     "Five Gates checklists",
+     "/read/gates/"
+    ]
+   ]
+  },
+  {
+   "slug": "hydrogen-cost-and-offtake",
+   "group": "money",
+   "question": "Why is clean hydrogen struggling to reach a final investment decision?",
+   "short": "Cost, and the offtake that cost prevents. The Department of Energy’s liftoff analysis puts clean hydrogen at 2 to 7 times the cost of fossil hydrogen, about $2 to $7 per kg, and says long-term offtake agreements must be in place before plants come online, with cost the main barrier to signing them. The IEA found low-emissions hydrogen still under 1 per cent of global production in 2024.",
+   "points": [
+    "The chicken and egg is explicit: the plant needs the offtake, and the offtake needs the price the plant would deliver.",
+    "Only 9 per cent of the announced pipeline to 2030 had reached a final investment decision.",
+    "A project whose business case rests on an announced offtaker should know whether that offtaker has signed."
+   ],
+   "evidence": [
+    "doe-liftoff-hydrogen",
+    "iea-hydrogen-2025"
+   ],
+   "cases": [
+    "nel-heroya",
+    "itm-power",
+    "plug-power"
+   ],
+   "chapters": [
+    17,
+    18
+   ]
+  },
+  {
+   "slug": "does-early-public-funding-work",
+   "group": "money",
+   "question": "Does early-stage public funding actually pull in private money?",
+   "short": "For teams that can show a path past the lab, yes. Since 2009 ARPA-E has put about $3.68 billion into more than 1,500 early energy technology projects, and by 2024 those teams had raised about $11.8 billion of private follow-on funding and formed 150 companies. A survey of 363 NSF Phase II small business projects found about 70 per cent reported sales, 19 per cent expected sales with none yet and 12 per cent had none and expected none.",
+   "points": [
+    "Follow-on funding is the measure these programmes are judged by, and it is not the same as reaching scale.",
+    "The NSF survey shows most grant-funded technologies earn something; it does not show how many get to a plant.",
+    "The audits of large demonstration programmes are far less flattering than the audits of early-stage ones."
+   ],
+   "evidence": [
+    "arpae-2024",
+    "nasem-sbir-2015"
+   ],
+   "cases": [
+    "tesla-doe-loan",
+    "fisker-karma-doe-loan"
+   ],
+   "chapters": [
+    14
+   ]
+  }
+ ],
+ "source_list": {
+  "netl-qgess": {
+   "title": "Quality Guidelines for Energy System Studies: cost estimation methodology for NETL assessments of power plant performance",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "year": 2021,
+   "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"
+  },
+  "gao-cost-guide": {
+   "title": "GAO Cost Estimating and Assessment Guide (GAO-20-195G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/gao-20-195g"
+  }
+ }
+}

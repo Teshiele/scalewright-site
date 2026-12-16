@@ -1,0 +1,294 @@
+{
+ "family": "downstream-bioprocessing",
+ "title": "Downstream bioprocessing (cell removal, product recovery and purification)",
+ "challenge": "Recover a dilute product from broth at a cost the market will bear; usually most of the cost of goods, and the step that decides whether an upstream titre gain reaches the vial.",
+ "industries": ["pharma", "synbio", "chemicals", "food-ag", "fuels"],
+ "updated": "2026-12-16",
+ "why_it_matters": "Upstream titres have risen far faster than downstream capacity. A fermentation that doubles its titre doubles the mass the purification train has to carry in the same equipment, and the recovery train is where the yield is lost: in one published mAb case study the intensified process raised titre about eightfold and downstream yield fell from 76 per cent to 66 per cent. For fermentation-derived acids and other bulk bio-products the separation is openly described as the most energy and cost intensive unit operation. Choose this train late and the plant is designed around whatever the lab happened to do.",
+ "evidence_ids": ["fda-process-validation-2011", "gfi-fermentation-2023"],
+ "routes": [
+  {
+   "id": "centrifuge-depth-filter",
+   "name": "Disc-stack centrifugation, then depth and sterile filtration",
+   "summary": "Continuous disc-stack centrifuge removes cells and large debris, depth filters take out the fines, and a 0.2 micron filter gives a sterile, clarified feed for capture.",
+   "unit_ops": ["disc-stack centrifuge", "depth filter", "0.2 micron sterile filter"],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default harvest for large stainless-steel mammalian and microbial plants, and for most bulk fermentation.",
+   "rand": {"new_steps_typical": 0, "solids": true, "balances_pct_typical": 90, "waste_typical": 2,
+            "note": "No new steps in a plant that already runs it. Solids are the whole point of the step, so the RAND solids penalty applies; balances are well proven for the equipment but not for a new broth."},
+   "strengths": [
+    "Handles high cell density and large volumes without consumable cost rising with batch size",
+    "Fixed capital, low running cost per litre at scale",
+    "Decades of operating experience and well understood cleaning and validation"
+   ],
+   "watch_outs": [
+    "Shear in the feed zone lyses cells and releases DNA and host cell protein that the purification train then has to remove",
+    "Performance depends on the broth, not the machine: viability, cell size and debris change through the campaign",
+    "Cleaning, sterilisation and changeover time between products is significant"
+   ],
+   "failure_modes": [
+    "Clarified feed turbidity above the depth filter's design, which then blocks and takes the 0.2 micron filter with it",
+    "Rising host cell protein and DNA load from shear, discovered only at the capture step",
+    "Capacity set by the worst broth of the campaign, not the average"
+   ],
+   "control": "Feed rate, bowl discharge interval and the ratio of depth filter area to volume. Monitor turbidity (NTU) after each stage, and viability and cell diameter through the culture, not only at harvest.",
+   "safety": "Rotating equipment at high speed and live biological material: containment, aerosol control and a defined decontamination route for the solids. Biosafety level follows the organism, not the product.",
+   "patents": {"note": "Equipment is mature and widely available. Patents cover specific harvest and clarification methods rather than the centrifuge.", "examples": []},
+   "first_tests": [
+    "Run the real broth, at the real viability and at end of campaign, not a mid-campaign sample",
+    "Measure DNA and host cell protein in the clarified feed, not just turbidity",
+    "Establish the depth filter capacity in litres per square metre on that broth before sizing"
+   ],
+   "sources": ["pegel-2011", "xu-2020"]
+  },
+  {
+   "id": "single-use-depth-filtration",
+   "name": "Single-use depth filtration harvest (no centrifuge)",
+   "summary": "Two depth filter grades in series, then a 0.2 micron filter, replacing the centrifuge entirely in single-use plants.",
+   "unit_ops": ["primary depth filter", "secondary depth filter", "0.2 micron sterile filter"],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard in single-use clinical and mid-scale commercial facilities. Pegel et al. (2011) replaced a stainless-steel disc centrifuge and filtration train for CHO fed-batch harvests at 200 L scale.",
+   "rand": {"new_steps_typical": 0, "solids": true, "balances_pct_typical": 85, "waste_typical": 2,
+            "note": "Not a new unit operation, but the area needed is specific to the broth, so the balances carried over from another product are weaker than they look."},
+   "strengths": [
+    "No cleaning validation, fast changeover, low capital",
+    "A second, finer grade removes DNA as well: Pegel et al. report 70 per cent DNA removal with an added grade, and 99 per cent with one filter combination",
+    "Scales down honestly, so small-scale trials predict the plant"
+   ],
+   "watch_outs": [
+    "Consumable cost scales with volume: this is the route that stops making sense as batch size grows",
+    "Product loss in the filter: 6 to 13 per cent in screening, under 10 per cent at 200 L in Pegel et al.",
+    "Filter capacity is broth-specific. The same study measured 137 to 174 litres per square metre across grades"
+   ],
+   "failure_modes": [
+    "Under-sized area, so the filter blinds mid-harvest and the batch sits in the vessel while a second train is made up",
+    "A finer second grade bought for clarity that quietly costs several per cent of product",
+    "Turbidity above about 10 NTU reaching the 0.2 micron filter and blocking it, as reported for one grade in that study"
+   ],
+   "control": "Filter train selection by grade, area per litre, and throughput at a fixed pressure drop. Watch differential pressure and filtrate turbidity in real time, and stop on pressure, not on volume.",
+   "safety": "Contained handling of loaded filters, which hold live cells, and a route for disposing of them. Pressure rating of single-use holders is lower than steel.",
+   "patents": {"note": "Filter media and grades are proprietary to a handful of suppliers; the train itself is not patentable. Treat performance figures from supplier literature as vendor claims until you run your own broth.", "examples": []},
+   "first_tests": [
+    "Screen grades on the real broth and build the capacity curve in litres per square metre",
+    "Measure product loss per grade by mass balance, not by concentration",
+    "Cost the consumables at the plant's batch size before choosing this over a centrifuge"
+   ],
+   "sources": ["pegel-2011"]
+  },
+  {
+   "id": "protein-a-batch",
+   "name": "Batch affinity capture (Protein A), then two polishing columns",
+   "summary": "Bind and elute affinity capture on Protein A resin, then anion and cation exchange polishing, viral inactivation and filtration, and ultrafiltration to the final concentration.",
+   "unit_ops": ["Protein A column", "low pH viral inactivation", "anion exchange", "cation exchange", "viral filter", "ultrafiltration and diafiltration"],
+   "maturity": "commercial-many",
+   "commercial_examples": "The industry default for monoclonal antibodies. Xu et al. (2020) report a commercial platform at 34 to 50 grams per litre of resin, with newer resins quoted at 70 to 80.",
+   "rand": {"new_steps_typical": 0, "solids": false, "balances_pct_typical": 95, "waste_typical": 1,
+            "note": "A platform process: the balances are genuinely carried over from earlier commercial units, which is exactly what the RAND predictors reward."},
+   "strengths": [
+    "One step removes most impurities, so the rest of the train is short",
+    "Regulators, contract manufacturers and investors all know it",
+    "Xu et al. report 91 per cent yield for Protein A alone in a comparison run, and host cell protein down from millions to thousands relative to product"
+   ],
+   "watch_outs": [
+    "Resin is the single largest consumable cost, and its lifetime is a validated claim you must earn with cycling studies",
+    "Column size is set by the mass per batch, so an upstream titre gain lands here as a capital problem",
+    "Low pH viral inactivation is a product stability question, not a formality"
+   ],
+   "failure_modes": [
+    "Resin capacity degrading over cycles faster than the validated lifetime",
+    "Leached ligand appearing as a product impurity",
+    "A titre increase that the installed column cannot carry, forcing split batches and a yield loss nobody budgeted"
+   ],
+   "control": "Load per litre of resin, residence time, wash and elution buffer design, and cycle number against a measured capacity decay curve. Track yield and host cell protein per cycle, not per campaign.",
+   "safety": "Buffer volumes dominate the plant's water and waste. Low pH and caustic cleaning solutions need normal chemical handling; the hazard is the scale, not the chemistry.",
+   "patents": {"note": "Resins and engineered Protein A ligands are heavily patented by a few suppliers. The process steps are generic; the ligand and the resin are not.",
+               "examples": [{"number": "US8748582B2", "title": "Affinity ligands and methods for protein purification", "year": "2014", "url": "https://patents.google.com/patent/US8748582"}]},
+   "first_tests": [
+    "Measure dynamic binding capacity on your own feed at the residence time the plant will use",
+    "Run a cycling study to the lifetime you intend to claim, with the real cleaning regime",
+    "Confirm the product survives the low pH hold, including aggregation on hold time"
+   ],
+   "sources": ["xu-2020", "vasko-2023"]
+  },
+  {
+   "id": "mcc-protein-a",
+   "name": "Multi-column or periodic counter-current affinity capture",
+   "summary": "Three or more small affinity columns in series, loaded past breakthrough with the breakthrough caught by the next column, so resin is used far harder than in a single large column.",
+   "unit_ops": ["two to four small affinity columns", "automated switching skid", "viral inactivation", "polishing"],
+   "maturity": "commercial-few",
+   "commercial_examples": "In commercial use for monoclonal antibodies. Xu et al. (2020) ran a two-column version in a commercial process at 75 grams per litre of resin.",
+   "rand": {"new_steps_typical": 1, "solids": false, "balances_pct_typical": 70, "waste_typical": 1,
+            "note": "One commercially unproven step for most plants, and the balances come from the single-column platform rather than from this train, which is where the RAND start-up penalty bites."},
+   "strengths": [
+    "Xu et al. report 51 to 53 per cent better resin utilisation, 80 per cent less resin volume and 70 to 77 per cent less buffer than batch capture",
+    "Productivity up 19 to 52 per cent on the capture step",
+    "Smaller columns and smaller buffer tanks mean a smaller plant for the same mass"
+   ],
+   "watch_outs": [
+    "In the same case study, total downstream yield fell from 76 per cent to 66 per cent, which the authors attribute mainly to start-up problems at a new facility rather than to the process",
+    "More valves, sensors and software between the product and the vial, and each is a deviation waiting to be written up",
+    "Continuous operation changes what a batch is, which changes release testing and the regulatory filing"
+   ],
+   "failure_modes": [
+    "A switching fault sending product to waste, discovered after the run",
+    "Breakthrough control that works at the design titre and not at the real one",
+    "A yield loss hidden inside a productivity gain, because the team reports grams per litre of resin and not grams out of the plant"
+   ],
+   "control": "Breakthrough detection (UV or in-line concentration), column switch timing, and load per cycle. Close the mass balance on every run; productivity per litre of resin is not a yield.",
+   "safety": "As for batch capture. The new risk is operational: automated switching means a failure can run unattended for hours.",
+   "patents": {"note": "The counter-current and simulated-moving-bed capture schemes are patented, and so are integrated continuous drug substance processes. Check freedom to operate on the switching scheme, not only on the resin.",
+               "examples": [{"number": "US7901581B2", "title": "Chromatography method", "assignee": "GE Healthcare Bio-Sciences AB", "year": "2011", "url": "https://patents.google.com/patent/US7901581"}]},
+   "first_tests": [
+    "Run the whole train to a closed mass balance before claiming the resin saving",
+    "Test the switch logic against a titre 30 per cent above and below design",
+    "Agree with the regulator what a batch is before the filing, not after"
+   ],
+   "sources": ["xu-2020", "us7901581", "fda-q13"]
+  },
+  {
+   "id": "flow-through-polish",
+   "name": "Flow-through and pool-less polishing",
+   "summary": "Polishing steps run in flow-through mode, where impurities bind and the product passes, connected directly without intermediate pool tanks.",
+   "unit_ops": ["anion exchange in flow-through", "mixed-mode or cation exchange", "in-line conditioning", "viral filter"],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used in intensified commercial mAb processes. Xu et al. (2020) report an integrated anion-cation polishing step with no intermediate pool.",
+   "rand": {"new_steps_typical": 1, "solids": false, "balances_pct_typical": 75, "waste_typical": 1,
+            "note": "The chemistry is proven; connecting the steps without a pool tank is the unproven part, and it removes the place where a plant usually corrects itself."},
+   "strengths": [
+    "About half the processing time of pooled polishing in that case study",
+    "Fewer tanks, less hold time, less product sitting at risk",
+    "Resin is used for what it is good at: taking out the impurity, not holding the product"
+   ],
+   "watch_outs": [
+    "Without a pool tank there is nowhere to adjust pH or conductivity between steps, so in-line conditioning has to be right first time",
+    "A deviation in one step now lands in the next step immediately",
+    "Loading is limited by impurity breakthrough, which is harder to see than product breakthrough"
+   ],
+   "failure_modes": [
+    "Impurity breakthrough carried straight into the next column",
+    "In-line conditioning drifting out of range and taking the whole train with it",
+    "A hold step removed on paper that the plant still needs on a bad day"
+   ],
+   "control": "In-line pH and conductivity, impurity breakthrough monitoring, and a defined diversion route when a step goes out of range.",
+   "safety": "No new chemical hazard. The operational hazard is that there is no longer a tank to park a batch in.",
+   "patents": {"note": "Flow-through polishing is generic; the resins and mixed-mode ligands are proprietary. Integrated continuous drug substance patents may read on a fully connected train.", "examples": []},
+   "first_tests": [
+    "Find the impurity breakthrough point on your own feed, at the real load",
+    "Prove the in-line conditioning across the full range of the feed it will see",
+    "Write the diversion procedure before the first engineering run"
+   ],
+   "sources": ["xu-2020", "fda-q13"]
+  },
+  {
+   "id": "precipitation-capture",
+   "name": "Precipitation capture (chromatography-free)",
+   "summary": "Salt or polymer precipitation of the product, or of the impurities, directly from clarified broth, to replace or precede affinity capture.",
+   "unit_ops": ["precipitation vessel", "solid-liquid separation", "redissolution", "polishing"],
+   "maturity": "pilot",
+   "commercial_examples": "Not in commercial antibody use. Vaskó et al. (2023) compared calcium chloride and polyethylene glycol precipitation with chromatography at laboratory scale (5 mL reactions from a 2 L fermenter).",
+   "rand": {"new_steps_typical": 2, "solids": true, "balances_pct_typical": 30, "waste_typical": 3,
+            "note": "A new step, solids in a plant built for liquids, and almost no balances carried over from a commercial unit. On the RAND predictors this is the worst-scoring route in the family, which is the honest answer."},
+   "strengths": [
+    "Cheap reagents and no resin, which is the cost the chromatography route cannot shake",
+    "Vaskó et al. report 78 per cent yield in their comparison run and 85 per cent in optimisation",
+    "Scales on vessel volume rather than on column area, so it does not hit the capture bottleneck"
+   ],
+   "watch_outs": [
+    "Purity is the problem, not yield. In that study the precipitate still held 767,341 host cell protein per product unit against 3,082 after Protein A, and the authors call it not satisfactory as a single purification step",
+    "2.27 per cent aggregates after precipitation, against 0.65 per cent after Protein A",
+    "Everything published is laboratory scale; there is no commercial reference plant to point at"
+   ],
+   "failure_modes": [
+    "A purification train designed around a yield figure, with the impurity load pushed into steps that were not sized for it",
+    "Aggregates formed in precipitation and redissolution that no later step removes",
+    "A solids handling step in a facility with no solids handling"
+   ],
+   "control": "Precipitant concentration, pH and ionic strength, hold time and temperature, and the separation itself. Measure host cell protein, DNA and aggregates, not only yield.",
+   "safety": "Bulk polymer and salt handling, and a solid intermediate that holds the product: contamination and segregation risk in a facility designed for closed liquid transfer.",
+   "patents": {"note": "Protein precipitation and purification schemes are patented by several firms. Search before designing a train around one.",
+               "examples": [{"number": "US10508133B2", "title": "Purification of proteins", "year": "2019", "url": "https://patents.google.com/patent/US10508133"}]},
+   "first_tests": [
+    "Measure host cell protein, DNA and aggregates after redissolution, against the chromatography baseline on the same feed",
+    "Work out what the remaining impurity load does to the size of every step after it",
+    "Run the solid-liquid separation on the real precipitate, which is usually fine and compressible"
+   ],
+   "sources": ["vasko-2023"]
+  },
+  {
+   "id": "ionexchange-crystallise-acids",
+   "name": "Ion exchange and crystallisation for fermentation-derived acids",
+   "summary": "For carboxylic acids and other small bio-products: cell removal, cation exchange to the free acid, carbon treatment, dewatering and then crystallisation or distillation.",
+   "unit_ops": ["cell removal", "cation exchange", "activated carbon", "dewatering", "crystallisation or distillation"],
+   "maturity": "demo",
+   "commercial_examples": "Demonstrated by NREL for succinic and propionic acid: 91 per cent crystallisation yield at 99.93 per cent purity for succinic acid, and 80 per cent distillation yield at 98 per cent purity for propionic acid.",
+   "rand": {"new_steps_typical": 1, "solids": true, "balances_pct_typical": 50, "waste_typical": 3,
+            "note": "The unit operations are old; the sequence on a real broth is not. Dilute aqueous feed and a solid product make this the step where the energy bill is decided."},
+   "strengths": [
+    "Avoids the classical calcium salt route and the gypsum waste that comes with it",
+    "NREL reports about 50 per cent less energy than standard evaporative crystallisation",
+    "Every unit operation in the train is available from several suppliers"
+   ],
+   "watch_outs": [
+    "Separation is openly described in that work as the most energy and cost intensive unit operation: it is where the product's cost is set, not upstream",
+    "Resin regeneration produces an acid or caustic stream that has to go somewhere",
+    "Broth impurities, colour and residual sugars foul the resin and the carbon long before they show in the product"
+   ],
+   "failure_modes": [
+    "An evaporation duty that makes the plant uneconomic at the real broth concentration",
+    "Resin fouling that halves the cycle in week two",
+    "Crystal form or colour failing the customer's specification after every number in the model was met"
+   ],
+   "control": "Broth titre into the train, resin loading and regeneration cycle, carbon bed life, and the crystallisation profile. Pull the energy per tonne of product out of the model and keep it in front of the team.",
+   "safety": "Concentrated acids and caustic for regeneration, dust from the dried solid, and the solvent inventory if distillation is used.",
+   "patents": {"note": "Recovery schemes for specific acids are patented. Check the acid, not the unit operation.", "examples": []},
+   "first_tests": [
+    "Run the train on real broth at the real titre, with the real colour and residual sugar load",
+    "Measure resin and carbon life in cycles, on that broth",
+    "Settle the energy per tonne before the plant is sized, because this step sets it"
+   ],
+   "sources": ["nrel-acids-2018"]
+  }
+ ],
+ "decision_guide": [
+  {"if": "A monoclonal antibody or other affinity-capturable protein, platform process, mass per batch within a sensible column size",
+   "prefer": "protein-a-batch",
+   "why": "The balances are genuinely carried over from commercial units, which is the strongest thing a first plant can have."},
+  {"if": "Titre has risen and the installed column cannot carry the mass, or the plant footprint is fixed",
+   "prefer": "mcc-protein-a with flow-through-polish",
+   "why": "Far less resin and buffer for the same mass, as long as the yield is tracked out of the plant and not per litre of resin."},
+  {"if": "Single-use facility, batch volumes up to a few thousand litres, many products",
+   "prefer": "single-use-depth-filtration",
+   "why": "No cleaning validation and fast changeover; the consumable cost only becomes the problem at larger batch sizes."},
+  {"if": "Large stainless plant, high cell density, one product at volume",
+   "prefer": "centrifuge-depth-filter",
+   "why": "Running cost per litre stays flat as the batch grows, which is the opposite of a filter train."},
+  {"if": "A fermentation-derived acid or other small molecule rather than a protein",
+   "prefer": "ionexchange-crystallise-acids",
+   "why": "Affinity capture does not apply; the economics are set by the water you have to remove."},
+  {"if": "Resin cost is the thing that makes the project fail on paper",
+   "prefer": "precipitation-capture, but as a research programme",
+   "why": "The published yield is respectable and the published purity is not. Treat it as something to prove, not a route to design around."}
+ ],
+ "unexplored": [
+  {"idea": "Precipitation capture at a purity that could replace affinity capture",
+   "why_thin": "Vaskó et al. report 78 to 85 per cent yield but host cell protein two orders of magnitude above the chromatography baseline, and conclude it needs significant improvement.",
+   "source": "vasko-2023"},
+  {"idea": "Honest reporting of downstream yield when a process is intensified",
+   "why_thin": "The published case study's own yield fell from 76 to 66 per cent while every productivity measure improved; the loss is attributed to facility start-up, and nobody has published what it settles at.",
+   "source": "xu-2020"},
+  {"idea": "Harvest filter capacity predicted from broth properties rather than measured product by product",
+   "why_thin": "Published capacities range from 137 to 174 litres per square metre across grades on one broth, and every new product repeats the screening work.",
+   "source": "pegel-2011"},
+  {"idea": "Recovery trains for dilute bio-products that are not acids or proteins",
+   "why_thin": "The public design work concentrates on carboxylic acids; separation is already named as the most energy and cost intensive operation there, and the answer for other dilute products is mostly unpublished.",
+   "source": "nrel-acids-2018"}
+ ],
+ "source_list": {
+  "xu-2020": {"title": "Biomanufacturing evolution from conventional to intensified processes for productivity improvement: a case study", "publisher": "mAbs (Xu et al.)", "year": 2020, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7531520"},
+  "pegel-2011": {"title": "Evaluation of disposable filtration systems for harvesting high cell density fed batch processes", "publisher": "BMC Proceedings (Pegel et al.)", "year": 2011, "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3284946/"},
+  "vasko-2023": {"title": "Development and Comparison of Alternative Methods for the Purification of Adalimumab Directly from Harvested Cell Culture Fluid", "publisher": "Food Technology and Biotechnology (Vaskó et al.)", "year": 2023, "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666952"},
+  "nrel-acids-2018": {"title": "Post-Fermentation Recovery of Biobased Carboxylic Acids (NREL/JA-5100-72720)", "publisher": "ACS Sustainable Chemistry & Engineering, via OSTI", "year": 2018, "url": "https://www.osti.gov/servlets/purl/1481254"},
+  "us7901581": {"title": "US7901581B2, Chromatography method (GE Healthcare Bio-Sciences AB)", "publisher": "USPTO", "year": 2011, "url": "https://patents.google.com/patent/US7901581"},
+  "fda-q13": {"title": "Q13 Continuous Manufacturing of Drug Substances and Drug Products", "publisher": "US Food and Drug Administration", "year": 2023, "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q13-continuous-manufacturing-drug-substances-and-drug-products"}
+ }
+}

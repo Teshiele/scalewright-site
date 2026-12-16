@@ -1,0 +1,41 @@
+{
+ "slug": "oklo-aurora-licence",
+ "title": "Oklo Aurora: a licence application denied for missing information",
+ "org": "Oklo Power",
+ "tech": "Aurora compact fast reactor",
+ "sector": "nuclear",
+ "country": "United States",
+ "years": "2020–2022",
+ "stage": "pilot-decision",
+ "gate": "C",
+ "gates_at_risk": ["B", "C"],
+ "outcome": "too-early",
+ "failures": ["policy"],
+ "roles": ["policy", "cto-founder", "board", "engineer"],
+ "topics": [],
+ "summary": "Oklo Power applied to the US Nuclear Regulatory Commission for a combined licence for its Aurora compact fast reactor in Idaho, the first such application for a non-light-water reactor of its kind. On 6 January 2022 the NRC denied the application without prejudice for lack of information, making no safety findings either way. The regulator named significant information gaps in the description of Aurora's potential accidents and in the classification of safety systems and components. The company was told it may reapply in the future.",
+ "timeline": [
+  ["2020", "Combined licence application filed for the Aurora reactor in Idaho."],
+  ["6 January 2022", "NRC denies the application without prejudice for lack of information (News Release 22-002)."]
+ ],
+ "lessons": [
+  "A regulator can stop a project without ever reaching a view on whether the technology is safe.",
+  "Accident analysis and safety classification are deliverables with a format, not a narrative you write at the end.",
+  "Being first through a regulatory route means you also pay to define it."
+ ],
+ "questions": [
+  "Has anyone taken this exact regulatory route before, and if not, who is paying for the learning?",
+  "Does our accident analysis cover every sequence the regulator will ask about, in the form they expect it?",
+  "Which safety systems and components have we classified, and on what written basis?"
+ ],
+ "lesson": "A regulator can stop a project without ever reaching a view on whether the technology is safe.",
+ "chapters": [10, 20, 16],
+ "tools": ["checklists", "decision-paper"],
+ "keywords": ["NRC", "combined licence", "advanced reactor", "accident analysis", "safety classification", "regulatory", "first of a kind licensing"],
+ "sources": [
+  {"title": "NRC Denies Oklo Combined License Application for Lack of Information; Company May Reapply in the Future", "publisher": "US Nuclear Regulatory Commission", "date": "2022-01-06", "url": "https://www.nrc.gov/docs/ML2200/ML22006A267.pdf"},
+  {"title": "NRC denies Oklo licence application", "publisher": "World Nuclear News", "date": "2022-01-07", "url": "https://world-nuclear-news.org/Articles/NRC-denies-Oklo-licence-application"}
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The decision was made on the completeness of the application, not on the reactor."
+}

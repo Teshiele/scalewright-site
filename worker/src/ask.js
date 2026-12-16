@@ -44,9 +44,9 @@ export function search(q, k1 = 1.4, b = 0.75) {
 }
 
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
-export function retrieve(query, context) {
+export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
-  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1 };
+  const quota = { book: 12, case: 5, evidence: 4, gate: 2, bench: 1, route: 0, scope: 3 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -55,18 +55,52 @@ export function retrieve(query, context) {
   if (context && context.kind === 'page' && typeof context.url === 'string') {
     CH.forEach((c, i) => { if (c.kind === 'book' && c.url.split('#')[0] === context.url && picked.length < 3) push(i); });
   }
+  // Process routes: if a route passage ranks well (or the reader chose the compare-routes job), bring in that
+  // family's overview and every route in it, so the model compares the whole set rather than one route.
+  // Score each family by how its passages rank together, not by whether one of them reached the top.
+  // A single route passage can rank above a whole family that answers the question better.
+  const famScore = new Map();
+  for (const [i, sc] of ranked) if (CH[i].kind === 'route') famScore.set(CH[i].family, (famScore.get(CH[i].family) || 0) + sc);
+  const fam = [...famScore.entries()].sort((a, b2) => b2[1] - a[1]).map(([f]) => f)[0] || null;
+  // A family is eight or more passages, so bring the whole set in only when the question really is
+  // about that family: the reader asked to compare routes, or several of its routes rank near the top.
+  const famNear = fam ? ranked.slice(0, 12).filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam).length : 0;
+  if (fam && (routeJob || famNear >= 2)) {
+    const ov = CH.findIndex((c) => c.kind === 'route' && c.family === fam && !c.url.includes('#'));
+    if (ov > -1) push(ov);
+    // Compare-routes gets every route in the family; any other question gets the five that rank best,
+    // so one family cannot crowd out the cases and evidence the answer also needs.
+    const inFam = ranked.filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam);
+    for (const [i] of routeJob ? inFam : inFam.slice(0, 5)) push(i);
+    if (routeJob) CH.forEach((c, i) => { if (c.kind === 'route' && c.family === fam) push(i); });
+  }
+  // Scope of work: when the question reads as a scope question, answer it from the reader's own seat.
+  // A scope passage written for another seat answers a different question, so with a seat known we
+  // take that seat's best-ranked gate and its overview, and keep other seats out of the quota.
+  const scopeRank = ranked.slice(0, 40).findIndex(([i]) => CH[i].kind === 'scope');
+  if (seat && scopeRank > -1 && scopeRank < 15) {
+    const mine = ranked.filter(([i]) => CH[i].kind === 'scope' && CH[i].seat === seat);
+    if (mine.length) push(mine[0][0]);
+    const ov = CH.findIndex((c) => c.kind === 'scope' && c.seat === seat && !c.url.includes('#'));
+    if (ov > -1) push(ov);
+  }
   const used = {};
   for (const [i] of ranked) {
     const kind = CH[i].kind;
+    if (kind === 'scope' && seat && CH[i].seat !== seat) continue;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
     used[kind] = (used[kind] || 0) + 1; push(i);
-    if (picked.length >= 21) break;
+    if (picked.length >= 30) break;
   }
-  let budget = 42000; const out = [];
+  let budget = 48000; const out = [];
   for (const i of picked) { const t = CH[i].text; if (budget - t.length < 0) continue; budget -= t.length; out.push(CH[i]); }
   return out;
 }
 
+const RL = KB.routes || { families: [] };
+const ROUTE_COVERED = RL.families.filter((f) => f.status === 'covered').map((f) => f.title).join('; ') || 'none yet';
+const SCOPE_SEATS = ((KB.scope || {}).seats || []).map((x) => x.title).join('; ') || 'none yet';
+const ROUTE_QUEUED = RL.families.filter((f) => f.status !== 'covered').map((f) => f.title).join('; ');
 export const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
 export const CATALOGUE = LIB.cases.map((c) => `${c.slug} | ${c.title}`).join('\n');
 const CHAPTER_TEXT = CHAPTERS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}`).join('\n');
@@ -81,6 +115,12 @@ How to answer:
 - Structure answers around Tesh's Five Gates where it helps:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
+- Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
+- Scoring an estimate: when the reader is at or near a final investment decision, asks whether their estimate is good enough, or quotes a contingency or an estimate class, run estimate_score. Ask for the answers you do not have rather than assuming them, and say which you assumed. Lead with the gaps it ranks highest and what each one costs, and point them to /estimate/ to run it themselves. Never turn the score into a probability that the project succeeds.
+- What to show: set layout to the cards worth showing for this seat and this question, best first, and leave the rest out. A card you cannot fill properly is worse than no card: a verdict on a question that was not a choice, a pre-mortem with no project, a numbers panel with one assumed input. A scientist asking about an impurity does not need a verdict card or a pre-mortem; a board member deciding on sanction needs the verdict first. Keep questions and flags only when you have real ones.
+- Charts: give nought to three charts, and only where a picture beats a sentence: routes compared on the same screen, gate readiness against how often cases failed at that gate, the reader's cost growth against the case distribution, a ramp-up curve. Every value must come from a calculator run, from gate_readiness or from the coded cases, and the note must say which. Never chart a number you estimated, and never chart two things measured differently on one axis. If you give charts, include "charts" in layout.
+- Ask next: in follow_ups, give two or three questions that this site can answer well from its own material, each with one clause on what the reader would get from it. Do not offer a question the sources cannot answer, and do not pad: two good ones beat three.
+- Scope of work: when the reader asks what they should be doing, what to deliver, what is expected at a gate, or how to plan their next months, use the "Scope of work" passages for their seat. Run gate_readiness for their seat and gate, passing everything they have told you is already in place; lead with the ranked gaps it returns, and for each say what it costs to leave open and what having it buys, cited. Give what counts as done for each deliverable, in their own situation rather than in general. Never present a deliverable as a legal or compliance requirement unless the source says so. Seats scoped so far: ${SCOPE_SEATS}.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
@@ -123,7 +163,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -146,11 +186,31 @@ const SCHEMA = {
     cases: { type: 'array', items: { type: 'string', enum: LIB.cases.map((c) => c.slug) } },
     chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
     tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
-    follow_ups: { type: 'array', items: { type: 'string' }, description: 'Two or three natural next questions the reader might ask.' },
+    follow_ups: { type: 'array', description: 'Two or three next questions worth asking, each one this site can answer well from its own material.',
+      items: { type: 'object', additionalProperties: false, required: ['question', 'why'],
+        properties: { question: { type: 'string', description: 'The question, in the reader\'s own words, under 90 characters.' },
+          why: { type: 'string', description: 'What they would get from asking it, one short clause, under 90 characters.' } } } },
     seat: { type: 'string', enum: ['investor', 'board', 'cto-founder', 'engineer', 'scientist', 'policy'], description: 'The seat this answer was written for (given or inferred).' },
     scale_table: { type: 'array', description: 'For scientist and engineer seats: four to six scale-sensitive variables; empty otherwise.',
       items: { type: 'object', additionalProperties: false, required: ['variable', 'lab', 'at_scale', 'test'],
         properties: { variable: { type: 'string' }, lab: { type: 'string' }, at_scale: { type: 'string' }, test: { type: 'string' } } } },
+    route_table: { type: 'array', description: 'When comparing process routes: one row per route (two to five); empty otherwise.',
+      items: { type: 'object', additionalProperties: false, required: ['route', 'maturity', 'screen', 'strength', 'watch_out', 'first_test'],
+        properties: { route: { type: 'string' }, maturity: { type: 'string' }, screen: { type: 'string', description: 'RAND start-up screen result for this route, e.g. "about 74% (calc)".' },
+          strength: { type: 'string' }, watch_out: { type: 'string' }, first_test: { type: 'string' } } } },
+    layout: { type: 'array', description: 'The cards to show, in order, best first. Leave out any card that would be thin or irrelevant for this seat and question.',
+      items: { type: 'string', enum: ['verdict', 'routes', 'scale', 'numbers', 'charts', 'premortem', 'constellation', 'questions', 'flags'] } },
+    charts: { type: 'array', description: 'Nought to three charts. Every value must come from a calculator run, from gate_readiness, or from the coded cases. Never a number you estimated.',
+      items: { type: 'object', additionalProperties: false, required: ['kind', 'title', 'unit', 'note', 'series'],
+        properties: { kind: { type: 'string', enum: ['bar', 'range'] }, title: { type: 'string', description: 'Under 60 characters.' },
+          unit: { type: 'string', description: 'What the numbers are, e.g. "%", "cases", "months"; blank if none.' },
+          note: { type: 'string', description: 'Where the numbers came from, e.g. "pioneer_performance, one run per route".' },
+          series: { type: 'array', description: 'Two to eight bars.',
+            items: { type: 'object', additionalProperties: false, required: ['label', 'value', 'low', 'high', 'mine'],
+              properties: { label: { type: 'string', description: 'Under 40 characters.' }, value: { type: 'number' },
+                low: { anyOf: [{ type: 'number' }, { type: 'null' }], description: 'Low end of the range, for kind "range"; null otherwise.' },
+                high: { anyOf: [{ type: 'number' }, { type: 'null' }] },
+                mine: { type: 'boolean', description: 'True for the reader\'s own project, so it is drawn differently.' } } } } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -183,8 +243,51 @@ function libraryBenchmark(p) {
     notes: ['Counts from the coded public cases on this site. Public records over-represent large and failed projects; small samples are flagged by their counts.'],
     source: { label: 'First Tonne case library', url: '/cases/method/' } };
 }
+// What a seat still owes at a gate, with each gap ranked by how often cases decided at that gate failed that way.
+// Deterministic: scope records and coded cases only, no model judgement.
+const SCOPE_REC = (KB.scope || {}).records || {};
+const SCOPE_FAILS = (KB.scope || {}).fails || { labels: {}, by_gate: {}, n_gate: {} };
+const SCOPE_SEAT_KEYS = Object.keys(SCOPE_REC);
+function gateReadiness(p) {
+  const rec = SCOPE_REC[p.seat];
+  if (!rec) throw new Error(`No scope written yet for seat "${p.seat}". Seats available: ${SCOPE_SEAT_KEYS.join(', ') || 'none'}.`);
+  const g = rec.gates.find((x) => x.gate === p.gate);
+  if (!g) throw new Error(`Gate ${p.gate} not found for seat ${p.seat}.`);
+  // A reader's phrase matches a deliverable when they share enough distinctive words, so "training records"
+  // matches "Training and competence records" without matching everything else.
+  const words = (t) => new Set(toks(t));
+  const said = (Array.isArray(p.in_place) ? p.in_place : []).map((x) => ({ raw: String(x), w: words(x) })).filter((x) => x.w.size);
+  const matched = [], open = [];
+  for (const d of g.deliverables) {
+    const dw = words(d.name);
+    const hit = said.some((s2) => {
+      let n = 0; for (const w of s2.w) if (dw.has(w)) n++;
+      return n >= 2 || (n === 1 && (s2.w.size === 1 || dw.size === 1));
+    });
+    (hit ? matched : open).push(d);
+  }
+  const n = SCOPE_FAILS.n_gate[p.gate] || 0;
+  const rank = open.map((d) => ({ deliverable: d.name, if_missing: d.if_missing, pays_back: d.pays_back,
+    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0 }))
+    .sort((a, b) => b.cases_failed_this_way_at_this_gate - a.cases_failed_this_way_at_this_gate);
+  return { title: `Gate ${p.gate} readiness, ${rec.title.toLowerCase()} seat`, inputs: p,
+    results: { gate: p.gate, gate_title: g.title, deliverables_total: g.deliverables.length, in_place: matched.length, open: open.length,
+      cases_decided_at_this_gate: n, sample_too_small_for_a_rate: n < 10,
+      in_place_names: matched.map((d) => d.name), gaps_ranked: rank.slice(0, 6) },
+    notes: [n < 10
+      ? `Only ${n} public cases in the library were decided at this gate, which is too few to give a failure rate. Report the counts as examples, never as a percentage or a likelihood, and say the sample is small. Public records under-report decisions made this early.`
+      : 'Gaps are ranked by how often cases in the library decided at this gate failed in the way that gap leads to. Counts are from public cases, which over-represent large and failed projects.',
+      'A deliverable counts as in place only if the reader said so; nothing is assumed.'],
+    source: { label: 'First Tonne scope of work and case library', url: `/scope/${p.seat}/` } };
+}
 const STAGE_KEYS = Object.keys(LIB.labels.stage), SECTOR_KEYS = Object.keys(LIB.labels.sector);
-const BASE_TOOLS = [...CALC.TOOLS, {
+const BASE_TOOLS = [...CALC.TOOLS, ...(SCOPE_SEAT_KEYS.length ? [{
+  name: 'gate_readiness',
+  description: "What this seat still owes at a gate: pass the deliverables the reader says are already in place, and get back what is open, each gap ranked by how often cases decided at that gate failed that way, with what it costs to leave it open.",
+  input_schema: { type: 'object', additionalProperties: false, required: ['seat', 'gate', 'in_place'],
+    properties: { seat: { type: 'string', enum: SCOPE_SEAT_KEYS }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+      in_place: { type: 'array', items: { type: 'string' }, description: 'Deliverables the reader has told you they already have, in their words or the scope\'s. Empty if they have not said.' } } },
+}] : []), {
   name: 'library_benchmark', description: 'Counts from the case library for a stage and/or sector: outcomes, how many reached design rate, median cost growth and delay where coded.',
   input_schema: { type: 'object', additionalProperties: false, required: ['stage', 'sector'],
     properties: { stage: { anyOf: [{ type: 'string', enum: STAGE_KEYS }, { type: 'null' }] }, sector: { anyOf: [{ type: 'string', enum: SECTOR_KEYS }, { type: 'null' }] } } },
@@ -199,7 +302,9 @@ export const TOOLS_API = BASE_TOOLS.map((t) => {
 });
 export function runTool(name, input) {
   const { run_label, ...rest } = input || {};
-  const w = name === 'library_benchmark' ? libraryBenchmark(rest) : CALC.runTool(name, rest);
+  const w = name === 'library_benchmark' ? libraryBenchmark(rest)
+    : name === 'gate_readiness' ? gateReadiness(rest)
+    : CALC.runTool(name, rest);
   return { ...w, label: clip(run_label, 60) };
 }
 
@@ -274,9 +379,11 @@ export async function reportChunks(db, query, max = 4) {
 
 export function buildRequest(v, model, effort, reports = []) {
   const query = queryText(v);
-  const src = retrieve(query, v.context);
+  // A reader who asks which route to take has asked to compare routes, whether or not they picked the job.
+  const routeAsk = v.job === 'compare-routes' || /\b(which|what|compare|best|choose|choosing)\b[^?.]{0,80}\broutes?\b/i.test(v.q);
+  const src = retrieve(query, v.context, routeAsk, v.role || '');
   // Report passages go after the book and case passages, inside the same character budget.
-  let room = 52000 - src.reduce((n, c) => n + c.text.length, 0);
+  let room = 60000 - src.reduce((n, c) => n + c.text.length, 0);
   for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
   const sources = src.map((c, i) => `[${i + 1}] ${c.label}\n${c.text}`).join('\n\n');
   const user = [
@@ -301,6 +408,8 @@ export function buildRequest(v, model, effort, reports = []) {
   };
 }
 
+const LAYOUT_KEYS = ['verdict', 'routes', 'scale', 'numbers', 'charts', 'premortem', 'constellation', 'questions', 'flags'];
+
 export function clean(out, src, req) {
   const n = src.length, map = new Map(), order = [];
   // Sources are renumbered 1, 2, 3... in the order the reader meets them, so the list has no gaps.
@@ -317,6 +426,13 @@ export function clean(out, src, req) {
   const questions = list(out.questions, 6, 400), red_flags = list(out.red_flags, 4, 300);
   const blocks = (out.blocks || []).filter((b) => ['heading', 'para', 'bullet', 'step'].includes(b.kind)).slice(0, 60)
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
+  const num = (x) => (typeof x === 'number' && isFinite(x) ? Math.round(x * 100) / 100 : null);
+  const charts = (Array.isArray(out.charts) ? out.charts : []).slice(0, 3).map((c) => ({
+    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: clip(c && c.note, 160),
+    series: (Array.isArray(c && c.series) ? c.series : []).slice(0, 8).map((r) => ({
+      label: clip(r && r.label, 60), value: num(r && r.value), low: num(r && r.low), high: num(r && r.high), mine: !!(r && r.mine),
+    })).filter((r) => r.label && r.value !== null),
+  })).filter((c) => c.title && c.series.length >= 2);
   const premortem = (Array.isArray(out.premortem) ? out.premortem : []).slice(0, 5).map((p) => ({
     when: clip(p.when, 60), what: fix(p.what, 500), case: BY_SLUG[p.case] ? p.case : '', gate: ['A', 'B', 'C', 'D', 'E'].includes(p.gate) ? p.gate : '', check: fix(p.check, 300),
   })).filter((p) => p.what);
@@ -325,6 +441,8 @@ export function clean(out, src, req) {
     premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
     seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
     scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
+    route_table: (Array.isArray(out.route_table) ? out.route_table : []).slice(0, 5).map((r) => ({ route: clip(r.route, 90), maturity: clip(r.maturity, 60), screen: fix(r.screen, 80),
+      strength: fix(r.strength, 300), watch_out: fix(r.watch_out, 300), first_test: fix(r.first_test, 300) })).filter((r) => r.route),
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,
@@ -333,7 +451,11 @@ export function clean(out, src, req) {
     chapters: [...new Set((out.chapters || []).filter((c) => CH_IDS.includes(c)))].slice(0, 3),
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
     course: out.course && COURSE_KEYS.includes(out.course.key) ? { key: out.course.key, why: clip(out.course.why, 400) } : null,
-    follow_ups: (out.follow_ups || []).slice(0, 3).map((f) => clip(f, 200)).filter(Boolean),
+    follow_ups: (Array.isArray(out.follow_ups) ? out.follow_ups : []).slice(0, 3)
+      .map((f) => (typeof f === 'string' ? { question: clip(f, 160), why: '' } : { question: clip(f && f.question, 160), why: clip(f && f.why, 160) }))
+      .filter((f) => f.question),
+    layout: [...new Set((Array.isArray(out.layout) ? out.layout : []).filter((k) => LAYOUT_KEYS.includes(k)))],
+    charts,
     working: [],
   };
 }

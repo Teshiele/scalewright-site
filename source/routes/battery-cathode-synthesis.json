@@ -1,0 +1,402 @@
+{
+ "family": "battery-cathode-synthesis",
+ "title": "Battery cathode materials: precipitation and calcination",
+ "challenge": "Make cathode powder with the exact composition, particle size, shape and density, low impurities and little leftover lithium, at tonnes per day, batch after batch.",
+ "industries": [
+  "battery materials",
+  "cell makers",
+  "mining and refining moving downstream",
+  "recycling"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Cathode powder is a solids process with tight specs, two long thermal or wet steps, and buyers who qualify each plant for months. Argonne's scale-up team reports that continuous precursor runs do not reproduce batch results at the same pH and ammonia ratio, and that calcination is the slow step to scale. Related cases in the library: Northvolt, A123 Systems and CATL.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup",
+  "iea-minerals-2021"
+ ],
+ "related_cases": [
+  "northvolt",
+  "a123-systems",
+  "catl-rise"
+ ],
+ "routes": [
+  {
+   "id": "hydroxide-coprecip-calcine",
+   "name": "Hydroxide co-precipitation, then lithiation and calcination (NMC, NCA)",
+   "summary": "Nickel, manganese and cobalt sulfates are precipitated with sodium hydroxide and ammonia in stirred tanks to grow spherical precursor particles (pCAM) about 10 µm across, which are washed, dried, mixed with a lithium salt and fired in a kiln.",
+   "unit_ops": [
+    "stirred-tank co-precipitation (CSTR or batch)",
+    "filtration and washing",
+    "drying",
+    "blending with LiOH or Li2CO3",
+    "kiln calcination (roller hearth or rotary)",
+    "milling, sieving, washing or coating"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard industrial route for layered oxide cathodes. Argonne's cost model for a 6,500 kg/day plant found about 4 kWh and 15 L of process water per kg of NMC and about USD 23/kg for NMC333, with combined measures cutting cost 19%.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "Known route, but each new composition behaves differently, and solids handling runs through every step. A new entrant usually has no plant-scale balance for its own grade.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Gives dense, spherical particles that pack well in electrodes",
+    "Mature equipment and a large supplier base",
+    "Composition tuned easily"
+   ],
+   "watch_outs": [
+    "Ni2+ oxidises easily, so precipitation needs an inert atmosphere, about 60 °C and pH 10.5 to 11.5 held tightly (Entwistle et al., 2022)",
+    "Continuous hydroxide runs do not match batch at the same pH and NH3 ratio (Argonne, 2023)",
+    "Mn-containing hydroxides oxidise during washing, filtering and drying",
+    "Calcination of Ni-rich grades needs pure oxygen and is slow; molten LiOH corrodes kiln metal (Kurzhals et al., 2022)",
+    "Ammonia and sodium sulfate wastewater"
+   ],
+   "failure_modes": [
+    "Particle size and tap density drift from small pH or ammonia changes",
+    "Leftover lithium on the surface that gels electrode slurries",
+    "Kiln throughput far below plan because sagger loading and gas exchange limit the reaction",
+    "Customer qualification takes longer than the cash runway"
+   ],
+   "control": "pH, ammonia-to-metal ratio, temperature, residence time and stirring in precipitation; in-line particle size. In calcination: oxygen flow and purity, temperature profile, sagger loading, moisture and CO2 in the kiln gas.",
+   "safety": "Nickel and cobalt compounds are toxic and nickel compounds are carcinogens: dust control is essential. Ammonia handling, caustic, and oxygen-enriched kilns.",
+   "patents": {
+    "note": "Heavily patented by incumbent cathode makers: compositions, particle structures, precursor processes and kiln atmosphere control. Run a freedom-to-operate search on your grade.",
+    "examples": [
+     {
+      "number": "US11777073",
+      "title": "Furnace atmosphere control for lithium-ion battery cathode material production",
+      "assignee": null,
+      "year": null,
+      "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/11777073"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run precipitation for many residence times at pilot scale and track size, tap density and composition, not just one good batch",
+    "Calcine at the plant's sagger depth and gas flow, not in a thin lab crucible",
+    "Measure soluble lithium and slurry stability",
+    "Send samples to a cell maker early; ask for their qualification timeline in writing"
+   ],
+   "sources": [
+    "anl-cost-2017",
+    "anl-bat167-2023",
+    "entwistle-2022",
+    "kurzhals-2022"
+   ]
+  },
+  {
+   "id": "carbonate-coprecip",
+   "name": "Carbonate co-precipitation (Mn-rich and LMR cathodes)",
+   "summary": "Metal salts are precipitated with sodium carbonate instead of hydroxide, which avoids Mn oxidation and gives spherical particles for manganese-rich grades.",
+   "unit_ops": [
+    "co-precipitation with Na2CO3",
+    "washing",
+    "drying",
+    "lithiation and calcination"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Argonne's cost model compares Na2CO3 and NaOH routes. Argonne's scale-up programme makes Mn-rich precursors at about 2 kg per batch.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "note": "Less proven at plant scale than hydroxide for high-energy grades.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Better for Mn-rich compositions, where hydroxides oxidise",
+    "Spherical particles at long residence times"
+   ],
+   "watch_outs": [
+    "Hard to hold steady state continuously: pH swings or creeps up (Argonne, 2023)",
+    "Lower tap density than hydroxide routes for some grades",
+    "CO2 released during calcination"
+   ],
+   "failure_modes": [
+    "Unstable continuous operation",
+    "Particle shape changing with residence time"
+   ],
+   "control": "pH and carbonate feed, residence time.",
+   "safety": "As for hydroxide, without ammonia in some recipes.",
+   "patents": {
+    "note": "Check composition patents for Mn-rich and LMR grades.",
+    "examples": []
+   },
+   "first_tests": [
+    "Continuous run long enough to see pH drift",
+    "Tap density against target"
+   ],
+   "sources": [
+    "anl-cost-2017",
+    "anl-bat167-2023"
+   ]
+  },
+  {
+   "id": "taylor-vortex",
+   "name": "Taylor vortex reactor for precursor precipitation",
+   "summary": "Precipitation in the gap between two cylinders, one rotating, which gives intense mixing and narrow residence time.",
+   "unit_ops": [
+    "Taylor vortex (Couette-Taylor) reactor",
+    "filtration",
+    "drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Argonne's main precursor platform: about a 3-fold shorter residence time than a same-scale CSTR (about 4 h against 12 h), used to make 1 to 2 kg lots.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "note": "Demonstrated at kilogram scale; plant-scale units are not described in public sources.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Shorter residence time",
+    "Built-in particle size control"
+   ],
+   "watch_outs": [
+    "Scale-up to tonnes per day is not shown publicly",
+    "Rotating equipment with slurry"
+   ],
+   "failure_modes": [
+    "Fouling of the rotating gap",
+    "Scale-up by numbering up many units"
+   ],
+   "control": "Rotation speed, feed rates, pH.",
+   "safety": "As for hydroxide co-precipitation.",
+   "patents": {
+    "note": "Check equipment patents if planning to commercialise.",
+    "examples": []
+   },
+   "first_tests": [
+    "Compare product against CSTR material in cells, not just in particle size",
+    "Ask what the largest unit running anywhere is"
+   ],
+   "sources": [
+    "anl-bat167-2023"
+   ]
+  },
+  {
+   "id": "single-crystal",
+   "name": "Single-crystal layered oxides",
+   "summary": "Fire at higher temperature, or in a molten salt flux, so each particle is one crystal of 1 to 4 µm rather than a ball of many small crystals.",
+   "unit_ops": [
+    "precursor (co-precipitation)",
+    "high-temperature or flux calcination",
+    "deagglomeration milling",
+    "washing (flux routes)"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Wang et al. (2020) note most commercial NMC is still polycrystalline; single crystals resist the microcracking that fades Ni-rich cathodes.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "note": "Solid-state versions need almost no new equipment; flux versions need kiln changes.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Less cracking and better cycle life",
+    "Withstands electrode pressing",
+    "More even coatings"
+   ],
+   "watch_outs": [
+    "Lower rate capability unless size is held at about 1 to 4 µm",
+    "Lithium evaporates at high temperature, and above about 900 to 1,000 °C the composition changes",
+    "Flux routes need kilns that contain hot liquid and control cooling"
+   ],
+   "failure_modes": [
+    "Capacity loss from over-firing",
+    "Hard agglomerates after firing"
+   ],
+   "control": "Firing temperature and time, lithium excess, flux ratio, cooling rate.",
+   "safety": "As for calcination; molten salts.",
+   "patents": {
+    "note": "Active patenting area; check before choosing a recipe.",
+    "examples": []
+   },
+   "first_tests": [
+    "Cell tests for rate and cycle life against polycrystalline material",
+    "Measure lithium loss at the firing temperature"
+   ],
+   "sources": [
+    "wang-2020"
+   ]
+  },
+  {
+   "id": "lfp-solid-state",
+   "name": "LFP by solid-state or carbothermal reaction",
+   "summary": "Iron, phosphate and lithium sources are milled together with a carbon source and fired under inert or reducing gas, giving carbon-coated LiFePO4.",
+   "unit_ops": [
+    "wet or dry milling",
+    "spray drying",
+    "inert-gas calcination",
+    "milling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Rostami et al. (2024) describe solid-state as easily industrialised and favoured for simplicity, with carbothermal reduction suited to mass production of carbon-coated LFP.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "Mature route; quality depends on raw materials and firing control.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Simple, cheap, widely practised",
+    "Carbon coating made in the same step"
+   ],
+   "watch_outs": [
+    "Fe3+ impurities",
+    "Uncontrolled particle growth and agglomeration",
+    "Repeated grinding and firing make it slow and energy-hungry"
+   ],
+   "failure_modes": [
+    "Low capacity from impurities or Li/Fe disorder",
+    "Low electrode density from too much carbon"
+   ],
+   "control": "Milling size, carbon content, firing atmosphere (oxygen-free), temperature profile.",
+   "safety": "Inert-gas and reducing-gas kilns; fine powders.",
+   "patents": {
+    "note": "Many early LFP patents have expired; carbon-coating and doping patents still exist. Check.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure Fe3+ and carbon content",
+    "Electrode density and cell capacity",
+    "Energy use per kg in the kiln"
+   ],
+   "sources": [
+    "rostami-2024"
+   ]
+  },
+  {
+   "id": "lfp-hydrothermal",
+   "name": "LFP by hydrothermal or solvothermal synthesis",
+   "summary": "LFP crystallises in hot pressurised water or solvent, giving small, uniform particles, usually followed by a carbon-coating step.",
+   "unit_ops": [
+    "autoclave (batch or continuous)",
+    "filtration and washing",
+    "carbon coating and firing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Rostami et al. (2024) describe it as fast and scalable for small particles; early versions had poor capacity from Li/Fe disorder until temperatures above 175 °C and reductants were used.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 55,
+    "note": "Pressure vessels with slurries add a new step for most plants.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Small, uniform particles",
+    "Lower firing temperature"
+   ],
+   "watch_outs": [
+    "Li/Fe site disorder if temperature or reductant is wrong",
+    "Pressure equipment and wastewater with excess lithium to recover"
+   ],
+   "failure_modes": [
+    "Low capacity from disorder",
+    "Lithium losses to wastewater"
+   ],
+   "control": "Temperature (above 175 °C), reductant, residence time.",
+   "safety": "High-pressure hot slurries.",
+   "patents": {
+    "note": "Check process patents.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure Li/Fe disorder and capacity",
+    "Lithium recovery from mother liquor"
+   ],
+   "sources": [
+    "rostami-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Nickel-rich layered cathode for high energy",
+   "prefer": "hydroxide-coprecip-calcine",
+   "why": "The industrial standard; the risk is control of precipitation and kiln throughput, so test at plant sagger depth early."
+  },
+  {
+   "if": "Mn-rich or lithium-rich layered grade",
+   "prefer": "carbonate-coprecip",
+   "why": "Avoids Mn oxidation; expect to fight pH stability in continuous mode."
+  },
+  {
+   "if": "Cycle life limited by particle cracking",
+   "prefer": "single-crystal",
+   "why": "Single crystals resist microcracking; keep size near 1 to 4 µm to protect rate."
+  },
+  {
+   "if": "Low cost and safety ahead of energy density",
+   "prefer": "lfp-solid-state",
+   "why": "Simple and widely industrialised; control Fe3+ and carbon."
+  },
+  {
+   "if": "LFP with very small, uniform particles for power",
+   "prefer": "lfp-hydrothermal",
+   "why": "Gives small particles; adds pressure equipment and lithium recovery."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Continuous precursor precipitation that matches batch quality",
+   "why_thin": "Argonne reports continuous runs do not reproduce batch at the same conditions.",
+   "source": "anl-bat167-2023"
+  },
+  {
+   "idea": "Faster calcination for Ni-rich cathodes (new heating, agitated beds)",
+   "why_thin": "Calcination is named as the slow step; rotary kilns lithiate faster in lab work but molten LiOH corrodes kiln metal.",
+   "source": "kurzhals-2022"
+  },
+  {
+   "idea": "Facet control in flux-grown single crystals",
+   "why_thin": "Wang et al. call shape and facet control in flux growth premature.",
+   "source": "wang-2020"
+  }
+ ],
+ "source_list": {
+  "anl-cost-2017": {
+   "title": "Cost and energy demand of producing nickel manganese cobalt cathode material for lithium ion batteries",
+   "publisher": "Journal of Power Sources (Argonne National Laboratory), via OSTI",
+   "year": 2017,
+   "url": "https://www.osti.gov/biblio/1368567"
+  },
+  "anl-bat167-2023": {
+   "title": "Process Development and Scale-Up of Advanced Active Battery Materials (BAT167)",
+   "publisher": "Argonne National Laboratory, DOE Vehicle Technologies Annual Merit Review",
+   "year": 2023,
+   "url": "https://www1.eere.energy.gov/vehiclesandfuels/downloads/2023_AMR/BAT167_kahvecioglu_2023_o%20-%20Ozge%20Kahvecioglu.pdf"
+  },
+  "entwistle-2022": {
+   "title": "Co-precipitation synthesis of nickel-rich cathodes for Li-ion batteries",
+   "publisher": "Energy Reports (Entwistle et al.)",
+   "year": 2022,
+   "url": "https://eprints.whiterose.ac.uk/198570"
+  },
+  "kurzhals-2022": {
+   "title": "Deeper Understanding of the Lithiation Reaction during the Synthesis of LiNiO2 Towards an Increased Production Throughput",
+   "publisher": "Journal of The Electrochemical Society (Kurzhals et al.)",
+   "year": 2022,
+   "url": "https://iopscience.iop.org/article/10.1149/1945-7111/ac6c0b"
+  },
+  "wang-2020": {
+   "title": "Synthesis and Manipulation of Single-Crystalline Lithium Nickel Manganese Cobalt Oxide Cathodes: A Review of Growth Mechanism",
+   "publisher": "Frontiers in Chemistry (Wang et al.)",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7509038/"
+  },
+  "rostami-2024": {
+   "title": "Life Cycle of LiFePO4 Batteries: Production, Recycling, and Market Trends",
+   "publisher": "ChemPhysChem (Rostami et al.)",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11648842/"
+  }
+ }
+}

@@ -15,6 +15,10 @@ MODEL = "claude-opus-5-5"
 # Thinking depth for the assistant (medium: board-grade briefings; see DAILY_CAP for the budget).
 ASK_EFFORT = "medium"
 DAILY_CAP = "22"
+# Cost ceilings in US dollars. The month cap is the whole service; the account cap is one signed-in
+# user, so a single heavy user cannot eat the month. 0 means no cap.
+MONTH_CAP_USD = "100"
+ACCOUNT_MONTH_CAP_USD = "8"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
 # Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.

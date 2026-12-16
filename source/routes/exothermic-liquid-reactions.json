@@ -1,0 +1,414 @@
+{
+ "family": "exothermic-liquid-reactions",
+ "title": "Fast and strongly exothermic liquid-phase reactions",
+ "challenge": "Run a reaction that releases heat faster than a large vessel can remove it, at a scale where the cooling surface per unit of volume has fallen away.",
+ "industries": "Fine chemicals, pharmaceuticals, agrochemicals, surfactants, explosives and energetic materials, polymers",
+ "updated": "2026-12-16",
+ "why_it_matters": "The chemistry does not change with scale; the heat balance does. Heat generated goes with volume and heat removed goes with surface, so a reaction that is comfortable in a flask can be uncontrollable in a vessel. Batch reactors have an inadequate heat transfer area of about 20 to 100 square metres per cubic metre, which is the starting point of every flow-chemistry argument. The route you choose decides how much unreacted material is sitting in the vessel when the cooling fails, and that inventory, not the chemistry, is what decides whether a failure is an off-spec batch or an explosion. At T2 Laboratories a 2,450-gallon batch reactor exploded with a force equivalent to about 1,400 pounds of TNT, killing four people and injuring 32, because a second exotherm began only about 40 degrees Fahrenheit above the intended one and the cooling could not hold the gap.",
+ "evidence_ids": [
+  "csb-t2-2009",
+  "csb-reactive-2003",
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "batch-all-in",
+   "name": "All-in batch in a jacketed stirred tank",
+   "summary": "Every reagent is charged before the reaction starts, and the jacket removes the heat as it comes. The whole energy of the batch is present in the vessel from the beginning.",
+   "unit_ops": [
+    "jacketed stirred tank",
+    "coolant circuit",
+    "emergency relief"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Still the default for slow or mildly exothermic reactions in multi-purpose plants, and the route that was in use at T2 Laboratories, where molten sodium reacted with methylcyclopentadiene dimer in diglyme in a 2,450-gallon reactor.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "No new steps if the plant already runs this vessel, but the heat balance is the step that is not proven: it is the one quantity that changes with scale."
+   },
+   "strengths": [
+    "Simplest to operate and to clean between products",
+    "Needs no dosing control, metering pumps or feed interlocks",
+    "Familiar to regulators, operators and contract manufacturers"
+   ],
+   "watch_outs": [
+    "The entire reaction energy is in the vessel from the start, so a cooling failure has nothing to stop it",
+    "The margin between the intended exotherm and the next one can be small: at T2 the intended reaction ran near 350 degrees Fahrenheit and a second, more energetic sodium and diglyme exotherm began above 390",
+    "Cooling that depends on a single supply is a single point of failure; at T2 the jacket covered only the lower three quarters of the vessel and there was no emergency cooling source"
+   ],
+   "failure_modes": [
+    "Runaway when cooling fails, with no way to stop the heat generation",
+    "Relief sized for the wrong event: the CSB found a 400 psig rupture disk could not have prevented failure, while one set at 75 psig would probably have vented the batch during the first exotherm",
+    "A batch size increase made without a hazard analysis, as happened at T2 at batch 42"
+   ],
+   "control": "Jacket inlet and outlet temperature, coolant flow, reactor temperature rate of rise, agitator power. The rate of rise, not the temperature itself, is the early warning.",
+   "safety": "Needs calorimetry on the real mixture, including the decomposition reactions above the intended one, before the first full-scale batch. Size the relief for the worst credible event, not the intended reaction. Treat any batch size increase as a change that requires a new hazard analysis.",
+   "patents": {
+    "note": "The vessel itself is not patentable ground. What is protected around it is dosing, relief and emergency-cooling arrangements; search for reactor safety and emergency quench systems rather than for the reactor.",
+    "examples": []
+   },
+   "first_tests": [
+    "Adiabatic calorimetry (for example VSP2) on the real mixture, taken well past the intended reaction temperature to find the next exotherm",
+    "Measure the temperature gap between the intended exotherm and the next one; if it is tens of degrees, this route is the wrong one",
+    "A cooling failure test on paper: what is the maximum temperature if the coolant stops at the worst moment?"
+   ],
+   "sources": [
+    "csb-t2",
+    "kulkarni-2014"
+   ]
+  },
+  {
+   "id": "semi-batch-dosed",
+   "name": "Semi-batch with dosing-controlled addition",
+   "summary": "One reagent is fed slowly into the vessel so that it is consumed as fast as it arrives. The heat release rate is set by the pump, not by the chemistry, and the unreacted inventory stays small.",
+   "unit_ops": [
+    "jacketed stirred tank",
+    "metered feed",
+    "feed interlock on temperature"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard industrial answer for exothermic fine chemical reactions. Maestri and Rota describe the target conditions as quick onset, fair conversion and a smooth temperature profile, and apply them to an acrylic polymerisation.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "Same vessel as the batch route, so no new unit operations; what is new is the dosing policy, which has to be re-derived for the plant rather than copied from the laboratory."
+   },
+   "strengths": [
+    "The operator controls the heat release rate directly, by stopping the feed",
+    "Accumulation of unreacted reagent stays low, so a cooling failure has less fuel to work with",
+    "Keeps the flexibility of a multi-purpose plant"
+   ],
+   "watch_outs": [
+    "The dosing time cannot be carried over from the laboratory: Maestri and Rota keep the Westerterp number constant on scale-up, and because the plant has less heat transfer area per unit volume, the scaled dosing time comes out longer",
+    "If the reaction is slower than assumed, the reagent accumulates and the route quietly becomes the all-in batch route",
+    "Cooling measurement error matters: the authors recommend keeping the coolant temperature rise at least about 2 degrees Celsius, which still leaves roughly 10 per cent error in their heat removal indicator"
+   ],
+   "failure_modes": [
+    "Accumulation after a failed initiation, then everything reacting at once when it finally starts",
+    "A feed that keeps running while the temperature climbs, because the interlock was on level rather than on temperature",
+    "A thermal criterion validated at laboratory scale and applied unchanged to the plant"
+   ],
+   "control": "Feed rate, reactor temperature, coolant inlet and outlet temperature. Maestri and Rota define a heat removal number, the actual overall heat removal rate over its target value times 100, with a rule-of-thumb lower limit between 80 and 100 measured at about 20 per cent of the dosing time; their case study ran at about 90 throughout.",
+   "safety": "The feed valve is the safety system, so it must fail shut and be interlocked on reactor temperature, not only on level or time. Prove on the plant, by measurement, that the reagent is being consumed as fast as it is fed.",
+   "patents": {
+    "note": "Crowded only around specific chemistries. The dosing policy itself is published method, not protected ground: the literature on quick onset, fair conversion conditions is open.",
+    "examples": []
+   },
+   "first_tests": [
+    "Reaction calorimetry at the intended dosing rate, with the feed stopped mid-run to measure what has accumulated",
+    "Deliberate failed initiation: dose cold, then warm, and measure what comes back",
+    "Compute the maximum temperature after a cooling failure at the worst point in the dose, and compare it with the onset of the next decomposition"
+   ],
+   "sources": [
+    "maestri-rota",
+    "csb-t2"
+   ]
+  },
+  {
+   "id": "cstr-cascade",
+   "name": "Continuous stirred tank cascade",
+   "summary": "Two or more small stirred tanks in series, each at steady state. The inventory at any moment is a fraction of a batch, and each stage can sit at its own temperature.",
+   "unit_ops": [
+    "stirred tank cascade",
+    "metered feeds",
+    "interstage cooling"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for continuous nitration: Kulkarni's review describes a 60 millilitre CSTR cascade and a 1.06 litre CSTR among the continuous nitration systems reported.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "A continuous train is a new unit operation for a plant that runs batch, and the start-up and shutdown states are the ones nobody has data for."
+   },
+   "strengths": [
+    "Small inventory at any moment, so the consequence of a failure is bounded by the hold-up, not by the batch size",
+    "Each stage can run at the temperature that suits it",
+    "Handles slurries and viscous mixtures better than narrow-channel flow reactors"
+   ],
+   "watch_outs": [
+    "Residence time distribution means some material leaves early and some stays long; for a reaction with an unstable intermediate the tail matters",
+    "Start-up and shutdown are the dangerous states, and they are not what the steady-state model describes",
+    "A continuous train needs continuous analysis; batch quality control does not transfer"
+   ],
+   "failure_modes": [
+    "Off-spec material produced continuously until someone notices",
+    "Accumulation in a stage whose feed keeps running after the reaction stalls",
+    "Fouling or solids build-up changing the effective volume, and with it the residence time"
+   ],
+   "control": "Feed ratios, per-stage temperature, level and residence time, with online analysis at the exit of the last stage.",
+   "safety": "Inventory is the safety argument, so keep it small and prove it: the maximum credible release is the hold-up of one stage, and that number should appear in the hazard study. Interlock each stage's feed on its own temperature.",
+   "patents": {
+    "note": "Continuous nitration and continuous oxidation arrangements are patented by chemistry and by reactor geometry. Search by the specific product, not by 'CSTR'.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the cascade at laboratory scale through a deliberate start-up and shutdown, and measure what the off-spec window costs",
+    "Measure the residence time distribution with a tracer, rather than assuming ideal mixing",
+    "Run long enough to see fouling: days, not hours"
+   ],
+   "sources": [
+    "kulkarni-2014",
+    "maestri-rota"
+   ]
+  },
+  {
+   "id": "tubular-plug-flow",
+   "name": "Tubular or coiled plug-flow reactor with static mixers",
+   "summary": "The reaction runs as it travels along a tube. Heat is removed through the tube wall along the whole path, and the inventory is the volume of the tube.",
+   "unit_ops": [
+    "tube or coil reactor",
+    "static mixers",
+    "jacket or bath cooling",
+    "back-pressure regulator"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Production-scale nitration in tube reactors is reported: Kulkarni's review cites a 45 metre tube with a hold-up of 7.95 litres, running at 70 millilitres a minute with a residence time of about 20 minutes, giving 97 per cent conversion and 59 per cent isolated yield at scale against 52 to 55 per cent reported in batch.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "The chemistry is usually proven; the hydraulics, the mixing and the pressure drop are not, and they are what scale."
+   },
+   "strengths": [
+    "Heat transfer area per unit volume far above a stirred tank, and it does not fall as throughput rises",
+    "Scale by running longer or by adding tubes, rather than by making one vessel bigger",
+    "Narrow residence time distribution, which suits unstable intermediates"
+   ],
+   "watch_outs": [
+    "Anything that precipitates will block the tube, and a blocked tube in an exothermic reaction is a bomb with a long fuse",
+    "Pressure drop grows with length and with viscosity; a back-pressure regulator is often needed to hold the mixture in one phase",
+    "Cleaning and changeover are harder than for a vessel, so a multi-product plant loses flexibility"
+   ],
+   "failure_modes": [
+    "Fouling, then local hot spots behind the blockage",
+    "Pump failure leaving hot material stationary in a heated tube",
+    "Mixing that is good in the laboratory coil and poor in the plant tube at a different Reynolds number"
+   ],
+   "control": "Flow rate and feed ratio, inlet and outlet temperature, pressure drop across the tube as the fouling indicator, back pressure.",
+   "safety": "The hold-up is the hazard, and it is known exactly: state it in litres. Trip on pressure drop as well as on temperature, because fouling shows up in pressure first.",
+   "patents": {
+    "note": "Reactor geometry, mixing elements and multi-point feed arrangements are all patented. Check the mixing element supplier's patents as well as the chemistry's.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the real feed, with its real impurities, long enough to see whether anything deposits on the wall",
+    "Measure pressure drop against time at plant conditions, not at laboratory flow",
+    "Check mixing at the plant Reynolds number, not the laboratory one"
+   ],
+   "sources": [
+    "kulkarni-2014"
+   ]
+  },
+  {
+   "id": "microreactor-flow",
+   "name": "Microreactor or narrow-channel flow reactor",
+   "summary": "Channels of a millimetre or less, where heat and mass transfer are fast enough to run reactions that cannot be controlled in a vessel at all. Inventory is measured in millilitres.",
+   "unit_ops": [
+    "microstructured reactor",
+    "precision pumps",
+    "heat exchanger plates",
+    "quench"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Reported production rates include 6.25 kilograms an hour at 98 per cent yield for one nitration, and 97 per cent yield in a 0.2 millilitre microreactor against 89 per cent for a two-step batch route. Kulkarni's review reports a silicon-glass microreactor giving close to 67 per cent against 30 per cent in batch.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "New equipment, new control philosophy and usually a new supplier. The chemistry often improves; the plant around it is the unproven part."
+   },
+   "strengths": [
+    "Lets you run chemistry that is simply not safe in a vessel: the review notes that large-scale nitropyrazole synthesis is not safe in batch",
+    "Reactions that need cryogenic conditions in batch can run warmer in flow: one case runs at 30 degrees Celsius where batch needs minus 50 to minus 20",
+    "Residence times of seconds, so an unstable intermediate never has time to decompose",
+    "Patents claim reactor size can fall to between 0.6 and 1 per cent of the batch equivalent for the same capacity"
+   ],
+   "watch_outs": [
+    "Solids are the end of the route: any precipitation blocks the channel",
+    "Scaling means numbering up, and manifolds distribute unevenly unless they are designed to",
+    "Throughput per unit is small, so the plant becomes many units and the maintenance burden moves with it",
+    "Vendor throughput figures are usually for clean model systems; treat them as vendor claims until you run your own material"
+   ],
+   "failure_modes": [
+    "Channel blockage from a solid nobody expected at plant purity",
+    "Maldistribution across numbered-up units, so one channel runs hot",
+    "Pump pulsation changing the stoichiometry at the mixing point"
+   ],
+   "control": "Flow and ratio control to a much tighter tolerance than a vessel needs, channel pressure drop, inlet and outlet temperature, back pressure to suppress pressure variation.",
+   "safety": "The argument is inventory: millilitres rather than cubic metres. It only holds if the quench and the downstream hold tank are included in the hazard study, because that is where the inventory reappears.",
+   "patents": {
+    "note": "Dense and commercially active: microreactor geometry, mixing structures and numbering-up manifolds are all patented, mostly by equipment makers rather than by chemical producers.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run plant-grade feed, not reagent-grade, and look for deposition",
+    "Number up to at least three units and measure the distribution between them",
+    "Measure what happens on a pump trip: where does the hot material go?"
+   ],
+   "sources": [
+    "kulkarni-2014"
+   ]
+  },
+  {
+   "id": "falling-film-gas-liquid",
+   "name": "Multitube falling film reactor for fast gas-liquid reactions",
+   "summary": "A thin film of liquid runs down the inside of many cooled tubes while the reacting gas flows along the same channel. Used where the reaction is effectively instantaneous and the heat must be taken out at the point it is released.",
+   "unit_ops": [
+    "multitube falling film reactor",
+    "gas distribution nozzles",
+    "shell-side cooling",
+    "degassing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for sulfonation and sulfation of detergent feedstocks with gaseous sulfur trioxide. The reaction is strongly exothermic at about minus 150 kilojoules per mole, and is typically performed in multitubular systems with very efficient heat exchange.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Well proven in surfactants; a new step for anyone bringing a different chemistry to the geometry, where the film behaviour and the gas distribution are the unknowns."
+   },
+   "strengths": [
+    "Removes heat where it is generated, instead of transporting it through a bulk fluid first",
+    "Very short contact time with a very large interfacial area",
+    "Continuous, with a small inventory for a large throughput"
+   ],
+   "watch_outs": [
+    "The film is laminar and thins as conversion rises, so the heat transfer changes along the tube",
+    "Local over-reaction at the gas inlet is the classic defect; the Chemithon patent addresses it by feeding the gas at several points along the tube rather than all at the entrance",
+    "Film distribution between tubes decides the result, and the distributor is the part that fouls"
+   ],
+   "failure_modes": [
+    "Hot spots and over-sulfonation where the gas meets fresh liquid",
+    "Dry patches where a tube is starved, giving burnt product and corrosion",
+    "Viscosity rising with conversion until the film no longer runs evenly"
+   ],
+   "control": "Gas to liquid ratio, gas concentration (literature baseline conditions use a 2 metre tube with a 4 per cent sulfur trioxide feed and a 1.1 mole ratio at 320 kelvin), liquid distribution to each tube, shell-side coolant temperature, product colour as the running quality signal.",
+   "safety": "The gas side carries the hazard: sulfur trioxide and its acids. Keep the inventory of reacting gas small, and treat the distributor as a safety-critical item, because a blocked tube means a starved film and a hot wall.",
+   "patents": {
+    "note": "Active and specific. Distribution nozzles and multi-point gas feed are the protected ground, and the assignees are equipment makers.",
+    "examples": [
+     {
+      "number": "US5911958A",
+      "title": "Multitube falling film reactor for the continuous manufacturing of sulfonated and/or sulfated compounds",
+      "assignee": "Birger Dahl (individual)",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5911958A/en"
+     },
+     {
+      "number": "US7968742B2",
+      "title": "Method and device for the sulfonation or sulfation of sulfonatable or sulfatable organic substances and for performing faster, strongly exothermic gas/liquid reactions",
+      "assignee": "Chemithon Corporation",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7968742B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure film distribution across tubes at the design flow, before chemistry",
+    "Run the viscosity against conversion curve for your own feedstock",
+    "Test the gas feed arrangement at partial load, which is where distribution fails first"
+   ],
+   "sources": [
+    "russo-2021",
+    "us5911958",
+    "us7968742"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The heat release is modest, the campaign is small and the plant is multi-purpose",
+   "prefer": "semi-batch-dosed",
+   "why": "It keeps the flexibility of a vessel while putting the heat release rate under the operator's control, and it costs nothing but a metering pump and an interlock."
+  },
+  {
+   "if": "Calorimetry shows a second exotherm close above the intended one",
+   "prefer": "tubular-plug-flow",
+   "why": "A small margin between the wanted reaction and the next one cannot be managed by cooling a large vessel; the answer is to hold only a few litres at a time."
+  },
+  {
+   "if": "The reaction is too fast or too energetic to control in any vessel",
+   "prefer": "microreactor-flow",
+   "why": "Reactions that are not safe in batch at scale run in channels where the inventory is millilitres and the residence time is seconds."
+  },
+  {
+   "if": "The mixture carries solids or will precipitate",
+   "prefer": "cstr-cascade",
+   "why": "Narrow channels block, and a blocked channel in an exothermic reaction is a hot spot; a cascade of small tanks keeps the inventory low without a narrow passage."
+  },
+  {
+   "if": "A gas reacts almost instantly with a liquid and the heat must go at the point of release",
+   "prefer": "falling-film-gas-liquid",
+   "why": "A thin cooled film gives a very large interfacial area and takes the heat out where it appears, which is why it is the commercial route for sulfonation."
+  },
+  {
+   "if": "You are already running all-in batch and the batch size is going up",
+   "prefer": "semi-batch-dosed",
+   "why": "T2 Laboratories increased batch size by a third with no documented hazard analysis; moving to a dosed addition is the cheapest way to stop the inventory growing with the vessel."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published, measurable criterion that tells an operator in real time whether a dosed reaction is safe",
+   "why_thin": "Maestri and Rota argue that divergence-type runaway criteria identify an incipient explosion only after the causes have already occurred, and propose a heat-removal number as an a-priori indicator; it is not yet standard plant instrumentation.",
+   "source": "maestri-rota"
+  },
+  {
+   "idea": "Flow chemistry for mixtures that carry solids",
+   "why_thin": "Every narrow-channel route in the literature avoids precipitation rather than handling it, which leaves a whole class of reactions on the batch side by default.",
+   "source": "kulkarni-2014"
+  },
+  {
+   "idea": "Reactive hazard awareness as a required part of chemical engineering degrees",
+   "why_thin": "The CSB recommended to AIChE and ABET that reactive hazard awareness be added to baccalaureate chemical engineering requirements, after finding a company that scaled a process up without recognising its runaway hazard.",
+   "source": "csb-t2"
+  }
+ ],
+ "source_list": {
+  "kulkarni-2014": {
+   "title": "Continuous flow nitration in miniaturized devices",
+   "publisher": "Beilstein Journal of Organic Chemistry 2014, 10, 405-424 (A. A. Kulkarni)",
+   "year": 2014,
+   "url": "https://www.beilstein-journals.org/bjoc/content/html/1860-5397-10-38.html"
+  },
+  "csb-t2": {
+   "title": "T2 Laboratories, Inc. runaway reaction (Report No. 2008-3-I-FL)",
+   "publisher": "US Chemical Safety and Hazard Investigation Board",
+   "year": 2009,
+   "url": "https://www.csb.gov/assets/1/20/T2_Final_Copy_9_17_09.pdf"
+  },
+  "maestri-rota": {
+   "title": "Kinetic-free safe operation of fine chemical runaway reactions: a general criterion",
+   "publisher": "Industrial & Engineering Chemistry Research (F. Maestri and R. Rota, Politecnico di Milano)",
+   "url": "https://re.public.polimi.it/bitstream/11311/1012688/2/Manuscript.pdf"
+  },
+  "russo-2021": {
+   "title": "Falling film reactors modelling",
+   "publisher": "CAMURE-11 and ISMR-10, Milan (V. Russo, A. Milicia, M. Di Serio, R. Tesser)",
+   "year": 2021,
+   "url": "https://www.aidic.it/camure11-ismr10/programma/125Tesser.pdf"
+  },
+  "us5911958": {
+   "title": "Multitube falling film reactor for the continuous manufacturing of sulfonated and/or sulfated compounds (US5911958A)",
+   "publisher": "United States Patent and Trademark Office, via Google Patents",
+   "year": 1999,
+   "url": "https://patents.google.com/patent/US5911958A/en"
+  },
+  "us7968742": {
+   "title": "Method and device for the sulfonation or sulfation of sulfonatable or sulfatable organic substances and for performing faster, strongly exothermic gas/liquid reactions (US7968742B2)",
+   "publisher": "United States Patent and Trademark Office, via Google Patents",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7968742B2/en"
+  }
+ }
+}

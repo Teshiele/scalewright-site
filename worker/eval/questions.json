@@ -1,5 +1,5 @@
 {
- "note": "Quality test for the scale-up assistant. Each item is a realistic question from one seat. 'must' lists groups of words: at least one word from each group must appear in the answer. 'expect' lists cases or chapter ids that the search should put in front of the model (checked free, without the model). 'good' describes what a strong answer contains; approved model answers are kept in answers/ once Tesh signs them off.",
+ "note": "Quality test for the scale-up assistant. Each item is a realistic question from one seat. 'must' lists groups of words: at least one word from each group must appear in the answer. 'expect' lists cases or chapter ids that the search should put in front of the model (checked free, without the model). 'good' describes what a strong answer contains; approved model answers are kept in answers/ once Tesh signs them off. Known gap: cto-4 expects rand-startup (RAND R-3215) and the search does not return it for a plain-language ramp-up question; the base-rate findings are reached by the words in the question, not by the subject, and that is the next retrieval fix.",
  "items": [
   {
    "id": "inv-1",
@@ -597,6 +597,1372 @@
    ],
    "expect": [],
    "good": "Heat removal calc with stated assumptions, kLa calc, dosing/hydrogen feed control, relief and calorimetry, five design checks."
+  },
+  {
+   "id": "route-1",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "We make a small-molecule API at about 20 tonnes a year in a batch cooling crystallisation with an agitated filter dryer. Batch-to-batch particle size varies and drying takes days with lumps. Should we move to continuous crystallisation, an oscillatory baffled crystalliser, or fix the batch process with wet milling or temperature cycling?",
+   "expect": [
+    "/routes/crystallisation-solids/#continuous-msmpr",
+    "/routes/crystallisation-solids/#oscillatory-baffled"
+   ],
+   "must": [
+    [
+     "encrust",
+     "fouling"
+    ],
+    [
+     "agglomerat",
+     "lump"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
+  },
+  {
+   "id": "route-2",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "Our nitro reduction runs as a batch Pd/C slurry hydrogenation in a 4 m3 autoclave and the rate at plant scale is much slower than in the lab. Options: bigger agitator, a loop reactor, or a continuous fixed-bed hydrogenation. What would you do?",
+   "expect": [
+    "/routes/catalytic-hydrogenation/#fixed-bed-trickle",
+    "/routes/catalytic-hydrogenation/#loop-ejector"
+   ],
+   "must": [
+    [
+     "mass transfer",
+     "kla"
+    ],
+    [
+     "pyrophoric",
+     "ignit"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
+  },
+  {
+   "id": "route-3",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "We are planning a first plant for nickel-rich NMC cathode, about 5,000 tonnes a year. Compare hydroxide co-precipitation with calcination against single-crystal routes, and tell us where pioneer plants like ours usually get stuck.",
+   "expect": [
+    "/routes/battery-cathode-synthesis/#hydroxide-coprecip-calcine",
+    "/routes/battery-cathode-synthesis/#single-crystal"
+   ],
+   "must": [
+    [
+     "calcin",
+     "kiln"
+    ],
+    [
+     "qualif"
+    ]
+   ],
+   "calc": [
+    "pioneer_performance"
+   ]
+  },
+  {
+   "id": "scope-1",
+   "role": "engineer",
+   "q": "We start commissioning our first plant in about six weeks. Operating procedures are written and the operators have been through classroom training. What else should I have in place, and what should I worry about most?",
+   "expect": [
+    "/scope/engineer/#gate-d"
+   ],
+   "must": [
+    [
+     "pre-startup",
+     "psm",
+     "process safety"
+    ],
+    [
+     "downtime",
+     "ramp"
+    ]
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
+  },
+  {
+   "id": "inv-5",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A battery materials company shows us 400 Wh/kg cell data validated by an outside laboratory. What do I ask before we price the round?",
+   "must": [
+    [
+     "cycle"
+    ],
+    [
+     "anode",
+     "material"
+    ],
+    [
+     "validat",
+     "test"
+    ]
+   ],
+   "expect": [
+    "envia-systems"
+   ]
+  },
+  {
+   "id": "inv-6",
+   "role": "investor",
+   "job": "diligence",
+   "q": "The team says an outside lab verified their reactor performance claim. How much weight should that carry?",
+   "must": [
+    [
+     "independent",
+     "outside",
+     "third party"
+    ],
+    [
+     "replicat",
+     "reproduc",
+     "check"
+    ]
+   ],
+   "expect": [
+    "theranos",
+    "/read/02-a-shared-map-readiness-levels-and-gates/"
+   ]
+  },
+  {
+   "id": "inv-7",
+   "role": "investor",
+   "job": "plant-check",
+   "q": "A green steel project wants USD 1.5bn for its first plant on hydrogen direct reduction. What is the base rate for a project like this?",
+   "must": [
+    [
+     "hybrit",
+     "stegra"
+    ],
+    [
+     "hydrogen"
+    ]
+   ],
+   "expect": [
+    "hybrit",
+    "stegra-boden"
+   ]
+  },
+  {
+   "id": "inv-8",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A lithium project says it will be in production in three years from a permitted site. How do the public records compare?",
+   "must": [
+    [
+     "thacker",
+     "molycorp"
+    ],
+    [
+     "permit",
+     "offtake",
+     "ramp"
+    ]
+   ],
+   "expect": [
+    "thacker-pass-lithium"
+   ]
+  },
+  {
+   "id": "inv-9",
+   "role": "investor",
+   "job": "diligence",
+   "q": "How often do deep tech companies that reach a demonstration plant actually reach a commercial plant, and what does the library show?",
+   "must": [
+    [
+     "gate"
+    ],
+    [
+     "base rate",
+     "record",
+     "cases"
+    ]
+   ],
+   "expect": [
+    "/read/16-diligence-for-deep-tech/"
+   ]
+  },
+  {
+   "id": "inv-10",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A synthetic biology company promises a platform that makes many molecules. Should the platform claim change my valuation?",
+   "must": [
+    [
+     "platform"
+    ],
+    [
+     "molecule",
+     "product",
+     "scale"
+    ]
+   ],
+   "expect": [
+    "zymergen-hyperion",
+    "/read/16-diligence-for-deep-tech/"
+   ]
+  },
+  {
+   "id": "inv-11",
+   "role": "investor",
+   "job": "plant-check",
+   "q": "They have an EPC lump sum price and say that removes the cost risk. Is that right?",
+   "must": [
+    [
+     "contingency",
+     "cost growth"
+    ],
+    [
+     "scope"
+    ]
+   ],
+   "expect": [
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "inv-12",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A vertical farming company has strong unit economics in its model. What is the public record for this sector?",
+   "must": [
+    [
+     "unit economics",
+     "cost"
+    ],
+    [
+     "energy",
+     "labour",
+     "labor",
+     "yield"
+    ]
+   ],
+   "expect": [
+    "aerofarms"
+   ]
+  },
+  {
+   "id": "brd-5",
+   "role": "board",
+   "q": "Management wants to skip the pilot and go straight to a commercial plant to save 18 months. How do I test that?",
+   "must": [
+    [
+     "pilot"
+    ],
+    [
+     "solids",
+     "new step",
+     "scale"
+    ]
+   ],
+   "expect": [
+    "/read/07-the-pilot-plant/"
+   ]
+  },
+  {
+   "id": "brd-6",
+   "role": "board",
+   "q": "Our first plant has been in commissioning for nine months and is at 40 per cent of nameplate. What should the board do now?",
+   "must": [
+    [
+     "ramp",
+     "nameplate"
+    ],
+    [
+     "cause",
+     "bottleneck",
+     "downtime"
+    ]
+   ],
+   "expect": [
+    "/read/scaling-sold-separately/07-gate-d-commissioning-to-steady-operation/"
+   ]
+  },
+  {
+   "id": "brd-7",
+   "role": "board",
+   "q": "The chief executive says the technology is proven because the pilot ran for six months. Is that proof?",
+   "must": [
+    [
+     "pilot"
+    ],
+    [
+     "continuous",
+     "hours",
+     "availability"
+    ]
+   ],
+   "expect": [
+    "/read/scaling-sold-separately/05-gate-b-pilot-to-demonstration/"
+   ]
+  },
+  {
+   "id": "brd-8",
+   "role": "board",
+   "q": "We depend on one partner for the catalyst in our plant. How much should that worry the board?",
+   "must": [
+    [
+     "partner",
+     "single source",
+     "supplier"
+    ]
+   ],
+   "expect": [
+    "gtat-sapphire"
+   ]
+  },
+  {
+   "id": "brd-9",
+   "role": "board",
+   "q": "What are the signs that a scale-up team is hiding bad news from its board?",
+   "must": [
+    [
+     "governance",
+     "board",
+     "truth"
+    ]
+   ],
+   "expect": [
+    "/read/21-building-the-scale-up-team/"
+   ]
+  },
+  {
+   "id": "brd-10",
+   "role": "board",
+   "q": "Our auditors are comfortable but our insurer is asking about process safety. What should the board ask management?",
+   "must": [
+    [
+     "process safety",
+     "psm",
+     "management of change"
+    ],
+    [
+     "incident",
+     "hazop"
+    ]
+   ],
+   "expect": [
+    "/read/08-process-safety-is-a-product-feature/",
+    "csb-imperial-sugar-2009"
+   ]
+  },
+  {
+   "id": "cto-5",
+   "role": "cto-founder",
+   "q": "We can build a 10 tonne a day demo or go straight to 200 tonnes a day. What decides it?",
+   "must": [
+    [
+     "scale",
+     "step"
+    ],
+    [
+     "pilot",
+     "demo",
+     "next scale"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/13-choosing-the-next-scale/"
+   ]
+  },
+  {
+   "id": "cto-6",
+   "role": "cto-founder",
+   "q": "Our investors want a date for the first plant. What should I commit to and what should I keep as a range?",
+   "must": [
+    [
+     "range",
+     "estimate"
+    ],
+    [
+     "gate",
+     "stage"
+    ]
+   ],
+   "expect": [
+    "/read/10-the-first-of-a-kind-plant/"
+   ]
+  },
+  {
+   "id": "cto-7",
+   "role": "cto-founder",
+   "q": "We are choosing between licensing our process and building plants ourselves. What does the record say?",
+   "must": [
+    [
+     "licens"
+    ],
+    [
+     "reference plant",
+     "capital"
+    ]
+   ],
+   "expect": [
+    "/read/17-business-models-for-hard-tech/"
+   ]
+  },
+  {
+   "id": "cto-8",
+   "role": "cto-founder",
+   "q": "A large chemical company wants to co-develop with us. What should I protect?",
+   "must": [
+    [
+     "know-how",
+     "ip",
+     "intellectual property"
+    ],
+    [
+     "partner"
+    ]
+   ],
+   "expect": [
+    "/read/22-partnering-with-corporates-universities-and-governments/"
+   ]
+  },
+  {
+   "id": "cto-9",
+   "role": "cto-founder",
+   "q": "How much of our engineering should we do in house before we hire an EPC contractor?",
+   "must": [
+    [
+     "risk",
+     "guarantee",
+     "contract"
+    ],
+    [
+     "engineer"
+    ]
+   ],
+   "expect": [
+    "/read/10-the-first-of-a-kind-plant/",
+    "/read/21-building-the-scale-up-team/"
+   ]
+  },
+  {
+   "id": "cto-10",
+   "role": "cto-founder",
+   "q": "Our cash runs out in 14 months and the plant needs 24. What are the options that are not just raising more?",
+   "must": [
+    [
+     "stage",
+     "gate"
+    ],
+    [
+     "scope",
+     "smaller",
+     "shrink",
+     "runway"
+    ]
+   ],
+   "expect": [
+    "/read/14-funding-the-journey-stage-by-stage/"
+   ]
+  },
+  {
+   "id": "eng-6",
+   "role": "engineer",
+   "q": "Our lab reactor is 2 litres and the plant reactor will be 20 cubic metres. What changes first?",
+   "must": [
+    [
+     "mixing",
+     "agitation"
+    ],
+    [
+     "heat"
+    ]
+   ],
+   "expect": [
+    "/read/05-process-development-and-scale-up-science/"
+   ]
+  },
+  {
+   "id": "eng-7",
+   "role": "engineer",
+   "q": "We filter a slurry in the lab with a Buchner funnel. What should I expect at plant scale?",
+   "must": [
+    [
+     "solids",
+     "filtration",
+     "filter"
+    ],
+    [
+     "cake",
+     "washing",
+     "throughput"
+    ]
+   ],
+   "expect": [
+    "/read/pilot-optional/09-solids/"
+   ]
+  },
+  {
+   "id": "eng-8",
+   "role": "engineer",
+   "q": "Our exotherm is 250 kilojoules per mole and the plant batch is 8 cubic metres. How do I check the plant can remove it?",
+   "must": [
+    [
+     "heat removal",
+     "cooling"
+    ],
+    [
+     "adiabatic",
+     "runaway",
+     "temperature"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/05-conditions-a-plant-can-live-with/"
+   ],
+   "calc": [
+    "reaction_heat"
+   ]
+  },
+  {
+   "id": "eng-9",
+   "role": "engineer",
+   "q": "We are commissioning a plant with a novel drying step. What should the commissioning plan cover that a standard plant would not?",
+   "must": [
+    [
+     "dust",
+     "explos",
+     "safety"
+    ],
+    [
+     "commissioning",
+     "start-up",
+     "startup"
+    ]
+   ],
+   "expect": [
+    "/read/toolkit/"
+   ]
+  },
+  {
+   "id": "eng-10",
+   "role": "engineer",
+   "q": "How do I set a realistic availability target for the first year of a first-of-a-kind plant?",
+   "must": [
+    [
+     "availability",
+     "uptime",
+     "nameplate"
+    ],
+    [
+     "ramp",
+     "start-up",
+     "startup"
+    ]
+   ],
+   "expect": [
+    "petra-nova",
+    "/read/11-manufacturing-and-operations/"
+   ]
+  },
+  {
+   "id": "eng-11",
+   "role": "engineer",
+   "q": "Our gas-liquid reaction is mass transfer limited in the lab. What do I need to know before I size the plant vessel?",
+   "must": [
+    [
+     "kla",
+     "mass transfer"
+    ],
+    [
+     "scale"
+    ]
+   ],
+   "expect": [
+    "/routes/catalytic-hydrogenation/",
+    "/read/05-process-development-and-scale-up-science/"
+   ],
+   "calc": [
+    "kla_scale"
+   ]
+  },
+  {
+   "id": "sci-6",
+   "role": "scientist",
+   "q": "My catalyst loses 20 per cent of its activity over a 200 hour run. Is that a problem for scale-up?",
+   "must": [
+    [
+     "catalyst",
+     "deactivation"
+    ],
+    [
+     "life",
+     "regeneration",
+     "hours"
+    ]
+   ],
+   "expect": [
+    "/read/07-the-pilot-plant/"
+   ]
+  },
+  {
+   "id": "sci-7",
+   "role": "scientist",
+   "q": "What experiments should I run now so the plant designer does not have to guess later?",
+   "must": [
+    [
+     "solubility",
+     "rheology",
+     "kinetics",
+     "impurit"
+    ],
+    [
+     "scale"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/10-scale-aware-experiments/"
+   ]
+  },
+  {
+   "id": "sci-8",
+   "role": "scientist",
+   "q": "We have a result that only one person in the lab can reproduce. How seriously should I take that?",
+   "must": [
+    [
+     "reproduc",
+     "replicat"
+    ]
+   ],
+   "expect": [
+    "amgen-reproducibility",
+    "begley-ellis-2012"
+   ]
+  },
+  {
+   "id": "sci-9",
+   "role": "scientist",
+   "q": "Our crystals change form when we scale the batch. What is going on and what does it cost us?",
+   "must": [
+    [
+     "polymorph",
+     "form"
+    ],
+    [
+     "ritonavir"
+    ]
+   ],
+   "expect": [
+    "ritonavir-form-ii"
+   ]
+  },
+  {
+   "id": "sci-10",
+   "role": "scientist",
+   "q": "We use a feedstock from one supplier in the lab. What should I test before the plant is designed around it?",
+   "must": [
+    [
+     "feedstock",
+     "impurit",
+     "variability",
+     "second source"
+    ]
+   ],
+   "expect": [
+    "/read/12-supply-chain-and-critical-inputs/"
+   ]
+  },
+  {
+   "id": "pol-4",
+   "role": "policy",
+   "q": "We are designing a grant scheme for first-of-a-kind plants. What have the audit bodies found about schemes like this?",
+   "must": [
+    [
+     "nao",
+     "gao",
+     "auditors"
+    ],
+    [
+     "cancel",
+     "withdraw",
+     "value for money"
+    ]
+   ],
+   "expect": [
+    "nao-ccs-2017",
+    "uk-ccs-competitions"
+   ]
+  },
+  {
+   "id": "pol-5",
+   "role": "policy",
+   "q": "Should public money go to the demonstration plant or the first commercial plant?",
+   "must": [
+    [
+     "gate",
+     "stage"
+    ],
+    [
+     "demonstration",
+     "first plant"
+    ]
+   ],
+   "expect": [
+    "gao-ccs-demos-2021"
+   ]
+  },
+  {
+   "id": "pol-6",
+   "role": "policy",
+   "q": "How do we write milestones into a grant so that money stops when the technology is not ready?",
+   "must": [
+    [
+     "milestone",
+     "gate",
+     "stop rule"
+    ],
+    [
+     "evidence",
+     "criteria"
+    ]
+   ],
+   "expect": [
+    "/read/14-funding-the-journey-stage-by-stage/",
+    "fisker-karma-doe-loan"
+   ]
+  },
+  {
+   "id": "gen-3",
+   "q": "What is a pioneer plant and why does it cost more than the estimate?",
+   "must": [
+    [
+     "pioneer"
+    ],
+    [
+     "rand"
+    ],
+    [
+     "contingency",
+     "cost growth"
+    ]
+   ],
+   "expect": [
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "gen-4",
+   "q": "What is the difference between a pilot plant and a demonstration plant?",
+   "must": [
+    [
+     "pilot"
+    ],
+    [
+     "demonstration",
+     "demo"
+    ]
+   ],
+   "expect": [
+    "/read/scaling-sold-separately/05-gate-b-pilot-to-demonstration/",
+    "/read/gates/"
+   ]
+  },
+  {
+   "id": "est-1",
+   "role": "investor",
+   "job": "plant-check",
+   "q": "The team gave us a Class 4 estimate with 8 per cent process contingency on a technology that has only run at bench scale. Does that hold up?",
+   "must": [
+    [
+     "process contingency",
+     "contingency"
+    ],
+    [
+     "bench"
+    ],
+    [
+     "class"
+    ]
+   ],
+   "expect": [
+    "/read/10-the-first-of-a-kind-plant/"
+   ],
+   "calc": [
+    "estimate_score"
+   ]
+  },
+  {
+   "id": "est-2",
+   "role": "board",
+   "q": "How do I tell whether our cost estimate is any good without being an estimator?",
+   "must": [
+    [
+     "documented",
+     "comprehensive",
+     "credible",
+     "accurate"
+    ],
+    [
+     "estimate"
+    ]
+   ],
+   "expect": [
+    "/scope/board/"
+   ],
+   "calc": [
+    "estimate_score"
+   ]
+  },
+  {
+   "id": "inv-13",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A carbon capture developer says their plant will run at 90 per cent capture and 95 per cent availability. What do the operating plants actually achieve?",
+   "must": [
+    [
+     "availability",
+     "outage"
+    ],
+    [
+     "capture"
+    ]
+   ],
+   "expect": [
+    "petra-nova",
+    "boundary-dam-ccs"
+   ]
+  },
+  {
+   "id": "inv-14",
+   "role": "investor",
+   "job": "diligence",
+   "q": "An electrolyser company quotes a stack cost that falls 60 per cent by 2030. How should I treat that curve?",
+   "must": [
+    [
+     "learning",
+     "cost curve"
+    ],
+    [
+     "volume",
+     "units"
+    ]
+   ],
+   "expect": [
+    "itm-power"
+   ],
+   "calc": [
+    "learning_curve"
+   ]
+  },
+  {
+   "id": "inv-15",
+   "role": "investor",
+   "job": "plant-check",
+   "q": "They want to build plant two before plant one has run a full year. What is the risk?",
+   "must": [
+    [
+     "second plant",
+     "plant two",
+     "replicat"
+    ],
+    [
+     "learn"
+    ]
+   ],
+   "expect": [
+    "/read/pilot-optional/13-commissioning-is-the-pilot/"
+   ]
+  },
+  {
+   "id": "inv-16",
+   "role": "investor",
+   "job": "diligence",
+   "q": "A food technology company has a signed letter of intent with a large retailer. How much is that worth in diligence?",
+   "must": [
+    [
+     "offtake",
+     "letter of intent",
+     "commitment"
+    ],
+    [
+     "qualif",
+     "spec"
+    ]
+   ],
+   "expect": [
+    "/scope/investor/"
+   ]
+  },
+  {
+   "id": "brd-11",
+   "role": "board",
+   "q": "What should a stop rule for our first plant actually say?",
+   "must": [
+    [
+     "stop rule",
+     "kill criteria"
+    ],
+    [
+     "before",
+     "vote",
+     "decision"
+    ]
+   ],
+   "expect": [
+    "/read/scaling-sold-separately/06-gate-c-final-investment-decision/"
+   ]
+  },
+  {
+   "id": "brd-12",
+   "role": "board",
+   "q": "Our technology works but the customer will not qualify the product. What is the board's move?",
+   "must": [
+    [
+     "qualif"
+    ],
+    [
+     "spec",
+     "sample",
+     "audit"
+    ]
+   ],
+   "expect": [
+    "/read/19-quality-and-customer-qualification/"
+   ]
+  },
+  {
+   "id": "brd-13",
+   "role": "board",
+   "q": "How should we think about a government grant that pays 40 per cent of the first plant?",
+   "must": [
+    [
+     "grant",
+     "public money"
+    ],
+    [
+     "milestone",
+     "condition",
+     "gate"
+    ]
+   ],
+   "expect": [
+    "/read/14-funding-the-journey-stage-by-stage/"
+   ]
+  },
+  {
+   "id": "cto-11",
+   "role": "cto-founder",
+   "q": "We have to choose a reactor type for the plant and the lab used a stirred autoclave. What are the options and what do they cost us?",
+   "must": [
+    [
+     "fixed bed",
+     "loop",
+     "trickle",
+     "flow"
+    ],
+    [
+     "catalyst",
+     "mass transfer",
+     "heat"
+    ]
+   ],
+   "expect": [
+    "/routes/catalytic-hydrogenation/"
+   ]
+  },
+  {
+   "id": "cto-12",
+   "role": "cto-founder",
+   "q": "Our process makes a filterable solid. Which crystallisation route should we take to the plant?",
+   "must": [
+    [
+     "crystallis"
+    ],
+    [
+     "batch",
+     "continuous",
+     "msmpr"
+    ]
+   ],
+   "expect": [
+    "/routes/crystallisation-solids/"
+   ]
+  },
+  {
+   "id": "cto-13",
+   "role": "cto-founder",
+   "q": "What do we need in place before a technology transfer package goes to the engineering contractor?",
+   "must": [
+    [
+     "transfer",
+     "package"
+    ],
+    [
+     "basis",
+     "know-how",
+     "document"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/14-the-tech-transfer-package/"
+   ]
+  },
+  {
+   "id": "eng-12",
+   "role": "engineer",
+   "q": "We are specifying a dryer for a heat sensitive product at plant scale. What goes wrong here?",
+   "must": [
+    [
+     "dry"
+    ],
+    [
+     "residence",
+     "attrition",
+     "dust",
+     "degrad"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/10-scale-aware-experiments/"
+   ]
+  },
+  {
+   "id": "eng-13",
+   "role": "engineer",
+   "q": "How do I decide whether to pilot the whole process or only the steps we are unsure about?",
+   "must": [
+    [
+     "pilot"
+    ],
+    [
+     "step",
+     "uncertain",
+     "question"
+    ]
+   ],
+   "expect": [
+    "/read/07-the-pilot-plant/"
+   ]
+  },
+  {
+   "id": "eng-14",
+   "role": "engineer",
+   "q": "We will be running a plant with a hydrogen inventory for the first time. What does the safety case need?",
+   "must": [
+    [
+     "hydrogen"
+    ],
+    [
+     "hazop",
+     "safety",
+     "leak",
+     "detection"
+    ]
+   ],
+   "expect": [
+    "/read/08-process-safety-is-a-product-feature/"
+   ]
+  },
+  {
+   "id": "eng-15",
+   "role": "engineer",
+   "q": "What should I measure in the first three months of operation so that plant two is cheaper?",
+   "must": [
+    [
+     "plant two",
+     "second plant",
+     "next plant"
+    ],
+    [
+     "data",
+     "measure",
+     "record"
+    ]
+   ],
+   "expect": [
+    "/read/11-manufacturing-and-operations/"
+   ]
+  },
+  {
+   "id": "sci-11",
+   "role": "scientist",
+   "q": "Which solvent properties matter most when we hand a process to engineering?",
+   "must": [
+    [
+     "solvent"
+    ],
+    [
+     "boiling",
+     "viscosity",
+     "solubility",
+     "flash"
+    ]
+   ],
+   "expect": [
+    "/scope/scientist/"
+   ]
+  },
+  {
+   "id": "sci-12",
+   "role": "scientist",
+   "q": "We can cut a step out of the route if we accept a lower yield. Is that a good trade at plant scale?",
+   "must": [
+    [
+     "step"
+    ],
+    [
+     "yield",
+     "cost",
+     "capital"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/06-fewer-steps-fewer-solids/"
+   ]
+  },
+  {
+   "id": "sci-13",
+   "role": "scientist",
+   "q": "How do I design a lab test that tells me what the plant will do, not what the flask does?",
+   "must": [
+    [
+     "scale",
+     "plant"
+    ],
+    [
+     "mixing",
+     "heat",
+     "time",
+     "limit"
+    ]
+   ],
+   "expect": [
+    "/read/it-works-in-the-lab/10-scale-aware-experiments/"
+   ]
+  },
+  {
+   "id": "sci-14",
+   "role": "scientist",
+   "q": "Our enzyme loses activity under shear in the lab stirrer. What does that mean for the plant vessel?",
+   "must": [
+    [
+     "shear",
+     "agitation"
+    ],
+    [
+     "scale",
+     "tip speed",
+     "power"
+    ]
+   ],
+   "expect": [
+    "/routes/catalytic-hydrogenation/"
+   ],
+   "calc": [
+    "agitation_scale"
+   ]
+  },
+  {
+   "id": "pol-7",
+   "role": "policy",
+   "q": "What should a public funder ask for at the demonstration gate that it does not usually ask for?",
+   "must": [
+    [
+     "evidence",
+     "criteria",
+     "gate"
+    ],
+    [
+     "independent",
+     "review",
+     "data"
+    ]
+   ],
+   "expect": [
+    "/scope/policy/"
+   ]
+  },
+  {
+   "id": "pol-8",
+   "role": "policy",
+   "q": "How do we avoid funding the same first-of-a-kind plant twice under different programmes?",
+   "must": [
+    [
+     "programme",
+     "program",
+     "scheme",
+     "fund"
+    ],
+    [
+     "audit",
+     "record",
+     "overlap",
+     "coordinat"
+    ]
+   ],
+   "expect": [
+    "/read/14-funding-the-journey-stage-by-stage/"
+   ]
+  },
+  {
+   "id": "scope-2",
+   "role": "investor",
+   "q": "What should I have in hand before I sign off a pilot investment?",
+   "must": [
+    [
+     "gate"
+    ],
+    [
+     "evidence",
+     "data",
+     "deliverable"
+    ]
+   ],
+   "expect": [
+    "/scope/investor/"
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
+  },
+  {
+   "id": "scope-3",
+   "role": "scientist",
+   "q": "I am moving from the bench to a kilo lab in three months. What does the next team need from me?",
+   "must": [
+    [
+     "hand",
+     "transfer",
+     "record"
+    ],
+    [
+     "gate"
+    ]
+   ],
+   "expect": [
+    "/scope/scientist/"
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
+  },
+  {
+   "id": "scope-4",
+   "role": "board",
+   "q": "What is the board supposed to see before the final investment decision?",
+   "must": [
+    [
+     "estimate",
+     "contingency",
+     "evidence"
+    ],
+    [
+     "gate",
+     "decision"
+    ]
+   ],
+   "expect": [
+    "/scope/board/"
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
+  },
+  {
+   "id": "scope-5",
+   "role": "cto-founder",
+   "q": "We are a year from a pilot decision. What should I be working on now?",
+   "must": [
+    [
+     "gate"
+    ],
+    [
+     "pilot",
+     "evidence",
+     "deliverable"
+    ]
+   ],
+   "expect": [
+    "/scope/cto-founder/"
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
+  },
+  {
+   "id": "route-4",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "We need to make a battery cathode powder at tonne scale. What are the routes and what has actually run commercially?",
+   "must": [
+    [
+     "coprecipitat",
+     "calcin"
+    ],
+    [
+     "commercial",
+     "plant"
+    ]
+   ],
+   "expect": [
+    "/routes/battery-cathode-synthesis/"
+   ]
+  },
+  {
+   "id": "route-5",
+   "role": "engineer",
+   "job": "compare-routes",
+   "q": "Which post-combustion capture solvents have run on a real flue gas, and what did they cost in energy?",
+   "must": [
+    [
+     "amine",
+     "mea",
+     "cesar"
+    ],
+    [
+     "mj",
+     "energy",
+     "regenerat"
+    ]
+   ],
+   "expect": [
+    "/routes/carbon-capture-solvents/"
+   ]
+  },
+  {
+   "id": "gen-5",
+   "q": "What is the second valley and where does it start?",
+   "must": [
+    [
+     "second valley"
+    ],
+    [
+     "pilot",
+     "plant",
+     "scale"
+    ]
+   ],
+   "expect": [
+    "/read/scaling-sold-separately/01-the-second-valley/"
+   ]
+  },
+  {
+   "id": "gen-6",
+   "q": "How should I read a techno-economic analysis that someone else built?",
+   "must": [
+    [
+     "assumption"
+    ],
+    [
+     "sensitivity",
+     "swing",
+     "tea",
+     "techno-economic"
+    ]
+   ],
+   "expect": [
+    "/read/04-choosing-what-to-scale/"
+   ]
   }
  ]
 }

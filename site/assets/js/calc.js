@@ -213,10 +213,110 @@ export function klaScaleup(p) {
     source: { label: "van 't Riet (1979) kLa correlation for stirred vessels, Ind. Eng. Chem. Process Des. Dev. 18, 357", url: '/calc/' } };
 }
 
+
+const GAO_SRC = {
+  label: 'GAO Cost Estimating and Assessment Guide (GAO-20-195G) and Schedule Assessment Guide (GAO-16-89G); contingency ranges from NETL QGESS cost estimation methodology (2021)',
+  url: 'https://www.gao.gov/products/gao-20-195g',
+};
+
+// Process contingency as a share of the associated process capital, by how proven the technology is
+// (NETL QGESS, Exhibit 2-3). Ranges are published; nothing here is our own judgement.
+const PROC_CONT = {
+  new_concept: { lo: 40, hi: null, label: 'new concept with limited data' },
+  bench: { lo: 30, hi: 70, label: 'concept with bench-scale data' },
+  pilot: { lo: 20, hi: 35, label: 'small pilot plant data' },
+  modules: { lo: 5, hi: 20, label: 'full-sized modules have been operated' },
+  commercial: { lo: 0, hi: 10, label: 'process is used commercially' },
+};
+// AACE classes as given in the same methodology (Exhibit 2-2). Only Class 4 and 5 are covered there.
+const AACE = { 5: { def: [0, 2], acc: [-25, 50] }, 4: { def: [1, 15], acc: [-15, 30] } };
+
+// 10. Score a cost estimate and its schedule against the published guides.
+// Deterministic: every point comes from an answer the reader gave, and every rule cites a guide.
+export function estimateScore(p) {
+  const yes = (k) => p[k] === true;
+  const findings = [], strengths = [];
+  const char = (name, items) => {
+    const got = items.filter((i) => yes(i.k)).length;
+    items.filter((i) => !yes(i.k)).forEach((i) => findings.push({ characteristic: name, gap: i.gap, why: i.why, fix: i.fix, severity: i.sev || 2 }));
+    items.filter((i) => yes(i.k)).forEach((i) => strengths.push(i.gap));
+    return { score: got, of: items.length };
+  };
+
+  // The GAO's four characteristics of a reliable cost estimate.
+  const comprehensive = char('Comprehensive', [
+    { k: 'wbs_complete', gap: 'A work breakdown structure covering every cost', why: 'Costs left outside the structure are not estimated low, they are not estimated at all.', fix: 'Build the estimate from a WBS that includes owner costs, land, permits and spares.' },
+    { k: 'startup_costs_included', gap: 'Start-up costs, pre-start-up staff and initial inventory included', why: 'RAND found the share of these included in the estimate is one of the predictors of cost growth.', fix: 'Add pre-start-up staffing, first fills, spares and working capital as named lines.' },
+    { k: 'rampup_funded_slow_case', sev: 5, gap: 'Operating losses through a slow ramp funded', why: 'Funding mechanical completion is not funding a business; this is the most common way a built plant fails.', fix: 'Model the ramp taking two to three times as long and fund it, or name the gap.' },
+  ]);
+  const documented = char('Well documented', [
+    { k: 'basis_documented', gap: 'A written basis of estimate: assumptions, sources and methods per line', why: 'An estimate nobody can trace cannot be challenged, corrected or defended.', fix: 'Write the basis of estimate before the review, not after it.' },
+    { k: 'updated_recently', gap: 'Updated as the design changed', why: 'A stale estimate is presented as current at the moment of sanction.', fix: 'Re-cost after every significant design change and date each version.' },
+  ]);
+  const accurate = char('Accurate', [
+    { k: 'benchmarked', sev: 3, gap: 'Compared with the actual costs of similar completed projects', why: 'Without a comparison the estimate is judged only against itself.', fix: 'Find three comparable built plants and compare cost per unit of capacity.' },
+    { k: 'class_consistent', sev: 4, gap: 'The estimate class matches the design maturity', why: 'A screening estimate presented as a budget is the most common serious defect in a first-of-a-kind case.', fix: 'State the class and the accuracy range on the face of the paper.' },
+  ]);
+  const credible = char('Credible', [
+    { k: 'risk_analysis', sev: 4, gap: 'A quantified risk and uncertainty analysis', why: 'The GAO warns against confidence levels with no analysis behind them.', fix: 'Run the uncertainty analysis before quoting any probability of coming in under budget.' },
+    { k: 'independent_review', sev: 4, gap: 'Reviewed by people the project does not employ', why: 'The US Department of Energy requires that the owner is never the sole estimator.', fix: 'Commission an independent estimate review reporting to the board, not to the project.' },
+  ]);
+
+  // Four of the GAO's ten schedule practices, the ones an owner can answer without the schedule file.
+  const schedule = char('Schedule', [
+    { k: 'schedule_logic_linked', gap: 'Activities sequenced with logic links, not dates', why: 'A bar chart of intentions cannot show what slips when one activity slips.', fix: 'Rebuild the schedule with predecessors and successors on every activity.' },
+    { k: 'schedule_resource_loaded', gap: 'Resources assigned to activities', why: 'An unresourced schedule hides the moment two activities need the same crane or the same crew.', fix: 'Load labour and key equipment onto the activities.' },
+    { k: 'critical_path_identified', gap: 'A valid critical path', why: 'Without it nobody knows which delay costs money and which does not.', fix: 'Confirm the critical path runs from start to finish with no dangling logic.' },
+    { k: 'schedule_risk_analysis', sev: 3, gap: 'A schedule risk analysis', why: 'Interest during construction and the start of revenue both move with the dates.', fix: 'Run the risk analysis and present the date range, not the date.' },
+  ]);
+
+  const out = { title: 'Estimate and schedule score', inputs: { ...p }, results: {}, notes: [], source: GAO_SRC };
+  const total = [comprehensive, documented, accurate, credible, schedule].reduce((a, b) => ({ score: a.score + b.score, of: a.of + b.of }), { score: 0, of: 0 });
+  out.results.characteristics = { comprehensive, well_documented: documented, accurate, credible, schedule_practices: schedule };
+  out.results.score = `${total.score} of ${total.of}`;
+  out.results.score_pct = r((total.score / total.of) * 100, 0);
+  out.results.gaps = findings;
+  out.results.in_place = strengths;
+
+  // Contingency against the published ranges for this technology status.
+  const st = PROC_CONT[p.technology_status];
+  if (st && p.process_contingency_pct != null) {
+    const pc = num(p.process_contingency_pct, 'process_contingency_pct', 0, 200);
+    const low = pc < st.lo;
+    out.results.process_contingency = { carried_pct: pc, published_range_pct: st.hi === null ? `${st.lo} or more` : `${st.lo} to ${st.hi}`,
+      technology_status: st.label, below_published_range: low };
+    if (low) findings.push({ severity: 5, characteristic: 'Credible', gap: `Process contingency of ${pc}% against a published range of ${st.hi === null ? st.lo + ' per cent or more' : st.lo + ' to ' + st.hi + ' per cent'} for ${st.label}`,
+      why: 'An estimate without the published contingency is not conservative, it is incomplete.', fix: 'Carry the published range, or write down why this project is different.' });
+  }
+  if (p.project_contingency_pct != null) {
+    const jc = num(p.project_contingency_pct, 'project_contingency_pct', 0, 200);
+    out.results.project_contingency = { carried_pct: jc, published_range_pct: '15 to 30', below_published_range: jc < 15 };
+    if (jc < 15) findings.push({ severity: 4, characteristic: 'Credible', gap: `Project contingency of ${jc}% against a published 15 to 30 per cent for a budget-type estimate`,
+      why: 'Project contingency covers what the design does not yet show, which on a first plant is a great deal.', fix: 'Carry 15 to 30 per cent on top of the process contingency.' });
+  }
+
+  // Class against the definition level actually reached.
+  const cls = p.estimate_class != null ? String(p.estimate_class) : '';
+  if (AACE[cls] && p.design_definition_pct != null) {
+    const def = num(p.design_definition_pct, 'design_definition_pct', 0, 100), a = AACE[cls];
+    out.results.estimate_class = { claimed: `Class ${cls}`, published_definition_pct: `${a.def[0]} to ${a.def[1]}`, published_accuracy_pct: `${a.acc[0]} to +${a.acc[1]}`,
+      definition_reported_pct: def, definition_outside_published_range: def < a.def[0] || def > a.def[1] };
+    out.notes.push(`A Class ${cls} estimate is published with an expected accuracy of ${a.acc[0]} to +${a.acc[1]} per cent. Present the range, not the point.`);
+  } else if (cls) {
+    out.notes.push('The published methodology used here covers Class 4 and Class 5 estimates. For a Class 3 or better estimate, use the AACE guideline for that class directly.');
+  }
+
+  findings.sort((a, b) => (b.severity || 2) - (a.severity || 2));
+  out.notes.push('Scored against the four characteristics of a reliable cost estimate in the GAO cost guide and four of the ten practices in its schedule guide. The score is a count of the answers given, not a judgement of the numbers in the estimate.');
+  out.notes.push('Contingency ranges are from the published NETL methodology and are for the associated process capital, not for the whole estimate.');
+  return out;
+}
+
 export const CALCS = {
   pioneer_cost_growth: pioneerCostGrowth, pioneer_performance: pioneerPerformance, learning_curve: learningCurve,
   unit_economics: unitEconomics, scale_ratios: scaleRatios, reaction_heat: reactionHeat,
   agitation_scaleup: agitationScaleup, heat_removal: heatRemoval, kla_scaleup: klaScaleup,
+  estimate_score: estimateScore,
 };
 
 // Tool definitions for the Claude API (strict JSON schemas).
@@ -259,6 +359,28 @@ export const TOOLS = [
       u_w_m2k: opt(N('Overall heat transfer coefficient, W/m2K, default 300')), delta_t_k: opt(N('Temperature difference reactor to coolant, K, default 30')),
       height_to_diameter: opt(N('Liquid height to vessel diameter, default 1.2')), total_heat_kj_per_kg: opt(N('Total reaction heat, kJ per kg of reaction mass, for the dosing time')) },
       ['volume_m3', 'heat_release_w_per_kg', 'density_kg_m3', 'u_w_m2k', 'delta_t_k', 'height_to_diameter', 'total_heat_kj_per_kg']) },
+  { name: 'estimate_score', description: "Score a cost estimate and its schedule against the GAO's four characteristics of a reliable estimate and four of its ten schedule practices, and check the contingency carried against the published NETL ranges for the technology's maturity. Use when the reader asks whether their estimate is good enough, is approaching a final investment decision, or quotes a contingency. Ask for the answers you do not have rather than assuming them, and say which you assumed.",
+    input_schema: o({ wbs_complete: B('Does a work breakdown structure cover every cost, including owner costs, land, permits and spares?'),
+      startup_costs_included: B('Are pre-start-up staff, first fills, spares and initial inventory in the estimate?'),
+      rampup_funded_slow_case: B('Are operating losses through a slow ramp funded, not just construction?'),
+      basis_documented: B('Is there a written basis of estimate with assumptions and sources per line?'),
+      updated_recently: B('Has the estimate been updated since the last significant design change?'),
+      benchmarked: B('Has it been compared with actual costs of similar completed projects?'),
+      class_consistent: B('Does the estimate class match the design maturity actually reached?'),
+      risk_analysis: B('Is there a quantified cost risk and uncertainty analysis?'),
+      independent_review: B('Has it been reviewed by people the project does not employ?'),
+      schedule_logic_linked: B('Is the schedule logic-linked rather than a list of dates?'),
+      schedule_resource_loaded: B('Are resources assigned to schedule activities?'),
+      critical_path_identified: B('Is there a valid critical path?'),
+      schedule_risk_analysis: B('Has a schedule risk analysis been run?'),
+      technology_status: { type: ['string', 'null'], enum: ['new_concept', 'bench', 'pilot', 'modules', 'commercial', null], description: 'How proven the process is, for the published process contingency range' },
+      process_contingency_pct: opt(N('Process contingency carried, % of the associated process capital')),
+      project_contingency_pct: opt(N('Project contingency carried, %')),
+      estimate_class: opt(N('AACE estimate class claimed, 1 to 5')),
+      design_definition_pct: opt(N('Level of project definition reached, % complete')) },
+      ['wbs_complete', 'startup_costs_included', 'rampup_funded_slow_case', 'basis_documented', 'updated_recently', 'benchmarked', 'class_consistent',
+       'risk_analysis', 'independent_review', 'schedule_logic_linked', 'schedule_resource_loaded', 'critical_path_identified', 'schedule_risk_analysis',
+       'technology_status', 'process_contingency_pct', 'project_contingency_pct', 'estimate_class', 'design_definition_pct']) },
   { name: 'kla_scaleup', description: "Gas-liquid mass transfer at two scales (van 't Riet kLa correlation): kLa small and large and the maximum transfer rate. Use for aerobic fermentation, hydrogenation, oxidation and other gas-liquid steps.",
     input_schema: o({ small_power_per_volume_w_m3: N('Power per volume in the small vessel, W/m3'), large_power_per_volume_w_m3: N('Power per volume in the large vessel, W/m3'),
       small_gas_velocity_m_s: N('Superficial gas velocity small, m/s'), large_gas_velocity_m_s: N('Superficial gas velocity large, m/s'),

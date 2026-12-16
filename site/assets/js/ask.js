@@ -319,6 +319,12 @@
       T.map(function (r) { return '<tr><td><b>' + esc(r.variable) + '</b></td><td>' + inline(r.lab, j.sources) + '</td><td>' + inline(r.at_scale, j.sources) + '</td><td>' + inline(r.test, j.sources) + '</td></tr>'; }).join('') +
       '</tbody></table></div></div>';
   }
+  function routeTable(j) {
+    var T = j.route_table || []; if (!T.length) return '';
+    return '<div class="ablk ascale"><p class="kk">Routes compared</p><div class="ascw"><table class="asct"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Strength</th><th>Watch-out</th><th>First test</th></tr></thead><tbody>' +
+      T.map(function (r) { return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.maturity) + '</td><td>' + inline(r.screen, j.sources) + '</td><td>' + inline(r.strength, j.sources) + '</td><td>' + inline(r.watch_out, j.sources) + '</td><td>' + inline(r.first_test, j.sources) + '</td></tr>'; }).join('') +
+      '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Open the route library</a>.</p></div>';
+  }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
@@ -346,19 +352,66 @@
     if (calcs) bits.push(calcs + ' calculation' + (calcs === 1 ? '' : 's'));
     return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + ' sources</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
   }
+  // The model chooses which cards to show and in what order; anything it leaves out, or cannot fill, is dropped.
+  function cards(j, d) {
+    var make = {
+      verdict: function () { return verdictCard(j); },
+      routes: function () { return routeTable(j); },
+      scale: function () { return scaleTable(j); },
+      numbers: function () { return numbers(j); },
+      charts: function () { return charts(j); },
+      premortem: function () { return premortemCard(j, d); },
+      constellation: function () { return constellation(j, d); },
+      questions: function () { return listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol'); },
+      flags: function () { return listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul'); }
+    };
+    var order = (j.layout || []).filter(function (k) { return make[k]; });
+    if (!order.length) order = TECH[j.seat] ? ['verdict', 'routes', 'scale', 'charts', 'numbers', 'premortem', 'constellation', 'questions', 'flags']
+      : ['verdict', 'routes', 'charts', 'numbers', 'constellation', 'premortem', 'questions', 'flags'];
+    var html = '', pair = [];
+    order.forEach(function (k) {
+      var h = make[k]();
+      if (!h) return;
+      if (k === 'questions' || k === 'flags') { pair.push(h); return; }
+      html += h;
+    });
+    return html + (pair.length > 1 ? '<div class="apair">' + pair.join('') + '</div>' : pair.join(''));
+  }
+
+  // Charts are drawn from values the model took from a calculator, gate_readiness or the coded cases.
+  function charts(j) {
+    var C = (j.charts || []).filter(function (c) { return c && c.title && (c.series || []).length > 1; });
+    if (!C.length) return '';
+    return C.map(function (c) {
+      var vals = c.series.map(function (r) { return Math.max(r.value || 0, r.high || 0); });
+      var max = Math.max.apply(null, vals) || 1;
+      var rows = c.series.map(function (r) {
+        var w = Math.max((r.value / max) * 100, 0.5);
+        var band = c.kind === 'range' && r.low !== null && r.high !== null && r.high > r.low
+          ? '<span class="acb" style="left:' + ((r.low / max) * 100) + '%;width:' + (((r.high - r.low) / max) * 100) + '%"></span>' : '';
+        return '<div class="acr' + (r.mine ? ' mine' : '') + '"><span class="acl">' + esc(r.label) + '</span>' +
+          '<span class="act">' + band + '<span class="acf" style="width:' + w + '%"></span></span>' +
+          '<span class="acv">' + esc(String(r.value)) + (c.unit ? '<span class="acu">' + esc(c.unit) + '</span>' : '') + '</span></div>';
+      }).join('');
+      return '<div class="ablk achart"><p class="kk">' + esc(c.title) + '</p><div class="acw">' + rows + '</div>' +
+        (c.note ? '<p class="small mute">' + esc(c.note) + '</p>' : '') + '</div>';
+    }).join('');
+  }
+
   function show(j, d) {
     state.last = j; state.share = null;
     var sh = !!j.shared;
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
       return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '';
-    var fu = j.follow_ups.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + j.follow_ups.map(function (f) { return '<button type="button" class="afq">' + esc(f) + '</button>'; }).join('') + '</div>' : '';
+    var FU = (j.follow_ups || []).map(function (f) { return typeof f === 'string' ? { question: f, why: '' } : f; }).filter(function (f) { return f && f.question; });
+    var fu = FU.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + FU.map(function (f) {
+      return '<button type="button" class="afq" data-q="' + esc(f.question) + '">' + esc(f.question) + (f.why ? '<span class="afw">' + esc(f.why) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
     var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
-      verdictCard(j) + (TECH[j.seat] ? scaleTable(j) + numbers(j) + premortemCard(j, d) + constellation(j, d) : numbers(j) + constellation(j, d) + premortemCard(j, d)) +
-      '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
+      cards(j, d) +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
@@ -368,7 +421,7 @@
     if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
-    $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
+    $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.getAttribute('data-q') || b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
     res.hidden = false; if (!sh) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
