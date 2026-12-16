@@ -1,0 +1,101 @@
+{
+ "slug": "dias-rochester-superconductor",
+ "title": "Rochester: four retractions and sixteen findings of misconduct in near-ambient superconductivity",
+ "org": "University of Rochester",
+ "tech": "Carbonaceous sulfur hydride and nitrogen-doped lutetium hydride claimed as near-ambient superconductors",
+ "sector": "materials",
+ "country": "United States",
+ "years": "2020-2024",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "leadership"
+ ],
+ "roles": [
+  "scientist",
+  "investor",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "team",
+  "money"
+ ],
+ "summary": "A Rochester group published a run of near-ambient superconductivity claims, in Nature in 2020 and again in March 2023. Outside physicists questioned how the raw data had been processed. The 2020 paper was retracted in September 2022; the 2023 one on nitrogen-doped lutetium hydride was retracted on 7 November 2023 after eight of its eleven co-authors asked for it, saying the paper did not accurately reflect the provenance of the materials. Nature reported that the university had run three earlier inquiries that found nothing and did not interview the sceptical graduate students. A fourth committee, which did interview them, reported on 8 February 2024: it examined 16 allegations across four retracted papers and one funding proposal, and upheld all 16, concluding that for the 2020 paper the resistance and magnetic susceptibility data had been fabricated or falsified intentionally.",
+ "timeline": [
+  [
+   "October 2020",
+   "Carbonaceous sulfur hydride superconductivity published in Nature."
+  ],
+  [
+   "September 2022",
+   "The 2020 paper is retracted."
+  ],
+  [
+   "March 2023",
+   "A second claim, nitrogen-doped lutetium hydride, is published in Nature."
+  ],
+  [
+   "7 November 2023",
+   "The 2023 paper is retracted at the request of eight of its eleven co-authors."
+  ],
+  [
+   "8 February 2024",
+   "A university investigation committee upholds all 16 allegations of research misconduct."
+  ]
+ ],
+ "lessons": [
+  "Three internal inquiries found nothing because they did not interview the people at the instruments; the fourth did, and found everything.",
+  "Ask how the raw data were processed, not only what the processed figure shows: the committee found the background subtraction itself had been falsified.",
+  "Co-authors asking for a retraction because they cannot vouch for where the samples came from is the loudest signal a diligence process will ever get."
+ ],
+ "questions": [
+  "Can we see the unprocessed instrument output, not the figure?",
+  "Who prepared this sample, and can they account for its provenance?",
+  "Has anyone interviewed the junior researchers who did the measurements?"
+ ],
+ "lesson": "Three internal inquiries found nothing because they did not interview the people at the instruments.",
+ "chapters": [
+  1,
+  6,
+  16
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "superconductor",
+  "lutetium hydride",
+  "research misconduct",
+  "retraction",
+  "replication",
+  "high pressure physics",
+  "peer review",
+  "provenance"
+ ],
+ "sources": [
+  {
+   "title": "A controversial room-temperature superconductor result has now been retracted",
+   "publisher": "Science News",
+   "date": "2023-11-07",
+   "url": "https://www.sciencenews.org/article/room-temperature-superconductor-retracted-ranga-dias"
+  },
+  {
+   "title": "Investigation committee report (University of Rochester), filed as Exhibit B, Monroe County Supreme Court Index No. E2024003035",
+   "publisher": "University of Rochester, via Nature",
+   "date": "2024-02-08",
+   "url": "https://media.nature.com/original/magazine-assets/d41586-024-00976-y/26947600"
+  },
+  {
+   "title": "'Nature' investigation examines how research fraud case unfolded",
+   "publisher": "Inside Higher Ed",
+   "date": "2024-03-11",
+   "url": "https://www.insidehighered.com/node/143526"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "Four papers retracted and sixteen findings of misconduct upheld before any scale-up decision could be made."
+}

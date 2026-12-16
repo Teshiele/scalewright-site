@@ -61,10 +61,12 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
+
+
 <!-- cases:start -->
 ## Deep tech case library
 
-130 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
+134 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
 
 - [Case library](https://firsttonne.com/cases/): all cases, with filters
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
@@ -81,6 +83,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Galaxy Note 7: two battery defects at mass-production speed](https://firsttonne.com/cases/samsung-note-7/): The fix rushed in under pressure can carry a new defect. (Batteries and energy storage; 2016–2017; Gate E; Shut down)
 - [Natron Energy: sodium-ion batteries that ran out of time](https://firsttonne.com/cases/natron-sodium-ion/): Announcing the gigafactory before the first line is sold out raises expectations you cannot meet. (Batteries and energy storage; 2012–2025; Gate D; Shut down)
 - [Northvolt: the gigafactory that could not ramp](https://firsttonne.com/cases/northvolt/): A big capital stack can't substitute for a manufacturing ramp-up. (Batteries and energy storage; 2016–2025; Gate D; Shut down)
+- [Abound Solar: a quality problem that disbursement milestones did not catch](https://firsttonne.com/cases/abound-solar/): A disbursement milestone measures construction, not whether the product works. (Solar and wind; 2010-2012; Gate C; Shut down)
 - [Crescent Dunes: a molten salt solar plant that could not stay online](https://firsttonne.com/cases/crescent-dunes/): A first-of-a-kind plant needs time to learn; a fast-falling competitor gives it none. (Solar and wind; 2011–2020; Gate D; Shut down)
 - [Enphase: making microinverters reliable enough to sell by the million](https://firsttonne.com/cases/enphase-microinverters/): In products that sit on roofs for decades, reliability is the product. (Solar and wind; 2006–2019; Gate E; Scaled)
 - [First Solar: a thin-film process taken to gigawatt scale](https://firsttonne.com/cases/first-solar/): Copy a proven line exactly before improving it. (Solar and wind; 1999–2009; Gate E; Scaled)
@@ -115,6 +118,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Sleipner: CO2 stored under the North Sea since 1996](https://firsttonne.com/cases/sleipner-ccs/): A stable price on the alternative turns an option into a business case. (Carbon capture and removal; 1991–present; Gate E; Scaled)
 - [The UK’s two cancelled CCS competitions](https://firsttonne.com/cases/uk-ccs-competitions/): Agree the budget with whoever holds the money before launching a programme. (Carbon capture and removal; 2007–2015; Gate C; Shut down)
 - [Abengoa Hugoton: a cellulosic plant sold for a fraction of its cost](https://firsttonne.com/cases/abengoa-hugoton/): A first plant needs a sponsor that can survive a slow ramp-up. (Low-carbon fuels and biofuels; 2011–2016; Gate D; Shut down)
+- [Cold fusion: a reviewable claim that never became reproducible](https://firsttonne.com/cases/cold-fusion-1989/): When a claimed mechanism is real, the by-products scale with the effect. (Low-carbon fuels and biofuels; 1989-2004; Gate A; Shut down)
 - [Enerkem Alberta Biofuels: waste to ethanol that never reached its rate](https://firsttonne.com/cases/enerkem-edmonton/): Mixed waste is a hard, variable feedstock; design for its worst days. (Low-carbon fuels and biofuels; 2010–2024; Gate D; Shut down)
 - [Fulcrum Sierra: a billion dollars raised, a waste-to-fuel plant that did not run](https://firsttonne.com/cases/fulcrum-sierra/): Municipal waste is the most variable feedstock there is; feeding it is a scale-up of its own. (Low-carbon fuels and biofuels; 2007–2024; Gate D; Shut down)
 - [Gevo Luverne: converting an ethanol plant to isobutanol](https://firsttonne.com/cases/gevo-luverne/): A retrofit is still a first plant for a new organism. (Low-carbon fuels and biofuels; 2011–2017; Gate D; Pivoted)
@@ -152,6 +156,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Upside Foods: a big cultivated meat plant put on hold](https://firsttonne.com/cases/upside-foods-rubicon/): Prove cost and yield at the small plant before building the big one. (Food and agriculture tech; 2021–2024; Gate C; Too early to call)
 - [Ÿnsect: the world’s most expensive insect farm](https://firsttonne.com/cases/ynsect/): Do not build the giant plant before the customer and the price are proven. (Food and agriculture tech; 2011–2025; Gate D; Shut down)
 - [ASML EUV: decades of development, co-funded by the customers](https://firsttonne.com/cases/asml-euv/): Customers who need the technology badly enough can co-fund it. (Semiconductors and photonics; 1990s–2019; Gate D; Scaled)
+- [Bell Labs: sixteen findings of misconduct in molecular electronics](https://firsttonne.com/cases/schon-bell-labs/): A result nobody outside the group has reproduced is a hypothesis, however senior the laboratory. (Semiconductors and photonics; 1998-2002; Gate A; Shut down)
 - [GlobalFoundries: walking away from the leading edge](https://firsttonne.com/cases/globalfoundries-7nm/): Stopping a programme that cannot pay is a decision, not a failure. (Semiconductors and photonics; 2015–2018; Gate C; Pivoted)
 - [Intel 10nm: too many changes in one process step](https://firsttonne.com/cases/intel-10nm/): Change one major thing per step when you can. (Semiconductors and photonics; 2014–2019; Gate D; Scaled after setbacks)
 - [Nichia’s blue LED: a small company that rebuilt its own reactor](https://firsttonne.com/cases/nichia-blue-led/): Owning and modifying your own production equipment can be the breakthrough. (Semiconductors and photonics; 1989–1993; Gate D; Scaled)
@@ -164,6 +169,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Kevlar: a wonder fibre that lost its first market and found others](https://firsttonne.com/cases/kevlar-dupont/): A great material still has to find the market that values it. (Advanced materials; 1965–1980s; Gate E; Scaled)
 - [LK-99: a room-temperature superconductor that was not](https://firsttonne.com/cases/lk-99-superconductor/): Extraordinary claims need independent replication before money moves. (Advanced materials; 2023; Gate A; Shut down)
 - [Nylon: from one ounce to a 12-million-pound plant](https://firsttonne.com/cases/dupont-nylon/): Choose the version of the product whose raw materials you can get at scale. (Advanced materials; 1934–1940; Gate C; Scaled)
+- [Rochester: four retractions and sixteen findings of misconduct in near-ambient superconductivity](https://firsttonne.com/cases/dias-rochester-superconductor/): Three internal inquiries found nothing because they did not interview the people at the instruments. (Advanced materials; 2020-2024; Gate A; Shut down)
 - [Zoltek: cheap carbon fibre and a long wait for the market](https://firsttonne.com/cases/zoltek-carbon-fibre/): The lowest-cost producer can open markets premium players ignore. (Advanced materials; 1990s–2014; Gate E; Acquired or absorbed)
 - [Abbott FreeStyle Libre: a sensor redesigned to be made by the million](https://firsttonne.com/cases/abbott-freestyle-libre/): Design the product for the factory, not only for the user. (Medical devices and diagnostics; 2010s–2019; Gate E; Scaled)
 - [Intuitive Surgical: a research robot turned into a surgical system](https://firsttonne.com/cases/intuitive-da-vinci/): In medtech, training the users is part of the product. (Medical devices and diagnostics; 1995–2003; Gate D; Scaled)

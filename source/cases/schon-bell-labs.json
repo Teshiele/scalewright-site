@@ -1,0 +1,88 @@
+{
+ "slug": "schon-bell-labs",
+ "title": "Bell Labs: sixteen findings of misconduct in molecular electronics",
+ "org": "Bell Laboratories (Lucent Technologies)",
+ "tech": "Organic single-crystal transistors and claimed organic superconductivity",
+ "sector": "semis",
+ "country": "United States",
+ "years": "1998-2002",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "leadership"
+ ],
+ "roles": [
+  "scientist",
+  "cto-founder",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "Between 1998 and 2001 a Bell Labs physicist published a run of results that appeared to open molecular electronics: organic field-effect transistors, then organic superconductivity. Outside physicists noticed that noise traces in different papers were identical and that some data were too clean to be real. Bell Labs appointed an independent committee under Malcolm Beasley of Stanford in May 2002. It reviewed 24 allegations across 25 published papers and found, on a preponderance of evidence, that data had been falsified or fabricated in 16 of them. It found no misconduct by any co-author. Lucent dismissed him the evening before the findings were published in late September 2002, the papers were retracted and the whole field lost years.",
+ "timeline": [
+  [
+   "1998-2001",
+   "A run of high-profile papers on organic transistors and organic superconductivity."
+  ],
+  [
+   "May 2002",
+   "Bell Labs appoints an independent committee chaired by Malcolm Beasley of Stanford."
+  ],
+  [
+   "September 2002",
+   "The committee finds misconduct in 16 of 24 allegations across 25 papers; the researcher is dismissed and the papers are retracted."
+  ]
+ ],
+ "lessons": [
+  "A result nobody outside the group has reproduced is a hypothesis, however senior the laboratory.",
+  "Co-authors who never saw the raw data could not catch it, and the committee said so: ask who has looked at the instrument output.",
+  "Identical noise in two different measurements is the kind of check an outsider can run in an afternoon."
+ ],
+ "questions": [
+  "Who outside this group has reproduced the key measurement on their own equipment?",
+  "Has anyone compared the raw instrument files across our published figures?",
+  "Which co-author has actually seen the data behind the claim they are signing?"
+ ],
+ "lesson": "A result nobody outside the group has reproduced is a hypothesis, however senior the laboratory.",
+ "chapters": [
+  1,
+  6,
+  9,
+  16
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "molecular electronics",
+  "organic semiconductor",
+  "superconductivity",
+  "research misconduct",
+  "replication",
+  "Bell Labs",
+  "retraction",
+  "peer review"
+ ],
+ "sources": [
+  {
+   "title": "September 2002: Schön scandal report",
+   "publisher": "American Physical Society (APS News)",
+   "date": "2022-08-01",
+   "url": "https://www.aps.org/apsnews/2022/08/september-2002-schon-scandal-report"
+  },
+  {
+   "title": "Misconduct finding at Bell Labs shakes physics community",
+   "publisher": "Nature (vol. 419, pp. 419-420)",
+   "date": "2002-09-26",
+   "url": "https://www.nature.com/articles/419419a"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The lab claim never reached a pilot decision: an independent committee found the underlying data had been falsified."
+}

@@ -1,0 +1,92 @@
+{
+ "slug": "cold-fusion-1989",
+ "title": "Cold fusion: a reviewable claim that never became reproducible",
+ "org": "US Department of Energy, Energy Research Advisory Board",
+ "tech": "Claimed room-temperature nuclear fusion in palladium electrodes during electrolysis of heavy water",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "1989-2004",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "timing",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A 1989 announcement that nuclear fusion had been achieved in a benchtop electrochemical cell set off a worldwide replication effort and a scramble for funding. The US Department of Energy asked its Energy Research Advisory Board to review the evidence. Its report, published in November 1989, found the calorimetry did not present convincing evidence of a useful energy source, that the yield of fusion products was never commensurate with the heat claimed, and that results were inconsistent and irreproducible between laboratories. It recommended against special funding, special programmes or research centres, while leaving the door open to modest, well-designed experiments inside the normal funding system. A second Department review in 2004 reached a similar verdict: the panel split roughly evenly on whether excess heat was real, agreed the evidence for fusion was not convincing, and criticised the documentation.",
+ "timeline": [
+  [
+   "March 1989",
+   "The claim is announced; laboratories worldwide try to replicate it."
+  ],
+  [
+   "November 1989",
+   "The Energy Research Advisory Board reports: evidence not persuasive, results irreproducible, no special programme recommended."
+  ],
+  [
+   "August 2003",
+   "The Department of Energy commissions an 18-member panel for a second review."
+  ],
+  [
+   "1 December 2004",
+   "The second review finds the claims intriguing but not convincing, and much of the work poorly documented."
+  ]
+ ],
+ "lessons": [
+  "When a claimed mechanism is real, the by-products scale with the effect: the panel's decisive finding was that the fusion products never matched the heat.",
+  "A result that appears in some laboratories and not others is a measurement problem until proved otherwise.",
+  "A review can decline to fund a programme without declaring the science closed, and both reviews did exactly that."
+ ],
+ "questions": [
+  "Does the signal we are measuring scale with the mechanism we are claiming?",
+  "How many independent laboratories have seen it, and how many looked and did not?",
+  "Is our calorimetry closed and calibrated, or are we inferring heat from a difference?"
+ ],
+ "lesson": "When a claimed mechanism is real, the by-products scale with the effect.",
+ "chapters": [
+  1,
+  6,
+  14,
+  16
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "cold fusion",
+  "calorimetry",
+  "replication",
+  "palladium",
+  "heavy water",
+  "public funding",
+  "peer review",
+  "hype"
+ ],
+ "sources": [
+  {
+   "title": "Cold Fusion Research (DOE/S-0073), a report of the Energy Research Advisory Board to the United States Department of Energy",
+   "publisher": "US Department of Energy, Energy Research Advisory Board",
+   "date": "1989-11-01",
+   "url": "https://ftpmirror.your.org/pub/wikimedia/images/wikipedia/commons/c/c6/Cold_Fusion_Research_-_ERAB_-_1989.pdf"
+  },
+  {
+   "title": "US review rekindles cold fusion debate",
+   "publisher": "Nature",
+   "date": "2004-12-01",
+   "url": "https://www.nature.com/articles/news041129-11"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "Two public reviews, fifteen years apart, found the lab evidence not persuasive enough to fund a programme."
+}

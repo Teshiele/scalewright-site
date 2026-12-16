@@ -1,0 +1,118 @@
+{
+ "slug": "abound-solar",
+ "title": "Abound Solar: a quality problem that disbursement milestones did not catch",
+ "org": "Abound Solar Manufacturing, LLC",
+ "tech": "Cadmium telluride thin-film photovoltaic modules",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2010-2012",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "quality",
+  "unit-economics",
+  "ramp-up",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "In December 2010 the US Department of Energy issued a loan guarantee of up to $400 million for thin-film photovoltaic plants in Colorado and Indiana. The Department's own solar expert recommended in spring 2011 that disbursements stop, citing the number, severity and frequency of product and quality problems; the independent engineer disagreed and disbursements restarted in April 2011 without the disagreement being reconciled. The audit record is specific: modules underperformed expectations by 6 per cent in October 2010 and by as much as 15 per cent by January 2011, ratings had to be lowered, rebates of $2 to $3 million were paid, the second-largest customer returned $2.2 million of product in December 2010, and panel materials sparked, causing a ten-day shutdown. The 80-watt module target slipped from the end of 2010 to the end of 2012, by which time a competitor had been selling 76-watt modules since 2009. The company filed for bankruptcy in July 2012 with about $70 million drawn.",
+ "timeline": [
+  [
+   "December 2010",
+   "A loan guarantee of up to $400 million is issued for plants in Colorado and Indiana."
+  ],
+  [
+   "January 2011",
+   "Modules underperform expectations by as much as 15 per cent."
+  ],
+  [
+   "Spring 2011",
+   "The Department's solar expert recommends against further disbursements; the independent engineer disagrees."
+  ],
+  [
+   "April 2011",
+   "Disbursements restart without the disagreement reconciled."
+  ],
+  [
+   "September 2011",
+   "Financial and construction milestones are missed; funding is suspended and the loan placed on credit watch."
+  ],
+  [
+   "July 2012",
+   "Bankruptcy, with about $70 million disbursed."
+  ],
+  [
+   "April 2014",
+   "The Inspector General reports on the guarantee."
+  ]
+ ],
+ "metrics": {
+  "capital_raised_usd_m": 70,
+  "approx": [
+   "capital_raised_usd_m"
+  ],
+  "nameplate": "never",
+  "public_money": "yes",
+  "note": "The guarantee was for up to $400 million; about $70 million was disbursed before the bankruptcy. The estimated recovery rate was cut from 38 per cent to 8.3 per cent, raising the credit subsidy cost by about $25 million."
+ },
+ "lessons": [
+  "A disbursement milestone measures construction, not whether the product works: the audit found production at about half the level the next disbursement required.",
+  "When the in-house expert and the independent engineer disagree, reconciling them is the decision; restarting payments is not.",
+  "Returned product and price rebates are the earliest honest signal of a quality problem, earlier than any yield report."
+ ],
+ "questions": [
+  "What do our customers' returns and rebates say about product quality this quarter?",
+  "When our own expert and the independent engineer disagree, who reconciles it before money moves?",
+  "Is our product specification improving faster than the competitor we will be selling against?"
+ ],
+ "lesson": "A disbursement milestone measures construction, not whether the product works.",
+ "chapters": [
+  11,
+  14,
+  16,
+  19
+ ],
+ "tools": [
+  "diligence",
+  "decision-paper"
+ ],
+ "keywords": [
+  "thin film",
+  "cadmium telluride",
+  "photovoltaic",
+  "loan guarantee",
+  "quality control",
+  "module efficiency",
+  "bankruptcy",
+  "public funding"
+ ],
+ "sources": [
+  {
+   "title": "Oversight leaders' statements on DOE announcement of Abound Solar bankruptcy",
+   "publisher": "US House Committee on Oversight and Government Reform",
+   "date": "2012-06-28",
+   "url": "https://oversight.house.gov/release/oversight-leaders-statements-on-doe-announcement-of-abound-solar-bankruptcy-and-loss-of-70-million-in-taxpayer-loan-funds"
+  },
+  {
+   "title": "The Department of Energy's Loan Guarantee to Abound Solar Manufacturing, LLC (DOE/IG-0907)",
+   "publisher": "US Department of Energy, Office of Inspector General",
+   "date": "2014-04-14",
+   "url": "https://www.energy.gov/sites/default/files/2014/04/f15/DOE-IG-0907.pdf"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The investment decision held even as product quality evidence went the other way."
+}
