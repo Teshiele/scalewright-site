@@ -23,6 +23,7 @@ def load():
         S = d['source_list']
         for g in d['gates']:
             for x in g['deliverables']:
+                x.setdefault('sources',[])
                 for s in x['sources']: assert s in S, f'{p}: {x["name"]} cites unknown source {s}'
                 for k in ('maps_to', 'if_missing', 'pays_back'):
                     assert x.get(k), f'{p}: {x["name"]} has no {k}'
