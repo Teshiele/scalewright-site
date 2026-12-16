@@ -665,6 +665,28 @@
    "calc": [
     "pioneer_performance"
    ]
+  },
+  {
+   "id": "scope-1",
+   "role": "engineer",
+   "q": "We start commissioning our first plant in about six weeks. Operating procedures are written and the operators have been through classroom training. What else should I have in place, and what should I worry about most?",
+   "expect": [
+    "/scope/engineer/#gate-d"
+   ],
+   "must": [
+    [
+     "pre-startup",
+     "psm",
+     "process safety"
+    ],
+    [
+     "downtime",
+     "ramp"
+    ]
+   ],
+   "calc": [
+    "gate_readiness"
+   ]
   }
  ]
 }

@@ -18,7 +18,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '8'
+V = '10'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -124,7 +124,7 @@ for e in data.get('evidence', []):
     chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
                        text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
 ROUTES = routes_build.add_chunks(chunks)
-SCOPE = scope_build.add_chunks(chunks)
+SCOPE = scope_build.add_chunks(chunks, OUT)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -292,7 +292,8 @@ if os.path.exists(sm_path):
 # ---------------- the /routes/ pages: the process route library ----------------
 RHEAD = CHEAD
 nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
-nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api)
+shutil.copy(os.path.join(HERE, 'scope.js'), OUT + '/assets/js/scope.js')
+nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
 print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables')
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)

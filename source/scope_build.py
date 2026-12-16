@@ -1,9 +1,20 @@
 # Scope of work by seat and gate: loads source/scope/<seat>.json, adds knowledge-base chunks and builds the
 # /scope/ pages. Called from ask.py. Refuses to run if a deliverable cites a source the seat file does not list.
-import os, json, glob, html
+import os, json, glob, html, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 def esc(x): return html.escape(str(x), quote=True)
+
+def base_rates(OUT):
+    """How cases decided at each gate failed, from the coded library: {gate: {fail: count}} plus totals."""
+    data = json.load(open(OUT + '/cases/data.json', encoding='utf-8'))
+    by, tot = collections.defaultdict(collections.Counter), collections.Counter()
+    for c in data['cases']:
+        tot[c['gate']] += 1
+        for f in c['failures']: by[c['gate']][f] += 1
+    return {'labels': data['labels']['fail'], 'by_gate': {g: dict(v) for g, v in by.items()}, 'n_gate': dict(tot)}
+
+FAILS = None
 
 def load():
     out = {}
@@ -13,6 +24,9 @@ def load():
         for g in d['gates']:
             for x in g['deliverables']:
                 for s in x['sources']: assert s in S, f'{p}: {x["name"]} cites unknown source {s}'
+                for k in ('maps_to', 'if_missing', 'pays_back'):
+                    assert x.get(k), f'{p}: {x["name"]} has no {k}'
+                if FAILS: assert x['maps_to'] in FAILS['labels'], f'{p}: {x["name"]} maps to unknown failure {x["maps_to"]}'
         out[d['seat']] = d
     return out
 
@@ -21,12 +35,19 @@ def gate_text(d, g):
     items = []
     for x in g['deliverables']:
         src = ' Sources: ' + '; '.join(f'{S[s]["publisher"]}, {S[s]["title"]}' for s in x['sources']) + '.' if x['sources'] else ''
-        items.append(f'{x["name"]}: {x["what"]} Done when: {x["done_when"]} Typical effort: {x["effort"]}.' + (f' Warning: {x["warning"]}' if x.get('warning') else '') + src)
+        rate = ''
+        if FAILS:
+            cnt = FAILS['by_gate'].get(g['gate'], {}).get(x['maps_to'], 0); n = FAILS['n_gate'].get(g['gate'], 0)
+            if n: rate = f' In the library, {cnt} of the {n} cases decided at this gate failed on {FAILS["labels"][x["maps_to"]].lower()}.'
+        items.append(f'{x["name"]}: {x["what"]} Done when: {x["done_when"]} Typical effort: {x["effort"]}. If it is missing: {x["if_missing"]} What it buys: {x["pays_back"]}{rate}'
+                     + (f' Warning: {x["warning"]}' if x.get('warning') else '') + src)
     return (f'Scope of work for the {d["title"].lower()} seat at Gate {g["gate"]} ({g["title"]}). The gate question: {g["question"]} '
             f'What this seat owns: {g["your_job"]}\nDeliverables:\n- ' + '\n- '.join(items) +
             f'\nWhat usually goes missing: {g["usually_missing"]}\nQuestions to ask: {" ".join(g["questions"])}')
 
-def add_chunks(chunks):
+def add_chunks(chunks, OUT):
+    global FAILS
+    FAILS = base_rates(OUT)
     S = load()
     for sid, d in S.items():
         url = f'/scope/{sid}/'
@@ -35,24 +56,37 @@ def add_chunks(chunks):
         for g in d['gates']:
             chunks.append(dict(id=len(chunks), kind='scope', label=f'Scope of work: {d["title"]} seat, Gate {g["gate"]}', url=url + f'#gate-{g["gate"].lower()}',
                                seat=sid, text=gate_text(d, g)))
-    return {'seats': [{'id': k, 'title': v['title']} for k, v in S.items()]}
+    # compact records so the Worker can run the gate readiness check
+    recs = {k: {'title': v['title'], 'gates': [{'gate': g['gate'], 'title': g['title'],
+                 'deliverables': [{'name': x['name'], 'maps_to': x['maps_to'], 'if_missing': x['if_missing'], 'pays_back': x['pays_back']} for x in g['deliverables']]}
+                for g in v['gates']]} for k, v in S.items()}
+    return {'seats': [{'id': k, 'title': v['title']} for k, v in S.items()], 'records': recs, 'fails': FAILS}
 
-def build_pages(gen, OUT, SITE, head, api):
+def build_pages(gen, OUT, SITE, head, api, V='1'):
+    global FAILS
+    if not FAILS: FAILS = base_rates(OUT)
     S = load()
     for sid, d in S.items():
         SL = d['source_list']
         secs = ''
         for g in d['gates']:
-            rows = ''
+            rows = ''; di = 0
             for x in g['deliverables']:
                 src = ' '.join(f'<a href="{esc(SL[s]["url"])}" rel="noopener">{esc(SL[s]["publisher"])}</a>' for s in x['sources'])
-                rows += (f'<tr><td><b>{esc(x["name"])}</b><br><span class="sdw">{esc(x["what"])}</span>'
+                cnt = FAILS['by_gate'].get(g['gate'], {}).get(x['maps_to'], 0); ncase = FAILS['n_gate'].get(g['gate'], 0)
+                rate = f'<br><span class="srate">{cnt} of {ncase} cases at this gate failed on {esc(FAILS["labels"][x["maps_to"]].lower())}</span>' if ncase else ''
+                rows += (f'<tr><td class="c1"><label><input type="checkbox" class="sdone" data-i="{di}"> <b>{esc(x["name"])}</b></label><br><span class="sdw">{esc(x["what"])}</span>'
                          + (f'<br><span class="swarn">{esc(x["warning"])}</span>' if x.get('warning') else '')
-                         + f'</td><td>{esc(x["done_when"])}</td><td>{esc(x["effort"])}<br><span class="ssrc">{src}</span></td></tr>')
+                         + f'</td><td class="c2">{esc(x["done_when"])}</td>'
+                         + f'<td class="c3"><span class="sins"><b>If it is missing.</b> {esc(x["if_missing"])}</span><br><span class="sins2"><b>What it buys.</b> {esc(x["pays_back"])}</span>{rate}</td>'
+                         + f'<td class="c4">{esc(x["effort"])}<br><span class="ssrc">{src}</span></td></tr>')
+                di += 1
             secs += f'''<article class="route" id="gate-{g["gate"].lower()}"><h2>Gate {g["gate"]}: {esc(g["title"])}</h2>
 <p class="rmeta"><span>{len(g["deliverables"])} deliverables</span></p>
 <p class="sq">{esc(g["question"])}</p><p><b>What you own:</b> {esc(g["your_job"])}</p>
-<div class="tablewrap"><table class="rtab"><thead><tr><th>Deliverable</th><th>Done when</th><th>Effort and source</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p class="rnote">Tick what you already have, in a form someone else could check. Nothing leaves your browser.</p>
+<div class="tablewrap"><table class="rtab sgate" data-gate="{g["gate"]}"><thead><tr><th>Deliverable</th><th>Done when</th><th>Why it pays</th><th>Effort and source</th></tr></thead><tbody>{rows}</tbody></table></div>
+<div class="sready" data-gate="{g["gate"]}"></div>
 <p><b>What usually goes missing.</b> {esc(g["usually_missing"])}</p>
 <p><b>Three questions to ask:</b></p><ul>{"".join(f"<li>{esc(q)}</li>" for q in g["questions"])}</ul></article>'''
         srcs = ''.join(f'<li><a href="{esc(v["url"])}" rel="noopener">{esc(v["title"])}</a>, {esc(v["publisher"])}' + (f', {v["year"]}' if v.get('year') else '') + '</li>' for v in SL.values())
@@ -68,7 +102,8 @@ def build_pages(gen, OUT, SITE, head, api):
 <p class="rnote">Compiled from public audit and regulator guidance and from the coded cases on this site. Practice standards that sit behind paywalls (AACE, CCPS, ISO, IChemE) are named and summarised, never reproduced. This is a scoping aid, not a design, safety or compliance case.</p></div></section>'''
         gen.page(f'/scope/{sid}/', f'What a {d["title"].lower()} should deliver at each scale-up gate',
                  f'The {d["title"].lower()} seat gate by gate: the deliverables, what counts as done, typical effort, what usually goes missing, and the public sources behind each.',
-                 body, cur='/scope/', head=head)
+                 body, cur='/scope/', head=head, tail=f'\n<script src="/assets/js/scope.js?v={V}" defer></script>')
+
     items = ''.join(f'<li><a href="/scope/{k}/"><b>The {esc(v["title"].lower())} seat</b></a> <span class="rlive">{sum(len(g["deliverables"]) for g in v["gates"])} deliverables</span><br>{esc(v["intro"])}</li>' for k, v in S.items())
     body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Scope of work &middot; By seat and gate</p>

@@ -93,7 +93,7 @@ How to answer:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
 - Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
-- Scope of work: when the reader asks what they should be doing, what to deliver, what is expected at a gate, or how to plan their next months, use the "Scope of work" passages for their seat. Give the deliverables for the gate they are at, what counts as done for each, and name what usually goes missing there, cited. Never present a deliverable as a legal or compliance requirement unless the source says so. Seats scoped so far: ${SCOPE_SEATS}.
+- Scope of work: when the reader asks what they should be doing, what to deliver, what is expected at a gate, or how to plan their next months, use the "Scope of work" passages for their seat. Run gate_readiness for their seat and gate, passing everything they have told you is already in place; lead with the ranked gaps it returns, and for each say what it costs to leave open and what having it buys, cited. Give what counts as done for each deliverable, in their own situation rather than in general. Never present a deliverable as a legal or compliance requirement unless the source says so. Seats scoped so far: ${SCOPE_SEATS}.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler.
 
@@ -200,8 +200,48 @@ function libraryBenchmark(p) {
     notes: ['Counts from the coded public cases on this site. Public records over-represent large and failed projects; small samples are flagged by their counts.'],
     source: { label: 'First Tonne case library', url: '/cases/method/' } };
 }
+// What a seat still owes at a gate, with each gap ranked by how often cases decided at that gate failed that way.
+// Deterministic: scope records and coded cases only, no model judgement.
+const SCOPE_REC = (KB.scope || {}).records || {};
+const SCOPE_FAILS = (KB.scope || {}).fails || { labels: {}, by_gate: {}, n_gate: {} };
+const SCOPE_SEAT_KEYS = Object.keys(SCOPE_REC);
+function gateReadiness(p) {
+  const rec = SCOPE_REC[p.seat];
+  if (!rec) throw new Error(`No scope written yet for seat "${p.seat}". Seats available: ${SCOPE_SEAT_KEYS.join(', ') || 'none'}.`);
+  const g = rec.gates.find((x) => x.gate === p.gate);
+  if (!g) throw new Error(`Gate ${p.gate} not found for seat ${p.seat}.`);
+  // A reader's phrase matches a deliverable when they share enough distinctive words, so "training records"
+  // matches "Training and competence records" without matching everything else.
+  const words = (t) => new Set(toks(t));
+  const said = (Array.isArray(p.in_place) ? p.in_place : []).map((x) => ({ raw: String(x), w: words(x) })).filter((x) => x.w.size);
+  const matched = [], open = [];
+  for (const d of g.deliverables) {
+    const dw = words(d.name);
+    const hit = said.some((s2) => {
+      let n = 0; for (const w of s2.w) if (dw.has(w)) n++;
+      return n >= 2 || (n === 1 && (s2.w.size === 1 || dw.size === 1));
+    });
+    (hit ? matched : open).push(d);
+  }
+  const n = SCOPE_FAILS.n_gate[p.gate] || 0;
+  const rank = open.map((d) => ({ deliverable: d.name, if_missing: d.if_missing, pays_back: d.pays_back,
+    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0 }))
+    .sort((a, b) => b.cases_failed_this_way_at_this_gate - a.cases_failed_this_way_at_this_gate);
+  return { title: `Gate ${p.gate} readiness, ${rec.title.toLowerCase()} seat`, inputs: p,
+    results: { gate: p.gate, gate_title: g.title, deliverables_total: g.deliverables.length, in_place: matched.length, open: open.length,
+      cases_decided_at_this_gate: n, in_place_names: matched.map((d) => d.name), gaps_ranked: rank.slice(0, 6) },
+    notes: ['Gaps are ranked by how often cases in the library decided at this gate failed in the way that gap leads to. Counts are from public cases, which over-represent large and failed projects.',
+      'A deliverable counts as in place only if the reader said so; nothing is assumed.'],
+    source: { label: 'First Tonne scope of work and case library', url: `/scope/${p.seat}/` } };
+}
 const STAGE_KEYS = Object.keys(LIB.labels.stage), SECTOR_KEYS = Object.keys(LIB.labels.sector);
-const BASE_TOOLS = [...CALC.TOOLS, {
+const BASE_TOOLS = [...CALC.TOOLS, ...(SCOPE_SEAT_KEYS.length ? [{
+  name: 'gate_readiness',
+  description: "What this seat still owes at a gate: pass the deliverables the reader says are already in place, and get back what is open, each gap ranked by how often cases decided at that gate failed that way, with what it costs to leave it open.",
+  input_schema: { type: 'object', additionalProperties: false, required: ['seat', 'gate', 'in_place'],
+    properties: { seat: { type: 'string', enum: SCOPE_SEAT_KEYS }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+      in_place: { type: 'array', items: { type: 'string' }, description: 'Deliverables the reader has told you they already have, in their words or the scope\'s. Empty if they have not said.' } } },
+}] : []), {
   name: 'library_benchmark', description: 'Counts from the case library for a stage and/or sector: outcomes, how many reached design rate, median cost growth and delay where coded.',
   input_schema: { type: 'object', additionalProperties: false, required: ['stage', 'sector'],
     properties: { stage: { anyOf: [{ type: 'string', enum: STAGE_KEYS }, { type: 'null' }] }, sector: { anyOf: [{ type: 'string', enum: SECTOR_KEYS }, { type: 'null' }] } } },
@@ -216,7 +256,9 @@ export const TOOLS_API = BASE_TOOLS.map((t) => {
 });
 export function runTool(name, input) {
   const { run_label, ...rest } = input || {};
-  const w = name === 'library_benchmark' ? libraryBenchmark(rest) : CALC.runTool(name, rest);
+  const w = name === 'library_benchmark' ? libraryBenchmark(rest)
+    : name === 'gate_readiness' ? gateReadiness(rest)
+    : CALC.runTool(name, rest);
   return { ...w, label: clip(run_label, 60) };
 }
 

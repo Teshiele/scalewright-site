@@ -30,6 +30,8 @@ BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Free tools'),('/about/','About')]
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
+# Scope of work by seat and gate (built by ask.py via scope_build.py)
+if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'scope')): NAV.insert(2,('/scope/','Scope'))
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try: ASK = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
 except Exception: ASK = False
