@@ -181,7 +181,7 @@
    "id": "solvent-extraction-ion-exchange",
    "group": "separation",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Solvent extraction and ion exchange (metals and chemicals)",
    "challenge": "Separate and purify metals or organics through many stages without crud, entrainment and reagent loss.",
    "sectors": [
@@ -195,7 +195,7 @@
    "id": "hydrometallurgy-leaching",
    "group": "minerals",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Leaching and hydrometallurgy (ores, concentrates, black mass)",
    "challenge": "Dissolve the value metals selectively, handle residues and water, and close the reagent loop.",
    "sectors": [
@@ -208,7 +208,7 @@
    "id": "battery-recycling",
    "group": "minerals",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Battery recycling (pyro, hydro and direct)",
    "challenge": "Recover metals or cathode from mixed, variable scrap at a margin that survives metal price swings.",
    "sectors": [
@@ -220,7 +220,7 @@
    "id": "high-temperature-kilns-furnaces",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Kilns, calciners and furnaces (including electrified heat)",
    "challenge": "Deliver high-temperature heat uniformly at scale, with refractory life, atmosphere control and, increasingly, without fuel.",
    "sectors": [

@@ -1,0 +1,238 @@
+{
+ "family": "water-electrolysis",
+ "title": "Water electrolysis",
+ "checked": "2026-12-16",
+ "scope": {
+  "cpc": [
+   "C25B1/04",
+   "C25B9",
+   "C25B11",
+   "C25B13"
+  ],
+  "terms": [
+   "water electrolysis",
+   "electrolyser",
+   "electrolyzer"
+  ]
+ },
+ "plants": [
+  "stegra-boden"
+ ],
+ "patents": [
+  {
+   "number": "CA2543256C",
+   "title": "Precious metal oxide catalyst for water electrolysis",
+   "holder": "Umicore",
+   "filer": "corporate",
+   "priority": "2003-10-29",
+   "status": "expired",
+   "expiry": "2024-10-29",
+   "route": "pem",
+   "covers": "An iridium oxide catalyst on an inorganic oxide carrier with a set surface area, for the oxygen side of a PEM electrolyser.",
+   "url": "https://patents.google.com/patent/CA2543256C/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20240218538A1",
+   "title": "High surface area, high porosity iridium-based catalyst and method of making",
+   "holder": "UOP (Honeywell)",
+   "filer": "corporate",
+   "priority": "2022-12-28",
+   "status": "pending",
+   "expiry": null,
+   "route": "pem",
+   "covers": "An iridium or iridium-oxide catalyst built as a porous network of 2 to 15 nm particles, to get more activity from less iridium.",
+   "url": "https://patents.google.com/patent/US20240218538A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20210147986A1",
+   "title": "A method for producing hydrogen in a PEM water electrolyser system, PEM water electrolyser cell, stack and system",
+   "holder": "Hystar",
+   "filer": "start-up",
+   "priority": "2017-07-03",
+   "status": "active",
+   "expiry": "2039-03-05",
+   "route": "pem",
+   "covers": "Running a PEM cell with liquid water on the hydrogen side, humid air on the oxygen side and a membrane under 50 micrometres thick.",
+   "url": "https://patents.google.com/patent/US20210147986A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20240417868A1",
+   "title": "Active electrolyzer stack compression",
+   "holder": "Electric Hydrogen",
+   "filer": "start-up",
+   "priority": "2022-01-05",
+   "status": "pending",
+   "expiry": null,
+   "route": "pem",
+   "covers": "A stack whose clamping force is adjusted in service by a controller reading live stack data such as temperature or height.",
+   "url": "https://patents.google.com/patent/US20240417868A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "CA3193346A1",
+   "title": "Method of operating capillary-based electro-synthetic or electro-energy cells",
+   "holder": "Hysata",
+   "filer": "start-up",
+   "priority": "2020-09-21",
+   "status": "pending",
+   "expiry": null,
+   "route": "liquid-alkaline-pressurised",
+   "covers": "Operating a cell in which the electrolyte is drawn up to the electrodes by capillary action, so gas leaves without bubbles in the liquid.",
+   "url": "https://patents.google.com/patent/CA3193346A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2019178569A1",
+   "title": "Water electrolyzers employing anion exchange membranes",
+   "holder": "Dioxide Materials",
+   "filer": "start-up",
+   "priority": "2018-03-15",
+   "status": "international",
+   "expiry": null,
+   "route": "aem",
+   "covers": "An electrolyser with an anion-conducting polymer membrane and a high surface area metal catalyst.",
+   "url": "https://patents.google.com/patent/WO2019178569A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20190264341A1",
+   "title": "Electrolysis cell assembly utilizing an anion exchange membrane",
+   "holder": "Fortescue (first filed by Xergy)",
+   "filer": "corporate",
+   "priority": "2016-11-01",
+   "status": "active",
+   "expiry": "2037-11-01",
+   "route": "aem",
+   "covers": "A cell assembly built around an anion exchange membrane.",
+   "url": "https://patents.google.com/patent/US20190264341A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US10619253B2",
+   "title": "Method for electrolyzing alkaline water",
+   "holder": "De Nora Permelec",
+   "filer": "corporate",
+   "priority": "2015-12-28",
+   "status": "active",
+   "expiry": "2037-03-02",
+   "route": "liquid-alkaline-pressurised",
+   "covers": "A way of operating an alkaline water electrolyser.",
+   "url": "https://patents.google.com/patent/US10619253B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2023012288A1",
+   "title": "Electrolyser frame design",
+   "holder": "Industrie De Nora",
+   "filer": "corporate",
+   "priority": "2021-08-05",
+   "status": "international",
+   "expiry": null,
+   "route": "liquid-alkaline-pressurised",
+   "covers": "Cell frames with the feed and outlet channels cut into the inner face of the frame.",
+   "url": "https://patents.google.com/patent/WO2023012288A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "WO2013180071A1",
+   "title": "Diaphragm for alkaline water electrolysis",
+   "holder": "Nitto Denko",
+   "filer": "corporate",
+   "priority": "2012-05-31",
+   "status": "international",
+   "expiry": null,
+   "route": "liquid-alkaline-atmospheric",
+   "covers": "A separator (diaphragm) for alkaline water electrolysis.",
+   "url": "https://patents.google.com/patent/WO2013180071A1/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US12291791B2",
+   "title": "Steam use and safety systems",
+   "holder": "Bloom Energy",
+   "filer": "corporate",
+   "priority": "2022-01-07",
+   "status": "active",
+   "expiry": "2043-01-09",
+   "route": "soec-oxide-ion",
+   "covers": "A solid oxide electrolyser that takes outside hydrogen only at start-up, recycles hydrogen and steam in steady running, and cuts hydrogen while keeping the hotbox ventilated on a safety event.",
+   "url": "https://patents.google.com/patent/US12291791B2/en",
+   "checked": "2026-12-16"
+  },
+  {
+   "number": "US20150368818A1",
+   "title": "SOEC stack with integrated heater",
+   "holder": "Topsoe",
+   "filer": "corporate",
+   "priority": "2013-03-11",
+   "status": "abandoned",
+   "expiry": null,
+   "route": "soec-oxide-ion",
+   "covers": "A solid oxide electrolysis stack with a heater built into the system and run during operation.",
+   "url": "https://patents.google.com/patent/US20150368818A1/en",
+   "checked": "2026-12-16"
+  }
+ ],
+ "insights": [
+  {
+   "kind": "expiring",
+   "seats": [
+    "cto-founder",
+    "engineer",
+    "scientist",
+    "investor"
+   ],
+   "basis": [
+    "CA2543256C",
+    "US20240218538A1"
+   ],
+   "plants": [],
+   "text": "The base iridium-oxide catalyst for the oxygen side of PEM electrolysers (Umicore, first filed 2003) is listed as expired since October 2024. New filings have moved to getting the same activity from less iridium, for example a porous nanoparticle network filed by UOP in 2022. For a PEM project, the open question is iridium per megawatt, not access to the basic catalyst."
+  },
+  {
+   "kind": "filers",
+   "seats": [
+    "investor",
+    "cto-founder",
+    "board"
+   ],
+   "basis": [
+    "CA3193346A1",
+    "US20240417868A1",
+    "US20210147986A1"
+   ],
+   "plants": [],
+   "text": "The start-ups in this sample file on how the cell and stack are built and run (Hysata's capillary-fed cell, Electric Hydrogen's actively clamped stack, Hystar's thin-membrane operating method), not on new chemistry. For an investor, that is where a new entrant's protection sits, and it is protection a competitor can design around."
+  },
+  {
+   "kind": "direction",
+   "seats": [
+    "engineer",
+    "cto-founder"
+   ],
+   "basis": [
+    "US12291791B2",
+    "US20150368818A1"
+   ],
+   "plants": [],
+   "text": "In solid oxide electrolysis, the live patents in this sample cover operation and safety (start-up hydrogen, recycling, safe shutdown), and an early stack-heater application was abandoned. The know-how that matters at scale is how the hot box is run and kept safe, which is also where first plants learn the hard way."
+  },
+  {
+   "kind": "white-space",
+   "seats": [
+    "scientist",
+    "engineer",
+    "investor"
+   ],
+   "basis": [
+    "WO2019178569A1",
+    "US20190264341A1"
+   ],
+   "plants": [],
+   "text": "Anion exchange membrane patents in this sample claim the membrane and cell assembly, but performance claims for the route mostly come from cells fed with caustic, not pure water (see the route's open questions). Durable pure-water operation looks thinly claimed: a gap for research, and a question to ask any AEM seller."
+  }
+ ]
+}

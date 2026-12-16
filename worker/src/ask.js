@@ -46,7 +46,7 @@ export function search(q, k1 = 1.4, b = 0.75) {
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
 export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
-  const quota = { book: 12, case: 5, evidence: 4, gate: 2, bench: 1, route: 0, scope: 3, plant: 2 };
+  const quota = { book: 12, case: 5, evidence: 5, gate: 2, bench: 1, route: 0, scope: 3, plant: 2, patent: 2 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -56,6 +56,8 @@ export function retrieve(query, context, routeJob, seat) {
     CH.forEach((c, i) => { if (c.kind === 'book' && c.url.split('#')[0] === context.url && picked.length < 3) push(i); });
     // A Plant watch page: read that plant's dated record first.
     CH.forEach((c, i) => { if (c.kind === 'plant' && c.url === context.url) push(i); });
+    // A Patent watch page: that family's patent list and insights.
+    CH.forEach((c, i) => { if (c.kind === 'patent' && c.url.split('#')[0] === context.url) push(i); });
   }
   // Process routes: if a route passage ranks well (or the reader chose the compare-routes job), bring in that
   // family's overview and every route in it, so the model compares the whole set rather than one route.
@@ -73,7 +75,7 @@ export function retrieve(query, context, routeJob, seat) {
     // Compare-routes gets every route in the family; any other question gets the five that rank best,
     // so one family cannot crowd out the cases and evidence the answer also needs.
     const inFam = ranked.filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam);
-    for (const [i] of routeJob ? inFam : inFam.slice(0, 5)) push(i);
+    for (const [i] of routeJob ? inFam : inFam.slice(0, ['investor', 'board', 'policy'].includes(seat) ? 3 : 5)) push(i);
     if (routeJob) CH.forEach((c, i) => { if (c.kind === 'route' && c.family === fam) push(i); });
   }
   // Scope of work: when the question reads as a scope question, answer it from the reader's own seat.
@@ -86,13 +88,34 @@ export function retrieve(query, context, routeJob, seat) {
     const ov = CH.findIndex((c) => c.kind === 'scope' && c.seat === seat && !c.url.includes('#'));
     if (ov > -1) push(ov);
   }
+  // Patent watch: when the question is about a route family that has a patent landscape, bring in that
+  // family's insights, the ones written for the reader's seat first, so an answer about choosing or scaling a
+  // route can say who holds what and what has expired.
+  const forSeat = (c) => !seat || !Array.isArray(c.seats) || c.seats.includes(seat);
+  if (fam) {
+    const pins = ranked.filter(([i]) => CH[i].kind === 'patent' && CH[i].family === fam && CH[i].url.includes('#') && forSeat(CH[i])).slice(0, 2);
+    if (pins.length) for (const [i] of pins) push(i);
+    else CH.forEach((c, i) => { if (c.kind === 'patent' && c.family === fam && c.url.includes('#') && forSeat(c) && picked.length < 28) push(i); });
+  }
   const used = {};
+  // Plant and patent passages are long and narrow: take them from the general ranking only when they rank
+  // near the top, so a question about dust explosions does not spend its budget on an electrolyser.
+  const rankOf = new Map(ranked.map(([i], k) => [i, k]));
   for (const [i] of ranked) {
     const kind = CH[i].kind;
+    if ((kind === 'plant' || kind === 'patent') && rankOf.get(i) > 12) continue;
+    if (kind === 'patent' && !CH[i].url.includes('#')) continue;
     if (kind === 'scope' && seat && CH[i].seat !== seat) continue;
+    if (kind === 'patent' && !forSeat(CH[i])) continue;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
     used[kind] = (used[kind] || 0) + 1; push(i);
     if (picked.length >= 30) break;
+  }
+  // A plant on watch in the answer: add the one patent insight that names it, if there is one.
+  const plantRefs = new Set(picked.filter((i) => CH[i].kind === 'plant').map((i) => CH[i].ref));
+  if (plantRefs.size) {
+    const j = CH.findIndex((c) => c.kind === 'patent' && Array.isArray(c.plants) && c.plants.some((s) => plantRefs.has(s)) && forSeat(c));
+    if (j > -1) push(j);
   }
   let budget = 48000; const out = [];
   for (const i of picked) { const t = CH[i].text; if (budget - t.length < 0) continue; budget -= t.length; out.push(CH[i]); }
@@ -117,6 +140,7 @@ How to answer:
 - Structure answers around Tesh's Five Gates where it helps:
 ${GATE_TEXT}
 - You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
+- Plant watch: passages labelled "Plant watch" are dated records of first-of-a-kind plants being built now. Use them when they bear on the reader's industry, technology or seat: a plant in the same technology shows what is happening at full scale right now. Say how current a plant record is ("as of" its date). Do not force them in when they do not fit the question.
 - Process routes: when the question is about choosing a process route, a unit operation or a reactor or crystalliser type, use the route library passages (labelled "Route library"). Compare the realistic routes in route_table, one row per route: maturity, the RAND start-up screen run for the reader's plant, the main strength, the main watch-out and the first test, each cited. Run pioneer_performance once per route, labelled with the route name, adjusting the typical inputs to what the reader told you, and say what you adjusted. Never turn the screen into a chance of success: it is RAND's average output in the second six months for plants like those studied. Name what failed (from the sources) and what is unexplored. Covered families: ${ROUTE_COVERED}. Being researched: ${ROUTE_QUEUED}. If the reader's family is only being researched, say so in one line and answer from the other sources. For other questions leave route_table empty.
 - Scoring an estimate: when the reader is at or near a final investment decision, asks whether their estimate is good enough, or quotes a contingency or an estimate class, run estimate_score. Ask for the answers you do not have rather than assuming them, and say which you assumed. Lead with the gaps it ranks highest and what each one costs, and point them to /estimate/ to run it themselves. Never turn the score into a probability that the project succeeds.
 - What to show: set layout to the cards worth showing for this seat and this question, best first, and leave the rest out. A card you cannot fill properly is worse than no card: a verdict on a question that was not a choice, a pre-mortem with no project, a numbers panel with one assumed input. A scientist asking about an impurity does not need a verdict card or a pre-mortem; a board member deciding on sanction needs the verdict first. Keep questions and flags only when you have real ones.

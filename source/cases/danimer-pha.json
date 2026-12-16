@@ -94,9 +94,22 @@
    "publisher": "ElevenFlo",
    "date": "2025",
    "url": "https://elevenflo.com/blog/danimer_scientific"
+  },
+  {
+   "title": "Danimer Scientific, Inc. Form 10-K for fiscal year 2023",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2024-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1779020/000095017024038717/dnmr-20231231.htm"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "Capacity was expanded with debt before demand filled the existing plants.",
- "metrics": {}
+ "metrics": {
+  "cost_plan_usd_m": 515,
+  "nameplate": "not-built",
+  "min": [
+   "cost_plan_usd_m"
+  ],
+  "note": "The Bainbridge, Georgia greenfield plant (62.5 million lb a year of PHA) had an engineering estimate of US$515 to 665 million (December 2022, before inflation); US$187.4 million had been spent on it by 31 December 2023 when construction was suspended pending financing. That is money spent on an unfinished plant, not its cost. Consolidated debt US$382.8 million at the same date (Danimer 10-K for 2023). The Kentucky plant did run; nameplate here refers to the greenfield plant."
+ }
 }

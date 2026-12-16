@@ -92,8 +92,34 @@
    "publisher": "AIN",
    "date": "2024-01-24",
    "url": "https://ainonline.com/aviation-news/aerospace/2024-01-24/lanzajet-debuts-worlds-first-ethanol-saf-production-facility"
+  },
+  {
+   "title": "Supplement Analysis of the Freedom Pines Project Design and Engineering Updates (DOE/EA-2143-SA-1)",
+   "publisher": "US Department of Energy, Golden Field Office",
+   "date": "2022-07-29",
+   "url": "https://www.energy.gov/sites/default/files/2022-08/ea-2143-sa-01-freedom-pines-fuels-2022-07.pdf"
+  },
+  {
+   "title": "Freedom Pines Fuels",
+   "publisher": "LanzaJet",
+   "date": "2025",
+   "url": "https://www.lanzajet.com/freedom-pines"
+  },
+  {
+   "title": "Sustainable Aviation Fuel Production Takes Off at LanzaJet's $300M Georgia Plant",
+   "publisher": "EnergyTech",
+   "date": "2025-11-17",
+   "url": "https://www.energytech.com/emobility/news/55330585/sustainable-aviation-fuel-production-takes-off-at-lanzajets-300m-georgia-plant"
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first plant has started; reaching and holding design rate is the next test."
+ "gate_note": "The first plant has started; reaching and holding design rate is the next test.",
+ "metrics": {
+  "cost_final_usd_m": 300,
+  "public_money": "yes",
+  "approx": [
+   "cost_final_usd_m"
+  ],
+  "note": "About US$300 million from LanzaJet and its backers (EnergyTech, November 2025). Capacity 10 million gallons a year of fuel (DOE). Funding included a US$50 million Breakthrough Energy grant, DOE support and a loan from Microsoft's fund (LanzaJet). Ribbon-cutting January 2024; commissioning June 2024; Hurricane Helene cut utilities in September 2024; DOE's July 2022 supplement analysis already said the outside-battery-limits cost and schedule had increased significantly."
+ }
 }

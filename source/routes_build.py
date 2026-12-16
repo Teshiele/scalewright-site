@@ -105,6 +105,7 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <div class="rbody prose">{secs}</div></div></div></section>
 <section class="tight"><div class="wrap prose">
 <h2>What is thin or unexplored</h2><ul>{unx}</ul>
+{f'<p><b>Patents:</b> who holds what in this family, what has expired and where nobody is filing, in <a href="/patents/{fid}/">Patent watch</a>.</p>' if os.path.exists(os.path.join(HERE, 'patents', fid + '.json')) and __import__('patents_build').ENABLED else ''}
 <p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
         gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
                  body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/routes.js?v={V}" defer></script>')

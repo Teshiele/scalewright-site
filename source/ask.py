@@ -11,6 +11,7 @@ os.environ['SITE_OUT'] = tempfile.mkdtemp(prefix='gen-scratch-')
 sys.path.insert(0, HERE)
 import gen  # noqa: E402
 import routes_build  # noqa: E402
+import patents_build  # noqa: E402
 import scope_build  # noqa: E402
 import answers_build  # noqa: E402
 import watch_build  # noqa: E402
@@ -131,6 +132,11 @@ ROUTES = routes_build.add_chunks(chunks)
 SCOPE = scope_build.add_chunks(chunks, OUT)
 WPLANTS, WCALLS = watch_build.load(L['sector'], L['fail'], {c['slug'] for c in data['cases']})
 NPLANT = watch_build.add_chunks(chunks, WPLANTS)
+_RF = {f: {r['id']: r['name'] for r in d['routes']} for f, d in routes_build.load()[1].items()}
+# Patent watch is ON HOLD (Tesh, 2026-12-17): the data stays in source/patents/ but nothing is built or retrieved
+# until patents_build.ENABLED is set back to True.
+PFAMS = patents_build.load(set(_RF)) if patents_build.ENABLED else []
+NPAT = patents_build.add_chunks(chunks, PFAMS, _RF)
 for l, t, q in gen.GATES:
     chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
 b = data['bench']['all']
@@ -380,6 +386,7 @@ def _ch_url(n): return f'/read/{n:02d}-' + re.sub(r'[^a-z0-9]+', '-', gen.CHS[n 
 ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
 _CBS = {c['slug']: c for c in data['cases']}
 WPL, WCL, WCH = watch_build.build_pages(gen, OUT, SITE, RHEAD, api, L['sector'], L['fail'], _CBS)
+NPF, NPP = patents_build.build_pages(gen, OUT, SITE, RHEAD, PFAMS, _RF, None, {p['slug']: p for p in WPLANTS}) if PFAMS else (0, 0)
 print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # ---------------- /evidence/: one door into the four libraries ----------------
@@ -404,6 +411,10 @@ _doors = [
      'The first-of-a-kind plants being built now, on a map, with what moved this week and the open funding calls by deadline.',
      'Use it to see where the field is today, and come back to see what changed.',
      [('/watch/', 'What moved this week'), ('/funding/', 'Funding deadlines')]),
+    *([('/patents/', f'{NPP} patents in {NPF} families', 'Patent watch',
+     'Who holds the patents on each process route, what has expired, where the filing is going and where nobody is filing yet.',
+     'Use it before you choose a route, back a team or plan what to protect.',
+     [('/patents/electrode-manufacturing/', 'Battery electrodes'), ('/patents/water-electrolysis/', 'Water electrolysis')])] if PFAMS else []),
     ('/answers/', f'{len(ANS["answers"])} answers', 'Sourced answers',
      'Short answers to the questions people ask most, each with the figure and the study, audit or investigation behind it.',
      'Use it when you need one number you can quote.',
@@ -413,10 +424,10 @@ _dh = ''.join(
     f'<article class="door"><p class="door-n">{esc(n)}</p><h2><a href="{h}">{esc(t)}</a></h2>'
     f'<p>{esc(d)}</p><p class="door-u">{esc(u)}</p>'
     f'<p class="door-l">' + ' '.join(f'<a href="{esc(lh)}">{esc(lt)}</a>' for lh, lt in links[:2]) + '</p>'
-    f'<a class="door-go" href="{h}">Open {"the answers" if t.startswith("Sourced") else "Plant watch" if t == "Plant watch" else esc(t[0].lower() + t[1:])} &rarr;</a></article>'
+    f'<a class="door-go" href="{h}">Open {"the answers" if t.startswith("Sourced") else t if t in ("Plant watch", "Patent watch") else esc(t[0].lower() + t[1:])} &rarr;</a></article>'
     for h, n, t, d, u, links in _doors)
 _ebody = f"""<section class="hero lib-hero ev-hero"><div class="wrap"><p class="kick">The evidence</p>
-<h1 class="cs-h1">Five libraries, <em>one question each.</em></h1>
+<h1 class="cs-h1">{"Six" if PFAMS else "Five"} libraries, <em>one question each.</em></h1>
 <p class="lede w">Every figure names its public source. Pick the library that fits your question.</p></div></section>
 <section class="tight ev-sec"><div class="wrap"><div class="doors">{_dh}</div>
 <p class="ev-foot small mute">Not sure where to start? {'<a href="/ask/">Ask a question</a> and the assistant will draw on all four. Or ' if api else ''}<a href="/path/">find the reading path for your seat</a>.</p></div></section>"""
@@ -473,6 +484,11 @@ if os.path.exists(ll_path):
           f'- [Funding calls]({SITE}/funding/): {len(WCALLS)} open grants, loans and auctions with deadlines']
     for _p in sorted(WPLANTS, key=lambda p: p['name']):
         W.append(f'- [{_p["name"]}]({SITE}/watch/{_p["slug"]}/): {_p["org"]}, {_p["country"]}; status {_p["status"]}')
+    if PFAMS: W += ['', '### Patent watch', '',
+          'Patent landscapes by process route family: patents checked one by one on Google Patents, who holds them (companies, start-ups, universities), what has expired, where filing is going and the white space. Research, not legal advice.', '',
+          f'- [Patent watch]({SITE}/patents/): all families']
+    for _d in PFAMS:
+        W.append(f'- [{_d["title"]}]({SITE}/patents/{_d["family"]}/): {len(_d["patents"])} patents, {len(_d["insights"])} insights')
     W += ['', '### Machine-readable data', '',
           'Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.', '',
           f'- [{SITE}/cases/index.json]({SITE}/cases/index.json): the coded case library (also as CSV at {SITE}/cases/cases.csv)',

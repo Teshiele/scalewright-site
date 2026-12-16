@@ -1602,3 +1602,28 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .pw-side .pw-up{grid-template-columns:1fr;gap:4px}
 .pw-side .pw-up .pw-pill{transform:scale(.9);transform-origin:left center}
 .pw-fund li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* ---------- Patent watch ---------- */
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pt-fam{display:block;background:var(--ink2);border:1px solid var(--ink3);border-radius:14px;padding:22px;color:var(--paper);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.pt-fam:hover{border-color:var(--o);box-shadow:0 0 22px var(--glow)}
+.pt-fam h3{font-size:21px;margin:6px 0 4px}
+.pt-ins-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-bottom:10px}
+.pt-ins{background:var(--ink2);border:1px solid var(--ink3);border-left:3px solid var(--o);border-radius:12px;padding:18px 20px}
+.pt-ins p{margin:0 0 8px;font-size:15.5px;line-height:1.55}.pt-ins p.small{font-size:13px;margin:0}
+.pt-pl{margin-left:4px}
+.pt-tw{overflow-x:auto;border:1px solid var(--ink3);border-radius:12px}
+.pt-t{width:100%;border-collapse:collapse;font-size:14.5px;min-width:820px}
+.pt-t th{font-family:Plex,monospace!important;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--ink2)}
+.pt-t td{padding:12px 14px;border-bottom:1px solid var(--ink3);vertical-align:top}
+.pt-t td span{display:block;margin-top:3px}
+.pt-t td a{color:var(--paper)}.pt-t td a:hover{color:var(--o)}
+.pt-t td:first-child a{font-family:Plex,monospace!important;font-size:13.5px}
+.pt-t .pw-pill{white-space:nowrap}
+.pt-legal{margin-top:14px;max-width:90ch}
+.pt-bars{display:flex;align-items:flex-end;gap:8px;height:180px;margin:14px 0 6px}
+.pt-bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11.5px;color:var(--mute)}
+.pt-bar i{display:block;width:100%;background:linear-gradient(var(--o),rgba(46,233,255,.25));border-radius:4px 4px 0 0;box-shadow:0 0 14px var(--glow)}
+.pt-bar b{color:var(--soft);font-weight:500}
+.pt-two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media (max-width:700px){.pt-two{grid-template-columns:1fr}}
+.pt-top{padding-left:20px;font-size:15px}.pt-top li{margin:4px 0}
+@media (max-width:620px){.pt-ins-l{grid-template-columns:1fr}}

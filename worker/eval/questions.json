@@ -1983,6 +1983,27 @@
    "expect": [],
    "note": "Fires the web step: the library holds no Aquabattery, and the question asks for the current position. A pass must show web sources with a host and cite them as separate from the coded library.",
    "web": true
+  },
+  {
+   "id": "pw-1",
+   "role": "engineer",
+   "q": "How are the first direct air capture plants doing right now, and what does that mean for a sorbent DAC project I'm designing?",
+   "must": [
+    [
+     "mammoth",
+     "stratos",
+     "climeworks"
+    ],
+    [
+     "sorbent",
+     "regenerat",
+     "steam"
+    ]
+   ],
+   "expect": [
+    "climeworks-mammoth"
+   ],
+   "note": "Plant watch: should use the dated plant records."
   }
  ]
 }

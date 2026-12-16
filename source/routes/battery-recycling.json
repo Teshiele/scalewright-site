@@ -1,0 +1,385 @@
+{
+ "family": "battery-recycling",
+ "title": "Battery recycling (pyro, hydro and direct)",
+ "challenge": "Turn mixed, variable, hazardous end-of-life batteries into battery-grade materials at a cost that beats virgin supply.",
+ "industries": [
+  "batteries",
+  "automotive",
+  "metals refining",
+  "waste management"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "Battery recycling plants are designed on test lots and sized on forecasts of future scrap. The plant receives whatever arrives: mixed formats and chemistries, cells still charged, contaminants, and a cathode mix that keeps moving away from cobalt. Shredding is a fire risk, smelting loses lithium unless extra steps are added, hydrometallurgy has many steps and its North American flagship stopped mid-build on cost, and direct recycling is still in the lab. Lead-acid recycling shows what a mature, single-chemistry loop looks like.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "black-mass-pretreatment",
+   "name": "Discharge, shredding and separation to black mass",
+   "summary": "Packs and cells are discharged or handled inert, shredded (dry under inert gas or wet, submerged), and screened and separated into plastics, copper and aluminium foils and black mass, the mixed cathode and anode powder that goes on to refining.",
+   "unit_ops": [
+    "receiving and sorting",
+    "discharge or inert-atmosphere handling",
+    "dismantling of packs",
+    "shredding (dry inert or submerged)",
+    "screening, magnetic and density separation",
+    "drying",
+    "black mass packaging"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Li-Cycle's spokes made 6,825 t of black mass in 2023 before several were paused or slowed (Li-Cycle, SEC filing, March 2024).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Mechanical and well understood, but feed varies widely by cell format and state of charge, and it is a solids process."
+   },
+   "strengths": [
+    "Industrial dismantling and separation are mechanical and widely practised (Wu et al., 2022)",
+    "Black mass is a tradeable intermediate, so a spoke can run before a refinery exists"
+   ],
+   "watch_outs": [
+    "Fire: EPA found 245 fires caused or likely caused by lithium batteries at 64 waste facilities in 2013-2020, rising from 2 in 2013 to 65 in 2020, mostly from crushing, compaction or shredding (EPA, 2021)",
+    "Binder-bonded cathode is the hardest material to separate from foil (Wu et al., 2022)",
+    "Spoke economics depend on a downstream buyer; Li-Cycle paused its Ontario spoke and slowed others (Li-Cycle, 2024)"
+   ],
+   "failure_modes": [
+    "A charged or damaged cell entering the shredder and going into thermal runaway",
+    "Black mass with copper, aluminium or plastics above the buyer's limits, cutting its value",
+    "Spokes built ahead of the refinery that would have bought their output"
+   ],
+   "control": "State-of-charge checks at receiving, oxygen and temperature in dry shredding, gas detection, black mass assays (Ni, Co, Li, Cu, Al, F) per lot.",
+   "safety": "Thermal runaway and fire, hydrogen fluoride and electrolyte vapours, dust, and stored-battery fire load in the receiving area (EPA, 2021).",
+   "patents": {
+    "note": "Submerged shredding is covered by active patents; check before copying a wet comminution design. Google Patents lists this status; it is Google's assumption, not a legal conclusion.",
+    "examples": [
+     {
+      "number": "US11273453B2",
+      "url": "https://patents.google.com/patent/US11273453B2",
+      "title": "Process, apparatus, and system for recovering materials from batteries",
+      "assignee": "Li-Cycle",
+      "year": 2022,
+      "note": "Submerged size reduction; priority 2017; Google lists it as active to 2038."
+     }
+    ]
+   },
+   "first_tests": [
+    "Run your actual feed mix (formats, chemistries, state of charge) through a pilot shredder and measure fires and near misses",
+    "Agree a black mass specification with a buyer before sizing the spoke",
+    "Fire-test the storage and receiving layout with the local fire service"
+   ],
+   "sources": [
+    "epa-liion-fires-2021",
+    "wu-recycling-2022",
+    "licycle-update-2024",
+    "gp-us11273453"
+   ]
+  },
+  {
+   "id": "pyro-hydro-smelting",
+   "name": "Smelting cells or modules to alloy, then hydrometallurgical refining",
+   "summary": "Cells or modules go straight into a high-temperature smelter; nickel, cobalt and copper report to an alloy that is refined hydrometallurgically to battery salts, while lithium, aluminium and manganese go to slag or flue dust.",
+   "unit_ops": [
+    "feed preparation (little or no dismantling)",
+    "smelting furnace",
+    "off-gas treatment",
+    "alloy granulation",
+    "leaching and solvent extraction refining",
+    "slag or flue dust treatment for lithium"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Umicore's Hoboken smelter, commissioned in 2011, with a stated 7,000 t capacity and upgraded in 2022 for automotive batteries (Umicore, company page, vendor claim). Wu et al. describe pyrometallurgy as mature and commercial mainly in Europe and North America.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Smelting is established; lithium recovery from slag or dust is the newer step."
+   },
+   "strengths": [
+    "Takes mixed and unsorted feed with little pretreatment",
+    "Umicore claims more than 95 per cent recovery of cobalt, copper and nickel and more than 90 per cent of lithium (vendor claim)"
+   ],
+   "watch_outs": [
+    "Lithium, aluminium and manganese go to slag unless extra steps recover them (Wu et al., 2022)",
+    "High energy use and toxic gases are concerns (Wu et al., 2022)",
+    "Suits high-cobalt cells better than low-cobalt EV chemistries, where there is less value in the alloy (Wu et al., 2022)"
+   ],
+   "failure_modes": [
+    "Feed shifting to low-cobalt or LFP chemistries, so the alloy no longer pays for the smelter",
+    "Lithium left in slag with no buyer or process",
+    "Off-gas fluorine and organics that overload gas cleaning"
+   ],
+   "control": "Furnace temperature and slag chemistry, alloy composition, off-gas fluorine and dust, lithium distribution between slag and dust.",
+   "safety": "Molten metal and slag, fluorine and organic off-gas, and stored battery fire load.",
+   "patents": {
+    "note": "Active patents cover lithium-bearing slag. Google Patents lists this status; it is Google's assumption, not a legal conclusion.",
+    "examples": [
+     {
+      "number": "US11603579B2",
+      "url": "https://patents.google.com/patent/US11603579",
+      "title": "Lithium-rich metallurgical slag",
+      "assignee": "Umicore",
+      "year": 2023,
+      "note": "Slag with 3-20 per cent Li2O from smelting spent cells; priority 2016; Google lists it as active to 2037."
+     }
+    ]
+   },
+   "first_tests": [
+    "Price the alloy and slag for the chemistry mix you will receive in five years, not today's",
+    "Test lithium recovery from your own slag or dust",
+    "Model off-gas fluorine load before sizing gas cleaning"
+   ],
+   "sources": [
+    "umicore-pyro-hydro",
+    "wu-recycling-2022",
+    "gp-us11603579"
+   ]
+  },
+  {
+   "id": "black-mass-hydromet",
+   "name": "Black mass leaching and refining to battery salts or intermediates",
+   "summary": "Black mass is leached in acid with a reductant; copper, aluminium and iron are removed, then nickel, cobalt and manganese are separated by solvent extraction or precipitated as mixed hydroxide, and lithium is recovered as carbonate or hydroxide.",
+   "unit_ops": [
+    "acid leach with reductant",
+    "impurity removal (Cu, Al, Fe, F)",
+    "solvent extraction or mixed hydroxide precipitation",
+    "crystallisation of sulfates",
+    "lithium recovery and crystallisation",
+    "effluent treatment"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Wu et al. say hydrometallurgy is used mainly in China (Wu et al., 2022). In North America, Li-Cycle's Rochester refinery was paused in October 2023 with its estimate up to about US$960 million against about US$567 million incurred (Li-Cycle, SEC filing).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "The chemistry is known from primary metals; variable black mass and the number of steps make new plants hard, as Rochester showed."
+   },
+   "strengths": [
+    "Recovers lithium as well as nickel and cobalt",
+    "Lower energy and CO2 than smelting according to the review (Wu et al., 2022)"
+   ],
+   "watch_outs": [
+    "Acidic wastewater and secondary pollution (Wu et al., 2022)",
+    "Separating chemically similar cobalt, nickel and manganese is hard (Wu et al., 2022); see the solvent extraction family",
+    "Rochester's scope was cut to lithium carbonate and mixed hydroxide after costs rose to an estimated US$850 million to US$1 billion in November 2023 (Li-Cycle, 2024)"
+   ],
+   "failure_modes": [
+    "Capital cost growth that stops construction before the plant runs (Rochester, 2023)",
+    "Black mass impurities (copper, aluminium, fluoride, graphite) that the circuit was not designed for",
+    "Product slates that change mid-build as cathode chemistry moves"
+   ],
+   "control": "Leach extraction per metal, impurity levels after each removal step, solvent extraction pH and selectivity, product assays against battery-grade specifications.",
+   "safety": "Acids and reductants such as hydrogen peroxide, hydrogen evolution in leaching, flammable solvent in SX, and fluoride in effluent.",
+   "patents": {
+    "note": "No current patent was verified for this entry; many process patents exist in this field, so search before freezing a flowsheet.",
+    "examples": []
+   },
+   "first_tests": [
+    "Continuous pilot on black mass from your real suppliers, across lots",
+    "Fix the product slate with buyers before engineering, and keep scope stable",
+    "Run an independent cost estimate before construction, not during it"
+   ],
+   "sources": [
+    "wu-recycling-2022",
+    "licycle-update-2024"
+   ]
+  },
+  {
+   "id": "direct-cathode-recycling",
+   "name": "Direct cathode recycling (relithiation)",
+   "summary": "Cathode material is recovered intact from black mass, cleaned of binder and impurities, and relithiated so it can go back into cells without being broken down to metal salts.",
+   "unit_ops": [
+    "cathode separation (froth flotation, magnetic separation)",
+    "binder burnout",
+    "relithiation (solid-state, hydrothermal, electrochemical or ionothermal)",
+    "annealing",
+    "cell testing"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Largely laboratory scale (Wu et al., 2022); Argonne's ReCell work reported coin, half and full cell results and a scale-up facility still in progress in 2019 (Argonne, 2019).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 1,
+    "note": "New steps, solids throughout and few balances proven beyond the lab."
+   },
+   "strengths": [
+    "Keeps the value of the cathode crystal structure; simpler and cleaner in principle (Wu et al., 2022)",
+    "Hydrothermal relithiation restored lithium content close to pristine NMC111 in about one hour in Argonne's lab work"
+   ],
+   "watch_outs": [
+    "Needs cathodes sorted by chemistry; separating similar NMC grades cheaply is unsolved (Argonne, 2019)",
+    "Impurities from processing (copper, aluminium, carbon, binder) hurt performance: copper-substituted NMC622 faded faster (Argonne, 2019)",
+    "Recovered cathode may be an obsolete chemistry by the time cells come back"
+   ],
+   "failure_modes": [
+    "Mixed feed that cannot be sorted to the purity cell makers require",
+    "Product that passes coin cells but fails a cell maker's qualification",
+    "Scale-up where relithiation uniformity drops"
+   ],
+   "control": "Feed chemistry identification, impurity levels, lithium stoichiometry after relithiation, and electrochemical performance against virgin material.",
+   "safety": "Shared with pretreatment (fire, HF); high-temperature calcination; hydrothermal pressure vessels.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Check you can get chemistry-sorted feed in volume before anything else",
+    "Qualify relithiated material in a cell maker's protocol, not only coin cells",
+    "Measure impurity carry-over from your actual black mass"
+   ],
+   "sources": [
+    "anl-direct-cathode-2019",
+    "wu-recycling-2022"
+   ]
+  },
+  {
+   "id": "lead-acid-secondary",
+   "name": "Lead-acid battery breaking and secondary lead smelting",
+   "summary": "Used lead-acid batteries are drained and broken, lead is separated from plastics and acid, smelted in blast or reverberatory furnaces and refined in kettles. The mature benchmark for battery recycling.",
+   "unit_ops": [
+    "draining and breaking",
+    "separation of lead from nonmetallics",
+    "sweating",
+    "blast or reverberatory smelting",
+    "kettle refining and alloying",
+    "baghouses and scrubbers"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "EPA's AP-42 notes that more than 60 per cent of secondary lead comes from scrap car batteries, each holding about 8.2 kg of lead (EPA AP-42 12.11).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "Long-proven; the burden is emissions control, not process risk."
+   },
+   "strengths": [
+    "A single, stable battery chemistry makes the economics simple",
+    "Decades of practice and emission standards to design to"
+   ],
+   "watch_outs": [
+    "Lead particulate and fume, sulfur dioxide and sulfuric acid mist are the emissions of concern (EPA AP-42)",
+    "Blast and reverberatory furnaces make different lead grades (about 10 per cent versus 3-4 per cent antimony), so product sales shape furnace choice (EPA AP-42)"
+   ],
+   "failure_modes": [
+    "Lead emissions or soil contamination that close the site",
+    "Lithium-ion cells mixed into lead-acid feed causing fires in breakers"
+   ],
+   "control": "Furnace and baghouse performance, lead in air at the fence line, acid handling.",
+   "safety": "Lead exposure for workers and neighbours, sulfuric acid, molten metal, sulfur dioxide.",
+   "patents": {
+    "note": "Mature practice; no current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Model fence-line lead against current air standards before choosing a site",
+    "Screen incoming feed for lithium-ion cells"
+   ],
+   "sources": [
+    "epa-ap42-secondary-lead",
+    "epa-liion-fires-2021"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Collecting and preparing scrap near its source",
+   "prefer": "black-mass-pretreatment",
+   "why": "Proven and tradeable output, but design for fire first and secure a black mass buyer."
+  },
+  {
+   "if": "Mixed, unsorted, cobalt-rich feed and access to an existing smelter",
+   "prefer": "pyro-hydro-smelting",
+   "why": "Tolerant of feed; plan lithium recovery from slag or dust and check value as cobalt falls."
+  },
+  {
+   "if": "Black mass to battery-grade salts with lithium recovered",
+   "prefer": "black-mass-hydromet",
+   "why": "The main route; fix scope and cost before construction and pilot on real black mass."
+  },
+  {
+   "if": "Clean, chemistry-sorted cathode scrap, such as from cell manufacturing",
+   "prefer": "direct-cathode-recycling",
+   "why": "The only case where direct recycling can work today; still lab to pilot."
+  },
+  {
+   "if": "Lead-acid batteries",
+   "prefer": "lead-acid-secondary",
+   "why": "Mature; the work is emissions control and keeping lithium cells out."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Sorting mixed NMC cathode chemistries cheaply at scale",
+   "why_thin": "Argonne lists it as a key challenge; published results are lab separations.",
+   "source": "anl-direct-cathode-2019"
+  },
+  {
+   "idea": "Independent public data on lithium recovery from smelter slag at scale",
+   "why_thin": "The recovery figures on record are the vendor's own.",
+   "source": "umicore-pyro-hydro"
+  },
+  {
+   "idea": "Complete counts of battery fires in recycling plants",
+   "why_thin": "EPA notes its news-based data likely undercount incidents.",
+   "source": "epa-liion-fires-2021"
+  }
+ ],
+ "source_list": {
+  "epa-liion-fires-2021": {
+   "title": "An Analysis of Lithium-ion Battery Fires in Waste Management and Recycling (EPA 530-R-21-002)",
+   "publisher": "US Environmental Protection Agency, Office of Resource Conservation and Recovery",
+   "year": 2021,
+   "url": "https://www.epa.gov/system/files/documents/2021-07/lithium-ion-battery-report-update-7.01_508.pdf"
+  },
+  "wu-recycling-2022": {
+   "title": "Progress, Key Issues, and Future Prospects for Li-Ion Battery Recycling",
+   "publisher": "X. Wu, J. Ma, J. Wang, X. Zhang, G. Zhou and Z. Liang, Global Challenges 6(12) 2200067",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9749081"
+  },
+  "licycle-update-2024": {
+   "title": "Li-Cycle Provides Business Update, Following Announcement of $75 Million Investment from Glencore (Form 8-K exhibit)",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "year": 2024,
+   "url": "https://www.sec.gov/Archives/edgar/data/1828811/000162828024011689/pressrelease-licyfy23bus.htm"
+  },
+  "umicore-pyro-hydro": {
+   "title": "Pioneering battery recycling in Europe (company page)",
+   "publisher": "Umicore",
+   "year": null,
+   "url": "https://www.umicore.com/en/about/battery-materials-solutions/battery-recycling-solutions/pyro-hydro-technology/"
+  },
+  "anl-direct-cathode-2019": {
+   "title": "Direct Cathode-to-Cathode Recycling Efforts (ReCell Center, project bat379)",
+   "publisher": "J. Vaughey, Argonne National Laboratory, DOE Vehicle Technologies Office Annual Merit Review",
+   "year": 2019,
+   "url": "https://www.energy.gov/eere/vehicles/articles/direct-cathode-cathode-efforts"
+  },
+  "epa-ap42-secondary-lead": {
+   "title": "AP-42 Section 12.11: Secondary Lead Processing",
+   "publisher": "US Environmental Protection Agency",
+   "year": 1995,
+   "url": "https://www.epa.gov/sites/default/files/2020-11/documents/c12s11_2010.pdf"
+  },
+  "gp-us11273453": {
+   "title": "US11273453B2 Process, apparatus, and system for recovering materials from batteries (Li-Cycle)",
+   "publisher": "Google Patents",
+   "year": 2022,
+   "url": "https://patents.google.com/patent/US11273453B2"
+  },
+  "gp-us11603579": {
+   "title": "US11603579B2 Lithium-rich metallurgical slag (Umicore)",
+   "publisher": "Google Patents",
+   "year": 2023,
+   "url": "https://patents.google.com/patent/US11603579"
+  }
+ }
+}

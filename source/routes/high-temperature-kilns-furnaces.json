@@ -1,0 +1,429 @@
+{
+ "family": "high-temperature-kilns-furnaces",
+ "title": "Kilns, calciners and furnaces (including electrified heat)",
+ "challenge": "Deliver high-temperature heat uniformly at scale, with refractory life, atmosphere control and, increasingly, without fuel.",
+ "industries": [
+  "cement and lime",
+  "glass",
+  "minerals",
+  "battery materials",
+  "food and beverage (steam)"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "High-temperature heat is where industrial emissions concentrate and where electrification is least proven. DOE says over half of manufacturing energy goes to thermal processing and under 5 per cent of it is electrified. Fuel-fired kilns are robust but fail on rings, refractory and solids behaviour. The electric options trade one problem for another: electric kilns and plasma struggle to get heat into the bed at scale, all-electric glass furnaces are limited in size and life, thermal storage depends on power prices, and hydrogen changes the furnace atmosphere in ways not yet well studied.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "fuel-fired-rotary-kiln",
+   "name": "Fuel-fired rotary kiln or calciner",
+   "summary": "An inclined rotating refractory-lined cylinder heated by a burner flame, with solids moving counter-current to hot gas. The workhorse for cement clinker, lime, and many minerals and battery-material calcinations.",
+   "unit_ops": [
+    "feed preparation",
+    "preheater or precalciner (cement)",
+    "rotary kiln with burner",
+    "cooler",
+    "off-gas handling and dust collection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard in cement, lime and minerals. DOE notes that process heating uses more energy than any other industrial operation, mostly from fossil fuels, and that under 5 per cent of thermal operations are electrified (DOE, 2022).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Proven equipment; a new feed brings solids-handling risk (sticking, dusting, rings) that small tests often miss."
+   },
+   "strengths": [
+    "Robust, high-throughput and tolerant of feed variation",
+    "Flames with soot and particles radiate strongly, which is why fuel firing transfers heat well to the bed (Fakt et al., 2025)"
+   ],
+   "watch_outs": [
+    "Ring formation: one plant averaged about one ring a month over three years, about 70 per cent causing unscheduled shutdowns of about three days (Pisaroni et al., 2012)",
+    "Rings come from local overheating that raises the liquid phase in the charge, often where the flame strikes the wall (Pisaroni et al., 2012)",
+    "Fuel is the main emission source alongside process CO2 in calcination"
+   ],
+   "failure_modes": [
+    "Rings and build-up that stop the kiln",
+    "Refractory damage from flame impingement or thermal cycling",
+    "Product that is under- or over-burnt because bed residence time and temperature differ from the pilot"
+   ],
+   "control": "Burner settings and air-to-fuel ratio (in the paper, raising it from 9 to 12 stopped a growing ring within four hours), shell temperature scanning, bed and off-gas temperature, and product quality by free lime or similar.",
+   "safety": "Hot surfaces, fuel handling, carbon monoxide, dust, and hot clinker or calcine in coolers.",
+   "patents": {
+    "note": "Mature equipment; no current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Pilot kiln runs on the real feed to find sticking and ring temperatures",
+    "Measure the liquid-phase onset temperature of the feed",
+    "Model flame shape and wall temperature before fixing the burner"
+   ],
+   "sources": [
+    "doe-idr-2022",
+    "pisaroni-rings-2012",
+    "fakt-plasma-kiln-2025"
+   ]
+  },
+  {
+   "id": "electric-rotary-kiln",
+   "name": "Electrically heated rotary kiln for calcination",
+   "summary": "A rotary kiln heated electrically (for example through the shell or with resistive elements) rather than by a flame, so the calcination CO2 leaves undiluted and ready for capture.",
+   "unit_ops": [
+    "feed preparation",
+    "electrically heated rotary kiln",
+    "CO2 off-gas collection",
+    "product cooling"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "VTT ran a container-sized pilot kiln in Finland from November 2021 to October 2022 with Finnsementti and Nordkalk; the best lime runs were close to product grade, and VTT was seeking a partner to build a larger kiln (VTT, 2022).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 1,
+    "note": "The heating method is new at scale; solids and heat transfer to the bed are the scale-up risks."
+   },
+   "strengths": [
+    "Pure CO2 from the precalcination step (VTT, 2022)",
+    "No combustion gases to dilute the off-gas"
+   ],
+   "watch_outs": [
+    "Demonstrated around 1,000 C for calcination; clinkering needs higher temperatures (VTT, 2022)",
+    "Pilot scale only, with no output capacity published (VTT, 2022)",
+    "Power price and grid connection decide the economics"
+   ],
+   "failure_modes": [
+    "Heat transfer through the shell or from elements that does not scale with diameter",
+    "Element or shell material life at temperature",
+    "Product quality that holds at pilot but not at higher throughput"
+   ],
+   "control": "Wall and bed temperature profile, power per zone, CO2 purity and product calcination degree.",
+   "safety": "High-voltage equipment at high temperature, hot surfaces, CO2 asphyxiation risk around concentrated off-gas.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Calcine your real feed at the target temperature in a pilot electric kiln and check product grade",
+    "Calculate heat flux per unit wall area at full diameter, not pilot diameter",
+    "Price electricity at the hours the kiln must run"
+   ],
+   "sources": [
+    "vtt-electric-kiln-2022"
+   ]
+  },
+  {
+   "id": "plasma-heated-kiln",
+   "name": "Plasma-heated rotary kiln for cement clinker",
+   "summary": "Electrically generated plasma (for example using recycled CO2 as the working gas) replaces the fuel flame in the clinker kiln, removing fuel emissions and leaving a concentrated CO2 off-gas.",
+   "unit_ops": [
+    "plasma generators",
+    "gas recirculation",
+    "rotary kiln",
+    "particle injection to aid radiation",
+    "CO2 off-gas handling"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Modelled at demonstration scale (8 MWel) from a 50 kWel test; the authors say the plasma temperature profile still needs experimental validation (Fakt et al., 2025).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 20,
+    "waste_typical": 1,
+    "note": "New heating step and gas loop, solids, and balances proven only in models and small tests."
+   },
+   "strengths": [
+    "Avoids NOx from air and gives a concentrated CO2 stream; replacing fuel could cut process CO2 by up to 40 per cent (Fakt et al., 2025)"
+   ],
+   "watch_outs": [
+    "CO2 plasma lacks the soot and particles that make flames radiate: in the reference case only about 22 per cent of heat reached the bed and the bed reached about 1,390 C against about 1,450 C needed (Fakt et al., 2025)",
+    "Tilting the plasma and adding particles raised bed heat to about 73 per cent in the model (Fakt et al., 2025)",
+    "Commercial plasma generators top out near 8 MWel while one kiln can need over 200 MW (Fakt et al., 2025)"
+   ],
+   "failure_modes": [
+    "Too little heat to the bed and very hot flue gas, so clinker does not form",
+    "Needing dozens of plasma units per kiln, each a failure point",
+    "Electrode and refractory wear at plasma temperatures"
+   ],
+   "control": "Bed temperature and clinker quality, flue gas temperature, plasma power and gas flow, particle loading.",
+   "safety": "High-power electrical equipment, very high gas temperatures, CO2-rich atmospheres.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure plasma temperature profile and radiation at a scale above 50 kW",
+    "Check refractory and electrode life under plasma",
+    "Count the generators a full kiln needs and price their availability"
+   ],
+   "sources": [
+    "fakt-plasma-kiln-2025"
+   ]
+  },
+  {
+   "id": "electric-glass-melting",
+   "name": "All-electric and hybrid glass melting furnaces",
+   "summary": "Glass is melted by Joule heating through electrodes in the melt (cold-top all-electric), or by a hybrid furnace where electric boost supplies much of the energy alongside fuel firing.",
+   "unit_ops": [
+    "batch and cullet preparation",
+    "electrode-boosted or all-electric melter",
+    "refining and conditioning",
+    "forming"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The largest commercial electric furnaces run at about 300 t a day, against up to 900 t a day for new fuel-fired furnaces (Glass Futures, 2019). DOE selected hybrid electric furnace demonstrations at Libbey (up to 80 per cent electric melting energy, up to US$45.1 million) and Gallo Glass (up to US$75 million) (DOE OCED).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "All-electric is proven at small to medium scale; large hybrid furnaces are at demonstration."
+   },
+   "strengths": [
+    "Cold-top electric furnaces are cheaper to build and more efficient, with near-zero NOx and SOx (Glass Futures, 2019)",
+    "Hybrids keep fuel flexibility and can balance load (Glass Futures, 2019)"
+   ],
+   "watch_outs": [
+    "Shorter furnace life: 6-8 years for cold-top electric against 12-15 for gas-fired (Glass Futures, 2019)",
+    "Large furnaces will likely need some top heat to melt coloured glass to the same quality (Glass Futures, 2019)",
+    "Electricity costs more than gas, and grid and site upgrades are large capital items (Glass Futures, 2019)"
+   ],
+   "failure_modes": [
+    "Scaling an all-electric design past about 300 t a day without proven experience",
+    "Glass quality or colour off-spec in a large electric melt",
+    "Early rebuild because of shorter campaign life"
+   ],
+   "control": "Electrode power distribution, melt temperature profile, glass redox and quality, electrode wear.",
+   "safety": "High-current electrical systems in molten glass, hot surfaces, batch dust.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Confirm the glass type and colour can be melted electrically to your quality",
+    "Price the grid connection and the shorter campaign life in the business case",
+    "Visit or obtain data from an operating electric furnace at your size"
+   ],
+   "sources": [
+    "glass-futures-2019",
+    "oced-idp-heat"
+   ]
+  },
+  {
+   "id": "thermal-storage-heat",
+   "name": "Electrically charged thermal storage delivering process heat",
+   "summary": "Electricity, often from cheap or variable renewables, heats a solid storage medium such as brick; air or gas flowing through it delivers steady heat or steam to the process when needed.",
+   "unit_ops": [
+    "electric heaters",
+    "solid storage medium",
+    "gas flow and heat exchange",
+    "steam generation or direct hot gas",
+    "controls and grid interface"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "DOE selected Diageo for up to US$75 million to demonstrate Rondo heat batteries with electric boilers and onsite renewables at Shelbyville, Kentucky and Plainfield, Illinois (DOE OCED). A Rondo patent describes continuous heat above 900 C from a solid medium (US12291982B2).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "New system integration; the heat use downstream is conventional."
+   },
+   "strengths": [
+    "Decouples when power is bought from when heat is used",
+    "Can feed existing steam or hot-gas systems"
+   ],
+   "watch_outs": [
+    "Most deployments are demonstrations backed by public money (DOE OCED)",
+    "Performance and temperature figures come mainly from vendors and patents, not independent operating data",
+    "Thermal runaway and outlet temperature control are design issues, as a Rondo patent on discharge sequencing shows (US11572809B2)"
+   ],
+   "failure_modes": [
+    "Power prices or grid charges that remove the cheap charging window",
+    "Heater or storage medium degradation at temperature",
+    "Heat delivery that cannot match the process's load swings"
+   ],
+   "control": "State of charge, outlet temperature, charge scheduling against power prices, heater element temperatures.",
+   "safety": "Very hot solid inventory, high-voltage heaters, hot gas ducts.",
+   "patents": {
+    "note": "Active patents cover storage design and discharge control. Google Patents lists this status; it is Google's assumption, not a legal conclusion.",
+    "examples": [
+     {
+      "number": "US11572809B2",
+      "url": "https://patents.google.com/patent/US11572809",
+      "title": "Thermal energy storage system with alternating discharge operation",
+      "assignee": "Rondo Energy",
+      "year": 2023,
+      "note": "Lead-lag discharge to avoid thermal runaway; priority 2020; Google lists it as active to 2041."
+     },
+     {
+      "number": "US12291982B2",
+      "url": "https://patents.google.com/patent/US12291982",
+      "title": "Thermal energy storage systems for use in material processing",
+      "assignee": "Rondo Energy",
+      "year": 2025,
+      "note": "Priority 2020; Google lists it as active to 2041."
+     }
+    ]
+   },
+   "first_tests": [
+    "Model your load profile against hourly power prices for a full year",
+    "Ask for independent operating data, not vendor efficiency claims",
+    "Check the temperature your process needs against what the store can deliver at the end of discharge"
+   ],
+   "sources": [
+    "oced-idp-heat",
+    "gp-us11572809",
+    "gp-us12291982"
+   ]
+  },
+  {
+   "id": "hydrogen-fired-furnace",
+   "name": "Hydrogen or hydrogen-blend firing in high-temperature furnaces",
+   "summary": "Hydrogen replaces part or all of the natural gas in existing burners, keeping the furnace design while removing combustion CO2.",
+   "unit_ops": [
+    "hydrogen supply and storage",
+    "burner replacement or modification",
+    "furnace",
+    "flue gas handling"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The UK Glass Futures study found hydrogen substitution barely studied for glass melting (Glass Futures, 2019); no commercial furnace example was verified for this entry.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 1,
+    "note": "The furnace is familiar; the fuel's effect on product and refractory is the unknown."
+   },
+   "strengths": [
+    "Keeps existing furnace types and flame heating"
+   ],
+   "watch_outs": [
+    "Lower Wobbe number, so higher flows for the same heat, and a flame that radiates poorly (Glass Futures, 2019)",
+    "NOx rises if nitrogen is present; going beyond about an 80/20 hydrogen-gas blend needs major capital changes (Glass Futures, 2019)",
+    "High water vapour in combustion gases has unknown effects on product and refractories; lead glasses showed crystal formation in tests (Glass Futures, 2019)"
+   ],
+   "failure_modes": [
+    "Product quality changes from the different atmosphere",
+    "Refractory damage of unknown rate",
+    "Hydrogen supply cost or availability that the business case assumed away"
+   ],
+   "control": "Flame temperature and shape, NOx, furnace atmosphere and product quality.",
+   "safety": "Hydrogen leaks and explosion risk (ATEX zoning and stainless pipework noted by Glass Futures), invisible flames.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Trial firing on a production or pilot furnace with product quality checks",
+    "Refractory exposure tests under high water vapour",
+    "Secure a priced hydrogen supply before design"
+   ],
+   "sources": [
+    "glass-futures-2019"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "New calcination or clinker capacity needed now",
+   "prefer": "fuel-fired-rotary-kiln",
+   "why": "Proven; pilot your feed for sticking and rings and plan for capture or fuel switching later."
+  },
+  {
+   "if": "Calcination below about 1,000 C where pure CO2 is valuable",
+   "prefer": "electric-rotary-kiln",
+   "why": "Pilot-proven for lime; scale-up of heat transfer is the open question."
+  },
+  {
+   "if": "Clinkering at about 1,450 C without fuel",
+   "prefer": "plasma-heated-kiln",
+   "why": "Still at modelling and small test; treat as research."
+  },
+  {
+   "if": "Glass melting up to a few hundred tonnes a day",
+   "prefer": "electric-glass-melting",
+   "why": "All-electric is proven at this size; plan for shorter campaigns and grid capacity."
+  },
+  {
+   "if": "Steam or hot air below storage temperature, with access to cheap power hours",
+   "prefer": "thermal-storage-heat",
+   "why": "Demonstration stage; model a year of power prices and ask for independent data."
+  },
+  {
+   "if": "Keep an existing furnace and remove combustion CO2",
+   "prefer": "hydrogen-fired-furnace",
+   "why": "Possible in blends; test product and refractory effects first."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Plasma kiln heat transfer measured at multi-megawatt scale",
+   "why_thin": "Published work extrapolates from a 50 kW test.",
+   "source": "fakt-plasma-kiln-2025"
+  },
+  {
+   "idea": "All-electric glass furnaces above about 300 t a day",
+   "why_thin": "No commercial example at the size of large fuel-fired furnaces.",
+   "source": "glass-futures-2019"
+  },
+  {
+   "idea": "Long-term effects of hydrogen combustion on furnace refractories",
+   "why_thin": "The UK study found them unstudied.",
+   "source": "glass-futures-2019"
+  }
+ ],
+ "source_list": {
+  "doe-idr-2022": {
+   "title": "U.S. Department of Energy's Industrial Decarbonization Roadmap (DOE/EE-2635)",
+   "publisher": "US Department of Energy",
+   "year": 2022,
+   "url": "https://www.energy.gov/sites/default/files/2022-09/Industrial%20Decarbonization%20Roadmap.pdf"
+  },
+  "pisaroni-rings-2012": {
+   "title": "Counteracting ring formation in rotary kilns",
+   "publisher": "M. Pisaroni, R. Sadi and D. Lahaye, Journal of Mathematics in Industry 2, 3",
+   "year": 2012,
+   "url": "https://link.springer.com/article/10.1186/2190-5983-2-3"
+  },
+  "vtt-electric-kiln-2022": {
+   "title": "Revolutionary electric rotary kiln ready to be scaled for more environmentally friendly cement production after successful customer testing",
+   "publisher": "VTT Technical Research Centre of Finland",
+   "year": 2022,
+   "url": "https://www.vttresearch.com/en/news-and-ideas/revolutionary-electric-rotary-kiln-ready-be-scaled-more-environmentally-friendly"
+  },
+  "fakt-plasma-kiln-2025": {
+   "title": "Evaluating Heat Transfer Conditions in a Plasma-Heated Rotary Kiln for Cement Production",
+   "publisher": "A. Fakt, A. Gunnarsson, K. Andersson, F. Normann and B. Wilhelmsson, Industrial & Engineering Chemistry Research 64(16) 8329-8338",
+   "year": 2025,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12023457/"
+  },
+  "glass-futures-2019": {
+   "title": "Alternative Fuel Switching Technologies for the Glass Sector (Industrial Fuel Switching Phase 2, final report)",
+   "publisher": "Glass Futures Ltd for the UK Department for Business, Energy and Industrial Strategy",
+   "year": 2019,
+   "url": "https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/866364/Phase_2_-_Glass_Futures_-_Fuel_Switching_Tech_for_Glass_Sector.pdf"
+  },
+  "oced-idp-heat": {
+   "title": "Industrial Demonstrations Program Selections for Award Negotiations: Heat",
+   "publisher": "US Department of Energy, Office of Clean Energy Demonstrations",
+   "year": 2024,
+   "url": "https://www.energy.gov/oced/industrial-demonstrations-program-selections-award-negotiations-heat"
+  },
+  "gp-us11572809": {
+   "title": "US11572809B2 Thermal energy storage system with alternating discharge operation (Rondo Energy)",
+   "publisher": "Google Patents",
+   "year": 2023,
+   "url": "https://patents.google.com/patent/US11572809"
+  },
+  "gp-us12291982": {
+   "title": "US12291982B2 Thermal energy storage systems for use in material processing (Rondo Energy)",
+   "publisher": "Google Patents",
+   "year": 2025,
+   "url": "https://patents.google.com/patent/US12291982"
+  }
+ }
+}
