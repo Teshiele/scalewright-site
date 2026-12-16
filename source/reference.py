@@ -231,17 +231,15 @@ def build(g, L):
 <p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they cost a plant</em>{ast()}</h1>
 <p class="lede chero-l">Ask about your own project. You get the decision you are actually facing, what it cost the people who got it wrong, and a source for every line of it.</p>
-{(f"""<form class="ccard" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
-<div class="cc-s"><span class="cc-sl">Answer me as a</span> {' '.join(f'<a href="/ask/?role={k}">{SEAT_SHORT.get(k, r["name"])}</a>' for k, r in R.items())}</div>
-<label class="vh" for="h5q">Ask about your scale-up</label>
-<textarea id="h5q" rows="3" maxlength="1500" placeholder="We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?" onkeydown="if(event.key==='Enter'&amp;&amp;!event.shiftKey){{event.preventDefault();this.form.requestSubmit()}}"></textarea>
-<div class="cc-f"><p class="cc-h mb0">Reads the library, then answers with its sources. Free, no sign-up, nothing kept.</p>
-<button class="cc-go" type="submit">Ask<span aria-hidden="true">&rarr;</span></button></div>
-</form>
+{(f"""<div class="ccard ccon">
+<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up assistant</span>
+<span class="cc-live">{S["n"]} cases &middot; {S["src"]} sources &middot; 27 audits &middot; {len(BOOKS)} books loaded</span></div>
+<!--FT-ASK-FORM-->
+</div>
 <div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
-{proof}
 <p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p>
 </div></section>
+<section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 {f'''<section class="dark tight"><div class="wrap">
 <div class="g2"><div><p class="kick">What sits behind the answers</p><h2 class="big mb0">{S["n"]} scale-ups,<br><em>coded the same way.</em></h2></div>
 <p class="lede w">Every case comes from public sources only, coded by stage, gate, outcome and what went wrong. Nothing is guessed, and each answer shows which cases and reports it used. <a href="/cases/method/">How the coding works</a>.</p></div>
@@ -264,7 +262,10 @@ def build(g, L):
 <div>{g.optin()}</div></div></section>'''
     page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
-         home, tail=PICK_JS, bodycls='lib', head=CASES_CSS if HAS else '')
+         home, tail=PICK_JS, bodycls='lib',
+         # the home page IS the assistant, so its stylesheet is part of the page; ask.js still waits
+         # for the first interaction. ask.css carries the same version as gen.V_DOCK.
+         head=(CASES_CSS if HAS else '') + (f'<link rel="stylesheet" href="/assets/css/ask.css?v={g.V_DOCK}">' if g.ASK and HAS else ''))
 
     # ---------------- one landing page per role ----------------
     # Fix: a visitor should see one real, sourced answer before being asked to type a question into a text box.

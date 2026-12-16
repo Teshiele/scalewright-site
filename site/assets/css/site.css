@@ -839,28 +839,30 @@ body.ftp-on{overflow:hidden}
 @media print{.ftdock,.ftpanel,.ftscrim{display:none}}
 
 /* ---- home as a console: the assistant is the page ---- */
-.chero{padding-top:46px;padding-bottom:66px}
+.chero{padding-top:38px;padding-bottom:60px}
 .chero .wrap{max-width:860px;text-align:center}
-.chero h1{margin:0 0 20px}
+.chero h1{margin:0 0 16px}
 .chero .rot-k{justify-content:center}
-.chero-l{max-width:64ch;margin:0 auto 26px}
+.chero-l{max-width:64ch;margin:0 auto 22px}
 .ccard{position:relative;margin:0 0 20px;text-align:left;padding:18px 18px 14px;border-radius:20px;
   border:1px solid rgba(46,233,255,.38);background:linear-gradient(180deg,#0D141D,#0A0E14);
   box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 60px rgba(46,233,255,.07)}
 .ccard:focus-within{border-color:var(--o);box-shadow:0 20px 60px rgba(0,0,0,.45),0 0 0 3px rgba(46,233,255,.16)}
-.cc-s{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 12px}
-.cc-sl{font:500 11.5px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:3px}
-.cc-s a{padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#0B1119;color:#BAC3D0;
-  font:500 13.5px/1 Grotesk,sans-serif;text-decoration:none;white-space:nowrap}
-.cc-s a:hover{border-color:var(--o);color:#EEF2F7;background:rgba(46,233,255,.08)}
-.ccard textarea{display:block;width:100%;resize:none;border:0;outline:0;background:none;color:#EEF2F7;
-  font:400 18px/1.5 Grotesk,sans-serif;padding:4px 2px 10px}
-.ccard textarea::placeholder{color:#6F7B8A}
-.cc-f{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;border-top:1px solid #16202C}
-.cc-h{font:400 13px/1.45 Grotesk,sans-serif;color:var(--mute);max-width:46ch}
-.cc-go{flex:none;display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border:0;border-radius:999px;
-  background:var(--o);color:#05080C;font:600 15.5px/1 Grotesk,sans-serif;cursor:pointer;box-shadow:0 0 26px rgba(46,233,255,.32)}
-.cc-go:hover{filter:brightness(1.08)}
+.ccon{padding:0;overflow:hidden;text-align:left}
+.cc-bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #16202C;background:#0B1119}
+.cc-dot{width:8px;height:8px;border-radius:50%;background:var(--o);box-shadow:0 0 9px var(--o);flex:none}
+.cc-t{font:500 12px/1 Plex,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
+.cc-live{margin-left:auto;font:400 12px/1 Plex,monospace;letter-spacing:.06em;color:var(--mute);text-align:right}
+/* the real assistant form, wearing the console's clothes */
+.ccon .aform{margin:0;max-width:none;background:none;border:0;border-radius:0;padding:16px 16px 12px}
+.ccon .aseat-l{margin:0 0 8px}
+.ccon .aform textarea{border:0;background:none;padding:2px 2px 10px;min-height:92px;resize:none;font-size:18px}
+.ccon .aform textarea:focus{box-shadow:none}
+.ccon .aintake{margin:4px 0 10px;background:#0B1119}
+.ccon .mrow{padding-top:12px;border-top:1px solid #16202C}
+.ccon .mrow .btn{border-radius:999px;padding:13px 28px}
+.aseat-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chome-a{padding-top:10px;padding-bottom:30px}
 .cqs-l{font:500 11.5px/1 Plex,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);align-self:center;margin-right:3px}
 .cqs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:0 0 26px}
 .cq{display:inline-block;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#0C1219;
@@ -871,9 +873,10 @@ body.ftp-on{overflow:hidden}
 .cnums{margin-top:30px}
 .cseats{max-width:none}
 @media (max-width:760px){.chero{padding-top:40px;padding-bottom:48px}
-  .ccard{padding:14px 14px 12px;border-radius:16px}
-  .ccard textarea{font-size:16.5px}
-  .cc-f{flex-direction:column;align-items:stretch;gap:12px}
-  .cc-h{max-width:none;text-align:left}
-  .cc-go{width:100%;justify-content:center}
+  .ccard{border-radius:16px}
+  .cc-bar{flex-wrap:wrap;row-gap:4px;padding:10px 14px}
+  .cc-live{margin-left:0;width:100%;text-align:left;font-size:11px}
+  .ccon .aform{padding:14px 14px 10px}
+  .ccon .aform textarea{font-size:16.5px;min-height:110px}
+  .cc-live{font-size:11px}
   .cqs{justify-content:flex-start}.cq{font-size:14px}}

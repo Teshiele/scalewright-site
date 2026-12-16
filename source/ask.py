@@ -184,11 +184,13 @@ scope = (f'In the library: {kinds["book"]} passages from four books, {len(data["
          + (f' and {len(REPORTS)} full government reports.' if CONF.get('report_library') else '.'))
 
 def ask_form(rows=5, note=True, ctx_attr=''):
-    """The assistant's form. Used by the /ask/ page and by the docked panel on every other page,
-       so the two cannot drift apart. ctx_attr carries the page the panel was opened from."""
+    """The assistant's form. Used by the /ask/ page, by the home page and by the docked panel on every
+       other page, so the three cannot drift apart. ctx_attr carries the page it was opened from, and,
+       on the home page, data-lazy so that assistant.js only loads the rest on the first interaction."""
     return (f'<form class="aform" id="aform" data-api="{esc(api + "/ask" if api else "")}" data-scope="{esc(scope)}"'
             f' data-sitekey="{esc(site_key)}"{ctx_attr}>\n'
-            f'<div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>\n'
+            '<p class="aseat-l" id="aseatl">Asking as</p>\n'
+            f'<div class="aroles" role="group" aria-labelledby="aseatl">{role_btns}</div>\n'
             f'<div class="ajobs" id="ajobs">{job_btns}</div>\n'
             '<label for="aq" class="sr">Your question</label>\n'
             f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>\n'
@@ -197,8 +199,9 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             '<div class="aif" id="aif"></div></details>\n'
             '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>\n'
             '<div id="atsw" class="tsw"></div>\n'
-            + (f'<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>\n' if note
-               else '<p class="small mute mb0">Please leave out confidential details. Your question is not kept. <a href="/ask/">Open the full assistant</a>.</p>\n')
+            + ({True: f'<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>\n',
+                False: '<p class="small mute mb0">Please leave out confidential details. Your question is not kept. <a href="/ask/">Open the full assistant</a>.</p>\n',
+                'home': '<p class="small mute mb0">Every answer shows its sources. Leave out confidential details: your question is not kept.</p>\n'}[note])
             + '</form>')
 
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
@@ -229,6 +232,16 @@ panel = ('<div class="ftp-h"><p class="kick mb0">Scale-up assistant</p>'
          + '<section id="ares" hidden><div id="aout"></div></section>')
 open(OUT + '/ask/panel.html', 'w', encoding='utf-8').write(panel)
 shutil.copy(os.path.join(HERE, 'dock.js'), OUT + '/assets/js/dock.js')
+
+HOME = OUT + '/index.html'
+if os.path.exists(HOME):
+    h = open(HOME, encoding='utf-8').read()
+    if '<!--FT-ASK-FORM-->' in h:
+        h = h.replace('<!--FT-ASK-FORM-->', ask_form(rows=3, note='home', ctx_attr=' data-lazy="1"'))
+        open(HOME, 'w', encoding='utf-8').write(h)
+        print('home: assistant placed inline')
+    else:
+        print('home: NO MARKER, the home page has no assistant')
 shutil.copy(os.path.join(HERE, 'ask.js'), OUT + '/assets/js/ask.js')
 shutil.copy(os.path.join(HERE, 'ask.css'), OUT + '/assets/css/ask.css')
 

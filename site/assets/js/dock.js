@@ -2,7 +2,58 @@
    beside what you are reading, carrying that page as its context. Nothing is loaded until it is opened:
    the panel markup, the two stylesheets, the bot check and ask.js all arrive on the first open. */
 (function () {
-  var B = document.getElementById('ftdock'); if (!B) return;
+  var B = document.getElementById('ftdock');
+
+  /* The home page carries the real form already (ask.py put it there), so nothing is fetched: the first
+     time someone touches it, we load the stylesheet, the bot check and ask.js, then replay what they did. */
+  if (!B) {
+    var HF = document.querySelector('#aform[data-lazy]'); if (!HF) return;
+    var hv = (document.querySelector('script[src*="/assets/js/dock.js"]') || {}).src || '';
+    hv = (hv.match(/v=([0-9]+)/) || [0, '1'])[1];
+    var hKey = HF.dataset.sitekey || '', hLoaded = false, hBusy = false;
+    function hcss(href) { if (!document.querySelector('link[href="' + href + '"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); } }
+    var hQueue = [];
+    function hload(then) {
+      if (hLoaded) { then && then(); return; }
+      if (then) hQueue.push(then);
+      if (hBusy) return; hBusy = true;
+      hcss('/assets/css/ask.css?v=' + hv);
+      if (hKey) { var t = document.createElement('script'); t.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; document.body.appendChild(t); }
+      var sc = document.createElement('script'); sc.src = '/assets/js/ask.js?v=' + hv;
+      sc.onload = function () { hLoaded = true; hBusy = false; hQueue.splice(0).forEach(function (f) { f(); }); };
+      sc.onerror = function () { hBusy = false; HF.action = '/ask/'; HF.method = 'get'; };
+      document.body.appendChild(sc);
+    }
+    HF.addEventListener('focusin', function () { hload(); });
+    HF.addEventListener('click', function (e) {
+      if (hLoaded) return;                /* ask.js owns the buttons from here */
+      var r = e.target.closest && e.target.closest('.arole');
+      hload(r ? function () { r.click(); } : null);
+    }, true);
+    HF.addEventListener('submit', function (e) {
+      if (hLoaded) return;             /* ask.js owns it from here */
+      e.preventDefault(); e.stopPropagation();
+      hload(function () { HF.requestSubmit(); });
+    }, true);
+    /* the example questions fill the box instead of leaving the page */
+    [].slice.call(document.querySelectorAll('.cq')).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        var u = new URL(a.href, location.origin), q = u.searchParams.get('q'), role = u.searchParams.get('role');
+        var ta = HF.querySelector('#aq'); if (ta) { ta.value = q || ''; ta.focus(); }
+        hload(function () {
+          var t2 = HF.querySelector('#aq');
+          if (t2) { t2.value = q || ''; t2.dispatchEvent(new Event('input')); }
+          var b2 = HF.querySelector('.arole[data-role="' + role + '"]');
+          if (b2 && b2.getAttribute('aria-pressed') !== 'true') b2.click();
+          if (t2) t2.focus();
+        });
+      });
+    });
+    return;
+  }
+
   var V = B.dataset.v || '1', KEY = B.dataset.sitekey || '', loaded = false, loading = false;
   var P = document.getElementById('ftpanel'), SC = document.getElementById('ftscrim');
   var lastFocus = null;

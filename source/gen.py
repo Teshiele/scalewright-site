@@ -148,7 +148,10 @@ def nextstep(path):
 # panel with the same form that /ask/ carries, the first time a visitor opens it. Nothing loads until then.
 NODOCK = ('/', '/ask/', '/review/', '/404.html')   # the home page is the assistant already
 def dock(path):
-    if not ASK or path in NODOCK or path.startswith('/read/'): return ''
+    if not ASK: return ''
+    # The home page carries the assistant inline, so it needs the loader but no button or panel.
+    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
+    if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
             f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}">'
             '<span class="ftdot" aria-hidden="true"></span>Ask about this page</button>'
