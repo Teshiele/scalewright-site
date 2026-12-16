@@ -1,2 +1,10 @@
 CREATE TABLE IF NOT EXISTS shares (id TEXT PRIMARY KEY, created TEXT NOT NULL, del_hash TEXT NOT NULL, body TEXT NOT NULL, views INTEGER NOT NULL DEFAULT 0);
 CREATE INDEX IF NOT EXISTS shares_created ON shares (created);
+-- Accounts (email sign-in, no passwords), saved project files with a gate tracker, and the monthly check-in.
+CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, created TEXT NOT NULL, digest INTEGER NOT NULL DEFAULT 1, last_digest TEXT);
+CREATE TABLE IF NOT EXISTS login_tokens (hash TEXT PRIMARY KEY, email TEXT NOT NULL, expires TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS sessions_user ON sessions (user_id);
+CREATE TABLE IF NOT EXISTS projects (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, body TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS projects_user ON projects (user_id);
+CREATE TABLE IF NOT EXISTS case_seen (slug TEXT PRIMARY KEY, first_seen TEXT NOT NULL);

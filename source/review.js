@@ -215,7 +215,7 @@
         body: JSON.stringify({ doc: doc, kind: st.kind, role: st.role, focus: $('#rfocus').value.trim(), pages: st.pages, token: r[0] }) });
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (x) {
-        if (!x.ok) throw new Error(x.j && x.j.error || 'The reviewer is not available right now.');
+        if (!x.ok) throw new Error(x.j && x.j.message || 'The reviewer is not available right now.');
         return lib().then(function (d) { show(x.j, d); });
       }).catch(function (err) {
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err && err.message === 'check' ? 'The bot check did not complete. Please try again.' : (err && err.message) || 'Something went wrong. Please try again.') + '</p></div>';

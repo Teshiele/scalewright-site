@@ -21,6 +21,14 @@ PER_IP_DAY = "6"
 REVIEW_CAP = "5"
 REVIEW_PER_IP = "2"
 
+# Email sign-in sends from this address (the domain must be verified in Resend). Secret: RESEND_API_KEY.
+MAIL_FROM = "First Tonne <hello@firsttonne.com>"
+SITE_URL = "https://firsttonne.com"
+
+# The monthly check-in: runs daily at 06:00 UTC and writes to readers whose last check-in was 28+ days ago.
+[triggers]
+crons = ["0 6 * * *"]
+
 [[durable_objects.bindings]]
 name = "LIMITER"
 class_name = "Limiter"
