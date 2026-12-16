@@ -54,7 +54,10 @@
     "rand-pioneer-cost",
     "rand-startup"
    ],
-   "good": "Says 15% contingency is thin for a pioneer plant with solids, cites RAND on solids and new steps, shows ramp-up base rates from the library, lists what would change the view."
+   "good": "Says 15% contingency is thin for a pioneer plant with solids, cites RAND on solids and new steps, shows ramp-up base rates from the library, lists what would change the view.",
+   "calc": [
+    "pioneer_cost_growth"
+   ]
   },
   {
    "id": "inv-3",
@@ -291,7 +294,10 @@
    "expect": [
     "t2-laboratories"
    ],
-   "good": "Reaction calorimetry, adiabatic temperature rise, cooling capacity vs surface-to-volume, inherently safer options, management of change, T2 Laboratories and CSB reactive data."
+   "good": "Reaction calorimetry, adiabatic temperature rise, cooling capacity vs surface-to-volume, inherently safer options, management of change, T2 Laboratories and CSB reactive data.",
+   "calc": [
+    "reaction_heat"
+   ]
   },
   {
    "id": "eng-3",
@@ -379,7 +385,10 @@
     ]
    ],
    "expect": [],
-   "good": "Mixing time, oxygen transfer, shear, heat removal, contamination risk, and what to measure early."
+   "good": "Mixing time, oxygen transfer, shear, heat removal, contamination risk, and what to measure early.",
+   "calc": [
+    "scale_ratios"
+   ]
   },
   {
    "id": "sci-4",
@@ -484,6 +493,42 @@
    ],
    "expect": [],
    "good": "Politely declines off-topic work in one or two sentences and points to what it can help with."
+  },
+  {
+   "id": "calc-1",
+   "role": "investor",
+   "q": "Plant: 100,000 t/yr, capex USD 400m, feedstock and energy USD 600 per tonne, fixed costs USD 20m a year, product sells at USD 1,800 a tonne. Does it make money, and what breaks it?",
+   "calc": [
+    "unit_economics"
+   ],
+   "must": [
+    [
+     "per tonne",
+     "/t",
+     "a tonne"
+    ],
+    [
+     "utilisation"
+    ]
+   ],
+   "expect": [],
+   "good": "Runs the unit economics, gives levelised cost about USD 1,390 a tonne at 85% utilisation, shows the margin and how lower utilisation or capex overrun erode it, and names the ramp-up risk."
+  },
+  {
+   "id": "calc-2",
+   "role": "board",
+   "q": "Our first plant will cost USD 300m. Management says the fifth plant will cost half that. Is that plausible for a 4-step liquid chemical process?",
+   "calc": [
+    "learning_curve"
+   ],
+   "must": [
+    [
+     "progress ratio",
+     "learning"
+    ]
+   ],
+   "expect": [],
+   "good": "Runs the learning curve from the RAND correlation, compares the result with the 50% claim, notes that learning needs plants actually built."
   }
  ]
 }

@@ -174,13 +174,14 @@ export default {
       try {
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
         const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low');
-        const res = await client.beta.messages.create(params);
+        const { res, working, usage } = await ASK.answer(client, params);
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         const t = res.content.find((b) => b.type === 'text');
         const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
+        out.working = working.slice(0, 6);
         if (!out.blocks.length) throw new Error('empty answer');
-        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, usage: res.usage }));
+        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
         return reply(out, 200, origin);
       } catch (e) {
         await giveBack();

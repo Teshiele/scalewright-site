@@ -5,7 +5,7 @@
 name: Assistant quality test
 on:
   push:
-    paths: ['worker/eval/**', 'worker/src/ask.js', 'site/ask/kb.json', 'site/cases/data.json', '.github/workflows/assistant-eval.yml']
+    paths: ['worker/eval/**', 'worker/src/ask.js', 'source/calc.js', 'site/ask/kb.json', 'site/cases/data.json', '.github/workflows/assistant-eval.yml']
   workflow_dispatch:
     inputs:
       mode:

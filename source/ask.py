@@ -16,7 +16,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '1'
+V = '2'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -177,6 +177,7 @@ body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 <section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
 <p>The assistant searches the library for the passages that fit your question, then writes its answer from those passages only: the full text of <a href="/library/">all four books</a>, {len(data["cases"])} <a href="/cases/">public cases</a> with their coded numbers, the <a href="/cases/method/#sources">outside studies and audits</a>, <a href="/read/gates/">Tesh&rsquo;s Five Gates</a> and the <a href="/tools/">toolkit</a>. Every point carries a numbered link to where it came from.</p>
+<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
 <p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 TAIL = f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
@@ -188,6 +189,28 @@ gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant'
 import shutil
 shutil.copy(os.path.join(HERE, 'ask.js'), OUT + '/assets/js/ask.js')
 shutil.copy(os.path.join(HERE, 'ask.css'), OUT + '/assets/css/ask.css')
+
+# ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
+shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
+open(OUT + '/assets/js/calc-page.js', 'w').write(open(os.path.join(HERE, 'calc-page.js')).read().replace('__V__', V))
+cbody = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Calculators &middot; Free &middot; Runs in your browser</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Check the <em>numbers</em></h1>
+<p class="lede w">The calculators the scale-up assistant uses, open for anyone to run: published equations for first-of-a-kind plants, the cost of later plants, unit economics, vessel scale-up and reaction heat. Nothing you type leaves your browser.</p>
+</div></section>
+<section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>Where the formulas come from</h2>
+<p>The cost growth and start-up performance equations come from RAND&rsquo;s study of 44 pioneer process plants (<a href="https://www.rand.org/pubs/reports/R2569.html" rel="noopener">R-2569, 1981</a>), and the learning curve from RAND&rsquo;s later work on cost improvement (<a href="https://www.rand.org/pubs/reports/R3357.html" rel="noopener">R-3357, 1989</a>). Unit economics use the standard capital recovery method. The scale-up ratios follow geometric similarity. The reaction heat screen uses Stoessel&rsquo;s criticality classes, explained in <a href="/read/08-process-safety-is-a-product-feature/">First of a Kind, Chapter 8</a>.</p>
+<p>They give base rates and first screens, not forecasts or safety cases. Old data, simple models: use them to ask better questions of an estimate, then get the specialist work done.</p></div></section>'''
+CHEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">'
+gen.page('/calc/', 'Scale-up calculators: pioneer plant cost growth, learning curve, unit economics',
+         'Free calculators for first-of-a-kind plants: RAND pioneer plant cost growth and start-up performance, cost of the nth plant, levelised unit cost, vessel scale-up ratios and a reaction heat screen.',
+         cbody, cur='/calc/', head=CHEAD, tail=f'\n<script type="module" src="/assets/js/calc-page.js?v={V}"></script>')
+sm_path = OUT + '/sitemap.xml'
+if os.path.exists(sm_path):
+    sm = open(sm_path).read()
+    if f'<loc>{SITE}/calc/</loc>' not in sm:
+        sm = sm.replace('</urlset>', f'<url><loc>{SITE}/calc/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'

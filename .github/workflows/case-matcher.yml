@@ -6,7 +6,7 @@ name: Deploy case matcher
 on:
   push:
     branches: [main]
-    paths: ['worker/**', 'site/cases/data.json', 'site/ask/kb.json', '.github/workflows/case-matcher.yml']
+    paths: ['worker/**', 'source/calc.js', 'site/cases/data.json', 'site/ask/kb.json', '.github/workflows/case-matcher.yml']
   workflow_dispatch:
 jobs:
   deploy:

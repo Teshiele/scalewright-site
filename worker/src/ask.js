@@ -3,6 +3,7 @@
 // never chooses what the model reads. The visitor's text is sent to the model and not stored.
 import KB from './kb.json';
 import LIB from './library.json';
+import * as CALC from '../../source/calc.js';
 
 const MIN_Q = 15, MAX_Q = 2000;
 const STOP = new Set(KB.stop);
@@ -79,6 +80,7 @@ How to answer:
 - Use no statistic, company, case or fact that is not in the sources. If the sources do not cover the question, say so plainly, answer only what they support, and suggest where in the library to look.
 - Structure answers around Tesh's Five Gates where it helps:
 ${GATE_TEXT}
+- You have calculators. When the question involves a cost estimate, start-up or ramp-up, the cost of later plants, unit cost or TEA, vessel scale-up, reaction heat, or how often similar cases reached design rate, run the matching calculator instead of estimating in your head. Use the reader's numbers; where you must assume an input, say so and keep the assumption reasonable. Report the result with its label, like (calc: RAND cost growth), and explain what it means in plain words. Never present a calculator result as a forecast.
 - When the reader asks for a piece of work (a question list, a brief, criteria, a plan), produce the finished piece, ready to use, not advice about how to write it.
 - Write in plain British English. Short sentences, no jargon without a plain explanation, no hype, no filler. Aim for 250 to 600 words unless the job needs a longer list.
 - Give no investment, legal or medical advice; frame such points as questions to take to the right professional.
@@ -121,6 +123,33 @@ if (COURSES.length) {
 
 const clip = (s, n) => String(s || '').replace(/[ \t]+/g, ' ').trim().slice(0, n);
 
+// The library's own numbers, computed from the coded cases (no model involved).
+function libraryBenchmark(p) {
+  const pick = LIB.cases.filter((c) => (!p.stage || c.stage === p.stage) && (!p.sector || c.sector === p.sector));
+  const m = (k) => pick.map((c) => (c.metrics || {})[k]).filter((x) => typeof x === 'number').sort((a, b) => a - b);
+  const med = (a) => (a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null);
+  const np = pick.map((c) => (c.metrics || {}).nameplate).filter(Boolean);
+  const cnt = (v) => np.filter((x) => x === v).length;
+  const outc = {}; pick.forEach((c) => { outc[c.outcome] = (outc[c.outcome] || 0) + 1; });
+  const g = m('cost_growth_pct'), d = m('delay_years');
+  return { title: 'Case library benchmark', inputs: p,
+    results: { cases: pick.length, outcomes: outc, nameplate_known: np.length, reached_design_rate: cnt('reached'), partly: cnt('partly'), never: cnt('never'),
+      not_built: cnt('not-built'), cost_growth_pct_cases: g.length, cost_growth_pct_median: med(g), delay_years_cases: d.length, delay_years_median: med(d),
+      examples: pick.slice(0, 8).map((c) => c.slug) },
+    notes: ['Counts from the coded public cases on this site. Public records over-represent large and failed projects; small samples are flagged by their counts.'],
+    source: { label: 'First Tonne case library', url: '/cases/method/' } };
+}
+const STAGE_KEYS = Object.keys(LIB.labels.stage), SECTOR_KEYS = Object.keys(LIB.labels.sector);
+export const TOOLS_API = [...CALC.TOOLS, {
+  name: 'library_benchmark', description: 'Counts from the case library for a stage and/or sector: outcomes, how many reached design rate, median cost growth and delay where coded.',
+  input_schema: { type: 'object', additionalProperties: false, required: ['stage', 'sector'],
+    properties: { stage: { type: ['string', 'null'], enum: [...STAGE_KEYS, null] }, sector: { type: ['string', 'null'], enum: [...SECTOR_KEYS, null] } } },
+}].map((t) => ({ ...t, strict: true }));
+export function runTool(name, input) {
+  if (name === 'library_benchmark') return libraryBenchmark(input || {});
+  return CALC.runTool(name, input);
+}
+
 export function validate(body) {
   const q = clip(body && body.q, MAX_Q + 1);
   if (q.length < MIN_Q) return { error: 'Please ask a question or describe your situation in a sentence or two.' };
@@ -153,7 +182,8 @@ export function buildRequest(v, model, effort) {
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
       output_config: { effort, format: { type: 'json_schema', schema: SCHEMA } },
       system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
-      messages: [{ role: 'user', content: user }],
+      tools: TOOLS_API,
+      messages: [{ role: 'user', content: [{ type: 'text', text: user, cache_control: { type: 'ephemeral' } }] }],
     },
   };
 }
@@ -173,5 +203,34 @@ export function clean(out, src) {
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
     course: out.course && COURSE_KEYS.includes(out.course.key) ? { key: out.course.key, why: clip(out.course.why, 400) } : null,
     follow_ups: (out.follow_ups || []).slice(0, 3).map((f) => clip(f, 200)).filter(Boolean),
+    working: [],
   };
+}
+
+// Runs the model, letting it call calculators for up to MAX_ROUNDS rounds, then returns the final message
+// and the calculator working (inputs, results, notes, source) for display.
+const MAX_ROUNDS = 4;
+export async function answer(client, params) {
+  const messages = [...params.messages];
+  const working = [];
+  let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
+  for (let round = 0; ; round++) {
+    const last = round >= MAX_ROUNDS;
+    const res = await client.beta.messages.create({ ...params, messages, ...(last ? { tool_choice: { type: 'none' } } : {}) });
+    for (const k in usage) usage[k] += (res.usage && res.usage[k]) || 0;
+    if (res.stop_reason !== 'tool_use' || last) return { res, working, usage };
+    messages.push({ role: 'assistant', content: res.content });
+    const results = [];
+    for (const b of res.content) {
+      if (b.type !== 'tool_use') continue;
+      try {
+        const w = runTool(b.name, b.input);
+        working.push({ name: b.name, ...w });
+        results.push({ type: 'tool_result', tool_use_id: b.id, content: JSON.stringify({ results: w.results, notes: w.notes, source: w.source.label }) });
+      } catch (e) {
+        results.push({ type: 'tool_result', tool_use_id: b.id, is_error: true, content: String(e && e.message) });
+      }
+    }
+    messages.push({ role: 'user', content: results });
+  }
 }

@@ -84,6 +84,19 @@
     if (co) h += '<div class="card mcourse"><p class="kick">Go deeper</p><h3><a href="' + esc(co.url) + '">' + esc(co.name) + '</a></h3><p>' + esc(j.course.why || co.blurb) + '</p><a class="btn sm" href="' + esc(co.url) + '">See the course</a></div>';
     return h;
   }
+  var LAB = function (k) { return k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpct\b/g, '%').replace(/ per t$/, ' per tonne').replace(/^./, function (c) { return c.toUpperCase(); }); };
+  var VAL = function (v) { return typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : Array.isArray(v) ? v.join(', ') : v && typeof v === 'object' ? Object.keys(v).map(function (k) { return k + ' ' + v[k]; }).join(', ') : String(v); };
+  function working(j) {
+    if (!j.working || !j.working.length) return '';
+    return '<div class="awork"><h2 class="side-h">The working</h2>' + j.working.map(function (w) {
+      var rows = function (o) { return Object.keys(o).filter(function (k) { return o[k] !== null && o[k] !== ''; }).map(function (k) { return '<tr><th>' + esc(LAB(k)) + '</th><td>' + esc(VAL(o[k])) + '</td></tr>'; }).join(''); };
+      var src = w.source || {};
+      return '<details class="calc"><summary><b>' + esc(w.title) + '</b> · ' + esc(Object.keys(w.results).slice(0, 2).map(function (k) { return LAB(k) + ': ' + VAL(w.results[k]); }).join(' · ')) + '</summary>' +
+        '<table><tbody><tr><td colspan="2" class="mute">Inputs</td></tr>' + rows(w.inputs) + '<tr><td colspan="2" class="mute">Results</td></tr>' + rows(w.results) + '</tbody></table>' +
+        (w.notes || []).map(function (n) { return '<p class="small">' + esc(n) + '</p>'; }).join('') +
+        '<p class="small mute">Method: ' + (src.url ? '<a href="' + esc(src.url) + '"' + (/^https?:/.test(src.url) ? ' rel="noopener"' : '') + '>' + esc(src.label) + '</a>' : esc(src.label || '')) + '. Try it yourself on the <a href="/calc/">calculators page</a>.</p></details>';
+    }).join('') + '</div>';
+  }
   function show(j, d) {
     state.last = j;
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
@@ -91,7 +104,7 @@
     var fu = j.follow_ups.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + j.follow_ups.map(function (f) { return '<button type="button" class="afq">' + esc(f) + '</button>'; }).join('') + '</div>' : '';
     out.innerHTML = '<div class="agrid"><article class="aans" id="aans"><p class="kick">Answer</p><h2>' + esc(j.title) + '</h2>' + blocks(j) +
       '<div class="aact"><button type="button" class="btn sm ghost" id="acopy">Copy</button><button type="button" class="btn sm ghost" id="aword">Download as Word</button></div>' +
-      srcs + '<p class="note">Written by an AI model from the sources listed. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
+      working(j) + srcs + '<p class="note">Written by an AI model from the sources listed. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + next(j, d) + fu + '</aside></div>';
     $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     $$('.afq').forEach(function (b) { b.addEventListener('click', function () { state.prev = { q: state.q, title: j.title }; ta.value = b.textContent; ta.dispatchEvent(new Event('input')); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -100,7 +113,8 @@
   function plain(j) {
     var t = j.title + '\n\n', srcs = {}; j.sources.forEach(function (s) { srcs[s.n] = s; });
     j.blocks.forEach(function (b) { t += (b.kind === 'heading' ? '\n' + b.text.toUpperCase() : b.kind === 'para' ? b.text : '- ' + b.text) + '\n'; });
-    t += '\nSources\n' + j.sources.map(function (s) { return '[' + s.n + '] ' + s.label + ' ' + (/^https?:/.test(s.url) ? s.url : location.origin + s.url); }).join('\n');
+    (j.working || []).forEach(function (w) { t += '\n' + w.title + ': ' + Object.keys(w.results).map(function (k) { return LAB(k) + ' ' + VAL(w.results[k]); }).join('; ') + ' (method: ' + (w.source || {}).label + ')'; });
+    t += '\n\nSources\n' + j.sources.map(function (s) { return '[' + s.n + '] ' + s.label + ' ' + (/^https?:/.test(s.url) ? s.url : location.origin + s.url); }).join('\n');
     return t + '\n\nFrom the scale-up assistant at ' + location.origin + '/ask/ (AI-written; check the sources).';
   }
   function copy() {

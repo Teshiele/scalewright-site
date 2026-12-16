@@ -27,7 +27,7 @@ for (const it of Q) {
   const row = { id: it.id, search_ok: missing.length === 0, missing, n_src: src.length };
   if (client) {
     try {
-      const res = await client.beta.messages.create(params);
+      const { res, working, usage } = await ASK.answer(client, params);
       const t = res.content.find((b) => b.type === 'text');
       const raw = JSON.parse(t ? t.text : '{}');
       const out = ASK.clean(raw, src);
@@ -37,12 +37,13 @@ for (const it of Q) {
       const words = text.split(/\s+/).filter(Boolean).length;
       const low = text.toLowerCase();
       const mustMiss = (it.must || []).filter((g) => !g.some((w) => low.includes(w.toLowerCase())));
-      const u = res.usage || {};
+      const calcMiss = (it.calc || []).filter((c) => !working.some((w) => w.name === c));
+      const u = usage || {};
       const c = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * 4e-6 + (u.output_tokens || 0) * 20e-6;
       cost += c;
-      Object.assign(row, { stop: res.stop_reason, words, sources_cited: out.sources.length, bad_cites: rawCites - okCites,
-        must_missing: mustMiss.map((g) => g.join('/')), cost: +c.toFixed(3),
-        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && rawCites === okCites && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1100)),
+      Object.assign(row, { stop: res.stop_reason, calcs: working.map((w) => w.title), words, sources_cited: out.sources.length, bad_cites: rawCites - okCites,
+        must_missing: mustMiss.map((g) => g.join('/')).concat(calcMiss.map((c) => 'calculator ' + c)), cost: +c.toFixed(3),
+        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && calcMiss.length === 0 && rawCites === okCites && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1100)),
         answer: out });
     } catch (e) { Object.assign(row, { pass: false, error: String(e && e.message) }); }
   }
@@ -57,7 +58,7 @@ for (const r of rows) {
   if (r.missing.length) md += `- Search missed: ${r.missing.join(', ')}\n`;
   if (r.error) md += `- Error: ${r.error}\n`;
   if (r.answer) {
-    md += `- ${r.words} words, ${r.sources_cited} sources cited, ${r.bad_cites} invalid citations, missing: ${r.must_missing.join('; ') || 'none'}\n\n### ${r.answer.title}\n\n`;
+    md += `- ${r.words} words, ${r.sources_cited} sources cited, calculators: ${(r.calcs || []).join(', ') || 'none'}, ${r.bad_cites} invalid citations, missing: ${r.must_missing.join('; ') || 'none'}\n\n### ${r.answer.title}\n\n`;
     md += r.answer.blocks.map((b) => (b.kind === 'heading' ? `**${b.text}**` : b.kind === 'para' ? b.text : `- ${b.text}`)).join('\n\n') + '\n\n';
     md += 'Sources: ' + r.answer.sources.map((s) => `[${s.n}] ${s.label}`).join('; ') + '\n';
   }
