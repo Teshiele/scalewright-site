@@ -134,7 +134,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <footer class="ft"><div class="wrap">
 <div class="g">
 <div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
@@ -402,6 +402,7 @@ f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
 <p class="lede w">Every tool from the book&rsquo;s Toolkit, ready to use on your own project. Download, print, copy into your next board paper. Each one links to the chapter that explains it.</p>
 </div></section>
+<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">In your browser</p><h2 class="mb0">Scale-up <em>calculators.</em></h2></div><div><p class="mute">Check a first-plant cost estimate against the RAND pioneer plant studies, run a learning curve, unit economics, scale ratios or reaction heat, or compare with the case library. The working is shown. Nothing leaves your browser.</p><div class="ctas"><a class="btn" href="/calc/">Open the calculators</a></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="g2 tools">{''.join(toolcard(*t) for t in TOOLS)}</div></div></section>
 """,cur='/tools/')
 
