@@ -1,0 +1,503 @@
+{
+ "family": "fermentation-scale-up",
+ "title": "Microbial fermentation scale-up (aerobic and anaerobic)",
+ "challenge": "Keep titre, rate and yield from the flask to a hundred cubic metres and more, when oxygen transfer, mixing, heat removal, contamination and strain stability all change with the size of the vessel.",
+ "industries": [
+  "synthetic biology",
+  "food and agriculture",
+  "chemicals",
+  "pharmaceuticals",
+  "fuels"
+ ],
+ "updated": "2026-12-16",
+ "why_it_matters": "A fermentation does not scale by multiplying the flask. The chemistry is the same at every size, but the environment the cells see is not: a large tank is not one well-mixed box, it is a set of zones a cell travels through. Sarkizi Shams Hajian and co-workers simulated an industrial baker's yeast fermenter and found a mixing time of 186 seconds against a circulation time of about 47 seconds, which means a cell goes round the tank several times before the tank is mixed at all; at 25 g/L biomass about 0.37 cubic metres above the top impeller was oxygen-limited, and about 10 per cent of the ethanol formed was caused by that limitation alone. Nothing in the strain changed. The route you pick decides which of the four limits you inherit: oxygen transfer, heat removal, shear, or the solubility of the gas you are feeding.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "stirred-tank-fed-batch",
+   "name": "Aerated stirred tank, fed batch",
+   "summary": "The default industrial fermentation: a jacketed or coiled tank with one or more impellers, sparged air or oxygen-enriched air, and feed added over the run to keep the carbon source low and the cells growing at a rate the oxygen supply can keep up with.",
+   "unit_ops": [
+    "seed train",
+    "sterilisable stirred vessel with sparger",
+    "air compression and sterile filtration",
+    "cooling jacket or internal coils",
+    "feed and antifoam dosing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The workhorse for yeast, antibiotics, enzymes, organic acids and most recombinant protein production. Dreher and co-workers published a design space for a single-use stirred family from 50 to 2000 L that holds tip speed below 2.0 m/s, kLa above 7 per hour, mixing time below 60 seconds and power input between 10 and 250 W per cubic metre, on a CHO culture peaking at 27 to 28 million cells per mL.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The unit operation is old; the novelty is almost always the strain and the feed strategy, which is exactly what the pioneer plant screens punish, because the balance you have at design time comes from a vessel two or three orders of magnitude smaller.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Highest volumetric oxygen transfer of the conventional routes, so the highest cell densities and titres",
+    "Decades of design practice, and equipment you can buy rather than invent",
+    "Feeding gives you a control handle that batch does not: you set the growth rate by the pump"
+   ],
+   "watch_outs": [
+    "Mixing time grows with scale while circulation time does not keep pace, so cells cycle through feed-rich and feed-starved zones. Hajian and co-workers measured a mixing time of 186 seconds against roughly 47 second circulation in an industrial yeast fermenter",
+    "Power per volume at a fixed tip speed falls as the vessel grows, so a scale-up that holds tip speed does not hold mixing",
+    "Oxygen transfer and heat removal both have to be found in the same vessel, and at large scale the jacket area per cubic metre is the thing that runs out first"
+   ],
+   "failure_modes": [
+    "Overflow metabolism at the feed point: dissolved oxygen near the feed was about eight times the critical value in the yeast simulation, yet the zone above the top impeller was below it, and by-product forms in the zone the designer never saw",
+    "Foaming that fills the headspace and carries cells into the exhaust filter, usually met with antifoam that then suppresses oxygen transfer",
+    "Contamination of a long aerobic run, where a single unsterilised line or a seal leak costs the whole batch"
+   ],
+   "control": "Dissolved oxygen, off-gas oxygen and carbon dioxide, feed rate, agitation and back pressure, with the respiratory quotient from the off-gas as the honest measure of what the culture is doing. Temperature and pH loops are usually the least interesting part. Watch the gap between the dissolved oxygen probe reading and the off-gas balance, because the probe only sees its own zone.",
+   "safety": "Sterile boundary and pressure. The hazards are a steam system at temperature, vessels under pressure during sterilisation, and the biological containment class of the organism. In solvent-forming fermentations the exhaust can be flammable, and the oxygen enrichment many plants add for productivity makes it more so.",
+   "patents": {
+    "note": "The vessel itself has been public for most of a century. What is protected is the strain, the feed profile and the sparger or impeller internals rather than the route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure mixing time and circulation time in the real geometry, not from a correlation, and compare the ratio with the time constant of the feed uptake",
+    "Run a scale-down two-compartment experiment that gives the cells the feed-rich and feed-starved cycle they will see in the plant, before committing the strain",
+    "Measure kLa in the actual broth at the end of the run, when viscosity and cell density are at their worst, not in clean water"
+   ],
+   "sources": [
+    "hajian-2020",
+    "dreher-2013",
+    "garcia-ochoa-2009"
+   ]
+  },
+  {
+   "id": "bubble-column",
+   "name": "Bubble column, no mechanical agitation",
+   "summary": "A tall vessel where the gas sparged at the bottom does the mixing as well as the mass transfer. No shaft, no seal, no impeller: energy goes in with the gas.",
+   "unit_ops": [
+    "tall sparged column",
+    "gas compression and sterile filtration",
+    "external heat exchanger loop",
+    "gas disengagement and foam control"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Lübbert reports that bubble columns are advantageous predominantly above 50 to 100 cubic metres, while standard stirred tanks are seldom found above about 200 to 400 cubic metres, and describes 600 cubic metre citric acid reactors at Citro-Misr in Ramadan City, Egypt, about 30 metres tall and 5 metres in diameter, designed for 36.5 tonnes of citric acid monohydrate a day.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "The vessel is simple but the hydrodynamics are not: the same column runs in a bubbly or a churn-turbulent regime depending on gas velocity, and most pilot columns sit in a different regime from the plant.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No shaft seal, no agitator motor, far lower capital and maintenance per cubic metre at large scale",
+    "Transfers oxygen at considerably lower power input than a stirred tank, per Lübbert",
+    "Gentle on shear-sensitive and filamentous cells, which is why it is reached for when the stirred tank damages the organism"
+   ],
+   "watch_outs": [
+    "Mixing is set by the gas rate, so you cannot raise mixing without raising gas, and the two are rarely optimal together",
+    "The bubbly to churn-turbulent transition sits near about 6 cm/s superficial gas velocity, but a large column can reach good turbulent mixing an order of magnitude below that, so a small column tested at the same velocity is not the same reactor",
+    "Heat has to leave through an external loop or internal coils that disturb the flow pattern you designed around"
+   ],
+   "failure_modes": [
+    "Coalescence as the broth changes through the run: the bubble size that gave you the design kLa disappears once salts, proteins and antifoam accumulate",
+    "Severe vertical gradients in a tall column, so the cells at the top and the bottom live in different reactors",
+    "Foam carry-over at the disengagement section, which in a column is the whole cross-section rather than a corner"
+   ],
+   "control": "Superficial gas velocity, column pressure, and the external loop flow for heat. Gas holdup is the diagnostic that matters: a drop at constant gas rate means the broth has changed and so has your mass transfer.",
+   "safety": "A tall vessel with a large gas inventory. The disengagement space and the exhaust path are the safety-critical parts, and overpressure from a blocked exhaust filter is the classic incident.",
+   "patents": {
+    "note": "The geometry is public. The protected ground is spargers, internals that break coalescence, and draft arrangements.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map gas holdup against superficial velocity in the real broth at three points in the run, and find where the regime changes",
+    "Measure the vertical dissolved oxygen profile at full height, not in a short column, before setting the design height",
+    "Test the broth's coalescence behaviour after antifoam addition, since that is the condition the plant spends most of its time in"
+   ],
+   "sources": [
+    "lubbert-eolss",
+    "garcia-ochoa-2009"
+   ]
+  },
+  {
+   "id": "airlift-loop",
+   "name": "Airlift or external-loop reactor",
+   "summary": "A bubble column with a draft tube or an external downcomer, so the gassed and ungassed legs set up a defined circulation. The cells travel a known loop instead of a random one.",
+   "unit_ops": [
+    "riser and downcomer or draft tube",
+    "gas sparger at the riser base",
+    "gas separator at the top",
+    "heat exchange on the downcomer"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used where shear must stay low and the circulation path must be predictable. Asimakopoulos and co-workers report a gas-lift reactor with a 20 micron bulb diffuser reaching a volumetric mass transfer coefficient of 129.6 per hour, against 114 per hour for a stirred tank at 900 rpm in the same comparison, and a range from 0.4 to 91 per hour across eight configurations in the Munasinghe and Khanal work they review.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "Circulation is defined, which helps the model, but the design depends on the riser to downcomer area ratio and the gas separator, and small changes there move the whole performance.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "A defined circulation time, which makes the scale-down experiment honest in a way a plain column does not",
+    "Low shear with reasonable mass transfer, suited to filamentous organisms and animal cells",
+    "Heat can be taken out of the downcomer, away from the gassed zone"
+   ],
+   "watch_outs": [
+    "Performance is set by geometry, so a change in the riser to downcomer ratio changes the reactor, and vendors vary it freely",
+    "Gas carry-under into the downcomer kills the density difference that drives the loop",
+    "Mass transfer is still well below a well-agitated stirred tank, so high-density aerobic work does not fit here"
+   ],
+   "failure_modes": [
+    "Loss of circulation when the gas separator floods or the broth viscosity rises, after which the reactor becomes a badly mixed column",
+    "Solids settling in the downcomer, which is the slowest-moving part of the loop",
+    "Design transferred from a vendor's water test to a viscous broth with no re-measurement"
+   ],
+   "control": "Gas rate to the riser, and the circulation velocity itself, which should be measured rather than assumed. Watch the pressure difference between riser and downcomer: it is the loop telling you whether it is still circulating.",
+   "safety": "As for a bubble column, with the added point that the gas separator is a safety-critical item: if it blocks, the loop stops and the gas finds another path.",
+   "patents": {
+    "note": "Loop geometry and the draft tube arrangement are actively patented, which is worth checking before copying a vendor's internals.",
+    "examples": [
+     {
+      "number": "US8846382B2",
+      "title": "Airlift bioreactor",
+      "assignee": "listed as Individual at filing; current assignee CELLJET BIOTECH Ltd",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8846382B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure circulation velocity and circulation time directly at two gas rates, in broth, not in water",
+    "Check gas carry-under at the top of the downcomer at the highest gas rate you intend to run",
+    "Run the viscosity range of a whole batch through the loop and find the point at which circulation collapses"
+   ],
+   "sources": [
+    "asimakopoulos-2018",
+    "us8846382",
+    "garcia-ochoa-2009"
+   ]
+  },
+  {
+   "id": "gas-fermentation-cstr",
+   "name": "Gas fermentation in stirred or loop reactors (steel-mill off-gas, syngas)",
+   "summary": "Carbon monoxide and hydrogen, not sugar, are the feed. The limit moves from how fast you can supply oxygen to how fast you can dissolve a sparingly soluble gas and keep the cells fed without wasting it out of the vent.",
+   "unit_ops": [
+    "gas clean-up and conditioning",
+    "sparged stirred or loop reactor",
+    "cell retention or bleed and recycle",
+    "product recovery from dilute broth"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Asimakopoulos and co-workers record that INEOS Bio industrialised the process in late 2012 at a nameplate of 8 million gallons a year of ethanol plus 6 MW of power, that the plant was idled in 2015 and that Alliance Bio-Products received USDA approval to buy it in July 2017, while Coskata went out of business in 2015 and its technology passed to Synata Bio. A LanzaTech-authored review states that the company's Shanghai and Beijing units ran at 100,000 gallons a year each from 2012 and 2013, that larger units were approved in Taiwan and at ArcelorMittal Ghent, and that in 2016 two of the three companies owning scaled-up gas fermentation facilities suspended operations. Those plant figures are the company's own account.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "note": "A genuinely new process: the gas clean-up, the fermentation and the recovery of a dilute product are each unproven together at scale, and the commercial record so far is mostly of plants that were built and then idled.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "A carbon feed that is otherwise flared, with no competition for land or sugar",
+    "Anaerobic, so no oxygen transfer limit and no cooling load from aerobic respiration",
+    "The organism tolerates a dirty feed better than most, within limits that are published"
+   ],
+   "watch_outs": [
+    "Contaminants are a cliff, not a slope: the LanzaTech review reports no productivity loss at 40 ppm nitric oxide but complete enzyme inactivation at 200 ppm",
+    "Oxygen ingress is quietly costly: the same review gives carbon monoxide uptake of about 5000 mmol a day at 8 mbar oxygen against about 5900 at 2 mbar",
+    "Feed composition moves with the upstream plant. Biomass-derived syngas hydrogen content is quoted as ranging from 1.2 to 7.3 mol per cent, which changes the product spectrum"
+   ],
+   "failure_modes": [
+    "Gas-liquid mass transfer limiting the whole plant, so the reactor is large and the conversion per pass is low",
+    "Dilute product making recovery the dominant cost, which is where several of the public projects foundered",
+    "A host plant that changes its off-gas, or stops making it, after the fermentation plant is built beside it"
+   ],
+   "control": "Gas feed rate and composition, dilution rate, and cell retention. The carbon monoxide uptake rate is the real control variable, and it needs the off-gas analyser to be trusted, because every other measurement is downstream of it.",
+   "safety": "Carbon monoxide at scale: odourless, flammable and acutely toxic. Detection, enclosure and purge design matter more than anything inside the reactor, and the vent gas remains flammable after fermentation.",
+   "patents": {
+    "note": "This is a dense patent landscape held by a small number of companies, covering reactor arrangements as well as organisms. Check it before designing a multi-reactor configuration.",
+    "examples": [
+     {
+      "number": "US9988598B2",
+      "title": "Multiple reactor system for continuous gas fermentation",
+      "assignee": "LanzaTech New Zealand Ltd (current assignee LanzaTech NZ Inc)",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/US9988598B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the real gas, from the real source, including its upsets, rather than a bottled blend",
+    "Measure the contaminant tolerance of your own organism against the published cliff edges before specifying the clean-up",
+    "Cost the recovery of the product at the titre you actually reach, not at the titre you hope for"
+   ],
+   "sources": [
+    "asimakopoulos-2018",
+    "heijstra-2017",
+    "us9988598"
+   ]
+  },
+  {
+   "id": "membrane-and-trickle-bed",
+   "name": "Hollow-fibre membrane and trickle-bed gas reactors",
+   "summary": "Instead of making bubbles, bring the gas through a membrane wall or run liquid down over a packed bed with gas flowing through it. Both raise gas transfer far above a sparged tank, and both introduce a new way to fail.",
+   "unit_ops": [
+    "hollow-fibre module or packed trickle bed",
+    "liquid recirculation pump",
+    "gas supply on the shell or counter-current gas flow",
+    "cleaning or module replacement"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Asimakopoulos and co-workers compile abiotic mass transfer coefficients of 946 per hour for a composite hollow-fibre membrane on pure carbon monoxide with no gas outlet, up to 1062 per hour for a hollow-fibre system on air, and up to 421 per hour for a trickle bed with 6 mm beads, against 114 per hour for a stirred tank in the same review. The authors warn that these numbers are not directly comparable across studies because the method and the volume definition differ.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 30,
+    "note": "The highest transfer rates in the family and the least commercial evidence. Treat any balance built on a published kLa as unproven until it has been measured in your own system.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Gas transfer an order of magnitude above a sparged stirred tank, so a far smaller reactor for the same conversion",
+    "No bubbles, so no foam and no stripping of volatile product",
+    "Gas utilisation can approach complete, which matters when the feed is bought rather than flared"
+   ],
+   "watch_outs": [
+    "Membrane fouling at high cell concentration is the named limit in the review, and the cells you want are the ones that foul it",
+    "Washout at high dilution rate on the membrane route, and flooding and foaming at high liquid recirculation on the trickle bed",
+    "Module replacement is an operating cost that does not appear in a lab economic model"
+   ],
+   "failure_modes": [
+    "Biofilm growth that first improves transfer and then blocks it, with no stable operating point in between",
+    "Channelling in the trickle bed, so part of the packing is wet and part is not, which no single measurement reveals",
+    "Scale-up by adding modules, which multiplies the number of things that can foul rather than making one thing bigger"
+   ],
+   "control": "Transmembrane pressure or bed pressure drop, liquid recirculation rate, and gas utilisation from the outlet analysis. Pressure drop is the fouling alarm; watch its trend, not its value.",
+   "safety": "Where the gas is carbon monoxide or hydrogen, a membrane failure puts that gas directly into the liquid loop and then into the room. Leak detection has to cover the module housing, not only the gas header.",
+   "patents": {
+    "note": "Membrane module arrangements for fermentation are patented separately from the organisms, and the modules themselves usually come from the water treatment industry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run to fouling deliberately and measure how long it takes, then cost cleaning or replacement at that interval",
+    "Measure mass transfer in your own system and define the volume you divided by, so the number can be compared later",
+    "On a trickle bed, test the liquid distribution at the real liquid rate before scaling the bed diameter"
+   ],
+   "sources": [
+    "asimakopoulos-2018"
+   ]
+  },
+  {
+   "id": "anaerobic-batch-large",
+   "name": "Large anaerobic batch fermentation (fuel ethanol and organic acids)",
+   "summary": "Very large unstirred or lightly agitated vessels, run as a batch, where the economics come from vessel size and cycle time rather than from titre. The design problem is the seed train, the cooling and keeping the batch clean, not oxygen.",
+   "unit_ops": [
+    "multi-stage seed train",
+    "large batch fermenters",
+    "slurry cooling before inoculation",
+    "clean-in-place between batches"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "NREL's 2011 design case for cellulosic ethanol specifies twelve batch production fermenters of 950,000 gallons each, fed by two seed trains of five batch reactors apiece on a 24 hour batch time with 12 hours turnaround, the first seed vessel at 40 gallons and the last at 200,000 gallons, with inoculum at 10 volume per cent of the production vessel. The design runs at slightly above 20 weight per cent total solids, reaches a 5.4 weight per cent ethanol titre and 76 per cent of theoretical yield, or 79 gallons a dry ton, using a recombinant Zymomonas mobilis that ferments both glucose and xylose.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "The fermentation itself is conventional; the novelty usually sits upstream in the feedstock and the hydrolysis, and it arrives in the fermenter as a feed nobody has fermented at scale before.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Simple vessels, low energy input, and a cycle you can schedule around maintenance",
+    "Batch operation contains a contamination event to one vessel rather than the whole plant",
+    "The seed train is a well-understood piece of engineering with decades of practice behind it"
+   ],
+   "watch_outs": [
+    "The seed train is the schedule: NREL's design carries a 24 hour batch and a 12 hour turnaround at each of five stages, so a failure three stages down costs days",
+    "Cooling the hydrolysate from 48 to 32 degrees C before inoculation is a real duty on a shared exchanger, and getting it wrong kills the inoculum or stalls the batch",
+    "Titre at 5.4 weight per cent means the whole plant moves water, and distillation energy is set by that number"
+   ],
+   "failure_modes": [
+    "Contamination that outcompetes the production organism in a long unstirred batch, usually traced to the seed train or to clean-in-place coverage",
+    "Inhibitors carried over from pretreatment, which change with the feedstock and show up as a slow or stalled fermentation rather than a clean failure",
+    "Solids settling and stratification in a vessel of this size, so the measured sample is not the batch"
+   ],
+   "control": "Inoculum age and quantity, temperature at inoculation, and the carbon dioxide evolution rate as the live measure of batch progress. A batch that is behind the curve at twelve hours rarely catches up.",
+   "safety": "Carbon dioxide in confined spaces is the one that kills people here, in pits, vessels and around the fermenter floor. Ethanol vapour is the second. Vessel entry procedure is the whole safety case for this route.",
+   "patents": {
+    "note": "The route is public and the design cases are published by national laboratories. Protection sits in organisms and in pretreatment, not in the fermenter.",
+    "examples": []
+   },
+   "first_tests": [
+    "Ferment the real hydrolysate, with its inhibitors, at the real solids loading, before trusting any titre",
+    "Run the seed train end to end at least once, including a deliberate failure at an intermediate stage, and time the recovery",
+    "Measure the cooling duty from hydrolysis temperature to fermentation temperature against the exchanger you actually intend to share"
+   ],
+   "sources": [
+    "nrel-47764"
+   ]
+  },
+  {
+   "id": "solid-state-packed-bed",
+   "name": "Solid-state fermentation in a packed bed",
+   "summary": "The organism grows on a wet solid substrate with no free-flowing liquid, and air is blown through the bed. Water activity, not oxygen in solution, is the variable; heat has nowhere to go but out through the bed or the wall.",
+   "unit_ops": [
+    "substrate preparation and sterilisation",
+    "packed bed or modular column with jacket",
+    "humidified air supply",
+    "extraction and recovery of the product from the solid"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Mafra and Casciatori ran a stainless-steel multilayer packed bed of jacketed modules, each 10 cm long and 13 cm in internal diameter, with 130 g of dry substrate per module of sugarcane bagasse and wheat bran at 7 to 3, air at 250 L/h and a 45 degree C set point. Batch operation ran 96 hours and continuous operation ran 11 days through seven modules, giving about 95.6 and 96.4 units of endoglucanase per gram of dry solid respectively, with an ammonium sulfate precipitation step reaching about 156 units per gram at 78.7 per cent recovery.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 25,
+    "note": "Solids handling throughout, little commercial precedent outside traditional foods, and the published work is at the scale of hundreds of grams. Any balance here is an extrapolation.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Very little water to heat, move or evaporate, so energy per unit of product can be low",
+    "Uses agricultural residues directly as both substrate and support",
+    "Product is concentrated in a small volume, which makes recovery cheaper in principle"
+   ],
+   "watch_outs": [
+    "Heat removal is the limit and it gets worse with bed depth. Even in a jacketed 13 cm module the authors recorded peaks of 48.2 degrees C against a 45 degree set point, with points across the bed within about 4 degrees of each other",
+    "The published scale is modules of 130 g of dry substrate; a plant is several orders of magnitude away and the heat problem grows faster than the volume",
+    "Recovery from the solid is not free: the same authors note enzymes adsorbing on lignin, so yield is lost at the extraction step"
+   ],
+   "failure_modes": [
+    "A hot core that sterilises the middle of the bed while the edges are still growing",
+    "Bed compaction and channelling as the substrate degrades, after which the air goes round the bed rather than through it",
+    "Drying at the air inlet and waterlogging at the outlet, both of which stop growth for opposite reasons"
+   ],
+   "control": "Inlet air humidity and flow, jacket temperature, and the temperature profile through the bed, which is the only honest measure of what the fermentation is doing. A single probe is not a profile.",
+   "safety": "Fungal spores and dust. The hazards are respiratory for the operators and, where a dry organic dust is handled in quantity, combustible dust at the discharge and extraction end.",
+   "patents": {
+    "note": "Reactor arrangements for solid-state fermentation are patented and should be checked before a bed or module design is fixed. One candidate, US8030054B2, could not be read when this family was compiled and is deliberately not cited here.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the temperature profile through the deepest bed you intend to build, at the highest substrate loading, before fixing the geometry",
+    "Run long enough to see the bed compact: a 96 hour batch will not show what an 11 day run does",
+    "Measure recovery from the solid separately from production, because the two are reported together and only one of them scales"
+   ],
+   "sources": [
+    "mafra-2026"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "An aerobic process that needs high cell density and high titre, and the organism tolerates shear",
+   "prefer": "stirred-tank-fed-batch",
+   "why": "Nothing else transfers oxygen as fast. Accept that you are buying a mixing problem and design the scale-down experiment around it."
+  },
+  {
+   "if": "The organism is shear-sensitive or filamentous, or the vessel would be larger than about 200 cubic metres",
+   "prefer": "bubble-column or airlift-loop",
+   "why": "Lübbert puts the crossover around 50 to 100 cubic metres for columns and notes stirred tanks are seldom built above 200 to 400. Above that the shaft and seal stop being worth it."
+  },
+  {
+   "if": "The feed is a gas rather than a sugar",
+   "prefer": "gas-fermentation-cstr",
+   "why": "The limit moves to gas solubility and to contaminant tolerance, and both are published for the main organisms. Design the clean-up to the cliff edge, not to an average."
+  },
+  {
+   "if": "Gas transfer is the binding constraint and the project can carry an unproven unit operation",
+   "prefer": "membrane-and-trickle-bed",
+   "why": "An order of magnitude more transfer than a sparged tank, with fouling as the price. Only take this if you can test to fouling before committing."
+  },
+  {
+   "if": "An anaerobic product at commodity scale, where vessel cost and cycle time set the economics",
+   "prefer": "anaerobic-batch-large",
+   "why": "The published design cases are large batch trains for a reason. Put the engineering effort into the seed train and the cooling, not the fermenter."
+  },
+  {
+   "if": "The substrate is a wet agricultural solid and the product tolerates extraction from it",
+   "prefer": "solid-state-packed-bed",
+   "why": "Low water and low energy, but heat removal decides the scale. Treat anything beyond a shallow bed as unproven."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Scale-down experiments that reproduce the plant's zones rather than its averages",
+   "why_thin": "Hajian and co-workers show a mixing time of 186 seconds against roughly 47 second circulation in an industrial fermenter, with an oxygen-limited zone above the top impeller causing about 10 per cent of the ethanol formed at 25 g/L biomass. Most strain development still happens in vessels where no such zone exists.",
+   "source": "hajian-2020"
+  },
+  {
+   "idea": "Mass transfer numbers that can be compared between studies",
+   "why_thin": "Asimakopoulos and co-workers warn explicitly that the kLa values they compile are not directly comparable, because the measurement method and the volume definition differ between studies. The field's central design parameter has no agreed basis.",
+   "source": "asimakopoulos-2018"
+  },
+  {
+   "idea": "Solid-state fermentation above the laboratory module",
+   "why_thin": "The most recent packed-bed work runs 130 g of dry substrate per 10 cm module and still records temperature peaks above its set point. The authors themselves call for pilot-scale validation and a techno-economic assessment before anything larger.",
+   "source": "mafra-2026"
+  },
+  {
+   "idea": "A public record of why the built gas fermentation plants stopped",
+   "why_thin": "A LanzaTech-authored review states that in 2016 two of the three companies owning scaled-up gas fermentation facilities suspended operations, and the independent review records INEOS Bio idled in 2015 and Coskata out of business the same year. What failed at each plant is not public in the detail a new project would need.",
+   "source": "heijstra-2017"
+  }
+ ],
+ "source_list": {
+  "hajian-2020": {
+   "title": "Predicting By-Product Gradients of Baker's Yeast Production at Industrial Scale: A Practical Simulation Approach",
+   "publisher": "Processes 8(12) 1554 (Sarkizi Shams Hajian, Haringa, Noorman and Takors)",
+   "year": 2020,
+   "url": "https://www.mdpi.com/2227-9717/8/12/1554"
+  },
+  "asimakopoulos-2018": {
+   "title": "Reactor systems for syngas fermentation processes: a review",
+   "publisher": "Chemical Engineering Journal 348, 732-744 (Asimakopoulos, Gavala and Skiadas), accepted manuscript via DTU Orbit",
+   "year": 2018,
+   "url": "https://orbit.dtu.dk/en/publications/reactor-systems-for-syngas-fermentation-processes-a-review"
+  },
+  "heijstra-2017": {
+   "title": "Gas fermentation: cellular engineering possibilities and scale up (written by LanzaTech employees; its plant claims are the company's own)",
+   "publisher": "Microbial Cell Factories 16:60 (Heijstra, Leang and Juminaga)",
+   "year": 2017,
+   "url": "https://microbialcellfactories.biomedcentral.com/articles/10.1186/s12934-017-0676-y"
+  },
+  "lubbert-eolss": {
+   "title": "Bubble Columns and Airlift Bioreactors (Biotechnology sample chapters; no year stated on the page)",
+   "publisher": "UNESCO-EOLSS (Lubbert)",
+   "year": null,
+   "url": "https://www.eolss.net/sample-chapters/c17/E6-58-05-07.pdf"
+  },
+  "nrel-47764": {
+   "title": "NREL/TP-5100-47764, Process Design and Economics for Biochemical Conversion of Lignocellulosic Biomass to Ethanol: Dilute-Acid Pretreatment and Enzymatic Hydrolysis of Corn Stover",
+   "publisher": "National Renewable Energy Laboratory, via the US Department of Energy",
+   "year": 2011,
+   "url": "https://www.energy.gov/sites/prod/files/2014/03/f14/47764.pdf"
+  },
+  "mafra-2026": {
+   "title": "Integrated cellulase continuous production and downstream processing using a packed-bed bioreactor for solid-state fermentation by thermophilic fungus",
+   "publisher": "Bioprocess and Biosystems Engineering 49(7) 1939-1957 (Mafra and Casciatori)",
+   "year": 2026,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13379428/"
+  },
+  "dreher-2013": {
+   "title": "Design space definition for a stirred single-use bioreactor family from 50 to 2000 L scale",
+   "publisher": "BMC Proceedings 7(Suppl 6):P55 (Dreher, Husemann, Ruhl and Greller)",
+   "year": 2013,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3980816/"
+  },
+  "garcia-ochoa-2009": {
+   "title": "Bioreactor scale-up and oxygen transfer rate in microbial processes: an overview (abstract read; only its qualitative statements are used here)",
+   "publisher": "Biotechnology Advances 27(2) 153-176 (Garcia-Ochoa and Gomez)",
+   "year": 2009,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/19041387/"
+  },
+  "us8846382": {
+   "title": "US8846382B2, Airlift bioreactor",
+   "publisher": "Google Patents (assignee listed as Individual at filing; current assignee CELLJET BIOTECH Ltd)",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8846382B2/en"
+  },
+  "us9988598": {
+   "title": "US9988598B2, Multiple reactor system for continuous gas fermentation",
+   "publisher": "Google Patents (LanzaTech New Zealand Ltd; current assignee LanzaTech NZ Inc)",
+   "year": 2018,
+   "url": "https://patents.google.com/patent/US9988598B2/en"
+  }
+ }
+}
