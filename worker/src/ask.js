@@ -461,7 +461,9 @@ export function webTools(plan) {
   const search = { type: 'web_search_20260318', name: 'web_search', max_uses: plan.max };
   if (plan.mode === 'trusted-only') search.allowed_domains = TRUSTED;
   else search.blocked_domains = BLOCKED;
-  const fetch = { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: plan.max };
+  // Fetching whole pages is what makes a web briefing expensive, not the searches (a cent each).
+  // Fewer fetches, and a ceiling on how much of a page enters the context.
+  const fetch = { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: Math.max(2, Math.ceil(plan.max / 2)), max_content_tokens: 6000 };
   if (plan.mode === 'trusted-only') fetch.allowed_domains = TRUSTED;
   else fetch.blocked_domains = BLOCKED;
   return [search, fetch];
@@ -475,6 +477,7 @@ This site does not cover the organisation named in this question, by a standing 
   return `
 
 You can also search and read the web, and for this question you should, because ${plan.names.length ? `the library has nothing on ${plan.names.slice(0, 3).join(', ')}` : 'the reader asked for the current position'}. How to use it:
+- Search first, and read a whole page only where the snippets leave the answer unsettled: a filing, a regulator's decision, an audit. You have fewer page reads than searches, so spend them on the record.
 - The library comes first. Search only for what the numbered sources cannot give: who a company is, what it has built, what it has announced, what a regulator or auditor has published about it, how a project stands today.
 - Prefer the record over the report of it: regulators, safety boards, auditors (GAO, NAO, the European Court of Auditors), company filings and registries, the company's own site, a technical report. Use trade press for what only it carries, and say so.
 - Put every web-derived fact in "web", one entry per page you actually opened, with the exact claim it supports, the page's url, who published it and the date on the page (use "" if the page shows none).

@@ -200,8 +200,8 @@ def ask_form(rows=5, note=True, ctx_attr=''):
             '<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>\n'
             '<div id="atsw" class="tsw"></div>\n'
             + ({True: f'<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, and 22 full briefings a day across everyone: it is free and the model behind it is expensive. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI). Have a deck or plan? <a href="/review/">Get a red-team review</a>.</p>\n',
-                False: '<p class="small mute mb0">Please leave out confidential details. Your question is not kept. <a href="/ask/">Open the full assistant</a>.</p>\n',
-                'home': '<p class="small mute mb0">Every answer shows its sources. Leave out confidential details: your question is not kept.</p>\n'}[note])
+                False: '<p class="small mute mb0">Please leave out confidential details. <a href="/ask/">Open the full assistant</a>.</p>\n',
+                'home': '<p class="small mute mb0">Every answer shows its sources. Please leave out confidential details.</p>\n'}[note])
             + '</form>')
 
 body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">

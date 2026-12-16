@@ -8,6 +8,7 @@ import * as SHARE from './share.js';
 import * as REVIEW from './review.js';
 import * as ACC from './account.js';
 import * as METER from './meter.js';
+import * as SIGNAL from './signals.js';
 
 // waitUntil where the runtime gives us a context, otherwise just let the promise run.
 const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
@@ -184,6 +185,7 @@ export default {
       const who = await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
       const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
       await lim.fetch('https://limiter/fb', { method: 'POST', body: JSON.stringify({ day, who, fb }) });
+      if (body.rid) void wu(ctx, SIGNAL.rate(env, body.rid, fb.vote, fb.tags));
       return reply({ ok: true }, 200, origin);
     }
     if (path === '/share' || path === '/unshare') {
@@ -249,6 +251,9 @@ export default {
         if (!out.findings.length) throw new Error('empty review');
         // Only counts are logged: never the document, its name or its text.
         void wu(ctx, METER.record(env, { kind: 'review', model: params.model, usage, acct: '', rounds: working.length }));
+        void wu(ctx, SIGNAL.record(env, { kind: 'review', v: { job: v.kind, role: v.role, facts: null, q: '' },
+          out: { seat: v.role, sources: out.sources || [], cases: out.cases || [], working: out.working || [], verdict: null },
+          plan: null, src, usage, rounds: working.length, cost: METER.costMicros(usage, params.model), keep: false }));
         console.log('review ok', JSON.stringify({ kind: v.kind, role: v.role, chars: v.doc.length, calcs: working.map((w) => w.title), usage }));
         return reply(out, 200, origin);
       } catch (e) {
@@ -310,8 +315,12 @@ export default {
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
         void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
+        // What this briefing could and could not answer. The row id goes back to the page so that a
+        // thumbs up or down lands on the same row.
+        const rid = await SIGNAL.record(env, { kind: 'ask', v, out, plan, src, usage, rounds: working.length,
+          cost: METER.costMicros(usage, params.model), keep: body.keep === true }).catch(() => null);
         console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), web: plan ? (plan.blocked ? 'held' : plan.mode) : 'none', web_used: out.web_used || 0, usage }));
-        return reply({ ...out, sig, qsig }, 200, origin);
+        return reply({ ...out, sig, qsig, ...(rid ? { rid } : {}) }, 200, origin);
       } catch (e) {
         await giveBack();
         console.log('ask failed:', e && (e.status || ''), e && e.message);

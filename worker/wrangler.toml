@@ -21,6 +21,9 @@ ASK_EFFORT = "medium"
 # current position, so ordinary questions cost nothing extra. Searches bill at USD 10 per 1,000.
 WEB_RESEARCH = "trusted-first"
 WEB_MAX_SEARCHES = "5"
+# What is recorded about a question. "no": derived signals only. "optin": the wording only when the
+# reader ticks the box. "yes": the wording of every question, which the privacy page must say.
+KEEP_QUESTIONS = "yes"
 DAILY_CAP = "22"
 # Cost ceilings in US dollars. The month cap is the whole service; the account cap is one signed-in
 # user, so a single heavy user cannot eat the month. 0 means no cap.

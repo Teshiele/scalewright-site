@@ -134,7 +134,7 @@
     box.querySelector('#afbsend').addEventListener('click', function () {
       var tags = all('.afbtag[aria-pressed=true]').map(function (b) { return b.dataset.t; });
       fetch(API.replace(/\/ask$/, '/feedback'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vote: vote, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
+        body: JSON.stringify({ vote: vote, rid: j.rid || null, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
       box.querySelector('.afbt').hidden = true; all('[data-v]').forEach(function (x) { x.disabled = true; }); box.querySelector('.afbok').hidden = false;
     });
   }

@@ -15,3 +15,13 @@ CREATE TABLE IF NOT EXISTS usage_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts I
 CREATE INDEX IF NOT EXISTS usage_mon ON usage_log (mon);
 CREATE INDEX IF NOT EXISTS usage_day_idx ON usage_log (day);
 CREATE INDEX IF NOT EXISTS usage_acct ON usage_log (mon, acct);
+-- What each briefing could and could not answer, so the library is grown from evidence rather than guesswork.
+-- No question text unless the site is configured to keep it (KEEP_QUESTIONS) and, in opt-in mode, the
+-- reader ticked the box. Everything else here is derived: counts, ids and the reader's own rating.
+CREATE TABLE IF NOT EXISTS signals (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL, mon TEXT NOT NULL,
+  kind TEXT NOT NULL, seat TEXT, job TEXT, sector TEXT, stage TEXT, gate TEXT, confidence TEXT,
+  offered INTEGER, cited INTEGER, cases INTEGER, reports INTEGER, web_used INTEGER, unknown_names INTEGER,
+  no_case_match INTEGER, calcs TEXT, cost_micros INTEGER, rounds INTEGER, vote TEXT, tags TEXT, q TEXT, names TEXT);
+CREATE INDEX IF NOT EXISTS signals_day ON signals (day);
+CREATE INDEX IF NOT EXISTS signals_mon ON signals (mon);
+CREATE INDEX IF NOT EXISTS signals_gap ON signals (no_case_match, unknown_names);

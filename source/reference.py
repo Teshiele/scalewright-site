@@ -279,6 +279,10 @@ def build(g, L):
 <div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
+{f'''<section class="tight crev"><div class="wrap"><div class="g2" style="align-items:start">
+<div><p class="kick">Or bring your own document</p><h2 class="big mb0">Have it <em>pulled apart.</em></h2></div>
+<div><p class="lede w">Paste or upload a deck, a plan or a techno-economic analysis and get the questions a sceptical engineer would ask: what the numbers assume, what the cases say happened to projects that assumed the same, and what is missing before the next gate. The file is read in your browser and never stored.</p>
+<div class="ctas"><a class="btn" href="/review/">Review a document</a><a class="btn ghost" href="/estimate/">Score an estimate</a></div></div></div></section>''' if g.ASK else ''}
 {f'''<section class="dark tight"><div class="wrap">
 <div class="g2"><div><p class="kick">What sits behind the answers</p><h2 class="big mb0">{S["n"]} scale-ups,<br><em>coded the same way.</em></h2></div>
 <p class="lede w">Every case comes from public sources only, coded by stage, gate, outcome and what went wrong. Nothing is guessed, and each answer shows which cases and reports it used. <a href="/cases/method/">How the coding works</a>.</p></div>
