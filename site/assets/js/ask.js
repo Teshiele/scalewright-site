@@ -242,6 +242,72 @@
     return '<div class="card acases"><p class="kk">Closest real cases</p><table><thead><tr><th>Case</th><th>Money</th><th>Design rate · outcome</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' +
       (j.cases_pattern ? '<p class="small">' + inline(j.cases_pattern, j.sources) + '</p>' : '') + '</div>';
   }
+  /* where the reader's project sits among the coded cases: a constellation, nearest cases closest to the centre */
+  var GROUP = { batteries: 'e', 'solar-wind': 'e', hydrogen: 'e', nuclear: 'e', chemicals: 'c', fuels: 'c', materials: 'c', carbon: 'c', 'water-minerals': 'c',
+    'heavy-industry': 'c', 'food-ag': 'c', synbio: 'l', pharma: 'l', medtech: 'l', semis: 't', mobility: 't' };
+  var SORD = { lab: 0, 'pilot-decision': 1, pilot: 2, 'first-plant': 3, 'plant-two': 4 };
+  function mode(a) { var c = {}, b = null; a.forEach(function (x) { if (x) { c[x] = (c[x] || 0) + 1; if (!b || c[x] > c[b]) b = x; } }); return b; }
+  function profile(j, d) {
+    var f = j.facts || state.facts || {}, by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });
+    var picked = (j.cases || []).map(function (s) { return by[s]; }).filter(Boolean);
+    var fails = {}; picked.forEach(function (c) { c.failures.forEach(function (x) { if (x !== 'what-went-right') fails[x] = 1; }); });
+    return { sector: f.sector || mode(picked.map(function (c) { return c.sector; })), stage: f.stage || mode(picked.map(function (c) { return c.stage; })), picked: j.cases || [], fails: fails };
+  }
+  function near(j, d) {
+    var P = profile(j, d); if (!P.sector && !P.stage) return null;
+    var list = d.cases.map(function (c) {
+      var s = 0;
+      if (P.sector) s += c.sector === P.sector ? 3 : (GROUP[c.sector] && GROUP[c.sector] === GROUP[P.sector] ? 1.2 : 0);
+      if (P.stage) { var g = Math.abs((SORD[c.stage] == null ? 9 : SORD[c.stage]) - SORD[P.stage]); s += g === 0 ? 2 : g === 1 ? 1 : 0; }
+      if (P.picked.indexOf(c.slug) >= 0) s += 1.5;
+      c.failures.forEach(function (f) { if (P.fails[f]) s += 0.5; });
+      return { c: c, s: s };
+    }).sort(function (a, b) { return b.s - a.s; });
+    return { P: P, list: list, top: list.slice(0, 12) };
+  }
+  var OUTK = { g: 'scaled or recovered', a: 'pivoted, absorbed or too early', r: 'shut down' };
+  function nearSummary(N, d) {
+    var n = { g: 0, a: 0, r: 0 }, fails = {};
+    N.top.forEach(function (x) { n[DOT[x.c.outcome] || 'a']++; x.c.failures.forEach(function (f) { if (f !== 'what-went-right') fails[f] = (fails[f] || 0) + 1; }); });
+    var fl = Object.keys(fails).sort(function (a, b) { return fails[b] - fails[a]; }).slice(0, 3).map(function (f) { return (d.labels.fail[f] || f).toLowerCase() + ' (' + fails[f] + ')'; });
+    return { n: n, text: 'Of the 12 projects most like yours, ' + n.g + ' ' + OUTK.g + ', ' + n.a + ' ' + OUTK.a + ' and ' + n.r + ' ' + OUTK.r + '. What broke most often: ' + fl.join(', ') + '.' };
+  }
+  function constellation(j, d) {
+    var N = near(j, d); if (!N) return '';
+    var W = 560, C = W / 2, R = 250, smax = N.list[0].s || 1, sectors = Object.keys(d.labels.sector);
+    var home = sectors.indexOf(N.P.sector); if (home < 0) home = 0;
+    var bySec = {}; N.list.forEach(function (x, i) { (bySec[x.c.sector] = bySec[x.c.sector] || []).push(i); });
+    var topSet = {}; N.top.forEach(function (x) { topSet[x.c.slug] = 1; });
+    var dots = N.list.map(function (x, i) {
+      var k = sectors.indexOf(x.c.sector), wedge = 2 * Math.PI / sectors.length, members = bySec[x.c.sector], m = members.indexOf(i);
+      var a = -Math.PI / 2 + ((k - home + sectors.length) % sectors.length) * wedge + wedge * (0.2 + 0.6 * (m + 0.5) / members.length);
+      var h = 0; for (var q = 0; q < x.c.slug.length; q++) h = (h * 31 + x.c.slug.charCodeAt(q)) % 997;
+      var r = 40 + (R - 70) * Math.pow(1 - x.s / smax, 0.9) + (h % 40) - 12;
+      var cx = C + r * Math.cos(a), cy = C + r * Math.sin(a), big = topSet[x.c.slug], col = DOT[x.c.outcome] || 'a';
+      return '<a href="/cases/' + x.c.slug + '/"><circle class="cd ' + col + (big ? ' big' : '') + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (big ? 6.5 : 3.6) + '"><title>' +
+        esc(x.c.title) + ' (' + esc(d.labels.outcome[x.c.outcome] || x.c.outcome) + ')</title></circle></a>';
+    }).join('');
+    var rings = [0.33, 0.66, 1].map(function (f, i) { return '<circle class="cr" cx="' + C + '" cy="' + C + '" r="' + (34 + (R - 34) * f) + '"/><text class="crt" x="' + (C + (34 + (R - 34) * f) * 0.72 + 4).toFixed(0) + '" y="' + (C + (34 + (R - 34) * f) * 0.70 + 4).toFixed(0) + '">' + ['Closest', 'Similar', 'Further'][i] + '</text>'; }).join('');
+    var S = nearSummary(N, d), L = d.labels;
+    var who = [N.P.sector ? L.sector[N.P.sector] : '', N.P.stage ? L.stage[N.P.stage] : ''].filter(Boolean).join(' · ');
+    var names = N.top.slice(0, 6).map(function (x) { return '<li><span class="dot ' + (DOT[x.c.outcome] || 'a') + '"></span><a href="/cases/' + x.c.slug + '/">' + esc(x.c.title) + '</a></li>'; }).join('');
+    return '<div class="ablk astars"><p class="kk">Where your project sits · among ' + d.cases.length + ' real cases</p><div class="astarg">' +
+      '<svg viewBox="0 0 ' + W + ' ' + W + '" role="img" aria-label="Your project among the coded cases">' + rings + dots +
+      '<circle class="you-glow" cx="' + C + '" cy="' + C + '" r="22"/><circle class="you" cx="' + C + '" cy="' + C + '" r="9"/><text class="yout" x="' + C + '" y="' + (C + 30) + '" text-anchor="middle">You</text></svg>' +
+      '<div class="astart"><p class="astarw">' + esc(who) + '</p><p class="astars-n"><b class="r">' + S.n.r + '</b> of the 12 closest shut down</p><p>' + esc(S.text) + '</p>' +
+      '<ul class="astarl">' + names + '</ul><p class="small mute mb0">Big dots are the 12 closest, matched on sector and stage. Green scaled, amber pivoted or absorbed, red shut down. Public records lean towards large and failed projects, so read this as a warning, not odds.</p></div></div></div>';
+  }
+  function premortemCard(j, d) {
+    var P = j.premortem || []; if (!P.length) return '';
+    var by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });
+    return '<div class="ablk apm"><p class="kk">Pre-mortem · ' + esc(j.premortem_title || 'How this most likely fails') + '</p>' +
+      '<p class="small mute">Imagine it has gone wrong. This is the most likely story, built from the closest real cases, so you can stop it early.</p><ol class="apml">' +
+      P.map(function (p) {
+        return '<li><p class="apmw">' + esc(p.when) + (p.gate ? ' <span class="apmg">Gate ' + p.gate + '</span>' : '') + '</p><p class="apmt">' + inline(p.what, j.sources) +
+          (p.case && by[p.case] ? ' <a class="apmc" href="/cases/' + p.case + '/">Like ' + esc(by[p.case].org || by[p.case].title) + '</a>' : '') + '</p>' +
+          (p.check ? '<p class="apmk"><b>Caught by:</b> ' + inline(p.check, j.sources) + '</p>' : '') + '</li>';
+      }).join('') + '</ol></div>';
+  }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
@@ -279,7 +345,7 @@
     var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
-      verdictCard(j) + numbers(j) +
+      verdictCard(j) + numbers(j) + constellation(j, d) + premortemCard(j, d) +
       '<div class="apair">' + listCard('aq5', j.questions_title || 'Questions to ask', j.questions, j, 'ol') + listCard('aflags', 'Red flags to watch for', j.red_flags, j, 'ul') + '</div>' +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
@@ -333,6 +399,8 @@
     var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (confidence: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
     (v.reasons || []).forEach(function (r, i) { t += (i + 1) + '. ' + r.replace(/\*\*/g, '') + '\n'; });
     if (shown(j).length) t += '\nTHE NUMBERS\n' + shown(j).map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
+    var NS = near(j, DATA); if (NS) t += '\nWHERE YOUR PROJECT SITS\n' + nearSummary(NS, DATA).text + '\n';
+    if ((j.premortem || []).length) t += '\nPRE-MORTEM: ' + (j.premortem_title || '').toUpperCase() + '\n' + j.premortem.map(function (p, i) { return (i + 1) + '. ' + p.when + ': ' + p.what + (p.check ? ' Caught by: ' + p.check : '') + (p.gate ? ' (Gate ' + p.gate + ')' : ''); }).join('\n') + '\n';
     if (j.questions.length) t += '\n' + j.questions_title.toUpperCase() + '\n' + j.questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') + '\n';
     if (j.red_flags.length) t += '\nRED FLAGS\n' + j.red_flags.map(function (q) { return '- ' + q; }).join('\n') + '\n';
     t += '\nTHE FULL REASONING\n';
@@ -363,6 +431,9 @@
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
       (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Inputs in italics were assumed by the AI; check them first. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
       (cases ? '<h2>Closest real cases</h2><table><tr><th>Case</th><th>Design rate; outcome</th></tr>' + cases + '</table>' + (j.cases_pattern ? '<p>' + cite(j.cases_pattern) + '</p>' : '') : '') +
+      (function () { var NS = near(j, d); return NS ? '<h2>Where the project sits</h2><p>' + esc(nearSummary(NS, d).text) + ' <span class="m">Matched on sector and stage among ' + d.cases.length + ' coded public cases; public records lean towards large and failed projects.</span></p>' : ''; })() +
+      ((j.premortem || []).length ? '<h2>Pre-mortem: ' + esc(j.premortem_title) + '</h2><table><tr><th>When</th><th>What happens</th><th>Caught by</th></tr>' + j.premortem.map(function (p) {
+        return '<tr><td>' + esc(p.when) + (p.gate ? '<br><i>Gate ' + p.gate + '</i>' : '') + '</td><td>' + cite(p.what) + (p.case && by[p.case] ? ' <i>(like ' + esc(by[p.case].title) + ')</i>' : '') + '</td><td>' + cite(p.check) + '</td></tr>'; }).join('') + '</table>' : '') +
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Sources</h2><ol class="m">' + j.sources.map(function (s) { return '<li><a href="' + esc(abs(s.url)) + '">' + esc(s.label) + '</a></li>'; }).join('') + '</ol>' +

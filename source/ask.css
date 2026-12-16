@@ -91,3 +91,19 @@ a.cite:hover{background:var(--o);color:#07090D}
 .aans .answ{font-size:13px;line-height:1.5;margin:8px 0 0;padding:8px 10px;border-radius:8px;background:rgba(232,196,106,.08);color:var(--paper)}
 .ablk p.small .ana{color:#E8C46A}
 .ashare.flash{box-shadow:0 0 0 2px var(--o)}
+.astarg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center}
+@media (max-width:760px){.astarg{grid-template-columns:1fr}}
+.astars svg{width:100%;height:auto;display:block}
+.astars .cr{fill:none;stroke:#1F2733;stroke-dasharray:3 5}.astars .crt{fill:#5B6573;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.astars .cd{opacity:.55;transition:opacity .2s}.astars .cd.big{opacity:1;stroke:#07090D;stroke-width:1.5}.astars a:hover .cd{opacity:1}
+.astars .cd.g{fill:#3DDC97}.astars .cd.a{fill:#E8C46A}.astars .cd.r{fill:#FF5A5A}
+.astars .you{fill:var(--o)}.astars .you-glow{fill:var(--o);opacity:.18;filter:blur(6px)}.astars .yout{fill:var(--paper);font-size:13px;font-weight:600}
+.astarw{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0 0 6px}
+.astars-n{font-size:22px;line-height:1.25;margin:0 0 10px}.astars-n b.r{font-size:44px;color:#FF5A5A;font-weight:600;margin-right:6px}
+.astarl{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:6px;font-size:14px}.astarl .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.astarl .dot.g{background:#3DDC97}.astarl .dot.a{background:#E8C46A}.astarl .dot.r{background:#FF5A5A}
+.apml{list-style:none;padding:0;margin:14px 0 0;position:relative}
+.apml:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(#E8C46A,#FF5A5A)}
+.apml li{position:relative;padding:0 0 18px 32px}.apml li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;background:#07090D;border:2px solid #FF5A5A}
+.apmw{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#E8C46A}.apmg{margin-left:8px;padding:1px 8px;border:1px solid #2A3340;border-radius:20px;color:var(--mute);letter-spacing:.06em}
+.apmt{margin:4px 0 6px}.apmc{font-size:13px;margin-left:4px}.apmk{margin:0;font-size:14px;padding:8px 12px;border-left:2px solid var(--o);background:rgba(46,233,255,.05);border-radius:0 8px 8px 0}
