@@ -1,0 +1,226 @@
+# Builds the scale-up assistant: the /ask/ page and the knowledge base the AI service searches (site/ask/kb.json).
+# Run AFTER cases.py (it reads the built /read pages and site/cases/data.json):
+#   SITE_OUT=site python3 source/ask.py
+# The knowledge base is public text only: the four books as published on /read, the cases, the outside evidence,
+# the gate criteria, the glossary and the toolkit. The deploy workflow copies kb.json into the Worker.
+import os, sys, json, html, re, glob, tempfile, math, collections
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REAL_OUT = os.environ.get('SITE_OUT', '/home/claude/site')
+os.environ['SITE_OUT'] = tempfile.mkdtemp(prefix='gen-scratch-')
+sys.path.insert(0, HERE)
+import gen  # noqa: E402
+gen.OUT = REAL_OUT
+OUT = REAL_OUT
+SITE = gen.SITE
+os.environ['SITE_OUT'] = REAL_OUT
+
+CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
+V = '2'
+def esc(x): return html.escape(str(x), quote=True)
+
+# ---------------- jobs: one-tap starting points, by role ----------------
+# The instruction is sent to the model by the Worker (looked up by key), never taken from the browser.
+JOBS = [
+ ('investor', 'diligence', 'Diligence a scale-up claim', 'Describe the company, its technology, its stage and the claim you want to test.',
+  'Write a diligence brief for an investor: the claims that matter at this stage, the "show me" evidence to ask for on each, the base rates from the library and outside evidence, red flags seen in similar cases, and 8 to 12 questions for the next meeting, grouped by gate.'),
+ ('investor', 'plant-check', 'Sanity-check a first-plant plan', 'Describe the plant: technology, size, cost estimate, schedule and ramp-up assumptions.',
+  'Check a first-plant plan against the evidence: how the cost estimate, schedule and ramp-up compare with base rates for similar plants, which assumptions look optimistic and why, and what evidence would change that view.'),
+ ('board', 'gate-questions', 'Prepare for a gate decision', 'Describe the decision in front of the board and where the project is.',
+  'Prepare a board member for a gate decision: which gate this is, what must be true to pass it, 6 to 10 questions to ask management, the evidence that should be in the papers, and the warning signs from similar cases.'),
+ ('board', 'kill-criteria', 'Set kill criteria', 'Describe the project and the next stage of spending.',
+  'Draft kill criteria and a one-page decision paper outline for the next stage: the decision, the evidence required, measurable stop and continue criteria with dates, and who decides.'),
+ ('cto-founder', 'gate-gaps', 'Check my plan against the gates', 'Describe your technology, your stage and your plan for the next 12 to 24 months.',
+  'Check the plan against Tesh\'s Five Gates: name the current gate, list the evidence that is in place and what is missing for each gate ahead, rank the gaps by risk, and give the next three actions.'),
+ ('cto-founder', 'skip-pilot', 'Decide whether to skip the pilot', 'Describe your process, what you have run so far and what you plan to build next.',
+  'Apply the eight jobs of a pilot plant and the skip test: for each job, whether the evidence already exists or how else it could be done, then a skip, shrink or keep view with the reasons and what would change it.'),
+ ('engineer', 'pilot-plan', 'Plan a pilot or commissioning', 'Describe the process, the scale and what the pilot or start-up must prove.',
+  'Plan a pilot or commissioning campaign: the question list it must answer, how long to run and why, what to measure, the slow problems to watch for at this stage, and the hand-over records to keep.'),
+ ('engineer', 'safety-screen', 'Check safety at the next scale', 'Describe the chemistry or process and the scale you are moving to.',
+  'Write a first hazard screen for scaling this process: hazards to check before leaving glassware, the tests and data needed, design-out options before controls, management of change, and lessons from similar incidents in the library.'),
+ ('scientist', 'scale-ready', 'Will my lab result survive scale-up?', 'Describe the invention, how you make it now and the result you are proud of.',
+  'Apply the Scale-Ready Check from It Works in the Lab: the choices at the bench that decide whether this survives the plant, what to measure and record now, and the experiments a future plant will want to see.'),
+ ('policy', 'programme', 'Judge a programme or grant ask', 'Describe the programme, the grant or loan, and what it is meant to achieve.',
+  'Review a public funding programme or grant ask against audited experience: what audits and similar programmes show, the risks to the public money, conditions and milestones worth attaching, and questions for the applicant.'),
+]
+ROLE_LABEL = collections.OrderedDict([('investor', 'Investor'), ('board', 'Board or executive'), ('cto-founder', 'CTO or founder'),
+                                      ('engineer', 'Engineer'), ('scientist', 'Scientist'), ('policy', 'Policy or public funder')])
+
+# ---------------- knowledge base: chunks ----------------
+SKIP = {'boxes', 'about-the-author', 'go-further', 'search.json', 'further-reading', 'preface'}
+MAXC = 1500
+
+def text_of(h):
+    h = re.sub(r'<(script|style|svg|nav|button)[^>]*>.*?</\1>', ' ', h, flags=re.S)
+    h = re.sub(r'<a class="boxall"[^>]*>.*?</a>', ' ', h, flags=re.S)
+    h = re.sub(r'</t[dh]>\s*<t[dh][^>]*>', ' | ', h)
+    h = re.sub(r'</(p|li|tr|h[1-6]|blockquote|div|table|ul|ol)>', '\n', h)
+    h = re.sub(r'<br\s*/?>', '\n', h)
+    h = re.sub(r'<[^>]+>', ' ', h)
+    h = html.unescape(h)
+    h = re.sub(r'[ \t\xa0]+', ' ', h)
+    h = re.sub(r'\s*\n\s*', '\n', h)
+    return h.strip()
+
+def split_long(t):
+    if len(t) <= MAXC: return [t]
+    out, cur = [], ''
+    for para in t.split('\n'):
+        if cur and len(cur) + len(para) > MAXC:
+            out.append(cur.strip()); cur = ''
+        cur += para + '\n'
+        while len(cur) > MAXC * 1.6:  # a single very long paragraph
+            cut = cur.rfind('. ', 0, MAXC) + 1 or MAXC
+            out.append(cur[:cut].strip()); cur = cur[cut:]
+    if cur.strip(): out.append(cur.strip())
+    return out
+
+chunks = []
+def add(kind, label, url, text, **extra):
+    for i, t in enumerate(split_long(text)):
+        if len(t) < 60: continue
+        chunks.append(dict(id=len(chunks), kind=kind, label=label + (f' (part {i + 1})' if i else ''), url=url, text=t, **extra))
+
+pages = sorted(glob.glob(OUT + '/read/**/index.html', recursive=True))
+for p in pages:
+    rel = p[len(OUT):-len('index.html')]
+    if any(f'/{s}/' in rel for s in SKIP) or rel.rstrip('/').count('/') < 2: continue
+    h = open(p, encoding='utf-8').read()
+    m = re.search(r'<article class="bk"[^>]*>(.*?)</article>', h, re.S)
+    if not m: continue
+    bk = re.search(r'class="rb-title"[^>]*><b>(.*?)</b><span>(.*?)</span>', h)
+    book, where = (html.unescape(re.sub('<[^>]+>', '', bk.group(1))), html.unescape(re.sub('<[^>]+>', '', bk.group(2)))) if bk else ('', rel)
+    where = where.replace('\xb7', '·')
+    body = m.group(1)
+    body = re.sub(r'<h1[^>]*>.*?</h1>', '', body, count=1, flags=re.S)
+    parts = re.split(r'(<h2[^>]*>.*?</h2>)', body, flags=re.S)
+    intro, secs = parts[0], list(zip(parts[1::2], parts[2::2]))
+    base = f'{book}, {where}'
+    add('book', base, rel, text_of(intro), book=book)
+    for hd, sec in secs:
+        aid = re.search(r'id="([^"]+)"', hd)
+        title = text_of(hd)
+        add('book', f'{base}: {title}', rel + (f'#{aid.group(1)}' if aid else ''), title + '\n' + text_of(sec), book=book)
+
+data = json.load(open(OUT + '/cases/data.json', encoding='utf-8'))
+L = data['labels']
+for c in data['cases']:
+    m = c.get('metrics') or {}
+    nums = '; '.join(f'{L["metric"].get(k, k)}: {v}' for k, v in m.items() if k not in ('approx', 'min', 'note'))
+    t = (f'{c["title"]} ({c["org"]}, {c["country"]}, {c["years"]}). Technology: {c["tech"]}. Stage: {L["stage"][c["stage"]]}; decided at Gate {c["gate"]}; '
+         f'outcome: {L["outcome"][c["outcome"]]}; what broke: {", ".join(L["fail"][f] for f in c["failures"])}.\n{c["summary"]}\n'
+         f'Lessons: {" ".join(c["lessons"])}\nQuestions to ask: {" ".join(c["questions"])}' + (f'\nNumbers: {nums}.' if nums else '') + (f' {m["note"]}' if m.get('note') else ''))
+    chunks.append(dict(id=len(chunks), kind='case', label=f'Case: {c["title"]}', url=f'/cases/{c["slug"]}/', text=t, slug=c['slug']))
+for e in data.get('evidence', []):
+    pub = e['publisher']
+    kindtag = ('Audit of a public funding programme: grants, loans, public money' if re.search(r'Accountability|Auditors|Audit Office|Inspector General', pub)
+               else 'Safety investigation: accident, incident, hazard' if 'Safety Board' in pub else 'Published study and base rate')
+    tags = [kindtag] + [L['sector'][x] for x in e.get('sectors', []) if x in L['sector']] + [L['stage'][x] for x in e.get('stages', []) if x in L['stage']] + \
+           [L['fail'][x] for x in e.get('fails', []) if x in L['fail']]
+    chunks.append(dict(id=len(chunks), kind='evidence', label=f'{e["publisher"]} ({e["year"]}): {e["title"]}', url=e['url'], ref=e['id'],
+                       text=e['finding'] + (f'\nApplies to: {", ".join(tags)}.' if tags else '')))
+for l, t, q in gen.GATES:
+    chunks.append(dict(id=len(chunks), kind='gate', label=f'Tesh’s Five Gates: Gate {l}', url=f'/read/gates/#gate-{l.lower()}', text=f'Gate {l}: {t}. The question at this gate: {q}'))
+b = data['bench']['all']
+chunks.append(dict(id=len(chunks), kind='bench', label='Case library: numbers across all cases', url='/cases/method/',
+                   text=f'Across the {data["bench"]["all"]["n"]} cases in the library: ' + json.dumps({k: v for k, v in b.items() if k != 'top_fails'})))
+for st, bb in data['bench']['stage'].items():
+    chunks.append(dict(id=len(chunks), kind='bench', label=f'Case library: numbers at the {L["stage"][st].lower()} stage', url=f'/cases/?stage={st}',
+                       text=f'Cases at the {L["stage"][st].lower()} stage: ' + json.dumps(bb)))
+
+# ---------------- BM25 index (built here so the Worker does no heavy work) ----------------
+STOP = set('the a an and or of to in on for with at by from is are was were be been it its this that these those as not but if then than so we our you your they their he she his her i me my can could would should will may might do does did have has had what which who whom how why when where there here into out up down over under about more most less least very also just only any all each every some such no nor too own same other both few'.split())
+def toks(t):
+    out = []
+    for w in re.findall(r'[a-z0-9]+', t.lower()):
+        if len(w) < 3 or w in STOP: continue
+        for suf in ('ings', 'ing', 'ies', 'ed', 'es', 's'):
+            if w.endswith(suf) and len(w) - len(suf) >= 4:
+                w = w[:-len(suf)] + ('y' if suf == 'ies' else ''); break
+        out.append(w)
+    return out
+post = collections.defaultdict(list); dl = []
+for c in chunks:
+    tf = collections.Counter(toks(c['label'] + ' ' + c['label'] + ' ' + c['text']))
+    dl.append(sum(tf.values()))
+    for w, n in tf.items(): post[w].append([c['id'], n])
+N = len(chunks); avg = sum(dl) / N
+idx = {w: [math.log(1 + (N - len(p) + .5) / (len(p) + .5)), [x for pair in p for x in pair]] for w, p in post.items() if len(p) < N * .5}
+
+# chapters (from cases.py) and the catalogue the model may name
+kb = {'version': V, 'stop': sorted(STOP), 'avgdl': avg, 'dl': dl, 'idx': idx, 'chunks': chunks,
+      'jobs': {k: {'role': r, 'title': t, 'instruction': ins} for r, k, t, _, ins in JOBS},
+      'roles': ROLE_LABEL}
+os.makedirs(OUT + '/ask', exist_ok=True)
+json.dump(kb, open(OUT + '/ask/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+kinds = collections.Counter(c['kind'] for c in chunks)
+
+# ---------------- the /ask/ page ----------------
+api = CONF.get('matcher_api', '').strip().rstrip('/'); site_key = CONF.get('turnstile_sitekey', '').strip()
+role_btns = ''.join(f'<button type="button" class="arole" data-role="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in ROLE_LABEL.items())
+job_btns = ''.join(f'<button type="button" class="ajob" data-job="{k}" data-role="{r}" data-ph="{esc(ph)}" hidden>{esc(t)}</button>' for r, k, t, ph, _ in JOBS)
+ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
+srcs = f'{len(data["cases"])} cases, four books, {len(data.get("evidence", []))} outside studies and audits, the gate checklists and the toolkit'
+REPORTS = json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))['reports']
+# Claim the report library on the page only once it is confirmed loaded (cases_config.json "report_library": true).
+rep_list = '; '.join(f'<a href="{esc(r["page"])}" rel="noopener">{esc(r["title"])}</a>' for r in REPORTS)
+rep_para = (f'<p>It can also search the full text of {len(REPORTS)} public reports from US audit offices, the Chemical Safety Board, the Department of Energy and the FDA, '
+            f'and cites them to the page: {rep_list}.</p>\n') if CONF.get('report_library') else ''
+body = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick">Scale-up assistant &middot; Free &middot; No sign-up</p>
+<h1 class="display" style="font-size:clamp(44px,7vw,88px)">Ask about your <em>scale-up</em></h1>
+<p class="lede w">Answers grounded in {srcs}, with every point linked to its source. Pick your seat for a ready-made job, or just ask.</p>
+<form class="aform" id="aform" data-api="{esc(api + '/ask' if api else '')}" data-sitekey="{esc(site_key)}">
+<div class="aroles" role="group" aria-label="Your seat">{role_btns}</div>
+<div class="ajobs" id="ajobs">{job_btns}</div>
+<label for="aq" class="sr">Your question</label>
+<textarea id="aq" maxlength="2000" rows="5" placeholder="Example: We have a working pilot for a bio-based solvent and the board wants to go straight to a 20,000 tonne plant. What should we prove first?"></textarea>
+<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">Ask</button></div>
+<div id="atsw" class="tsw"></div>
+<p class="small mute mb0">Please leave out confidential details. Your question is sent to an AI model to write the answer; {gen.BRAND_DOMAIN} does not keep it. Up to 6 questions a day each, while the daily allowance lasts. <a href="/cases/match/">Find similar cases instead</a> (instant, no AI).</p>
+</form></div></section>
+<section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>What it knows, and what it won&rsquo;t do</h2>
+<p>The assistant searches the library for the passages that fit your question, then writes its answer from those passages only: the full text of <a href="/library/">all four books</a>, {len(data["cases"])} <a href="/cases/">public cases</a> with their coded numbers, the <a href="/cases/method/#sources">outside studies and audits</a>, <a href="/read/gates/">Tesh&rsquo;s Five Gates</a> and the <a href="/tools/">toolkit</a>. Every point carries a numbered link to where it came from.</p>
+{rep_para}<p>When a question needs a number, it runs <a href="/calc/">published calculators</a> (the RAND pioneer plant equations, a learning curve, unit economics, vessel scale-up and a reaction heat screen) and shows the working under the answer.</p>
+<p>It does not search the web, uses no paid databases and quotes no statistic that is not in those sources. When nothing in the library fits, it says so. It gives no investment, legal or medical advice: treat its answers as a well-read colleague&rsquo;s first view, and check the sources before relying on them.</p></div></section>'''
+HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
+TAIL = f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
+gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
+         'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, 127 public cases and published audits, with every point linked to its source. Free, no sign-up.',
+         body, cur='/ask/', head=HEAD, tail=TAIL,
+         ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
+              'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
+import shutil
+shutil.copy(os.path.join(HERE, 'ask.js'), OUT + '/assets/js/ask.js')
+shutil.copy(os.path.join(HERE, 'ask.css'), OUT + '/assets/css/ask.css')
+
+# ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
+shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
+open(OUT + '/assets/js/calc-page.js', 'w').write(open(os.path.join(HERE, 'calc-page.js')).read().replace('__V__', V))
+cbody = f'''<section class="hero lib-hero"><div class="wrap">
+<p class="kick">Calculators &middot; Free &middot; Runs in your browser</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Check the <em>numbers</em></h1>
+<p class="lede w">The calculators the scale-up assistant uses, open for anyone to run: published equations for first-of-a-kind plants, the cost of later plants, unit economics, vessel scale-up and reaction heat. Nothing you type leaves your browser.</p>
+</div></section>
+<section class="tight"><div class="wrap" id="calcs"><noscript><p>These calculators need JavaScript.</p></noscript></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>Where the formulas come from</h2>
+<p>The cost growth and start-up performance equations come from RAND&rsquo;s study of 44 pioneer process plants (<a href="https://www.rand.org/pubs/reports/R2569.html" rel="noopener">R-2569, 1981</a>), and the learning curve from RAND&rsquo;s later work on cost improvement (<a href="https://www.rand.org/pubs/reports/R3357.html" rel="noopener">R-3357, 1989</a>). Unit economics use the standard capital recovery method. The scale-up ratios follow geometric similarity. The reaction heat screen uses Stoessel&rsquo;s criticality classes, explained in <a href="/read/08-process-safety-is-a-product-feature/">First of a Kind, Chapter 8</a>.</p>
+<p>They give base rates and first screens, not forecasts or safety cases. Old data, simple models: use them to ask better questions of an estimate, then get the specialist work done.</p></div></section>'''
+CHEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">'
+gen.page('/calc/', 'Scale-up calculators: pioneer plant cost growth, learning curve, unit economics',
+         'Free calculators for first-of-a-kind plants: RAND pioneer plant cost growth and start-up performance, cost of the nth plant, levelised unit cost, vessel scale-up ratios and a reaction heat screen.',
+         cbody, cur='/calc/', head=CHEAD, tail=f'\n<script type="module" src="/assets/js/calc-page.js?v={V}"></script>')
+sm_path = OUT + '/sitemap.xml'
+if os.path.exists(sm_path):
+    sm = open(sm_path).read()
+    if f'<loc>{SITE}/calc/</loc>' not in sm:
+        sm = sm.replace('</urlset>', f'<url><loc>{SITE}/calc/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+
+# sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
+sm_path = OUT + '/sitemap.xml'
+if api and os.path.exists(sm_path):
+    sm = open(sm_path).read()
+    if f'<loc>{SITE}/ask/</loc>' not in sm:
+        sm = sm.replace('</urlset>', f'<url><loc>{SITE}/ask/</loc></url>\n</urlset>'); open(sm_path, 'w').write(sm)
+print(f'ask: {len(chunks)} chunks ({dict(kinds)}), {len(idx)} terms, kb {os.path.getsize(OUT + "/ask/kb.json") // 1024} KB')

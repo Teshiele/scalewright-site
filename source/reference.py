@@ -211,25 +211,38 @@ def build(g, L):
     CFG = g.CFG
     ncs = f'{S["n"]} public cases coded the same way, ' if HAS else ''
     idx = ('<dl class="idx">' + (f'<div><dt>{S["n"]}</dt><dd><a href="/cases/">Public cases</a>, coded by stage, gate and outcome</dd></div>' if HAS else '') +
-           f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, one free to read online</dd></div>'
+           f'<div><dt>5</dt><dd><a href="/five-gates/">Gates</a>: one map for every scale-up</dd></div><div><dt>{len(BOOKS)}</dt><dd><a href="/library/">Core texts</a>, all free to read online</dd></div>'
            f'<div><dt>{len(g.TOOLS)}</dt><dd><a href="/tools/">Tools</a>, free with no sign-up</dd></div></dl>')
-    home = f'''<section class="lib-hero home3"><div class="wrap">
-<p class="kick">Lab to plant &middot; Every step, every seat</p>
+    seats = ''.join(f'<li><a href="/for/{k}/"><b>{r["name"]}</b><span>{r["short"]}</span><i aria-hidden="true">&rarr;</i></a></li>' for k, r in R.items())
+    home = f'''<section class="lib-hero home3 h5"><div class="wrap h5g{" h5ask" if g.ASK and HAS else ""}">
+<div class="h5l">
+<p class="kick rot-k"><span class="rot-y">Your first</span> <span class="rot" data-words="tonne.|wafer.|dose.|gigawatt-hour."><b>{g.ftw('tonne.')}</b><span class="vh" aria-live="off">tonne, wafer, dose or gigawatt-hour.</span></span></p>
 <h1>Make better<br>scale-up decisions,<br><em>before they<br>cost a plant</em>{ast()}</h1>
-{f"""<p class="proof-l"><span><b>{S['n']}</b> real scale-ups</span><span><b>{S['sect']}</b> sectors</span><span><b>{S['src']}</b> public sources, every one linked</span><span>Nothing guessed &middot; <a href="/cases/method/">how we check</a></span></p>""" if HAS else ''}
-<div class="lib-lg"><p class="lede"><b>Whether you fund it, approve it, invent it, build it or run it,</b> test your next step against what has already happened: real cases, one map of the five decisions every project faces, and {nb.lower()} field guides. The open reference for scaling deep tech. Free and cited.</p>
-<div class="hr">{idx}<div class="by">{g.photo('ph-s')}<p><b>Founded and written by Teshiele Devprasad</b><br><span class="mute">{g.BIO_SHORT}</span> <a href="/reference/">About this reference</a></p></div></div></div>
-<div class="seat-h"><p class="kick">Pick your seat</p><h2 class="big mb0">What it does<br><em>for you.</em></h2></div>{tiles()}
+<p class="lede h5-l">A free guide to taking new technology from the lab to its first full-scale plant, built on real projects that worked and ones that didn&rsquo;t.</p>
+</div>
+<div class="h5b">{(f"""<form class="h5m" action="/ask/" method="get" onsubmit="try{{sessionStorage.setItem('ft-ask',document.getElementById('h5q').value)}}catch(e){{}}">
+<label for="h5q">Ask about your scale-up</label>
+<div class="h5m-r"><input id="h5q" maxlength="1500" autocomplete="off" placeholder="Example: we&rsquo;re deciding whether to skip the pilot for a bio-based chemical. What should the board ask?"><button class="btn" type="submit">Ask</button></div>
+<p class="h5-roles small mb0"><span class="mute">Or start as:</span> {' '.join(f'<a href="/ask/?role={k}">{r["name"]}</a>' for k, r in R.items())}</p>
+<p class="small mute mb0">Answers from the four books, {S['n']} real cases and public evidence, with sources. Free, no sign-up, nothing stored.</p></form>""" if g.ASK else f"""<form class="h5m" action="/cases/match/" method="get" onsubmit="try{{sessionStorage.setItem('ft-mq',document.getElementById('h5q').value)}}catch(e){{}}">
+<label for="h5q">Try it now: what are you scaling, and where is it?</label>
+<div class="h5m-r"><input id="h5q" maxlength="300" autocomplete="off" placeholder="e.g. a new battery material, moving from lab to pilot"><button class="btn" type="submit">See who&rsquo;s been here</button></div>
+<p class="small mute mb0">Matches your project to {S['n']} real cases, with their sources. Free, no sign-up, nothing stored.</p></form>""") if HAS else ''}
+<p class="h5-by">Founded by <a href="/about/">Teshiele Devprasad</a>, Chemical Engineer (MIChemE)</p></div>
+<div class="h5r"><p class="kick">What it does for you</p><ul class="h5s">{seats}</ul></div>
 </div></section>
+<section class="hiw tight"><div class="wrap"><p class="kick">How it works</p><h2 class="big mb0">Three steps.<br><em>About ten minutes.</em></h2>
+<ol class="hiw-s">
+<li><span class="hiw-n">1</span><h3>Say where you stand</h3><p>Pick your seat, or describe your project in a sentence. Investor, board, founder, engineer, scientist or public funder.</p><a href="/path/">Find your path &rarr;</a></li>
+<li><span class="hiw-n">2</span><h3>See what happened to projects like yours</h3><p>{S['n'] if HAS else 'Real'} real scale-ups, coded the same way from {S['src'] if HAS else 'public'} public sources: what worked, what broke, and at which decision.</p>{'<a href="/ask/">Ask about your project &rarr;</a>' if g.ASK else '<a href="/cases/match/">Find cases like mine &rarr;</a>'}</li>
+<li><span class="hiw-n">3</span><h3>Check your next decision</h3><p>Score your project against Tesh&rsquo;s Five Gates, then read the chapters that close the gaps. All four books are free to read here.</p><a href="/scorecard/">Score your project &rarr;</a></li>
+</ol></div></section>
 {numbers()}
-<section class="tight"><div class="wrap">{picker()}</div></section>
 <section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The method &middot; Tesh&rsquo;s Five Gates</p><h2 class="big mb0">Five decisions.<br><em>One map.</em></h2></div><p class="lede w">Every scale-up passes the same five decisions, whatever the technology. The cases are coded against them, the books are organised around them, and the scorecard tells you which one you&rsquo;re really at.</p></div>{gate_map()}
 <div class="ctas"><a class="btn" href="/scorecard/">Score your own project</a><a class="btn ghost" href="/five-gates/">Tesh&rsquo;s Five Gates in full</a></div></div></section>
 {f"""<section class="tight"><div class="wrap"><div class="g2"><div><p class="kick">From the case library</p><h2 class="big mb0">Learn from<br><em>other people&rsquo;s</em> plants.</h2></div><div><p class="lede w">Successes and failures, side by side, each with the lesson it teaches and the sources behind it. Or describe your project and find the cases closest to it.</p><div class="ctas"><a class="btn" href="/cases/">All {S['n']} cases</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div><div class="cgrid hc">{feat}</div></div></section>""" if HAS else ''}
-<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The core texts</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up and stands on its own. First of a Kind is free to read here in full. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
+<section class="alt tight"><div class="wrap"><div class="g2"><div><p class="kick">The core texts</p><h2 class="big mb0">{nb} books.<br><em>One journey.</em></h2></div><p class="lede w">Each book owns one stretch of the scale-up and stands on its own, and the fourth gives the whole road in short. All four are free to read here in full. <a href="/library/">See how they fit together</a>.</p></div>{shelf()}</div></section>
 <section class="tight"><div class="wrap"><p class="kick">Start with a question</p><h2 class="big mb0">What&rsquo;s keeping<br>you <em>up?</em></h2><div class="tqs">{qs}</div></div></section>
-<section class="alt tight"><div class="wrap g2" style="align-items:start"><div><p class="kick">About this reference</p><h2 class="big mb0">Cited. Dated.<br><em>Checked.</em></h2></div>
-<div><ul class="std"><li><b>Public sources only.</b> Every case and number links to where it came from. Nothing confidential, no employer&rsquo;s projects.</li><li><b>One coding scheme.</b> Each case is coded by stage, gate, outcome and failure type, the same way every time.</li><li><b>Composites are labelled.</b> The books&rsquo; field notes are clearly marked as composites, not disguised true stories.</li><li><b>No consulting, nothing to sell you</b> beyond the books themselves.</li></ul><p><a class="btn ghost" href="/reference/">Scope, method and standards</a></p></div></div></section>
 <section class="dark tight"><div class="wrap g2" style="align-items:center">
 <div><p class="kick">Free all year &middot; From 4 January 2027</p><h2 class="big mb0">The Field Guide,<br>one chapter a fortnight.</h2></div>
 <div><p class="lede w">The reference, taught in public on LinkedIn through 2027: a story on Tuesday, a tool on Thursday, and The Gate Review newsletter once a month. Every post is collected here, in book order.</p>
@@ -240,7 +253,7 @@ def build(g, L):
 <p class="mute">No consulting. The reference is free, with its tools, because the problems in it are common and expensive, and more people should see them coming. The paperback and Kindle editions are there if you want them on your desk.</p>
 <p><a href="/about/">More about me</a></p></div>
 <div>{g.optin()}</div></div></section>'''
-    page('/', f'{g.AUTHOR} | The open reference for scaling deep tech, from lab to plant',
+    page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
          f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
          home, tail=PICK_JS, bodycls='lib', head=CASES_CSS if HAS else '')
 
@@ -292,7 +305,7 @@ def build(g, L):
     # ---------------- About this reference ----------------
     src_line = f'{S["n"]} public cases in {S["sect"]} sectors, coded from {S["src"]} cited sources' if HAS else 'public cases'
     ref = f'''<section class="lib-hero rl-hero"><div class="wrap"><p class="kick">About this reference</p><h1>How this<br><em>reference</em> works{ast()}</h1>
-<p class="lede rl-lede">teshiele.com is an open reference on scaling deep tech: taking new technology from the first lab result to a plant that pays, and then to the second one. This page sets out what it covers, how it&rsquo;s built, where its facts come from and the standards it holds itself to.</p>
+<p class="lede rl-lede">First Tonne is an open reference on scaling deep tech: taking new technology from the first lab result to a plant that pays, and then to the second one. This page sets out what it covers, how it&rsquo;s built, where its facts come from and the standards it holds itself to.</p>
 <nav class="rl-jump small"><a href="#scope">Scope</a><a href="#method">Method</a><a href="#sources">Sources</a><a href="#standards">Standards</a><a href="#who">Who</a><a href="#cite">How to cite</a></nav></div></section>
 <section class="tight prose-sec" id="scope"><div class="wrap g2" style="align-items:start"><div><p class="kick">Scope</p><h2>What it covers</h2></div><div class="prose">
 <p>Deep tech here means technology that has to be manufactured at scale before it can earn money: new materials, chemicals and fuels, batteries, biomanufacturing, semiconductors, clean energy, carbon capture, food technology and hardware. The reference covers the stretch from a working lab result (roughly technology readiness level 4) to the second commercial plant (level 9 and beyond).</p>
@@ -303,7 +316,7 @@ def build(g, L):
 <p><b>The case library.</b> {src_line}. Cases are chosen because they teach something about scaling, not because they are famous, and successes are included alongside failures. Each case is coded the same way:</p>
 <ul><li><b>Stage</b> it reached: lab, pilot decision, pilot or demonstration, first plant, or running at scale.</li><li><b>Gate</b> where it was decided, and the gates that were at risk.</li><li><b>Outcome</b>: scaled, scaled after setbacks, pivoted, acquired or absorbed, shut down, or too early to call.</li><li><b>Failure types</b> from a fixed list of thirteen (scale-up physics, ramp-up, financing gap and so on), plus &ldquo;what went right&rdquo;.</li><li><b>Hard numbers</b> such as whether the plant reached its design rate, cost growth or delay, only where a public source gives them. A field is left empty rather than guessed.</li></ul>
 <p>Each case also records who it is most useful to, the chapters and tools it connects to, and the date it was last checked.</p>
-<p><b>The core texts.</b> Three field guides, written to one template and one voice: <a href="/books/it-works-in-the-lab/">It Works in the Lab</a> (bench to next scale), <a href="/books/pilot-optional/">Pilot Optional</a> (lab to first plant, and when to skip the pilot) and <a href="/book/">First of a Kind</a> (pilot to profit), which is free to <a href="/read/">read online</a>.</p></div></div></section>
+<p><b>The core texts.</b> Four books, written to one template and one voice, all free to read online: <a href="/books/it-works-in-the-lab/">It Works in the Lab</a> (bench to next scale), <a href="/books/pilot-optional/">Pilot Optional</a> (lab to first plant, and when to skip the pilot), <a href="/book/">First of a Kind</a> (pilot to profit) and <a href="/books/scaling-sold-separately/">Scaling Sold Separately</a> (the whole road, the short version).</p></div></div></section>
 <section class="tight" id="sources"><div class="wrap g2" style="align-items:start"><div><p class="kick">Sources</p><h2>Where the facts come from</h2></div><div class="prose">
 <p>Published sources only: peer-reviewed research, government and regulator reports (for example the US Chemical Safety Board and the national audit offices), company filings and announcements, court records, and reputable trade and news reporting. Foundational studies, such as RAND&rsquo;s work on pioneer process plants and the AACE cost-estimate classes, are cited where they are used.</p>
 <p>Every case links to its sources and shows when it was last checked. In the books, every claim that is not common knowledge carries a citation, and quotations are checked against the original.</p>
@@ -312,9 +325,9 @@ def build(g, L):
 <ul><li><b>Cited and dated.</b> Facts link to sources; case pages show when they were last checked.</li><li><b>Composites are labelled.</b> The books use &ldquo;field notes&rdquo; to show how things typically go. They are clearly marked composites, never disguised true stories about real people or companies.</li><li><b>Fair to both sides.</b> The chapters set out the strongest case against their own advice.</li><li><b>Corrections.</b> If something is wrong, write to <a href="mailto:{CFG.get("contact_email") or "hello@teshiele.com"}">{CFG.get("contact_email") or "hello@teshiele.com"}</a>. Errors are fixed and the page&rsquo;s date is updated.</li><li><b>Independent.</b> No consulting, no sponsors and no paid placements. The books are sold; everything else is free, with no sign-up.</li><li><b>AI, used openly.</b> AI tools help with research, drafting and checking. Every source is opened and every claim is reviewed by the author before it is published.</li></ul></div></div></section>
 <section class="tight" id="who"><div class="wrap g2" style="align-items:center"><div><p class="kick">Who is behind it</p><h2>Founded by Teshiele Devprasad</h2><p class="mute">{g.BIO_SHORT}</p><p><a class="btn ghost" href="/about/">About the author</a></p></div><div>{g.photo('ph-a')}</div></div></section>
 <section class="alt tight" id="cite"><div class="wrap g2" style="align-items:start"><div><p class="kick">How to cite</p><h2>Using this reference</h2></div><div class="prose">
-<p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; The deep tech scale-up case library, teshiele.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
+<p>You&rsquo;re welcome to quote and link to anything here with credit. For a case: <i>Devprasad, T. &ldquo;[Case title].&rdquo; First Tonne case library, FirstTonne.com, checked [date on the case page].</i> For a book: <i>Devprasad, T. First of a Kind: Scaling Deep Tech from Pilot Plant to Profit.</i></p>
 <p>Each source keeps its own copyright; follow the links to the originals.</p></div></div></section>'''
     page('/reference/', 'About this reference: scope, method, sources and editorial standards',
-         'How teshiele.com works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
+         'How First Tonne works as an open reference on scaling deep tech: what it covers, how cases are coded against Tesh’s Five Gates, where the facts come from, and the editorial standards behind it.',
          ref, cur='/about/')
     return urls

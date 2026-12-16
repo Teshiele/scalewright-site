@@ -1,4 +1,4 @@
-# Case matcher: the AI readout behind teshiele.com/cases/match/.
+# Case matcher: the AI readout behind firsttonne.com/cases/match/.
 # Deployed by .github/workflows/case-matcher.yml. Secrets (set by the workflow
 # from GitHub Actions secrets): ANTHROPIC_API_KEY, TURNSTILE_SECRET.
 name = "case-matcher"
@@ -8,11 +8,13 @@ compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
 [vars]
-ALLOWED_ORIGINS = "https://teshiele.com,https://www.teshiele.com"
+ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://teshiele.com,https://www.teshiele.com"
 # Netlify deploy previews may also call the matcher.
 PREVIEW_ORIGIN_RE = "^https://deploy-preview-[0-9]+--scalewrightadvisory\\.netlify\\.app$"
 MODEL = "claude-opus-5-5"
-DAILY_CAP = "20"
+# Thinking depth for the assistant (low keeps about 35 answers a day within USD 100 a month).
+ASK_EFFORT = "low"
+DAILY_CAP = "35"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
 

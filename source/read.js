@@ -3,6 +3,7 @@
   var d = document, root = d.documentElement, rd = d.querySelector('.rd');
   if (!rd) return;
   var KEY = rd.getAttribute('data-key');
+  var BKS = (rd.getAttribute('data-bk') || 'foak') === 'foak' ? '' : '-' + rd.getAttribute('data-bk');
   var ROOT = window.FOK_ROOT || '/';
   function href(u) { if (ROOT === '/') return u; var h = u.split('#'); return ROOT + h[0].slice(1) + (/\/$/.test(h[0]) ? 'index.html' : '') + (h[1] ? '#' + h[1] : ''); }
   function load(k, def) { try { return JSON.parse(localStorage.getItem(k)) || def; } catch (e) { return def; } }
@@ -57,14 +58,14 @@
     for (var k in sublinks) sublinks[k].classList.toggle('cur', k === cur);
     var now = Date.now();
     if (/^ch\d|preface|toolkit|glossary|cases/.test(KEY) && now - lastSave > 1500) {
-      lastSave = now; save('fok-last', { k: KEY, u: location.pathname, t: d.querySelector('.rb-title span').textContent, p: Math.round(p * 100) });
+      lastSave = now; save('fok-last' + BKS, { k: KEY, u: location.pathname, t: d.querySelector('.rb-title span').textContent, p: Math.round(p * 100) });
     }
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
   /* ---- landing: continue where you left off ---- */
-  var cont = d.querySelector('.lcont'), last = load('fok-last', null);
+  var cont = d.querySelector('.lcont'), last = load('fok-last' + BKS, null);
   if (cont && last && last.u) { cont.href = last.u; cont.textContent = 'Continue: ' + last.t; cont.hidden = false; }
 
   /* ---- footnotes ---- */
@@ -127,7 +128,7 @@
   var sd = d.getElementById('rsearch'), q = d.getElementById('rs-q'), res = d.getElementById('rs-res'), idx = null, loading = null;
   function getIdx() {
     if (idx) return Promise.resolve(idx);
-    if (!loading) loading = fetch(href('/read/search.json')).then(function (r) { return r.json(); }).then(function (j) {
+    if (!loading) loading = fetch(href(rd.getAttribute('data-idx') || '/read/search.json')).then(function (r) { return r.json(); }).then(function (j) {
       idx = j.e.map(function (e) { return { u: e[0], s: e[1], c: j.s[e[1]], h: e[2], t: e[3], lh: e[2].toLowerCase(), lt: e[3].toLowerCase() }; });
       return idx;
     });

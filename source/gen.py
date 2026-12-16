@@ -1,6 +1,9 @@
 import os, json, html
 OUT=os.environ.get('SITE_OUT','/home/claude/site')
-SITE='https://teshiele.com'
+SITE='https://firsttonne.com'
+BRAND='First Tonne'
+BRAND_DOMAIN='FirstTonne.com'
+TAGLINE='From the lab to the first tonne, wafer, dose or gigawatt-hour.'
 # ---- links to fill in when live (empty = shown as "coming soon") ----
 CFG=dict(
   amazon_print='', amazon_kindle='', teachable_course='', teachable_ebook='',
@@ -15,8 +18,9 @@ CFG=dict(
   # The library. Amazon links stay empty until each book is live on KDP; empty = no buy button.
   # read = the book's free web edition path once it exists (e.g. /read/pilot-optional/). show=False keeps a book off the site.
   books=dict(
-    lab=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
-    pilot=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read=''),
+    lab=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/it-works-in-the-lab/'),
+    pilot=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/pilot-optional/'),
+    digest=dict(show=True, status='Launching soon', amazon_print='', amazon_kindle='', read='/read/scaling-sold-separately/'),
     foak=dict(show=True, amazon_print='', amazon_kindle='', read='/read/'),
   ),
 )
@@ -24,8 +28,12 @@ AUTHOR='Teshiele Devprasad'
 UPDATED='2026-12-15'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
-NAV=[('/path/','Find your path'),('/library/','Library'),('/read/','Read online'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Tools'),('/about/','About')]
+NAV=[('/path/','Find your path'),('/library/','The books'),('/five-gates/','Tesh’s Five Gates'),('/tools/','Free tools'),('/about/','About')]
 if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases.py')): NAV.insert(1,('/cases/','Cases'))
+# The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
+try: ASK = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
+except Exception: ASK = False
+if ASK: NAV.insert(0,('/ask/','Ask'))
 def nice_date(d):
     import datetime; x=datetime.date.fromisoformat(d); return f'{x.day} {x.strftime("%B %Y")}'
 def strip_tags(h):
@@ -48,8 +56,10 @@ def ld_base():
       'workExample':[{'@type':'Book','bookFormat':'https://schema.org/EBook','name':BOOK_TITLE+' (free web edition)','url':SITE+'/read/','isAccessibleForFree':True}]}
     if CFG['amazon_print']: book['workExample'].append({'@type':'Book','bookFormat':'https://schema.org/Paperback','url':CFG['amazon_print']})
     if CFG['amazon_kindle']: book['workExample'].append({'@type':'Book','bookFormat':'https://schema.org/EBook','url':CFG['amazon_kindle']})
-    site={'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':AUTHOR,'description':'The home of First of a Kind, a free field guide to scaling deep tech from lab to first commercial plant.','publisher':{'@id':SITE+'/#person'},'inLanguage':'en'}
-    return [person,book,site]
+    site={'@type':'WebSite','@id':SITE+'/#website','url':SITE+'/','name':BRAND,'alternateName':BRAND_DOMAIN,'description':'The open reference for scaling deep tech: public cases, Tesh’s Five Gates, free tools and the field guides, including First of a Kind free to read. '+TAGLINE,'publisher':{'@id':SITE+'/#org'},'inLanguage':'en'}
+    org={'@type':'Organization','@id':SITE+'/#org','name':BRAND,'url':SITE+'/','description':'The open reference for scaling deep tech. '+TAGLINE,'founder':{'@id':SITE+'/#person'},'logo':SITE+'/assets/img/og.jpg'}
+    if same: org['sameAs']=same
+    return [person,book,site,org]
 def faq(items,heading='Questions people ask'):
     # items: [(question, answer_html)]. Renders visible Q&A and returns its FAQPage node.
     h=f'<div class="prose faq"><h2>{heading}</h2>'+''.join(f'<h3>{q}</h3><p>{a}</p>' for q,a in items)+'</div>'
@@ -66,9 +76,32 @@ def ld_json(path,full,desc,ld):
         else: extra.append(n)
     g={'@context':'https://schema.org','@graph':ld_base()+[wp]+extra}
     return '\n<script type="application/ld+json">'+json.dumps(g,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script>'
+def ftw(t,cls=''):
+    """First Tonne wordmark letters: every o is a lit sphere, every i carries a sphere seed. Decorative; pair with text for screen readers."""
+    out=[];n=0
+    for ch in t:
+        if ch=='o': out.append(f'<i class="orb" style="--n:{n}"></i>')
+        elif ch=='i': out.append(f'<span class="l ii" style="--n:{n}">\u0131<i class="seed"></i></span>')
+        elif ch==' ': out.append(' ')
+        elif ch=='\n': out.append('<br>')
+        else: out.append(f'<span class="l" style="--n:{n}">{ch}</span>')
+        n+=1
+    return f'<span class="ftw{(" "+cls) if cls else ""}" aria-hidden="true">'+''.join(out)+'</span>'
+
+def nextstep(path):
+    """One clear next step at the end of most pages, so every page leads somewhere."""
+    if path in ('/','/cases/match/','/404.html','/ask/') or path.startswith('/read/'): return ''
+    if ASK:
+        return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Ask about your scale-up.<br><em>Get an answer with sources.</em></h2></div>'
+                '<div><p class="mute">Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from. Free, no sign-up, nothing stored.</p>'
+                '<div class="ctas"><a class="btn" href="/ask/">Ask about your scale-up</a><a class="btn ghost" href="/cases/match/">Find cases like mine</a></div></div></div></section>\n')
+    return ('<section class="nx"><div class="wrap nx-in"><div><p class="kick">Your next step</p><h2>Describe your project.<br><em>See who&rsquo;s been here before.</em></h2></div>'
+            '<div><p class="mute">Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first. Free, no sign-up, nothing stored.</p>'
+            '<div class="ctas"><a class="btn" href="/cases/match/">Find cases like mine</a><a class="btn ghost" href="/scorecard/">Score your project</a></div></div></div></section>\n')
+
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
-    full=title if (title.startswith(AUTHOR) or title.endswith(AUTHOR)) else f'{title} | {AUTHOR}'
+    full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
 <html lang="en">
@@ -85,27 +118,29 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=15">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=21">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
-<a class="logo" href="/" aria-label="Teshiele Devprasad, home">TESHIELE DEVPRASAD<b>*</b></a>
+<a class="logo lg" href="/" aria-label="First Tonne, home">{ftw("first tonne")}</a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
 <nav class="nav" id="nav" aria-label="Main">{nav}</nav>
 </div></header>
 <main id="main">
 {body}
-</main>
+{nextstep(path)}</main>
 <footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo" href="/">TESHIELE DEVPRASAD<b>*</b></a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, from the lab bench to the second plant, for everyone who takes it there. Founded and written by Teshiele Devprasad. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
-<div><h4>Learn</h4><ul><li><a href="/path/">Find your path</a></li><li><a href="/reference/">About this reference</a></li><li><a href="/library/">The core texts</a></li><li><a href="/read/">Read First of a Kind online</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/book/">First of a Kind</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li></ul></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home">{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech. {TAGLINE} Founded and written by <a href="/about/">Teshiele Devprasad</a>. No consulting. The books are free to read here, with their tools. The paperback and Kindle editions are there if you want them on your desk.</p></div>
+<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/path/">Find your path</a></li><li><a href="/cases/match/">Find cases like mine</a></li><li><a href="/cases/">The case library</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/scorecard/">Free scorecard</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/field-guide/">The free Field Guide</a></li><li><a href="/reference/">About this reference</a></li></ul></div>
+<div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
-<div class="base"><span>&copy; 2026 Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>First of a Kind &middot; a field guide</span></div>
+<div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
-<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=1" defer></script>{tail}
+<script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}})}})();</script><script src="/assets/js/motion.js?v=3" defer></script>{tail}
 </body>
 </html>
 '''
@@ -212,7 +247,7 @@ BOOK_FAQ=[
 ('Why do deep tech scale-ups fail?','Rarely because of bad science. <i>First of a Kind</i> names seven recurring causes: the physics changed with scale (heat removal, mixing, mass transfer); the pilot answered the wrong question; the cost model was optimistic; the money was the wrong shape; the customer wanted consistency, not novelty; lab feedstocks didn&rsquo;t match commercial ones; and nobody handed the know-how over from the scientists to the people running the plant. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>)'),
 ('How much do first-of-a-kind plants overrun?','A lot, and predictably. RAND&rsquo;s study of 44 pioneer process plants (Merrow, Phillips and Myers, 1981) found the earliest cost estimates averaged about 49% of the final cost, and more than half the plants missed their production goals in the second six months after start-up. Overruns grew with the number of unproven process steps, and plants that handle solids did worst. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>, <a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
 ('How long does a first-of-a-kind plant take to reach nameplate capacity?','Usually months, sometimes years. The book&rsquo;s illustrative plan for a first plant with a moderate number of new steps reaches 60 to 85% of nameplate in months 10 to 18, and 85% or more only after 18 months. A ramp-up shortfall is the base case, not the bad case, so fund the slow case. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
-('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">teshiele.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
+('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">FirstTonne.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
 ]
 GATES_FAQ=[
 ('What are Tesh’s Five Gates?','Tesh’s Five Gates are five decision points in <i>First of a Kind</i> where a deep tech scale-up must show evidence, not promises, before more money is released: Gate A, lab to next scale; Gate B, pilot to demonstration; Gate C, final investment decision on the first plant; Gate D, commissioning to steady operation; and Gate E, first plant to second plant. Each gate has one question, a written list of the evidence that answers it, and a cap on what it unlocks. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
@@ -231,25 +266,28 @@ SER_STAGES=[('Lab','TRL 3&ndash;4'),('Pilot','TRL 5&ndash;6'),('Demo','TRL 7'),(
 # (gate letter, column it sits before)
 SER_GATES=[('A',2),('B',3),('C',4),('D',4.5),('E',5)]
 SERIES=[
- dict(n='3',verb='Design',key='b3',status='Planned, after Pilot Optional',title='It Works in the Lab',subtitle='Scaling Deep Tech from the Bench Up',sub='Bench to next scale',start=1,end=3,
+ dict(n='3',verb='Design',key='b3',status='Read free now',href='/read/it-works-in-the-lab/',title='It Works in the Lab',subtitle='Scaling Deep Tech from the Bench Up',sub='Bench to next scale',start=1,end=3,
       who='For scientists and founders',
       line='The choices at the bench that decide whether an invention survives the plant, and how to make them before anyone asks.'),
- dict(n='2',verb='Decide',key='b2',status='Coming January 2027',title='Pilot Optional',subtitle='Scaling Deep Tech from Lab Straight to Plant',sub='Lab to first plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
+ dict(n='2',verb='Decide',key='b2',status='Read free now',href='/read/pilot-optional/',title='Pilot Optional',subtitle='Scaling Deep Tech from Lab Straight to Plant',sub='Lab to first plant: skip, shrink or keep the pilot',start=1,end=5,skip=True,
       who='For CTOs and engineers',
       line='When you can go straight from lab to plant, what has to replace the pilot when you do, and when you really can&rsquo;t.'),
  dict(n='1',verb='Build',key='b1',status='Read free now',title='First of a Kind',subtitle='Scaling Deep Tech from Pilot Plant to Profit',sub='Pilot to profit',start=2,end=6,href='/read/',
       who='For investors, CTOs, engineers and scientists',
       line='Everything that breaks between the first working prototype and the first plant that pays for itself, and how to see it coming.'),
+ dict(n='4',verb='Brief',key='b4',status='Read free now',href='/read/scaling-sold-separately/',title='Scaling Sold Separately',subtitle='Deep Tech from Bench to Profit, the Short Version',sub='The whole road, the short version',start=1,end=6,
+      who='For executives, boards and investors',
+      line='What has to be true at each of the five gates, and the questions that catch trouble before the money does.'),
 ]
 SER_DIMS=[
- ('Technology and process','Routes, materials and lab methods that survive scale-up','What a pilot proves that lab data and models can&rsquo;t, and what can stand in for it','Scale-up physics, recycles, impurities, design, commissioning, ramp-up'),
- ('Money','A first cost model from the bench, and designing out the expensive steps','The cost and time of a pilot against the risk it actually retires','Capital estimates, contingency, funding the valley, the second plant'),
- ('Customers and market','A specification a customer will buy against, before the lab locks the product','Samples and qualification when there is no pilot material','Offtake, customer qualification, first sales'),
- ('Risk and safety','Inherently safer choices made at the bench','Which risks a pilot retires, and how else to retire them','Process safety, hazard studies, operating risk'),
- ('People and organisation','Scientists and engineers working together from day one','Who makes the skip call, and on what evidence','Teams, operators, contractors and every handover'),
- ('IP and regulation','Protecting what scales, not just what works','Permits and regulators without a pilot track record','IP strategy, permitting, licensing'),
- ('AI and data','Lab data habits that models can use later','Where models and digital twins can stand in for pilot data, and where they can&rsquo;t','An AI lens in every chapter'),
- ('Tesh’s Five Gates','Before and at Gate A','Gate A, and how Gates B and C change without a pilot','All five gates, A to E'),
+ ('Technology and process','Routes, materials and lab methods that survive scale-up','What a pilot proves that lab data and models can&rsquo;t, and what can stand in for it','Scale-up physics, recycles, impurities, design, commissioning, ramp-up','The questions that test any technical claim, gate by gate'),
+ ('Money','A first cost model from the bench, and designing out the expensive steps','The cost and time of a pilot against the risk it actually retires','Capital estimates, contingency, funding the valley, the second plant','What to fund at each gate, and what a slow ramp-up costs'),
+ ('Customers and market','A specification a customer will buy against, before the lab locks the product','Samples and qualification when there is no pilot material','Offtake, customer qualification, first sales','Who has signed to buy, and when revenue really starts'),
+ ('Risk and safety','Inherently safer choices made at the bench','Which risks a pilot retires, and how else to retire them','Process safety, hazard studies, operating risk','What happens when things fail, asked at every gate'),
+ ('People and organisation','Scientists and engineers working together from day one','Who makes the skip call, and on what evidence','Teams, operators, contractors and every handover','Who runs the next scale, and the board&rsquo;s job'),
+ ('IP and regulation','Protecting what scales, not just what works','Permits and regulators without a pilot track record','IP strategy, permitting, licensing','What is written down, and who owns it'),
+ ('AI and data','Lab data habits that models can use later','Where models and digital twins can stand in for pilot data, and where they can&rsquo;t','An AI lens in every chapter','Where the AI has been tested, and where it hasn&rsquo;t'),
+ ('Tesh’s Five Gates','Before and at Gate A','Gate A, and how Gates B and C change without a pilot','All five gates, A to E','All five gates, one chapter each'),
 ]
 def series(intro=True):
     cols=''.join(f'<div class="sr-st" style="grid-column:{i+2}"><b>{s}</b><span>{t}</span></div>' for i,(s,t) in enumerate(SER_STAGES))
@@ -260,15 +298,15 @@ def series(intro=True):
         skip='<span class="sr-skip" aria-hidden="true">skip &middot; shrink &middot; keep</span>' if b.get('skip') else ''
         rows+=(f'<div class="sr-row {b["key"]}"><div class="sr-lab"><span class="sr-n">{b["verb"]}</span></div>'
                f'<div class="sr-bar" style="grid-column:{b["start"]+1}/{b["end"]+1}">{skip}<div class="sr-txt"><p class="sr-sub">{b["sub"]}</p><h3>{b["title"]}<b class="sr-ast">*</b></h3><p class="sr-subt">{b["subtitle"]}</p><p class="sr-line">{b["line"]}</p><p class="sr-who">{b["who"]}</p>{tag}</div></div></div>')
-    dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for d,a,b,c in SER_DIMS)
-    head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Three books.<br><em>One journey.</em></h2></div>'
-          '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, and together they cover the whole scale-up of deep tech, from the first bench result to the second plant.</p></div>') if intro else ''
-    return f'''{head}<figure class="series" aria-label="The three-book series mapped onto the scale-up journey from lab to plant two">
+    dims=''.join(f'<tr><th scope="row">{d}</th><td>{a}</td><td>{b}</td><td>{c}</td><td>{e}</td></tr>' for d,a,b,c,e in SER_DIMS)
+    head=('<div class="g2"><div><p class="kick">The series</p><h2 class="big">Four books.<br><em>One journey.</em></h2></div>'
+          '<p class="lede w">Lab to plant, every dimension of it. Read them in any order: each book stands alone, together they cover the whole scale-up of deep tech, from the first bench result to the second plant, and the fourth gives the whole road in short. All four are free to read here.</p></div>') if intro else ''
+    return f'''{head}<figure class="series" aria-label="The four-book series mapped onto the scale-up journey from lab to plant two">
 <div class="sr-grid"><div class="sr-st sr-corner"><span>Stage</span></div>{cols}
 <div class="sr-gates" style="grid-column:2/7"><span class="sr-gl">Tesh’s Five Gates</span>{gates}</div>
 {rows}</div>
-<figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Scope of the two books still being written may change. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
-<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
+<figcaption class="small mute">The orange asterisk marks the series; each book has its own second colour. Gate letters follow Tesh’s Five Gates from <i>First of a Kind</i>.</figcaption></figure>
+<div class="sr-dims"><h3>Every dimension, at every stage</h3><div class="sr-tw"><table><thead><tr><th scope="col">Dimension</th><th scope="col" class="c3">Design<br><span>It Works in the Lab</span></th><th scope="col" class="c2">Decide<br><span>Pilot Optional</span></th><th scope="col" class="c1">Build<br><span>First of a Kind</span></th><th scope="col" class="c4">Brief<br><span>Scaling Sold Separately</span></th></tr></thead><tbody>{dims}</tbody></table></div></div>'''
 
 # ================= BOOK =================
 BOOK_FAQ_HTML,BOOK_FAQ_LD=faq(BOOK_FAQ,'Questions about scaling deep tech')
@@ -364,6 +402,7 @@ f"""<section class="hero" style="padding-bottom:40px"><div class="wrap">
 <h1 class="display" style="font-size:clamp(52px,8vw,104px)">The <em>tools.</em></h1>
 <p class="lede w">Every tool from the book&rsquo;s Toolkit, ready to use on your own project. Download, print, copy into your next board paper. Each one links to the chapter that explains it.</p>
 </div></section>
+<section class="tight"><div class="wrap g2" style="align-items:center"><div><p class="kick">In your browser</p><h2 class="mb0">Scale-up <em>calculators.</em></h2></div><div><p class="mute">Check a first-plant cost estimate against the RAND pioneer plant studies, run a learning curve, unit economics, scale ratios or reaction heat, or compare with the case library. The working is shown. Nothing leaves your browser.</p><div class="ctas"><a class="btn" href="/calc/">Open the calculators</a></div></div></div></section>
 <section class="alt"><div class="wrap"><div class="g2 tools">{''.join(toolcard(*t) for t in TOOLS)}</div></div></section>
 """,cur='/tools/')
 
@@ -517,19 +556,18 @@ f'''<section class="hero"><div class="wrap g2" style="align-items:start">
 ''',cur='/about/')
 
 # ================= PRIVACY =================
-try: _MATCHER = bool(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json'))).get('matcher_api', '').strip())
-except Exception: _MATCHER = False
+_MATCHER = ASK
 page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
 <p class="mute small">Last updated: 15 December 2026</p>
-<p>This site is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
+<p>First Tonne (FirstTonne.com) is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
 <h2>What we collect</h2>
 <p>Almost nothing. There are no sign-up forms, no accounts, and no advertising or tracking cookies. The scorecard is a direct download. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
 <h2>Case library and case matcher</h2>
 <p>The case library at /cases/ is static pages. The instant case match runs in your browser, and what you type is not sent anywhere.</p>
-{'<p>If you press &ldquo;Get the full readout&rdquo;, your description is sent to a small service run on Cloudflare, which passes it to an AI model from Anthropic to write the answer. A Cloudflare Turnstile check runs first to keep bots out. The service does not store your text. To limit how often each visitor can use it, it keeps a count against a scrambled form of your IP address that changes every day and is deleted after the day ends. Anthropic processes the text under its own commercial terms and privacy policy. Please don&rsquo;t include confidential details.</p>' if _MATCHER else ''}
+{'<p>If you press &ldquo;Get the full readout&rdquo;, your description is sent to a small service run on Cloudflare, which passes it to an AI model from Anthropic to write the answer. A Cloudflare Turnstile check runs first to keep bots out. The service does not store your text. To limit how often each visitor can use it, it keeps a count against a scrambled form of your IP address that changes every day and is deleted after the day ends. Anthropic processes the text under its own commercial terms and privacy policy. If you rate an answer, we count your Yes or No and any tags you tap, with no link to you or your question. Please don&rsquo;t include confidential details.</p>' if _MATCHER else ''}
 <h2>Embedded video</h2>
 <p>If a video is added to this site, it may be played through a third-party player (such as YouTube in privacy-enhanced mode, or Vimeo with tracking turned off). That provider may set cookies once you press play, under its own privacy policy.</p>
 <h2>Purchases and other sites</h2>
@@ -546,8 +584,8 @@ page('/404.html','Page not found','This page does not exist.',
 <h1 class="display">This page didn't<br><em>scale.</em></h1><p class="lede">It may have moved, or it never made it out of the pilot plant.</p>
 <div class="ctas"><a class="btn" href="/">Go to the homepage</a><a class="btn ghost" href="/book/">See the book</a></div></div></section>''')
 
-open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#0D0D0F"/><g fill="#FF4D1C" transform="translate(32 32)"><rect x="-5" y="-24" width="10" height="48"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(60)"/><rect x="-5" y="-24" width="10" height="48" transform="rotate(-60)"/></g></svg>')
-open(OUT+'/robots.txt','w').write(f'''# teshiele.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
+open(OUT+'/favicon.svg','w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#2EE9FF"/><stop offset="1" stop-color="#0A8FA3"/></radialGradient></defs><rect width="64" height="64" rx="14" fill="#07090D"/><circle cx="32" cy="32" r="17" fill="#2EE9FF" opacity=".25"/><circle cx="32" cy="32" r="15" fill="url(#g)"/></svg>')
+open(OUT+'/robots.txt','w').write(f'''# FirstTonne.com: the whole book is free to read, and AI assistants are welcome to read and cite it.
 
 # Everyone, including Googlebot (Google Search, AI Overviews, AI Mode) and Bingbot (Bing and Copilot)
 User-agent: *

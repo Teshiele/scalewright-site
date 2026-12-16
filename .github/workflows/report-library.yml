@@ -1,0 +1,40 @@
+# Builds the assistant's full-text library of public reports (source/reports.json) into a Cloudflare D1 database.
+# GitHub downloads the reports here; nothing downloaded is committed. Needs CLOUDFLARE_API_TOKEN with D1 Edit and
+# CLOUDFLARE_ACCOUNT_ID. Skips itself until the token exists. When it finishes, the case matcher redeploys so the
+# Worker is bound to the database.
+name: Build report library
+on:
+  push:
+    branches: [main]
+    paths: ['source/reports.json', 'source/reports_build.py', '.github/workflows/report-library.yml']
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      DB: first-tonne-library
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_TOKEN == 'true'
+        with: { node-version: 22 }
+      - name: Download and extract the reports
+        if: env.HAS_TOKEN == 'true'
+        run: sudo apt-get install -y -q poppler-utils && python3 source/reports_build.py build
+      - name: Load the database
+        if: env.HAS_TOKEN == 'true'
+        working-directory: worker
+        run: |
+          npm install --no-audit --no-fund
+          if ! npx wrangler d1 list --json | grep -q "\"$DB\""; then npx wrangler d1 create "$DB"; fi
+          npx wrangler d1 execute "$DB" --remote --file=../build/library.sql -y
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_TOKEN == 'true'
+        with: { name: report-library-summary, path: build/summary.json }
+      - name: Skipped
+        if: env.HAS_TOKEN != 'true'
+        run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the report library was not built."

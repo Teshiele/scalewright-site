@@ -1,24 +1,29 @@
-// Case matcher Worker: writes the "full readout" for teshiele.com/cases/match/.
+// Case matcher Worker: writes the "full readout" for firsttonne.com/cases/match/.
 // Grounded only in the case library (src/library.json, written by source/cases.py and copied from site/cases/data.json
 // at deploy). The visitor's text is sent to the model and not stored here.
 import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
+import * as ASK from './ask.js';
 
 const CASES = LIB.cases;
 const BY = Object.fromEntries(CASES.map((c) => [c.slug, c]));
 const GATES = ['A', 'B', 'C', 'D', 'E'];
 const TOOLS = Object.keys(LIB.labels.tool || {});
-const CHAPTERS = Object.keys(LIB.labels.chapter || {}).map(Number);
+const CHS = LIB.labels.chapters || [];
+const CHAPTERS = CHS.map((c) => c.id);
 const MIN_CHARS = 30, MAX_CHARS = 1500, MAX_SHORTLIST = 8;
 
 // ---------- prompt ----------
 const GATE_TEXT = Object.entries(LIB.labels.gate).map(([g, t]) => `Gate ${g}: ${t}`).join('\n');
 const CATALOGUE = CASES.map((c) => `${c.slug} | ${c.title} | ${c.sector} | ${c.stage} | ${c.outcome}`).join('\n');
-const CHAPTER_TEXT = Object.entries(LIB.labels.chapter).map(([n, t]) => `${n}. ${t}`).join('\n');
+const CHAPTER_TEXT = CHS.map((c) => `${c.id} | ${c.book}, ch ${c.n}. ${c.title}: ${c.line} [stages: ${c.stages.join(', ')}; for: ${c.roles.join(', ')}]`).join('\n');
 const TOOL_TEXT = Object.entries(LIB.labels.tool).map(([k, v]) => `${k}: ${v[0]}`).join('\n');
 
+const COURSES = LIB.courses || [];
+const COURSE_KEYS = COURSES.map((c) => c.key);
+const COURSE_TEXT = COURSES.map((c) => `${c.key}: ${c.name}. ${c.blurb} Best for: ${c.for} [stages: ${(c.stages || []).join(', ') || 'all'}]`).join('\n');
 const EVIDENCE = (LIB.evidence || []).map((e) => `- ${e.publisher} (${e.year}), "${e.title}": ${e.finding} [stages: ${e.stages.join(', ') || 'all'}; sectors: ${e.sectors.join(', ') || 'all'}]`).join('\n');
-const SYSTEM = `You compare a reader's deep tech scale-up project with a fixed library of public case studies, for the free case matcher on teshiele.com.
+const SYSTEM = `You compare a reader's deep tech scale-up project with a fixed library of public case studies, for the free case matcher on FirstTonne.com.
 
 Rules:
 - Use only the cases given here. Never mention any company, project or fact that is not in them. If no case is close, say so plainly.
@@ -32,13 +37,16 @@ ${GATE_TEXT}
 Outside evidence from published studies and trackers. Where one fits the reader's stage and sector, you may use it in the summary or a gate explanation, naming the publisher and year. Do not use any other statistics.
 ${EVIDENCE}
 
-Book chapters you may point to:
+Book chapters you may point to (use the id). There are four books: It Works in the Lab (bench to next scale), Pilot Optional (lab to first plant, and when to skip the pilot), First of a Kind (pilot to profit) and Scaling Sold Separately (the short version, for executives and boards). Pick the chapters that fit the reader's stage and problem, from any book:
 ${CHAPTER_TEXT}
 
 Tools you may point to (use the key):
 ${TOOL_TEXT}
 
-Catalogue (slug | title | sector | stage | outcome):
+${COURSES.length ? `Courses you may recommend (use the key), only when one clearly fits the reader's stage and problem; otherwise use "none". Give one plain sentence on why it fits their situation. Never oversell.
+${COURSE_TEXT}
+
+` : ''}Catalogue (slug | title | sector | stage | outcome):
 ${CATALOGUE}`;
 
 const SCHEMA = {
@@ -59,17 +67,22 @@ const SCHEMA = {
           questions: { type: 'array', items: { type: 'string' }, description: 'Two or three questions to ask now.' } } },
     },
     lessons: { type: 'array', items: { type: 'string' }, description: 'Three to five lessons from the cases.' },
-    chapters: { type: 'array', items: { type: 'integer' }, description: 'One to three chapter numbers.' },
+    chapters: { type: 'array', items: { type: 'string', enum: CHAPTERS }, description: 'One to three chapter ids.' },
     tools: { type: 'array', items: { type: 'string' }, description: 'Zero to two tool keys.' },
   },
 };
+if (COURSES.length) {
+  SCHEMA.required.push('course');
+  SCHEMA.properties.course = { type: 'object', additionalProperties: false, required: ['key', 'why'], description: 'A course to recommend, or key "none".',
+    properties: { key: { type: 'string', enum: [...COURSE_KEYS, 'none'] }, why: { type: 'string' } } };
+}
 
 function detail(c) {
   const m = c.metrics ? Object.entries(c.metrics).filter(([k]) => !['approx', 'min'].includes(k)).map(([k, v]) => `${k}=${v}`).join(', ') : '';
   return [`slug: ${c.slug}`, `title: ${c.title} (${c.years}, ${c.country})`, `technology: ${c.tech}`,
     `stage: ${c.stage}; gate: ${c.gate}; outcome: ${c.outcome}; what broke: ${c.failures.join(', ')}`,
     `summary: ${c.summary}`, `lessons: ${c.lessons.join(' ')}`, `questions: ${c.questions.join(' ')}`,
-    `chapters: ${c.chapters.join(', ')}`, m ? `numbers: ${m}` : ''].filter(Boolean).join('\n');
+    `chapters: ${c.chapters.map((n) => 'foak-' + n).join(', ')}`, m ? `numbers: ${m}` : ''].filter(Boolean).join('\n');
 }
 
 // ---------- helpers ----------
@@ -114,6 +127,7 @@ function clean(out) {
     lessons: (out.lessons || []).slice(0, 5).map((l) => clip(l, 300)),
     chapters: [...new Set((out.chapters || []).filter((n) => CHAPTERS.includes(n)))].slice(0, 3),
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
+    course: out.course && COURSE_KEYS.includes(out.course.key) ? { key: out.course.key, why: clip(out.course.why, 400) } : null,
   };
 }
 
@@ -122,16 +136,39 @@ export default {
   async fetch(request, env) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
+    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    // Public, anonymous totals of answer feedback (no text, no visitor data).
+    if (request.method === 'GET' && path === '/stats') {
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      return new Response(await (await lim.fetch('https://limiter/fbstats', { method: 'POST', body: '{}' })).text(),
+        { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+    }
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
-    if (!origin) return fail('This service only answers the case matcher on teshiele.com.', 403, '');
+    if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 
     let body;
     try { body = await request.json(); } catch { return fail('Bad request.', 400, origin); }
-    const text = clip(body && body.text, MAX_CHARS + 1);
-    if (text.length < MIN_CHARS) return fail('Please describe your project in a little more detail (at least 30 characters).', 400, origin);
-    if (text.length > MAX_CHARS) return fail('Please keep your description under 1,500 characters.', 400, origin);
-    const shortlist = [...new Set((Array.isArray(body.shortlist) ? body.shortlist : []).filter((s) => BY[s]))].slice(0, MAX_SHORTLIST);
-    if (!shortlist.length) return fail('Please run the instant match first.', 400, origin);
+    if (path === '/feedback') {
+      const fb = ASK.feedback(body);
+      if (!fb) return fail('Bad request.', 400, origin);
+      const day = new Date().toISOString().slice(0, 10);
+      const who = await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      await lim.fetch('https://limiter/fb', { method: 'POST', body: JSON.stringify({ day, who, fb }) });
+      return reply({ ok: true }, 200, origin);
+    }
+    const isAsk = path === '/ask';
+    let v = null, text = '', shortlist = [];
+    if (isAsk) {
+      v = ASK.validate(body);
+      if (v.error) return fail(v.error, 400, origin);
+    } else {
+      text = clip(body && body.text, MAX_CHARS + 1);
+      if (text.length < MIN_CHARS) return fail('Please describe your project in a little more detail (at least 30 characters).', 400, origin);
+      if (text.length > MAX_CHARS) return fail('Please keep your description under 1,500 characters.', 400, origin);
+      shortlist = [...new Set((Array.isArray(body.shortlist) ? body.shortlist : []).filter((s) => BY[s]))].slice(0, MAX_SHORTLIST);
+      if (!shortlist.length) return fail('Please run the instant match first.', 400, origin);
+    }
 
     const ip = request.headers.get('CF-Connecting-IP') || '';
     if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
@@ -142,11 +179,33 @@ export default {
     const take = await (await lim.fetch('https://limiter/take', { method: 'POST', body: JSON.stringify({ who, day, hour,
       cap: +env.DAILY_CAP || 20, perHour: +env.PER_IP_HOUR || 3, perDay: +env.PER_IP_DAY || 6 }) })).json();
     if (!take.ok) {
-      const msg = take.reason === 'cap' ? 'Today’s free readouts have all been used. Please try again tomorrow; the instant match above still stands.'
-        : 'You have reached the limit of free readouts for now. Please try again later; the instant match above still stands.';
+      const tail = isAsk ? ' Meanwhile, the case matcher and the books are free to use without limits.' : ' The instant match above still stands.';
+      const msg = take.reason === 'cap' ? 'Today’s free AI answers have all been used. Please try again tomorrow.' + tail
+        : 'You have reached the limit of free AI answers for now. Please try again later.' + tail;
       return fail(msg, 429, origin);
     }
     const giveBack = () => lim.fetch('https://limiter/give', { method: 'POST', body: JSON.stringify({ who, day, hour }) });
+
+    if (isAsk) {
+      try {
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+        const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
+        const { src, params } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports);
+        const { res, working, usage } = await ASK.answer(client, params);
+        if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
+        if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
+        const t = res.content.find((b) => b.type === 'text');
+        const out = ASK.clean(JSON.parse(t ? t.text : '{}'), src);
+        out.working = working.slice(0, 6);
+        if (!out.blocks.length) throw new Error('empty answer');
+        console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), usage }));
+        return reply(out, 200, origin);
+      } catch (e) {
+        await giveBack();
+        console.log('ask failed:', e && (e.status || ''), e && e.message);
+        return fail('The assistant is not available right now. Please try again in a few minutes.', 503, origin);
+      }
+    }
 
     try {
       const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
@@ -181,6 +240,25 @@ export class Limiter {
   constructor(state) { this.state = state; }
   async fetch(request) {
     const url = new URL(request.url), q = await request.json();
+    if (url.pathname === '/fb' || url.pathname === '/fbstats') {
+      const f = (await this.state.storage.get('fb')) || { days: {}, seen: {} };
+      if (url.pathname === '/fbstats') {
+        const tot = {}; Object.values(f.days).forEach((d) => Object.entries(d).forEach(([k, n]) => { tot[k] = (tot[k] || 0) + n; }));
+        return Response.json({ since: Object.keys(f.days).sort()[0] || null, totals: tot, by_day: f.days });
+      }
+      const seenKey = q.day + ':' + q.who;
+      if ((f.seen[seenKey] || 0) >= 30) return Response.json({ ok: true });
+      f.seen = Object.fromEntries(Object.entries(f.seen).filter(([k]) => k.startsWith(q.day)));
+      f.seen[seenKey] = (f.seen[seenKey] || 0) + 1;
+      const d = f.days[q.day] || {};
+      const add = (k) => { d[k] = (d[k] || 0) + 1; };
+      add('vote:' + q.fb.vote); add(`job:${q.fb.job || 'free'}:${q.fb.vote}`); if (q.fb.role) add(`role:${q.fb.role}:${q.fb.vote}`);
+      q.fb.tags.forEach((t) => add('tag:' + t)); q.fb.calcs.forEach((c) => add(`calc:${c}:${q.fb.vote}`));
+      f.days[q.day] = d;
+      const keep = Object.keys(f.days).sort().slice(-120); f.days = Object.fromEntries(keep.map((k) => [k, f.days[k]]));
+      await this.state.storage.put('fb', f);
+      return Response.json({ ok: true });
+    }
     let s = (await this.state.storage.get('s')) || { day: q.day, total: 0, ips: {} };
     if (s.day !== q.day) s = { day: q.day, total: 0, ips: {} };
     const v = s.ips[q.who] || { d: 0, h: {} };
