@@ -163,7 +163,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 export const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts', 'web'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -213,6 +213,12 @@ export const SCHEMA = {
                 low: { anyOf: [{ type: 'number' }, { type: 'null' }], description: 'Low end of the range, for kind "range"; null otherwise.' },
                 high: { anyOf: [{ type: 'number' }, { type: 'null' }] },
                 mine: { type: 'boolean', description: 'True for the reader\'s own project, so it is drawn differently.' } } } } } } },
+    web: { type: 'array', description: 'Only when you searched the web: one entry per page you actually opened and used, cited in the text as [w1], [w2] by position here and never as a plain number. Empty otherwise.',
+      items: { type: 'object', additionalProperties: false, required: ['claim', 'url', 'publisher', 'date'],
+        properties: { claim: { type: 'string', description: 'The fact this page supports, in one short sentence.' },
+          url: { type: 'string', description: 'The exact url you opened.' },
+          publisher: { type: 'string', description: 'Who published it, in a few words.' },
+          date: { type: 'string', description: 'The date shown on the page, as YYYY-MM-DD or YYYY; blank if the page shows none.' } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -388,6 +394,99 @@ export async function reportChunks(db, query, max = 4) {
   }
 }
 
+// ---------- web research ----------
+// The library is coded and cited; the web is neither. So the web step is a second, clearly
+// separated layer: it runs only when the library cannot answer, every web claim must name a page
+// the model actually opened in this request, and clean() drops any that does not.
+
+// The same exclusions the case library is built under: these never get researched here either.
+// The web step is held back for these four only: the owner's own group and its initiatives.
+// Everything else, the places and companies the coded library leaves out included, may be researched.
+const EXCLUDED = /\b(ventureone|venture one|atrc|advanced technology research council|technology innovation institute|aspire (?:initiative|initiatives|programme|program|challenge|prize))\b/i;
+// "TII" and "ASPIRE" as bare acronyms, case-sensitive so ordinary words like "aspire to" pass.
+const EXCLUDED_ACRONYM = /\b(TII|ASPIRE)\b/;
+
+// Sites whose pages are a record rather than a report of one: regulators, auditors and filings.
+export const TRUSTED = ['nrc.gov', 'fda.gov', 'epa.gov', 'hse.gov.uk', 'csb.gov', 'gao.gov', 'energy.gov',
+  'nao.org.uk', 'eca.europa.eu', 'sec.gov', 'find-and-update.company-information.service.gov.uk',
+  'ofgem.gov.uk', 'ec.europa.eu', 'iea.org', 'nrel.gov', 'netl.doe.gov', 'osti.gov', 'nist.gov',
+  'patents.google.com', 'worldwide.espacenet.com', 'gov.uk', 'canada.ca', 'europa.eu'];
+// Pages that restate other pages without adding a record.
+const BLOCKED = ['wikipedia.org', 'reddit.com', 'quora.com', 'medium.com', 'substack.com', 'pinterest.com',
+  'facebook.com', 'x.com', 'twitter.com', 'tiktok.com', 'youtube.com'];
+
+// Words that mean the reader wants today's position, not the coded record.
+const FRESH = /\b(latest|current|currently|now|today|this year|recent|recently|news|update|still|as of|20(2[6-9]|[3-9]\d))\b/i;
+
+// A name the library does not hold: capitalised words that are not ordinary sentence openers and
+// do not appear anywhere in the indexed text. One is enough to send the question to the web.
+function unknownNames(q) {
+  const stop = new Set(['I', 'We', 'The', 'A', 'An', 'If', 'Is', 'Are', 'Can', 'Could', 'Should', 'Would', 'What',
+    'When', 'Where', 'Which', 'Who', 'Why', 'How', 'Do', 'Does', 'Did', 'My', 'Our', 'Their', 'This', 'That',
+    'It', 'They', 'He', 'She', 'There', 'Gate', 'Gates', 'But', 'And', 'For', 'So', 'In', 'On', 'At', 'To']);
+  const out = [];
+  for (const m of String(q || '').matchAll(/\b([A-Z][A-Za-z0-9&.'-]{2,}(?:\s+[A-Z][A-Za-z0-9&.'-]{1,}){0,3})\b/g)) {
+    let name = m[1].trim();
+    // A question opens with a capital ("Can Aquabattery..."), so drop leading ordinary words
+    // rather than reporting them as part of the company's name.
+    let parts = name.split(/\s+/);
+    while (parts.length > 1 && stop.has(parts[0])) parts = parts.slice(1);
+    name = parts.join(' ');
+    if (stop.has(parts[0]) && parts.length === 1) continue;
+    const t = toks(name);
+    if (!t.length) continue;
+    // Known if every word of the name is a term the library's index already carries.
+    const known = t.every((w) => KB.idx[w] !== undefined);
+    if (!known) out.push(name);
+  }
+  return [...new Set(out)];
+}
+
+// Decides whether this question gets the web, and why. Returns null when it does not.
+export function webPlan(v, src, cfg) {
+  const mode = (cfg && cfg.mode) || 'trusted-first';
+  if (mode === 'off') return null;
+  const text = `${v.q} ${JSON.stringify(v.facts || {})}`;
+  if (EXCLUDED.test(text) || EXCLUDED_ACRONYM.test(text)) return { blocked: true };
+  const names = unknownNames(v.q);
+  const fresh = FRESH.test(v.q);
+  // The library answers plenty on its own: only go out when a name it does not hold is in the
+  // question, or the reader asked for today's position.
+  if (!names.length && !fresh) return null;
+  return { mode, names, fresh, max: (cfg && cfg.max_searches) || 5 };
+}
+
+export function webTools(plan) {
+  if (!plan || plan.blocked) return [];
+  const search = { type: 'web_search_20260318', name: 'web_search', max_uses: plan.max };
+  if (plan.mode === 'trusted-only') search.allowed_domains = TRUSTED;
+  else search.blocked_domains = BLOCKED;
+  // Fetching whole pages is what makes a web briefing expensive, not the searches (a cent each).
+  // Fewer fetches, and a ceiling on how much of a page enters the context.
+  const fetch = { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: Math.max(2, Math.ceil(plan.max / 2)), max_content_tokens: 6000 };
+  if (plan.mode === 'trusted-only') fetch.allowed_domains = TRUSTED;
+  else fetch.blocked_domains = BLOCKED;
+  return [search, fetch];
+}
+
+function webPrompt(plan) {
+  if (!plan) return '';
+  if (plan.blocked) return `
+
+This site does not cover the organisation named in this question, by a standing editorial rule. Do not search the web for it. Say in one line that the library does not cover it, then answer whatever general part of the question the sources do support.`;
+  return `
+
+You can also search and read the web, and for this question you should, because ${plan.names.length ? `the library has nothing on ${plan.names.slice(0, 3).join(', ')}` : 'the reader asked for the current position'}. How to use it:
+- Search first, and read a whole page only where the snippets leave the answer unsettled: a filing, a regulator's decision, an audit. You have fewer page reads than searches, so spend them on the record.
+- The library comes first. Search only for what the numbered sources cannot give: who a company is, what it has built, what it has announced, what a regulator or auditor has published about it, how a project stands today.
+- Prefer the record over the report of it: regulators, safety boards, auditors (GAO, NAO, the European Court of Auditors), company filings and registries, the company's own site, a technical report. Use trade press for what only it carries, and say so.
+- Put every web-derived fact in "web", one entry per page you actually opened, with the exact claim it supports, the page's url, who published it and the date on the page (use "" if the page shows none).
+- CITATION RULE, and it matters: a fact from a page you opened is cited ONLY as [w1], [w2], [w3], by its position in "web". A plain [1], [2] always and only means the numbered source list above, never a web page. Never cite a web fact with a plain number, even where it feels natural. For example: "it raised EUR 6 million in a seed round [w2]", and "more than half of pioneer plants were still short of target in the second six months [7]". If a sentence rests on both, carry both brackets.
+- Keep the two apart in the writing: say "coded in the library" for case and report facts, and for a web fact say where it came from, like "according to its 2025 annual report [w2]". Never let a web fact into a calculator input unless the reader gave you the same number.
+- Confidence can be "medium" at best when the call rests mainly on web sources, and say in one clause that it does.
+- If the search finds little, say that plainly. A thin answer that says what is unknown beats a confident one built on a company's own marketing.`;
+}
+
 // The answer's shape, asked for in words because it cannot go in the grammar (see buildRequest).
 const SHAPE = `
 
@@ -395,7 +494,7 @@ Return one JSON object and nothing else: no prose before or after it, no code fe
 
 ${JSON.stringify(SCHEMA)}`;
 
-export function buildRequest(v, model, effort, reports = []) {
+export function buildRequest(v, model, effort, reports = [], webCfg = null) {
   const query = queryText(v);
   // A reader who asks which route to take has asked to compare routes, whether or not they picked the job.
   const routeAsk = v.job === 'compare-routes' || /\b(which|what|compare|best|choose|choosing)\b[^?.]{0,80}\broutes?\b/i.test(v.q);
@@ -404,6 +503,7 @@ export function buildRequest(v, model, effort, reports = []) {
   let room = 60000 - src.reduce((n, c) => n + c.text.length, 0);
   for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
   const sources = src.map((c, i) => `[${i + 1}] ${c.label}\n${c.text}`).join('\n\n');
+  const plan = webPlan(v, src, webCfg);
   const user = [
     v.role ? `The reader's seat: ${ROLES[v.role]}.` : '',
     v.job ? `The job they chose: ${KB.jobs[v.job].title}. ${KB.jobs[v.job].instruction}` : '',
@@ -415,6 +515,7 @@ export function buildRequest(v, model, effort, reports = []) {
   ].filter(Boolean).join('\n\n');
   return {
     src,
+    plan,
     params: {
       model, max_tokens: 12000,
       betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default',
@@ -422,8 +523,8 @@ export function buildRequest(v, model, effort, reports = []) {
       // grammar, and this briefing's schema alongside the calculators is past its size limit. The shape
       // is asked for in the prompt instead and every field is checked in clean().
       output_config: { effort },
-      system: [{ type: 'text', text: SYSTEM + SHAPE, cache_control: { type: 'ephemeral' } }],
-      tools: TOOLS_API,
+      system: [{ type: 'text', text: SYSTEM + webPrompt(plan) + SHAPE, cache_control: { type: 'ephemeral' } }],
+      tools: [...TOOLS_API, ...webTools(plan)],
       messages: [{ role: 'user', content: [{ type: 'text', text: user, cache_control: { type: 'ephemeral' } }] }],
     },
   };
@@ -431,14 +532,28 @@ export function buildRequest(v, model, effort, reports = []) {
 
 const LAYOUT_KEYS = ['verdict', 'routes', 'scale', 'numbers', 'charts', 'premortem', 'constellation', 'questions', 'flags'];
 
-export function clean(out, src, req) {
+export function clean(out, src, req, opened = null) {
   const n = src.length, map = new Map(), order = [];
+  // Web entries are kept only when the request really opened that page, so a url the model wrote
+  // from memory never reaches the reader. `opened` is the set collected from the response blocks.
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+  const web = (Array.isArray(out.web) ? out.web : []).slice(0, 10)
+    .map((w) => ({ claim: clip(w && w.claim, 300), url: String((w && w.url) || '').slice(0, 500),
+      publisher: clip(w && w.publisher, 80), date: clip(w && w.date, 10) }))
+    .filter((w) => w.claim && /^https?:\/\//.test(w.url) && (!opened || opened.has(w.url) || opened.has(w.url.replace(/[#?].*$/, ''))))
+    .map((w) => ({ ...w, host: host(w.url) }))
+    .filter((w) => w.host);
+  const wmap = new Map(web.map((w, i) => [i + 1, n + i + 1]));
   // Sources are renumbered 1, 2, 3... in the order the reader meets them, so the list has no gaps.
-  const fix = (t, max) => clip(t, max).replace(/\[(\d+)\]/g, (m, d) => {
-    d = +d; if (!(d >= 1 && d <= n)) return '';
-    if (!map.has(d)) { order.push(d); map.set(d, order.length); }
-    return `[${map.get(d)}]`;
-  });
+  const fix = (t, max) => clip(t, max)
+    .replace(/\[w(\d+)\]/gi, (m, d) => (wmap.has(+d) ? `[#w${+d}]` : ''))
+    .replace(/\[(\d+)\]/g, (m, d) => {
+      d = +d; if (!(d >= 1 && d <= n)) return '';
+      if (!map.has(d)) { order.push(d); map.set(d, order.length); }
+      return `[${map.get(d)}]`;
+    })
+    // Web citations are numbered after the library ones, once the library numbering is settled.
+    .replace(/\[#w(\d+)\]/g, (m, d) => `[${order.length + +d}]`);
   const list = (a, k, max) => (Array.isArray(a) ? a : []).slice(0, k).map((t) => fix(t, max)).filter(Boolean);
   const v = out.verdict || {};
   const options = (Array.isArray(v.options) ? v.options : []).slice(0, 4).map((o) => clip(o, 60)).filter(Boolean);
@@ -467,7 +582,12 @@ export function clean(out, src, req) {
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,
-    sources: order.map((i, k) => ({ n: k + 1, label: src[i - 1].label, url: src[i - 1].url, kind: src[i - 1].kind })),
+    sources: [
+      ...order.map((i, k) => ({ n: k + 1, label: src[i - 1].label, url: src[i - 1].url, kind: src[i - 1].kind })),
+      ...web.map((w, k) => ({ n: order.length + k + 1, label: w.publisher ? `${w.publisher}: ${w.claim}` : w.claim,
+        url: w.url, kind: 'web', host: w.host, date: w.date })),
+    ],
+    web_used: web.length,
     cases: [...new Set((out.cases || []).filter((s) => BY_SLUG[s]))].slice(0, 3),
     chapters: [...new Set((out.chapters || []).filter((c) => CH_IDS.includes(c)))].slice(0, 3),
     tools: [...new Set((out.tools || []).filter((t) => TOOLS.includes(t)))].slice(0, 2),
@@ -484,15 +604,35 @@ export function clean(out, src, req) {
 // Runs the model, letting it call calculators for up to MAX_ROUNDS rounds, then returns the final message
 // and the calculator working (inputs, results, notes, source) for display.
 const MAX_ROUNDS = 4;
+// Every page the model actually opened in this request, so a url it wrote from memory can be
+// told apart from one it read. Server tools answer inside the response, so the urls are in the blocks.
+export function openedUrls(content, into = new Set()) {
+  for (const b of content || []) {
+    if (b.type === 'web_search_tool_result') {
+      for (const r of (Array.isArray(b.content) ? b.content : [])) if (r && r.url) into.add(String(r.url));
+    } else if (b.type === 'web_fetch_tool_result') {
+      const c = b.content || {};
+      if (c.url) into.add(String(c.url));
+      if (c.content && c.content.source && c.content.source.url) into.add(String(c.content.source.url));
+    }
+  }
+  return into;
+}
+
 export async function answer(client, params) {
   const messages = [...params.messages];
   const working = [];
-  let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
+  const opened = new Set();
+  let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, web_searches: 0 };
   for (let round = 0; ; round++) {
     const last = round >= MAX_ROUNDS;
     const res = await client.beta.messages.create({ ...params, messages, ...(last ? { tool_choice: { type: 'none' } } : {}) });
     for (const k in usage) usage[k] += (res.usage && res.usage[k]) || 0;
-    if (res.stop_reason !== 'tool_use' || last) return { res, working, usage };
+    usage.web_searches += ((res.usage || {}).server_tool_use || {}).web_search_requests || 0;
+    openedUrls(res.content, opened);
+    // A long server-side search can pause the turn; carry on from where it stopped.
+    if (res.stop_reason === 'pause_turn' && !last) { messages.push({ role: 'assistant', content: res.content }); continue; }
+    if (res.stop_reason !== 'tool_use' || last) return { res, working, usage, opened };
     messages.push({ role: 'assistant', content: res.content });
     const results = [];
     for (const b of res.content) {

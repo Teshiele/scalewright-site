@@ -1,0 +1,90 @@
+{
+ "slug": "gfaj-1-arsenic-life",
+ "title": "GFAJ-1: the arsenic-life result that took fifteen years to retract",
+ "org": "NASA Astrobiology programme and collaborating laboratories",
+ "tech": "A bacterium claimed to substitute arsenic for phosphorus in its DNA",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2010-2025",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "timing"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "team"
+ ],
+ "summary": "A paper in Science in December 2010, announced at a NASA news conference, reported a bacterium from Mono Lake, GFAJ-1, that appeared to use arsenic in place of phosphorus. Technical comments followed within months, one in 2011 raising contamination. Two studies published in Science in July 2012 settled it: one found no detectable arsenic compounds in the DNA, and the other found the organism could not grow without phosphorus at all, describing it as arsenate-resistant but phosphate-dependent. The paper was not retracted until 24 July 2025, when Science's editor-in-chief said the journal's retraction standards had widened to cover papers whose experiments do not support their key conclusions, not only fraud. Most of the authors objected, writing that they stood by the data as reported.",
+ "timeline": [
+  [
+   "December 2010",
+   "Science paper and NASA news conference claim arsenic in place of phosphorus."
+  ],
+  [
+   "2011",
+   "Technical comments published, one raising contamination."
+  ],
+  [
+   "July 2012",
+   "Two Science studies find no arsenic in the DNA and no growth without phosphorus."
+  ],
+  [
+   "24 July 2025",
+   "Science retracts the paper under widened standards; most authors object."
+  ]
+ ],
+ "lessons": [
+  "The cheapest check is the control that removes the thing you are claiming is unnecessary: grow it with no phosphorus at all.",
+  "Announcing a result through a press conference sets the pace of the correction, not the pace of the science.",
+  "A disputed result can sit in the literature for over a decade; do not treat 'not retracted' as 'confirmed'."
+ ],
+ "questions": [
+  "What is the control that would kill this claim, and have we run it?",
+  "Could contamination or a trace impurity account for the whole effect?",
+  "Are we committing money on a result that only one laboratory has produced?"
+ ],
+ "lesson": "A result only one laboratory can produce is a hypothesis, however it was announced.",
+ "chapters": [
+  1,
+  6,
+  16
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "arsenic life",
+  "GFAJ-1",
+  "astrobiology",
+  "replication",
+  "retraction",
+  "Science",
+  "contamination",
+  "Mono Lake"
+ ],
+ "sources": [
+  {
+   "title": "Arsenic-Life Discovery Debunked-But \"Alien\" Organism Still Odd",
+   "publisher": "National Geographic",
+   "date": "2012-07-10",
+   "url": "https://www.nationalgeographic.com/science/article/120709-arsenic-space-nasa-science-felisa-wolfe-simon"
+  },
+  {
+   "title": "After 15 years of controversy, Science retracts 'arsenic life' paper",
+   "publisher": "Retraction Watch",
+   "date": "2025-07-24",
+   "url": "https://retractionwatch.com/2025/07/24/science-retraction-arsenic-life-nasa-astrobiology/"
+  }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "Decided at the bench: independent growth experiments removed the claim within two years, though the paper stood for fifteen."
+}

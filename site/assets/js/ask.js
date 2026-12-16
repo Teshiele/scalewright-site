@@ -134,7 +134,7 @@
     box.querySelector('#afbsend').addEventListener('click', function () {
       var tags = all('.afbtag[aria-pressed=true]').map(function (b) { return b.dataset.t; });
       fetch(API.replace(/\/ask$/, '/feedback'), { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vote: vote, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
+        body: JSON.stringify({ vote: vote, rid: j.rid || null, job: state.job, role: state.role, tags: tags, calcs: (j.working || []).map(function (w) { return w.name; }).filter(Boolean) }) }).catch(function () {});
       box.querySelector('.afbt').hidden = true; all('[data-v]').forEach(function (x) { x.disabled = true; }); box.querySelector('.afbok').hidden = false;
     });
   }
@@ -371,7 +371,7 @@
     return '<p class="afacts">' + (j.shared ? 'Project facts: ' : 'Using your facts: ') + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>';
   }
   var KINDS = [['book', 'book section', 'book sections'], ['report', 'government report page', 'government report pages'], ['evidence', 'outside study', 'outside studies'],
-    ['case', 'case', 'cases'], ['gate', 'gate checklist', 'gate checklists'], ['bench', 'case benchmark', 'case benchmarks']];
+    ['case', 'case', 'cases'], ['gate', 'gate checklist', 'gate checklists'], ['bench', 'case benchmark', 'case benchmarks'], ['web', 'page read on the web', 'pages read on the web']];
   function footprint(j) {
     var c = {}; j.sources.forEach(function (s) { c[s.kind] = (c[s.kind] || 0) + 1; });
     var calcs = shown(j).length, bits = KINDS.filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + (c[k[0]] === 1 ? k[1] : k[2]); });
@@ -427,8 +427,12 @@
   function show(j, d) {
     state.last = j; state.share = null;
     var sh = !!j.shared;
+    // Web sources are marked: they were read on the day, not coded and checked into the library.
+    var anyWeb = j.sources.some(function (s) { return s.kind === 'web'; });
     var srcs = j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) {
-      return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '';
+      var tag = s.kind === 'web' ? '<span class="asw">' + esc(s.host || 'web') + (s.date ? ' \u00b7 ' + esc(s.date) : '') + '</span>' : '';
+      return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a>' + tag + '</li>'; }).join('') + '</ol>' +
+      (anyWeb ? '<p class="note">Sources marked with a site name were read on the web while answering, not coded into the library. Check them yourself.</p>' : '') + '</div>' : '';
     var FU = (j.follow_ups || []).map(function (f) { return typeof f === 'string' ? { question: f, why: '' } : f; }).filter(function (f) { return f && f.question; });
     var fu = FU.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + FU.map(function (f) {
       return '<button type="button" class="afq" data-q="' + esc(f.question) + '">' + esc(f.question) + (f.why ? '<span class="afw">' + esc(f.why) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';

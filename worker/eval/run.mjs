@@ -43,7 +43,8 @@ for (const it of Q) {
       const out = ASK.clean(raw, src, v);
       const vd = out.verdict || {};
       const text = [out.title, vd.headline, vd.summary, ...(vd.reasons || []), ...out.questions, ...out.red_flags, out.cases_pattern, ...out.blocks.map((b) => b.text)].join('\n');
-      const rawCites = (JSON.stringify([raw.title, raw.verdict, raw.questions, raw.red_flags, raw.cases_pattern, raw.blocks]).match(/\[(\d+)\]/g) || []).length;
+      // [w1] markers for web pages are renumbered into plain numbers by clean(), so they count here too.
+      const rawCites = (JSON.stringify([raw.title, raw.verdict, raw.questions, raw.red_flags, raw.cases_pattern, raw.blocks]).match(/\[w?(\d+)\]/gi) || []).length;
       const okCites = (text.match(/\[(\d+)\]/g) || []).length;
       const words = text.split(/\s+/).filter(Boolean).length;
       const low = (text + '\n' + JSON.stringify([out.scale_table, out.premortem])).toLowerCase();
@@ -52,9 +53,9 @@ for (const it of Q) {
       const u = usage || {};
       const c = ((u.input_tokens || 0) + (u.cache_creation_input_tokens || 0) * 1.25 + (u.cache_read_input_tokens || 0) * 0.1) * 4e-6 + (u.output_tokens || 0) * 20e-6;
       cost += c;
-      Object.assign(row, { stop: res.stop_reason, calcs: working.map((w) => w.title), words, sources_cited: out.sources.length, bad_cites: rawCites - okCites,
+      Object.assign(row, { stop: res.stop_reason, calcs: working.map((w) => w.title), words, sources_cited: out.sources.length, bad_cites: rawCites - okCites, web_used: out.web_used || 0,
         must_missing: mustMiss.map((g) => g.join('/')).concat(calcMiss.map((c) => 'calculator ' + c)), cost: +c.toFixed(3),
-        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && calcMiss.length === 0 && rawCites === okCites && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1400)),
+        pass: res.stop_reason === 'end_turn' && mustMiss.length === 0 && calcMiss.length === 0 && rawCites === okCites && (!it.web || (out.web_used || 0) > 0) && (it.id === 'gen-2' || (out.sources.length >= 3 && words >= 150 && words <= 1400)),
         answer: out, working });
     } catch (e) { Object.assign(row, { pass: false, error: String(e && e.message) }); }
   }

@@ -16,7 +16,9 @@ export function costMicros(usage, model) {
   const n = (k) => Number(u[k] || 0);
   return Math.round(
     (n('input_tokens') * r.in + n('output_tokens') * r.out +
-     n('cache_read_input_tokens') * r.cache_read + n('cache_creation_input_tokens') * r.cache_write) / 1e6 * 1e6,
+     n('cache_read_input_tokens') * r.cache_read + n('cache_creation_input_tokens') * r.cache_write) / 1e6 * 1e6
+    // Server-side web search is billed per search, not per token: USD 10 per 1,000.
+    + n('web_searches') * 10000,
   );
 }
 
