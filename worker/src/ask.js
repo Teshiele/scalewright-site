@@ -57,8 +57,11 @@ export function retrieve(query, context, routeJob, seat) {
   }
   // Process routes: if a route passage ranks well (or the reader chose the compare-routes job), bring in that
   // family's overview and every route in it, so the model compares the whole set rather than one route.
-  const topRoute = ranked.slice(0, 40).find(([i]) => CH[i].kind === 'route');
-  const fam = topRoute ? CH[topRoute[0]].family : null;
+  // Score each family by how its passages rank together, not by whether one of them reached the top.
+  // A single route passage can rank above a whole family that answers the question better.
+  const famScore = new Map();
+  for (const [i, sc] of ranked) if (CH[i].kind === 'route') famScore.set(CH[i].family, (famScore.get(CH[i].family) || 0) + sc);
+  const fam = [...famScore.entries()].sort((a, b2) => b2[1] - a[1]).map(([f]) => f)[0] || null;
   // A family is eight or more passages, so bring the whole set in only when the question really is
   // about that family: the reader asked to compare routes, or several of its routes rank near the top.
   const famNear = fam ? ranked.slice(0, 12).filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam).length : 0;
@@ -376,7 +379,9 @@ export async function reportChunks(db, query, max = 4) {
 
 export function buildRequest(v, model, effort, reports = []) {
   const query = queryText(v);
-  const src = retrieve(query, v.context, v.job === 'compare-routes', v.role || '');
+  // A reader who asks which route to take has asked to compare routes, whether or not they picked the job.
+  const routeAsk = v.job === 'compare-routes' || /\b(which|what|compare|best|choose|choosing)\b[^?.]{0,80}\broutes?\b/i.test(v.q);
+  const src = retrieve(query, v.context, routeAsk, v.role || '');
   // Report passages go after the book and case passages, inside the same character budget.
   let room = 60000 - src.reduce((n, c) => n + c.text.length, 0);
   for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
