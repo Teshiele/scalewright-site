@@ -44,9 +44,9 @@ export function search(q, k1 = 1.4, b = 0.75) {
 }
 
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
-export function retrieve(query, context, routeJob) {
+export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
-  const quota = { book: 12, case: 4, evidence: 3, gate: 2, bench: 1, route: 0, scope: 3 };
+  const quota = { book: 12, case: 5, evidence: 4, gate: 2, bench: 1, route: 0, scope: 3 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {
@@ -59,12 +59,32 @@ export function retrieve(query, context, routeJob) {
   // family's overview and every route in it, so the model compares the whole set rather than one route.
   const topRoute = ranked.slice(0, 40).find(([i]) => CH[i].kind === 'route');
   const fam = topRoute ? CH[topRoute[0]].family : null;
-  if (fam && (routeJob || ranked.findIndex(([i]) => i === topRoute[0]) < 15)) {
-    CH.forEach((c, i) => { if (c.kind === 'route' && c.family === fam) push(i); });
+  // A family is eight or more passages, so bring the whole set in only when the question really is
+  // about that family: the reader asked to compare routes, or several of its routes rank near the top.
+  const famNear = fam ? ranked.slice(0, 12).filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam).length : 0;
+  if (fam && (routeJob || famNear >= 2)) {
+    const ov = CH.findIndex((c) => c.kind === 'route' && c.family === fam && !c.url.includes('#'));
+    if (ov > -1) push(ov);
+    // Compare-routes gets every route in the family; any other question gets the five that rank best,
+    // so one family cannot crowd out the cases and evidence the answer also needs.
+    const inFam = ranked.filter(([i]) => CH[i].kind === 'route' && CH[i].family === fam);
+    for (const [i] of routeJob ? inFam : inFam.slice(0, 5)) push(i);
+    if (routeJob) CH.forEach((c, i) => { if (c.kind === 'route' && c.family === fam) push(i); });
+  }
+  // Scope of work: when the question reads as a scope question, answer it from the reader's own seat.
+  // A scope passage written for another seat answers a different question, so with a seat known we
+  // take that seat's best-ranked gate and its overview, and keep other seats out of the quota.
+  const scopeRank = ranked.slice(0, 40).findIndex(([i]) => CH[i].kind === 'scope');
+  if (seat && scopeRank > -1 && scopeRank < 15) {
+    const mine = ranked.filter(([i]) => CH[i].kind === 'scope' && CH[i].seat === seat);
+    if (mine.length) push(mine[0][0]);
+    const ov = CH.findIndex((c) => c.kind === 'scope' && c.seat === seat && !c.url.includes('#'));
+    if (ov > -1) push(ov);
   }
   const used = {};
   for (const [i] of ranked) {
     const kind = CH[i].kind;
+    if (kind === 'scope' && seat && CH[i].seat !== seat) continue;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
     used[kind] = (used[kind] || 0) + 1; push(i);
     if (picked.length >= 30) break;
@@ -356,7 +376,7 @@ export async function reportChunks(db, query, max = 4) {
 
 export function buildRequest(v, model, effort, reports = []) {
   const query = queryText(v);
-  const src = retrieve(query, v.context, v.job === 'compare-routes');
+  const src = retrieve(query, v.context, v.job === 'compare-routes', v.role || '');
   // Report passages go after the book and case passages, inside the same character budget.
   let room = 60000 - src.reduce((n, c) => n + c.text.length, 0);
   for (const r of reports) { if (room - r.text.length < 0) break; room -= r.text.length; src.push(r); }
