@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 import gen  # noqa: E402
 import routes_build  # noqa: E402
 import scope_build  # noqa: E402
+import answers_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
@@ -323,7 +324,11 @@ RHEAD = CHEAD
 nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
 shutil.copy(os.path.join(HERE, 'scope.js'), OUT + '/assets/js/scope.js')
 nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
-print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables')
+
+# ---------------- the /answers/ pages: short sourced answers to common questions ----------------
+def _ch_url(n): return f'/read/{n:02d}-' + re.sub(r'[^a-z0-9]+', '-', gen.CHS[n - 1].lower()).strip('-') + '/'
+ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
+print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # sitemap: list /ask/ only once the AI service is configured (no page that cannot answer)
 sm_path = OUT + '/sitemap.xml'
@@ -359,6 +364,11 @@ if os.path.exists(ll_path):
           f'- [Scope of work]({SITE}/scope/): all six seats']
     for k, t in _seats:
         W.append(f'- [{t}]({SITE}/scope/{k}/): the deliverables this seat owes at each gate, what counts as done, and what it costs to leave one open')
+    W += ['', '### Answers', '',
+          'Short, sourced answers to the questions people ask about scaling deep tech. Every figure names the study, audit or investigation it comes from.', '',
+          f'- [Answers]({SITE}/answers/): all {len(ANS["answers"])} questions']
+    for _a in ANS['answers']:
+        W.append(f'- [{_a["question"]}]({SITE}/answers/{_a["slug"]}/): {_a["short"]}')
     W += ['<!-- work:end -->', '']
     open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
 
