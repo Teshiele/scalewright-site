@@ -93,6 +93,7 @@ The answer is a briefing for a busy, senior reader who will scan it in ten secon
 - Assumptions: when an option's run changes an input (for example a focused pilot raising the share of proven balances), say in the verdict summary what you assumed and that it is an assumption, in one short clause.
 - red_flags: two to four short warning signs to watch for in what they are told, specific to this situation.
 - cases: name the closest cases first (up to three), and give cases_pattern: one sentence on what separates the failures from the successes among them.
+- premortem: imagine it is a few years from now and the reader's project has failed. Tell the most likely story in three to five steps, in time order, with relative times only ("Year 1, during the build", "Month 4 of start-up"; never calendar dates unless the reader gave them). Each step says what happens in plain words, names the closest case where the same thing happened (its slug, only if a source covers it; otherwise empty), the gate that should have caught it (A to E), and the one check that would have caught it in time. Ground every step in the sources and the calculator results; never invent facts about the reader. If the question is not about a specific project or decision, return no steps. premortem_title is one line, like "How this plant most likely fails".
 - blocks: the full reasoning for readers who want it, 150 to 400 words, in short headed sections. Do not repeat the verdict word for word.
 - Never invent a figure. Every number in the verdict, reasons and blocks comes from a source or a calculator run.
 - Give no investment, legal or medical advice; frame such points as questions to take to the right professional.
@@ -113,7 +114,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -137,6 +138,12 @@ const SCHEMA = {
     chapters: { type: 'array', items: { type: 'string', enum: CH_IDS } },
     tools: { type: 'array', items: { type: 'string', enum: TOOLS } },
     follow_ups: { type: 'array', items: { type: 'string' }, description: 'Two or three natural next questions the reader might ask.' },
+    premortem_title: { type: 'string' },
+    premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
+      items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
+        properties: { when: { type: 'string', description: 'Relative time, e.g. "Year 1, build".' }, what: { type: 'string', description: 'What happens, one or two sentences, cited.' },
+          case: { type: 'string', enum: [...LIB.cases.map((c) => c.slug), ''] }, gate: { type: 'string', enum: ['A', 'B', 'C', 'D', 'E'] },
+          check: { type: 'string', description: 'The one check that would have caught it in time.' } } } },
   },
 };
 if (COURSES.length) {
@@ -297,8 +304,12 @@ export function clean(out, src) {
   const questions = list(out.questions, 6, 400), red_flags = list(out.red_flags, 4, 300);
   const blocks = (out.blocks || []).filter((b) => ['heading', 'para', 'bullet', 'step'].includes(b.kind)).slice(0, 60)
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
+  const premortem = (Array.isArray(out.premortem) ? out.premortem : []).slice(0, 5).map((p) => ({
+    when: clip(p.when, 60), what: fix(p.what, 500), case: BY_SLUG[p.case] ? p.case : '', gate: ['A', 'B', 'C', 'D', 'E'].includes(p.gate) ? p.gate : '', check: fix(p.check, 300),
+  })).filter((p) => p.what);
   return {
     title: clip(out.title, 160),
+    premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
     verdict, questions_title: clip(out.questions_title, 80) || 'Questions to ask', questions, red_flags,
     cases_pattern: fix(out.cases_pattern, 400),
     blocks,
