@@ -1462,3 +1462,12 @@ main h2.lh2,.ways h2.lh2,h2.lh2{font-family:SS4,Georgia,serif!important;font-siz
 body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!important}.cgrid>*{min-width:0}
 .fg-grid .fg-h .fg-n{font-size:13px!important;line-height:1.2;margin:0 0 12px}.fg-h p.small a{display:table;margin-top:6px}
 .ab-story{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+/* About story: editorial rows, text aligned under the name (v39) */
+.ab-hero{padding-bottom:40px!important}
+.ab-hero+section{padding-top:40px!important}
+.ab-story{display:block!important;padding-top:40px}
+.ab-row{display:grid;grid-template-columns:216px minmax(0,760px);gap:40px;align-items:start}
+.ab-row+.ab-row{margin-top:28px;padding-top:28px;border-top:1px solid #151D28}
+.ab-k{font-family:Plex,monospace!important;font-size:12px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--o)!important;margin:5px 0 0!important;line-height:1.4!important}
+.ab-story .ab-row p:last-child{margin-bottom:0}
+@media (max-width:900px){.ab-row{grid-template-columns:1fr;gap:10px}}
