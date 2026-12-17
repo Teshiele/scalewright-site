@@ -26,7 +26,7 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '23'
-UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
+UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
@@ -98,7 +98,10 @@ def ld_json(path,full,desc,ld):
     url=SITE+path
     wp={'@type':'WebPage','@id':url+'#page','url':url,'name':full,'description':desc,'isPartOf':{'@id':SITE+'/#website'},
         'author':{'@id':SITE+'/#person'},'about':{'@id':SITE+'/#book'},'dateModified':UPDATED,'inLanguage':'en'}
-    if path=='/about/': wp['@type']='ProfilePage'; wp['mainEntity']={'@id':SITE+'/#person'}
+    if path=='/about/':
+        # Google's profile page markup wants dateCreated/dateModified with the time of day, not a bare date.
+        wp['@type']='ProfilePage'; wp['mainEntity']={'@id':SITE+'/#person'}
+        wp['dateModified']=UPDATED+'T00:00:00+00:00'
     extra=[]
     for n in (ld or []):
         if n.get('@type')=='FAQPage': wp['@type']='FAQPage'; wp['mainEntity']=n['mainEntity']

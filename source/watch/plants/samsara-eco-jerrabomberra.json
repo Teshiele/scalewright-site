@@ -1,0 +1,66 @@
+{
+ "slug": "samsara-eco-jerrabomberra",
+ "name": "Samsara Eco Jerrabomberra enzymatic recycling plant",
+ "org": "Samsara Eco",
+ "tech": "EosEco enzymatic recycling: AI-designed enzymes break nylon and polyester waste back into monomers, which partners repolymerise",
+ "sector": "chemicals",
+ "country": "Australia",
+ "place": "Jerrabomberra, New South Wales, near Canberra",
+ "lat": -35.37,
+ "lon": 149.2,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Not published for this plant; the company's first commercial site, also housing enzyme production and research laboratories",
+ "target": "A 20,000 tonne nylon 6,6 plant in Asia, planned to open in 2028, with KBR as engineering partner",
+ "watch": [
+  "unit-economics",
+  "ramp-up",
+  "market",
+  "partner"
+ ],
+ "why": "A first commercial plant for enzymatic recycling of mixed textiles, opened with a ten year offtake but no published throughput. The next plant is twenty times the ambition.",
+ "updates": [
+  {
+   "date": "2025-09-04",
+   "status": "operating",
+   "text": "Samsara Eco opened its first plant at Jerrabomberra, housing the EosEco enzymatic recycling process, expanded enzyme production and its enzyme discovery platform. The company named The LYCRA Company and Deakin University's commercialisation hub as partners, said materials would appear in lululemon product lines, and said its first nylon 6,6 commercial plant in Asia, of 20,000 tonnes, is planned for 2028 with KBR as engineering partner.",
+   "src": [
+    "pe-open"
+   ]
+  },
+  {
+   "date": "2025-09-11",
+   "status": "operating",
+   "text": "The plant was described as the company's headquarters and first plastics recycling plant, producing recycled nylon 6,6 and polyester for apparel, packaging and automotive use. The chief executive said the company had gone from bench research through pilot and demonstration to its first plant in four years. No throughput figure was given for Jerrabomberra.",
+   "src": [
+    "sm-open"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "pe-open",
+   "title": "Samsara Eco opens first plant to scale ‘low-carbon’ circular materials",
+   "publisher": "Packaging Europe",
+   "date": "2025-09-04",
+   "url": "https://www.packagingeurope.com/samsara-eco-opens-first-plant-to-scale-low-carbon-circular-materials/"
+  },
+  {
+   "id": "sm-open",
+   "title": "Samsara Eco opens first circular plastics plant",
+   "publisher": "Sustainability Matters",
+   "date": "2025-09-11",
+   "url": "https://www.sustainabilitymatters.net.au/content/waste/news/samsara-eco-opens-first-circular-plastics-plant-1479746822"
+  }
+ ],
+ "vendor": "The company did not publish a throughput figure for this plant. The 20,000 tonne Asian plant and its 2028 date are the company's own plans.",
+ "seats": {
+  "investor": "A first commercial plant opened with a ten year offtake and no published tonnage. Without throughput, cost per tonne cannot be checked against virgin material.",
+  "board": "Bench to pilot to demonstration to first plant took four years, and the next step is a 20,000 tonne plant abroad. Ask what this site has to prove before that commitment.",
+  "cto-founder": "The plant makes monomers and partners repolymerise them. That keeps capital down and puts product quality in someone else's hands.",
+  "engineer": "Mixed textile feedstock is the hard part: sorting, contamination and dyes decide enzyme dose and cycle time, and none of that is published here.",
+  "scientist": "The enzymes are designed with an AI discovery platform, so activity on real waste streams, not on clean substrate, is the number to ask for.",
+  "policy": "A first of its kind recycler in the region, supported through a university commercialisation hub. Published throughput would let anyone check the circularity claims."
+ },
+ "checked": "2026-12-17"
+}

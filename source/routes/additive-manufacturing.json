@@ -1,0 +1,525 @@
+{
+ "family": "additive-manufacturing",
+ "title": "Additive manufacturing and advanced metal forming",
+ "challenge": "Get qualified, repeatable parts at a cost per part that beats conventional routes.",
+ "industries": [
+  "aerospace and defence",
+  "medical devices",
+  "energy and nuclear",
+  "mobility",
+  "tooling and advanced materials"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "These routes fail on qualification, not on whether a part can be printed. A modern laser powder bed machine has over a hundred process parameters, and Oliveira et al. (2020) state plainly that no single parameter set is optimal for every feature, property and rate at once, that the lack-of-fusion and keyhole boundaries are zones of uncertainty rather than lines, and that a stress-free part is not achievable without substrate preheating. ORNL's 2019 review for reactor core components puts numbers on what that costs: as-built residual stress of 60 to 80 percent of yield in SLM pure iron against 5 to 10 percent of UTS in EBM, computed tomography that resolves pores down to about 10 micrometres, and binder jet green parts at 30 to 50 percent density that must survive sintering. Each route moves the difficulty somewhere else: into shrinkage, into distortion, into machining, or into the inspection bill.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "laser-pbf",
+   "name": "Laser powder bed fusion",
+   "summary": "A laser melts selected areas of a thin powder layer, the bed drops and the next layer is spread, building a dense part directly in metal.",
+   "unit_ops": [
+    "powder handling and sieving",
+    "recoater and powder bed",
+    "laser melting",
+    "support removal and wire EDM",
+    "stress relief and heat treatment",
+    "hot isostatic pressing",
+    "machining of critical surfaces"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The most widely installed metal AM route. ORNL (2019) gives layer thickness around 10 micrometres, feature sizes of 80 to 250 micrometres, and build volumes of 200 to 250 mm a side for most systems, with GE's ATLAS machine at 1.1 by 1.1 by 0.3 m.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Powder handling and post-processing are usually new steps for a machining shop. Powder mass balance across reuse cycles is the one most often left open."
+   },
+   "strengths": [
+    "Fine features and internal channels that no subtractive route can make",
+    "Highest resolution of the metal AM routes, with 10 micrometre layers (ORNL, 2019)",
+    "Part consolidation removes joints, and with them a class of failures"
+   ],
+   "watch_outs": [
+    "Residual stress is severe: ORNL (2019) reports 60 to 80 percent of yield strength in as-built SLM pure iron, and Oliveira et al. (2020) note stress grows with scan line length and cannot be eliminated without substrate preheating",
+    "Alloy chemistry shifts in the melt pool. Oliveira et al. (2020) report aluminium loss up to 8 at.% in unoptimised Ti-6Al-4V against under 0.5 percent when optimised, and niobium above 8 at.% in Inconel 718 interdendritic regions against a 3.2 to 3.6 at.% nominal",
+    "Powder degrades with reuse: ORNL (2019) cites oxygen rising from 0.08 to 0.19 wt% over 21 air-exposed reuse cycles",
+    "Cooling rates of 10^5 to 10^6 K/s give cellular structures of 0.1 to 1 micrometre and columnar grains millimetres long, so properties are anisotropic unless heat treated"
+   ],
+   "failure_modes": [
+    "Lack-of-fusion porosity or keyhole porosity when the parameter window drifts, with no sharp boundary to warn you",
+    "Parts bending or cracking on removal from the plate",
+    "A qualified parameter set that does not transfer to a second machine or a new powder lot"
+   ],
+   "control": "Laser power, scan velocity, layer thickness, hatch distance and scan strategy, held through a qualified parameter set per machine and powder lot; substrate preheat; oxygen in the chamber; powder particle size distribution and reuse count. Verify with computed tomography, which ORNL (2019) puts at about 10 micrometre pore detection, and with witness coupons built alongside the part.",
+   "safety": "Reactive metal powder is a fire and inhalation hazard: inert handling, grounded equipment and wet vacuum for cleaning. Condensate and filter media from the chamber are pyrophoric.",
+   "patents": {
+    "note": "The founding selective sintering patent has expired, so the basic process is free. Current filings cover scan strategies, multi-laser control, recoater design and in-situ monitoring.",
+    "examples": [
+     {
+      "number": "US4863538A",
+      "title": "Method and apparatus for producing parts by selective sintering",
+      "assignee": "The University of Texas System",
+      "year": 1989,
+      "url": "https://patents.google.com/patent/US4863538A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Build the same part on two machines and two powder lots, then compare density, chemistry and fatigue",
+    "Computed tomography on a part with the thickest section you intend to make, not on a coupon",
+    "Residual stress measurement before and after stress relief, with the distortion on plate removal recorded",
+    "Powder reuse trial to 20 cycles with oxygen and particle size tracked each cycle"
+   ],
+   "sources": [
+    "oliveira-2020",
+    "ornl-2019",
+    "us4863538"
+   ]
+  },
+  {
+   "id": "eb-pbf",
+   "name": "Electron beam powder bed fusion",
+   "summary": "An electron beam melts powder in vacuum on a bed held near 700 C, so the part is built hot and comes out with much less residual stress.",
+   "unit_ops": [
+    "vacuum chamber and beam column",
+    "powder bed preheat and sintering",
+    "electron beam melting",
+    "cooldown under partial pressure",
+    "powder cake break-out and recovery",
+    "HIP and machining"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "ORNL (2019) gives layer thickness around 50 micrometres, vacuum below 5E-2 Pa, and bed hold temperatures near 700 C, with cooldown of 5 to 80 hours before parts can be handled.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 55,
+    "waste_typical": 2,
+    "note": "Vacuum operation, powder cake break-out and long cooldown are all new steps, and the thermal balance that sets the cooldown is rarely closed before the machine is bought."
+   },
+   "strengths": [
+    "Low residual stress: ORNL (2019) reports 5 to 10 percent of UTS in as-built parts, against 60 to 80 percent of yield for SLM pure iron",
+    "The hot bed suits crack-prone alloys and titanium",
+    "Supports can often be lighter because the part is held in a sintered powder cake"
+   ],
+   "watch_outs": [
+    "Cycle time is dominated by cooldown, 5 to 80 hours per ORNL (2019), which changes the cost per part more than build speed does",
+    "Coarser layers (about 50 micrometres) mean coarser features and more machining stock",
+    "Powder cake break-out is a manual, dusty step that is hard to automate and easy to underestimate",
+    "Vacuum and beam column maintenance is a different skill from laser maintenance"
+   ],
+   "failure_modes": [
+    "Smoke events where charged powder lifts off the bed and ruins the build",
+    "Parts fused into the sintered cake so that recovery damages them",
+    "Chemistry drift from vaporisation of volatile elements under vacuum"
+   ],
+   "control": "Beam current and speed, preheat and sintering passes, vacuum level and helium backfill for cooling, powder cake condition, and the recovered-powder route back to the machine.",
+   "safety": "X-rays are generated by the electron beam, so shielding and dose monitoring are required. Vacuum systems, hot surfaces near 700 C and reactive powder cake all need procedures.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Time a full cycle including cooldown and break-out, then recompute cost per part on that number",
+    "Chemistry on a part built in the middle of a tall build against one at the plate",
+    "Break-out and powder recovery trial with the actual part geometry",
+    "Residual stress and distortion measurement to confirm the low-stress claim on your part"
+   ],
+   "sources": [
+    "ornl-2019"
+   ]
+  },
+  {
+   "id": "laser-ded",
+   "name": "Laser directed energy deposition",
+   "summary": "Powder or wire is fed into a laser melt pool on an existing surface, building up features, cladding or repairing parts rather than growing them from a bed.",
+   "unit_ops": [
+    "powder or wire feed",
+    "laser deposition head on a robot or gantry",
+    "inert shroud or chamber",
+    "stress relief",
+    "machining to final dimensions"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "ORNL (2019) gives melt pools of 0.5 to 2 mm, powder of 50 to 150 micrometres, melt pool speeds of 10 to 30 mm/s and a minimum feature thickness of about 500 micrometres.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Powder catch efficiency is the balance nobody closes: what misses the melt pool is lost or must be recovered."
+   },
+   "strengths": [
+    "Repairs and adds features to existing parts, which no bed process can do",
+    "No build chamber limit, so the part size is set by the robot envelope",
+    "Can grade material along the deposit"
+   ],
+   "watch_outs": [
+    "Minimum feature around 500 micrometres (ORNL, 2019), so fine detail has to be machined in",
+    "Powder catch efficiency well below one, so the powder bill is larger than the part mass suggests",
+    "Dilution into the substrate changes the chemistry of the first layers",
+    "Surfaces are rough and almost always need machining"
+   ],
+   "failure_modes": [
+    "Lack of fusion at the substrate interface on a repair, found only in service",
+    "Distortion of a thin existing part from the heat input",
+    "Cracking in the heat affected zone of the part being repaired"
+   ],
+   "control": "Laser power, travel speed, powder feed rate and carrier gas, standoff, shielding, and interpass temperature. Qualify the substrate condition as tightly as the deposit.",
+   "safety": "Open-air laser work needs enclosure and interlocks; powder feed produces airborne fines. Repairs of in-service parts can involve contaminated or activated material.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure powder catch efficiency by mass balance over a real deposit",
+    "Sectioned interface on the actual substrate alloy and condition",
+    "Distortion measurement on the thinnest part you intend to repair",
+    "Fatigue test across the deposit-to-substrate interface"
+   ],
+   "sources": [
+    "ornl-2019"
+   ]
+  },
+  {
+   "id": "waam",
+   "name": "Wire arc additive manufacturing",
+   "summary": "An arc welding torch on a robot deposits wire layer by layer, trading resolution for deposition rate on large structural parts.",
+   "unit_ops": [
+    "wire feed and arc source (GMAW, GTAW or PAW)",
+    "robot or gantry motion",
+    "interpass temperature control",
+    "optional interlayer rolling",
+    "stress relief",
+    "CNC machining"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Rodrigues et al. (2019) report GMAW-based deposition of 15 to 160 g/min, tandem GMAW to 160 g/min, medium-current plasma to 30 g/min and microplasma near 1 g/min, with wall widths of 4 to 15 mm for medium-current plasma and as low as 2 mm for microplasma. Shah et al. (2023) note structures can extend to tens of metres.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "A welding shop already owns most of the equipment, but the machining allowance and the scrap from distortion are usually underestimated. Shah et al. (2023) report a multi-bead material yield of 84.1 percent at the optimum bead spacing."
+   },
+   "strengths": [
+    "Deposition rates an order of magnitude above powder routes, up to about 9.6 kg/h on tandem GMAW (Rodrigues et al., 2019)",
+    "Wire costs roughly a tenth of metal powder of the same weight (Shah et al., 2023)",
+    "Part size is limited by the robot, not by a chamber"
+   ],
+   "watch_outs": [
+    "Residual stress can reach the yield strength, with up to 500 MPa reported and parts bending on unclamping (Rodrigues et al., 2019)",
+    "Shah et al. (2023) describe CNC milling as mandatory: one case went from Ra 0.2 mm as built to Ra 0.8 micrometres milled",
+    "Rodrigues et al. (2019) warn that heavy cold-working equipment used to control distortion adds lead time and erodes the deposition rate advantage",
+    "Interpass dwell matters: Shah et al. (2023) report material overflow at a 5 second dwell that was avoided at 120 seconds, so the real cycle time is set by cooling, not by arc-on time"
+   ],
+   "failure_modes": [
+    "Porosity in aluminium from moisture or grease on wire or substrate (Shah et al., 2023); Rodrigues et al. (2019) report pores eliminated only with a 45 kN interlayer rolling load",
+    "Cracking in nickel alloys, which Rodrigues et al. (2019) flag as crack-prone",
+    "Anisotropy from columnar grains, so the part is weaker in one direction than the test coupon suggests"
+   ],
+   "control": "Current, travel speed, wire feed to torch speed ratio, standoff, interpass dwell and temperature, shielding, and any interlayer rolling load. Rodrigues et al. (2019) report ultrasonic impact treatment cutting residual stress nearly fourfold and a 28 kN vertical rolling load mitigating distortion in aluminium.",
+   "safety": "Arc welding hazards at scale: fume extraction, arc eye, shielding gas asphyxiation in enclosures, and hot parts handled by robot.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Deposit the full-height part and measure distortion on unclamping, not on a test wall",
+    "Machining allowance survey: measure as-built waviness and work back to stock",
+    "Mechanical tests in the build direction as well as across it",
+    "Cycle time including interpass dwell, measured on the real geometry"
+   ],
+   "sources": [
+    "rodrigues-2019",
+    "shah-2023"
+   ]
+  },
+  {
+   "id": "binder-jet-sinter",
+   "name": "Binder jetting and sintering",
+   "summary": "An inkjet head prints binder into a powder bed at room temperature, then the green part is cured, depowdered and sintered to density in a furnace.",
+   "unit_ops": [
+    "powder spreading and binder printing",
+    "curing",
+    "depowdering",
+    "debinding and sintering or infiltration",
+    "optional HIP",
+    "finishing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Mostafaei et al. (2020) report build volumes to 2200 by 1200 by 600 mm for some systems and ExOne's S-Max at 1800 by 1000 by 700 mm, with layer thickness of 50 to 200 micrometres. ORNL (2019) gives curing of 1 to 8 hours at 200 to 400 C and green parts 30 to 50 percent dense.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Printing, debinding and sintering are three different disciplines, and the shrinkage that links them is the hardest thing in the route to predict."
+   },
+   "strengths": [
+    "No thermal stress during printing, so no supports and no distortion from the print step itself (Mostafaei et al., 2020)",
+    "Highest throughput of the bed processes, because printing is decoupled from melting",
+    "Sintering gives equiaxed grains and more isotropic properties than melt-based routes"
+   ],
+   "watch_outs": [
+    "Mostafaei et al. (2020) state that sintering single alloys to full density causes large, hard-to-predict distortion; infiltration gives more accurate features but a two-phase material",
+    "Green density is only about 50 percent as printed and 50 to 60 percent after curing, so shrinkage is large and every dimension depends on it",
+    "Surface finish is coarse: about 6 micrometres Ra sintered, about 1.25 micrometres after tumble polishing",
+    "Powders under 15 micrometres carry a dust ignition risk, yet fines are what make the bed pack and sinter"
+   ],
+   "failure_modes": [
+    "Parts that warp or slump in the furnace because the setter and the shrinkage path were not designed together",
+    "Density variation through the build: counter-rolling gave about 42 percent bulk density with about 10 percent variation against about 70 percent and 2 percent for double-smoothing (Mostafaei et al., 2020)",
+    "Green parts broken during depowdering"
+   ],
+   "control": "Powder particle size distribution and bimodal blend (Mostafaei et al. (2020) cite about 55 percent packing for a monomodal 35 micrometre stainless against about 66 percent for a bimodal Ti-6Al-4V), layer thickness and spreading method, binder saturation and droplet condition, cure schedule, and the sintering profile with furnace setters designed for the shrinkage.",
+   "safety": "Metal powder handling, binder solvents on burnout, and furnace atmospheres. Burnout at 600 to 700 C generates decomposition products that must be captured.",
+   "patents": {
+    "note": "MIT's founding three-dimensional printing patent has expired, so binder jetting itself is free to practise. Filings now cover binder chemistry, spreading hardware and sintering support strategies.",
+    "examples": [
+     {
+      "number": "US5204055A",
+      "title": "Three-dimensional printing techniques",
+      "assignee": "Massachusetts Institute of Technology",
+      "year": 1993,
+      "url": "https://patents.google.com/patent/US5204055A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Shrinkage map on the real part geometry, measured in all three axes, not a cube",
+    "Green strength and depowdering survival on the thinnest feature",
+    "Sintered density and residual porosity through section thickness",
+    "Furnace setter trial with the part in the orientation you intend to use"
+   ],
+   "sources": [
+    "mostafaei-2020",
+    "ornl-2019",
+    "us5204055"
+   ]
+  },
+  {
+   "id": "cold-spray",
+   "name": "Cold spray deposition",
+   "summary": "Powder is accelerated in a supersonic gas jet and bonds on impact in the solid state, with no melting, building coatings, repairs and near-net shapes.",
+   "unit_ops": [
+    "gas heating and nozzle",
+    "powder feed",
+    "robot motion",
+    "machining or polishing",
+    "optional heat treatment"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Used in repair rather than production. Kafle et al. (2024) cite Seahawk helicopter module repairs with reported cost savings of up to 50 percent, an F/A-18E/F aluminium component, a GE T700 front frame, and copper canisters for CANDU spent fuel where a 10 mm layer had 0.3 percent porosity.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Deposition efficiency and powder recovery are rarely measured before the business case is written, and the powder specification is tighter than it looks."
+   },
+   "strengths": [
+    "No melting, so no solidification cracking, no heat affected zone and little residual thermal stress",
+    "Works on ductile metals: aluminium, copper, titanium alloys, nickel, stainless, Inconel 718, zinc and WC-Co (Kafle et al., 2024)",
+    "Suits repair of parts that cannot be heated"
+   ],
+   "watch_outs": [
+    "Bonding is mechanical, so adhesion depends on surface preparation to a degree that surprises people: Kafle et al. (2024) report Ti64 on Ti64 bond strength of about 7.1 MPa on a 5.4 micrometre rough surface against 68.7 MPa on a 0.05 micrometre polished one",
+    "Gas temperature drives quality: in a 304 stainless case porosity fell from 6 percent to 2 percent and tensile strength rose from 56 to 73 MPa as temperature rose",
+    "Powder oxygen matters: copper at 0.12 wt% oxygen gave 197 MPa and 85 percent IACS against 245 MPa and 90 percent at 0.044 wt%, and low-oxygen powders are costly and oxidise in storage",
+    "Kafle et al. (2024) state repaired parts may not match original tensile strength, fatigue resistance or hardness, and usually need machining"
+   ],
+   "failure_modes": [
+    "Delamination or cracking under cyclic load from retained porosity and residual stress",
+    "Substrate erosion instead of deposition when the material is too hard for the parameter set",
+    "Weak spots in multi-material deposits, which Kafle et al. (2024) describe as non-uniform"
+   ],
+   "control": "Gas type (nitrogen or helium), gas temperature and pressure, particle velocity in the 300 to 1200 m/s band, powder size and oxygen content, standoff, traverse speed, and substrate roughness held to a specification rather than left to the operator.",
+   "safety": "High-pressure heated gas and supersonic jets; airborne metal particles; noise. Helium use is a cost and supply question as much as a safety one.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Bond strength against measured substrate roughness, across the range your shop can actually hold",
+    "Deposition efficiency by mass balance at the production parameter set",
+    "Fatigue test on a repaired part, not a coupon, since static strength is not the failure mode",
+    "Oxygen content on powder as received and after the storage time you will really have"
+   ],
+   "sources": [
+    "kafle-2024"
+   ]
+  },
+  {
+   "id": "powder-injection-moulding",
+   "name": "Metal and powder injection moulding",
+   "summary": "Metal powder mixed with a polymer binder is injection moulded like plastic, then debound and sintered, giving complex small parts at high volume.",
+   "unit_ops": [
+    "feedstock compounding",
+    "injection moulding",
+    "thermal or catalytic debinding",
+    "sintering",
+    "sizing and finishing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "A mature high-volume route. Attia and Alcock (2011), reviewing the micro-scale version, report powder loadings of 50 to 65 percent by volume for 316L, sintering of 1200 to 1300 C after catalytic debinding, and parts as small as 0.25 mg.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "Well-understood balances and a mature supply chain. The capital is in the tool, so the risk is commercial rather than technical."
+   },
+   "strengths": [
+    "Tight tolerances for a sintered route: Attia and Alcock (2011) report typical tolerances of plus or minus 0.2 to 0.5 percent of nominal, and about 0.1 percent for optimised ceramic parts",
+    "Densities of about 95 to 97 percent of theoretical for metals",
+    "Cost per part falls away with volume because the tool is the fixed cost"
+   ],
+   "watch_outs": [
+    "Sintering shrinkage is 15 to 22 percent, and up to 24 percent for some commercial feedstocks, so the tool must be cut for the shrinkage of one specific feedstock",
+    "Catalytic debinding gives better dimensional accuracy but needs concentrated acids and produces toxic gases (Attia and Alcock, 2011)",
+    "Debinding heating rates are slow, under 1 to 7 C/min for 316L, so furnace time, not moulding time, sets throughput",
+    "Changing feedstock supplier changes shrinkage, and therefore the tool"
+   ],
+   "failure_modes": [
+    "Blisters and cracks from debinding too fast",
+    "Dimensional drift when powder lot or binder ratio changes",
+    "Thin sections, below about 25 to 50 micrometres, that will not fill or will not survive debinding"
+   ],
+   "control": "Powder loading and binder formulation, moulding profile, debinding atmosphere and ramp rate, sintering profile, and a shrinkage factor validated per feedstock lot before the tool is cut.",
+   "safety": "Catalytic debinding uses concentrated nitric acid and evolves toxic gases; thermal debinding evolves hydrocarbons. Metal powder handling applies here as everywhere in this family.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Shrinkage factor measured on the real feedstock lot, in every axis, before cutting steel",
+    "Debinding ramp trial to find where blistering starts, then set the production ramp below it",
+    "Sintered density and tolerance capability over a run long enough to see lot-to-lot variation",
+    "A second-source feedstock trial, so a supply failure does not scrap the tool"
+   ],
+   "sources": [
+    "attia-2011"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Small, complex, high-value parts with internal features, in low volume",
+   "prefer": "laser-pbf",
+   "why": "It is the only route with 10 micrometre layers and 80 to 250 micrometre features (ORNL, 2019). Budget for stress relief, HIP, machining and computed tomography, which is where the cost sits."
+  },
+  {
+   "if": "Crack-prone or titanium alloys where residual stress is the problem",
+   "prefer": "eb-pbf",
+   "why": "ORNL (2019) puts as-built stress at 5 to 10 percent of UTS against 60 to 80 percent of yield for SLM pure iron. Cost the 5 to 80 hour cooldown before committing."
+  },
+  {
+   "if": "Large structural parts in tonnes, not grams",
+   "prefer": "waam",
+   "why": "Up to about 9.6 kg/h and wire at roughly a tenth of powder cost, with no chamber limit. Treat mandatory milling and distortion control as part of the route, not as finishing."
+  },
+  {
+   "if": "Many identical small parts where the tool cost can be amortised",
+   "prefer": "powder-injection-moulding",
+   "why": "Mature, with tolerances of plus or minus 0.2 to 0.5 percent and 95 to 97 percent density. Printing rarely beats it on cost once volume is real."
+  },
+  {
+   "if": "Medium volumes of geometrically complex parts where melt-based distortion is the blocker",
+   "prefer": "binder-jet-sinter",
+   "why": "No thermal stress in the print step and no supports, but you take on a shrinkage problem the review calls large and hard to predict."
+  },
+  {
+   "if": "An existing part must be repaired or a feature added, rather than a new part made",
+   "prefer": "laser-ded",
+   "why": "It is the route that works on an existing surface. Use cold spray instead where the part cannot take the heat at all."
+  },
+  {
+   "if": "The substrate must not be heated and the metal is ductile",
+   "prefer": "cold-spray",
+   "why": "Solid-state bonding avoids a heat affected zone entirely, at the price of adhesion that depends heavily on surface preparation and of properties below the parent metal."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Parameter sets that transfer between machines and powder lots",
+   "why_thin": "Oliveira et al. (2020) describe over a hundred parameters with no single optimum and lack-of-fusion and keyhole boundaries that are zones of uncertainty, so qualification is still done machine by machine.",
+   "source": "oliveira-2020"
+  },
+  {
+   "idea": "Predicting sintering distortion in binder jetted single alloys",
+   "why_thin": "Mostafaei et al. (2020) state that sintering to full density causes large, hard-to-predict distortion, which is why infiltration is still used where accuracy matters.",
+   "source": "mostafaei-2020"
+  },
+  {
+   "idea": "Non-destructive testing that qualifies a part rather than a coupon",
+   "why_thin": "ORNL (2019) puts computed tomography pore detection at about 10 micrometres, with 1.3 micrometres only over a very small synchrotron volume, and Rodrigues et al. (2019) name certification and NDT as what still holds WAAM back.",
+   "source": "ornl-2019"
+  },
+  {
+   "idea": "Cold spray as a production route rather than a repair",
+   "why_thin": "Kafle et al. (2024) report that repaired parts may not match the parent metal in tensile strength, fatigue or hardness, and that industrial scalability still needs work.",
+   "source": "kafle-2024"
+  }
+ ],
+ "source_list": {
+  "oliveira-2020": {
+   "title": "Processing parameters in laser powder bed fusion metal additive manufacturing",
+   "publisher": "Materials and Design 193, 108762 (Oliveira, LaLonde and Ma), NOVA repository",
+   "year": 2020,
+   "url": "https://run.unl.pt/bitstream/10362/99911/1/Processing_parameters_in_laser_powder_bed_fusion_metal_additive_manufacturing.pdf"
+  },
+  "ornl-2019": {
+   "title": "Considerations for Application of Additive Manufacturing to Nuclear Reactor Core Components (ORNL/TM-2019/1190)",
+   "publisher": "Oak Ridge National Laboratory for the US Department of Energy (Simpson et al.)",
+   "year": 2019,
+   "url": "https://info.ornl.gov/sites/publications/Files/Pub126700.pdf"
+  },
+  "rodrigues-2019": {
+   "title": "Current Status and Perspectives on Wire and Arc Additive Manufacturing (WAAM)",
+   "publisher": "Materials 12(7), 1121 (Rodrigues et al.), via PubMed Central",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6480198/"
+  },
+  "shah-2023": {
+   "title": "A Review of the Recent Developments and Challenges in Wire Arc Additive Manufacturing (WAAM) Process",
+   "publisher": "Journal of Manufacturing and Materials Processing 7(3), 97 (Shah et al.)",
+   "year": 2023,
+   "url": "https://www.mdpi.com/2504-4494/7/3/97"
+  },
+  "mostafaei-2020": {
+   "title": "Binder jet 3D printing: process parameters, materials, properties, and challenges",
+   "publisher": "Progress in Materials Science 119, 100707 (Mostafaei et al.), via NSF public access",
+   "year": 2020,
+   "url": "https://par.nsf.gov/servlets/purl/10188740"
+  },
+  "kafle-2024": {
+   "title": "Advancements in Cold Spray Additive Manufacturing: Process, Materials, Optimization, Applications, and Challenges",
+   "publisher": "Materials 17(22), 5431 (Kafle et al.), via PubMed Central",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11595822"
+  },
+  "attia-2011": {
+   "title": "A review of micro-powder injection moulding as a microfabrication technique",
+   "publisher": "Journal of Micromechanics and Microengineering 21(4), 043001 (Attia and Alcock), Cranfield repository",
+   "year": 2011,
+   "url": "https://core.ac.uk/download/140077.pdf"
+  },
+  "us4863538": {
+   "title": "US4863538A Method and apparatus for producing parts by selective sintering (The University of Texas System)",
+   "publisher": "Google Patents",
+   "year": 1989,
+   "url": "https://patents.google.com/patent/US4863538A/en"
+  },
+  "us5204055": {
+   "title": "US5204055A Three-dimensional printing techniques (Massachusetts Institute of Technology)",
+   "publisher": "Google Patents",
+   "year": 1993,
+   "url": "https://patents.google.com/patent/US5204055A/en"
+  }
+ }
+}

@@ -1,0 +1,505 @@
+{
+ "family": "algae-and-photobioreactors",
+ "title": "Algae and photobioreactors",
+ "challenge": "Hold productivity outdoors against contamination, light limits and harvesting cost.",
+ "industries": [
+  "food and ingredients",
+  "nutraceuticals",
+  "fuels",
+  "synthetic biology",
+  "wastewater treatment"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Algae is the clearest case of a yield gap between the lab and the field. Guieysse and Plouviez (2024) report that long-term trials in systems larger than 1,000 m2 average about 6 g of dry biomass per square metre per day, against a laboratory benchmark of 15 g m-2 d-1, and that published biomass costs span 2.83 to 315 USD/kg depending on the system and the claim. Nearly all commercial spirulina is still grown in open ponds, and the closed reactors that give higher areal rates in the laboratory have not displaced them. Harvesting is the other trap: Cheah and Chan (2021) note open ponds run as dilute as 0.5 g/L and closed reactors 2 to 6 g/L, so dewatering dominates cost before any product is sold.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "open-raceway",
+   "name": "Open raceway ponds",
+   "summary": "Shallow paddlewheel-mixed channels, open to the air, usually 20 to 30 cm deep, run at low cell density and harvested continuously or semi-continuously.",
+   "unit_ops": [
+    "raceway pond",
+    "paddlewheel mixing",
+    "CO2 sparging or carbonation sump",
+    "settling or centrifugation",
+    "drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Guieysse and Plouviez (2024) state that open raceways remain the commercial standard and that nearly all commercial spirulina is produced in open ponds; the largest facilities they cite are 36 to 44 ha.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Few new steps for a strain already grown this way, but water, nutrient and CO2 balances are rarely closed outdoors, and the harvested slurry is a dilute solid."
+   },
+   "strengths": [
+    "Lowest capital cost per square metre and the only configuration proven at tens of hectares",
+    "Simple to build and repair with local contractors",
+    "Works for extremophile strains (high pH for spirulina, high salinity for Dunaliella) that resist invaders"
+   ],
+   "watch_outs": [
+    "Areal productivity in long-term trials above 1,000 m2 averages about 6 g m-2 d-1, roughly 40% of the laboratory benchmark of 15 g m-2 d-1 (Guieysse and Plouviez, 2024)",
+    "Pond temperature can sit 10 to 30 C above ambient in outdoor systems (Benner et al., 2022), so a strain picked at 25 C in the laboratory may be outside its range by midday",
+    "Culture density around 0.5 g/L means very large volumes to dewater (Cheah and Chan, 2021)",
+    "Land demand: Guieysse and Plouviez (2024) estimate 200 to 280 ha to supply a tenth of the protein for a million people"
+   ],
+   "failure_modes": [
+    "Grazer or competing-algae crash in a non-extremophile strain",
+    "Evaporation and salt build-up forcing blowdown that was not in the water balance",
+    "Rain dilution and overflow losing a standing crop"
+   ],
+   "control": "pH by CO2 addition, depth and paddlewheel speed, dilution rate against measured areal productivity, and daily microscopy for grazers. Guieysse and Plouviez (2024) argue the gap to 12 g m-2 d-1 is closable mainly by matching strain to climate and operating regime rather than by new hardware.",
+   "safety": "Low-hazard, but open ponds at pH 10 for spirulina need splash protection, and dried algal powder is a combustible dust.",
+   "patents": {
+    "note": "Pond hardware is long out of patent. Filings now cover mixing and gas-transfer arrangements rather than the pond itself.",
+    "examples": []
+   },
+   "first_tests": [
+    "A full annual cycle in a pond of at least 1,000 m2 at the actual site, reporting areal productivity month by month, not a peak week",
+    "Contamination log with the strain run unprotected, to see what invades and when",
+    "Water balance with measured evaporation and blowdown",
+    "Settling and centrifugation trial on real pond slurry at its real density"
+   ],
+   "sources": [
+    "guieysse-2024",
+    "cheah-chan-2021",
+    "benner-2022"
+   ]
+  },
+  {
+   "id": "tubular-pbr",
+   "name": "Closed tubular photobioreactor",
+   "summary": "Culture circulated through transparent tubes or coils by pump or airlift, with a separate degassing column, run at higher cell density than a pond.",
+   "unit_ops": [
+    "tubular solar receiver",
+    "circulation pump or airlift",
+    "degasser",
+    "heat exchanger",
+    "harvest and dewatering"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Benner et al. (2022) describe tubular reactors as the configuration most often scaled commercially among closed systems, scaled by adding identical units rather than by making tubes longer.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "The degassing and temperature-control loops are usually new to the operator, and oxygen and heat balances are the ones that fail first."
+   },
+   "strengths": [
+    "Higher cell density (2 to 6 g/L per Cheah and Chan, 2021) cuts the volume to dewater",
+    "A closed culture keeps monoculture strains that cannot survive an open pond",
+    "Scaling by replication avoids re-engineering a single large vessel"
+   ],
+   "watch_outs": [
+    "Benner et al. (2022) identify oxygen accumulation in non-aerated tube runs as the limit on tube length; past it, photosynthesis is inhibited",
+    "Temperature control is the dominant parasitic load outdoors, where systems can run far above ambient",
+    "Biofouling of the inner tube wall cuts light transmission and is hard to clean in long runs",
+    "Pumping shear: Benner et al. (2022) report biofilms stable only to about 6 Pa wall shear, which bounds cleaning and circulation"
+   ],
+   "failure_modes": [
+    "Dissolved oxygen above tolerance in the far half of a tube run, so the reactor stalls at a length that worked in the pilot",
+    "Summer overheating with no night cooling, losing the culture",
+    "Pump seal or flange leak contaminating a closed culture"
+   ],
+   "control": "Dissolved oxygen at the tube exit, tube run length between degassers, superficial gas velocity, and inlet temperature. Benner et al. (2022) recommend a scale-up factor of no more than 10 between steps.",
+   "safety": "Pressurised circulation loops and glycol or water cooling circuits; oxygen-rich headspace in the degasser is not an ignition hazard here but the loop is a confined space for cleaning.",
+   "patents": {
+    "note": "Active area for mixing and light-utilisation claims. Listed as active on Google Patents, anticipated expiry 2039; priority 2019.",
+    "examples": [
+     {
+      "number": "US11028355B2",
+      "title": "Methods and systems for efficient bioreactor mixing and light utilization embodying low process energy and scalability",
+      "assignee": "Solarclean Fuels LLC",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/US11028355B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Dissolved oxygen profile along a full-length tube run outdoors at midday in the hottest month",
+    "Heat load measurement over a summer day to size cooling before the capital estimate",
+    "Fouling and clean-in-place trial over at least one full production campaign",
+    "Light-path sensitivity test: productivity at the planned tube diameter against one half of it"
+   ],
+   "sources": [
+    "benner-2022",
+    "cheah-chan-2021",
+    "us11028355"
+   ]
+  },
+  {
+   "id": "flat-panel-pbr",
+   "name": "Flat-panel photobioreactor",
+   "summary": "Thin vertical or inclined panels, aerated from the base, with a short light path so that light reaches more of the culture.",
+   "unit_ops": [
+    "flat panel array",
+    "sparger",
+    "degassing headspace",
+    "temperature control",
+    "harvest"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Benner et al. (2022) treat flat panels and bubble columns as the main aerated closed configurations, typically operated at 0.1 to 1 vvm.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Aeration removes the oxygen problem of long tubes but adds a compressed-air duty that is often underestimated in the balance."
+   },
+   "strengths": [
+    "Short light path: Benner et al. (2022) report that halving the light path from 30 to 15 mm raised volumetric productivity about 2.5 times",
+    "Aeration both mixes and strips oxygen, so there is no separate degasser",
+    "Panels can be oriented to control the light dose through the day"
+   ],
+   "watch_outs": [
+    "Capital cost per square metre is the highest of the configurations here, and panel area scales linearly with production",
+    "Aeration at 0.1 to 1 vvm across a large array is a continuous compressor load",
+    "Panels foul and are awkward to clean without breaking the seal",
+    "Structural load and wind exposure for tall panels on an open site"
+   ],
+   "failure_modes": [
+    "Panel cracking or seal failure from thermal cycling",
+    "Dead zones at panel corners where cells settle and go anaerobic",
+    "Compressor outage killing a dense culture within hours"
+   ],
+   "control": "Light path (panel thickness), superficial gas velocity, panel spacing against mutual shading, and culture temperature.",
+   "safety": "Compressed air systems and, for tall arrays, work at height for cleaning. Panel materials embrittle under UV, so inspect before they fail.",
+   "patents": {
+    "note": "Panel geometry and mixing claims are numerous; no specific patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Productivity at two light paths with the same strain and light dose, to confirm the short-path gain on site",
+    "Compressor energy measurement per kilogram of biomass, not per panel",
+    "Six-month outdoor exposure of the panel material",
+    "Settling test in corners and at the base at the planned gas velocity"
+   ],
+   "sources": [
+    "benner-2022"
+   ]
+  },
+  {
+   "id": "thin-layer-cascade",
+   "name": "Thin-layer cascade",
+   "summary": "Culture flows in a very shallow film down an inclined surface and is recirculated, giving a short light path in an open system.",
+   "unit_ops": [
+    "inclined cascade surface",
+    "recirculation pump",
+    "retention tank",
+    "CO2 addition",
+    "harvest"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Benner et al. (2022) report thin-layer cascades running only 1 to 3 C above ambient, against 10 to 30 C for other outdoor systems, and laboratory thin layers as shallow as about 0.6 cm.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Two steps most operators have not run: a controlled thin film and a night retention tank. Evaporation from a large open film is the balance most often missed."
+   },
+   "strengths": [
+    "Short light path in an open system, so high areal rates without panel or tube capital",
+    "Runs close to ambient temperature, which cuts the cooling duty that limits closed reactors",
+    "Simple surfaces are cheap to build over large areas"
+   ],
+   "watch_outs": [
+    "Evaporation from a thin open film is high and must be in the water balance from the start",
+    "The culture spends the night in a retention tank, where respiration eats part of the day's gain",
+    "Flow distribution across a wide cascade is hard to keep even; dry patches and channels form",
+    "Still open to contamination, with none of the extremophile protection a high-pH pond gets"
+   ],
+   "failure_modes": [
+    "Uneven film thickness so most of the surface is unproductive",
+    "Night respiration losses larger than assumed, flattening net productivity",
+    "Rain events diluting and washing out a standing crop"
+   ],
+   "control": "Film thickness and flow per metre of width, surface slope and roughness, retention-tank volume and night temperature.",
+   "safety": "Low hazard; slip and biofilm risk on large wetted surfaces, and the retention tank is a confined space.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Flow distribution survey across the full cascade width at the design flow",
+    "Night respiration loss measured as the difference between dusk and dawn biomass",
+    "Evaporation measurement over a full summer month",
+    "Contamination log over a full season without protection"
+   ],
+   "sources": [
+    "benner-2022",
+    "guieysse-2024"
+   ]
+  },
+  {
+   "id": "biofilm-attached",
+   "name": "Attached growth and biofilm reactors",
+   "summary": "Cells grow as a film on a solid support (turf scrubbers, rotating discs, twin-layer membranes) and are scraped or harvested wet at high solids, removing most of the dewatering step.",
+   "unit_ops": [
+    "attachment surface or membrane",
+    "nutrient film or immersion",
+    "scraping or harvest",
+    "light delivery"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Cheah and Chan (2021) report large-scale use of biofilm systems is still rare, with productivities of 25 g m-2 d-1 for an algal turf scrubber, 20.1 for Algadisk and 31.2 for a twin-layer system at laboratory scale, and 15.76 for Nannochloropsis.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Attachment and mechanical harvest are both new steps for most operators, and few balances have been closed outdoors at any size."
+   },
+   "strengths": [
+    "Harvest at 8 to 16% solids against about 0.4% for planktonic culture (Cheah and Chan, 2021), which removes most dewatering cost",
+    "Very little water in circulation, so pumping and evaporation fall",
+    "Suits wastewater polishing, where the cells must be separated from the water anyway"
+   ],
+   "watch_outs": [
+    "Sloughing: the film detaches unpredictably and takes the standing crop with it",
+    "Mass transfer of CO2 and nutrients into a thick film limits productivity as the film grows",
+    "Shear tolerance is low; Benner et al. (2022) report biofilms stable only to about 6 Pa wall shear",
+    "The high laboratory figures above come from small areas; Cheah and Chan (2021) are explicit that large-scale use remains rare"
+   ],
+   "failure_modes": [
+    "Film sloughs off in sheets after a growth or weather event",
+    "Inner film goes anaerobic and the whole layer dies back",
+    "Harvest mechanism damages the support surface, which then has to be replaced"
+   ],
+   "control": "Film thickness at harvest, harvest interval, nutrient film flow rate, support surface material and roughness, and light intensity at the film face.",
+   "safety": "Mechanical scraping equipment and, in wastewater service, pathogen exposure from the feed.",
+   "patents": {
+    "note": "No patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Harvest solids content measured on real harvested film, not assumed",
+    "Sloughing frequency over at least three months outdoors",
+    "Productivity against film age, to find the harvest interval where mass transfer starts to bite",
+    "Support surface life test under repeated harvest"
+   ],
+   "sources": [
+    "cheah-chan-2021",
+    "benner-2022"
+   ]
+  },
+  {
+   "id": "heterotrophic-fermentation",
+   "name": "Heterotrophic fermentation on sugar",
+   "summary": "Algae or thraustochytrids grown in the dark in conventional stirred fermenters on an organic carbon source, with no light and no photobioreactor at all.",
+   "unit_ops": [
+    "seed train",
+    "stirred fermenter",
+    "sterile feed and air",
+    "centrifugation",
+    "extraction or drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Lopes da Silva et al. (2019) name DSM (through its acquisition of Martek) and Solazyme with Bunge as the companies that commercialised heterotrophic production, and report lipid contents of 50 to 77% of dry weight in thraustochytrids, with 6.90 g/L lipid at 73.4% w/w on sweet sorghum juice and DHA at 273 mg/g.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Standard fermentation equipment and well-closed balances. The project risk moves from biology to the carbon bill."
+   },
+   "strengths": [
+    "Cell densities and volumetric productivities far above any lit system, in equipment the industry already builds",
+    "No light, so no weather, no day length and no areal footprint",
+    "Sterile operation removes the contamination problem that dogs open systems"
+   ],
+   "watch_outs": [
+    "The carbon source is the cost. Lopes da Silva et al. (2019) give glucose at about EUR 16/kg, molasses at EUR 0.91/kg and corn steep liquor at EUR 0.65/kg, so feedstock choice decides the economics",
+    "Marine strains need chloride, and Lopes da Silva et al. (2019) set out the NaCl limits for 304 against 316 stainless steel: the metallurgy decision is made before the plant is built",
+    "Sterility at scale is a different discipline from pond operation; one contaminated batch is a lost campaign",
+    "Oxygen transfer, not light, becomes the limit at high density"
+   ],
+   "failure_modes": [
+    "Chloride stress-corrosion cracking in 304 steel chosen on a lab recipe that was later made more saline",
+    "Batch contamination from a feed or seal failure",
+    "A cheap waste carbon stream whose composition varies enough to move product quality"
+   ],
+   "control": "Carbon feed rate and strategy (batch, fed-batch, two-stage), dissolved oxygen, chloride concentration against the chosen alloy, and the carbon-to-nitrogen ratio that triggers lipid accumulation.",
+   "safety": "Standard fermentation plant: sterilisation steam, pressure vessels, and solvent handling if lipids are solvent-extracted.",
+   "patents": {
+    "note": "Dense heterotrophic production and DHA routes are patented; the early high-density patent below has lapsed for fees. Expired (fee related) on Google Patents; priority 2008.",
+    "examples": [
+     {
+      "number": "US7989195B2",
+      "title": "Heterotrophic algal high cell density production method and system",
+      "assignee": "Washington State University Research Foundation",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7989195B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Fed-batch runs on the actual carbon source, including a waste stream at its real variability, not reagent glucose",
+    "Chloride concentration measurement at the end of a full run, checked against the alloy specification",
+    "Oxygen transfer test at the intended working volume and viscosity",
+    "Downstream extraction yield on cells grown this way, which differ from phototrophic cells"
+   ],
+   "sources": [
+    "lopes-2019",
+    "us7989195"
+   ]
+  },
+  {
+   "id": "two-stage-haematococcus",
+   "name": "Two-stage green and red cultivation for astaxanthin",
+   "summary": "A clean closed green stage builds biomass, then a stress stage (nitrogen depletion, high light, salt) turns the cells red and fills them with carotenoids.",
+   "unit_ops": [
+    "closed green-stage reactor",
+    "open or closed red-stage pond",
+    "stress dosing",
+    "harvest",
+    "cell disruption and extraction"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Oslan et al. (2021) describe the standard industrial arrangement as a photobioreactor for the green stage followed by raceways for the red stage, with carotenoids reaching up to 5% of dry biomass, of which about 90% is astaxanthin, and nutraceutical astaxanthin priced above USD 100,000/kg.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "The stress stage and cell disruption are both new steps, and the yield from the red stage is the number least often closed at scale."
+   },
+   "strengths": [
+    "Product value is high enough to carry closed-reactor capital, unlike bulk biomass or fuel",
+    "Splitting growth from stress lets each stage be optimised for one thing",
+    "The green stage can be kept clean and small, with only the cheap red stage exposed"
+   ],
+   "watch_outs": [
+    "The stress window is narrow. Oslan et al. (2021) report nitrogen depletion with 400 umol photons m-2 s-1 and 0.25 to 0.5% NaCl, and that 35 to 40 C causes cell lysis",
+    "Areal rates are modest: Oslan et al. (2021) tabulate 2.34 g m-2 d-1 biomass with 60 mg m-2 d-1 astaxanthin, against up to 19.4 g m-2 d-1 for a twin-layer reactor",
+    "Red cysts have thick walls; disruption before extraction is a separate process with its own yield loss",
+    "Two stages means two chances to lose a batch, and the red stage is the one with no contamination protection"
+   ],
+   "failure_modes": [
+    "Over-stressing to 35 to 40 C and lysing the culture, losing both biomass and product",
+    "Green-stage contamination carried into a red stage that cannot be cleaned",
+    "Poor cyst disruption so measured astaxanthin never reaches the assayed content"
+   ],
+   "control": "Nitrogen depletion timing, light intensity at the cell, salinity, temperature ceiling, and the disruption step's verified release yield.",
+   "safety": "Supercritical CO2 or solvent extraction downstream; cell disruption equipment at pressure.",
+   "patents": {
+    "note": "Astaxanthin production and extraction are patented across strains and stress regimes; no specific patent checked for this route.",
+    "examples": []
+   },
+   "first_tests": [
+    "Stress-response curve against temperature, with the lysis point found deliberately",
+    "Astaxanthin yield measured after disruption and extraction, not as assayed cell content",
+    "Full green-to-red transfer at pilot scale, with the contamination carried across measured",
+    "Red-stage areal productivity over a full season outdoors"
+   ],
+   "sources": [
+    "oslan-2021",
+    "cheah-chan-2021"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The product is a bulk commodity (protein, feed, fuel) and the strain is an extremophile",
+   "prefer": "open-raceway",
+   "why": "Only ponds are proven at tens of hectares, and extremophile conditions substitute for containment. Guieysse and Plouviez (2024) put realistic field productivity near 6 g m-2 d-1, so size the plant on that, not on a lab figure."
+  },
+  {
+   "if": "The product is a high-value molecule the market pays six figures a kilogram for",
+   "prefer": "two-stage-haematococcus",
+   "why": "Only that value supports closed-reactor capital plus a disruption and extraction train."
+  },
+  {
+   "if": "The organism makes a lipid or an omega-3 and can grow in the dark on sugar",
+   "prefer": "heterotrophic-fermentation",
+   "why": "It removes light, weather and area from the problem and runs in equipment the industry already builds. The decision becomes the carbon bill and the alloy."
+  },
+  {
+   "if": "The strain cannot survive an open pond but the product is not high-value enough for panels",
+   "prefer": "tubular-pbr",
+   "why": "It is the closed configuration most often scaled commercially, provided tube run length is set by measured dissolved oxygen rather than by layout."
+  },
+  {
+   "if": "Dewatering cost dominates the model and throughput is modest",
+   "prefer": "biofilm-attached",
+   "why": "Harvest at 8 to 16% solids against 0.4% removes most of the dewatering step, but Cheah and Chan (2021) are clear that large-scale use is still rare, so treat it as a pilot decision."
+  },
+  {
+   "if": "The site is hot and cooling duty is what kills the closed-reactor case",
+   "prefer": "thin-layer-cascade",
+   "why": "Benner et al. (2022) report cascades running 1 to 3 C above ambient against 10 to 30 C for other outdoor systems. Put evaporation in the water balance before committing."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Closing the field yield gap by operating regime rather than new hardware",
+   "why_thin": "Guieysse and Plouviez (2024) argue field productivity could roughly double from about 6 to 12 g m-2 d-1, but the long-term, large-area trials that would prove it are few.",
+   "source": "guieysse-2024"
+  },
+  {
+   "idea": "Biofilm reactors above laboratory area",
+   "why_thin": "Cheah and Chan (2021) report attractive laboratory productivities and 8 to 16% harvest solids, yet state that large-scale use remains rare, so sloughing and mass transfer at area are untested.",
+   "source": "cheah-chan-2021"
+  },
+  {
+   "idea": "Thraustochytrid production on genuinely cheap waste carbon",
+   "why_thin": "Lopes da Silva et al. (2019) report strong results on sweet sorghum juice and give prices that favour molasses and corn steep liquor over glucose, but published runs on variable waste streams at scale are scarce.",
+   "source": "lopes-2019"
+  },
+  {
+   "idea": "Honest cost reporting for algal biomass",
+   "why_thin": "Guieysse and Plouviez (2024) collate biomass costs from 2.83 to 315 USD/kg and biofuel from 0.43 to 8.75 USD/L, a spread wide enough that most published cases cannot be compared.",
+   "source": "guieysse-2024"
+  }
+ ],
+ "source_list": {
+  "guieysse-2024": {
+   "title": "Microalgae cultivation: closing the yield gap from laboratory to field scale",
+   "publisher": "Frontiers in Bioengineering and Biotechnology (Guieysse and Plouviez), via PubMed Central",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10901112/"
+  },
+  "oslan-2021": {
+   "title": "Haematococcus pluvialis as a potential source of astaxanthin with diverse applications in industrial sectors: current research and future directions",
+   "publisher": "Biomolecules (Oslan et al.), via PubMed Central",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7916564"
+  },
+  "lopes-2019": {
+   "title": "Thraustochytrids biorefinery: a sustainable approach for the production of high-value compounds",
+   "publisher": "Microorganisms (Lopes da Silva et al.), via PubMed Central",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6956277"
+  },
+  "cheah-chan-2021": {
+   "title": "Biofilm cultivation of microalgae: a review",
+   "publisher": "Bioengineered (Cheah and Chan), via PubMed Central",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8806711"
+  },
+  "benner-2022": {
+   "title": "Lab-scale photobioreactor systems: principles, applications, and scalability",
+   "publisher": "Bioprocess and Biosystems Engineering (Benner et al.), via PubMed Central",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9033726"
+  },
+  "us11028355": {
+   "title": "US11028355B2 Methods and systems for efficient bioreactor mixing and light utilization embodying low process energy and scalability (Solarclean Fuels LLC)",
+   "publisher": "Google Patents",
+   "year": 2021,
+   "url": "https://patents.google.com/patent/US11028355B2/en"
+  },
+  "us7989195": {
+   "title": "US7989195B2 Heterotrophic algal high cell density production method and system (Washington State University Research Foundation)",
+   "publisher": "Google Patents",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7989195B2/en"
+  }
+ }
+}
