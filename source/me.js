@@ -233,6 +233,24 @@
       call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); if (window.ftAcct) window.ftAcct(); hero(false); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
+  // "Who makes this?": the process steps in the project's own words, with the count of contract manufacturer
+  // profiles that list each one and a one-tap brief. Counts only; firms stay anonymous until they opt in.
+  function whoMakes(p) {
+    var box = $('#mwho'), B = window.FTBRIEF; if (!box || !B) return;
+    var f = p.facts || {}, caps = B.caps((p.name || '') + ' ' + (p.summary || '')), sector = B.sector(f.sector || ''), scale = B.scale(f.stage || '');
+    B.counts(function (v) {
+      if (!v) return;
+      var lab = function (c) { return String((v.labels.capabilities || {})[c] || c).split(' (')[0].split(':')[0]; };
+      var start = function (list) { B.go({ product: p.summary || p.name, steps: list, sector: sector, scale: scale, title: p.name, from: 'project' }); };
+      var rows = caps.map(function (c) { var ns = scale ? v.capability_scale[c + '|' + scale] : 0, n = ns || v.capability[c] || 0;
+        return '<div class="mkwho"><span>' + esc(lab(c)) + (n ? ': <b>' + n + ' profiles</b>' + (ns ? ' at ' + esc(scale) + ' scale' : '') : '') + '</span><button type="button" class="btn sm ghost" data-cap="' + esc(c) + '">Draft a brief</button></div>'; }).join('');
+      box.innerHTML = '<h2 class="side-h">Who makes this?</h2>' + (rows ? '<p class="small mute">Contract manufacturers on First Tonne that list the steps in your summary. They see a brief without your name; you choose whom to meet.</p>' + rows :
+        '<p class="small mute">Name the process steps in your summary (for example fermentation, spray drying, calcination) to see how many contract manufacturers can run them. Or <a href="#" id="mwhoany">draft a brief</a> now.</p>');
+      [].slice.call(box.querySelectorAll('[data-cap]')).forEach(function (b) { b.addEventListener('click', function () { start([b.dataset.cap]); }); });
+      if ($('#mwhoany')) $('#mwhoany').addEventListener('click', function (e) { e.preventDefault(); start(caps); });
+    });
+  }
+
   function edit(p, d) {
     var L = d.labels, f = p.facts || {}, gt = L.gate || {};
     hero(false);
@@ -250,9 +268,11 @@
         var r = p.gates[g] || {}; return '<div class="mgr" data-g="' + g + '"><p class="mgn"><b>Gate ' + g + '</b> <span class="small mute">' + esc(gt[g] || '') + '</span> <a class="small" href="/read/gates/#gate-' + g.toLowerCase() + '">What it takes</a></p>' +
           '<div class="aroles">' + GST.map(function (s) { return '<button type="button" class="arole" data-s="' + s[0] + '" aria-pressed="' + ((r.status || 'not-started') === s[0]) + '">' + s[1] + '</button>'; }).join('') + '</div>' +
           '<div class="mrow"><input class="mnote" maxlength="600" placeholder="Evidence, owner or next step" value="' + esc(r.note || '') + '"><input class="mdate" type="date" value="' + esc(r.date || '') + '" aria-label="Target date"></div></div>'; }).join('') + '</div>' +
+      '<div id="mwho"></div>' +
       ((p.briefings || []).length ? '<h2 class="side-h">Saved briefings and reviews</h2><ul class="mbr">' + p.briefings.map(function (b, i) {
         return '<li><span class="small mute">' + esc(b.date) + ' · ' + (b.kind === 'review' ? 'Review' : 'Briefing') + '</span><br><b>' + (b.link ? '<a href="' + esc(b.link) + '">' + esc(b.title) + '</a>' : esc(b.title)) + '</b>' + (b.headline ? ': ' + esc(b.headline) : '') + (b.q ? '<br><span class="small mute">' + esc(b.q) + '</span>' : '') + ' <button type="button" class="linkbtn small" data-rm="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '') +
       '<div class="aact"><button class="btn sm" type="submit">Save</button><button type="button" class="btn sm ghost" id="mask">Ask about this project</button><a class="btn sm ghost" href="/review/">Review a document</a>' + (p.id ? '<button type="button" class="btn sm ghost" id="mrm">Delete project</button>' : '') + '</div><p class="small mute mb0" id="mfout" aria-live="polite"></p></form>';
+    whoMakes(p);
     $$('.mgr').forEach(function (row) { $$('.arole', row).forEach(function (b) { b.addEventListener('click', function () { $$('.arole', row).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); }); });
     $$('[data-rm]').forEach(function (b) { b.addEventListener('click', function () { p.briefings.splice(+b.dataset.rm, 1); b.closest('li').remove(); }); });
     $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; load(); });

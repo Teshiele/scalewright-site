@@ -202,6 +202,7 @@ export default {
         return fail('That did not work.', 500, origin);
       }
     }
+    if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
     if (request.method === 'GET' && path === '/auth/google/start') return ACC.googleStart(env, url);
@@ -255,7 +256,7 @@ export default {
         const u = await ACC.user(env, request);
         if (!u) return fail('Please sign in again.', 401, origin);
         const F = { '/makers/meta': () => MK.meta(env), '/makers/search': () => MK.search(env, body),
-          '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
+          '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/draft': () => MK.briefDraft(env, u, body), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
           '/brief/decide': () => MK.briefDecide(env, u, body, ctx), '/brief/widen': () => MK.briefWiden(env, u, body, ctx),
           '/brief/close': () => MK.briefClose(env, u, body), '/brief/follow': () => MK.briefFollow(env, u, body),
           '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),

@@ -21,7 +21,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '37'
+V = '39'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -230,7 +230,7 @@ body = f'''<section class="ask-top"><div class="wrap ask-w">
 </aside></div></section>
 <section class="tight" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>'''
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
-ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/me.js?v={V}" defer></script>'
+ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/briefmap.js?v={V}" defer></script><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
 gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
          f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source.',
@@ -316,6 +316,7 @@ if api and os.path.exists(OUT + '/sitemap.xml'):
 
 # ---------------- the /me/ page: project files (shown only once email sign-in is switched on) ----------------
 shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
+shutil.copy(os.path.join(HERE, 'briefmap.js'), OUT + '/assets/js/briefmap.js')
 shutil.copy(os.path.join(HERE, 'watch.js'), OUT + '/assets/js/watch.js')
 mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <p class="kick">Project file &middot; Free</p>
@@ -327,19 +328,27 @@ gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, 
          mbody, cur='/me/', head=HEAD, tail=ACC)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
-CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={V}">'
+MV = '44'  # cache version of makers.js and makers.css; bump on each change to them
+CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}">'
 # ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
 shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')
 shutil.copy(os.path.join(HERE, 'makers.css'), OUT + '/assets/css/makers.css')
-kbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+import capabilities_build
+kbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">{capabilities_build.subnav('/makers/')}
 <p class="kick">Contract manufacturers &middot; Beta &middot; Free</p>
 <h1 class="display" style="font-size:clamp(40px,6vw,76px)">Find who can <em>make</em> it</h1>
 <p class="lede w">Contract manufacturers, tollers and open pilot plants, worldwide. Describe what you need once; the firms that fit answer, and you meet the ones that say yes.</p>
 <div id="mk"><noscript><p>This page needs JavaScript.</p></noscript></div>
 </div></section>'''
 gen.page('/makers/', 'Contract manufacturers: find who can make it', 'Find contract manufacturers, tollers and open pilot plants by process step, scale and region, and send one brief to the firms that fit.',
-         kbody, cur='/makers/', head=CHEAD_K, tail=ACC + f'\n<script src="/assets/js/makers.js?v={V}" defer></script>')
+         kbody, cur='/makers/', head=CHEAD_K, tail=ACC + f'\n<script src="/assets/js/makers.js?v={MV}" defer></script>')
 _m = open(OUT + '/makers/index.html').read(); open(OUT + '/makers/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
+# The capability directory: public pages in the Manufacturers sub-menu, for people and AI search (counts filled in by the site worker).
+_cap_urls = capabilities_build.build(gen, V, CHEAD_K)
+if os.path.exists(OUT + '/sitemap.xml'):
+    _sm = open(OUT + '/sitemap.xml').read()
+    _add = ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in _cap_urls if f'<loc>{SITE}{u}</loc>' not in _sm)
+    if _add: open(OUT + '/sitemap.xml', 'w').write(_sm.replace('</urlset>', _add + '</urlset>'))
 
 # ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
 shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
@@ -515,3 +524,14 @@ if os.path.exists(ll_path):
     open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
 
 print(f'ask: {len(chunks)} chunks ({dict(kinds)}), {len(idx)} terms, kb {os.path.getsize(OUT + "/ask/kb.json") // 1024} KB')
+
+# llms.txt: the capability directory (append, idempotent), so AI assistants can point people to who makes what.
+if os.path.exists(OUT + '/llms.txt'):
+    _ll = re.sub(r'\n?<!-- caps:start -->.*?<!-- caps:end -->\n?', '\n', open(OUT + '/llms.txt', encoding='utf-8').read(), flags=re.S).rstrip('\n')
+    _C = json.load(open(os.path.join(HERE, 'capabilities.json'), encoding='utf-8'))
+    _L = ['', '<!-- caps:start -->', '## Contract manufacturers by process step', '',
+          'Who can make it: contract manufacturers, CDMOs, tollers and open pilot plants by process step, with live counts of anonymous capability profiles by scale and region, and what to put in a brief. A buyer sends one free brief; firms that fit answer; names are shared only when a firm says yes.', '',
+          f'- [Capability directory]({SITE}/makers/capabilities/)', f'- [For manufacturers]({SITE}/makers/for-manufacturers/): how contract manufacturers receive briefs, what buyers see and what it costs']
+    _L += [f'- [{it["name"]}]({SITE}/makers/capabilities/{k}/): {it["what"]}' for k, it in _C['items'].items()]
+    _L += ['<!-- caps:end -->', '']
+    open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_ll + '\n' + '\n'.join(_L))

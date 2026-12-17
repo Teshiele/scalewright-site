@@ -34,3 +34,20 @@
     cards.forEach(function (c) { io.observe(c); });
   }
 })();
+
+/* Each route card: how many contract manufacturer profiles list the steps this family needs, and a one-tap brief. */
+(function () {
+  var slots = [].slice.call(document.querySelectorAll('.mkwho[data-fam]')), B = window.FTBRIEF;
+  if (!slots.length || !B) return;
+  var fam = B.family[slots[0].dataset.fam]; if (!fam) return;
+  B.counts(function (v) {
+    if (!v) return;
+    var n = B.best(v, fam.caps), lab = fam.caps.map(function (c) { return String((v.labels.capabilities || {})[c] || c).split(' (')[0].split(':')[0].toLowerCase(); }).join(' or ');
+    var title = (document.querySelector('h1') || {}).textContent || '';
+    slots.forEach(function (el) {
+      el.innerHTML = '<span>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> list ' : 'Contract manufacturers for ') + lab + '.</span><button type="button" class="btn sm ghost">Find a manufacturer</button>';
+      el.hidden = false;
+      el.querySelector('button').addEventListener('click', function () { B.go({ product: el.dataset.name + ' (' + title.trim() + ')', steps: fam.caps, sector: fam.sector, title: el.dataset.name, from: 'route' }); });
+    });
+  });
+})();

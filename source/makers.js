@@ -74,12 +74,87 @@
       ((p.certifications || []).length ? '<p class="small mute mb0">' + p.certifications.map(esc).join(' &middot; ') + '</p>' : '') + '</div>';
   }
 
-  /* ---------- buyer: write a brief ---------- */
+  /* ---------- the brief document: one renderer for the buyer's preview, the tracker, the firm and the PDF ---------- */
+  var UNITS = ['t/yr', 'kg/yr', 'L/yr', 'm3/yr', 'units/yr', 'batches/yr', 'm2/yr', 'kg/batch', 'L/batch'];
+  var MAT = { lab: 'Proven in the lab', pilot: 'Proven at pilot scale', 'running-elsewhere': 'Running elsewhere today', 'development-needed': 'Needs development' };
+  var SCOPE = { 'process-development': 'Process development', 'tech-transfer': 'Tech transfer', production: 'Production runs', 'analytical-testing': 'Analytical testing', packaging: 'Packaging', 'regulatory-support': 'Regulatory support', samples: 'Samples for customers' };
+  var MATS = { 'buyer-supplies': 'The buyer supplies them', 'firm-sources': 'The manufacturer sources them', either: 'Either way, to agree' };
+  var HAZ = { 'flammable-solvents': 'Flammable solvents', 'high-potency': 'High potency', 'combustible-dust': 'Combustible dust', 'pressure-or-hydrogen': 'Pressure or hydrogen', biohazard: 'Biohazard', 'corrosive-or-toxic': 'Corrosive or toxic', 'none-known': 'None known' };
+  var FUND = { 'self-funded': 'Self-funded', 'grant-funded': 'Grant-funded', 'pre-seed-or-seed': 'Pre-seed or seed', 'series-a': 'Series A', 'series-b-plus': 'Series B or later', corporate: 'Corporate project', other: 'Other' };
+  var chipset = function (cls, map, one) { return '<div class="aroles ' + cls + '"' + (one ? ' data-one="1"' : '') + '>' + Object.keys(map).map(function (k) { return '<button type="button" class="arole" data-k="' + k + '" aria-pressed="false">' + map[k] + '</button>'; }).join('') + '</div>'; };
+  var RSTAGE = { today: 'Today', 'this-brief': 'This brief', next: 'Next step', full: 'Full scale' };
+  var fmt = function (n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : String(Math.round(n * 100) / 100); };
+  function rampSvg(r) {
+    if (!r || !r.length) return '';
+    var max = Math.max.apply(null, r.map(function (p) { return p.qty; })), min = Math.min.apply(null, r.map(function (p) { return p.qty; }));
+    var lo = Math.log10(min) - 0.5, hi = Math.log10(max), W = 640, H = 230, n = r.length, col = (W - 20) / n, bw = Math.min(56, col * 0.42);
+    var y = function (q) { return hi === lo ? 60 : 168 - 120 * (Math.log10(q) - lo) / (hi - lo); };
+    var g = '<line x1="10" y1="168.5" x2="' + (W - 10) + '" y2="168.5" class="fr-ax"/>';
+    r.forEach(function (p, i) {
+      var cx = 10 + col * i + col / 2, top = y(p.qty), cur = p.stage === 'this-brief';
+      g += '<rect x="' + (cx - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + (168 - top) + '" rx="3" class="' + (cur ? 'fr-cur' : 'fr-bar') + '"/>' +
+        '<text x="' + cx + '" y="' + (top - 12) + '" text-anchor="middle" class="fr-v">' + esc(fmt(p.qty)) + '</text>' +
+        '<text x="' + cx + '" y="196" text-anchor="middle" class="fr-l' + (cur ? ' fr-lc' : '') + '">' + esc(RSTAGE[p.stage] || '') + '</text>' +
+        '<text x="' + cx + '" y="218" text-anchor="middle" class="fr-w">' + esc(p.when || '') + '</text>';
+    });
+    var unit = r[0].unit, a = r.filter(function (p) { return p.stage === 'this-brief'; })[0] || r[0], z = r[r.length - 1];
+    var mult = z.qty / a.qty >= 2 && z !== a ? Math.round(z.qty / a.qty) : 0;
+    return '<div class="fr-head"><span class="fr-unit">' + esc(unit) + '</span>' + (mult ? '<span class="fr-mult"><b>' + mult.toLocaleString() + '&times;</b> from this brief to ' + esc((RSTAGE[z.stage] || '').toLowerCase()) + '</span>' : '') + '</div>' +
+      '<svg class="fr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Planned volumes in ' + esc(unit) + ', log scale">' + g + '</svg><p class="fbd-note">Log scale. The buyer&rsquo;s own estimates.</p>';
+  }
+  var TRIAL = 'The buyer is open to starting with one or two small trial runs, at whatever scale suits the manufacturer\u2019s equipment, before committing to larger batches. It is a low-risk way for both sides to confirm the fit.';
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function month(v) { var m = /^(\d{4})-(\d{2})/.exec(v || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : v; }
+  function docHtml(b, meta) {
+    var d = b.doc || {}, m = meta || {}, notes = d.notes || {}, N = 0;
+    var E = function (f) { return m.edit ? ' data-f="' + f + '"' : ''; };
+    var sec = function (t, body) { if (!body) return ''; N++; return '<section class="fbd-s"><h3><span>' + (N < 10 ? '0' : '') + N + '</span>' + t + '</h3>' + body + '</section>'; };
+    var p = function (t, f) { return t ? '<p' + (f ? E(f) : '') + '>' + esc(t) + '</p>' : ''; };
+    var rows = [['Sector', lab('sectors', b.sector)], ['Where', ((b.regions || []).join(', ') || 'Anywhere') + (b.region_must ? ' only' : '')], ['Quality', b.quality || 'To agree'],
+      b.maturity ? ['Process', MAT[b.maturity]] : null, b.materials ? ['Raw materials', MATS[b.materials]] : null, b.funding ? ['Funding', FUND[b.funding]] : null, b.decide_by ? ['Choosing a partner by', month(b.decide_by)] : null].filter(Boolean);
+    var r = b.ramp || [], ra = r.filter(function (x) { return x.stage === 'this-brief'; })[0] || r[0], rz = r[r.length - 1];
+    var mult = ra && rz && rz !== ra && rz.qty / ra.qty >= 2 ? Math.round(rz.qty / ra.qty) : 0;
+    var hl = [mult ? 'Grows ' + mult.toLocaleString() + '&times; to ' + esc((RSTAGE[rz.stage] || '').toLowerCase()) : '', b.funding && b.funding !== 'other' && FUND[b.funding] ? 'Funding: ' + esc(FUND[b.funding]) : '',
+      b.trial ? 'Open to a trial run first' : '', b.decide_by ? 'Choosing a partner by ' + esc(month(b.decide_by)) : ''].filter(Boolean);
+    var big = [['This job', b.volume], ['Scale', b.scale ? b.scale.charAt(0).toUpperCase() + b.scale.slice(1) : 'Any'], ['Start', TIMING[b.timing] || '']];
+    return '<article class="fbd' + (m.edit ? ' fbd-ed' : '') + '" id="fbd">' +
+      '<header class="fbd-top"><div class="fbd-mast"><span class="fbd-brand">first tonne<i></i></span><span class="fbd-kind">Manufacturing brief</span><span class="fbd-id">' + esc(m.id || 'Draft') + (m.date ? ' &middot; ' + esc(m.date) : '') + '</span></div>' +
+      '<h1 class="fbd-h"' + E('headline') + '>' + esc(d.headline || b.title || b.product) + '</h1>' +
+      '<p class="fbd-sum"' + E('summary') + '>' + esc(d.summary || b.product) + '</p>' +
+      (hl.length ? '<ul class="fbd-hl">' + hl.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="fbd-big">' + big.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div></header>' +
+      '<div class="fbd-body">' +
+      '<dl class="fbd-at">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      sec('Growth path', rampSvg(b.ramp) + (d.growth ? p(d.growth, 'growth') : p(b.market))) +
+      sec('Process', '<ol class="fbd-flow">' + (b.steps || []).map(function (k, i) {
+        return '<li><span class="fbd-n">' + (i + 1) + '</span><div><b>' + esc(lab('capabilities', k)) + '</b>' + (notes[k] || m.edit ? '<p' + (m.edit ? ' data-k="' + k + '"' : '') + '>' + esc(notes[k] || '') + '</p>' : '') + '</div></li>';
+      }).join('') + '</ol>') +
+      sec('Asked of the manufacturer', (b.scope || []).length ? '<ul class="fbd-ticks">' + b.scope.map(function (k) { return '<li>' + esc(SCOPE[k]) + '</li>'; }).join('') + '</ul>' : '') +
+      sec('Where it stands', d.context ? p(d.context, 'context') : p(b.proven)) +
+      sec('Requirements', ((d.requirements || []).length ? '<ul class="fbd-ticks"' + E('requirements') + '>' + d.requirements.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + (b.specs ? p(b.specs) : '') +
+        ((b.hazards || []).length ? '<p class="fbd-haz"><span>Hazards</span>' + b.hazards.map(function (k) { return esc(HAZ[k]); }).join(' &middot; ') + '</p>' : '')) +
+      (d.trial || b.trial ? '<aside class="fbd-trial"><h4>Open to starting small</h4><p' + E('trial') + '>' + esc(d.trial || TRIAL) + '</p></aside>' : '') +
+      sec('A good first job', d.success ? p(d.success, 'success') : '') +
+      (b.notes && !m.hideNotes ? sec('From the buyer', '<blockquote>' + esc(b.notes) + '</blockquote>') : b.confidential ? sec('From the buyer', '<p class="fbd-note">More detail is shared once the buyer accepts an introduction.</p>') : '') +
+      '<aside class="fbd-next"><h4>Interested?</h4><p>If this fits your capabilities, say so in your First Tonne inbox. The buyer sees your capability profile and chooses whom to meet, and both sides are introduced by email. Saying you are interested costs nothing and commits you to nothing.</p></aside>' +
+      '</div><footer class="fbd-foot"><p><b>How this works.</b> Manufacturers whose capabilities fit receive this brief. A manufacturer that is interested says so; the buyer then chooses whom to meet, and both are introduced by email.</p>' +
+      '<p class="fbd-fine">This brief is a high-level, non-binding description based on the best information available when it was written, and may change. It is not an offer, order or contract, and neither party is committed to anything until they agree terms directly. Figures are the buyer&rsquo;s own estimates. Prepared on First Tonne, firsttonne.com.</p></footer></article>';
+  }
+  function pdfBtn(name) { return '<button type="button" class="btn sm ghost fbd-pdf">Download PDF</button>'; }
+  function wirePdf(name) { $$('.fbd-pdf').forEach(function (x) { x.addEventListener('click', function () { var t = document.title; document.title = name; document.body.classList.add('fbd-print'); window.print(); setTimeout(function () { document.title = t; document.body.classList.remove('fbd-print'); }, 500); }); }); }
+
+  /* ---------- buyer: write a brief (1: the facts, 2: the editor's draft to approve) ---------- */
+  var draftKey = 'ft-brief';
   function form() {
     wait();
     meta().then(function () {
-      var draft = {}; try { draft = JSON.parse(sessionStorage.getItem('ft-brief') || '{}'); } catch (e) {}
+      var draft = {}; try { draft = JSON.parse(sessionStorage.getItem(draftKey) || localStorage.getItem('ft-brief-next') || '{}'); localStorage.removeItem('ft-brief-next'); } catch (e) {}
+      // From a capability page: /makers/?cap=<step>#new starts the brief with that step picked.
+      var qcap = (location.search.match(/[?&]cap=([a-z0-9-]+)/) || [])[1];
+      if (qcap && !(draft.steps || []).length) { draft.steps = [qcap]; draft.from = 'capability'; }
+      var rrow = function (st, ph) { return '<div class="mkramp-r" data-st="' + st + '"><span class="small">' + RSTAGE[st] + '</span><input class="mkr-q" type="number" min="0" step="any" inputmode="decimal" placeholder="' + ph + '" aria-label="' + RSTAGE[st] + ' quantity"><input class="mkr-w" maxlength="12" placeholder="When" aria-label="' + RSTAGE[st] + ' when"></div>'; };
       M.innerHTML = back('#', 'Your briefs') + '<form class="aform mkform" id="mkb">' +
+        '<p class="small mute mkstep">Step 1 of 2 &middot; The facts. Next, our editor turns them into a brief you approve.</p>' +
         '<label class="ail" for="b-title">A short title</label><input id="b-title" maxlength="100" placeholder="e.g. First 500 L pilot batch">' +
         '<label class="ail" for="b-prod">What needs making or processing? *</label><textarea id="b-prod" rows="2" maxlength="300" placeholder="The product or step, in a line or two. Leave out anything confidential."></textarea>' +
         '<div class="mfacts"><label class="aig"><span class="ail">Sector *</span><select id="b-sec">' + opts('sectors', '', 'Choose') + '</select></label>' +
@@ -89,39 +164,108 @@
         '<p class="ail">Process steps you need *</p><div class="aroles mksteps">' + Object.keys(T.taxonomy.capabilities).map(function (k) { return '<button type="button" class="arole" data-k="' + k + '" aria-pressed="false">' + esc(lab('capabilities', k)) + '</button>'; }).join('') + '</div>' +
         '<p class="ail">Where it can be made *</p><div class="aroles mkreg">' + REGIONS.map(function (r) { return '<button type="button" class="arole" data-k="' + r + '" aria-pressed="false">' + r + '</button>'; }).join('') + '</div>' +
         '<label class="small mcheck"><input type="checkbox" id="b-must"> Only in these regions</label>' +
+        '<p class="ail">Volumes, with a unit *<span class="mute"> This brief is required; the rest show the growth, and manufacturers answer faster when they see it.</span></p><div class="mkramp"><select id="b-unit" aria-label="Unit"><option value="">Choose a unit</option>' + UNITS.map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select>' +
+        rrow('today', 'e.g. 0.2') + rrow('this-brief', 'Required, e.g. 1.5') + rrow('next', 'e.g. 50') + rrow('full', 'e.g. 5000') + '</div>' +
+        '<label class="ail" for="b-proven">What is already proven</label><textarea id="b-proven" rows="2" maxlength="600" placeholder="e.g. Process run at 10 L, 30 batches, yield 85%"></textarea>' +
+        '<p class="ail">Where the process stands</p>' + chipset('mkmat', MAT, true) +
+        '<label class="small mcheck mktrial"><input type="checkbox" id="b-trial"> <span><b>Open to starting with a trial run</b><br><span class="mute">Manufacturers say yes more often to a small first step. Your brief offers one or two small trial runs on whatever equipment suits them, before larger batches.</span></span></label>' +
+        '<details class="mkmore"><summary>Help manufacturers say yes <span class="mute">(optional, about a minute)</span></summary>' +
+        '<p class="ail">What you need from the firm</p>' + chipset('mkscope', SCOPE) +
+        '<p class="ail">Raw materials</p>' + chipset('mkmats', MATS, true) +
+        '<p class="ail">Hazards to flag</p>' + chipset('mkhaz', HAZ) +
         '<label class="ail" for="b-q">Quality standard</label><input id="b-q" maxlength="120" placeholder="e.g. GMP (EU), ISO 9001, food grade">' +
-        '<label class="ail" for="b-notes">Anything else a firm needs to judge fit</label><textarea id="b-notes" rows="4" maxlength="1500" placeholder="Materials, hazards, equipment, what you have already proven. Firms reply faster when they can judge fit from the brief."></textarea>' +
-        '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a firm</label>' +
+        '<label class="ail" for="b-specs">Key specifications</label><textarea id="b-specs" rows="2" maxlength="600" placeholder="Purity, particle size, form, packaging"></textarea>' +
+        '<p class="ail">How the project is funded</p>' + chipset('mkfund', FUND, true) +
+        '<label class="ail" for="b-dec">You plan to choose a firm by</label><input id="b-dec" type="month">' +
+        '<p class="small mute">Shown to firms as a range, never your name. Funding and a decision date are the two things firms say tell them a brief is real.</p></details>' +
+        '<label class="ail" for="b-notes">Anything else a manufacturer needs to judge fit</label><textarea id="b-notes" rows="3" maxlength="1500" placeholder="Materials, equipment, tech transfer, what you need from the manufacturer."></textarea>' +
+        '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a manufacturer</label>' +
         '<div class="mkmeter"><span id="b-bar"></span></div><p class="small mute" id="b-pct"></p>' +
-        '<button class="btn" type="submit">Send to matching firms</button><p class="small mute">Your name and email stay hidden. Firms see the brief, and you see who they are only once they say yes.</p>' +
+        '<button class="btn" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
         '<p class="small" id="b-out" aria-live="polite"></p></form>';
-      $$('.mksteps .arole, .mkreg .arole').forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); meter(); }); });
+      $$('#mkb .aroles .arole').forEach(function (b) { b.addEventListener('click', function () {
+        var on = b.getAttribute('aria-pressed') !== 'true';
+        if (on && b.parentNode.dataset.one) $$('.arole', b.parentNode).forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', on ? 'true' : 'false'); meter(); }); });
       var picked = function (s) { return $$(s + ' .arole[aria-pressed="true"]').map(function (b) { return b.dataset.k; }); };
       var read = function () {
+        var unit = $('#b-unit').value;
         return { title: $('#b-title').value, product: $('#b-prod').value, sector: $('#b-sec').value, scale: $('#b-scale').value, volume: $('#b-vol').value, timing: $('#b-time').value,
-          steps: picked('.mksteps'), regions: picked('.mkreg'), region_must: $('#b-must').checked, quality: $('#b-q').value, notes: $('#b-notes').value, confidential: $('#b-conf').checked };
+          steps: picked('.mksteps'), regions: picked('.mkreg'), region_must: $('#b-must').checked, quality: $('#b-q').value, notes: $('#b-notes').value, confidential: $('#b-conf').checked,
+          proven: $('#b-proven').value, specs: $('#b-specs').value, maturity: picked('.mkmat')[0] || '', scope: picked('.mkscope'), materials: picked('.mkmats')[0] || '',
+          hazards: picked('.mkhaz'), funding: picked('.mkfund')[0] || '', decide_by: $('#b-dec').value, trial: $('#b-trial').checked, trial_note: '',
+          ramp: $$('.mkramp-r').map(function (r) { return { stage: r.dataset.st, qty: parseFloat($('.mkr-q', r).value), when: $('.mkr-w', r).value, unit: unit }; }).filter(function (x) { return x.qty > 0; }) };
       };
       var fill = function (d) {
-        ['title', 'prod:product', 'sec:sector', 'scale', 'vol:volume', 'time:timing', 'q:quality', 'notes'].forEach(function (x) { var a = x.split(':'), el = $('#b-' + a[0]); if (el && d[a[1] || a[0]]) el.value = d[a[1] || a[0]]; });
+        ['title', 'prod:product', 'sec:sector', 'scale', 'vol:volume', 'time:timing', 'q:quality', 'notes', 'proven', 'specs'].forEach(function (x) { var a = x.split(':'), el = $('#b-' + a[0]); if (el && d[a[1] || a[0]]) el.value = d[a[1] || a[0]]; });
         $$('.mksteps .arole').forEach(function (b) { if ((d.steps || []).indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); });
         $$('.mkreg .arole').forEach(function (b) { if ((d.regions || []).indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); });
+        [['.mkmat', 'maturity'], ['.mkscope', 'scope'], ['.mkmats', 'materials'], ['.mkhaz', 'hazards'], ['.mkfund', 'funding']].forEach(function (g) { var v = [].concat(d[g[1]] || []); $$(g[0] + ' .arole').forEach(function (b) { if (v.indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); }); });
+        if (d.decide_by) $('#b-dec').value = d.decide_by;
+        $('#b-trial').checked = !!d.trial;
+        (d.ramp || []).forEach(function (p) { var r = $('.mkramp-r[data-st="' + p.stage + '"]'); if (r) { $('.mkr-q', r).value = p.qty; $('.mkr-w', r).value = p.when || ''; } if (p.unit) $('#b-unit').value = p.unit; });
         $('#b-must').checked = !!d.region_must; $('#b-conf').checked = !!d.confidential;
       };
       var meter = function () {
-        var d = read(), need = [d.product.length >= 3, !!d.sector, d.steps.length > 0, !!d.scale, d.volume.length >= 2, !!d.timing, d.regions.length > 0], extra = (d.quality ? 1 : 0) + (d.notes.length >= 40 ? 1 : 0);
-        var pct = Math.round(100 * (need.filter(Boolean).length + extra) / 9);
-        $('#b-bar').style.width = pct + '%'; $('#b-pct').textContent = pct + '% complete' + (pct < 100 ? (need.every(Boolean) ? '. Notes and a quality standard help firms say yes.' : '. Fill the starred fields to send.') : '. Good to go.');
-        try { sessionStorage.setItem('ft-brief', JSON.stringify(d)); } catch (e) {}
+        var d = read(), need = [d.product.length >= 3, !!d.sector, d.steps.length > 0, !!d.scale, d.volume.length >= 2, !!d.timing, d.regions.length > 0,
+          !!$('#b-unit').value && d.ramp.some(function (p) { return p.stage === 'this-brief'; })];
+        var extra = (d.ramp.length >= 2 ? 1 : 0) + (d.proven.length >= 10 || d.maturity ? 1 : 0) + (d.scope.length ? 1 : 0) + (d.funding ? 1 : 0) + (d.decide_by ? 1 : 0);
+        var pct = Math.round(100 * (need.filter(Boolean).length + extra) / 13);
+        $('#b-bar').style.width = pct + '%'; $('#b-pct').textContent = pct + '% complete' + (pct < 100 ? (need.every(Boolean) ? '. Growth numbers, funding and a decision date make firms want the work.' : '. Fill the starred fields to continue.') : '. A strong brief.');
+        try { sessionStorage.setItem(draftKey, JSON.stringify(d)); } catch (e) {}
       };
       fill(draft); $('#mkb').addEventListener('input', meter); meter();
+      var FROM = { briefing: 'your briefing', review: 'your red-team review', project: 'your project file', route: 'the route library', capability: 'the capability directory' };
+      if (FROM[draft.from]) { var nb = document.createElement('p'); nb.className = 'small mkfrom'; nb.innerHTML = 'Started from ' + FROM[draft.from] + '. We filled in what we could; check each fact and add the rest.'; $('.mkstep').after(nb); }
       $('#mkb').addEventListener('submit', function (e) {
-        e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'); btn.disabled = true; out.textContent = 'Sending…';
-        call('/brief/save', read()).then(function (r) {
-          try { sessionStorage.removeItem('ft-brief'); } catch (e2) {}
-          location.hash = 'b=' + r.id + (r.held ? '&held=1' : '');
-        }).catch(function (err) { out.textContent = err.message; btn.disabled = false; });
+        e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'), d = read();
+        var miss = [[d.product.length >= 3, 'what needs making'], [!!d.sector, 'sector'], [!!d.scale, 'scale'], [d.volume.length >= 2, 'how much, how often'], [!!d.timing, 'when'], [d.steps.length > 0, 'process steps'], [d.regions.length > 0, 'where it can be made'],
+          [!!$('#b-unit').value, 'a unit for the volumes'], [d.ramp.some(function (p) { return p.stage === 'this-brief'; }), 'the quantity for this brief']].filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; });
+        if (miss.length) { out.textContent = 'Please add ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.'; return; }
+        btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';
+        call('/brief/draft', d).then(function (r) { review(d, r.doc, r.questions || []); }).catch(function (err) { out.textContent = err.message; btn.disabled = false; });
       });
     }).catch(oops);
+  }
+  function review(d, doc, qs) {
+    window.scrollTo(0, 0);
+    var b = Object.assign({}, d, { doc: doc });
+    M.innerHTML = '<p class="small mkback"><a href="#" id="mkre">&larr; Change the facts</a></p>' +
+      '<div class="mkbar"><p class="small mute mkstep">Step 2 of 2 &middot; ' + (doc ? 'Drafted only from what you gave. Check every word.' : 'Your brief as firms will see it.') + '</p>' +
+      (doc ? '<button type="button" class="btn sm ghost" id="mked" aria-pressed="false">Edit wording</button>' : '') + '</div>' +
+      docHtml(b, { edit: !!doc }) +
+      (qs.length ? '<form class="aform mkq" id="mkq"><h2 class="side-h">Make it stronger</h2><p class="small mute">Answer any you can, then redraft. Skip them if you like.</p>' +
+        qs.map(function (q, i) { return '<label class="ail" for="mkq' + i + '">' + esc(q.q) + '</label><p class="small mute mb0">' + esc(q.why) + '</p><textarea id="mkq' + i + '" rows="2" maxlength="400" data-q="' + esc(q.q) + '"></textarea>'; }).join('') +
+        '<button class="btn sm ghost" type="submit">Redraft with my answers</button></form>' : '') +
+      '<div class="mkgo"><button class="btn" type="button" id="mksend">Approve and send</button><p class="small mute">It goes to the firms whose profile fits. Your name stays hidden until you accept one.</p><p class="small" id="mkso" aria-live="polite"></p></div>';
+    $('#mkre').addEventListener('click', function (e) { e.preventDefault(); form(); });
+    var ed = $('#mked'); if (ed) ed.addEventListener('click', function () {
+      var on = ed.getAttribute('aria-pressed') !== 'true'; ed.setAttribute('aria-pressed', on); ed.textContent = on ? 'Done editing' : 'Edit wording';
+      $('#fbd').classList.toggle('fbd-editing', on);
+      $$('#fbd [data-f], #fbd [data-k]').forEach(function (el) { (el.tagName === 'UL' ? $$('li', el) : [el]).forEach(function (x) { if (on) x.setAttribute('contenteditable', 'true'); else x.removeAttribute('contenteditable'); }); });
+      if (on) { var f = $('#fbd [data-f]'); if (f) f.focus(); }
+    });
+    var grab = function () {
+      if (!doc) return null;
+      var o = { notes: {} };
+      $$('#fbd [data-f]').forEach(function (el) { if (el.tagName === 'UL') o.requirements = $$('li', el).map(function (li) { return li.textContent.trim(); }).filter(Boolean); else o[el.dataset.f] = el.textContent.trim(); });
+      $$('#fbd [data-k]').forEach(function (el) { o.notes[el.dataset.k] = el.textContent.trim(); });
+      return Object.assign({}, doc, o);
+    };
+    var q = $('#mkq'); if (q) q.addEventListener('submit', function (e) {
+      e.preventDefault(); var bt = $('button', q); bt.disabled = true; bt.textContent = 'Redrafting…';
+      var ans = $$('textarea', q).map(function (t) { return { q: t.dataset.q, a: t.value }; }).filter(function (a) { return a.a.trim(); });
+      call('/brief/draft', Object.assign({}, d, { answers: ans, notes: d.notes + (ans.length ? '\n' + ans.map(function (a) { return a.q + ' ' + a.a; }).join('\n') : '') })).then(function (r) {
+        d.notes = (d.notes + (ans.length ? '\n' + ans.map(function (a) { return a.a; }).join('\n') : '')).slice(0, 1500); review(d, r.doc, r.questions || []);
+      }).catch(function (err) { bt.textContent = err.message; });
+    });
+    $('#mksend').addEventListener('click', function () {
+      var bt = $('#mksend'); bt.disabled = true; $('#mkso').textContent = 'Sending…';
+      call('/brief/save', Object.assign({}, d, { doc: grab() })).then(function (r) {
+        try { sessionStorage.removeItem(draftKey); } catch (e2) {}
+        location.hash = 'b=' + r.id + (r.held ? '&held=1' : '');
+      }).catch(function (err) { $('#mkso').textContent = err.message; bt.disabled = false; });
+    });
   }
 
   /* ---------- buyer: track a brief ---------- */
@@ -148,12 +292,12 @@
           (b.scale ? '<button type="button" class="arole" data-w="scale">Any scale</button>' : '') + ((b.regions || []).length ? '<button type="button" class="arole" data-w="region">Anywhere</button>' : '') +
           (b.timing !== 'later' ? '<button type="button" class="arole" data-w="timing">Later start</button>' : '') + '</div></div>' : '') +
         '<h2 class="side-h">Matching profiles</h2>' + (live.length ? live.map(tcard).join('') : '') + (wait.length ? '<p class="small mute">' + (live.length ? wait.length + ' more profile' + (wait.length === 1 ? ' fits' : 's fit') : wait.length + ' profile' + (wait.length === 1 ? ' fits' : 's fit')) + ' but ' + (wait.length === 1 ? 'is' : 'are') + ' not on First Tonne yet. We invite them, and the brief goes out as they join.</p><div class="mkcs">' + wait.map(function (c) { return '<span class="mkc">' + esc(c.ref) + ' &middot; ' + esc(c.fit) + '</span>'; }).join('') + '</div>' : '') + (!cards.length ? '<p class="small mute">None yet.</p>' : '') +
-        '<details class="mkbody"><summary class="small">Your brief</summary><p class="small">' + esc(b.product) + '</p><p class="small mute">' + esc(lab('sectors', b.sector)) + ' &middot; ' + esc(b.scale || 'any') + ' scale &middot; ' + esc(b.volume) + ' &middot; ' + esc(TIMING[b.timing] || '') + ' &middot; ' + esc((b.regions || []).join(', ') || 'anywhere') + '</p>' +
-          '<div class="mkcs">' + chips(b.steps, 'capabilities') + '</div>' + (b.notes ? '<p class="small">' + esc(b.notes) + '</p>' : '') + '</details>' +
+        '<h2 class="side-h">Your brief</h2>' + docHtml(b, { id: g.id, date: g.created.slice(0, 10) }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
         (g.status === 'open' || g.status === 'held' ? '<p class="small mute"><button type="button" class="linkbtn small" id="mkclose">Close this brief</button> when you have what you need.</p>' : '');
       $$('[data-w]').forEach(function (x) { x.addEventListener('click', function () { var o = {}; o[x.dataset.w] = x.dataset.w === 'timing' ? 'later' : 'any'; x.disabled = true; call('/brief/widen', Object.assign({ id: id }, o)).then(function () { track(id); }).catch(oops); }); });
       $$('[data-acc]').forEach(function (x) { x.addEventListener('click', function () { x.disabled = true; call('/brief/decide', { id: id, ref: x.dataset.ref, accept: x.dataset.acc === '1' }).then(function () { track(id); }).catch(oops); }); });
       $$('[data-fq]').forEach(function (x) { x.addEventListener('click', function () { call('/brief/follow', { id: id, ref: x.dataset.ref, q: x.dataset.fq, answer: x.dataset.a }).then(function () { track(id); }).catch(oops); }); });
+      wirePdf('First Tonne brief ' + id);
       var c = $('#mkclose'); if (c) c.addEventListener('click', function () { if (c.dataset.sure !== '1') { c.dataset.sure = '1'; c.textContent = 'Tap again to close it'; return; } call('/brief/close', { id: id }).then(function () { location.hash = ''; }); });
     }).catch(oops);
   }
@@ -222,16 +366,15 @@
       if (!x) { M.innerHTML = back('#firm', 'Your briefs') + '<p>That brief was not found.</p>'; return; }
       if (x.status === 'sent') call('/firm/open', { id: id, ref: ref }).catch(function () {});
       var b = x.brief, can = x.open && (x.status === 'sent' || x.status === 'opened');
-      M.innerHTML = back('#firm', 'Your briefs') + '<p class="kick mb0">' + esc(id) + ' &middot; for ' + esc(ref) + '</p><h2 class="mkt">' + esc(b.title || b.product) + '</h2>' +
-        '<p>' + esc(b.product) + '</p><p class="small mute">' + esc(lab('sectors', b.sector)) + ' &middot; ' + esc(b.scale || 'any') + ' scale &middot; ' + esc(b.volume) + ' &middot; ' + esc(TIMING[b.timing] || '') + ' &middot; ' + esc((b.regions || []).join(', ') || 'anywhere') + (b.quality ? ' &middot; ' + esc(b.quality) : '') + '</p>' +
-        '<div class="mkcs">' + chips(b.steps, 'capabilities') + '</div>' + (b.notes ? '<p class="small">' + esc(b.notes) + '</p>' : b.confidential ? '<p class="small mute">The buyer shares more detail once introduced.</p>' : '') +
-        '<p class="small mute">Matched on your ' + (x.caps || []).map(function (c) { return esc(lab('capabilities', c)); }).join(', ') + '.</p>' +
+      M.innerHTML = back('#firm', 'Your briefs') + '<p class="kick mb0">For ' + esc(ref) + ' &middot; matched on your ' + (x.caps || []).map(function (c) { return esc(lab('capabilities', c)); }).join(', ') + '</p>' +
+        docHtml(b, { id: id, date: (b.created || x.sent || '').slice(0, 10), hideNotes: b.confidential }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
         (can ? '<form class="aform" id="mkyes"><h2 class="side-h">Can you take it on?</h2><label class="ail" for="mkn">A note for the buyer</label><textarea id="mkn" rows="3" maxlength="600" placeholder="Your fit, a free slot, what you would need from them"></textarea>' +
           '<label class="ail" for="mkd">Capacity from</label><input id="mkd" type="date"><div class="mrow"><button class="btn sm" type="submit">Yes, we are interested</button></div>' +
           '<p class="small mute">The buyer then sees your name, website and note, and chooses whether to be introduced.</p></form>' +
           '<p class="small"><b>Or decline</b> (the buyer only sees a count):</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div>'
           : '<p class="mknext">' + ({ interested: 'You said yes. The buyer is deciding.', accepted: 'You have been introduced by email.', declined: 'You declined this brief.', lapsed: 'This brief expired.', rejected: 'The buyer went another way.' }[x.status] || 'This brief is closed.') + '</p>');
       var y = $('#mkyes'); if (y) y.addEventListener('submit', function (e) { e.preventDefault(); call('/firm/respond', { id: id, ref: ref, action: 'interest', note: $('#mkn').value, capacity_date: $('#mkd').value }).then(function () { fbrief(id, ref); }).catch(oops); });
+      wirePdf('First Tonne brief ' + id);
       $$('[data-d]').forEach(function (d) { d.addEventListener('click', function () { call('/firm/respond', { id: id, ref: ref, action: 'decline', reason: d.dataset.d }).then(function () { fbrief(id, ref); }).catch(oops); }); });
     }).catch(oops);
   }
