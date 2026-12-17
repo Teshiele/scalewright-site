@@ -39,31 +39,49 @@
   paintFollow();
 
   /* ---- filters (plants and calls) ---- */
-  var filt = { f: 'all', v: '' };
+  /* Each group (status, industry, region, call stage, following) filters on its own;
+     the groups combine. A chip in a group already chosen replaces it; tap it again to clear. */
+  var filt = {};
+  function match(el) {
+    for (var k in filt) {
+      var v = filt[k];
+      if (k === 'mine') { if (follow.plants.indexOf(el.dataset.s) < 0) return false; }
+      else if (k === 'stg') { if ((' ' + (el.dataset.stg || '') + ' ').indexOf(' ' + v + ' ') < 0) return false; }
+      else if (el.dataset[k] !== v) return false;
+    }
+    return true;
+  }
   function applyFilter() {
     var items = $$('.pw-card, .fc'); if (!items.length) return;
     var shown = 0;
-    items.forEach(function (el) {
-      var ok = true;
-      if (filt.f === 'mine') ok = follow.plants.indexOf(el.dataset.s) > -1;
-      else if (filt.f === 'st') ok = el.dataset.st === filt.v;
-      else if (filt.f === 'sec') ok = el.dataset.sec === filt.v;
-      else if (filt.f === 'reg') ok = el.dataset.reg === filt.v;
-      else if (filt.f === 'stg') ok = (' ' + el.dataset.stg + ' ').indexOf(' ' + filt.v + ' ') > -1;
-      el.hidden = !ok; if (ok) shown++;
+    items.forEach(function (el) { var ok = match(el); el.hidden = !ok; if (ok) shown++; });
+    var dots = $$('.pw-dot');
+    dots.forEach(function (d) {
+      var ok = match(d); d.classList.toggle('off', !ok);
+      if (ok) d.removeAttribute('tabindex'); else d.setAttribute('tabindex', '-1');
+      d.setAttribute('aria-hidden', ok ? 'false' : 'true');
     });
-    $$('.pw-dot').forEach(function (d) {
-      var dim = (filt.f === 'st' && d.dataset.st !== filt.v) || (filt.f === 'sec' && d.dataset.sec !== filt.v) ||
-                (filt.f === 'mine' && follow.plants.indexOf(d.dataset.s) < 0);
-      d.classList.toggle('dim', !!dim);
+    var keys = Object.keys(filt), any = keys.length > 0;
+    var em = $('.pw-empty');
+    if (em) {
+      em.hidden = shown > 0;
+      var e1 = $('.pw-e1'), e2 = $('.pw-e2'), onlyMine = keys.length === 1 && !!filt.mine;
+      if (e1) e1.hidden = onlyMine; if (e2) e2.hidden = !onlyMine;
+    }
+    var ct = $('.pw-count'); if (ct) ct.textContent = any && dots.length ? 'Showing ' + shown + ' of ' + items.length + ' plants.' : '';
+    $$('.pw-chip').forEach(function (x) {
+      var f = x.dataset.f;
+      var on = f === 'all' ? !any : f === 'mine' ? !!filt.mine : filt[f] === x.dataset.v;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    var em = $('.pw-empty'); if (em) em.hidden = shown > 0;
   }
   $$('.pw-chip').forEach(function (c) {
     c.addEventListener('click', function () {
-      var same = filt.f === c.dataset.f && filt.v === (c.dataset.v || '');
-      filt = same || c.dataset.f === 'all' ? { f: 'all', v: '' } : { f: c.dataset.f, v: c.dataset.v || '' };
-      $$('.pw-chip').forEach(function (x) { x.classList.toggle('on', x.dataset.f === filt.f && (x.dataset.v || '') === filt.v); });
+      var f = c.dataset.f, v = c.dataset.v || '';
+      if (f === 'all') filt = {};
+      else if (f === 'mine') { if (filt.mine) delete filt.mine; else filt.mine = 1; }
+      else if (filt[f] === v) delete filt[f];
+      else filt[f] = v;
       applyFilter();
     });
   });

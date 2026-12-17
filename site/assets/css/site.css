@@ -1509,6 +1509,9 @@ body.ftp-dock .cgrid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))!i
 .pw-dot .c{fill:var(--pc);stroke:#05070A;stroke-width:1}
 .pw-dot:hover .h,.pw-dot:focus .h{opacity:.35}
 .pw-dot.dim{opacity:.12}
+.pw-dot.off{display:none}
+.pw-fl{margin:14px 0 8px;font:500 11.5px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.pw-count{margin:-6px 0 14px}
 @media (prefers-reduced-motion:no-preference){.pw-dot .h{animation:pwPulse 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
 @keyframes pwPulse{0%,100%{transform:scale(.8);opacity:.06}50%{transform:scale(1.25);opacity:.18}}
 .pw-mini{border:1px solid var(--ink3);border-radius:12px;background:var(--ink2);margin-bottom:22px}
