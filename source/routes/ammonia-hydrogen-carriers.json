@@ -1,0 +1,477 @@
+{
+ "family": "ammonia-hydrogen-carriers",
+ "title": "Ammonia and hydrogen carriers (synthesis, cracking, LOHC)",
+ "challenge": "Make, store and release hydrogen economically with variable renewable power.",
+ "industries": [
+  "hydrogen",
+  "fertiliser",
+  "chemicals",
+  "shipping",
+  "power"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Hydrogen is hard to store and ship, so most plans turn it into something easier to move: ammonia, an organic liquid carrier, or liquid hydrogen. Making ammonia is a century-old process; what is new is feeding it from variable power and cracking it back to hydrogen at the other end. The routes that work today bolt green hydrogen onto existing plants or build very large off-grid parks; the carriers that bring hydrogen back out are still at pilot or demonstration scale.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "nel-heroya",
+  "itm-power",
+  "plug-power"
+ ],
+ "routes": [
+  {
+   "id": "gas-haber-bosch",
+   "name": "Haber-Bosch ammonia from natural gas or other fossil feed",
+   "summary": "Make hydrogen by reforming gas, add nitrogen from air, and react them over an iron catalyst at high temperature and pressure in a recycle loop.",
+   "unit_ops": [
+    "gas reforming",
+    "shift and CO2 removal",
+    "synthesis gas compression",
+    "Haber-Bosch loop",
+    "ammonia refrigeration and storage"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard worldwide; the synthesis runs at 400 to 500 °C and 10 to 30 MPa (Tokyo Institute of Technology, 2022). Yara's Herøya complex in Norway has 500,000 t a year of ammonia capacity on fossil feed (S&P Global, 2024).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Fully mature; the only first-plant risk is a new feed or a record size."
+   },
+   "strengths": [
+    "Mature, licensed and well understood",
+    "Huge scale lowers cost per tonne",
+    "Ammonia stores and ships with existing tankers and terminals"
+   ],
+   "watch_outs": [
+    "Large CO2 emissions unless the CO2 is captured",
+    "Likes steady operation at full rate",
+    "Economic only at large central scale"
+   ],
+   "failure_modes": [
+    "Reformer and compressor outages",
+    "Catalyst poisoning",
+    "Loss of containment of toxic ammonia"
+   ],
+   "control": "Synthesis gas H2:N2 ratio, loop pressure and temperature, inerts purge, refrigeration.",
+   "safety": "Toxic ammonia, high-pressure hydrogen, hot reformers.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "None for the process itself; test any new feed or capture unit"
+   ],
+   "sources": [
+    "titech-catalyst-2022",
+    "spg-yara-2024"
+   ]
+  },
+  {
+   "id": "electrolysis-into-existing-ammonia",
+   "name": "Electrolytic hydrogen fed into an existing ammonia plant",
+   "summary": "Add an electrolyser beside a working ammonia plant and blend its hydrogen into the existing synthesis loop, replacing part of the fossil hydrogen.",
+   "unit_ops": [
+    "water treatment",
+    "electrolyser (PEM or alkaline)",
+    "hydrogen compression",
+    "tie-in to existing synthesis loop"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Yara Herøya, Porsgrunn, Norway: a 24 MW PEM electrolyser started in June 2024 (planned for mid-2023), making about 10,000 kg of hydrogen a day, enough for 20,500 t a year of ammonia, with a NOK 283 million (USD 26.5 million) Enova grant (S&P Global, 2024).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "The ammonia loop is proven; the electrolyser and its tie-in are the new parts, and the host plant buffers variability."
+   },
+   "strengths": [
+    "Uses existing synthesis, storage and customers",
+    "The host plant absorbs swings in electrolyser output",
+    "Small enough to learn on before a full green plant"
+   ],
+   "watch_outs": [
+    "Covers only a small share of the host plant's hydrogen (20,500 t of ammonia at a 500,000 t complex)",
+    "Start-up was about a year late at Herøya",
+    "Needs grants while green hydrogen costs more"
+   ],
+   "failure_modes": [
+    "Electrolyser availability below plan",
+    "Late delivery of stacks or power electronics",
+    "Grid power costs higher than assumed"
+   ],
+   "control": "Electrolyser load and stack health, hydrogen purity and pressure at the tie-in, blend ratio.",
+   "safety": "Hydrogen leaks and fire, oxygen handling from the electrolyser, high-voltage power systems.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Check the host loop's tolerance for changing hydrogen flow",
+    "Get stack degradation data from the supplier's longest-running units",
+    "Model power price over the year"
+   ],
+   "sources": [
+    "spg-yara-2024"
+   ]
+  },
+  {
+   "id": "off-grid-flexible-ammonia",
+   "name": "Off-grid green ammonia with flexible synthesis",
+   "summary": "Build wind, solar, batteries, electrolysers and an ammonia loop together, off the grid, and run the synthesis at varying rates to follow the power.",
+   "unit_ops": [
+    "wind and solar",
+    "battery storage",
+    "large electrolyser arrays",
+    "hydrogen buffer storage",
+    "dynamic ammonia synthesis",
+    "air separation for nitrogen"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Envision's Chifeng park, Inner Mongolia, China: pilot ammonia from 13 March 2024, phase 1 of 300,000 t a year coming online in 2025, fully off grid with batteries; 5 million t a year planned in three phases (Ammonia Energy Association, 2025).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "Each unit is known, but an ammonia loop that turns down and up with the weather has little public run time."
+   },
+   "strengths": [
+    "No grid connection or fossil feed",
+    "Very large scale now attempted in China",
+    "Ammonia ships with existing infrastructure"
+   ],
+   "watch_outs": [
+    "Few public figures on how well dynamic synthesis works",
+    "Battery and hydrogen buffers add cost",
+    "Operating data come mostly from the company"
+   ],
+   "failure_modes": [
+    "Loop shutdowns when power drops faster than synthesis can follow",
+    "Electrolyser and catalyst wear from cycling",
+    "Capacity factor below the plan's"
+   ],
+   "control": "Power forecast and dispatch, electrolyser load, hydrogen buffer level, loop pressure, temperature and turndown rate.",
+   "safety": "Hydrogen and ammonia storage, fast load changes in high-pressure equipment.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Simulate a year of your site's wind and sun against loop turndown limits",
+    "Ask for operating data on loop turndown and restart times",
+    "Size the hydrogen buffer from that simulation, not rules of thumb"
+   ],
+   "sources": [
+    "ae-envision-2025"
+   ]
+  },
+  {
+   "id": "low-pressure-electride-ammonia",
+   "name": "Small-scale low-pressure ammonia with electride catalysts",
+   "summary": "Make ammonia at lower temperature and pressure than Haber-Bosch, using an electride catalyst, in small plants near the user.",
+   "unit_ops": [
+    "hydrogen supply",
+    "nitrogen supply",
+    "low-pressure synthesis reactor with electride catalyst",
+    "ammonia recovery"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Tsubame BHB's pilot at Ajinomoto's factory in Kawasaki, Japan, has made 20 t of ammonia a year since 2019; a demonstration at Kashiwazaki was planned for August 2025 (Government of Japan, 2023). The current catalyst uses ruthenium; work on non-precious catalysts for large plants began in 2022 (Tokyo Institute of Technology, 2022).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "A new catalyst in a familiar reaction; long catalyst life at plant scale is the open question."
+   },
+   "strengths": [
+    "Makes ammonia on site, cutting transport",
+    "Milder conditions suit small plants",
+    "Backed by a decade of published catalyst research"
+   ],
+   "watch_outs": [
+    "Plants so far are tens of tonnes a year",
+    "Ruthenium cost and supply",
+    "Small plants lose the scale economics of Haber-Bosch"
+   ],
+   "failure_modes": [
+    "Catalyst deactivation over long runs",
+    "Cost per tonne too high at small scale",
+    "Hydrogen supply cost dominating"
+   ],
+   "control": "Reactor temperature and pressure, catalyst activity, hydrogen and nitrogen purity.",
+   "safety": "Toxic ammonia and hydrogen, even at lower pressure.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run catalyst life tests of thousands of hours on your gas",
+    "Compare delivered ammonia price with on-site cost at your volume",
+    "Check ruthenium price sensitivity"
+   ],
+   "sources": [
+    "kizuna-tsubame-2023",
+    "titech-catalyst-2022"
+   ]
+  },
+  {
+   "id": "ammonia-cracking",
+   "name": "Ammonia cracking back to hydrogen",
+   "summary": "Heat ammonia over a catalyst to split it into hydrogen and nitrogen, then purify the hydrogen for users at the import end.",
+   "unit_ops": [
+    "ammonia storage and vaporisation",
+    "fired or electric cracking furnace",
+    "hydrogen purification",
+    "off-gas handling"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Air Liquide's pilot at the Port of Antwerp-Bruges, Belgium, began in November 2025 with 30 t a day of ammonia conversion, supported by the Flemish innovation agency; about 139 kg of hydrogen per tonne of ammonia in one operating mode (Air Liquide, 2025; Ammonia Energy Association, 2025).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "Small crackers exist; the step to import-terminal scale has no public operating record."
+   },
+   "strengths": [
+    "Lets hydrogen travel as ammonia, which ships easily",
+    "Uses existing ammonia terminals",
+    "Cracking chemistry is simple"
+   ],
+   "watch_outs": [
+    "Energy to crack eats into the hydrogen's value",
+    "Hydrogen yield figures so far come from the company",
+    "Large units (import scale) not yet built"
+   ],
+   "failure_modes": [
+    "Catalyst and furnace tube wear",
+    "Ammonia slip into the product hydrogen",
+    "Emissions from burning off-gas"
+   ],
+   "control": "Cracking temperature, ammonia conversion, residual ammonia in hydrogen, purification recovery, burner emissions.",
+   "safety": "Toxic ammonia at the inlet, hydrogen at the outlet, hot furnaces.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Set the hydrogen purity your user needs and test residual ammonia against it",
+    "Model energy use per kg of hydrogen at your scale",
+    "Ask for the pilot's availability record before sizing a terminal"
+   ],
+   "sources": [
+    "al-cracker-2025",
+    "ae-cracker-2025"
+   ]
+  },
+  {
+   "id": "lohc-mch-toluene",
+   "name": "Liquid organic hydrogen carrier: toluene and methylcyclohexane (MCH)",
+   "summary": "Bind hydrogen to toluene to make MCH, a liquid shipped at ambient conditions, then release the hydrogen at the destination and ship the toluene back.",
+   "unit_ops": [
+    "hydrogenation of toluene",
+    "MCH storage and shipping",
+    "dehydrogenation",
+    "hydrogen purification",
+    "toluene return shipping"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "AHEAD (Chiyoda, Mitsubishi, Mitsui, NYK), funded by NEDO: MCH made in Brunei was shipped to Kawasaki, Japan, and dehydrogenated from April 2020, with hydrogen sent to a gas turbine and toluene returned to Brunei; design capacity 210 t of hydrogen a year (NYK, 2020).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 1,
+    "note": "Refinery-style reactions; the hard parts are dehydrogenation heat and carrier losses over many cycles."
+   },
+   "strengths": [
+    "Liquid at ambient conditions, so ordinary tanks and ships work",
+    "Toluene and MCH are familiar refinery chemicals",
+    "Shown end to end across countries"
+   ],
+   "watch_outs": [
+    "Dehydrogenation needs a lot of heat at the destination",
+    "Carrier must be shipped back",
+    "Demonstration scale so far (210 t a year design)"
+   ],
+   "failure_modes": [
+    "Dehydrogenation catalyst wear",
+    "Carrier degradation and losses over cycles",
+    "Cost per kg of hydrogen far above target"
+   ],
+   "control": "Hydrogenation and dehydrogenation temperatures, catalyst activity, carrier purity, hydrogen purity.",
+   "safety": "Flammable aromatic liquids, hydrogen, hot reactors.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Price the heat for dehydrogenation at your import site",
+    "Measure carrier losses over many cycles",
+    "Compare delivered cost with ammonia and liquid hydrogen for your route"
+   ],
+   "sources": [
+    "nyk-ahead-2020"
+   ]
+  },
+  {
+   "id": "liquid-hydrogen-shipping",
+   "name": "Liquefied hydrogen shipping",
+   "summary": "Cool hydrogen to -253 °C, cutting its volume about 800-fold, and ship it in insulated tanks.",
+   "unit_ops": [
+    "hydrogen production",
+    "liquefaction",
+    "insulated storage",
+    "liquid hydrogen carrier ship",
+    "receiving terminal"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Hydrogen Energy Supply Chain pilot: hydrogen from Latrobe Valley brown coal was liquefied at Hastings, Australia, and shipped on the Suiso Frontier to Kobe, Japan, in early 2022; the pilot made 1 to 3 t of hydrogen at about AUD 500 million total cost, and a commercial phase is targeted for the 2030s (CSIRO, 2022).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "Liquefaction exists, but ship-scale storage, boil-off and transfer at this scale have almost no record."
+   },
+   "strengths": [
+    "Delivers pure hydrogen with no conversion step at the destination",
+    "Shown by a real ship voyage",
+    "Strong government backing in Japan and Australia"
+   ],
+   "watch_outs": [
+    "Liquefaction uses a lot of energy",
+    "Boil-off losses during storage and shipping",
+    "Pilot used coal-based hydrogen, and the commercial phase depends on carbon capture"
+   ],
+   "failure_modes": [
+    "Boil-off and insulation problems",
+    "Very high cost per tonne at pilot scale",
+    "Commercial phase delayed by approvals and demand"
+   ],
+   "control": "Liquefier performance, tank pressure and boil-off, transfer procedures.",
+   "safety": "Extremely cold liquids, hydrogen leaks and fire, pressure build-up from boil-off.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Model boil-off over your voyage length",
+    "Price liquefaction energy at your source",
+    "Compare with ammonia and LOHC for your route"
+   ],
+   "sources": [
+    "csiro-hesc-2022"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You already run an ammonia plant and want to cut its emissions",
+   "prefer": "electrolysis-into-existing-ammonia",
+   "why": "The existing loop and customers absorb the risk; Herøya shows the pattern, with grant support."
+  },
+  {
+   "if": "You have cheap wind and sun and no grid",
+   "prefer": "off-grid-flexible-ammonia",
+   "why": "Being tried at very large scale in China; insist on turndown data before copying it."
+  },
+  {
+   "if": "You need ammonia in small amounts far from big plants",
+   "prefer": "low-pressure-electride-ammonia",
+   "why": "Built for small on-site plants, but only proven at tens of tonnes a year."
+  },
+  {
+   "if": "You must deliver hydrogen, not ammonia, at the import end",
+   "prefer": "ammonia-cracking",
+   "why": "Ammonia is the easiest carrier to ship; cracking at industrial scale has just started."
+  },
+  {
+   "if": "Your users cannot handle ammonia near them",
+   "prefer": "lohc-mch-toluene",
+   "why": "Ships and stores like fuel oil, but needs heat to release the hydrogen and a return trip for the carrier."
+  },
+  {
+   "if": "You need very pure hydrogen and can bear high energy losses",
+   "prefer": "liquid-hydrogen-shipping",
+   "why": "No conversion at the destination, but only a pilot voyage exists and costs were very high."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Public operating data on dynamic ammonia synthesis following wind and sun",
+   "why_thin": "The largest plant reports few figures on how its loop handles swings.",
+   "source": "ae-envision-2025"
+  },
+  {
+   "idea": "Ammonia crackers at import-terminal scale (hundreds of tonnes a day and up)",
+   "why_thin": "The first industrial pilot, 30 t a day, began in November 2025.",
+   "source": "al-cracker-2025"
+  },
+  {
+   "idea": "Non-precious catalysts for low-pressure ammonia at large scale",
+   "why_thin": "Work to industrialise them began in 2022; current small plants use ruthenium.",
+   "source": "titech-catalyst-2022"
+  },
+  {
+   "idea": "A commercial liquid hydrogen supply chain",
+   "why_thin": "Only one pilot voyage has been made and the commercial phase is targeted for the 2030s.",
+   "source": "csiro-hesc-2022"
+  }
+ ],
+ "source_list": {
+  "titech-catalyst-2022": {
+   "title": "Development of mass production for a non-precious metal catalyst to be used in large-scale ammonia plants has begun",
+   "publisher": "Tokyo Institute of Technology",
+   "year": 2022,
+   "url": "https://www.titech.ac.jp/english/news/2022/062961"
+  },
+  "spg-yara-2024": {
+   "title": "Yara starts up Europe's largest green hydrogen plant in Norway",
+   "publisher": "S&P Global Commodity Insights",
+   "year": 2024,
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/061024-yara-starts-up-europes-largest-green-hydrogen-plant-in-norway"
+  },
+  "ae-envision-2025": {
+   "title": "Envision: 300,000 tons of renewable ammonia capacity online this September",
+   "publisher": "Ammonia Energy Association",
+   "year": 2025,
+   "url": "https://ammoniaenergy.org/articles/envision-300000-tons-of-renewable-ammonia-capacity-online-this-september"
+  },
+  "kizuna-tsubame-2023": {
+   "title": "Japan's Innovative Catalyst Enables Local Production of Ammonia",
+   "publisher": "KIZUNA, Government of Japan",
+   "year": 2023,
+   "url": "https://www.japan.go.jp/kizuna/2023/08/local_production_of_ammonia.html"
+  },
+  "al-cracker-2025": {
+   "title": "World first: Air Liquide's innovative technology converts ammonia into hydrogen at industrial scale",
+   "publisher": "Air Liquide (company release)",
+   "year": 2025,
+   "url": "https://www.airliquide.com/group/press-releases-news/2025-11-13/world-first-air-liquides-innovative-technology-converts-ammonia-hydrogen-industrial-scale-paving-way"
+  },
+  "ae-cracker-2025": {
+   "title": "Air Liquide's Antwerp cracker begins operations",
+   "publisher": "Ammonia Energy Association",
+   "year": 2025,
+   "url": "https://ammoniaenergy.org/articles/air-liquides-antwerp-cracker-begins-operations"
+  },
+  "nyk-ahead-2020": {
+   "title": "Successfully creating a circular hydrogen supply chain",
+   "publisher": "NYK Line (partner release)",
+   "year": 2020,
+   "url": "https://nyk.com/english/news/2020/20200625_01.html"
+  },
+  "csiro-hesc-2022": {
+   "title": "Hydrogen Energy Supply Chain – Pilot Project (Project Completed)",
+   "publisher": "CSIRO HyResource",
+   "year": 2022,
+   "url": "https://research.csiro.au/hyresource/hydrogen-energy-supply-chain-pilot-project"
+  }
+ }
+}

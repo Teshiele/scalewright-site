@@ -2001,6 +2001,24 @@
    ]
   },
   {
+   "id": "route-10",
+   "role": "engineer",
+   "q": "We want to ship hydrogen from Australia to Japan. Should we use ammonia with cracking, a liquid organic carrier or liquid hydrogen?",
+   "must": [
+    [
+     "ammonia"
+    ],
+    [
+     "crack",
+     "carrier",
+     "liquid hydrogen"
+    ]
+   ],
+   "expect": [
+    "/routes/ammonia-hydrogen-carriers/"
+   ]
+  },
+  {
    "id": "gen-5",
    "q": "What is the second valley and where does it start?",
    "must": [
