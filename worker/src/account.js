@@ -23,7 +23,32 @@ async function send(env, to, subject, html, text) {
   });
   if (!r.ok) throw new Error('mail ' + r.status);
 }
-const shell = (body) => `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#111;max-width:560px">${body}<p style="color:#777;font-size:12px;margin-top:28px">First Tonne, the free open reference for scaling deep tech from lab to plant.</p></div>`;
+const BRAND = {
+  bg: '#07090D', card: '#0E1218', line: '#1E2630', text: '#F2F2EE', mute: '#9AA4B2', cyan: '#2EE9FF',
+};
+// One email shell in the site's own look: near-black card, cyan accent, serif headline.
+const dress = (b) => String(b).replace(/<a href="([^"]*)">/g, (m, h) => `<a href="${h}" style="color:${BRAND.cyan};text-decoration:none">`).replace(/color:#777/g, `color:${BRAND.mute}`);
+const shell = (title, body, foot) => `<!doctype html><html><body style="margin:0;padding:0;background:${BRAND.bg}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(title)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.bg};padding:24px 12px">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${BRAND.card};border:1px solid ${BRAND.line};border-radius:14px">
+<tr><td style="padding:26px 28px 0 28px">
+<div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;letter-spacing:-0.5px;color:${BRAND.text}">first t<span style="color:${BRAND.cyan}">o</span>nne</div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:${BRAND.mute};padding-top:6px">Lab to plant &middot; Every step, every seat</div>
+<div style="height:1px;background:${BRAND.line};margin:20px 0 0 0"></div>
+</td></tr>
+<tr><td style="padding:22px 28px 26px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${BRAND.text}">
+<h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25;font-weight:700;color:${BRAND.text}">${esc(title)}</h1>
+${dress(body)}
+</td></tr>
+<tr><td style="padding:0 28px 26px 28px">
+<div style="height:1px;background:${BRAND.line};margin:0 0 16px 0"></div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${BRAND.mute}">${foot || 'First Tonne, the open reference for taking new technology from the lab to its first full-scale plant.'}<br><a href="https://firsttonne.com" style="color:${BRAND.cyan};text-decoration:none">firsttonne.com</a></div>
+</td></tr>
+</table>
+</td></tr></table></body></html>`;
+const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:${BRAND.cyan};border-radius:10px"><a href="${href}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#06212A;text-decoration:none">${label}</a></td></tr></table>`;
 
 // ---------- sign-in ----------
 export async function login(env, body) {
@@ -37,8 +62,13 @@ export async function login(env, body) {
   const site = env.SITE_URL || 'https://firsttonne.com';
   const link = `${site}/me/#t=${t}`;
   await send(env, email, 'Your First Tonne sign-in link',
-    shell(`<p>Here is your sign-in link for First Tonne. It works once, for ${TOKEN_MIN} minutes.</p><p><a href="${link}" style="display:inline-block;background:#0A7E8C;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none">Sign in to First Tonne</a></p><p style="color:#555;font-size:13px">If you did not ask for this, ignore this email: nobody can sign in without the link.</p>`),
-    `Sign in to First Tonne (works once, for ${TOKEN_MIN} minutes):\n${link}\n\nIf you did not ask for this, ignore this email.`);
+    shell('Your sign-in link',
+      `<p style="margin:0 0 4px 0">Tap the button to sign in. The link works once, and only for the next ${TOKEN_MIN} minutes.</p>
+${button(link, 'Sign in to First Tonne')}
+<p style="margin:0;font-size:13px;color:${BRAND.mute}">If the button does not work, paste this into your browser:<br><a href="${link}" style="color:${BRAND.cyan};word-break:break-all;text-decoration:none">${link}</a></p>
+<p style="margin:16px 0 0 0;font-size:13px;color:${BRAND.mute}">If you did not ask for this, ignore this email. Nobody can sign in without the link.</p>`,
+      'You asked for a sign-in link at firsttonne.com. We only ever send this to the address that asked for it.'),
+    `Your First Tonne sign-in link\n\nThis link works once, for ${TOKEN_MIN} minutes:\n${link}\n\nIf you did not ask for this, ignore this email. Nobody can sign in without the link.\n\nFirst Tonne — firsttonne.com\n`);
   return { ok: true };
 }
 export async function verify(env, body) {
@@ -189,8 +219,7 @@ export async function monthly(env) {
     await env.APP.prepare('UPDATE users SET last_digest = ?1 WHERE id = ?2').bind(today, u.id).run();
     if (!mine.length && !gates.length) continue;
     const ulink = `${site}/me/?stop=${u.id}.${await unsubSig(env, u.id)}`;
-    const html = shell(
-      '<p><b>Your monthly First Tonne check-in</b></p>' +
+    const html = shell('Your monthly check-in',
       (gates.length ? `<p>Where your projects stand:</p><ul>${gates.map((g) => `<li><b>${esc(g.name)}</b>: next is Gate ${g.gate}, ${esc(g.text)}</li>`).join('')}</ul><p><a href="${site}/me/">Update your gate tracker</a> · <a href="${site}/ask/">Ask about your next gate</a></p>` : '') +
       (mine.length ? `<p>New in the case library${sectors.size ? ' for your sectors' : ''}:</p><ul>${mine.map((c) => `<li><a href="${site}/cases/${c.slug}/">${esc(c.title)}</a></li>`).join('')}</ul>` : '') +
       `<p style="color:#777;font-size:12px">You get this because you keep a project file on First Tonne. <a href="${esc(ulink)}">Stop these emails</a> · <a href="${site}/me/">Manage your account</a></p>`);
@@ -234,7 +263,7 @@ export async function weekly(env) {
     if (!mine.length && !dl.length && !cases.length) continue;
     const li = (c) => `<li><a href="${site}/watch/${c.plant}/"><b>${esc(c.name)}</b></a> (${esc(c.org)}), ${esc(fmt(c.date))}: ${esc(c.text)} <span style="color:#777">Source: ${c.sources.map((s) => `<a href="${esc(s.url)}" style="color:#777">${esc(s.publisher)}</a>`).join(', ')}</span></li>`;
     const ulink = `${site}/me/?stop=${u.id}.${await unsubSig(env, u.id)}`;
-    const html = shell('<p><b>This week on First Tonne Plant watch</b></p>' +
+    const html = shell('This week on Plant watch',
       (mine.length ? `<p>What moved${plants.size || sectors.size ? ' at the plants you follow' : ''}:</p><ul>${mine.slice(0, 8).map(li).join('')}</ul>` : '') +
       (other.length ? `<p>Elsewhere on the watch list:</p><ul>${other.map(li).join('')}</ul>` : '') +
       (dl.length ? `<p>Funding deadlines in the next six weeks:</p><ul>${dl.map((x) => `<li><a href="${site}/funding/#${esc(x.c.id)}">${esc(x.c.title)}</a>: ${esc(fmt(x.d))}. ${esc(x.c.amount)}</li>`).join('')}</ul>` : '') +
