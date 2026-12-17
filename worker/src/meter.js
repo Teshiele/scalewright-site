@@ -54,8 +54,8 @@ export const accountSpentThisMonth = (env, acct) =>
   (acct ? sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ?', month(), acct) : Promise.resolve(0));
 
 // A heavy single account should not be able to eat the month's budget on its own.
-export async function overAccountCap(env, acct) {
-  const cap = Number(env.ACCOUNT_MONTH_CAP_USD || 0);
+export async function overAccountCap(env, acct, planCap) {
+  const cap = Number(planCap ?? env.ACCOUNT_MONTH_CAP_USD ?? 0);
   if (!cap || !acct) return false;
   return (await accountSpentThisMonth(env, acct)) > cap * 1e6;
 }

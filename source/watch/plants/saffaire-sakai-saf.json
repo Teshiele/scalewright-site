@@ -1,0 +1,74 @@
+{
+ "slug": "saffaire-sakai-saf",
+ "name": "SAFFAIRE Sky Energy SAF plant, Sakai",
+ "org": "SAFFAIRE SKY ENERGY (JGC Holdings 48 per cent, Cosmo Oil 48 per cent, REVO International 4 per cent)",
+ "tech": "Hydroprocessing of used cooking oil into sustainable aviation fuel, built inside a working refinery",
+ "sector": "fuels",
+ "country": "Japan",
+ "place": "Cosmo Oil Sakai refinery, Sakai City, Osaka",
+ "lat": 34.57,
+ "lon": 135.44,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "About 30,000 kilolitres of SAF a year from domestically collected used cooking oil",
+ "target": "Steady domestic production and supply from April 2025",
+ "watch": [
+  "feedstock",
+  "unit-economics",
+  "market",
+  "policy"
+ ],
+ "why": "Japan's first large-scale plant making aviation fuel from its own waste cooking oil, built to supply airlines domestically rather than import SAF. Feedstock collection, not the chemistry, is the part that has to scale.",
+ "updates": [
+  {
+   "date": "2024-12-01",
+   "status": "commissioning",
+   "text": "Construction completed at the Sakai refinery site.",
+   "src": [
+    "cosmo-saf"
+   ]
+  },
+  {
+   "date": "2025-03-07",
+   "status": "commissioning",
+   "text": "Completion ceremony held; supply set to begin from April 2025, with ISCC CORSIA certification and NEDO subsidy, at about 30,000 kilolitres a year.",
+   "src": [
+    "cosmo-saf"
+   ]
+  },
+  {
+   "date": "2025-05-01",
+   "status": "operating",
+   "text": "First passenger flight supplied with the plant's fuel, JAL flight JL891 from Kansai International Airport; the airline recorded stable domestic production and supply as having begun in April 2025.",
+   "src": [
+    "jal-saf"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cosmo-saf",
+   "title": "SAFFAIRE SKY ENERGY Holds Ceremony to Mark Completion of Japan's First Large-Scale Production Facility for Locally Made SAF",
+   "publisher": "Cosmo Energy Holdings (company release)",
+   "date": "2025-03-07",
+   "url": "https://cosmo-energy.co.jp/en/information/press/2025/250307-01.html"
+  },
+  {
+   "id": "jal-saf",
+   "title": "First Passenger Flight from KIX Supplied with Commercialized Domestic SAF",
+   "publisher": "Japan Airlines (company release)",
+   "date": "2025-05-01",
+   "url": "https://press.jal.co.jp/en/release/202505/008804.html"
+  }
+ ],
+ "vendor": "Both sources are company releases; no independent figures on output or yield have been published.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A 30,000 kilolitre plant is small against Japan's jet fuel demand, and it is subsidised by NEDO. The asset's value is the collection network behind it as much as the unit itself.",
+  "board": "From construction finished in December 2024 to a passenger flight in May 2025 is a fast start by first-plant standards. Ask for utilisation, not the certification, at the next review.",
+  "cto-founder": "Siting inside a working refinery borrowed utilities, tankage and people. That is the cheapest way to de-risk a first plant, and it caps how far you can scale on that site.",
+  "engineer": "Used cooking oil varies in free fatty acids and contaminants. Pretreatment and catalyst life, not the hydroprocessing reaction, set the run length.",
+  "scientist": "The fuel holds ISCC CORSIA certification, so its chain of custody and emissions accounting are auditable, which is rare for a first plant.",
+  "policy": "Japan is moving towards a SAF supply mandate. This plant is the domestic reference point for what a mandate can be met with, and at what collection effort."
+ }
+}

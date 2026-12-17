@@ -84,7 +84,7 @@ REGIONS = {  # order shown on the chips
  'North America': ['United States', 'Canada', 'Mexico'],
  'Latin America': ['Brazil', 'Chile', 'Argentina', 'Colombia', 'Peru', 'Uruguay', 'Costa Rica'],
  'Europe': ['Sweden', 'Iceland', 'Norway', 'Finland', 'Denmark', 'Germany', 'France', 'Netherlands', 'Belgium', 'Spain', 'Portugal', 'Italy', 'United Kingdom', 'Ireland', 'Austria', 'Switzerland', 'Poland', 'Czechia', 'Hungary', 'Romania', 'Greece', 'Slovakia', 'Estonia', 'Lithuania', 'Latvia'],
- 'Africa': ['Namibia', 'South Africa', 'Morocco', 'Egypt', 'Kenya', 'Mauritania', 'Nigeria', 'Ghana', 'Tunisia', 'Ethiopia'],
+ 'Africa': ['Namibia', 'South Africa', 'Morocco', 'Egypt', 'Kenya', 'Mauritania', 'Nigeria', 'Ghana', 'Tunisia', 'Ethiopia', 'Rwanda', 'Senegal'],
  'Asia': ['China', 'India', 'Japan', 'South Korea', 'Taiwan', 'Indonesia', 'Malaysia', 'Singapore', 'Thailand', 'Vietnam', 'Philippines', 'Kazakhstan', 'Uzbekistan', 'Pakistan', 'Bangladesh', 'Turkey', 'Israel', 'Jordan'],
  'Oceania': ['Australia', 'New Zealand'],
 }
@@ -93,7 +93,7 @@ def region(p):
     assert p['country'] in CREG, f"{p['slug']}: add {p['country']} to REGIONS in watch_build.py"
     return CREG[p['country']]
 
-SEATS = [('investor', 'Investor'), ('board', 'Board'), ('cto-founder', 'Founder or CTO'), ('engineer', 'Engineer'), ('scientist', 'Scientist'), ('policy', 'Policy and funders')]
+SEATS = [('investor', 'Investor'), ('board', 'Board'), ('cto-founder', 'Founder, CEO or CTO'), ('engineer', 'Engineer'), ('scientist', 'Scientist'), ('policy', 'Policy and funders')]
 def seat_block(p):
     tabs = ''.join(f'<button type="button" class="pw-seat" data-seat="{k}" aria-pressed="false">{esc(l)}</button>' for k, l in SEATS)
     rows = ''.join(f'<div class="pw-sl" data-seat="{k}"><dt>{esc(l)}</dt><dd>{esc(p["seats"][k])}</dd></div>' for k, l in SEATS)

@@ -271,7 +271,7 @@
    "id": "syngas-to-fuels",
    "group": "gas",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Syngas and CO2 to fuels and chemicals (Fischer-Tropsch, methanol, e-fuels)",
    "challenge": "Integrate gas cleaning, conversion and upgrading at a size where the economics close.",
    "sectors": [
@@ -285,7 +285,7 @@
    "id": "ammonia-hydrogen-carriers",
    "group": "gas",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Ammonia and hydrogen carriers (synthesis, cracking, LOHC)",
    "challenge": "Make, store and release hydrogen economically with variable renewable power.",
    "sectors": [
@@ -298,7 +298,7 @@
    "id": "polymerisation-recycling",
    "group": "reaction",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Polymerisation and polymer recycling (mechanical, solvent-based, depolymerisation)",
    "challenge": "Control molecular weight and heat at scale, or turn mixed waste into resin buyers accept.",
    "sectors": [
@@ -310,7 +310,7 @@
    "id": "cell-culture-biologics",
    "group": "bio",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Mammalian cell culture and biologics (fed-batch, perfusion, single-use)",
    "challenge": "Scale titre and product quality with comparability across sites and scales.",
    "sectors": [
@@ -322,7 +322,7 @@
    "id": "cell-and-gene-therapy",
    "group": "bio",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Cell and gene therapy manufacturing (viral vectors, autologous and allogeneic)",
    "challenge": "Move from manual, open steps to closed, automated processes with a cost of goods payers accept.",
    "sectors": [
@@ -333,7 +333,7 @@
    "id": "cultivated-and-fermented-food",
    "group": "bio",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Cultivated meat and precision-fermented food ingredients",
    "challenge": "Reach food-grade cost: media cost, cell density, sterility at food volumes, texture.",
    "sectors": [
@@ -345,7 +345,7 @@
    "id": "algae-and-photobioreactors",
    "group": "bio",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Algae and photobioreactors",
    "challenge": "Hold productivity outdoors against contamination, light limits and harvesting cost.",
    "sectors": [
@@ -433,7 +433,7 @@
    "id": "additive-manufacturing",
    "group": "forming",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Additive manufacturing and advanced metal forming",
    "challenge": "Get qualified, repeatable parts at a cost per part that beats conventional routes.",
    "sectors": [

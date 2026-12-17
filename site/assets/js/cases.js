@@ -1,5 +1,7 @@
 /* Deep tech case library: filters on /cases/ and the case matcher on /cases/match/. No tracking, no storage. */
 (function () {
+  function authH() { var h = { 'Content-Type': 'application/json' }, s = ''; try { s = localStorage.getItem('ft-sess') || ''; } catch (e) {} if (s) h.Authorization = 'Bearer ' + s; return h; }
+  var SIGNIN = function () { return 'Please sign in to use this. It is free during the beta. <a href="/me/?next=' + encodeURIComponent(location.pathname + location.search) + '">Sign in free</a>'; };
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -279,13 +281,15 @@
     var go = $('#aigo'); go.disabled = true;
     aiout.innerHTML = '<div class="ai"><p class="mb0"><span class="spin"></span>Reading your description against the closest cases&hellip;</p></div>';
     token().then(function (t) {
-      return fetch(M.dataset.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: last.text, token: t, shortlist: last.r.top.map(function (x) { return x.c.slug; }) }) });
+      return fetch(M.dataset.api, { method: 'POST', headers: authH(), body: JSON.stringify({ text: last.text, token: t, shortlist: last.r.top.map(function (x) { return x.c.slug; }) }) });
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
+        if (x.status === 401) throw new Error('signin');
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The full readout is not available right now. The instant match above still stands.');
         aiout.innerHTML = readout(x.j); go.remove();
       }).catch(function (e) {
         if (e && e.message === 'blocked') { sayBlocked(); aiout.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
+        if (e && e.message === 'signin') { aiout.innerHTML = '<div class="ai"><p class="mb0">' + SIGNIN() + '</p></div>'; go.disabled = false; return; }
         aiout.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message && e.message !== 'check' ? e.message : 'The bot check did not complete. Please try again.') + '</p></div>';
         go.disabled = false;
       });

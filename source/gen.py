@@ -13,7 +13,7 @@ CFG=dict(
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
   newsletter_name='The Gate Review',
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
-  contact_email='hello@teshiele.com',
+  contact_email='hello@firsttonne.com',
   launch='January 2027',
   # The library. Amazon links stay empty until each book is live on KDP; empty = no buy button.
   # read = the book's free web edition path once it exists (e.g. /read/pilot-optional/). show=False keeps a book off the site.
@@ -25,8 +25,8 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK = '22'
-UPDATED='2026-12-16'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
+V_DOCK = '23'
+UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
@@ -98,7 +98,10 @@ def ld_json(path,full,desc,ld):
     url=SITE+path
     wp={'@type':'WebPage','@id':url+'#page','url':url,'name':full,'description':desc,'isPartOf':{'@id':SITE+'/#website'},
         'author':{'@id':SITE+'/#person'},'about':{'@id':SITE+'/#book'},'dateModified':UPDATED,'inLanguage':'en'}
-    if path=='/about/': wp['@type']='ProfilePage'; wp['mainEntity']={'@id':SITE+'/#person'}
+    if path=='/about/':
+        # Google's profile page markup wants dateCreated/dateModified with the time of day, not a bare date.
+        wp['@type']='ProfilePage'; wp['mainEntity']={'@id':SITE+'/#person'}
+        wp['dateModified']=UPDATED+'T00:00:00+00:00'
     extra=[]
     for n in (ld or []):
         if n.get('@type')=='FAQPage': wp['@type']='FAQPage'; wp['mainEntity']=n['mainEntity']
@@ -301,7 +304,7 @@ def gates_list():
     return '<ol class="gates">'+''.join(f'<li id="gate-{l.lower()}"><span class="l">{l}</span><h3>{t}</h3><p>{q}</p></li>' for l,t,q in GATES)+'</ol>'
 
 WHO=[('Investors','Telling a hard problem from a hopeless one, before the bridge round asks for you.'),
-('CTOs and founders','Making technical bets with commercial consequences, and explaining them to a board.'),
+('Founders, CEOs and CTOs','Making technical bets with commercial consequences, and explaining them to a board.'),
 ('Engineers','Building what nobody has built before, on a schedule written by someone who never has.'),
 ('Scientists','Making it work in the first place, then keeping it working at forty times the scale.')]
 def who():
@@ -378,7 +381,7 @@ BOOK_FAQ=[
 ('Why do deep tech scale-ups fail?','Rarely because of bad science. <i>First of a Kind</i> names seven recurring causes: the physics changed with scale (heat removal, mixing, mass transfer); the pilot answered the wrong question; the cost model was optimistic; the money was the wrong shape; the customer wanted consistency, not novelty; lab feedstocks didn&rsquo;t match commercial ones; and nobody handed the know-how over from the scientists to the people running the plant. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>)'),
 ('How much do first-of-a-kind plants overrun?','A lot, and predictably. RAND&rsquo;s study of 44 pioneer process plants (Merrow, Phillips and Myers, 1981) found the earliest cost estimates averaged about 49% of the final cost, and more than half the plants missed their production goals in the second six months after start-up. Overruns grew with the number of unproven process steps, and plants that handle solids did worst. (<a href="/read/01-why-good-science-dies/">Chapter 1</a>, <a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
 ('How long does a first-of-a-kind plant take to reach nameplate capacity?','Usually months, sometimes years. The book&rsquo;s illustrative plan for a first plant with a moderate number of new steps reaches 60 to 85% of nameplate in months 10 to 18, and 85% or more only after 18 months. A ramp-up shortfall is the base case, not the bad case, so fund the slow case. (<a href="/read/10-the-first-of-a-kind-plant/">Chapter 10</a>)'),
-('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, CTOs and founders, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">FirstTonne.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
+('Who is <i>First of a Kind</i> for, and is it free?','Deep tech investors, founders, CEOs and CTOs, engineers and scientists working between the first integrated prototype and the first commercial plant (readiness levels 4 to 9). The whole book is free to read online at <a href="/read/">FirstTonne.com/read</a>, with its <a href="/tools/">tools</a>. '+('Paperback and Kindle editions are on Amazon.' if (CFG['amazon_print'] or CFG['amazon_kindle']) else f'Paperback and Kindle editions follow in {CFG["launch"]}.')),
 ]
 GATES_FAQ=[
 ('What are Tesh’s Five Gates?','Tesh’s Five Gates are five decision points in <i>First of a Kind</i> where a deep tech scale-up must show evidence, not promises, before more money is released: Gate A, lab to next scale; Gate B, pilot to demonstration; Gate C, final investment decision on the first plant; Gate D, commissioning to steady operation; and Gate E, first plant to second plant. Each gate has one question, a written list of the evidence that answers it, and a cap on what it unlocks. (<a href="/read/02-a-shared-map-readiness-levels-and-gates/">Chapter 2</a>)'),
@@ -696,7 +699,7 @@ _ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><
 _ab_seats = ''.join(f'<a class="rcard ab-seat" href="/for/{r}/"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span><span class="ab-go">{g} &rarr;</span></a>' for r, k, t, d, g in [
     ('investor', 'For investors', 'Test the claim before the term sheet.', 'Check a scale-up story against public cases that went the same way, run the cost-growth and ramp-up numbers, and get the questions to put to management.', 'Start as an investor'),
     ('board', 'For boards and executives', 'Know if the number in the paper is believable.', 'Score a cost estimate against government audit practice, see how plants at the same stage really ran, and take a one-page board paper into the meeting.', 'Start as a board member'),
-    ('cto-founder', 'For CTOs and founders', 'See the failure before you fund the plant.', 'A pre-mortem built from real cases, what each gate needs from you, and a red-team read of your own deck or plan before an investor gives you one.', 'Start as a founder'),
+    ('cto-founder', 'For founders, CEOs and CTOs', 'See the failure before you fund the plant.', 'A pre-mortem built from real cases, what each gate needs from you, and a red-team read of your own deck or plan before an investor gives you one.', 'Start as a founder'),
     ('engineer', 'For engineers', 'Choose the route that survives scale.', 'Process routes compared side by side, how each one fails at scale, the heat, mixing and safety checks, and what to test first.', 'Start as an engineer'),
     ('scientist', 'For scientists', 'Know what has to be true before the pilot.', 'What changes between the flask and the plant, the experiments that take the risk out early, and the cases where a lab result did not hold.', 'Start as a scientist'),
     ('policy', 'For public funders', 'Back projects that get built.', 'Published audit findings on where public money went wrong, cases coded by sector and gate, and the checks that would have caught them.', 'Start as a funder')])

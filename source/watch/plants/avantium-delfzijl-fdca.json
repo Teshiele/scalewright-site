@@ -1,0 +1,66 @@
+{
+ "slug": "avantium-delfzijl-fdca",
+ "name": "Avantium FDCA flagship plant",
+ "org": "Avantium",
+ "tech": "Catalytic conversion of plant sugars to FDCA, the building block for PEF plastic",
+ "sector": "chemicals",
+ "country": "Netherlands",
+ "place": "Chemie Park, Delfzijl",
+ "lat": 53.33,
+ "lon": 6.93,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "Design capacity is not stated in these sources; the company expects the ramp to full design capacity to take 12 to 24 months from start-up",
+ "target": "Move from batch to continuous operation, qualify product against customer specifications, and begin commercial sales",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "financing",
+  "timing"
+ ],
+ "why": "The world's first commercial scale FDCA plant, delayed by titanium welds found during commissioning and now facing a one to two year ramp. A textbook first-of-a-kind ramp to watch in real time.",
+ "updates": [
+  {
+   "date": "2026-01-27",
+   "status": "commissioning",
+   "text": "Start-up was delayed to mid-2026, with commercial sales from the second half of 2026, after construction-related piping problems with titanium welds were found during commissioning and the remediation took more work than expected. The delay added EUR 7m of capital expenditure. Construction had been completed in October 2024, and two months later the company raised EUR 11.2m by placing six million new shares, about 8 per cent of its issued capital.",
+   "src": [
+    "pi-delay"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "status": "ramping",
+   "text": "Avantium announced the first batch of FDCA from the plant, calling it the world's first commercial scale FDCA plant. It said it would focus on product qualification against customer specifications, move from batch to continuous operation and prepare for commercial sales toward the end of 2026, and that it still expects the ramp to full design capacity to take 12 to 24 months after start-up.",
+   "src": [
+    "hp-start"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "pi-delay",
+   "title": "Avantium FDCA plant delay",
+   "publisher": "Packaging Insights",
+   "date": "2026-01-27",
+   "url": "https://www.packaginginsights.com/news/avantium-fdca-plant-delay.html"
+  },
+  {
+   "id": "hp-start",
+   "title": "Avantium announces startup of its flagship plant, first batch of FDCA produced",
+   "publisher": "Hydrocarbon Processing",
+   "date": "2026-09-28",
+   "url": "https://hydrocarbonprocessing.com/news/2026/09/avantium-announces-startup-of-its-flagship-plant-first-batch-of-fdca-produced/"
+  }
+ ],
+ "vendor": "The ramp window and the sales timing are the company's own statements.",
+ "seats": {
+  "investor": "Construction finished in October 2024 and the first batch came in September 2026, with a 12 to 24 month ramp still ahead. Price the gap between mechanical completion and revenue.",
+  "board": "A welding problem found in commissioning cost EUR 7m and about half a year. Ask who inspected the welds and when, not what the new date is.",
+  "cto-founder": "Batch first, continuous later, then customer qualification. Each of those is a separate gate and each can slip on its own.",
+  "engineer": "Titanium welds in corrosive service are the detail that moved this schedule. Weld procedure qualification and inspection coverage are worth more than a schedule review.",
+  "scientist": "First batch is not on-specification product. Qualification against customer specifications is where the chemistry meets the real tolerance.",
+  "policy": "The first commercial plant for a new bio-based polymer building block is being proven in public. Its ramp curve is the evidence base for the next one."
+ },
+ "checked": "2026-12-17"
+}

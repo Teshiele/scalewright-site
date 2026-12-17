@@ -1,0 +1,65 @@
+{
+ "slug": "hif-haru-oni",
+ "name": "Haru Oni e-fuels pilot plant",
+ "org": "HIF Global",
+ "tech": "Wind power, hydrogen and captured CO2 turned into methanol and e-gasoline",
+ "sector": "fuels",
+ "country": "Chile",
+ "place": "Punta Arenas, Magallanes",
+ "lat": -53.16,
+ "lon": -70.91,
+ "status": "operating",
+ "gate": "C",
+ "capacity": "Up to 130,000 litres of fuel a year",
+ "target": "Move to commercial-scale projects (no dated plant in the sources used here)",
+ "case": "",
+ "watch": [
+  "unit-economics",
+  "market"
+ ],
+ "why": "One of the first plants to make petrol from wind power and CO2, running at pilot scale since 2022.",
+ "updates": [
+  {
+   "date": "2022-12-20",
+   "status": "operating",
+   "text": "Porsche and HIF opened the pilot plant near Punta Arenas, with a maximum output of 130,000 litres of fuel a year.",
+   "src": [
+    "porsche-2022-12"
+   ]
+  },
+  {
+   "date": "2025-06-25",
+   "status": "operating",
+   "text": "Still running as a pilot. A Chilean government promotion site reports e-fuel shipped to the US, Germany and the UK, and a June 2025 supply deal with Porsche and Shell; HIF says it is working towards commercial projects.",
+   "src": [
+    "marca-2025-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "porsche-2022-12",
+   "title": "eFuels pilot plant in Chile officially opened",
+   "publisher": "Porsche Newsroom",
+   "date": "2022-12-20",
+   "url": "https://newsroom.porsche.com/en/2022/company/porsche-highly-innovative-fuels-hif-opening-efuels-pilot-plant-haru-oni-chile-synthetic-fuels-30732.html"
+  },
+  {
+   "id": "marca-2025-06",
+   "title": "Haru Oni: the Chilean project that leads the world production of synthetic fuels",
+   "publisher": "Marca Chile",
+   "date": "2025-06-25",
+   "url": "https://www.marcachile.cl/en/haru-oni-el-proyecto-chileno-que-lidera-la-produccion-mundial-de-combustibles-sinteticos/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A working pilot with a carmaker partner, but no dated commercial plant yet. The gap from 130,000 litres to commercial scale is the deal risk.",
+  "board": "Proof the process runs is not proof it pays. Ask for the cost per litre at commercial scale before backing the next step.",
+  "cto-founder": "A showcase pilot built with a big partner can buy years of credibility. The next gate is a plant sized for real offtake.",
+  "engineer": "Couples variable wind power to electrolysis, methanol synthesis and fuel upgrading. Watch how the next plant handles intermittency.",
+  "scientist": "Methanol-to-gasoline chemistry is established; the new part is feeding it from green hydrogen and captured CO2.",
+  "policy": "Chile is backing e-fuels in Magallanes. This pilot is the test bed that larger projects there point to."
+ }
+}

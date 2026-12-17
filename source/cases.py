@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '12'  # bump to bust caches of cases.css / cases.js
+V = '13'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([
@@ -50,7 +50,7 @@ FAILS = collections.OrderedDict([
 STAGES = collections.OrderedDict([
  ('lab', 'Lab'), ('pilot-decision', 'Pilot decision'), ('pilot', 'Pilot or demo'), ('first-plant', 'First plant'), ('plant-two', 'Running at scale')])
 ROLES = collections.OrderedDict([
- ('investor', 'Investors'), ('board', 'Boards and executives'), ('cto-founder', 'CTOs and founders'), ('engineer', 'Engineers'),
+ ('investor', 'Investors'), ('board', 'Boards and executives'), ('cto-founder', 'Founders, CEOs and CTOs'), ('engineer', 'Engineers'),
  ('scientist', 'Scientists'), ('policy', 'Policy and public funders')])
 TOPICS = collections.OrderedDict([('money', 'Money and funding'), ('customers', 'Customers'), ('safety', 'Safety'), ('ip', 'IP'), ('team', 'The team'), ('ai-data', 'AI and data')])
 TOOLS = collections.OrderedDict([

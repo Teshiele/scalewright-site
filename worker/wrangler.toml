@@ -1,6 +1,8 @@
 # Case matcher: the AI readout behind firsttonne.com/cases/match/.
 # Deployed by .github/workflows/case-matcher.yml. Secrets (set by the workflow
-# from GitHub Actions secrets): ANTHROPIC_API_KEY, TURNSTILE_SECRET.
+# from GitHub Actions secrets): ANTHROPIC_API_KEY, TURNSTILE_SECRET, and once saved RESEND_API_KEY,
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ADMIN_TOKEN. Branch pushes deploy a separate copy,
+# "case-matcher-preview", with its own account store, for the preview site.
 name = "case-matcher"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -37,6 +39,13 @@ MONTH_CAP_USD = "100"
 ACCOUNT_MONTH_CAP_USD = "8"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
+# Plans. Every new account gets DEFAULT_PLAN, and every per-account limit is read from its plan, so paid plans
+# later are a change here, not a rebuild. Per plan: AI answers (assistant and readouts) a day and an hour,
+# red-team reviews a day, and US dollars of AI a month. The service-wide caps above and below still apply.
+DEFAULT_PLAN = "beta"
+PLANS = '{"beta":{"label":"Beta","ask_day":10,"ask_hour":5,"review_day":3,"month_usd":8}}'
+# "yes": the assistant, the red-team review and the AI readout answer signed-in readers only.
+SIGNIN_FOR_AI = "yes"
 # Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.
 REVIEW_CAP = "5"
 REVIEW_PER_IP = "2"
@@ -44,8 +53,10 @@ REVIEW_PER_IP = "2"
 # Email sign-in sends from this address (the domain must be verified in Resend). Secret: RESEND_API_KEY.
 MAIL_FROM = "First Tonne <hello@firsttonne.com>"
 SITE_URL = "https://firsttonne.com"
+# Site addresses Google sign-in may return to (each needs its /auth/google/callback registered with Google).
+SITE_ORIGINS = "https://firsttonne.com"
 # Replies to sign-in and check-in emails go to the published contact mailbox.
-MAIL_REPLY_TO = "hello@teshiele.com"
+MAIL_REPLY_TO = "hello@firsttonne.com"
 
 # The monthly check-in: runs daily at 06:00 UTC and writes to readers whose last check-in was 28+ days ago.
 [triggers]

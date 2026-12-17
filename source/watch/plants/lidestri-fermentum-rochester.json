@@ -1,0 +1,64 @@
+{
+ "slug": "lidestri-fermentum-rochester",
+ "name": "Commercial precision fermentation plant",
+ "org": "LiDestri Foods and Fermentum",
+ "tech": "Contract precision fermentation and downstream processing for food ingredients",
+ "sector": "food-ag",
+ "country": "United States",
+ "place": "Eastman Business Park, Rochester, New York",
+ "lat": 43.2,
+ "lon": -77.64,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "About 510,000 litres of fermentation capacity, including six 70,000-litre tanks",
+ "target": "Not stated in the sources used here",
+ "watch": [
+  "market",
+  "unit-economics"
+ ],
+ "why": "Announced as the first commercial-scale precision fermentation plant open to other companies in the US, addressing the capacity gap that stalls food fermentation start-ups.",
+ "updates": [
+  {
+   "date": "2023-08-29",
+   "status": "operating",
+   "text": "LiDestri and Fermentum announced a joint venture; the Rochester site, with six 70,000-litre tanks installed, was said to be available immediately. LiDestri provided $8.5 million in lease and construction financing (company release).",
+   "src": [
+    "ein-2023-08"
+   ]
+  },
+  {
+   "date": "2023-09-13",
+   "status": "operating",
+   "text": "Reported at about 510,000 litres of capacity, with tanks of 400, 20,000 and 70,000 litres plus commercial-scale downstream processing.",
+   "src": [
+    "veg-2023-09"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ein-2023-08",
+   "title": "LiDestri Foods and Fermentum Announce Joint Venture To PROVIDE FIRST COMMERCIAL SCALE PRECISION FERMENTATION in the US",
+   "publisher": "EIN Presswire (company release)",
+   "date": "2023-08-29",
+   "url": "https://www.einpresswire.com/article/652410317/lidestri-foods-and-fermentum-announce-joint-venture-to-provide-first-commercial-scale-precision-fermentation-in-the-us"
+  },
+  {
+   "id": "veg-2023-09",
+   "title": "LiDestri Foods and Fermentum Establish “First” Commercial Scale Precision Fermentation Plant in the US",
+   "publisher": "vegconomist",
+   "date": "2023-09-13",
+   "url": "https://vegconomist.com/manufacturing-technology/lidestri-foods-fermentum-first-commercial-precision-fermentation-us/"
+  }
+ ],
+ "vendor": true,
+ "seats": {
+  "investor": "Shared capacity instead of each start-up building its own plant. Utilisation, not technology, decides whether a contract fermentation site pays.",
+  "board": "For a food fermentation start-up, renting tanks can replace a first plant. Ask whether a contract slot is available before raising for steel.",
+  "cto-founder": "Tanks from 400 to 70,000 litres on one site let a process step up without changing operators. Tech transfer between scales is still the risk.",
+  "engineer": "Reused industrial site with large tanks and downstream processing. Oxygen transfer and cooling at 70,000 litres differ from pilot scale.",
+  "scientist": "Precision fermentation strains often lose titre at large scale. Data from the 20,000 and 70,000 litre steps shows how robust a strain is.",
+  "policy": "Repurposed industrial park capacity for food biomanufacturing. Shared plants like this address a known bottleneck for new food ingredients."
+ },
+ "checked": "2026-12-17"
+}

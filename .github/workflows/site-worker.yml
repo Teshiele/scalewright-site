@@ -1,7 +1,8 @@
 # Deploys the website to Cloudflare Workers (static assets + site-worker/).
 # Pushes to main deploy "first-tonne-site" (firsttonne.com once the domain moves).
 # Pushes to other branches deploy "first-tonne-preview", a preview copy at
-# first-tonne-preview.<subdomain>.workers.dev that never touches the live site.
+# first-tonne-preview.<subdomain>.workers.dev that never touches the live site. The preview
+# copy talks to case-matcher-preview (see case-matcher.yml), so testing sign-in never touches real accounts.
 # Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets already used
 # by the case matcher. It skips itself until they exist.
 name: Deploy website to Cloudflare
@@ -26,6 +27,16 @@ jobs:
           cp -r site site-worker/dist
           rm -f site-worker/dist/_redirects site-worker/dist/_headers
           echo "$(find site-worker/dist -type f | wc -l) files staged"
+      - name: Bind the account store, so the sign-in gate can check sessions
+        if: env.HAS_TOKEN == 'true'
+        working-directory: site-worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          APPDB: ${{ github.ref == 'refs/heads/main' && 'first-tonne-app' || 'first-tonne-app-preview' }}
+        run: |
+          ID=$(npx --yes wrangler@4.173.1 d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const d=JSON.parse(s).find(x=>x.name===process.env.APPDB);process.stdout.write(d?d.uuid:"")}catch{}})')
+          if [ -n "$ID" ]; then printf '\n[[d1_databases]]\nbinding = "APP"\ndatabase_name = "%s"\ndatabase_id = "%s"\n' "$APPDB" "$ID" >> wrangler.toml; echo "Account store bound: $APPDB."; else echo "No account store found; the site deploys with nothing locked."; fi
       - name: Serve firsttonne.com from this Worker (main only)
         if: env.HAS_TOKEN == 'true' && github.ref == 'refs/heads/main'
         working-directory: site-worker
@@ -40,7 +51,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: site-worker
           wranglerVersion: '4.173.1'
-          command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview' }}
+          command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview --var API_ORIGIN:https://case-matcher-preview.teshiele-devprasad.workers.dev' }}
       - name: Skipped
         if: env.HAS_TOKEN != 'true'
         run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the website was not deployed to Cloudflare."

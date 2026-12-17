@@ -91,6 +91,18 @@
    "publisher": "San Diego County Water Authority",
    "date": "2015-12",
    "url": "https://www.sdcwa.org/nations-largest-seawater-desalination-plant-enhances-water-supply-reliability-for-san-diego-county/"
+  },
+  {
+   "title": "Largest desalination plant in Western Hemisphere completes first year of construction",
+   "publisher": "San Diego County Water Authority",
+   "date": "2014-01-09",
+   "url": "https://www.sdcwa.org/largest-desalination-plant-in-western-hemisphere-completes-first-year-of-construction/"
+  },
+  {
+   "title": "Nation's largest seawater desalination plant enhances water supply reliability for San Diego County",
+   "publisher": "San Diego County Water Authority",
+   "date": "2015-12-14",
+   "url": "https://www.sdcwa.org/?p=1661"
   }
  ],
  "checked": "2026-12-15",
@@ -98,9 +110,12 @@
  "metrics": {
   "cost_final_usd_m": 1000,
   "approx": [
-   "cost_final_usd_m"
+   "cost_final_usd_m",
+   "cost_plan_usd_m"
   ],
   "nameplate": "reached",
-  "note": "Water price up to about $2,300 per acre-foot versus about $1,200 for imported water (2015)."
+  "note": "Water price up to about $2,300 per acre-foot versus about $1,200 for imported water (2015). Total project cost (plant, pipeline and water authority upgrades) about $1 billion both when construction began in late December 2012 and at dedication on 14 December 2015; the authority reported it within budget and on schedule in January 2014, with water expected in 2016, and it was producing by December 2015 (San Diego County Water Authority).",
+  "cost_plan_usd_m": 1000,
+  "delay_years": 0
  }
 }

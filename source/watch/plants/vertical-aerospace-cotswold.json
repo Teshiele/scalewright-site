@@ -1,0 +1,66 @@
+{
+ "slug": "vertical-aerospace-cotswold",
+ "name": "Valo Aircraft Assembly Centre",
+ "org": "Vertical Aerospace",
+ "tech": "Assembly of the Valo electric vertical take-off and landing aircraft, a piloted battery-electric air taxi",
+ "sector": "mobility",
+ "country": "United Kingdom",
+ "place": "Cotswold Airport, Gloucestershire",
+ "lat": 51.67,
+ "lon": -2.06,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Up to 25 Valo aircraft a year in the early production phase, in a 60,000 square foot building; the company has said the site is designed to support up to 1,000 aircraft a year and aims for 900 a year by 2035",
+ "target": "Build pre-production certification aircraft from late 2027 and reach UK Civil Aviation Authority type certification in 2029",
+ "watch": [
+  "policy",
+  "financing",
+  "timing",
+  "quality"
+ ],
+ "why": "A first assembly plant for a new class of aircraft, built years before the aircraft can be sold. The gap between 25 a year now and 900 a year later is the whole bet.",
+ "updates": [
+  {
+   "date": "2026-09-25",
+   "status": "commissioning",
+   "text": "Vertical Aerospace opened its aircraft assembly centre at Cotswold Airport. Reports put it at 60,000 square feet with a backing investment of nearly USD 2m, producing up to 25 Valo aircraft a year in the early production phase, with the company aiming for 900 a year by 2035 and saying the centre is designed to support up to 1,000 a year. It plans to assemble certification aircraft from late 2027, to flight-test a hybrid-electric variant in 2027, and to reach UK Civil Aviation Authority type certification in 2029. Visitors at the opening saw a full-scale Valo mock-up and a flight demonstration of the VX4 prototype.",
+   "src": [
+    "aiaa-valo",
+    "fm-valo"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "aiaa-valo",
+   "title": "Vertical Aerospace Opens Valo Assembly Centre, Eyes 1,000 Aircraft a Year",
+   "publisher": "AIAA",
+   "date": "2026-09-25",
+   "url": "https://aiaa.org/2026/09/25/vertical-aerospace-opens-valo-assembly-centre-eyes-1000-aircraft-a-year/"
+  },
+  {
+   "id": "fm-valo",
+   "title": "Vertical Aerospace opens UK air taxi assembly centre at Cotswold Airport",
+   "publisher": "FLYING Magazine",
+   "date": "2026-09-25",
+   "url": "https://www.flyingmag.com/vertical-aerospace-uk-air-taxi-assembly-cotswold/"
+  },
+  {
+   "id": "fg-joby",
+   "title": "Joby anchors pilot production scale-up on Marina expansion",
+   "publisher": "FlightGlobal",
+   "date": "2026-09-01",
+   "url": "https://www.flightglobal.com/aerospace/joby-anchors-pilot-production-scale-up-on-marina-expansion/163803.article"
+  }
+ ],
+ "vendor": "The rate targets, the certification dates and the 1,000 aircraft design figure are the company's own statements, and the two reports of the opening give different rate figures.",
+ "seats": {
+  "investor": "A plant that cannot sell its product until a 2029 certificate arrives. Every year of certification slip is a year of fixed cost with no revenue.",
+  "board": "Two reports of the same opening gave 25 aircraft a year and 1,000 a year. Insist on which number is the line rate and which is the building.",
+  "cto-founder": "Certification aircraft come off the same line as commercial ones. Design changes after first build are paid for twice, in parts and in paperwork.",
+  "engineer": "Rate 25 and rate 900 are different factories. Fixtures, tolerances and takt built for the first will not carry to the second.",
+  "scientist": "Battery energy density sets payload and range. The assembly line cannot fix a cell that does not improve on schedule.",
+  "policy": "A regulator sets this plant's start date. Type certification in 2029 is a public decision with a private cost of carry behind it."
+ },
+ "checked": "2026-12-17"
+}

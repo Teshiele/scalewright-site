@@ -1,0 +1,66 @@
+{
+ "slug": "hywind-tampen",
+ "name": "Hywind Tampen",
+ "org": "Equinor and the Snorre and Gullfaks licence partners",
+ "tech": "Floating offshore wind on concrete spar foundations, wired directly to offshore oil and gas platforms rather than to shore",
+ "sector": "solar-wind",
+ "country": "Norway",
+ "place": "North Sea, 140 km off the coast, at the Snorre and Gullfaks fields",
+ "lat": 61.25,
+ "lon": 2.3,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "88 MW from 11 floating turbines, expected to cover about 35 per cent of the annual electricity need of five platforms: Snorre A and B and Gullfaks A, B and C",
+ "target": "Run as a commercial floating wind farm and bring the cost of the next floating project down from this one",
+ "watch": [
+  "unit-economics",
+  "scale-physics",
+  "what-went-right",
+  "policy"
+ ],
+ "why": "The first wind farm in the world powering producing oil and gas installations, and the clearest public record of what a first-of-a-kind floating wind farm actually cost against its estimate.",
+ "updates": [
+  {
+   "date": "2022-11-14",
+   "status": "commissioning",
+   "text": "Power production began on 13 November 2022, with the first power delivered to the Gullfaks A platform. Seven of the eleven turbines were scheduled to start in 2022, giving 60 MW, with the last four to be installed the following year. It was reported as Norway's first floating wind farm and the first wind farm in the world powering producing oil and gas installations.",
+   "src": [
+    "gc-first"
+   ]
+  },
+  {
+   "date": "2023-08-23",
+   "status": "operating",
+   "text": "The farm was officially opened and described as fully operational as of August 2023: 88 MW from 11 turbines on Equinor's floating Hywind concept, supplying five platforms at the Snorre and Gullfaks fields and expected to cover about 35 per cent of their annual electricity need. The investment forecast was about NOK 7.4bn, against an estimate of about NOK 5bn when the development plan was submitted.",
+   "src": [
+    "eq-open"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "gc-first",
+   "title": "Equinor Begins Power Production at Hywind Tampen, Norway's First Floating Offshore Wind Farm",
+   "publisher": "gCaptain",
+   "date": "2022-11-14",
+   "url": "https://gcaptain.com/equinor-begins-power-production-at-hywind-tampen-norways-first-floating-offshore-wind-farm"
+  },
+  {
+   "id": "eq-open",
+   "title": "The world's largest floating offshore wind farm officially opened",
+   "publisher": "Equinor",
+   "date": "2023-08-23",
+   "url": "https://www.equinor.com/news/20230823-hywind-tampen-officially-opened"
+  }
+ ],
+ "vendor": "The share of platform electricity demand is the operator's own expectation. Money is in Norwegian kroner, as the source gives it.",
+ "seats": {
+  "investor": "The investment forecast went from about NOK 5bn at plan submission to about NOK 7.4bn, roughly half again, on a project with no commercial precedent.",
+  "board": "First power came with seven of eleven turbines and full operation nine months later. Partial start is normal here; plan the revenue curve for it.",
+  "cto-founder": "The customer was a platform next door, not a grid. Choosing a captive first customer is why this one got built at all.",
+  "engineer": "Concrete spar substructures were assembled inshore and towed out. The yard and the tow, not the turbine, set the schedule.",
+  "scientist": "Floating turbines move in six degrees of freedom. Control that damps platform motion without wearing the drivetrain is the live research question.",
+  "policy": "Public support turned an emissions problem on existing platforms into the first commercial floating wind farm. The cost overrun is part of that lesson."
+ },
+ "checked": "2026-12-17"
+}

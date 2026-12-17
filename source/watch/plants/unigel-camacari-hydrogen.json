@@ -1,0 +1,73 @@
+{
+ "slug": "unigel-camacari-hydrogen",
+ "name": "Camacari green hydrogen and ammonia plant",
+ "org": "Unigel",
+ "tech": "Three 20 MW alkaline electrolysers feeding an existing ammonia plant with green hydrogen",
+ "sector": "hydrogen",
+ "country": "Brazil",
+ "place": "Camacari industrial complex, Bahia",
+ "lat": -12.7,
+ "lon": -38.32,
+ "status": "stopped",
+ "gate": "C",
+ "capacity": "10,000 tonnes of hydrogen and 60,000 tonnes of green ammonia a year in phase one, from 60 MW of electrolysis",
+ "target": "Originally end of 2023; not built",
+ "watch": [
+  "financing",
+  "unit-economics",
+  "market",
+  "timing"
+ ],
+ "why": "Announced as Brazil's first industrial-scale green hydrogen plant, with electrolysers bought and a site ready. It was abandoned before construction, which makes it the clearest public record of why the economics did not close.",
+ "updates": [
+  {
+   "date": "2022-07-26",
+   "status": "planned",
+   "text": "Unigel announced the plant at Camacari with three 20 MW electrolysers, 10,000 tonnes a year of hydrogen and 60,000 tonnes a year of green ammonia, for a USD 120m first phase (supplier release).",
+   "src": [
+    "tkn-unigel"
+   ]
+  },
+  {
+   "date": "2025-09-25",
+   "status": "stopped",
+   "text": "Reported that Unigel had given up on building the plant without starting construction, after more than two years of financial difficulty; the three electrolysers, bought for about USD 60m, are still in Europe and JP Morgan was hired to resell them without finding a buyer. A possible joint venture with Germany's Ferrostaal would use the equipment at Camacari for e-methanol instead of ammonia.",
+   "src": [
+    "nc-unigel"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tkn-unigel",
+   "title": "Unigel installs the first industrial-scale green hydrogen production site in Brazil using thyssenkrupp nucera technology",
+   "publisher": "thyssenkrupp nucera (supplier release)",
+   "date": "2022-07-26",
+   "url": "https://www.thyssenkrupp-nucera.com/newsroom/news-press-releases/unigel-installs-the-first-industrial-scale-green-hydrogen-production-site-in-brazil-using-thyssenkrupp-nucera-technology/"
+  },
+  {
+   "id": "nc-unigel",
+   "title": "Hidrogenio verde trava na Bahia e empresa busca solucao para usar equipamento milionario",
+   "publisher": "NovaCana, from Agencia Estado",
+   "date": "2025-09-25",
+   "url": "https://www.novacana.com/noticias/hidrogenio-verde-trava-bahia-empresa-busca-solucao-usar-equipamento-milionario-250925"
+  },
+  {
+   "id": "tkn-mou",
+   "title": "Unigel and thyssenkrupp nucera sign memorandum of understanding to increase production capacity of green hydrogen plant",
+   "publisher": "thyssenkrupp (supplier release)",
+   "date": "2023-05-16",
+   "url": "https://www.thyssenkrupp.com/en/newsroom/press-releases/pressdetailpage/unigel-and-thyssenkrupp-nucera-sign-memorandum-of-understanding-to-increase-production-capacity-of-green-hydrogen-plant-175720"
+  }
+ ],
+ "vendor": "Capacity and cost figures come from supplier and company releases made before the project stopped.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "USD 60m spent on electrolysers that were never installed, half of it now company debt, with no buyer found. Equipment bought before the offtake was signed is the loss here.",
+  "board": "The project was announced for an end-2023 start and never broke ground. A board asking in 2022 for the signed ammonia offtake would have seen this coming.",
+  "cto-founder": "The technology was not the problem. Green hydrogen near USD 6 a kilogram against natural gas was, and no amount of engineering closed that gap.",
+  "engineer": "Nothing was built, so there are no operating lessons. The transferable one is sequencing: long-lead equipment ordered ahead of financial close.",
+  "scientist": "Alkaline electrolysis is mature. The binding constraint was the delivered cost of renewable power and the ammonia price it had to compete with.",
+  "policy": "Announced as a national first with no firm incentive behind it. The account given publicly cites scarce public incentives and weak demand as reasons for the retreat."
+ }
+}

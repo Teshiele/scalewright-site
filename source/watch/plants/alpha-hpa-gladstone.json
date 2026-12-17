@@ -1,0 +1,81 @@
+{
+ "slug": "alpha-hpa-gladstone",
+ "name": "HPA First Project, Stage Two",
+ "org": "Alpha HPA",
+ "tech": "Solvent extraction of aluminium feedstock into ultra high purity alumina and other high purity aluminium products, without the conventional hydrolysis route",
+ "sector": "materials",
+ "country": "Australia",
+ "place": "Yarwun, near Gladstone, Queensland",
+ "lat": -23.82,
+ "lon": 151.14,
+ "status": "building",
+ "gate": "C",
+ "capacity": "10,430 tonnes a year of high purity aluminium products under the definitive feasibility study, on a 10 hectare site; Stage One next door is already running at a smaller scale",
+ "target": "Finish construction and reach first production in the first half of the 2027 financial year",
+ "watch": [
+  "unit-economics",
+  "financing",
+  "ramp-up",
+  "timing"
+ ],
+ "why": "Australia's first high purity alumina refinery at this scale, and a rare case of a first plant that was built in two deliberate stages, with the small one running before the big one was financed.",
+ "updates": [
+  {
+   "date": "2024-05-20",
+   "status": "planned",
+   "text": "The board approved Stage Two with financing in place: a capital cost of A$553m including a A$79m contingency, A$320m of project debt plus an A$80m cost overrun facility credit-approved by the Northern Australia Infrastructure Facility and Export Finance Australia, A$66.7m of government grants and a fully underwritten A$120m institutional placement at A$0.90 a share. The definitive feasibility study put annual production at 10,430 tonnes. Construction was to start in mid-2024 at the existing Yarwun site, with first production in the first half of the 2027 financial year.",
+   "src": [
+    "mca-fid"
+   ]
+  },
+  {
+   "date": "2025-06-26",
+   "status": "building",
+   "text": "The company said work had begun on the 10 hectare Stage Two facility, with the concrete civil works contract issued and tank fabrication started, and that Stage Two would build on the established Stage One operation. It said letters of intent covered about 63 per cent of Stage Two production, with five more in draft or under negotiation, and that the site would employ 300 people during construction and 120 ongoing.",
+   "src": [
+    "a4n-work"
+   ]
+  },
+  {
+   "date": "2026-02-11",
+   "status": "building",
+   "text": "The solvent extraction tank modules were delivered to site and positioned, with planning for the moves having started in May 2025. The company said up to 100 major loads are expected over the course of the project, and that the completed solvent extraction module will have about the same footprint as the whole existing Stage One facility. No commissioning date was given in this update.",
+   "src": [
+    "a4n-sx"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mca-fid",
+   "title": "Alpha HPA green lights Stage Two HPA refinery",
+   "publisher": "Mining.com.au",
+   "date": "2024-05-20",
+   "url": "https://mining.com.au/alpha-hpa-green-lights-stage-two-hpa-refinery/"
+  },
+  {
+   "id": "a4n-work",
+   "title": "Work commences in Gladstone at Stage Two of the HPA First Project",
+   "publisher": "Alpha HPA",
+   "date": "2025-06-26",
+   "url": "https://alphahpa.com.au/work-commences-in-gladstone-at-stage-two-of-the-hpa-first-project/"
+  },
+  {
+   "id": "a4n-sx",
+   "title": "SX tanks arrive for Stage Two",
+   "publisher": "Alpha HPA",
+   "date": "2026-02-11",
+   "url": "https://alphahpa.com.au/sx-tanks-arrive-for-stage-two/"
+  }
+ ],
+ "vendor": "The offtake coverage, the job numbers and the construction progress are the company's own statements. Money is in Australian dollars, as the sources give it.",
+ "seats": {
+  "investor": "Debt, grants and equity were stacked to A$520m before construction started, with an A$80m cost overrun facility on top. That facility, not the base cost, is the number to watch.",
+  "board": "Stage One runs while Stage Two is built. Ask what Stage One's real operating data changed in the Stage Two design, and what it did not.",
+  "cto-founder": "Letters of intent covered about 63 per cent of production at approval, not contracts. Offtake that converts is the test before first production in FY2027.",
+  "engineer": "Solvent extraction at this purity is the whole plant. The delivered module matches Stage One's footprint, so scale here is physical, not a factor on a drawing.",
+  "scientist": "Ultra high purity alumina is defined by parts per million of impurities. Every unit operation added is another chance to put them back in.",
+  "policy": "Public money is in it twice: a NAIF loan and A$66.7m of grants. This is the test case for whether staged public finance de-risks a first plant."
+ },
+ "checked": "2026-12-17"
+}

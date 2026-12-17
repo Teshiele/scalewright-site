@@ -2,10 +2,12 @@
 # Needs GitHub Actions secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID,
 # ANTHROPIC_API_KEY and (optional, recommended) TURNSTILE_SECRET.
 # It skips itself until CLOUDFLARE_API_TOKEN exists, so pushes stay green.
+# Pushes to main deploy the live service "case-matcher". Pushes to other branches deploy
+# "case-matcher-preview", with its own account store (first-tonne-app-preview) and no scheduled
+# emails, which the preview site (first-tonne-preview) talks to. The live service is never touched.
 name: Deploy case matcher
 on:
   push:
-    branches: [main]
     paths: ['worker/**', 'source/calc.js', 'site/cases/data.json', 'site/ask/kb.json', '.github/workflows/case-matcher.yml']
   workflow_dispatch:
   workflow_run:
@@ -14,9 +16,14 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    concurrency:
+      group: case-matcher-${{ github.ref }}
+      cancel-in-progress: true
     env:
       HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       HAS_RESEND: ${{ secrets.RESEND_API_KEY != '' }}
+      LIVE: ${{ github.ref == 'refs/heads/main' }}
+      APPDB: ${{ github.ref == 'refs/heads/main' && 'first-tonne-app' || 'first-tonne-app-preview' }}
     steps:
       - uses: actions/checkout@v4
         if: env.HAS_TOKEN == 'true'
@@ -26,6 +33,15 @@ jobs:
       - name: Bundle the case library into the Worker
         if: env.HAS_TOKEN == 'true'
         run: cp site/cases/data.json worker/src/library.json && cp site/ask/kb.json worker/src/kb.json && cd worker && npm install --no-audit --no-fund
+      - name: Make this a preview copy (branches other than main)
+        if: env.HAS_TOKEN == 'true' && env.LIVE != 'true'
+        working-directory: worker
+        run: |
+          P=https://first-tonne-preview.teshiele-devprasad.workers.dev
+          sed -i 's/^name = "case-matcher"$/name = "case-matcher-preview"/' wrangler.toml
+          sed -i "s#^SITE_URL = .*#SITE_URL = \"$P\"#; s#^SITE_ORIGINS = .*#SITE_ORIGINS = \"$P\"#" wrangler.toml
+          sed -i 's/^crons = .*/crons = []/' wrangler.toml
+          grep -E '^(name|SITE_URL|SITE_ORIGINS|crons) ' wrangler.toml
       - name: Bind the report library if it exists
         if: env.HAS_TOKEN == 'true'
         working-directory: worker
@@ -42,12 +58,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          find_id() { npx wrangler d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const d=JSON.parse(s).find(x=>x.name==="first-tonne-app");process.stdout.write(d?d.uuid:"")}catch{}})'; }
+          find_id() { npx wrangler d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const d=JSON.parse(s).find(x=>x.name===process.env.APPDB);process.stdout.write(d?d.uuid:"")}catch{}})'; }
           ID=$(find_id)
-          if [ -z "$ID" ]; then npx wrangler d1 create first-tonne-app >/dev/null 2>&1 || true; ID=$(find_id); fi
+          if [ -z "$ID" ]; then npx wrangler d1 create "$APPDB" >/dev/null 2>&1 || true; ID=$(find_id); fi
           if [ -n "$ID" ]; then
-            printf '\n[[d1_databases]]\nbinding = "APP"\ndatabase_name = "first-tonne-app"\ndatabase_id = "%s"\n' "$ID" >> wrangler.toml; echo "Share-link store bound."
-            npx wrangler d1 execute first-tonne-app --remote --yes --file app-schema.sql
+            printf '\n[[d1_databases]]\nbinding = "APP"\ndatabase_name = "%s"\ndatabase_id = "%s"\n' "$APPDB" "$ID" >> wrangler.toml; echo "Account and share-link store bound: $APPDB."
+            npx wrangler d1 execute "$APPDB" --remote --yes --file app-schema.sql
           else echo "Could not create the share-link store (the token may lack D1 access); deploying without sharing."; fi
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
@@ -62,14 +78,21 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           TURNSTILE_SECRET: ${{ secrets.TURNSTILE_SECRET }}
-      - name: Email sign-in key (only once RESEND_API_KEY is saved in GitHub)
-        if: env.HAS_TOKEN == 'true' && env.HAS_RESEND == 'true'
+      - name: Sign-in and admin keys (each only once it is saved in GitHub)
+        if: env.HAS_TOKEN == 'true'
         working-directory: worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-        run: printf '%s' "$RESEND_API_KEY" | npx wrangler secret put RESEND_API_KEY && echo "Email sign-in switched on."
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+        run: |
+          for k in RESEND_API_KEY GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET ADMIN_TOKEN; do
+            v="${!k}"
+            if [ -n "$v" ]; then printf '%s' "$v" | npx wrangler secret put "$k" >/dev/null && echo "$k set."; else echo "$k not saved in GitHub yet, skipped."; fi
+          done
       - name: Skipped
         if: env.HAS_TOKEN != 'true'
         run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the case matcher was not deployed."

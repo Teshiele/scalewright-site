@@ -1,6 +1,7 @@
 // First Tonne site Worker: serves the built site (../site) from Cloudflare
-// Workers static assets. It replaces Netlify's _redirects and _headers, and is
-// where the sign-in check will go (phase 2 and 3 of the beta build plan).
+// Workers static assets. It replaces Netlify's _redirects and _headers, and it
+// checks the sign-in before it sends any page outside the public shop window.
+import { gate, withAccountLink } from './gate.js';
 
 const HOME = 'firsttonne.com';
 
@@ -31,6 +32,11 @@ const PATH_REDIRECTS = {
 
 const JS = 'text/javascript; charset=utf-8';
 
+// The AI and account service. The preview copy of the site talks to a preview copy of the service
+// (set by the deploy workflow), so testing never touches real accounts.
+const LIVE_API = 'https://case-matcher.teshiele-devprasad.workers.dev';
+const apiOf = (env) => (env.API_ORIGIN || LIVE_API).replace(/\/$/, '');
+
 function withHeaders(res, path, host) {
   const out = new Response(res.body, res);
   const h = out.headers;
@@ -55,8 +61,17 @@ export default {
     }
 
     const path = url.pathname;
+
+    // Google sign-in: Google returns to this site's own address, and the service does the rest.
+    if (path === '/auth/google/start') return Response.redirect(`${apiOf(env)}/auth/google/start?from=${encodeURIComponent(url.origin)}`, 302);
+    if (path === '/auth/google/callback') return Response.redirect(`${apiOf(env)}/auth/google/callback${url.search}`, 302);
+
     const to = PATH_REDIRECTS[path];
     if (to) return Response.redirect(new URL(to + url.search, url).toString(), 301);
+
+    // Sign-in: public pages pass straight through; locked ones need a signed-in session.
+    const g = await gate(request, env, url);
+    if (g) return withHeaders(g, path, url.hostname);
 
     // Share links /b/<id> are opened by the /ask/ page.
     if (path === '/b' || path.startsWith('/b/')) {
@@ -68,6 +83,18 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(request);
+    // On the preview copy, point pages and scripts at the preview service. Pages also get the account link.
+    const api = apiOf(env), type = res.headers.get('Content-Type') || '';
+    const isHtml = res.status === 200 && type.includes('text/html');
+    if (isHtml || (api !== LIVE_API && res.status === 200 && /javascript/.test(type))) {
+      let body = await res.text();
+      if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
+      if (isHtml) body = withAccountLink(body, request);
+      const out = withHeaders(new Response(body, res), path, url.hostname);
+      if (isHtml) { out.headers.set('Vary', 'Cookie'); out.headers.set('Cache-Control', 'private, no-cache'); }
+      out.headers.delete('Content-Length'); out.headers.delete('ETag');
+      return out;
+    }
     return withHeaders(res, path, url.hostname);
   },
 };

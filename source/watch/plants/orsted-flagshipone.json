@@ -1,0 +1,66 @@
+{
+ "slug": "orsted-flagshipone",
+ "name": "FlagshipONE e-methanol plant",
+ "org": "Ørsted",
+ "tech": "Green hydrogen and biogenic CO2 made into e-methanol for shipping",
+ "sector": "fuels",
+ "country": "Sweden",
+ "place": "Örnsköldsvik",
+ "lat": 63.29,
+ "lon": 18.72,
+ "status": "stopped",
+ "gate": "D",
+ "capacity": "70 MW electrolyser, up to 55,000 tonnes of e-methanol a year",
+ "target": "Cancelled in August 2024",
+ "case": "",
+ "watch": [
+  "market",
+  "unit-economics"
+ ],
+ "why": "Europe's flagship e-methanol plant, cancelled during construction because buyers would not sign long-term contracts at the needed price.",
+ "updates": [
+  {
+   "date": "2022-01-01",
+   "status": "building",
+   "text": "Ørsted took the final investment decision in 2022 after buying the project from Liquid Wind.",
+   "src": [
+    "spg-2024-08"
+   ]
+  },
+  {
+   "date": "2024-08-15",
+   "status": "stopped",
+   "text": "Ørsted stopped the project, citing slow market progress, no long-term offtake at sustainable prices and much higher costs. It booked DKK 1.5 billion of impairments plus about DKK 300 million (USD 44 million) of cancellation fees.",
+   "src": [
+    "spg-2024-08",
+    "bg-2024-08"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "spg-2024-08",
+   "title": "Orsted scraps Swedish FlagshipONE eMethanol project under development",
+   "publisher": "S&P Global Commodity Insights",
+   "date": "2024-08-15",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/081524-orsted-scraps-swedish-flagshipone-e-methanol-project-under-development"
+  },
+  {
+   "id": "bg-2024-08",
+   "title": "Ørsted scraps Flagship One green shipping fuels project in Sweden",
+   "publisher": "BusinessGreen",
+   "date": "2024-08-16",
+   "url": "https://www.businessgreen.com/news/4347621/orsted-scraps-flagship-green-shipping-fuels-project-sweden"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "Taking the investment decision without long-term offtake left the plant exposed. Cost growth then made the price buyers would pay too low.",
+  "board": "Ask for signed offtake at a price that covers cost before investing. Here, stopping cost DKK 1.5 billion in write-downs plus fees.",
+  "cto-founder": "Even a large utility could not sell e-methanol forward at a sustainable price. Demand proof matters as much as technology.",
+  "engineer": "The process steps were known; project costs rose sharply. Cost estimates for first plants need wide contingency.",
+  "scientist": "Methanol synthesis from hydrogen and CO2 is established chemistry. This was a market and cost failure, not a science one.",
+  "policy": "Shows the gap between shipping fuel targets and buyers willing to sign. Demand-side rules or contracts may be needed."
+ }
+}

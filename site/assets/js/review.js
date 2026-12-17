@@ -2,6 +2,8 @@
    text that will be sent so they can delete anything confidential, then sends that text once to the AI service.
    Nothing is stored: not here, not on the service. */
 (function () {
+  function authH() { var h = { 'Content-Type': 'application/json' }, s = ''; try { s = localStorage.getItem('ft-sess') || ''; } catch (e) {} if (s) h.Authorization = 'Bearer ' + s; return h; }
+  var SIGNIN = function () { return 'Please sign in to use this. It is free during the beta. <a href="/me/?next=' + encodeURIComponent(location.pathname + location.search) + '">Sign in free</a>'; };
   var F = document.getElementById('rform'); if (!F) return;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var API = F.dataset.api, KEY = F.dataset.sitekey, V = F.dataset.v;
@@ -134,7 +136,7 @@
   var RATE = { ready: ['Ready for its gate', 'ok'], nearly: ['Nearly: fix the named points', 'mid'], 'not-yet': ['Not yet', 'bad'], unclear: ['Not enough shown to judge', 'mid'] };
   var GS = { shown: ['Shown', 'ok'], partly: ['Partly', 'mid'], 'not-shown': ['Missing', 'bad'], 'not-yet': ['Not yet due', 'na'] };
   var NV = { plausible: 'ok', optimistic: 'mid', unsupported: 'bad', inconsistent: 'bad' };
-  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'CTO or founder', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
+  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'Founder, CEO or CTO', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
   function gateStrip(j) {
     return '<div class="rgates" role="list">' + j.gates.map(function (g) {
       var s = GS[g.status] || GS['not-shown'];
@@ -240,14 +242,16 @@
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
     var si = 0, tick = setInterval(function () { var el = document.getElementById('rstep'); if (!el) return clearInterval(tick); si = Math.min(si + 1, STEPS.length - 1); el.textContent = STEPS[si]; }, 9000);
     Promise.all([token(), lib()]).then(function (r) {
-      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      return fetch(API, { method: 'POST', headers: authH(),
         body: JSON.stringify({ doc: doc, kind: st.kind, role: st.role, focus: $('#rfocus').value.trim(), pages: st.pages, token: r[0] }) });
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
+        if (x.status === 401) throw new Error('signin');
         if (!x.ok) throw new Error(x.j && x.j.message || 'The reviewer is not available right now.');
         return lib().then(function (d) { show(x.j, d); });
       }).catch(function (err) {
         if (err && err.message === 'blocked') { sayBlocked(); out.innerHTML = '<div class="ai"><p class="mb0">' + BLOCKED + '</p></div>'; return; }
+        if (err && err.message === 'signin') { out.innerHTML = '<div class="ai"><p class="mb0">' + SIGNIN() + '</p></div>'; return; }
         out.innerHTML = '<div class="ai"><p class="mb0">' + esc(err && err.message === 'check' ? 'The bot check did not complete. Please try again.' : (err && err.message) || 'Something went wrong. Please try again.') + '</p></div>';
       }).then(function () { clearInterval(tick); btn.disabled = false; });
   });

@@ -94,6 +94,18 @@
    "publisher": "Mining.com",
    "date": "2015",
    "url": "https://www.mining.com/molycorp-restructure-plan-includes-asset-sales/"
+  },
+  {
+   "title": "Molycorp, Inc. Form 10-K for fiscal year 2010",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2011-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001489137/000095012311023641/d79946e10vk.htm"
+  },
+  {
+   "title": "Molycorp, Inc. Form 10-K for fiscal year 2012",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2013-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001489137/000148913713000031/mcp1231201210k.htm"
   }
  ],
  "checked": "2026-12-15",
@@ -103,6 +115,8 @@
   "nameplate": "never",
   "min": [
    "cost_final_usd_m"
-  ]
+  ],
+  "cost_plan_usd_m": 531,
+  "note": "Plan: about $531 million to reach 19,050 t of rare earth oxide a year by end-2012 (Form 10-K for 2010). By the Form 10-K for 2012 the company expected total capital spending of about $1.45 billion for the modernisation, expansion and other projects, with full run rate pushed to mid-2013. The final figure here is a lower bound from reporting; no cost growth is coded because the two figures cover different scopes."
  }
 }

@@ -1,0 +1,66 @@
+{
+ "slug": "biontech-kigali",
+ "name": "BioNTech Kigali mRNA manufacturing site",
+ "org": "BioNTech Rwanda",
+ "tech": "Container based modular mRNA manufacturing, BioNTainers, with quality control and analytical laboratories on site",
+ "sector": "pharma",
+ "country": "Rwanda",
+ "place": "Kigali Special Economic Zone, Gasabo District, Kigali",
+ "lat": -1.93,
+ "lon": 30.15,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Company figure: more than 50 million doses a year of a product whose RNA process resembles the Pfizer-BioNTech Covid-19 vaccine",
+ "target": "Validation batches for regulatory authorisation, then commercial manufacture of malaria, tuberculosis, HIV and mpox candidates if they are approved",
+ "watch": [
+  "timing",
+  "quality",
+  "market",
+  "financing"
+ ],
+ "why": "A modular factory finished long before any of the products it is meant to make. The plant risk is low and the pipeline risk is the whole story.",
+ "updates": [
+  {
+   "date": "2023-12-18",
+   "status": "commissioning",
+   "text": "The site was unveiled in the Kigali Special Economic Zone, spanning about 300,000 square metres. Ugur Sahin said the BioNTainers can produce more than 50 million doses a year. Construction was to be completed and local staff trained during 2024, with mRNA validation testing to start in 2025. The products named, Covid-19, malaria and tuberculosis vaccines, all still needed development and approval.",
+   "src": [
+    "nt-unveil"
+   ]
+  },
+  {
+   "date": "2025-10-13",
+   "status": "commissioning",
+   "text": "The European Investment Bank and the European Commission committed up to EUR 95m to expand the site: a EUR 35m Commission grant with a first tranche of EUR 13m and later tranches tied to milestones, plus an option to borrow up to EUR 60m. A CEPI grant of up to USD 130m announced in 2024 also covers project costs. No production status or completion date was given.",
+   "src": [
+    "eib-kigali"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nt-unveil",
+   "title": "Rwanda unveils BioNTech’s first vaccine manufacturing plant in Africa",
+   "publisher": "The New Times (Rwanda)",
+   "date": "2023-12-18",
+   "url": "https://www.newtimes.co.rw/article/13187/news/health/rwanda-unveils-biontechs-first-vaccine-manufacturing-plant-in-africa/amp"
+  },
+  {
+   "id": "eib-kigali",
+   "title": "EIB and European Commission join forces with BioNTech to build a sustainable vaccine ecosystem in Africa",
+   "publisher": "European Investment Bank",
+   "date": "2025-10-13",
+   "url": "https://www.eib.org/de/press/all/2025-380-eib-and-european-commission-join-forces-with-biontech-to-build-a-sustainable-vaccine-ecosystem-in-africa"
+  }
+ ],
+ "vendor": "The 50 million dose figure is the company's own and is conditional on the product made. Neither source confirms that commercial production has started.",
+ "seats": {
+  "investor": "Three years after the ground was broken, the public money is still being committed in milestone tranches and no approved product exists for the line. Ask what the plant makes if the pipeline fails.",
+  "board": "Validation testing was planned for 2025 and neither source confirms it happened. Treat an inauguration date as a milestone for the building, not for supply.",
+  "cto-founder": "Modular containers moved the factory risk forward and the product risk stayed where it was. Building early only pays if the pipeline arrives.",
+  "engineer": "Six to eight ISO containers make a module, so capacity comes in steps. Utilities, cleanroom qualification and the local supply chain set the real start date.",
+  "scientist": "The capacity figure is conditional on an RNA process similar to the Covid-19 vaccine. A malaria or TB construct will not inherit those yields.",
+  "policy": "EUR 95m of European money plus a CEPI grant is building African manufacturing ahead of demand. The milestone tranches are the lever if progress stalls."
+ },
+ "checked": "2026-12-17"
+}

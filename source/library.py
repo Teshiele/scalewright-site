@@ -3,7 +3,7 @@
 import os, json, html, re
 import library_data as D
 
-ROLES=[('investor','i','Investor','Investors'),('board','b','Board or executive','Boards and executives'),('cto-founder','c','CTO or founder','CTOs and founders'),
+ROLES=[('investor','i','Investor','Investors'),('board','b','Board or executive','Boards and executives'),('cto-founder','c','Founder, CEO or CTO','Founders, CEOs and CTOs'),
        ('engineer','e','Engineer','Engineers'),('scientist','s','Scientist','Scientists'),('policy','p','Policy or public funder','Policy makers and public funders')]
 STAGES=[('lab','L','Still in the lab','still in the lab','A'),('pilot-decision','D','Deciding about a pilot','deciding about a pilot','A'),
         ('pilot','P','Running a pilot','running a pilot','B'),('first-plant','F','Building the first plant','building the first plant','C'),

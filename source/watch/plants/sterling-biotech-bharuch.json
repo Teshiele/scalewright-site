@@ -1,0 +1,66 @@
+{
+ "slug": "sterling-biotech-bharuch",
+ "name": "Sterling Biotech precision fermentation dairy protein plant",
+ "org": "Sterling Biotech, a joint venture of Perfect Day and Zydus Lifesciences",
+ "tech": "Precision fermentation of engineered microbes to make recombinant whey protein, the dairy protein made without a cow",
+ "sector": "synbio",
+ "country": "India",
+ "place": "Bharuch, Gujarat",
+ "lat": 21.71,
+ "lon": 72.99,
+ "status": "building",
+ "gate": "C",
+ "capacity": "No capacity figure has been published; the site spans 27 acres with land and infrastructure set aside for expansion, and the company said capacity was already substantially booked at the start of construction",
+ "target": "Start initial operations in the second half of 2026 and ramp through 2027, with the company saying it expects the plant to be profitable at launch",
+ "watch": [
+  "ramp-up",
+  "market",
+  "quality",
+  "timing"
+ ],
+ "why": "Described as the world's first precision fermentation dairy protein plant at this scale, and a clean public record of a first plant's schedule moving: first quarter 2026 at the ground-breaking, second half of 2026 a year later.",
+ "updates": [
+  {
+   "date": "2024-12-19",
+   "status": "building",
+   "text": "The foundation stone was laid at Bharuch and construction began on what the company called the world's first precision fermentation-based dairy protein manufacturing facility, spanning 27 acres, expected to be operational by the first quarter of 2026. The company said capacity was already substantially booked and that land and infrastructure had been provided for future expansion. No investment figure or capacity was published.",
+   "src": [
+    "dg-start"
+   ]
+  },
+  {
+   "date": "2025-12-15",
+   "status": "building",
+   "text": "Reporting a year later said the Gujarat facility was on track for initial operations in the second half of 2026 followed by a controlled ramp-up into 2027, slipping from the first quarter of 2026 given at the ground-breaking. The plant was said to have taken two and a half years to build. The company said it was confident of profitability at plant launch and was still collecting letters of intent for a second plant's capacity. Perfect Day has raised more than USD 825m since 2014, a company-wide figure rather than plant capital.",
+   "src": [
+    "afn-track"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "dg-start",
+   "title": "Sterling Biotech to start world's 1st precision fermentation-based dairy protein factory in Gujarat",
+   "publisher": "DeshGujarat",
+   "date": "2024-12-19",
+   "url": "https://deshgujarat.com/2024/12/19/sterling-biotech-to-start-worlds-1st-precision-fermentation-based-dairy-protein-factory-in-gujarat/"
+  },
+  {
+   "id": "afn-track",
+   "title": "Perfect Day says Gujarat facility on track for 2026 start, 2027 ramp-up for recombinant whey protein",
+   "publisher": "AgFunderNews",
+   "date": "2025-12-15",
+   "url": "https://agfundernews.com/perfect-day-says-gujarat-facility-on-track-for-2026-start-2027-ramp-up-for-recombinant-whey-protein"
+  }
+ ],
+ "vendor": "The world-first claim, the booked capacity, the profitability expectation and the schedule are the company's own statements, not independently verified in these sources.",
+ "seats": {
+  "investor": "Confidence in profitability at launch is a claim, not a result. The ramp runs into 2027, so the first full-cost year is 2028 at the earliest.",
+  "board": "The date moved from the first quarter of 2026 to the second half of 2026 in twelve months. Ask what moved it before asking what the new date is.",
+  "cto-founder": "A pharma partner builds the plant, a food company brings the strain and the customers. Set who owns yield and who owns the schedule in writing.",
+  "engineer": "Recombinant protein at food prices means downstream recovery decides the cost. Separation and drying, not the fermenter, are where the margin goes.",
+  "scientist": "Food-grade recombinant whey has to match a specification customers already know. Post-translational differences are the qualification risk.",
+  "policy": "India is hosting the first plant of its kind for a protein with no settled regulatory path in most markets. Approvals follow the plant here, not the other way round."
+ },
+ "checked": "2026-12-17"
+}

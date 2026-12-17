@@ -7,6 +7,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var sess = function () { try { return localStorage.getItem('ft-sess') || ''; } catch (e) { return ''; } };
+  /* The site keeps the session in a cookie too, so it can open signed-in pages. Hand it over after signing in,
+     and take it back on sign out. */
+  var cookie = function () { var s = sess(); if (!s) return Promise.resolve(); return fetch('/auth/session', { method: 'POST', headers: { Authorization: 'Bearer ' + s } }).catch(function () {}); };
+  var uncookie = function () { return fetch('/auth/session?out=1', { method: 'POST' }).catch(function () {}); };
+  /* Where to go after signing in: the locked page the reader came from (same site only). */
+  var NEXT = 'ft-next';
+  var nextOf = function (v) { return v && /^\/(?!\/)[^\s\\]*$/.test(v) && !/^\/me\//.test(v) ? v : ''; };
+  function goNext() { var n = ''; try { n = nextOf(localStorage.getItem(NEXT)); localStorage.removeItem(NEXT); } catch (e) {} if (n) { location.replace(n); return true; } return false; }
   function call(path, body) {
     var h = { 'Content-Type': 'application/json' }; if (sess()) h.Authorization = 'Bearer ' + sess();
     return fetch(BASE + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
@@ -69,8 +77,7 @@
   }
   function watchBox(me) {
     var w = me.watch || { plants: [] };
-    return '<div class="macct mwatch"><h2 class="side-h">Plants you follow</h2><div id="mwl" class="small">' + (w.plants.length ? 'Loading…' : 'None yet. Open <a href="/watch/">Plant watch</a> and press Follow on the plants that matter to you.') + '</div>' +
-      '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Email me every week: what moved at the plants I follow, funding deadlines coming up and new cases. Nothing new, no email.</label></div>';
+    return '<div class="macct mwatch"><h2 class="side-h">Plants you follow</h2><div id="mwl" class="small">' + (w.plants.length ? 'Loading…' : 'None yet. Open <a href="/watch/">Plant watch</a> and press Follow on the plants that matter to you.') + '</div></div>';
   }
   function paintWatch(me) {
     var el = $('#mwl'), w = me.watch || { plants: [] }; if (!el || !w.plants.length) return;
@@ -100,9 +107,16 @@
       } catch (e) { stop(e); }
     });
   }
-  function signin() {
-    M.innerHTML = '<form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
+  function signin(note) {
+    var back = ''; try { back = nextOf(localStorage.getItem(NEXT)); } catch (e) {}
+    if (!note && back) note = 'Sign in free to open that page. You will come straight back to it.';
+    M.innerHTML = (note ? '<p class="small" role="alert">' + note + '</p>' : '') + '<div id="mgoo"></div><form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
       '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
+    features().then(function (f) {
+      var box = $('#mgoo'); if (!f.google || !box) return;
+      /* Google's own button style (white, the four-colour G), so it reads as the sign-in people know */
+      box.innerHTML = '<a class="mgsi" href="/auth/google/start" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 16px;background:#fff;color:#1F1F1F;border:1px solid #747775;border-radius:24px;font:500 16px/1 Roboto,Arial,sans-serif;letter-spacing:.25px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a><p class="small mute mor">or use your email</p>';
+    });
     $('#mlogin').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
       token($('#mtsw')).then(function (t) { return call('/login', { email: $('#memail').value.trim(), token: t }); })
@@ -115,27 +129,65 @@
   }
   function list(me, d) {
     var L = d.labels;
-    M.innerHTML = '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
+    var pl = me.plan;
+    /* the header's Account menu reads these, so it can say who is signed in on every page */
+    try { localStorage.setItem('ft-email', me.email || ''); if (pl) localStorage.setItem('ft-plan', pl.label + ' plan'); } catch (e) {}
+    if (window.ftAcct) window.ftAcct();
+    hero(false);
+    M.innerHTML = (pl ? '<p class="small mtop"><b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') + '. Today: ' + ((pl.used || {}).ask || 0) + ' of ' + pl.ask_day + ' AI answers, ' + ((pl.used || {}).review || 0) + ' of ' + pl.review_day + ' reviews.</p>' : '') +
+      '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
       (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
         var f = p.facts || {}; return '<a class="mcard" href="#p=' + esc(p.id) + '"><b>' + esc(p.name) + '</b><span class="small mute">' + esc([L.sector[f.sector], L.stage[f.stage]].filter(Boolean).join(' · ') || 'No facts yet') + '</span>' + gateMini(p) +
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
       watchBox(me) +
-      '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' +
-      '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
-      '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
+      '<p class="small mute mset"><a href="#settings">Account settings</a>: your plan, emails and sign out.</p>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
-    var wk = $('#mwk'); if (wk) wk.addEventListener('change', function (e) { var w = me.watch || {}; call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     paintWatch(me);
+  }
+  /* The page header says "Your project file". On #settings it should talk about the account instead, so swap the
+     kicker, title, lede and tab title there and put the project wording back everywhere else. */
+  var HERO = null;
+  function hero(acct) {
+    var h = $('.hero'); if (!h) return;
+    var k = $('.kick', h), t = $('h1', h), l = $('.lede', h);
+    if (!HERO) HERO = { k: k && k.innerHTML, t: t && t.innerHTML, l: l && l.innerHTML, d: document.title };
+    if (k) k.innerHTML = acct ? 'Your account' : HERO.k;
+    if (t) t.innerHTML = acct ? 'Account <em>settings</em>' : HERO.t;
+    if (l) l.innerHTML = acct ? 'How you sign in, your plan and the emails we send you.' : HERO.l;
+    document.title = acct ? 'Account settings | First Tonne' : HERO.d;
+  }
+  var SET_CSS = '<style id="msetcss">.mset-v{max-width:640px}.mset-v .mrow2{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid #1F2733}' +
+    '.mset-v .mrow2:first-of-type{border-top:0;padding-top:4px}.mset-v .mlab{font:500 11px/1.6 Plex,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9AA4AD;margin:2px 0 0}' +
+    '.mset-v .mval p{margin:0 0 6px}.mset-v .mval .mcheck{margin:0 0 12px}.mset-v .mval .mcheck:last-child{margin-bottom:0}.mset-v .mplan{margin:0}' +
+    '.mset-v .mdelrow{margin:28px 0 0;padding-top:18px;border-top:1px solid #1F2733}.mset-v .mbk{margin-top:22px}@media (max-width:640px){.mset-v .mrow2{grid-template-columns:1fr}}</style>';
+  /* Account settings (/me/#settings): who is signed in, the plan and today's use, the two emails, sign out and,
+     kept small at the bottom, deleting the account. Reached from the header's Account menu. */
+  function settings(me) {
+    var w = me.watch || {};
+    try { localStorage.setItem('ft-email', me.email || ''); if (me.plan) localStorage.setItem('ft-plan', me.plan.label + ' plan'); } catch (e) {}
+    if (window.ftAcct) window.ftAcct();
+    hero(true);
+    var row = function (lab, val) { return '<div class="mrow2"><p class="mlab">' + lab + '</p><div class="mval">' + val + '</div></div>'; };
+    M.innerHTML = (document.getElementById('msetcss') ? '' : SET_CSS) + '<div class="mset-v">' +
+      row('Signed in as', '<p><b>' + esc(me.email) + '</b></p><button type="button" class="btn sm ghost" id="mout">Sign out</button>') +
+      row('Plan', planBox(me.plan)) +
+      row('Emails', '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in your projects&rsquo; sectors and your next open gate.</label>' +
+        '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Every week: what moved at the plants you follow, funding deadlines coming up and new cases. Nothing new, no email.</label>') +
+      '<p class="small mute mdelrow">Done with First Tonne? <button type="button" class="linkbtn small" id="mdel">Delete my account</button> and everything saved in it.</p>' +
+      '<p class="small mbk"><a href="#" id="mback">&larr; Back to your projects</a></p></div>';
+    $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; });
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
-    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
+    $('#mwk').addEventListener('change', function (e) { call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
+    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); location.href = '/'; }); });
     $('#mdel').addEventListener('click', function () {
-      var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete everything'; return; }
-      call('/me/delete').then(function () { localStorage.removeItem('ft-sess'); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+      var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete everything'; return; }
+      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); if (window.ftAcct) window.ftAcct(); hero(false); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
   function edit(p, d) {
     var L = d.labels, f = p.facts || {}, gt = L.gate || {};
+    hero(false);
     var opt = function (o, v) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + esc(o[k]) + '</option>'; }).join(''); };
     M.innerHTML = '<p class="small"><a href="#" id="mback">&larr; All projects</a></p><form class="aform mform" id="mf">' +
       '<label class="ail" for="mname">Project name</label><input id="mname" maxlength="120" required value="' + esc(p.name) + '" placeholder="e.g. Sodium-ion cathode plant">' +
@@ -175,26 +227,38 @@
       call('/project/delete', { id: p.id }).then(function () { location.hash = ''; load(); });
     });
   }
+  function planBox(p) {
+    if (!p) return '';
+    var u = p.used || {};
+    return '<p class="small mplan"><b>' + esc(p.label) + ' plan</b>' + (p.key === 'beta' ? ': everything on First Tonne, free while the site is in beta.' : '.') +
+      '<br><span class="mute">Today: ' + (u.ask || 0) + ' of ' + p.ask_day + ' AI answers, ' + (u.review || 0) + ' of ' + p.review_day + ' reviews. Resets at midnight UTC.</span></p>';
+  }
   function load() {
     if (!sess()) return signin();
+    cookie();
     msg('<span class="spin"></span> Opening your projects…');
     Promise.all([call('/me'), lib()]).then(function (r) {
       var me = syncWatch(r[0]), d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
       var p = h && me.projects.filter(function (x) { return x.id === h[1]; })[0];
-      if (p) edit(p, d); else list(me, d);
+      if (p) edit(p, d); else if (location.hash === '#settings') settings(me); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
   }
   function start() { features().then(function (f) {
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
-    var q = new URLSearchParams(location.search), stop = q.get('stop');
+    var q = new URLSearchParams(location.search), stop = q.get('stop'), nx = nextOf(q.get('next'));
+    if (nx) { try { localStorage.setItem(NEXT, nx); } catch (e) {} history.replaceState(null, '', '/me/' + location.hash);
+      /* already signed in on this device: refresh the cookie and go straight back */
+      if (sess()) { msg('<span class="spin"></span> Opening the page…'); return cookie().then(function () { if (!goNext()) load(); }); } }
     if (stop) { history.replaceState(null, '', '/me/'); return call('/stop', { stop: stop }).then(function () { msg('Done: you will get no more check-in emails. Your project files are kept; <a href="/me/">open them</a> any time.'); }, function (e) { msg(esc(e.message)); }); }
+    if (/^#e=/.test(location.hash)) { var why = location.hash; history.replaceState(null, '', '/me/');
+      return signin(why === '#e=google' ? 'Google sign-in did not complete. Please try again, or use your email below.' : 'Google sign-in is not switched on yet. Please use your email below.'); }
     var t = location.hash.match(/^#t=([\w-]{20,64})$/);
     if (t) {
       history.replaceState(null, '', '/me/'); msg('<span class="spin"></span> Signing you in…');
-      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
+      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); if (window.ftAcct) window.ftAcct(); return cookie(); }).then(function () { if (!goNext()) load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
     }
     load();
   }); }
   start();
-  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || !location.hash) load(); });
+  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
 })();

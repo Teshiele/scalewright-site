@@ -1,0 +1,81 @@
+{
+ "slug": "solar-foods-factory-01",
+ "name": "Factory 01 air-protein plant",
+ "org": "Solar Foods",
+ "tech": "Microbes grown on hydrogen, CO2 and air to make a protein powder (Solein)",
+ "sector": "food-ag",
+ "country": "Finland",
+ "place": "Vantaa",
+ "lat": 60.29,
+ "lon": 25.04,
+ "status": "operating",
+ "gate": "C",
+ "capacity": "Design capacity 160 tonnes of Solein a year, which the company says it reached in 2025; it plans to lift design capacity to 230 tonnes a year in 2026",
+ "target": "Hold full design capacity, lift it with productivity gains already shown at pilot scale, and reach a decision on the larger Factory 02, whose first phase is planned to be operational in 2028",
+ "case": "solar-foods-factory-01",
+ "watch": [
+  "unit-economics",
+  "policy"
+ ],
+ "why": "The first factory making food protein from air and electricity, a stepping stone to a much larger plant.",
+ "updates": [
+  {
+   "date": "2022-12-01",
+   "status": "planned",
+   "text": "The project was notified as a hydrogen IPCEI in September 2022 with up to EUR 110 million of state aid; Solar Foods received a first EUR 34 million grant in December 2022.",
+   "src": [
+    "sf-2024-04"
+   ]
+  },
+  {
+   "date": "2024-04-15",
+   "status": "operating",
+   "text": "Solar Foods opened Factory 01 in Vantaa, with up to 160 tonnes of Solein a year. Factory 02 would scale the process further.",
+   "src": [
+    "sf-2024-04",
+    "eb-2024-04"
+   ]
+  },
+  {
+   "date": "2025-10-20",
+   "status": "operating",
+   "text": "The company said Factory 01 had reached its productivity targets of 1 g/l/h and an oxygen to carbon dioxide ratio of 2.7, the parameters it needs to run at the full design capacity of 160 tonnes a year. It had produced Solein continuously for eight months before a summer maintenance break and ramped back up after it. It plans to raise design capacity to 230 tonnes in 2026 using gains already shown at its pilot facility, where productivity has reached 1.6 g/l/h, and said the first phase of Factory 02 is planned to be operational in 2028.",
+   "src": [
+    "sf-2025-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "sf-2024-04",
+   "title": "Opening the window to the food industry's future: the world's first factory growing food out of thin air launches",
+   "publisher": "Solar Foods (press release)",
+   "date": "2024-04-15",
+   "url": "https://solarfoods.com/wp-content/uploads/2024/04/Solar-Foods-press-release-15-April-2024-Opening-the-window-to-the-food-industrys-future-the-worlds-first-factory-growing-food-out-of-thin-air-launches.pdf"
+  },
+  {
+   "id": "eb-2024-04",
+   "title": "Solar Foods starts Factory01",
+   "publisher": "European Biotechnology",
+   "date": "2024-04",
+   "url": "https://european-biotechnology.com/latest-news/solar-foods-starts-factory01/"
+  },
+  {
+   "id": "sf-2025-10",
+   "title": "Solar Foods' Factory 01 has reached its productivity targets",
+   "publisher": "Solar Foods (press release)",
+   "date": "2025-10-20",
+   "url": "https://solarfoods.com/solar-foods-factory-01-has-reached-its-productivity-targets/"
+  }
+ ],
+ "vendor": "The productivity figures, the capacity numbers and the ramp account are the company's own statements.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A 160 tonne a year plant that reached its design capacity in 2025 and plans 230 tonnes in 2026. The value is in cost per tonne, and in whether Factory 02 follows.",
+  "board": "A deliberate small step: prove the product and the market before committing to industrial scale.",
+  "cto-founder": "Shows the demo-plant route: a modest factory sized to supply samples and approvals, funded partly by EU state aid.",
+  "engineer": "Gas fermentation with hydrogen and oxygen in the same broth. Mass transfer and gas safety are the scale-up questions.",
+  "scientist": "Pilot productivity is 1.6 g/l/h against 1.0 g/l/h at the plant. That gap between pilot and plant is the number to explain, not to average away.",
+  "policy": "Funded under a hydrogen IPCEI, so a test of whether EU hydrogen money can seed new food production."
+ }
+}

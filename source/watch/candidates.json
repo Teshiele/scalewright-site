@@ -1,0 +1,85 @@
+{
+ "note": "Coverage list for Plant watch: every deep tech first-of-a-kind plant that should be on the map. 'added' = slug of the plant file once written. Each candidate needs 2+ dated sources before it is added. Excluded: anything in the UAE or GCC or led by UAE/GCC developers, Sasol, Unilever, Nexeon, VentureOne.",
+ "items": [
+  {
+   "name": "Camaçari green hydrogen plant",
+   "org": "Unigel (Proquigel)",
+   "country": "Brazil",
+   "sector": "hydrogen",
+   "why": "Planned as Brazil's first industrial-scale green hydrogen plant at the Camaçari complex; delayed by the owner's restructuring",
+   "source": "https://bnamericas.com/en/news/brazils-proquigel-keeps-green-hydrogen-project-in-its-sights",
+   "added": "unigel-camacari-hydrogen"
+  },
+  {
+   "name": "Jorf Lasfar green ammonia demonstrator",
+   "org": "HydroJeel (INNOVX) with OCP and UM6P",
+   "country": "Morocco",
+   "sector": "hydrogen",
+   "why": "Demonstrator for renewable ammonia in Morocco, 100,000 t/yr targeted by 2026, with German PtX Development Fund support",
+   "source": "https://ammoniaenergy.org/articles/rfnbo-pre-certification-for-morocco-based-renewable-ammonia-project",
+   "added": "jorf-hydrogen-platform"
+  },
+  {
+   "name": "Richmond biomanufacturing plant",
+   "org": "Liberation Labs",
+   "country": "United States",
+   "sector": "food-ag",
+   "why": "Purpose-built commercial precision fermentation plant for contract production; still open, and a US plant would push North America above 30 per cent of the map",
+   "source": "https://www.foodnavigator.com/Article/2023/04/14/liberation-labs-moves-closer-to-easing-precision-fermentation-bottlenecks-with-30m-in-equipment-funding/",
+   "added": ""
+  },
+  {
+   "name": "Gennova mRNA vaccine manufacturing facility",
+   "org": "Gennova Biopharmaceuticals",
+   "country": "India",
+   "sector": "pharma",
+   "why": "India's first mRNA vaccine production site; needs two dated sources with site, capacity and status before it can be added",
+   "source": "https://shaastramag.iitm.ac.in/lead-story/messengers-life-saving-mission",
+   "added": ""
+  },
+  {
+   "name": "Biovac end-to-end vaccine manufacturing facility",
+   "org": "The Biovac Institute",
+   "country": "South Africa",
+   "sector": "pharma",
+   "why": "New Cape Town facility for end-to-end African-made vaccines, the first partner of the Afrigen mRNA hub; needs a second dated source before it is added.",
+   "source": "https://www.dailymaverick.co.za/article/2025-11-06-biovac-launches-state-of-the-art-cape-town-lab-to-manufacture-end-to-end-vaccines"
+  },
+  {
+   "name": "Brandenburg an der Havel perovskite tandem module line",
+   "org": "Oxford PV",
+   "country": "Germany",
+   "sector": "solar-wind",
+   "why": "Site of the world's first commercial sale of perovskite-silicon tandem modules (September 2024), 100 MW nameplate; needs a dated 2026 source on whether the line is still producing after the Trinasolar and First Solar licensing deals",
+   "source": "https://www.pv-tech.org/oxford-pv-ships-first-commercial-perovskite-tandem-modules/",
+   "added": ""
+  },
+  {
+   "name": "ATLab Indianapolis",
+   "org": "Orano Med",
+   "country": "United States",
+   "sector": "pharma",
+   "why": "Sister plant to ATLab Valenciennes for lead-212 alpha therapies, reported as being commissioned; needs two dated sources with status",
+   "source": "https://manufacturingchemist.com/orano-med-europe-first-industrial-scale-lead-212-radioligand",
+   "added": ""
+  },
+  {
+   "name": "3D-printed orthopaedic implant line, AMTZ",
+   "org": "Medi-Mold with OIC International and AddUp",
+   "country": "India",
+   "sector": "medtech",
+   "why": "Announced as India's first 3D-printed orthopaedic implant facility at the Andhra Pradesh MedTech Zone, over Rs 100 crore; only a memorandum of understanding so far, needs a second dated source and a start date",
+   "source": "https://biospectrumindia.com/news/93/27043/medi-mold-announces-rs-100-cr-investment-to-set-up-indias-first-3d-printed-ortho-implant-facility.html",
+   "added": ""
+  },
+  {
+   "name": "QUT Pioneer BioPilot",
+   "org": "Queensland University of Technology",
+   "country": "Australia",
+   "sector": "synbio",
+   "why": "A$18m food-grade fermentation pilot plant at Mackay, already used by Eclipse Ingredients for lactoferrin; check whether it counts as an open pilot plant rather than a first commercial plant",
+   "source": "https://www.forbes.com.au/covers/innovation/18m-bioreactor-upgrade-in-sugar-country-aims-high-but-scaling-challenges-loom/",
+   "added": ""
+  }
+ ]
+}

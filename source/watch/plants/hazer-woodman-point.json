@@ -1,0 +1,83 @@
+{
+ "slug": "hazer-woodman-point",
+ "name": "Hazer commercial demonstration plant",
+ "org": "Hazer Group, at Water Corporation's Woodman Point wastewater treatment plant",
+ "tech": "Methane pyrolysis over an iron ore catalyst, splitting biogas into hydrogen and solid graphite instead of CO2",
+ "sector": "hydrogen",
+ "country": "Australia",
+ "place": "Woodman Point, Munster, Western Australia",
+ "lat": -32.14,
+ "lon": 115.77,
+ "status": "paused",
+ "gate": "B",
+ "capacity": "About 100 tonnes of hydrogen a year and 380 tonnes of synthetic graphite a year, from sewage biogas",
+ "target": "New equipment to be installed and tested in 2027, per the proponent's October 2026 review",
+ "watch": [
+  "scale-physics",
+  "ramp-up",
+  "unit-economics",
+  "timing"
+ ],
+ "why": "The first commercial-scale run of the Hazer process, which makes hydrogen without a CO2 stream by turning the carbon into graphite. Whether the reactor can run for long periods, and whether the graphite sells, decide if the route is more than a laboratory result.",
+ "updates": [
+  {
+   "date": "2022-06-01",
+   "status": "commissioning",
+   "text": "Construction and commissioning completed and first biogas introduced; the move to hot operations was then delayed by heat exchanger fabrication problems (HyResource).",
+   "src": [
+    "hyres-hazer"
+   ]
+  },
+  {
+   "date": "2024-01-01",
+   "status": "ramping",
+   "text": "First hydrogen and graphite produced, about 18 months after construction finished.",
+   "src": [
+    "hyres-hazer"
+   ]
+  },
+  {
+   "date": "2024-11-01",
+   "status": "ramping",
+   "text": "Over 450 hours of stable operation in one campaign and more than 1,250 hours in total, per the project record.",
+   "src": [
+    "hyres-hazer"
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "status": "paused",
+   "text": "Recorded as between hydrogen production campaigns, with new equipment being designed for installation and testing in 2027. ARENA's own project page, last updated June 2022, puts the funded project's end at 30 September 2026.",
+   "src": [
+    "hyres-hazer",
+    "arena-hazer"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "hyres-hazer",
+   "title": "Hazer Commercial Demonstration Plant",
+   "publisher": "HyResource, CSIRO",
+   "date": "2026-10-11",
+   "url": "https://research.csiro.au/hyresource/hazer-commercial-demonstration-plant/"
+  },
+  {
+   "id": "arena-hazer",
+   "title": "The Hazer Process: Commercial Demonstration Plant",
+   "publisher": "Australian Renewable Energy Agency (ARENA)",
+   "date": "2022-06-03",
+   "url": "https://arena.gov.au/projects/the-hazer-process-commercial-demonstration-plant/"
+  }
+ ],
+ "vendor": "Hazer Group describes the process and its graphite as a saleable co-product; treat performance and product claims as the company's own until buyers confirm them.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "AUD 9.41m of ARENA money against a capital cost put at AUD 22.6m to 25m, for a plant making about 100 tonnes of hydrogen a year. The return depends on graphite, not hydrogen.",
+  "board": "First product came about 18 months after construction finished, and the plant is now between campaigns while new equipment is designed. Ask what the reactor failed at before approving the next spend.",
+  "cto-founder": "A reactor that runs in campaigns, not continuously, is a Gate B result, not a Gate D one. Hours of stable operation is the number to publish.",
+  "engineer": "Heat exchanger fabrication delayed hot operations by about 18 months. Solids handling and carbon build-up in the reactor are the parts to design for, not the chemistry.",
+  "scientist": "Methane pyrolysis makes solid carbon rather than CO2. The open question is whether the graphite's form and purity hold steady over long runs, because that is what makes it sellable.",
+  "policy": "Public money funded construction and three years of operation. The useful disclosure from it is run hours and failure causes, which this project has published in lessons-learned reports."
+ }
+}

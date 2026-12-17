@@ -1,0 +1,64 @@
+{
+ "slug": "talus-kenya-nut",
+ "name": "talusOne on-farm green ammonia unit",
+ "org": "Talus Renewables with Kenya Nut Company",
+ "tech": "Modular solar-powered electrolysis and small-scale ammonia synthesis on a farm",
+ "sector": "hydrogen",
+ "country": "Kenya",
+ "place": "Morendat farm, Naivasha",
+ "lat": -0.72,
+ "lon": 36.43,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "About 1 tonne of green ammonia a day, powered by a 2.1 MW solar farm",
+ "target": "Not stated in the sources used here",
+ "watch": [
+  "unit-economics",
+  "scale-physics"
+ ],
+ "why": "Described as the first commercial on-site green ammonia system, making fertiliser where it is used instead of in a large central plant.",
+ "updates": [
+  {
+   "date": "2023-10-11",
+   "status": "planned",
+   "text": "Reported as coming online at Kenya Nut Company, producing about 1 tonne of ammonia a day on the farm.",
+   "src": [
+    "yale-2023-10"
+   ]
+  },
+  {
+   "date": "2023-12-01",
+   "status": "commissioning",
+   "text": "Kenya Nut Company said the talusOne unit, Talus's first deployment, had been installed at its Morendat farm in Naivasha, powered by a 2.1 MW solar farm (company release).",
+   "src": [
+    "prn-2023-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "yale-2023-10",
+   "title": "Farm in Kenya First to Produce Fossil-Free Fertilizer On Site",
+   "publisher": "Yale Environment 360",
+   "date": "2023-10-11",
+   "url": "https://e360.yale.edu/digest/small-green-ammonia-plant-farm-kenya"
+  },
+  {
+   "id": "prn-2023-12",
+   "title": "Kenya Nut Company Installs First Commercial On-Site Green Ammonia System for Carbon-Free Fertilizer Production",
+   "publisher": "PR Newswire (company release)",
+   "date": "2023-12-01",
+   "url": "https://prnewswire.com/news-releases/kenya-nut-company-installs-first-commercial-on-site-green-ammonia-system-for-carbon-free-fertilizer-production-302002774.html"
+  }
+ ],
+ "seats": {
+  "investor": "The opposite bet to giant plants: many small units near farms. The model depends on unit cost falling as more are built, which one unit cannot show.",
+  "board": "A first unit installed in December 2023, with no published output since in these sources. Ask for run hours and tonnes made before backing more.",
+  "cto-founder": "Scale out instead of scale up: one tonne a day, repeated. The first unit has to prove reliability with farm staff, not plant operators.",
+  "engineer": "Solar-only power for about 1 tonne a day of ammonia. Small synthesis loops lose heat and efficiency, and daily solar cycling stresses the equipment.",
+  "scientist": "Haber-Bosch chemistry at a tiny scale. Catalyst behaviour under frequent start-stop is the less-studied part.",
+  "policy": "Fertiliser made on the farm cuts import dependence and freight cost in East Africa. A model to watch for distributed supply."
+ },
+ "vendor": true,
+ "checked": "2026-12-17"
+}

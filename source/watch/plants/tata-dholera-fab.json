@@ -1,0 +1,66 @@
+{
+ "slug": "tata-dholera-fab",
+ "name": "Tata Electronics Dholera semiconductor fab",
+ "org": "Tata Electronics with Powerchip Semiconductor Manufacturing Corporation",
+ "tech": "Mature node wafer fabrication, with technology and execution support transferred from PSMC",
+ "sector": "semis",
+ "country": "India",
+ "place": "Dholera special investment region, Gujarat",
+ "lat": 22.25,
+ "lon": 72.18,
+ "status": "building",
+ "gate": "C",
+ "capacity": "Company figure: up to 50,000 wafers a month, with access to 28nm, 40nm, 55nm, 90nm and 110nm processes",
+ "target": "Commercial operations expected in mid-2028, after an earlier target of the end of 2026",
+ "watch": [
+  "timing",
+  "partner",
+  "quality",
+  "unit-economics"
+ ],
+ "why": "India's first commercial wafer fab, and a clean case of a first plant starting on an older node than it announced. The slip from end-2026 to mid-2028 is the lesson.",
+ "updates": [
+  {
+   "date": "2026-07-20",
+   "status": "building",
+   "text": "Reports said the fab would rely primarily on 90nm rather than the 28nm node named in Tata's annual report for the year to March 2025, and the technology minister said commercial operations are now expected in mid-2028 against a previous target of the end of 2026. PSMC said technology transfers are normally introduced gradually, starting with more mature nodes; Tata said the plan had always been to start with 55nm and 90nm before introducing 28nm.",
+   "src": [
+    "tf-node"
+   ]
+  },
+  {
+   "date": "2026-11-25",
+   "status": "building",
+   "text": "The Tata Sons chairman and the Tata Electronics board visited Dholera to review progress. The investment was put at up to INR 91,000 crore, about USD 11bn, for capacity of up to 50,000 wafers a month across 28nm to 110nm processes with PSMC. No construction detail or first-chip date was given.",
+   "src": [
+    "dg-visit"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tf-node",
+   "title": "Tata’s India fab reportedly to launch at 90nm, instead of 28nm; commercial production delayed to mid-2028",
+   "publisher": "TrendForce",
+   "date": "2026-07-20",
+   "url": "https://www.trendforce.com/news/2026/07/20/news-tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028/"
+  },
+  {
+   "id": "dg-visit",
+   "title": "Tata Sons chairman Chandrasekaran visits Dholera to review semiconductor fab progress",
+   "publisher": "DeshGujarat",
+   "date": "2026-11-25",
+   "url": "https://deshgujarat.com/2026/11/25/tata-sons-chairman-chandrasekaran-visits-dholera-to-review-semiconductor-fab-progress/"
+  }
+ ],
+ "vendor": "The investment and wafer capacity are the company's own figures. The node change is reported, not confirmed in a company statement in these sources.",
+ "seats": {
+  "investor": "About USD 11bn against commercial operations now expected mid-2028, roughly 18 months later than announced, and starting on an older node. Both change the revenue case.",
+  "board": "The first public schedule and the first public node both moved. Ask which other announced parameters are still targets rather than commitments.",
+  "cto-founder": "The partner says technology transfer normally starts at mature nodes. If your plan assumes the headline node on day one, you are planning someone else's ramp.",
+  "engineer": "Starting at 90nm and adding 28nm later means tool sets, process control and yield learning are staged. Capacity figures assume the fully equipped end state.",
+  "scientist": "Node names describe a process generation, not a product. What matters for yield is the maturity of the transferred process, not the number.",
+  "policy": "A first fab for the region carries public support and a national timetable. The slip to mid-2028 is the number to track, not the groundbreaking."
+ },
+ "checked": "2026-12-17"
+}

@@ -1,0 +1,66 @@
+{
+ "slug": "madiba-diamniadio",
+ "name": "MADIBA multi-vaccine plant",
+ "org": "Institut Pasteur de Dakar",
+ "tech": "Multi-vaccine fill and manufacture, building on the institute's yellow fever vaccine production",
+ "sector": "pharma",
+ "country": "Senegal",
+ "place": "Diamniadio, near Dakar",
+ "lat": 14.73,
+ "lon": -17.18,
+ "status": "building",
+ "gate": "C",
+ "capacity": "Sponsors' figure: up to 300 million vaccine doses a year once fully operational",
+ "target": "The project is projected for 2030",
+ "watch": [
+  "financing",
+  "timing",
+  "market",
+  "policy"
+ ],
+ "why": "West Africa's first large multi-vaccine plant, funded by development finance in tranches. The gap between the 300 million dose figure and a 2030 date is where the risk sits.",
+ "updates": [
+  {
+   "date": "2024-12-13",
+   "status": "building",
+   "text": "The IFC arranged a USD 45m package for the MADIBA project at Diamniadio: a USD 15m IFC loan and USD 30m raised from the US International Development Finance Corporation and the African Development Bank, alongside an earlier USD 3m DFC technical assistance grant and USD 14m of grant funding supported in 2021. Once fully operational the plant is to produce up to 300 million doses a year. No completion date was given.",
+   "src": [
+    "ifc-madiba"
+   ]
+  },
+  {
+   "date": "2026-04-16",
+   "status": "building",
+   "text": "At a meeting in Diamniadio, officials put the remaining funding gap at about EUR 9m to accelerate the scaling up of industrial capacity, and the project was described as projected for 2030. The institute has begun gradually resuming yellow fever vaccine production, halted for several years. The director-general said local end-to-end capacity 'may take time, but it is a sustainable investment'.",
+   "src": [
+    "seneweb-gap"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ifc-madiba",
+   "title": "IFC and partners support Institut Pasteur de Dakar to boost vaccine manufacturing for Africa",
+   "publisher": "International Finance Corporation",
+   "date": "2024-12-13",
+   "url": "https://ifc.org/en/pressroom/2024/ifc-and-partners-support-institut-pasteur-de-dakar-to-boost-vaccine-manufacturing-for-africa"
+  },
+  {
+   "id": "seneweb-gap",
+   "title": "Senegal’s vaccine ambition faces EUR 9 million funding gap to achieve pharmaceutical sovereignty",
+   "publisher": "Seneweb",
+   "date": "2026-04-16",
+   "url": "https://www.seneweb.com/en/news/Societe/senegals-vaccine-ambition-faces-eur9-million-funding-gap-to-achieve-pharmaceutical-sovereignty_n_489824.html"
+  }
+ ],
+ "vendor": "The 300 million dose capacity is the sponsors' figure for full operation. No construction milestone or commissioning date appears in these sources.",
+ "seats": {
+  "investor": "A USD 45m package against a plant projected for 2030, with a EUR 9m gap still open in 2026. Funding is arriving in pieces, which is how first plants slip.",
+  "board": "Two years after the financing was announced the completion date moved out to 2030. Ask for the construction schedule, not the dose figure.",
+  "cto-founder": "The institute is restarting yellow fever production while building a multi-vaccine plant. Doing both at once competes for the same scarce qualified people.",
+  "engineer": "A multi-vaccine facility means changeover, segregation and cleaning validation across products. That design choice, not the building, sets the usable output.",
+  "scientist": "300 million doses a year is a design figure for full operation across a product mix that is not yet named in these sources.",
+  "policy": "Development finance from the IFC, DFC and AfDB is paying for regional supply security. The 2030 date is the number to hold the programme to."
+ },
+ "checked": "2026-12-17"
+}

@@ -1,0 +1,74 @@
+{
+ "slug": "fortescue-christmas-creek-green-metal",
+ "name": "Christmas Creek green metal project",
+ "org": "Fortescue",
+ "tech": "Hydrogen-based reduction of iron ore followed by an electric smelting furnace, aiming at high-purity iron from Pilbara ore",
+ "sector": "heavy-industry",
+ "country": "Australia",
+ "place": "Christmas Creek mine, Pilbara, Western Australia",
+ "lat": -22.36,
+ "lon": 119.68,
+ "status": "commissioning",
+ "gate": "B",
+ "capacity": "Not stated in the sources used here; reported as a trial unit to be optimised before larger volumes",
+ "target": "Testing and optimisation of the furnace before scaling up, with no public date",
+ "watch": [
+  "scale-physics",
+  "quality",
+  "unit-economics",
+  "ramp-up"
+ ],
+ "why": "Pilbara ore is low grade, and the usual direct-reduction and electric-arc route is built for higher-grade feed. This plant is the test of whether a hydrogen reduction and electric smelting combination can make saleable iron from it at all.",
+ "updates": [
+  {
+   "date": "2024-08-01",
+   "status": "building",
+   "text": "Site works began at the Christmas Creek mine.",
+   "src": [
+    "hyres-cc"
+   ]
+  },
+  {
+   "date": "2026-08-19",
+   "status": "commissioning",
+   "text": "Fortescue reported first hot metal from the project, the first successful use of its electric smelting furnace, using a blended feedstock while the unit was brought online in stages.",
+   "src": [
+    "mt-cc"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "status": "commissioning",
+   "text": "Project record, reviewed with the proponent in December 2026, still lists commissioning of the electric smelting furnace as in progress, with about USD 50m of capital invested.",
+   "src": [
+    "hyres-cc"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "hyres-cc",
+   "title": "Christmas Creek Green Iron Trial Commercial Plant",
+   "publisher": "HyResource, CSIRO",
+   "date": "2026-12-17",
+   "url": "https://research.csiro.au/hyresource/christmas-creek-green-iron-trial-commercial-plant/"
+  },
+  {
+   "id": "mt-cc",
+   "title": "Fortescue's Green Metal Project produces first hot metal",
+   "publisher": "Mining Technology",
+   "date": "2026-08-19",
+   "url": "https://www.mining-technology.com/news/fortescues-green-metal-project-first-hot-metal/"
+  }
+ ],
+ "vendor": "First hot metal was announced by Fortescue; no independent figures on yield, purity or energy use have been published.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "About USD 50m of capital for a trial unit, inside a company spending far more on Pilbara energy. The question is not this plant's return but whether it unlocks a use for low-grade ore.",
+  "board": "First metal came two years after site works began, and commissioning is still listed as in progress. Ask for the metal's analysis and the furnace's availability before any scale-up decision.",
+  "cto-founder": "First hot metal from a blended feedstock is not proof on the real ore. Define now what feed grade and purity would count as a pass.",
+  "engineer": "Electric smelting is being asked to carry the slag volume that low-grade ore creates. Refractory life, tapping and slag chemistry are where this will be won or lost.",
+  "scientist": "Hydrogen reduction of hematite is well understood in the laboratory. What is unproven here is gangue behaviour at commercial residence times with Pilbara ore.",
+  "policy": "Green iron is being promoted as an export industry. This single trial is the evidence base for whether that can use the ore Australia actually mines."
+ }
+}

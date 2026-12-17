@@ -1,0 +1,65 @@
+{
+ "slug": "ocp-tarfaya-ammonia",
+ "name": "Tarfaya green ammonia plant",
+ "org": "OCP Group",
+ "tech": "Wind and solar powered electrolysis with desalinated water, feeding ammonia synthesis",
+ "sector": "hydrogen",
+ "country": "Morocco",
+ "place": "Near Tarfaya, southern Morocco",
+ "lat": 27.94,
+ "lon": -12.92,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "About 1 million tonnes of ammonia a year, rising to about 3 million, on 3.8 GW of wind and solar",
+ "target": "1 Mt a year by 2027 and about 3 Mt by 2032 (company targets)",
+ "watch": [
+  "financing",
+  "timing",
+  "scale-physics"
+ ],
+ "why": "A fertiliser maker planning to replace imported ammonia with its own renewable ammonia at million-tonne scale, one of the first such plants in Africa.",
+ "updates": [
+  {
+   "date": "2023-06-26",
+   "status": "planned",
+   "text": "OCP announced a $7 billion renewable ammonia plant near Tarfaya, part of a $13 billion plan: 200,000 tonnes a year from 2026, 1 million by 2027 and 3 million from 2032, powered by 3.8 GW of wind and solar with desalinated water.",
+   "src": [
+    "aea-2023-06"
+   ]
+  },
+  {
+   "date": "2025-06-13",
+   "status": "planned",
+   "text": "Tarfaya Green Ammonia received RFNBO pre-certification from CertifHy, meaning its plans meet EU rules for renewable fuels. Targets restated as 1 Mt a year by 2027 and about 3 Mt by 2032.",
+   "src": [
+    "aea-2025-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "aea-2023-06",
+   "title": "OCP Group: renewable ammonia production facility planned for southern Morocco",
+   "publisher": "Ammonia Energy Association",
+   "date": "2023-06-26",
+   "url": "https://ammoniaenergy.org/articles/ocp-group-renewable-ammonia-production-facility-planned-for-southern-morocco"
+  },
+  {
+   "id": "aea-2025-06",
+   "title": "RFNBO pre-certification for Morocco-based renewable ammonia project",
+   "publisher": "Ammonia Energy Association",
+   "date": "2025-06-13",
+   "url": "https://ammoniaenergy.org/articles/rfnbo-pre-certification-for-morocco-based-renewable-ammonia-project"
+  }
+ ],
+ "seats": {
+  "investor": "A $7 billion plant with its own buyer: OCP uses ammonia in its fertilisers. A captive offtaker removes the biggest risk most green ammonia projects face.",
+  "board": "The 2026 first-phase target from 2023 had become 1 Mt by 2027 in 2025 reporting. Track whether dates hold as construction starts.",
+  "cto-founder": "EU RFNBO pre-certification came before construction. Designing for the certification rules early keeps export markets open.",
+  "engineer": "3.8 GW of wind and solar plus desalination feeding electrolysers and ammonia synthesis in a remote coastal desert. Water, storage and load-following are the design risks.",
+  "scientist": "Uses desalinated seawater for electrolysis. Water purity and brine handling add steps that grid-tied plants elsewhere avoid.",
+  "policy": "Morocco's largest renewable ammonia project and an EU-certified route to export. A marker for North African green ammonia supply to Europe."
+ },
+ "vendor": false,
+ "checked": "2026-12-17"
+}
