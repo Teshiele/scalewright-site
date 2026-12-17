@@ -31,7 +31,7 @@
 .mkwhy{margin-top:22px}.mkfirm{margin-top:10px}
 @media (max-width:640px){.mkf{grid-template-columns:1fr 1fr}.mkst{grid-template-columns:repeat(3,1fr);row-gap:12px}.mkhead .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.mkmeter span,.mkst li span,.mkcard{transition:none}}
-#mk input:not([type]),#mk input[type=date]{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;background:#07090D;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--paper);font:inherit}
+#mk input:not([type]),#mk input[type=date],#mk input[type=number],#mk input[type=month]{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;background:#07090D;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--paper);font:inherit}
 #mk input:not([type]):focus,#mk input[type=date]:focus{outline:none;border-color:var(--o)}
 #mk .aform .ail{display:block}
 /* The brief document: a paper page inside the night site, so it reads (and prints) like a real document. */
@@ -66,7 +66,8 @@
 .mkmore{margin:4px 0 14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .mkmore summary{cursor:pointer;font-weight:600}.mkmore[open] summary{margin-bottom:10px}
 .mkramp{display:grid;gap:8px;margin:0 0 14px}
-.mkramp-r{display:grid;grid-template-columns:90px 1fr 110px;gap:8px;align-items:center}
+.mkramp-r{display:grid;grid-template-columns:84px minmax(0,1fr) 88px;gap:8px;align-items:center}
+.mkramp-r input{min-width:0;padding:11px 12px !important}
 .mkramp-r input{margin:0 !important}
 #b-unit{max-width:160px}
 .mkstep{margin:0 0 14px}.mkgo{margin:22px 0}.mkpdf{margin:0 0 10px}
