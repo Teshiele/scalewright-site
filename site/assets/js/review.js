@@ -184,7 +184,7 @@
       '<div class="apair">' + (j.questions.length ? '<div class="ablk aq5"><p class="kk">Ask these first</p><ol>' + j.questions.map(function (q) { return '<li>' + inline(q, j.sources) + '</li>'; }).join('') + '</ol></div>' : '') +
       (j.missing.length ? '<div class="ablk aflags"><p class="kk">Missing for this stage</p><ul>' + j.missing.map(function (m) { return '<li>' + (m.gate ? '<span class="rpill na">Gate ' + m.gate + '</span> ' : '') + inline(m.item, j.sources) + '</li>'; }).join('') + '</ul></div>' : '') + '</div>' +
       working(j) +
-      '<div class="aact"><button type="button" class="btn sm" id="rword">Download the review</button><button type="button" class="btn sm ghost" id="rcopy">Copy</button></div>' +
+      '<div class="aact"><button type="button" class="btn sm" id="rword">Download the review</button><button type="button" class="btn sm ghost" id="rcopy">Copy</button></div><div id="amk"></div>' +
       (j.sources.length ? '<div class="asrc"><h2 class="side-h">Sources</h2><ol>' + j.sources.map(function (s) { return '<li value="' + s.n + '"><a href="' + esc(s.url) + '"' + (/^https?:/.test(s.url) ? ' rel="noopener"' : '') + '>' + esc(s.label) + '</a></li>'; }).join('') + '</ol></div>' : '') +
       '<p class="note">Written by an AI model from the text of your document, the sources listed and published calculators. It did not see charts or pictures. It can be wrong: check the sources, and treat it as a first, sceptical read, not advice. Your document was not stored.</p></article>' +
       '<aside class="aside">' + (cases ? '<div class="ablk"><h2 class="side-h">Closest cases</h2><ul class="rcases">' + cases + '</ul></div>' : '') +
@@ -193,6 +193,20 @@
       window.FTACC.offer(sv, function () { return { title: j.title, headline: (RATE[v.rating] || RATE.unclear)[0] + ': ' + v.headline, kind: 'review', q: '', link: '', facts: null }; }); }
     $('#rcopy').addEventListener('click', function () { var b = $('#rcopy'); navigator.clipboard.writeText(plain(j)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); }); });
     $('#rword').addEventListener('click', function () { word(j, by); });
+    mkWire(j, v);
+  }
+  // "Draft a brief for this step": offer a manufacturing brief when the document is about making something.
+  // Only the review's title goes into the brief; the document's own text never leaves this page.
+  function mkWire(j, v) {
+    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B) return;
+    var text = [j.title, v.headline, v.summary].concat(j.findings.map(function (f) { return f.title || ''; })).join(' '), caps = B.caps(text);
+    if (!caps.length) return;
+    B.counts(function (c) {
+      var n = c ? B.best(c, caps) : 0;
+      box.innerHTML = '<div class="amk"><p class="kick">Need a partner to run the next step?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne match this work. ' : '') +
+        'Turn it into a manufacturing brief in two minutes. Firms see it without your name; you choose whom to meet.</p><button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
+      $('#amkgo').addEventListener('click', function () { B.go({ product: j.title, steps: caps, scale: B.scale(j.stage || ''), title: j.title, from: 'review' }); });
+    });
   }
   function strip(t) { return String(t || '').replace(/\*\*/g, '').replace(/\(calc: ([^)]+)\)/g, '($1)'); }
   function plain(j) {

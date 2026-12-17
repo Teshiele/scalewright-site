@@ -16,7 +16,7 @@ const DAYS = 90; // the account service keeps sessions for 90 days
 // Paths anyone can open. A path is public if it is a root-level file (robots.txt, sitemap.xml, llms.txt,
 // favicon, search verification files) or starts with one of these.
 const PUBLIC = ['/about/', '/book/', '/privacy/', '/reference/', '/read/', '/library/', '/field-guide/',
-  '/five-gates/', '/scorecard/', '/course/', '/me/', '/b/', '/auth/'];
+  '/five-gates/', '/scorecard/', '/course/', '/me/', '/b/', '/auth/', '/makers/capabilities/'];
 // Inside /assets/, only the book companion downloads are locked; styles, scripts, fonts and images are not.
 const LOCKED_ASSETS = ['/assets/tools/'];
 

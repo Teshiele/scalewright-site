@@ -202,6 +202,7 @@ export default {
         return fail('That did not work.', 500, origin);
       }
     }
+    if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
     if (request.method === 'GET' && path === '/auth/google/start') return ACC.googleStart(env, url);

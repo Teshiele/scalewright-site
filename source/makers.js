@@ -139,7 +139,10 @@
   function form() {
     wait();
     meta().then(function () {
-      var draft = {}; try { draft = JSON.parse(sessionStorage.getItem(draftKey) || '{}'); } catch (e) {}
+      var draft = {}; try { draft = JSON.parse(sessionStorage.getItem(draftKey) || localStorage.getItem('ft-brief-next') || '{}'); localStorage.removeItem('ft-brief-next'); } catch (e) {}
+      // From a capability page: /makers/?cap=<step>#new starts the brief with that step picked.
+      var qcap = (location.search.match(/[?&]cap=([a-z0-9-]+)/) || [])[1];
+      if (qcap && !(draft.steps || []).length) { draft.steps = [qcap]; draft.from = 'capability'; }
       var rrow = function (st, ph) { return '<div class="mkramp-r" data-st="' + st + '"><span class="small">' + RSTAGE[st] + '</span><input class="mkr-q" type="number" min="0" step="any" inputmode="decimal" placeholder="' + ph + '" aria-label="' + RSTAGE[st] + ' quantity"><input class="mkr-w" maxlength="12" placeholder="When" aria-label="' + RSTAGE[st] + ' when"></div>'; };
       M.innerHTML = back('#', 'Your briefs') + '<form class="aform mkform" id="mkb">' +
         '<p class="small mute mkstep">Step 1 of 2 &middot; The facts. Next, our editor turns them into a brief you approve.</p>' +
@@ -203,6 +206,8 @@
         try { sessionStorage.setItem(draftKey, JSON.stringify(d)); } catch (e) {}
       };
       fill(draft); $('#mkb').addEventListener('input', meter); meter();
+      var FROM = { briefing: 'your briefing', review: 'your red-team review', project: 'your project file', route: 'the route library', capability: 'the capability directory' };
+      if (FROM[draft.from]) { var nb = document.createElement('p'); nb.className = 'small mkfrom'; nb.innerHTML = 'Started from ' + FROM[draft.from] + '. We filled in what we could; check each fact and add the rest.'; $('.mkstep').after(nb); }
       $('#b-trial').addEventListener('change', function () { $('#b-trialn').hidden = !$('#b-trial').checked; });
       $('#mkb').addEventListener('submit', function (e) {
         e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'), d = read(); btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';

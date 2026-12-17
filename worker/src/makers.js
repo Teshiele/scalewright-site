@@ -75,6 +75,26 @@ export async function meta(env) {
   return { listed, profiles: rows.length, by_sector: bySector, by_region: byRegion, taxonomy: { types: tax.types || {}, sectors: tax.sectors || {}, scale: tax.scale || {}, capabilities: tax.capabilities || {} } };
 }
 
+// Public counts for the capability pages and "who makes this?" links: numbers only, never a firm.
+// A cell under 3 is reported as 0 with few:true, so a count can never point at one firm.
+let CNT = null;
+export async function counts(env) {
+  if (CNT && Date.now() - CNT.t < 600000) return CNT.v;
+  const tax = (await kv(env, 'taxonomy')) || {};
+  const rows = (await env.APP.prepare('SELECT sectors, region, scale, capabilities FROM firms').all()).results || [];
+  const cap = {}, capScale = {}, capRegion = {}, sector = {};
+  const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  rows.forEach((r) => {
+    const caps = J(r.capabilities, []), scales = J(r.scale, []);
+    J(r.sectors, []).forEach((s) => inc(sector, s));
+    caps.forEach((c) => { inc(cap, c); scales.forEach((sc) => inc(capScale, c + '|' + sc)); if (r.region) inc(capRegion, c + '|' + r.region); });
+  });
+  const floor = (o) => { const out = {}; for (const k in o) out[k] = o[k] >= 3 ? o[k] : 0; return out; };
+  const v = { profiles: rows.length, capability: floor(cap), capability_scale: floor(capScale), capability_region: floor(capRegion), sector: floor(sector),
+    labels: { capabilities: tax.capabilities || {}, sectors: tax.sectors || {}, scale: tax.scale || {} }, updated: new Date().toISOString().slice(0, 10) };
+  CNT = { t: Date.now(), v }; return v;
+}
+
 export async function search(env, body) {
   const sector = clip(body.sector, 40), cap = clip(body.capability, 40), scale = clip(body.scale, 20), region = clip(body.region, 40);
   const where = [], args = [];
