@@ -85,6 +85,23 @@
       applyFilter();
     });
   });
+  /* ---- your seat: one line per plant on what it means for you (kept on this device) ---- */
+  var K_SEAT = 'ft-seat';
+  function paintSeat(v) {
+    $$('.pw-seat').forEach(function (b) { var on = b.dataset.seat === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $$('.pw-cs').forEach(function (x) { x.hidden = x.dataset.seat !== v; });
+    var sls = $('.pw-sls'); if (sls) { sls.classList.toggle('picked', !!v); $$('.pw-sl').forEach(function (x) { x.classList.toggle('on', x.dataset.seat === v); }); }
+  }
+  var seat = ''; try { seat = localStorage.getItem(K_SEAT) || ''; } catch (e) {}
+  $$('.pw-seat').forEach(function (b) {
+    b.addEventListener('click', function () {
+      seat = seat === b.dataset.seat ? '' : b.dataset.seat;
+      try { localStorage.setItem(K_SEAT, seat); } catch (e) {}
+      paintSeat(seat);
+    });
+  });
+  paintSeat(seat);
+
   var h = location.hash.replace('#', '');
   if (h === 'following') { var m = $('.pw-chip[data-f="mine"]'); if (m) m.click(); }
 

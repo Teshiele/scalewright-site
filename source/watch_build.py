@@ -76,6 +76,8 @@ def load(sectors, fails, case_slugs):
         assert c['url'].startswith('http') and c['checked'] and c['source'], f'call {c["id"]}: source'
         assert c['rolling'] or c['deadlines'], f'call {c["id"]}: needs deadlines or rolling'
         for st in c['stages']: assert st in CALL_STAGES, f'call {c["id"]}: stage {st}'
+    for p in plants:
+        assert set(p.get('seats', {})) == {k for k, _ in SEATS}, f"{p['slug']}: needs a seats line for each of {[k for k, _ in SEATS]}"
     return plants, calls
 
 REGIONS = {  # order shown on the chips
@@ -90,6 +92,13 @@ CREG = {c: r for r, cs in REGIONS.items() for c in cs}
 def region(p):
     assert p['country'] in CREG, f"{p['slug']}: add {p['country']} to REGIONS in watch_build.py"
     return CREG[p['country']]
+
+SEATS = [('investor', 'Investor'), ('board', 'Board'), ('cto-founder', 'Founder or CTO'), ('engineer', 'Engineer'), ('scientist', 'Scientist'), ('policy', 'Policy and funders')]
+def seat_block(p):
+    tabs = ''.join(f'<button type="button" class="pw-seat" data-seat="{k}" aria-pressed="false">{esc(l)}</button>' for k, l in SEATS)
+    rows = ''.join(f'<div class="pw-sl" data-seat="{k}"><dt>{esc(l)}</dt><dd>{esc(p["seats"][k])}</dd></div>' for k, l in SEATS)
+    return (f'<h2 class="pw-h">Why it matters to you</h2><div class="pw-seats" role="group" aria-label="Your seat">{tabs}</div>'
+            f'<dl class="pw-sls">{rows}</dl>')
 
 def sector_label(sectors, k):
     v = EXTRA_SECTORS.get(k) or sectors[k]
@@ -147,7 +156,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
     W = json.load(open(os.path.join(HERE, 'world.json')))
     today = datetime.date.today().isoformat()
     os.makedirs(OUT + '/watch', exist_ok=True); os.makedirs(OUT + '/funding', exist_ok=True)
-    WHEAD = head + '<script src="/assets/js/watch.js?v=2" defer></script>'
+    WHEAD = head + '<script src="/assets/js/watch.js?v=3" defer></script>'
     PATFAM = {}
     import patents_build
     for f in [] if not patents_build.ENABLED else sorted(glob.glob(os.path.join(HERE, 'patents', '*.json'))):
@@ -178,6 +187,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
 
     # ---------- /watch/ ----------
     counts = {k: sum(1 for p in plants if p['status'] == k) for k, *_ in STATUS}
+    NSRC = sum(len(p['sources']) for p in plants); NPUB = len({z['publisher'] for p in plants for z in p['sources']}); NUPD = sum(len(p['updates']) for p in plants)
     legend = ''.join(f'<button type="button" class="pw-chip" data-f="st" data-v="{k}" style="--pc:{c}"><i></i>{esc(l)} <b>{counts[k]}</b></button>'
                      for k, l, c, d in STATUS if counts[k])
     secs = sorted({p['sector'] for p in plants}, key=lambda k: sector_label(sectors, k))
@@ -193,6 +203,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
                   f'<h3><a href="/watch/{esc(p["slug"])}/">{esc(p["name"])}</a></h3><p class="pw-org">{esc(p["org"])}</p>'
                   f'<p class="pw-meta">{pill(p["status"])}<span class="pw-gate" title="{esc(dict((l, t) for l, t, q in gen.GATES)[p["gate"]])}">Gate {p["gate"]}</span><span class="pw-new" hidden>New</span></p>'
                   f'<p class="pw-last"><span>{esc(fdate(u["date"]))}</span> {esc(u["text"][:190].rsplit(" ", 1)[0] + "…" if len(u["text"]) > 190 else u["text"])}</p>'
+                  + ''.join(f'<p class="pw-cs" data-seat="{k}" hidden><b>For you:</b> {esc(p["seats"][k])}</p>' for k, _ in SEATS) +
                   f'<button type="button" class="pw-follow" data-s="{esc(p["slug"])}" aria-pressed="false"><span>Follow</span></button></article>')
     recent = ''
     for r in CH[:8]:
@@ -212,6 +223,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
  <div class="pw-main">
   <div class="pw-bar">
    <div class="pw-chips" role="group" aria-label="Show"><button type="button" class="pw-chip on" data-f="all">All plants</button><button type="button" class="pw-chip" data-f="mine">Following <b class="pw-nf">0</b></button></div>
+   <p class="pw-fl">Your seat</p><div class="pw-seats" role="group" aria-label="Your seat">{''.join(f'<button type="button" class="pw-seat" data-seat="{k}" aria-pressed="false">{esc(l)}</button>' for k, l in SEATS)}</div>
    <p class="pw-fl">Industry</p><div class="pw-chips" role="group" aria-label="Filter by industry">{secchips}</div>
    <p class="pw-fl">Region</p><div class="pw-chips" role="group" aria-label="Filter by region">{regchips}</div>
   </div>
@@ -227,8 +239,17 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
   <p class="small pw-mail" hidden><a href="/me/">Sign in</a> to get a weekly email of what moved and the deadlines in your sector.</p>
  </aside>
 </div>
-<div class="pw-how"><h2 class="pw-h">How we keep this</h2>
-<p>A plant is listed when it is the first of its kind at commercial or near-commercial scale and has public, dated reporting. Status and gate are our reading of the latest source; the gate is the one the project faces now, from <a href="/five-gates/">Tesh&rsquo;s Five Gates</a>. Company announcements are marked as such. Updates are checked every week; the date each plant was last checked is on its page. Spotted something out of date? Use the box at the foot of the page.</p></div>
+<div class="pw-how" id="trust"><h2 class="pw-h">Why you can trust this</h2>
+<ul class="pw-trust">
+<li><b>Every update names its source and date.</b> {NSRC} dated public sources from {NPUB} publishers behind {NUPD} updates, each linked on the plant&rsquo;s page. Every plant has at least two.</li>
+<li><b>Company claims are marked.</b> When the only source is the company itself, the update says so. Where two sources disagree, both figures are shown.</li>
+<li><b>Nothing is guessed.</b> An unknown date or number is left out, never estimated. Approximate dates are marked as approximate.</li>
+<li><b>Status and gate follow written rules.</b> Each status has a fixed meaning, shown on every plant&rsquo;s page, and the gate is the one the project faces now, from <a href="/five-gates/">Tesh&rsquo;s Five Gates</a>.</li>
+<li><b>Independent.</b> No company pays to be listed or to change what is said about it, and no paid databases are used.</li>
+<li><b>Open record.</b> The data is published as <a href="/watch/plants.json">JSON</a> and an <a href="/watch/feed.xml">RSS feed</a> under CC BY 4.0, and every change has a dated public history in the <a href="https://github.com/Teshiele/scalewright-site/commits/main/source/watch/plants">site&rsquo;s repository</a>.</li>
+<li><b>Checked every week.</b> Each plant page shows the date it was last checked. Spotted something wrong or out of date? Use the box at the foot of the page and it is corrected with a source.</li>
+</ul>
+<p class="small mute">A plant is listed when it is the first of its kind at commercial or near-commercial scale, the first of its technology in a region, or a new company&rsquo;s first commercial plant, and has public, dated reporting. Plants that copy a proven design are left out.</p></div>
 </div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'First Tonne Plant watch', 'url': f'{SITE}/watch/',
            'description': 'Status, gate and dated public sources for first-of-a-kind plants being built or started up.',
@@ -266,6 +287,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
 <section class="tight pw-sec"><div class="wrap pw-cols">
 <div class="pw-main">
  <h2 class="pw-h">Why it is on the watch list</h2><p class="pw-why">{esc(p["why"])}</p>
+ {seat_block(p)}
  <dl class="pw-facts"><div><dt>Size</dt><dd>{esc(p["capacity"])}</dd></div><div><dt>Next milestone</dt><dd>{esc(p["target"])}</dd></div>
  <div><dt>Status</dt><dd>{esc(SLAB[p["status"]])}: {esc(SDESC[p["status"]])}</dd></div>{metl}
  <div><dt>The question at this gate</dt><dd>{esc(gq)}</dd></div></dl>
@@ -280,7 +302,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
  {f'<h2 class="pw-h">The case so far</h2><p><a href="/cases/{esc(case["slug"])}/">{esc(case["title"])}</a></p>' if case else ''}
  {f'<h2 class="pw-h">Same sector</h2><ul class="pw-same">{sl}</ul>' if sl else ''}
  <h2 class="pw-h">Sources</h2><ul class="pw-srcs small">{srcs}</ul>
- <p class="small mute">Last checked {esc(fdate(p["checked"]))}.</p>
+ <p class="small mute">Last checked {esc(fdate(p["checked"]))}. <a href="/watch/#trust">How we check</a>.</p>
 </aside></div></section>'''
         wpage(f'/watch/{p["slug"]}/', f'{p["name"]} ({p["org"]}): status and timeline',
                  f'{p["name"]}, {p["place"]}, {p["country"]}: {SLAB[p["status"]].lower()}. {p["why"]}'[:300], body, head=WHEAD)
@@ -341,7 +363,7 @@ def add_chunks(chunks, plants):
     for p in plants:
         ups = ' '.join(f'{fdate(u["date"])}: {u["text"]}' for u in p['updates'])
         txt = (f'Plant watch: {p["name"]} ({p["org"]}), {p["place"]}, {p["country"]}. {p["tech"]}. Status: {SLAB[p["status"]]} (as of {fdate(p["last"])}); '
-               f'facing Gate {p["gate"]}. Size: {p["capacity"]}. Next milestone: {p["target"]}. Why it matters: {p["why"]} Timeline: {ups}')
+               f'facing Gate {p["gate"]}. Size: {p["capacity"]}. Next milestone: {p["target"]}. Why it matters: {p["why"]} By seat: ' + ' '.join(f'{l}: {p["seats"][k]}' for k, l in SEATS) + f' Timeline: {ups}')
         chunks.append(dict(id=len(chunks), kind='plant', label=f'Plant watch: {p["name"]} ({p["org"]})', url=f'/watch/{p["slug"]}/', ref=p['slug'], text=txt))
         n += 1
     return n
