@@ -108,7 +108,8 @@ export function teaser(html, signin) {
   const desc = ((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').trim();
   const title = h1 ? h1.replace(/<(?!\/?em\b)[^>]+>/g, '').trim() : esc(strip((html.match(/<title>([^<]*)/) || [])[1] || '').split('|')[0].trim());
   // The search description is usually longer than the first line; show both when they differ.
-  const extra = desc && strip(desc) !== lede ? `<p class="gate-sum">${desc}</p>` : '';
+  const norm = (t) => strip(t).toLowerCase().replace(/[^a-z0-9 ]/g, '').slice(0, 40);
+  const extra = desc && norm(desc) !== norm(lede) ? `<p class="gate-sum">${desc}</p>` : '';
   const body = `
 <section class="hero lib-hero gate-hero"><div class="wrap">
 <p class="kick">${kick ? esc(kick) + ' &middot; ' : ''}Free with sign-in</p>
