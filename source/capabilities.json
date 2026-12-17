@@ -1,0 +1,716 @@
+{
+ "note": "Public capability directory under Manufacturers (/makers/capabilities/). One entry per process capability in the manufacturer taxonomy. Plain, general descriptions only: no firm names, no numbers. Live profile counts are added by the site worker from the database at request time, so nothing about any firm is kept in this public repo. 'routes' are route library families; 'brief' is what a buyer should put in a brief for this work.",
+ "groups": [
+  [
+   "Biomanufacturing",
+   [
+    "fermentation-microbial",
+    "fermentation-mammalian",
+    "protein-expression",
+    "cell-line-development",
+    "dsp",
+    "sterile-filtration",
+    "viral-vector",
+    "plasmid-dna",
+    "gene-synthesis",
+    "bioconjugation"
+   ]
+  ],
+  [
+   "Chemistry",
+   [
+    "api-synthesis",
+    "custom-synthesis",
+    "peptide-synthesis",
+    "oligonucleotide-synthesis",
+    "hydrogenation",
+    "high-pressure",
+    "hazardous-chemistry",
+    "high-potency",
+    "cryogenic",
+    "continuous-flow",
+    "electrochemistry",
+    "polymerisation"
+   ]
+  ],
+  [
+   "Separation, solids and drying",
+   [
+    "crystallisation",
+    "milling-micronisation",
+    "distillation",
+    "extraction",
+    "spray-drying",
+    "freeze-drying",
+    "calcination-kilns"
+   ]
+  ],
+  [
+   "Formulation, fill and packaging",
+   [
+    "formulation-development",
+    "solid-dosage",
+    "sterile-fill-finish",
+    "blow-fill-seal",
+    "packaging-labelling",
+    "sterilisation"
+   ]
+  ],
+  [
+   "Materials, devices and energy",
+   [
+    "compounding-extrusion",
+    "injection-moulding",
+    "extrusion-tubing",
+    "metal-forming",
+    "coating-deposition",
+    "electrode-coating",
+    "cell-assembly",
+    "device-assembly"
+   ]
+  ],
+  [
+   "Development, quality and facilities",
+   [
+    "process-development",
+    "analytical-qc",
+    "gmp",
+    "food-grade",
+    "cleanroom"
+   ]
+  ]
+ ],
+ "items": {
+  "fermentation-microbial": {
+   "name": "Microbial fermentation",
+   "what": "Growing bacteria, yeast or fungi in stirred or air-lift vessels to make enzymes, proteins, organic acids, biomass or bio-based chemicals. Contract capacity runs from bench fermenters through pilot vessels to production tanks.",
+   "brief": [
+    "Organism, and whether it is genetically modified",
+    "Working volume per batch and batches needed",
+    "Aerobic or anaerobic, and any oxygen or cooling demand you know",
+    "Downstream steps you also need"
+   ],
+   "routes": [
+    "fermentation-scale-up",
+    "cultivated-and-fermented-food",
+    "algae-and-photobioreactors"
+   ],
+   "also": "bacteria yeast fungi e coli bioreactor fermenter precision fermentation"
+  },
+  "fermentation-mammalian": {
+   "name": "Mammalian and insect cell culture",
+   "what": "Culturing CHO, HEK, insect or other cells in single-use or stainless bioreactors, for antibodies, recombinant proteins, vaccines and cell therapies.",
+   "brief": [
+    "Cell line and expression system",
+    "Fed batch or perfusion, and the scale per run",
+    "Quality standard needed (research grade, clinical or commercial GMP)",
+    "Whether you supply the cell bank"
+   ],
+   "routes": [
+    "cell-culture-biologics",
+    "cell-and-gene-therapy"
+   ],
+   "also": "cho hek cell culture bioreactor perfusion antibody biologics insect"
+  },
+  "protein-expression": {
+   "name": "Protein expression",
+   "what": "Producing a recombinant protein in a chosen host, from construct to a first purified batch, often as a step before larger contract manufacture.",
+   "brief": [
+    "Host you prefer, if any",
+    "Amount and purity of protein needed",
+    "Whether you hold the construct",
+    "Tests the batch must pass"
+   ],
+   "routes": [
+    "fermentation-scale-up",
+    "cell-culture-biologics"
+   ],
+   "also": "recombinant protein expression host"
+  },
+  "cell-line-development": {
+   "name": "Cell line development",
+   "what": "Building and selecting a stable, productive cell line and banking it, so that later manufacture starts from a characterised source.",
+   "brief": [
+    "Molecule and host cell",
+    "Titre or productivity you need",
+    "Banking and documentation required",
+    "Licence terms you expect for the line"
+   ],
+   "routes": [
+    "cell-culture-biologics"
+   ],
+   "also": "cell line cho clone cell bank"
+  },
+  "dsp": {
+   "name": "Downstream processing",
+   "what": "Recovering and purifying a product after fermentation or cell culture: cell removal, lysis, filtration, chromatography and concentration.",
+   "brief": [
+    "Product, and the form it leaves upstream in",
+    "Purity and activity specification",
+    "Steps you know you need (for example centrifugation, ultrafiltration, chromatography)",
+    "Final form: liquid, concentrate or dried"
+   ],
+   "routes": [
+    "downstream-bioprocessing",
+    "membrane-separation"
+   ],
+   "also": "purification chromatography ultrafiltration diafiltration centrifugation lysis downstream recovery"
+  },
+  "sterile-filtration": {
+   "name": "Sterile filtration",
+   "what": "Filtering liquids through validated sterilising-grade filters, usually as the last step before aseptic filling.",
+   "brief": [
+    "Product and volume per batch",
+    "Filter validation you need",
+    "Whether filling follows at the same firm"
+   ],
+   "routes": [
+    "membrane-separation"
+   ],
+   "also": "filtration filter sterile"
+  },
+  "viral-vector": {
+   "name": "Viral vector manufacturing",
+   "what": "Making AAV, lentiviral and other vectors for gene therapy and cell therapy, from process development to clinical and commercial batches.",
+   "brief": [
+    "Vector type and serotype",
+    "Doses or vector genomes needed",
+    "Clinical phase and quality standard",
+    "Plasmids and cell lines you will supply"
+   ],
+   "routes": [
+    "cell-and-gene-therapy"
+   ],
+   "also": "aav lentivirus lentiviral gene therapy vector"
+  },
+  "plasmid-dna": {
+   "name": "Plasmid DNA",
+   "what": "Producing plasmid DNA by microbial fermentation and purification, as a starting material for vectors, mRNA and DNA medicines.",
+   "brief": [
+    "Plasmid size and quantity",
+    "Grade needed (research, high quality or GMP)",
+    "Release tests required"
+   ],
+   "routes": [
+    "cell-and-gene-therapy",
+    "fermentation-scale-up"
+   ],
+   "also": "plasmid dna mrna template"
+  },
+  "gene-synthesis": {
+   "name": "Gene synthesis",
+   "what": "Writing DNA sequences to order, from single genes to libraries, as the starting point for strain and cell line work.",
+   "brief": [
+    "Length and number of sequences",
+    "Delivery format",
+    "Turnaround you need"
+   ],
+   "routes": [],
+   "also": "dna synthesis genes"
+  },
+  "bioconjugation": {
+   "name": "Bioconjugation",
+   "what": "Linking a protein or antibody to a payload, label or polymer, such as antibody-drug conjugates, often with high-potency handling.",
+   "brief": [
+    "Biologic and payload",
+    "Conjugation chemistry, if fixed",
+    "Containment needs and batch size"
+   ],
+   "routes": [
+    "cell-culture-biologics"
+   ],
+   "also": "adc antibody drug conjugate conjugation linker"
+  },
+  "api-synthesis": {
+   "name": "API synthesis",
+   "what": "Making active pharmaceutical ingredients and their intermediates by multi-step chemistry, under GMP for clinical and commercial supply.",
+   "brief": [
+    "Route length and any hazardous steps",
+    "Quantity per campaign and clinical phase",
+    "Regulatory filings the firm must support",
+    "Starting materials you supply or need sourced"
+   ],
+   "routes": [
+    "continuous-pharma",
+    "crystallisation-solids",
+    "catalytic-hydrogenation"
+   ],
+   "also": "api active pharmaceutical ingredient small molecule intermediates gmp chemistry"
+  },
+  "custom-synthesis": {
+   "name": "Custom synthesis",
+   "what": "Making a specific molecule to order, from grams to tonnes, for fine chemicals, agrochemicals, flavours, materials or research.",
+   "brief": [
+    "Structure or specification",
+    "Quantity and repeat volumes",
+    "Purity and analytical needs",
+    "Whether the route is known"
+   ],
+   "routes": [
+    "exothermic-liquid-reactions",
+    "distillation-intensification"
+   ],
+   "also": "custom chemistry fine chemicals intermediates agrochemicals"
+  },
+  "peptide-synthesis": {
+   "name": "Peptide synthesis",
+   "what": "Solid-phase or liquid-phase synthesis and purification of peptides, from research amounts to GMP manufacture.",
+   "brief": [
+    "Sequence length and modifications",
+    "Quantity and purity",
+    "Grade needed"
+   ],
+   "routes": [],
+   "also": "peptides spps"
+  },
+  "oligonucleotide-synthesis": {
+   "name": "Oligonucleotide synthesis",
+   "what": "Making DNA and RNA oligonucleotides, including modified and therapeutic ones, with purification and analysis.",
+   "brief": [
+    "Length, chemistry and modifications",
+    "Scale per batch",
+    "Grade needed"
+   ],
+   "routes": [],
+   "also": "oligos oligonucleotides sirna antisense rna dna"
+  },
+  "hydrogenation": {
+   "name": "Catalytic hydrogenation",
+   "what": "Adding hydrogen over a catalyst in rated vessels, a common step in pharmaceutical, fine chemical and bio-based chemistry.",
+   "brief": [
+    "Substrate, catalyst and solvent",
+    "Pressure and temperature",
+    "Batch size",
+    "Catalyst handling and recovery"
+   ],
+   "routes": [
+    "catalytic-hydrogenation"
+   ],
+   "also": "hydrogen catalyst reduction"
+  },
+  "high-pressure": {
+   "name": "High-pressure reactions",
+   "what": "Running reactions in autoclaves and rated reactors above ordinary pressure, for hydrogenation, carbonylation, gas-liquid and supercritical work.",
+   "brief": [
+    "Gases used, pressure and temperature",
+    "Volume per batch",
+    "Materials of construction needed"
+   ],
+   "routes": [
+    "catalytic-hydrogenation",
+    "ammonia-hydrogen-carriers",
+    "syngas-to-fuels",
+    "gas-solid-catalysis"
+   ],
+   "also": "autoclave pressure gas carbonylation supercritical"
+  },
+  "hazardous-chemistry": {
+   "name": "Hazardous chemistry",
+   "what": "Handling reactions most plants avoid: nitrations, azides, phosgene, organometallics and strongly exothermic steps, with the safety studies to match.",
+   "brief": [
+    "The hazardous step and reagents",
+    "Calorimetry or safety data you already have",
+    "Batch or continuous",
+    "Quantity per campaign"
+   ],
+   "routes": [
+    "exothermic-liquid-reactions"
+   ],
+   "also": "nitration azide phosgene organometallic grignard exothermic energetic"
+  },
+  "high-potency": {
+   "name": "High-potency handling",
+   "what": "Making and handling potent or cytotoxic compounds in contained suites, with exposure limits set by the compound's occupational exposure band.",
+   "brief": [
+    "Exposure band or limit, if known",
+    "Steps that need containment",
+    "Quantity and dosage form"
+   ],
+   "routes": [],
+   "also": "hpapi potent cytotoxic containment oeb"
+  },
+  "cryogenic": {
+   "name": "Low-temperature chemistry",
+   "what": "Running reactions well below zero, such as lithiations, which need special cooling and control at scale.",
+   "brief": [
+    "Temperature and hold time",
+    "Reagents",
+    "Batch size"
+   ],
+   "routes": [
+    "exothermic-liquid-reactions"
+   ],
+   "also": "low temperature lithiation cryo"
+  },
+  "continuous-flow": {
+   "name": "Continuous flow and processing",
+   "what": "Running chemistry or processing in continuous flow rather than batch, which can make hazardous or fast reactions safer and easier to scale.",
+   "brief": [
+    "Reaction and residence time, if known",
+    "Throughput needed",
+    "Solids or slurries involved"
+   ],
+   "routes": [
+    "continuous-pharma",
+    "exothermic-liquid-reactions"
+   ],
+   "also": "flow chemistry continuous processing microreactor"
+  },
+  "electrochemistry": {
+   "name": "Electrochemical processes",
+   "what": "Electrolysis and electrosynthesis, from organic electrochemistry to water and chlor-alkali cells and electrode testing.",
+   "brief": [
+    "Cell type and electrodes",
+    "Current density and duration",
+    "Product and throughput"
+   ],
+   "routes": [
+    "water-electrolysis"
+   ],
+   "also": "electrolysis electrosynthesis electrolyser electrodes"
+  },
+  "polymerisation": {
+   "name": "Polymerisation",
+   "what": "Making polymers and resins by batch or continuous polymerisation, including specialty and bio-based monomers.",
+   "brief": [
+    "Monomers and polymer type",
+    "Molecular weight and properties needed",
+    "Quantity per batch"
+   ],
+   "routes": [
+    "polymerisation-recycling"
+   ],
+   "also": "polymer resin monomer polymerization"
+  },
+  "crystallisation": {
+   "name": "Crystallisation and particle engineering",
+   "what": "Controlling how a product comes out of solution so that its form, size, purity and filterability are right, a frequent cause of scale-up trouble.",
+   "brief": [
+    "Product and solvent system",
+    "Particle size, form or polymorph needed",
+    "Batch size",
+    "Filtration and drying after"
+   ],
+   "routes": [
+    "crystallisation-solids",
+    "battery-cathode-synthesis",
+    "hydrometallurgy-leaching"
+   ],
+   "also": "crystallization precipitation particle polymorph"
+  },
+  "milling-micronisation": {
+   "name": "Milling and micronisation",
+   "what": "Reducing particle size by milling, jet milling or micronising, for powders that must dissolve, flow or coat well.",
+   "brief": [
+    "Target particle size",
+    "Material and quantity",
+    "Containment or inert gas needed"
+   ],
+   "routes": [
+    "crystallisation-solids",
+    "cement-clinker-alternatives"
+   ],
+   "also": "milling grinding jet mill micronization particle size"
+  },
+  "distillation": {
+   "name": "Distillation and fractionation",
+   "what": "Separating liquids by boiling point, from short-path and molecular distillation to fractionation columns.",
+   "brief": [
+    "Mixture and target purity",
+    "Volume",
+    "Heat-sensitive components"
+   ],
+   "routes": [
+    "distillation-intensification",
+    "carbon-capture-solvents"
+   ],
+   "also": "fractionation column solvent recovery"
+  },
+  "extraction": {
+   "name": "Solvent and supercritical extraction",
+   "what": "Pulling a product out of a liquid, solid or biomass with solvents or supercritical CO2, and recovering the solvent.",
+   "brief": [
+    "Feed material",
+    "Solvent, if fixed",
+    "Throughput and target yield"
+   ],
+   "routes": [
+    "solvent-extraction-ion-exchange",
+    "hydrometallurgy-leaching",
+    "battery-recycling"
+   ],
+   "also": "solvent extraction supercritical co2 leaching"
+  },
+  "spray-drying": {
+   "name": "Spray drying",
+   "what": "Turning a solution or suspension into a dry powder by atomising it into hot gas, used for foods, enzymes, probiotics, pharmaceuticals and materials.",
+   "brief": [
+    "Feed and solids content",
+    "Powder properties needed",
+    "Quantity",
+    "Heat sensitivity"
+   ],
+   "routes": [
+    "cultivated-and-fermented-food"
+   ],
+   "also": "spray dryer powder drying"
+  },
+  "freeze-drying": {
+   "name": "Freeze drying",
+   "what": "Drying by freezing and then removing ice under vacuum, for heat-sensitive biologics, vaccines and foods.",
+   "brief": [
+    "Product and fill format (vials or bulk)",
+    "Cycle data you already have",
+    "Batch size"
+   ],
+   "routes": [
+    "downstream-bioprocessing"
+   ],
+   "also": "lyophilisation lyophilization lyo freeze dried"
+  },
+  "calcination-kilns": {
+   "name": "Calcination, kilns and furnaces",
+   "what": "High-temperature treatment of solids in rotary kilns, tunnel or box furnaces, for cathode materials, ceramics, catalysts and minerals.",
+   "brief": [
+    "Material and temperature profile",
+    "Atmosphere (air, oxygen, inert)",
+    "Throughput"
+   ],
+   "routes": [
+    "high-temperature-kilns-furnaces",
+    "battery-cathode-synthesis",
+    "cement-clinker-alternatives"
+   ],
+   "also": "kiln furnace calcination sintering roasting high temperature cathode"
+  },
+  "formulation-development": {
+   "name": "Formulation development",
+   "what": "Working out the recipe and process that turns an active ingredient into a stable, usable product, before manufacture.",
+   "brief": [
+    "Active and intended product form",
+    "Stability and performance targets",
+    "Timeline to first batch"
+   ],
+   "routes": [],
+   "also": "formulation recipe stability"
+  },
+  "solid-dosage": {
+   "name": "Solid dosage forms",
+   "what": "Making tablets, capsules and granules, from blending and granulation to compression, coating and packaging.",
+   "brief": [
+    "Dosage form and strength",
+    "Batch size and annual volume",
+    "Potency or containment needs"
+   ],
+   "routes": [
+    "continuous-pharma"
+   ],
+   "also": "tablets capsules granulation compression oral solid"
+  },
+  "sterile-fill-finish": {
+   "name": "Sterile fill-finish",
+   "what": "Filling sterile products into vials, syringes or cartridges under aseptic conditions, with inspection and release.",
+   "brief": [
+    "Container type and fill volume",
+    "Units per batch",
+    "Lyophilisation needed or not"
+   ],
+   "routes": [
+    "cell-culture-biologics"
+   ],
+   "also": "fill finish vials syringes aseptic injectables"
+  },
+  "blow-fill-seal": {
+   "name": "Blow-fill-seal",
+   "what": "Forming, filling and sealing plastic containers in one aseptic step, common for eye drops, respiratory products and single doses.",
+   "brief": [
+    "Container and fill volume",
+    "Units per year",
+    "Product sensitivity"
+   ],
+   "routes": [],
+   "also": "bfs eye drops single dose"
+  },
+  "packaging-labelling": {
+   "name": "Packaging and labelling",
+   "what": "Primary and secondary packaging, labelling and serialisation, often for clinical trial supplies.",
+   "brief": [
+    "Pack format and quantity",
+    "Markets and serialisation rules",
+    "Cold chain needs"
+   ],
+   "routes": [],
+   "also": "packaging labeling serialisation clinical supplies"
+  },
+  "sterilisation": {
+   "name": "Sterilisation services",
+   "what": "Sterilising products and devices by steam, ethylene oxide, gamma, electron beam or X-ray, with validation.",
+   "brief": [
+    "Product and material compatibility",
+    "Method preferred",
+    "Volume"
+   ],
+   "routes": [],
+   "also": "sterilization ethylene oxide gamma ebeam autoclave"
+  },
+  "compounding-extrusion": {
+   "name": "Compounding and extrusion",
+   "what": "Melt-mixing polymers with fillers, additives or recyclate, and extruding them into pellets, film or profiles.",
+   "brief": [
+    "Polymer and additives",
+    "Throughput",
+    "Form out: pellets, film or profile"
+   ],
+   "routes": [
+    "polymerisation-recycling"
+   ],
+   "also": "compounding extruder masterbatch pellets film"
+  },
+  "injection-moulding": {
+   "name": "Injection moulding",
+   "what": "Moulding plastic parts at volume, including cleanroom moulding for medical devices.",
+   "brief": [
+    "Part and material",
+    "Annual quantity",
+    "Tooling you own or need"
+   ],
+   "routes": [],
+   "also": "injection molding plastic parts"
+  },
+  "extrusion-tubing": {
+   "name": "Extruded tubing",
+   "what": "Extruding medical and specialty tubing and profiles to tight tolerances.",
+   "brief": [
+    "Material and dimensions",
+    "Length and volume",
+    "Cleanroom class"
+   ],
+   "routes": [],
+   "also": "tubing catheter extrusion"
+  },
+  "metal-forming": {
+   "name": "Metal forming and machining",
+   "what": "Shaping metal parts by machining, stamping, forming or laser work, for devices and equipment.",
+   "brief": [
+    "Part, material and tolerance",
+    "Quantity",
+    "Finishing needed"
+   ],
+   "routes": [],
+   "also": "machining stamping cnc laser metal parts"
+  },
+  "coating-deposition": {
+   "name": "Coating and deposition",
+   "what": "Applying thin films and coatings by CVD, PVD, ALD, sputtering or wet coating, for semiconductors, catalysts, electrodes and optics.",
+   "brief": [
+    "Substrate and coating material",
+    "Thickness and uniformity",
+    "Area or parts per batch"
+   ],
+   "routes": [
+    "thin-film-deposition",
+    "water-electrolysis"
+   ],
+   "also": "cvd pvd ald sputtering thin film coating"
+  },
+  "electrode-coating": {
+   "name": "Battery electrode coating",
+   "what": "Mixing slurries and coating, drying and calendering battery electrodes on pilot or production lines.",
+   "brief": [
+    "Chemistry and active material",
+    "Loading and area needed",
+    "Dry room requirements"
+   ],
+   "routes": [
+    "electrode-manufacturing"
+   ],
+   "also": "battery electrode slurry calendering coating cathode anode"
+  },
+  "cell-assembly": {
+   "name": "Cell and stack assembly",
+   "what": "Assembling battery cells, fuel cells or electrolyser stacks, including formation and testing.",
+   "brief": [
+    "Format (pouch, cylindrical, prismatic, stack)",
+    "Number of cells or stacks",
+    "Testing you need"
+   ],
+   "routes": [
+    "electrode-manufacturing",
+    "water-electrolysis"
+   ],
+   "also": "battery cells pouch cylindrical fuel cell stack electrolyser stack"
+  },
+  "device-assembly": {
+   "name": "Device assembly",
+   "what": "Assembling medical and electronic devices, often in cleanrooms, with testing and packaging.",
+   "brief": [
+    "Device and components",
+    "Units per year",
+    "Quality system required"
+   ],
+   "routes": [],
+   "also": "medical device electronics assembly"
+  },
+  "process-development": {
+   "name": "Process development",
+   "what": "Developing and scaling a process before manufacture: route scouting, optimisation, tech transfer and pilot runs.",
+   "brief": [
+    "Where the process stands today",
+    "The scale you need to reach",
+    "Data and reports you expect back"
+   ],
+   "routes": [
+    "fermentation-scale-up",
+    "continuous-pharma",
+    "crystallisation-solids"
+   ],
+   "also": "scale-up tech transfer route scouting pilot"
+  },
+  "analytical-qc": {
+   "name": "Analytical and quality control",
+   "what": "In-house labs that test raw materials, in-process samples and finished product, and support method development and release.",
+   "brief": [
+    "Tests and methods needed",
+    "Whether methods exist or need developing",
+    "Release or stability testing"
+   ],
+   "routes": [],
+   "also": "analytical testing qc release stability methods"
+  },
+  "gmp": {
+   "name": "GMP manufacturing",
+   "what": "Manufacture under good manufacturing practice, needed for medicines and many clinical materials, with the quality system and records that go with it.",
+   "brief": [
+    "Which GMP (EU, US FDA or other)",
+    "Clinical phase or commercial",
+    "Inspections the site must have passed"
+   ],
+   "routes": [],
+   "also": "good manufacturing practice clinical commercial"
+  },
+  "food-grade": {
+   "name": "Food-grade manufacturing",
+   "what": "Production to food safety standards for ingredients, novel foods and nutrition products.",
+   "brief": [
+    "Product and food safety scheme needed",
+    "Allergen and kosher or halal needs",
+    "Volume"
+   ],
+   "routes": [
+    "cultivated-and-fermented-food"
+   ],
+   "also": "food ingredients haccp fssc novel food"
+  },
+  "cleanroom": {
+   "name": "Cleanroom production",
+   "what": "Manufacture in classified cleanrooms for devices, sterile products, electronics and photonics.",
+   "brief": [
+    "Cleanroom class needed",
+    "Process steps inside it",
+    "Volume"
+   ],
+   "routes": [],
+   "also": "clean room iso class"
+  }
+ }
+}

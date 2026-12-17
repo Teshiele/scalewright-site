@@ -79,6 +79,7 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <p class="rmeta"><span>{esc(MAT[r["maturity"]])}</span><span>RAND start-up screen: about {perf_label(r["rand_perf"])} of design</span></p>
 <p>{esc(r["summary"])}</p>
 <p><b>Unit operations:</b> {esc(", ".join(r["unit_ops"]))}</p>
+<div class="mkwho" data-fam="{fid}" data-name="{esc(r["name"])}" hidden></div>
 <p><b>Where it runs:</b> {esc(r["commercial_examples"])}</p>
 <div class="rgrid"><div><h3>Strengths</h3><ul>{li(r["strengths"])}</ul></div><div><h3>Watch-outs</h3><ul>{li(r["watch_outs"])}</ul></div>
 <div><h3>How it fails</h3><ul>{li(r["failure_modes"])}</ul></div><div><h3>First tests</h3><ul>{li(r["first_tests"])}</ul></div></div>
@@ -108,7 +109,7 @@ def build_pages(gen, OUT, SITE, V, head, api):
 {f'<p><b>Patents:</b> who holds what in this family, what has expired and where nobody is filing, in <a href="/patents/{fid}/">Patent watch</a>.</p>' if os.path.exists(os.path.join(HERE, 'patents', fid + '.json')) and __import__('patents_build').ENABLED else ''}
 <p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
         gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
-                 body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/routes.js?v={V}" defer></script>')
+                 body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/briefmap.js?v={V}" data-api="{esc(api or "")}" defer></script><script src="/assets/js/routes.js?v={V}" defer></script>')
     # index: the families that are written up, as cards; the queue, as a short list by group underneath
     live = ''.join(f'<a class="rcard" href="/routes/{f["id"]}/"><span class="rc-n">{len(F[f["id"]]["routes"])} routes &middot; {esc(groups.get(f["group"], ""))}</span>'
                    f'<b>{esc(f["title"])}</b><span class="rc-t">{esc(f["challenge"])}</span></a>'

@@ -455,10 +455,11 @@
       cards(j, d) +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
-      (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
+      (sh ? '' : '<div id="amk"></div>') + (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
     if (!sh && window.FTACC) { var sv = document.createElement('div'); $('.aact').parentNode.insertBefore(sv, $('.aact').nextSibling);
       window.FTACC.offer(sv, function () { return { title: j.title, headline: (j.verdict || {}).headline || '', kind: 'briefing', q: state.q || '', link: state.share ? '/b/' + state.share.id : '', facts: j.facts || state.facts || null }; }); }
+    if (!sh) mkWire(j);
     if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -553,6 +554,22 @@
   function copy() {
     var b = $('#acopy'); navigator.clipboard.writeText(plain(state.last)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
   }
+  // "Draft a brief for this step": when the briefing is about making something, offer to turn it into a
+  // manufacturing brief, with the count of contract manufacturer profiles that can do the work.
+  function mkWire(j) {
+    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B) return;
+    var f = j.facts || state.facts || {}, text = (state.q || '') + ' ' + j.title, caps = B.caps(text);
+    var sector = B.sector(f.sector || ''), scale = B.scale(f.stage || '');
+    if (!caps.length) return;
+    B.counts(function (v) {
+      var n = v ? B.best(v, caps) : 0, lab = v && v.labels ? (v.labels.capabilities[caps[0]] || '') : '';
+      box.innerHTML = '<div class="amk"><p class="kick">Need a partner to make it?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne list ' + esc(lab.split(' (')[0].split(':')[0].toLowerCase()) + '. ' : '') +
+        'Turn this briefing into a manufacturing brief in two minutes. Manufacturers see it without your name; you choose whom to meet.</p>' +
+        '<button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
+      $('#amkgo').addEventListener('click', function () { B.go({ product: state.q || j.title, notes: (j.verdict || {}).headline ? 'From a First Tonne briefing: ' + j.verdict.headline : '', steps: caps, sector: sector, scale: scale, title: j.title, from: 'briefing' }); });
+    });
+  }
+
   // A one-page board paper (Word opens it): decision, numbers, cases, questions, red flags and sources.
   function word() {
     var j = state.last, v = j.verdict || {}, d = DATA, by = {}; d.cases.forEach(function (c) { by[c.slug] = c; });

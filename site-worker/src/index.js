@@ -2,6 +2,7 @@
 // Workers static assets. It replaces Netlify's _redirects and _headers, and it
 // checks the sign-in before it sends any page outside the public shop window.
 import { gate, withAccountLink, logView } from './gate.js';
+import { fillCounts } from './counts.js';
 
 const HOME = 'firsttonne.com';
 
@@ -89,6 +90,7 @@ export default {
     if (isHtml || (api !== LIVE_API && res.status === 200 && /javascript/.test(type))) {
       let body = await res.text();
       if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
+      if (isHtml && path.startsWith('/makers/capabilities')) body = await fillCounts(body, env);
       if (isHtml) body = withAccountLink(body, request);
       const out = withHeaders(new Response(body, res), path, url.hostname);
       if (isHtml && ctx) ctx.waitUntil(logView(env, request, path));
