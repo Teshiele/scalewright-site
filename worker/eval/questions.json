@@ -1966,6 +1966,24 @@
    ]
   },
   {
+   "id": "route-8",
+   "role": "engineer",
+   "q": "We want to turn municipal waste into jet fuel by gasification. What has gone wrong at first plants and what should we test first?",
+   "must": [
+    [
+     "gasif"
+    ],
+    [
+     "gas clean",
+     "tar",
+     "syngas"
+    ]
+   ],
+   "expect": [
+    "/routes/thermochemical-conversion/"
+   ]
+  },
+  {
    "id": "gen-5",
    "q": "What is the second valley and where does it start?",
    "must": [

@@ -1,0 +1,560 @@
+{
+ "family": "thermochemical-conversion",
+ "title": "Gasification and pyrolysis of biomass and waste",
+ "challenge": "Turn variable, wet, dirty feed into clean syngas or oil; feed handling and tar have sunk many plants.",
+ "industries": [
+  "biofuels",
+  "waste",
+  "chemicals",
+  "carbon removal",
+  "energy"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Gasification and pyrolysis look simple on paper and have one of the worst records of first plants in deep tech. The pattern is the same: the feed is variable and solid, the gas or oil needs far more cleaning than planned, and the first plant was financed as if it would run at rate within a year. Routes that burn the gas or oil for heat, or sell char, have worked; routes that make drop-in fuels or recycled chemicals from waste have mostly stalled at their first plant.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "kior",
+  "fulcrum-sierra",
+  "enerkem-edmonton",
+  "range-fuels",
+  "red-rock-biofuels"
+ ],
+ "routes": [
+  {
+   "id": "fluid-bed-gasification-power",
+   "name": "Fluidised bed gasification of waste fuel for heat and power",
+   "summary": "Gasify sorted waste or biomass in a fluidised bed with air, then cool and filter the gas and burn it in a clean boiler. The gas is used for heat and power, not for chemicals.",
+   "unit_ops": [
+    "solid recovered fuel preparation",
+    "air-blown fluidised bed gasifier",
+    "gas cooling",
+    "hot gas filtration",
+    "gas-fired boiler at high steam conditions",
+    "flue gas cleaning"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Lahti Energia Kymijärvi II, Finland, inaugurated May 2012: 250,000 t a year of solid recovered fuel, 50 MW electricity and 90 MW district heat, electrical efficiency over 30 per cent according to the supplier (Valmet, 2013; vendor claim).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Fluidised beds and boilers are well known; the gas cooling and filtering step is the part to prove on your fuel."
+   },
+   "strengths": [
+    "Gas is burned, not synthesised, so tar and trace impurities only need to be cleaned to boiler standard",
+    "Clean gas lets the boiler run hotter steam than a waste grate boiler (Valmet, 2013; vendor claim)",
+    "Uses sorted commercial and building waste"
+   ],
+   "watch_outs": [
+    "Depends on a steady supply of prepared waste fuel of known quality",
+    "Few plants of this type, so few operators to learn from",
+    "Efficiency and availability figures mostly come from the supplier"
+   ],
+   "failure_modes": [
+    "Filter blinding or fouling from chlorine, alkali and fine ash",
+    "Bed agglomeration with poor fuel",
+    "Fuel preparation that cannot keep up with the gasifier"
+   ],
+   "control": "Fuel quality and moisture, bed temperature, gas cooling temperature, filter pressure drop, boiler steam conditions.",
+   "safety": "Flammable and toxic (carbon monoxide) product gas, hot solids, dust explosions in fuel handling.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Analyse your waste fuel for chlorine, alkali and ash over a full year",
+    "Run a gas cleaning test on your fuel at the supplier's pilot",
+    "Secure fuel supply contracts before engineering"
+   ],
+   "sources": [
+    "valmet-lahti-2013"
+   ]
+  },
+  {
+   "id": "dual-fluid-bed-biomethane",
+   "name": "Indirect (dual fluidised bed) gasification to biomethane or syngas",
+   "summary": "Gasify biomass with steam in one bed while burning char in a second bed to supply the heat, giving a nitrogen-free gas that can be cleaned and turned into methane or other fuels.",
+   "unit_ops": [
+    "biomass drying",
+    "steam gasifier",
+    "char combustor with circulating bed material",
+    "tar removal",
+    "gas cleaning and shift",
+    "methanation",
+    "gas upgrading and grid injection"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "GoBiGas, Gothenburg, Sweden: a 20 MW biomethane demonstration that ran for more than 12,000 hours on bark, pellets, chips and recovered wood, reached up to 70 per cent biomass-to-biomethane efficiency, and was decommissioned in 2018 (Göteborg Energi, 2018).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Many unit operations in series, each with its own solids or tar issue; availability is the risk."
+   },
+   "strengths": [
+    "Nitrogen-free gas without an oxygen plant",
+    "High efficiency shown at 20 MW (Göteborg Energi, 2018)",
+    "Ran on several woody feedstocks, including recovered wood (Göteborg Energi, 2018)"
+   ],
+   "watch_outs": [
+    "Feed drying is needed for efficiency and stable operation (Göteborg Energi, 2018)",
+    "A long chain of steps means hours of operation build up slowly",
+    "The economics in the report assume a plant ten times larger, at about SEK 600 per MWh (Göteborg Energi, 2018)"
+   ],
+   "failure_modes": [
+    "Tar that condenses downstream and fouls equipment",
+    "Too few operating hours to justify the next, larger plant",
+    "Gas prices that make the product uncompetitive"
+   ],
+   "control": "Feed moisture, gasifier and combustor temperatures, bed material circulation, tar content, methanation temperature and catalyst health.",
+   "safety": "Hydrogen and carbon monoxide-rich gas, hot circulating solids, pressure equipment in gas cleaning and upgrading.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Dry and gasify your feed at pilot scale and measure tar",
+    "Count the hours of continuous operation you need before you can finance the next plant",
+    "Price the product against a gas market you can sign"
+   ],
+   "sources": [
+    "chalmers-gobigas-2018"
+   ]
+  },
+  {
+   "id": "waste-gasification-to-fuels",
+   "name": "Waste or biomass gasification to liquid fuels (Fischer-Tropsch, methanol or ethanol)",
+   "summary": "Gasify municipal waste or forest residue, clean the syngas to catalyst standard, and convert it to synthetic crude, methanol or ethanol.",
+   "unit_ops": [
+    "waste sorting and feed preparation",
+    "gasifier (fluidised bed or entrained flow)",
+    "tar reforming",
+    "deep gas cleaning",
+    "compression and shift",
+    "synthesis reactor (Fischer-Tropsch, methanol or ethanol)",
+    "product upgrading"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "No first-of-a-kind plant has run reliably yet. Fulcrum's Sierra BioFuels, Nevada, started in May 2022, shipped first syncrude in December 2022, struggled to run consistently and shut in May 2024 (Waste Dive, 2024). Enerkem's Edmonton plant logged over 15,000 hours making ethanol and methanol before it was retired in 2024 (Enerkem, 2024).",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 3,
+    "note": "New steps, solids feed, variable waste and a catalyst that needs very clean gas: the profile RAND links to the worst cost growth and slowest ramp-up."
+   },
+   "strengths": [
+    "Takes feed that is often paid to be taken away",
+    "Synthesis catalysts are proven on gas from coal and natural gas",
+    "Strong policy demand for sustainable aviation fuel"
+   ],
+   "watch_outs": [
+    "Gas cleaning for a synthesis catalyst is far harder than for a boiler",
+    "Waste composition changes by season and source",
+    "Bond-financed first plants have little room for a slow ramp-up: Fulcrum missed payments on USD 289 million of bonds from August 2023 (Waste Dive, 2024)"
+   ],
+   "failure_modes": [
+    "Plant that cannot run continuously long enough to make money",
+    "Feed handling and preparation failures",
+    "Cash running out during a long ramp-up, with no money to restart after a shutdown (Waste Dive, 2024)"
+   ],
+   "control": "Feed composition, gasifier temperature and oxygen ratio, tar and trace contaminants (sulphur, chlorine, ammonia) at catalyst inlet, synthesis conversion.",
+   "safety": "Toxic syngas, oxygen plant, high-pressure synthesis loops, flammable products.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run your actual waste, not a clean surrogate, through gasification and gas cleaning for weeks",
+    "Measure contaminants at the catalyst inlet against the catalyst supplier's limits",
+    "Fund the ramp-up in its slow case, not the base case"
+   ],
+   "sources": [
+    "wastedive-fulcrum-2024",
+    "enerkem-edmonton-2024"
+   ]
+  },
+  {
+   "id": "plasma-gasification",
+   "name": "Plasma gasification of waste",
+   "summary": "Use electric plasma torches to reach very high temperatures and break waste into syngas and a glassy slag, then burn the gas for power.",
+   "unit_ops": [
+    "waste reception and shredding",
+    "plasma gasifier with torches",
+    "syngas cooling and cleaning",
+    "gas engines or turbine",
+    "slag handling"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Air Products' Tees Valley plants, UK, planned for 700,000 t a year of waste between them, were abandoned in April 2016 after testing showed design and operating problems, at a write-down of USD 900 million to 1 billion (The Chemical Engineer, 2016; letsrecycle.com, 2016).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 3,
+    "note": "New reactor, high temperatures, solids and a variable feed, built at full scale without a long-running plant before it."
+   },
+   "strengths": [
+    "Very high temperature destroys organics and vitrifies ash",
+    "Handles mixed waste"
+   ],
+   "watch_outs": [
+    "Torches use a large share of the power produced and need regular replacement: an unnamed source put each torch at up to GBP 200,000 (letsrecycle.com, 2016)",
+    "Building two full-scale plants at once doubled the exposure (The Chemical Engineer, 2016)",
+    "Few long-running reference plants for mixed municipal waste"
+   ],
+   "failure_modes": [
+    "Design and operating problems found only at full scale (The Chemical Engineer, 2016)",
+    "Operating cost far above plan",
+    "Second plant built before the first one worked"
+   ],
+   "control": "Torch power, feed rate and composition, gasifier temperature profile, syngas quality, slag tapping.",
+   "safety": "High-voltage plasma systems, molten slag, toxic and flammable syngas.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Energy balance including torch power on your waste",
+    "Torch life and replacement cost from a long run",
+    "Do not start a second plant until the first runs"
+   ],
+   "sources": [
+    "tce-airproducts-2016",
+    "letsrecycle-airproducts-2016"
+   ]
+  },
+  {
+   "id": "fast-pyrolysis-bio-oil",
+   "name": "Fast pyrolysis of wood to bio-oil",
+   "summary": "Heat dry, finely ground wood to about 500 °C in seconds without air and condense the vapours to a fast pyrolysis bio-oil, used as boiler fuel or co-processed in a refinery.",
+   "unit_ops": [
+    "wood drying and grinding",
+    "fast pyrolysis reactor",
+    "char separation and combustion for process heat",
+    "vapour condensation",
+    "oil storage",
+    "optional refinery co-processing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Empyro, Hengelo, Netherlands: 24/7 since 2015, 36,000 t a year of wood residue to 24,000 t a year of bio-oil (BTG Bioliquids, 2022; vendor claim); 15 million litres delivered by June 2017, burned in a dairy's steam boiler (Bioenergy International, 2017). Pyrocell in Gävle, Sweden, from 2021, with Preem co-processing the oil at Lysekil (BTG Bioliquids, 2022).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "Simple bio-oil for heat is proven; turning it into drop-in fuel adds the hard steps."
+   },
+   "strengths": [
+    "Few steps when the oil is burned for heat",
+    "Excess heat sells as steam",
+    "Refinery co-processing is a low-capital way to make advanced biofuel (BTG Bioliquids, 2022; vendor claim)"
+   ],
+   "watch_outs": [
+    "The oil is acidic, unstable and holds water, so it is not a drop-in fuel",
+    "Drop-in yields need catalytic upgrading: KiOR claimed 67 gallons per ton while internal tests without assumed future gains showed 18 to 30 per cent less (SEC, 2016)",
+    "Refineries co-process only small shares"
+   ],
+   "failure_modes": [
+    "Yield claims based on technology still in development (SEC, 2016)",
+    "Oil quality that fails the customer's specification",
+    "Feed drying and grinding that limit throughput"
+   ],
+   "control": "Feed moisture and particle size, reactor temperature and vapour residence time, condenser temperatures, oil water and solids content.",
+   "safety": "Flammable vapours and oil, hot char, dust explosions in grinding, corrosive oil.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Oil yield and quality on your feed, measured over a long run",
+    "A buyer's specification for the oil and a test burn or co-processing trial",
+    "Separate proven yields from yields that assume future improvements"
+   ],
+   "sources": [
+    "bei-empyro-2017",
+    "btl-muggen-2022",
+    "sec-kior-2016"
+   ]
+  },
+  {
+   "id": "plastic-pyrolysis",
+   "name": "Pyrolysis of waste plastics to oil (chemical recycling)",
+   "summary": "Melt and crack mixed waste plastics without air into a liquid oil and gas, for use as fuel or as feed to a steam cracker.",
+   "unit_ops": [
+    "plastic sorting and contaminant removal",
+    "melting and feeding",
+    "pyrolysis reactor",
+    "char and residue removal",
+    "condensation and oil treatment",
+    "gas use for process heat"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Brightmark, Ashley, Indiana: financed with USD 185 million of state bonds in 2019 and about USD 211 million of equity; court filings in 2025 said it ran at 5 per cent of capacity and could not fund its operations. It filed for Chapter 11 in March 2025 and Brightmark bought it back for about USD 14.3 million (Waste Dive, 2025).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "Sticky, variable feed and residues; the waste stream is where plants fail."
+   },
+   "strengths": [
+    "Takes plastics that mechanical recycling cannot",
+    "Product can feed existing crackers and refineries",
+    "Strong demand from brand owners for recycled content"
+   ],
+   "watch_outs": [
+    "Contaminants such as PVC, PET, dirt and moisture change yield and corrode equipment",
+    "Oil must be treated to meet cracker limits",
+    "Throughput far below design is common in first plants (Waste Dive, 2025)"
+   ],
+   "failure_modes": [
+    "Running far below design capacity for years (Waste Dive, 2025)",
+    "Coking and fouling from char and residue",
+    "Bonds that cannot be serviced at low output"
+   ],
+   "control": "Feed composition and moisture, reactor temperature, residence time, char removal, chlorine in the oil.",
+   "safety": "Flammable gases and oil, hot melts, hydrogen chloride from PVC, fire risk in plastic storage.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a year's real feed variability through a pilot",
+    "Measure chlorine, nitrogen and metals in the oil against the buyer's limits",
+    "Plan finance around a slow ramp-up"
+   ],
+   "sources": [
+    "wastedive-brightmark-2025"
+   ]
+  },
+  {
+   "id": "hydrothermal-liquefaction",
+   "name": "Hydrothermal liquefaction in supercritical water",
+   "summary": "Break down plastics or wet biomass in hot, high-pressure water to a hydrocarbon oil, without drying the feed.",
+   "unit_ops": [
+    "feed preparation and slurrying",
+    "high-pressure pumping",
+    "supercritical water reactor",
+    "depressurisation and separation",
+    "product distillation",
+    "water treatment and recycle"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Mura Technology's first HydroPRS plant at Wilton, Teesside, UK, began commissioning in October 2023, for 20,000 t a year of recycled hydrocarbons, with first deliveries then expected in early 2024 (Bioenergy International, 2023). The process builds on Licella's Cat-HTR platform.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 2,
+    "note": "High pressure, slurry pumping and water treatment at a first commercial plant."
+   },
+   "strengths": [
+    "Water carries heat evenly and limits char",
+    "Wet feed does not need drying",
+    "Backed by large chemical and engineering firms (Bioenergy International, 2023)"
+   ],
+   "watch_outs": [
+    "Pumping solids slurries into high pressure is a classic scale-up problem",
+    "Process water needs treatment",
+    "No public operating record from the first plant was found for this entry"
+   ],
+   "failure_modes": [
+    "Pump and valve wear from solids at high pressure",
+    "Corrosion and fouling in the reactor and heat exchangers",
+    "Commissioning that runs far past the first delivery date"
+   ],
+   "control": "Reactor pressure and temperature, residence time, slurry concentration, product split, water quality.",
+   "safety": "Supercritical water at very high pressure and temperature, flammable products, sudden depressurisation.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Long pump and valve life test with your slurry",
+    "Corrosion coupons in the reactor environment",
+    "Ask for the first plant's operating hours before relying on it"
+   ],
+   "sources": [
+    "bei-mura-2023"
+   ]
+  },
+  {
+   "id": "slow-pyrolysis-biochar",
+   "name": "Slow pyrolysis to biochar for carbon removal",
+   "summary": "Heat biomass slowly without air to make a stable charcoal-like biochar, sold for soil use and as durable carbon removal credits.",
+   "unit_ops": [
+    "biomass collection and drying",
+    "pyrolysis kilns or retorts",
+    "gas combustion for heat",
+    "char cooling and quenching",
+    "handling, testing and certification"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Exomad Green, Concepción, Bolivia: seven pyrolysis units after expansion, about 58,000 t of biochar a year (about 140,000 t of CO2), and the most durable carbon removal delivered in the world by October 2025 at 202,461 t, with Microsoft buying 1.24 million credits over ten years (Carbon Pulse, 2025).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Old technology; the new parts are measurement, certification and the credit market."
+   },
+   "strengths": [
+    "Simple, modular units that scale by number",
+    "Durable carbon removal with buyers today (Carbon Pulse, 2025)",
+    "Usable product for soils"
+   ],
+   "watch_outs": [
+    "Income depends on carbon credit prices and buyers",
+    "Feed supply and its sustainability must be proven to certifiers",
+    "Emissions from the pyrolysis gas must be controlled"
+   ],
+   "failure_modes": [
+    "Credit buyers or standards that change",
+    "Char quality that varies and fails certification",
+    "Feed collection costs that rise with scale"
+   ],
+   "control": "Pyrolysis temperature and residence time, char carbon content and stability, gas combustion, moisture.",
+   "safety": "Smouldering char and fire, carbon monoxide, dust.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Char stability and carbon content on your feed",
+    "Which certification standard you will use, and what it measures",
+    "Signed credit buyers before scaling"
+   ],
+   "sources": [
+    "cp-exomad-2025"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need a proven route and can sell heat and power",
+   "prefer": "fluid-bed-gasification-power",
+   "why": "Burning cleaned gas asks far less of gas cleaning than synthesis does."
+  },
+  {
+   "if": "You want a liquid with few new steps and have a heat customer or refinery partner",
+   "prefer": "fast-pyrolysis-bio-oil",
+   "why": "Bio-oil for heat and co-processing runs commercially; drop-in fuel does not yet."
+  },
+  {
+   "if": "You want carbon removal revenue with simple equipment",
+   "prefer": "slow-pyrolysis-biochar",
+   "why": "Modular and commercial today; the risk is the credit market, not the process."
+  },
+  {
+   "if": "You must make jet fuel or methanol from waste",
+   "prefer": "waste-gasification-to-fuels",
+   "why": "No first plant has run reliably yet, so plan a long ramp-up, prove gas cleaning on real feed and fund the slow case."
+  },
+  {
+   "if": "Your feed is wet biomass or mixed plastic",
+   "prefer": "hydrothermal-liquefaction",
+   "why": "Avoids drying, but slurry pumping at high pressure is unproven at scale; ask for operating hours."
+  },
+  {
+   "if": "You want to recycle mixed plastics into cracker feed",
+   "prefer": "plastic-pyrolysis",
+   "why": "Demand is strong, but first plants have run far below capacity; prove throughput on a year of real feed first."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Indirect gasification at the 200 MW scale its own cost case assumes",
+   "why_thin": "GoBiGas ran at 20 MW and was decommissioned in 2018; its costs assume a plant ten times larger.",
+   "source": "chalmers-gobigas-2018"
+  },
+  {
+   "idea": "A long, public operating record for supercritical water liquefaction of plastics",
+   "why_thin": "The first commercial plant began commissioning in late 2023 and no operating record was found.",
+   "source": "bei-mura-2023"
+  },
+  {
+   "idea": "Waste gasification to fuels that has run at design rate for a year",
+   "why_thin": "First plants shut or retired before reaching steady operation.",
+   "source": "wastedive-fulcrum-2024"
+  }
+ ],
+ "source_list": {
+  "chalmers-gobigas-2018": {
+   "title": "The GoBiGas Project: Demonstration of the Production of Biomethane from Biomass via Gasification",
+   "publisher": "Göteborg Energi AB (Chalmers research portal)",
+   "year": 2018,
+   "url": "https://research.chalmers.se/en/publication/509030"
+  },
+  "valmet-lahti-2013": {
+   "title": "Highest electrical efficiency from waste: Lahti Energia, Lahti Finland",
+   "publisher": "Valmet (vendor)",
+   "year": 2013,
+   "url": "https://www.valmet.com/insights/articles/all-articles/highest-electrical-efficiency-from-waste-lahti-energia-lahti-finland/"
+  },
+  "wastedive-fulcrum-2024": {
+   "title": "Fulcrum BioEnergy shuts down Sierra Biofuels plant",
+   "publisher": "Waste Dive",
+   "year": 2024,
+   "url": "https://www.wastedive.com/news/fulcrum-bioenergy-sierra-biofuels-reno-nevada-shutdown-eric-pryor/717916/"
+  },
+  "enerkem-edmonton-2024": {
+   "title": "Enerkem to retire its Edmonton biofuels facility",
+   "publisher": "Enerkem",
+   "year": 2024,
+   "url": "https://enerkem.com/newsroom/enerkem-to-retire-its-edmonton-biofuels-facility"
+  },
+  "tce-airproducts-2016": {
+   "title": "Air Products quits Tees Valley gasification",
+   "publisher": "The Chemical Engineer",
+   "year": 2016,
+   "url": "https://www.thechemicalengineer.com/news/air-products-quits-tees-valley-gasification/"
+  },
+  "letsrecycle-airproducts-2016": {
+   "title": "Air Products: what happens now?",
+   "publisher": "letsrecycle.com",
+   "year": 2016,
+   "url": "https://www.letsrecycle.com/news/air-products-what-happens-now"
+  },
+  "bei-empyro-2017": {
+   "title": "Empyro passes 15 million litre milestone",
+   "publisher": "Bioenergy International",
+   "year": 2017,
+   "url": "https://bioenergyinternational.com/empyro-passes-15-million-litre-milestone/"
+  },
+  "btl-muggen-2022": {
+   "title": "Commercialization of BTG Bioliquids pyrolysis technology in Europe (Waste2Road webinar)",
+   "publisher": "G. Muggen, BTG Bioliquids (vendor), via SINTEF",
+   "year": 2022,
+   "url": "https://www.sintef.no/globalassets/project/waste2road/2022-03-10-webinar/commercialization-of-btg-bioliquids-pyrolysis-technology-in-europe-_gerhard-muggen_btl.pdf"
+  },
+  "sec-kior-2016": {
+   "title": "Litigation release 23655: SEC charges KiOR and former CEO",
+   "publisher": "US Securities and Exchange Commission",
+   "year": 2016,
+   "url": "https://www.sec.gov/litigation/litreleases/lr-23655"
+  },
+  "wastedive-brightmark-2025": {
+   "title": "Brightmark files for bankruptcy for Ashley, Indiana plastics renewal plant",
+   "publisher": "Waste Dive",
+   "year": 2025,
+   "url": "https://www.wastedive.com/news/brightmark-bankruptcy-ashley-indiana-sale-process/742791/"
+  },
+  "bei-mura-2023": {
+   "title": "First Mura Technology facility enters commissioning phase",
+   "publisher": "Bioenergy International",
+   "year": 2023,
+   "url": "https://bioenergyinternational.com/first-mura-technology-facility-enters-commissioning-phase/"
+  },
+  "cp-exomad-2025": {
+   "title": "Bolivian biochar developer expands plant, leads global carbon removal deliveries in Q3",
+   "publisher": "Carbon Pulse",
+   "year": 2025,
+   "url": "https://carbon-pulse.com/446107/?site=lac"
+  }
+ }
+}
