@@ -1,0 +1,67 @@
+{
+ "slug": "iluka-eneabba-refinery",
+ "name": "Eneabba rare earths refinery",
+ "org": "Iluka Resources",
+ "tech": "Cracking, leaching and solvent extraction of monazite-xenotime concentrate into separated rare earth oxides, the first fully integrated ore-to-oxide refinery in Australia",
+ "sector": "materials",
+ "country": "Australia",
+ "place": "Eneabba, Western Australia",
+ "lat": -29.82,
+ "lon": 115.27,
+ "status": "building",
+ "gate": "C",
+ "capacity": "17,500 tonnes a year of rare earth oxides, separated into neodymium, praseodymium, dysprosium and terbium oxides, designed to take Iluka's own stockpile and third-party feed (Western Australian Government, 2022)",
+ "target": "Reach 75 per cent construction completion at the end of 2026 and start commissioning in mid-2027",
+ "watch": [
+  "financing",
+  "unit-economics",
+  "timing",
+  "policy",
+  "quality"
+ ],
+ "why": "Australia's first fully integrated rare earths refinery, and one of the clearest published cost and schedule stories on the map: announced in April 2022 at A$1.2bn with first production targeted for 2025, and standing in June 2026 at A$1.7 to 1.8bn with commissioning scheduled for mid-2027. Almost all of the increase is carried by a government loan rather than by equity.",
+ "updates": [
+  {
+   "date": "2022-04-13",
+   "status": "planned",
+   "text": "The Western Australian Government announced the refinery as Australia's first integrated rare earths refinery: a A$1.2bn project producing 17,500 tonnes a year of rare earth oxides, separating neodymium, dysprosium, praseodymium and terbium, funded by Iluka and the Australian Government including a A$1.25bn non-recourse loan from the Critical Minerals Facility, the largest commitment under that A$2bn facility. Construction was expected to start later in 2022, with first production targeted for 2025, about 300 construction jobs and about 270 operating jobs.",
+   "src": [
+    "wa-2022"
+   ]
+  },
+  {
+   "date": "2026-06-22",
+   "status": "building",
+   "text": "Iluka told the ASX that the Australian Government financing condition had been satisfied: a A$1.65bn non-recourse loan through the Critical Minerals Facility administered by Export Finance Australia, with tranche one of A$1.25bn expected to be fully drawn at the end of 2026 and A$400m confirmed available beyond it. The refinery is now put at A$1.7 to 1.8bn of capital cost, over 50 per cent complete and expected to be 75 per cent complete at the end of 2026, with commissioning scheduled for mid-2027. Civmec was awarded the structural, mechanical, piping, electrical and instrumentation works.",
+   "src": [
+    "ilu-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wa-2022",
+   "title": "Australia's first integrated rare earths refinery",
+   "publisher": "Department of Energy and Economic Diversification, Western Australian Government",
+   "date": "2022-04-13",
+   "url": "https://www.wa.gov.au/government/announcements/australias-first-integrated-rare-earths-refinery"
+  },
+  {
+   "id": "ilu-2026",
+   "title": "Rare earths update: satisfaction of Australian Government financing condition and award of SMPEI contract",
+   "publisher": "Iluka Resources Limited (ASX announcement)",
+   "date": "2026-06-22",
+   "url": "https://announcements.asx.com.au/asxpdf/20260623/pdf/070wvw8t4gwxfh.pdf"
+  }
+ ],
+ "vendor": "Construction percentages, the capital cost range and the commissioning date are the company's own statements. Money is in Australian dollars, as the sources give it.",
+ "seats": {
+  "investor": "Announced at A$1.2bn in 2022 and A$1.7 to 1.8bn in 2026, with the increase carried by a A$1.65bn state loan rather than equity. Ask who holds the next overrun.",
+  "board": "First production moved from 2025 to a mid-2027 commissioning start. Two years of slip on a refinery that is still only half built is the schedule risk in plain view.",
+  "cto-founder": "Separation of four oxides in one plant is four products, four specifications and four customer qualifications. Nothing here is proven by making the first tonne of one of them.",
+  "engineer": "Cracking and leaching of monazite then solvent extraction to oxide: a long chain of coupled steps where upstream chemistry sets what the downstream circuits can separate.",
+  "scientist": "Monazite feed carries thorium and uranium. Radiological handling is part of the process design, not an add-on, and shapes the licence as well as the flowsheet.",
+  "policy": "A A$1.65bn non-recourse loan from the Critical Minerals Facility is almost the whole build. This is the clearest test of whether state lending can create a refining industry."
+ },
+ "checked": "2026-12-17"
+}
