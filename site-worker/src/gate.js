@@ -146,12 +146,12 @@ sessionStorage.setItem('ft-gate-try','1');fetch('/auth/session',{method:'POST',h
 // and after the main menu on wide screens, so the menu itself stays as it is. The cookie sets the first paint;
 // the script then checks this browser's session, so a page kept from before signing in still shows the right state.
 const ACCT_API = 'https://case-matcher.teshiele-devprasad.workers.dev';
-const ACCT_CSS = '<style>.hd .acw{order:9;margin-left:14px;position:relative}.hd .acct{display:inline-block;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;background:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap;cursor:pointer}.hd .acct:hover,.hd .acct[aria-expanded=true]{border-color:#2EE9FF;color:#2EE9FF}.hd .acm{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;max-width:86vw;background:#0B1017;border:1px solid #1C2532;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:20}.hd .acm p{margin:0 0 4px;font-size:14px;color:#EEF2F7;overflow-wrap:anywhere}.hd .acm .acp{color:#9AA4AD;font-size:13px;margin-bottom:12px}.hd.acopen{z-index:60}.hd .acm a,.hd .acm button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;color:#EEF2F7;background:none;border:0;border-top:1px solid #1C2532;padding:11px 0;text-decoration:none;cursor:pointer}.hd .acm a:hover,.hd .acm button:hover{color:#2EE9FF}@media (max-width:900px){.hd .acw{order:0;margin-left:auto;margin-right:10px}.hd .acct{padding:10px 12px}}</style>';
+const ACCT_CSS = '<style>.hd .acw{order:9;margin-left:14px;position:relative}.hd .acct{display:inline-block;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;background:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}.hd .acct:hover,.hd .acct[aria-expanded=true]{border-color:#2EE9FF;color:#2EE9FF}.hd .acm{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;max-width:86vw;background:#0B1017;border:1px solid #1C2532;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:20;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}.hd .acm.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}.hd .acm p{margin:0 0 4px;font-size:14px;color:#EEF2F7;overflow-wrap:anywhere}.hd .acm .acp{color:#9AA4AD;font-size:13px;margin-bottom:12px}.hd.acopen{z-index:60}.hd .acm a,.hd .acm button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;color:#EEF2F7;background:none;border:0;border-top:1px solid #1C2532;padding:11px 0;text-decoration:none;cursor:pointer;transition:color .15s}.hd .acm a:hover,.hd .acm button:hover{color:#2EE9FF}@media (max-width:900px){.hd .acw{order:0;margin-left:auto;margin-right:10px}.hd .acct{padding:10px 12px}.nav.open{animation:ftdrop .26s cubic-bezier(.2,.8,.2,1)}}@keyframes ftdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.hd .acm,.hd .acm.on{transition:none}.nav.open{animation:none}}</style>';
 const ACCT_JS = `<script>(function(){var w=document.getElementById('ftacw');if(!w)return;
 var b=w.querySelector('.acct'),m=w.querySelector('.acm'),hd=w.closest('.hd');
 var st=function(k){try{return localStorage.getItem(k)||''}catch(x){return ''}};
 var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
-var open=function(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(hd)hd.classList.toggle('acopen',!!o)};
+var isOpen=function(){return m.classList.contains('on')};var open=function(o){m.classList.toggle('on',!!o);m.setAttribute('aria-hidden',o?'false':'true');b.setAttribute('aria-expanded',o?'true':'false');if(hd)hd.classList.toggle('acopen',!!o)};
 function signout(){var t=this,s=st('ft-sess');t.disabled=true;t.textContent='Signing out…';
 fetch('${ACCT_API}/logout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).catch(function(){})
 .then(function(){return fetch('/auth/session?out=1',{method:'POST'}).catch(function(){})})
@@ -161,17 +161,17 @@ function paint(){var s=st('ft-sess'),e=st('ft-email'),pl=st('ft-plan');
 if(!s){b.textContent='Sign in';b.removeAttribute('aria-haspopup');open(false);return}
 b.textContent='Account';b.setAttribute('aria-haspopup','true');if(!b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded','false');
 m.innerHTML=(e?'<p>Signed in as <b>'+esc(e)+'</b></p>':'<p>Signed in</p>')+'<p class="acp">'+esc(pl||'Beta plan')+', free during the beta</p><a href="/me/">Your projects</a><a href="/me/#settings">Account settings</a><button type="button" class="aco">Sign out</button>';
-m.querySelector('.aco').addEventListener('click',signout)}
-b.addEventListener('click',function(ev){var s=st('ft-sess');if(!s)return;ev.preventDefault();paint();open(m.hidden);
-if(!m.hidden&&!st('ft-email'))fetch('${ACCT_API}/me',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!j.email)return;try{localStorage.setItem('ft-email',j.email);if(j.plan)localStorage.setItem('ft-plan',j.plan.label+' plan')}catch(x){}paint()}).catch(function(){})});
+m.querySelector('.aco').addEventListener('click',signout);[].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){open(false)})})}
+b.addEventListener('click',function(ev){var s=st('ft-sess');if(!s)return;ev.preventDefault();paint();open(!isOpen());
+if(isOpen()&&!st('ft-email'))fetch('${ACCT_API}/me',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!j.email)return;try{localStorage.setItem('ft-email',j.email);if(j.plan)localStorage.setItem('ft-plan',j.plan.label+' plan')}catch(x){}paint()}).catch(function(){})});
 document.addEventListener('click',function(ev){if(!w.contains(ev.target))open(false)});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')open(false)});
-window.addEventListener('storage',paint);window.addEventListener('pageshow',paint);
+window.addEventListener('storage',paint);window.addEventListener('pageshow',function(){open(false);paint()});window.addEventListener('hashchange',function(){open(false)});
 window.ftAcct=paint;paint()})();</script>`;
 export function withAccountLink(html, request) {
   if (!html.includes('<button class="menu"')) return html;
   const signedIn = !!cookieOf(request);
-  const w = `<div class="acw" id="ftacw"><a class="acct" href="/me/">${signedIn ? 'Account' : 'Sign in'}</a><div class="acm" hidden></div></div>`;
+  const w = `<div class="acw" id="ftacw"><a class="acct" href="/me/">${signedIn ? 'Account' : 'Sign in'}</a><div class="acm" aria-hidden="true"></div></div>`;
   return html.replace('<button class="menu"', w + '<button class="menu"').replace('</head>', ACCT_CSS + '</head>').replace('</body>', ACCT_JS + '</body>');
 }
 export { cookieOf };

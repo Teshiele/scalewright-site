@@ -133,6 +133,7 @@
     /* the header's Account menu reads these, so it can say who is signed in on every page */
     try { localStorage.setItem('ft-email', me.email || ''); if (pl) localStorage.setItem('ft-plan', pl.label + ' plan'); } catch (e) {}
     if (window.ftAcct) window.ftAcct();
+    hero(false);
     M.innerHTML = (pl ? '<p class="small mtop"><b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') + '. Today: ' + ((pl.used || {}).ask || 0) + ' of ' + pl.ask_day + ' AI answers, ' + ((pl.used || {}).review || 0) + ' of ' + pl.review_day + ' reviews.</p>' : '') +
       '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
       (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
@@ -140,35 +141,53 @@
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
       watchBox(me) +
-      '<p class="small mute mset"><a href="#settings">Account settings</a>: sign-in, plan, emails, sign out.</p>';
+      '<p class="small mute mset"><a href="#settings">Account settings</a>: your plan, emails and sign out.</p>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
     paintWatch(me);
   }
+  /* The page header says "Your project file". On #settings it should talk about the account instead, so swap the
+     kicker, title, lede and tab title there and put the project wording back everywhere else. */
+  var HERO = null;
+  function hero(acct) {
+    var h = $('.hero'); if (!h) return;
+    var k = $('.kick', h), t = $('h1', h), l = $('.lede', h);
+    if (!HERO) HERO = { k: k && k.innerHTML, t: t && t.innerHTML, l: l && l.innerHTML, d: document.title };
+    if (k) k.innerHTML = acct ? 'Your account' : HERO.k;
+    if (t) t.innerHTML = acct ? 'Account <em>settings</em>' : HERO.t;
+    if (l) l.innerHTML = acct ? 'How you sign in, your plan and the emails we send you.' : HERO.l;
+    document.title = acct ? 'Account settings | First Tonne' : HERO.d;
+  }
+  var SET_CSS = '<style id="msetcss">.mset-v{max-width:640px}.mset-v .mrow2{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid #1F2733}' +
+    '.mset-v .mrow2:first-of-type{border-top:0;padding-top:4px}.mset-v .mlab{font:500 11px/1.6 Plex,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9AA4AD;margin:2px 0 0}' +
+    '.mset-v .mval p{margin:0 0 6px}.mset-v .mval .mcheck{margin:0 0 12px}.mset-v .mval .mcheck:last-child{margin-bottom:0}.mset-v .mplan{margin:0}' +
+    '.mset-v .mdelrow{margin:28px 0 0;padding-top:18px;border-top:1px solid #1F2733}@media (max-width:640px){.mset-v .mrow2{grid-template-columns:1fr}}</style>';
   /* Account settings (/me/#settings): who is signed in, the plan and today's use, the two emails, sign out and,
      kept small at the bottom, deleting the account. Reached from the header's Account menu. */
   function settings(me) {
     var w = me.watch || {};
     try { localStorage.setItem('ft-email', me.email || ''); if (me.plan) localStorage.setItem('ft-plan', me.plan.label + ' plan'); } catch (e) {}
     if (window.ftAcct) window.ftAcct();
-    M.innerHTML = '<p class="small"><a href="#" id="mback">&larr; Your projects</a></p><div class="mset-v"><h2>Account settings</h2>' +
-      '<div class="macct"><h2 class="side-h">Signed in</h2><p class="small">' + esc(me.email) + '</p></div>' +
-      '<div class="macct"><h2 class="side-h">Plan</h2>' + planBox(me.plan) + '</div>' +
-      '<div class="macct"><h2 class="side-h">Emails</h2>' +
-      '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
-      '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Every week: what moved at the plants I follow, funding deadlines coming up and new cases. Nothing new, no email.</label></div>' +
-      '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button></div>' +
-      '<p class="small mute mdelrow">Done with First Tonne? <button type="button" class="linkbtn small" id="mdel">Delete my account</button> and all its project files.</p></div>';
+    hero(true);
+    var row = function (lab, val) { return '<div class="mrow2"><p class="mlab">' + lab + '</p><div class="mval">' + val + '</div></div>'; };
+    M.innerHTML = (document.getElementById('msetcss') ? '' : SET_CSS) + '<div class="mset-v">' +
+      row('Signed in as', '<p><b>' + esc(me.email) + '</b></p><button type="button" class="btn sm ghost" id="mout">Sign out</button>') +
+      row('Plan', planBox(me.plan)) +
+      row('Emails', '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in your projects&rsquo; sectors and your next open gate.</label>' +
+        '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Every week: what moved at the plants you follow, funding deadlines coming up and new cases. Nothing new, no email.</label>') +
+      '<p class="small mute mdelrow">Done with First Tonne? <button type="button" class="linkbtn small" id="mdel">Delete my account</button> and everything saved in it.</p>' +
+      '<p class="small"><a href="#" id="mback">&larr; Back to your projects</a></p></div>';
     $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; });
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
     $('#mwk').addEventListener('change', function (e) { call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); location.href = '/'; }); });
     $('#mdel').addEventListener('click', function () {
       var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete everything'; return; }
-      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); if (window.ftAcct) window.ftAcct(); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); if (window.ftAcct) window.ftAcct(); hero(false); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
   function edit(p, d) {
     var L = d.labels, f = p.facts || {}, gt = L.gate || {};
+    hero(false);
     var opt = function (o, v) { return Object.keys(o).map(function (k) { return '<option value="' + k + '"' + (v === k ? ' selected' : '') + '>' + esc(o[k]) + '</option>'; }).join(''); };
     M.innerHTML = '<p class="small"><a href="#" id="mback">&larr; All projects</a></p><form class="aform mform" id="mf">' +
       '<label class="ail" for="mname">Project name</label><input id="mname" maxlength="120" required value="' + esc(p.name) + '" placeholder="e.g. Sodium-ion cathode plant">' +
