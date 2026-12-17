@@ -148,14 +148,62 @@
   /* The page header says "Your project file". On #settings it should talk about the account instead, so swap the
      kicker, title, lede and tab title there and put the project wording back everywhere else. */
   var HERO = null;
+  /* view styles go in the head once, so re-drawing a view never drops them */
+  function addCss(id, css) { if (!document.getElementById(id)) document.head.insertAdjacentHTML('beforeend', css.replace('<style', '<style id="' + id + '"').replace(/<style id="\w+" id=/, '<style id=')); }
+  var HEROES = { acct: ['Your account', 'Account <em>settings</em>', 'How you sign in, your plan and the emails we send you.', 'Account settings'],
+    ins: ['Private · Owner only', 'Beta <em>insights</em>', 'What signed-in readers use, ask and tell us, so the beta decides what gets built next.', 'Beta insights'] };
   function hero(acct) {
     var h = $('.hero'); if (!h) return;
-    var k = $('.kick', h), t = $('h1', h), l = $('.lede', h);
+    var k = $('.kick', h), t = $('h1', h), l = $('.lede', h), x = HEROES[acct === true ? 'acct' : acct];
     if (!HERO) HERO = { k: k && k.innerHTML, t: t && t.innerHTML, l: l && l.innerHTML, d: document.title };
-    if (k) k.innerHTML = acct ? 'Your account' : HERO.k;
-    if (t) t.innerHTML = acct ? 'Account <em>settings</em>' : HERO.t;
-    if (l) l.innerHTML = acct ? 'How you sign in, your plan and the emails we send you.' : HERO.l;
-    document.title = acct ? 'Account settings | First Tonne' : HERO.d;
+    if (k) k.innerHTML = x ? x[0] : HERO.k;
+    if (t) t.innerHTML = x ? x[1] : HERO.t;
+    if (l) l.innerHTML = x ? x[2] : HERO.l;
+    document.title = x ? x[3] + ' | First Tonne' : HERO.d;
+  }
+  /* Beta insights (/me/#insights): the owner's private readout of phase 4's counts. It needs the service's
+     admin key, typed once and kept in this browser; nothing links here. */
+  var INS_CSS = '<style id="minscss">.mins h2{font-size:22px;margin:34px 0 10px}.mins .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}' +
+    '@media (min-width:700px){.mins .kpis{grid-template-columns:repeat(4,1fr)}}.mins .kpi{border:1px solid #1F2733;border-radius:14px;padding:14px}.mins .kpi b{display:block;font-size:30px;line-height:1.1;color:#EEF2F7}' +
+    '.mins .kpi span{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9AA4AD}.mins table{width:100%;border-collapse:collapse;font-size:14px}' +
+    '.mins td,.mins th{text-align:left;padding:8px 6px;border-top:1px solid #1F2733;vertical-align:top}.mins th{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9AA4AD}' +
+    '.mins td.n{text-align:right;white-space:nowrap}.mins .bar{height:6px;border-radius:3px;background:#2EE9FF;opacity:.7;margin-top:5px}.mins .ql li{margin:0 0 12px}.mins .days a{margin-right:14px}</style>';
+  var AREA = { home: 'Home', ask: 'Ask', cases: 'Cases', evidence: 'Evidence', watch: 'Plant watch', funding: 'Funding calls', routes: 'Route library', scope: 'Scope of work', calc: 'Calculators', estimate: 'Estimate', review: 'Review', me: 'Account and projects', read: 'Books (read)', library: 'Books', tools: 'Tools', path: 'Find your path', 'for': 'Seat pages', answers: 'Answers', 'five-gates': 'Five Gates', about: 'About' };
+  var TOOL = { ask: 'Asked the assistant', review: 'Reviewed a document', match: 'AI case readout', project: 'Saved a project', watch: 'Followed plants' };
+  function insights() {
+    hero('ins');
+    var key = ''; try { key = localStorage.getItem('ft-admin') || ''; } catch (e) {}
+    addCss('minscss', INS_CSS); var css = '';
+    if (!key) {
+      M.innerHTML = css + '<form class="aform" id="mik" style="max-width:420px"><label class="ail" for="mikv">Admin key</label><input id="mikv" type="password" autocomplete="off" required>' +
+        '<div class="aact"><button class="btn sm" type="submit">Open</button></div><p class="small mute">The ADMIN_TOKEN you saved in GitHub. It is kept in this browser only.</p></form>';
+      $('#mik').addEventListener('submit', function (e) { e.preventDefault(); try { localStorage.setItem('ft-admin', $('#mikv').value.trim()); } catch (x) {} insights(); });
+      return;
+    }
+    var days = +(location.hash.split('=')[1] || 30) || 30;
+    msg('<span class="spin"></span> Reading the counts…');
+    fetch(BASE + '/insights?days=' + days, { headers: { Authorization: 'Bearer ' + key } }).then(function (r) {
+      if (r.status === 404) { try { localStorage.removeItem('ft-admin'); } catch (e) {} throw new Error('That key did not work. Reload to try another.'); }
+      return r.json();
+    }).then(function (d) {
+      var a = d.accounts || {}, v = d.votes || {};
+      var kpi = function (n, l) { return '<div class="kpi"><b>' + (n || 0) + '</b><span>' + l + '</span></div>'; };
+      var maxA = Math.max.apply(null, [1].concat((d.areas || []).map(function (r) { return r.accounts; })));
+      var tbl = function (head, rows) { return rows.length ? '<table><tr>' + head.map(function (h, i) { return '<th' + (i ? ' class="n"' : '') + '>' + h + '</th>'; }).join('') + '</tr>' + rows.join('') + '</table>' : '<p class="small mute">Nothing yet.</p>'; };
+      var q = function (r) { return '<li><span class="small mute">' + esc(r.day) + (r.seat ? ' · ' + esc(r.seat) : '') + (r.sector ? ' · ' + esc(r.sector) : '') + (r.vote ? ' · ' + (r.vote === 'up' ? '👍' : '👎') : '') + '</span><br>' + esc(r.q) + '</li>'; };
+      M.innerHTML = css + '<div class="mins"><p class="small days">Last ' + d.days + ' days. <a href="#insights=7">7 days</a><a href="#insights=30">30 days</a><a href="#insights=90">90 days</a></p>' +
+        '<div class="kpis">' + kpi(a.total, 'Accounts') + kpi(a.new, 'New') + kpi(a.active, 'Active') + kpi(a.active_7d, 'Active last 7 days') + '</div>' +
+        '<h2>Where they go</h2>' + tbl(['Part of the site', 'Accounts', 'Views'], (d.areas || []).map(function (r) { return '<tr><td>' + esc(AREA[r.area] || r.area) + '<div class="bar" style="width:' + Math.round(100 * r.accounts / maxA) + '%"></div></td><td class="n">' + r.accounts + '</td><td class="n">' + r.views + '</td></tr>'; })) +
+        '<h2>What they use</h2>' + tbl(['Tool', 'Accounts', 'Uses'], (d.tools || []).map(function (r) { return '<tr><td>' + esc(TOOL[r.kind] || r.kind) + '</td><td class="n">' + r.accounts + '</td><td class="n">' + r.uses + '</td></tr>'; })) +
+        '<h2>Answers</h2><p class="small">' + (v.answers || 0) + ' answers, ' + (v.up || 0) + ' rated useful, ' + (v.down || 0) + ' not.' +
+        ((d.seats || []).length ? ' Seats: ' + d.seats.map(function (r) { return esc(r.seat) + ' ' + r.n; }).join(', ') + '.' : '') +
+        ((d.sectors || []).length ? ' Sectors: ' + d.sectors.slice(0, 8).map(function (r) { return esc(r.sector) + ' ' + r.n; }).join(', ') + '.' : '') + '</p>' +
+        '<h2>What the library could not answer</h2>' + ((d.gaps || []).length ? '<ul class="ql">' + d.gaps.map(q).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
+        '<h2>Latest questions</h2>' + ((d.questions || []).length ? '<ul class="ql">' + d.questions.map(q).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
+        '<h2>What people told us</h2>' + ((d.notes || []).length ? '<ul class="ql">' + d.notes.map(function (r) { return '<li><span class="small mute">' + esc(r.day) + ' · ' + esc({ prompt: 'Return question', site: 'Footer box', wish: 'Wish', missing: 'Missing', answer: 'On an answer' }[r.kind] || r.kind) + (r.page ? ' · ' + esc(r.page) : '') + '</span><br>' + esc(r.note) + '</li>'; }).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
+        '<p class="small mute" style="margin-top:28px"><a href="#" id="mikout">Forget the key on this device</a></p></div>';
+      $('#mikout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} insights(); });
+    }).catch(function (e) { msg(esc(e.message)); });
   }
   var SET_CSS = '<style id="msetcss">.mset-v{max-width:640px}.mset-v .mrow2{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid #1F2733}' +
     '.mset-v .mrow2:first-of-type{border-top:0;padding-top:4px}.mset-v .mlab{font:500 11px/1.6 Plex,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9AA4AD;margin:2px 0 0}' +
@@ -167,9 +215,9 @@
     var w = me.watch || {};
     try { localStorage.setItem('ft-email', me.email || ''); if (me.plan) localStorage.setItem('ft-plan', me.plan.label + ' plan'); } catch (e) {}
     if (window.ftAcct) window.ftAcct();
-    hero(true);
+    hero('acct');
     var row = function (lab, val) { return '<div class="mrow2"><p class="mlab">' + lab + '</p><div class="mval">' + val + '</div></div>'; };
-    M.innerHTML = (document.getElementById('msetcss') ? '' : SET_CSS) + '<div class="mset-v">' +
+    addCss('msetcss', SET_CSS); M.innerHTML = '<div class="mset-v">' +
       row('Signed in as', '<p><b>' + esc(me.email) + '</b></p><button type="button" class="btn sm ghost" id="mout">Sign out</button>') +
       row('Plan', planBox(me.plan)) +
       row('Emails', '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in your projects&rsquo; sectors and your next open gate.</label>' +
@@ -243,7 +291,7 @@
       if (p) edit(p, d); else if (location.hash === '#settings') settings(me); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
   }
-  function start() { features().then(function (f) {
+  function start() { if (/^#insights/.test(location.hash)) return insights(); features().then(function (f) {
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
     var q = new URLSearchParams(location.search), stop = q.get('stop'), nx = nextOf(q.get('next'));
     if (nx) { try { localStorage.setItem(NEXT, nx); } catch (e) {} history.replaceState(null, '', '/me/' + location.hash);
@@ -260,5 +308,5 @@
     load();
   }); }
   start();
-  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
+  window.addEventListener('hashchange', function () { if (/^#insights/.test(location.hash)) insights(); else if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
 })();

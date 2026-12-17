@@ -1,0 +1,641 @@
+{
+ "family": "continuous-pharma",
+ "title": "Continuous pharmaceutical manufacturing",
+ "challenge": "Replace batch steps with continuous ones the regulator accepts, with control strategy and traceability.",
+ "industries": [
+  "pharmaceuticals",
+  "biologics",
+  "fine chemicals",
+  "contract manufacturing"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Continuous steps are not approved because they are continuous. ICH Q13 (2023) states plainly that real-time release testing \"is not a regulatory requirement for CM implementation\" and that a state of control does not require steady state, because these processes \"are not necessarily in a steady state\". What it does require is that the process dynamics be characterised over the planned operating ranges, by residence time distribution studies or by modelling confirmed experimentally, and that criteria be set to trigger the start and end of diversion with justified safety margins. That is the real work: the equipment is mostly familiar, and the project fails on traceability, on the diversion rule and on what happens at start-up, refill and shutdown. Batch size itself becomes a choice, defined by output, by input or by run time at a defined mass flow rate, which is why scale-up here often means a longer run rather than a bigger machine, and why ICH Q13 names drift, fouling and resin cycle limits as the risks of simply running longer.",
+ "evidence_ids": [
+  "rand-startup",
+  "fda-process-validation-2011"
+ ],
+ "routes": [
+  {
+   "id": "flow-api-synthesis",
+   "name": "Continuous flow synthesis of the drug substance",
+   "summary": "The reaction is pumped through heated tubing or a coil instead of being held in a vessel, so a small reactor volume at high temperature and pressure replaces a large batch reactor.",
+   "unit_ops": [
+    "feed pumps and pressure control",
+    "preheat and mixing tee",
+    "tubular or coil reactor",
+    "back-pressure regulator",
+    "in-line quench",
+    "liquid-liquid separation or in-line scavenger",
+    "collection or direct crystallisation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for individual steps at kilogram scale rather than whole routes. Baumann and Baxendale (2015) record an LY2886721 step at 139 g/h in flow against 33 g/h in batch, 9.44 kg over 72 hours at 94.1 percent yield; a Lilly hydrogenation at 70 bar and 70 degrees with a 12 hour residence time that made 144 kg; a buspirone oxidation held at steady state for 40 hours at multi-kilogram scale; and aliskiren hemifumarate at 45 g/h, which they put at about 2.7 million tablets a year.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Pumps, pressure control and in-line work-up are usually all new to a batch plant. Balances are better known than in most routes because the chemistry is the same as the batch step it replaces."
+   },
+   "strengths": [
+    "Conditions no batch vessel can hold: Baumann and Baxendale (2015) cite coils at 130 to 245 degrees above the solvent boiling point, a 210 degree cycloaddition and minus 50 degree lithiation",
+    "Small hold-up at any moment, so an unstable intermediate or an energetic step is made in grams rather than held in kilograms",
+    "Steps can be telescoped: the review describes three-step ibuprofen, imatinib and a five-step sequence with in-line scavenging",
+    "A step can be shortened to seconds, such as a 33 second amitriptyline sequence or a 3 minute ibuprofen sodium step at about 135 mg/min"
+   ],
+   "watch_outs": [
+    "Fouling is named as the limitation. In the diphenhydramine hydrochloride route the reaction was run at 175 degrees so the product stayed a molten paste and did not block the tube, and a pressure chamber had to be built for a Claisen step that precipitated (Baumann and Baxendale, 2015)",
+    "In-line scavenger resin capacity sets the run length, so the imatinib route suits screening quantities rather than manufacture",
+    "Batch conditions do not transfer: for fluoxetine, NaHMDS and BEMP could not deprotonate the alcohol as sodium hydride does in batch, so the route had to be changed to a Mitsunobu",
+    "Flow photochemistry reproducibility is questioned in the review because many papers do not quantify light output",
+    "A flow step that works does not make the economics work: the review calls the ibuprofen route not economically viable because of expensive reagents that are hard to dispose of"
+   ],
+   "failure_modes": [
+    "Tube or mixer blockage from a solid intermediate or product, which stops the line rather than slowing it",
+    "Pump drift or pulsation changing stoichiometry at the mixing point, which shows up as impurity rather than as a flow alarm",
+    "Scavenger or catalyst bed breakthrough part way through a campaign, so later material fails specification while earlier material passed",
+    "Leaching from a packed catalyst bed putting metal into the drug substance",
+    "Loss of back pressure flashing a superheated solvent"
+   ],
+   "control": "Mass flow of each feed, reactor temperature profile, back pressure and residence time, with in-line spectroscopy at the reactor exit and a diversion valve before collection. ICH Q13 (2023) asks for the residence time distribution to be characterised over the planned operating ranges, by tracer or by modelling confirmed experimentally, and for criteria that trigger the start and end of diversion.",
+   "safety": "Small inventory is the main safety gain, but the conditions are severe: superheated solvent above its boiling point behind a back-pressure regulator, hydrogen at tens of bar, and energetic intermediates made deliberately. Relief and containment are sized for the reactor plus the feed that can be pumped in before the trip acts, not for the reactor alone.",
+   "patents": {
+    "note": "Flow chemistry itself is old and unpatentable; filings cover specific routes, reactor and mixer hardware and in-line analysis. Check the named route rather than the technique, and check reactor vendors separately.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the step for at least ten residence times and assay the product every residence time, not once at the end",
+    "Deliberately stop and restart a pump to see what the diversion rule catches",
+    "Run the dirtiest feed lot you can get, not the purest, and watch the pressure drop across the reactor",
+    "Measure metal leaching from any packed bed at the start, middle and end of a campaign"
+   ],
+   "sources": [
+    "baumann-2015",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "cstr-cascade-slurry",
+   "name": "Stirred tank cascade or oscillatory baffled reactor for slurry-forming steps",
+   "summary": "Where a tube would block, several small stirred tanks in series, or a baffled tube under oscillation, keep solids suspended while still running continuously.",
+   "unit_ops": [
+    "feed pumps",
+    "two to four stirred stages with overflow or pumped transfer",
+    "oscillation drive and baffles for the tube form",
+    "temperature control per stage",
+    "slurry transfer lines, trace heated",
+    "continuous filtration or direct transfer to crystallisation"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Baumann and Baxendale (2015) list a continuous oscillatory baffled reactor and adapted peristaltic pumps among the hardware used for high-concentration or slurry-prone streams. Brown et al. (2017) describe oscillatory baffled crystallisers from 1.7 m to 25 m long in the same equipment family.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Solids in a continuous line is the single biggest penalty in the RAND screen, and this route exists only because solids are present."
+   },
+   "strengths": [
+    "Tolerates the solids that block a tubular reactor, so a step does not have to be redesigned to stay in solution",
+    "Each stage can sit at its own temperature, so a reaction and a controlled cooling can be staged in one line",
+    "Oscillation decouples mixing from net flow, so plug-flow behaviour is possible at long residence times without a very high flow rate",
+    "Stage count is a design handle: adding a stage narrows the residence time distribution towards plug flow"
+   ],
+   "watch_outs": [
+    "Low-flow transfer lines clog. In the aliskiren work pumps were run intermittently and lines were trace heated to stop nucleation from heat loss (Brown et al., 2017)",
+    "Attrition and agglomeration inside the stages change the particle attributes even when the chemistry is unchanged",
+    "Start-up fills every stage before the first product leaves, so the diverted volume is several stage volumes, not one reactor volume",
+    "Oscillatory equipment is unfamiliar: Brown et al. (2017) note that plug flow crystallisers are \"not heavily in operation throughout pharmaceutical industry\", citing capital cost and operator familiarity"
+   ],
+   "failure_modes": [
+    "Settling in a transfer line or a dead leg during a flow upset, which blocks the stage downstream",
+    "Back-mixing between stages through an overflow, which widens the residence time distribution and breaks the traceability model",
+    "Seal or bearing failure on one stirrer taking the whole line down, since the stages are in series",
+    "Solids building on a cooled wall until the heat transfer coefficient falls and the stage runs warm"
+   ],
+   "control": "Flow and level per stage, temperature per stage, oscillation amplitude and frequency, solids content, with the residence time distribution measured for the cascade as built. ICH Q13 (2023) notes that a state of control does not require steady state and that processes \"are not necessarily in a steady state\", which matters here because a slurry line oscillates around its set point by design.",
+   "safety": "Slurry handling, hot transfer lines and rotating equipment in a line that cannot simply be stopped: a trip strategy has to say where the inventory goes. Trace heating on a line carrying a flammable solvent is a classified-area question.",
+   "patents": {
+    "note": "Hardware filings cover baffle and mixer geometry, oscillation drives and anti-fouling control. The Purdue anti-fouling patent below is the nearest granted example for continuous solids handling in a channel.",
+    "examples": [
+     {
+      "number": "US10766014B2",
+      "title": "Systems with anti-fouling control and methods for controlling fouling within a channel of a plug flow crystallizer",
+      "assignee": "Purdue Research Foundation",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10766014B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the residence time distribution of the cascade as built, not as drawn, with a step change rather than a tracer pulse",
+    "Run a deliberate flow interruption and see whether the line restarts without a blockage",
+    "Track particle size at every stage exit, so attrition is separated from growth",
+    "Hold the line at the lowest planned throughput for a shift, which is where settling appears"
+   ],
+   "sources": [
+    "baumann-2015",
+    "brown-2017",
+    "ich-q13",
+    "us10766014"
+   ]
+  },
+  {
+   "id": "msmpr-crystallisation",
+   "name": "Mixed suspension mixed product removal crystallisation",
+   "summary": "Two or three stirred crystallisers in series, each fed from the one before, so crystals grow across the cascade instead of in one cooled batch.",
+   "unit_ops": [
+    "feed and anti-solvent pumps",
+    "two or three stirred crystalliser stages",
+    "staged cooling or anti-solvent addition",
+    "intermittent slurry transfer",
+    "continuous or semi-continuous filtration",
+    "wash and dry"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Brown et al. (2017) collect the published cascades: aliskiren hemifumarate in two 50 ml stages at 20 and minus 10 degrees, 4 hours per stage, 85 and 92.3 percent yield and purity above 99 percent over 48 hours; cyclosporine in three 50 ml stages, 8 hours 50 minutes total residence, 35 hours 20 minutes of running, 71 percent yield without recycle and 87 percent with; paracetamol in two 1 litre vessels at 15 to 60 minutes with under 10 percent of the contents transferred at a time.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 3,
+    "note": "The chemistry is known and the balances are usually well measured from the batch step; the solids penalty and the mother liquor recycle carry the risk."
+   },
+   "strengths": [
+    "Steady state arrives quickly: Lai et al. reached it in two to three residence times for p-aminobenzoic acid (Brown et al., 2017)",
+    "Yield can be recovered by recycling mother liquor, which took cyclosporine from 71 to 87 percent",
+    "Stages let supersaturation be spent gradually rather than all at once, which is the usual way to grow rather than nucleate",
+    "Equipment is familiar: these are stirred tanks, so operators and cleaning procedures transfer from batch"
+   ],
+   "watch_outs": [
+    "Recycle trades yield for purity: cyclosporine purity fell from 96 to 94 percent when recycle lifted yield to 87 percent (Brown et al., 2017)",
+    "Seeding does not guarantee the polymorph. In the L-glutamic acid work seeding did not control the polymorph at steady state",
+    "Residence time is not monotonic for size. For calcium lactate the D50 rose with residence time then fell beyond about 70 minutes through crystal-crystal microabrasion",
+    "Measurement lies: focused beam reflectance and laser diffraction can read agglomerates as single particles and overstate size",
+    "Supersaturation control is not particle control, so accidental seeding, attrition and agglomeration can change the product while every controlled variable looks right"
+   ],
+   "failure_modes": [
+    "Encrustation on cooled surfaces and probes, which slowly starves the cooling duty and then sheds into the product",
+    "Fines building up in a recycle loop until the size distribution collapses",
+    "A polymorph switching mid-campaign, which fails every downstream specification at once",
+    "Transfer line blockage between stages during a low-flow period",
+    "Filtration becoming the bottleneck because the crystals the cascade makes filter worse than the batch crystals did"
+   ],
+   "control": "Supersaturation by in-line concentration measurement, temperature and anti-solvent ratio per stage, seed loading and seed quality, slurry density, and particle size with a method checked against microscopy rather than trusted alone. ICH Q13 (2023) allows batch size to be defined by run time at a defined mass flow rate, which is the usual way a crystallisation campaign is defined.",
+   "safety": "Solvent and anti-solvent inventories across several open-coupled vessels, and a cascade that cannot be stopped stage by stage. Fines and dried product raise a dust and potency exposure question at the filter and dryer end.",
+   "patents": {
+    "note": "Cascade crystallisation itself is long known from bulk chemicals; filings concentrate on anti-fouling control, in-line measurement and specific forms. Search the salt and polymorph, not the equipment.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run three times the expected time to steady state and sample every residence time, so drift is separated from start-up",
+    "Run the cascade with the recycle closed and the yield and purity recorded at both settings",
+    "Check the particle size method against microscopy on the same slurry before trusting any trend",
+    "Filter and wash the product from the cascade and compare cake resistance with batch crystals, before the line is sized"
+   ],
+   "sources": [
+    "brown-2017",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "plug-flow-crystallisation",
+   "name": "Plug flow and oscillatory baffled crystallisation",
+   "summary": "The slurry travels down a long tube, seeded at the inlet, so every crystal sees the same cooling history and the size distribution is narrower than a stirred cascade gives.",
+   "unit_ops": [
+    "seed preparation and dosing",
+    "long jacketed tube or baffled column",
+    "oscillation drive",
+    "staged cooling zones",
+    "in-line size measurement",
+    "continuous filtration"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Brown et al. (2017) record a 25 m, 15 mm diameter, 4.2 litre tube making over 1 kg of a lipoic acid-nicotinamide co-crystal at 350 g/h and 99 percent purity with seeding only in the first 10 seconds; a 1.7 m oscillatory baffled crystalliser running salicylic acid anti-solvent crystallisation for 6.25 hours, about 250 residence times, with mean size varying by plus or minus 3 micrometres; and a benzoic acid Roughton mixer of 33 ml total volume at about 2 seconds residence, which the authors say would be equivalent to a 9 litre stirred crystalliser running 300 days a year.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "Narrow distributions come at the cost of a new piece of equipment, a seeding step and a fouling control strategy that the batch plant has no experience of."
+   },
+   "strengths": [
+    "Narrower size distributions than stirred cascades, which Brown et al. (2017) state directly",
+    "Very small working volume for a given output, so inventory and hazard are low",
+    "Size can be tuned through seed loading, residence time, the number of anti-solvent addition points and jet velocity",
+    "Steady state can be reached by the second residence time with seeding, as in the 25 m L-glutamic acid cooling work"
+   ],
+   "watch_outs": [
+    "Unseeded operation fouls the wall. In the Briggs 25 m cooling work unseeded runs fouled and only seeding gave uninterrupted operation (Brown et al., 2017)",
+    "High surface area is the whole problem: any primary nucleation happens on the wall, so the route lives or dies on seeding quality",
+    "Published runs are short. The longest in the chapter is 10 hours, about 8 residence times, which says nothing about a 300 day year",
+    "Capital cost and operator familiarity are given as the reason these are rare in pharmaceutical plants"
+   ],
+   "failure_modes": [
+    "Encrustation narrowing the channel until the pressure drop rises and the tube has to be washed out mid-campaign",
+    "Seed quality drifting, so nucleation moves from the seed to the wall without any set point changing",
+    "A shed encrust slug arriving at the filter and failing the size specification for one collection period",
+    "Oscillation drive failure, which stops suspension at once rather than gradually"
+   ],
+   "control": "Seed mass, size and slurry concentration at the inlet; wall and bulk temperature along the length; oscillation amplitude and frequency; pressure drop as the fouling signal; in-line size measurement at the outlet. The Purdue patent below controls fouling by heating and cooling separate segments so crystals grow in one while encrust dissolves in another, which is the approach to compare any home-made wash cycle against.",
+   "safety": "Small inventory, but a blocked tube under pumping is a pressure hazard and the wash-out of a fouled channel uses hot solvent. Design the relief for a fully blocked channel, not for the clean pressure drop.",
+   "patents": {
+    "note": "Anti-fouling control in a channel is actively patented and the main granted art to check before building one.",
+    "examples": [
+     {
+      "number": "US10766014B2",
+      "title": "Systems with anti-fouling control and methods for controlling fouling within a channel of a plug flow crystallizer",
+      "assignee": "Purdue Research Foundation",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10766014B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run unseeded once, deliberately, to see how fast the wall fouls and what the pressure drop signal looks like",
+    "Run for at least 50 residence times and plot mean size against time, not only the final sample",
+    "Vary seed loading across the planned range and record where fines reappear",
+    "Open the tube after a campaign and photograph the encrust, before deciding the wash cycle"
+   ],
+   "sources": [
+    "brown-2017",
+    "us10766014",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "continuous-direct-compression",
+   "name": "Continuous direct compression",
+   "summary": "Loss-in-weight feeders dose each powder into a continuous blender that feeds the tablet press directly, with no granulation and no intermediate batch.",
+   "unit_ops": [
+    "loss-in-weight feeders with refill",
+    "continuous blender",
+    "in-line NIR or Raman at the blender exit",
+    "feed frame and tablet press",
+    "diversion valve",
+    "continuous coating or batch coating"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Wahlich (2021) calls it the simplest continuous process and \"likely to be classified as highly capable (Process Capability Index Cpk > 1.33)\". Seven continuously manufactured drug products were approved as of that review, and real-time release testing has been used for some approved products.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "The unit operations are the ones the plant already runs; what is new is the control system, the diversion rule and the traceability model."
+   },
+   "strengths": [
+    "Fewest steps of any oral solid route, so fewest places for the material to change",
+    "Scale is run time, not equipment: ICH Q13 (2023) lets batch size be defined by output quantity, input quantity or run time at a defined mass flow rate, and as a range",
+    "In-line spectroscopy at the blender exit measures the attribute that matters, blend uniformity, rather than inferring it",
+    "Development material is production material, so a 1 kg clinical batch and a 300 kg commercial batch can run on the same line"
+   ],
+   "watch_outs": [
+    "Feeder refill is the dominant disturbance. Wahlich (2021) says refills should occur \"within 10 s and not when the feeder is less than 20% full\", and names feed fluctuations as the most common cause of transient disturbances",
+    "Static electricity moves powder in ways the model does not: one HPMC controlled-release grade built up charge and caused mass flow excursions during refill, and triboelectricity causes downspout accumulation",
+    "Feeder mass flow is not a substitute for blend uniformity: the FDA does not accept it in place of a validated model for blend or content uniformity",
+    "Poorly flowing or very low dose APIs are the hard cases; one study used a generic direct-compression matrix at 3 percent loading rather than the real formulation",
+    "Coating remains the hardest unit operation to make continuous, so many lines stop at the tablet"
+   ],
+   "failure_modes": [
+    "A feeder bridging or bearding, which starves one component while the line keeps running and pressing tablets",
+    "Segregation between the blender and the feed frame, so a uniform blend becomes a non-uniform tablet",
+    "A PAT probe window fouling, which reads as a stable signal rather than as a fault",
+    "Diversion triggered too late, so out-of-specification material reaches the collection bin and the traceability model has to be defended after the fact",
+    "Drift over a long run, which is why ICH Q13 (2023) names drift, fouling and resin cycle limits as the risks of extending run time"
+   ],
+   "control": "Each feeder's mass flow and refill timing, blender speed and fill, tablet weight, hardness and thickness at the press, and blend concentration by in-line spectroscopy, with the residence time distribution used to fence the material to divert around any excursion. Wahlich (2021) describes level 1 control, performance-based with real-time feedback and feed-forward, as the desirable target, against level 2 design space and level 3 end-product testing.",
+   "safety": "Powder handling and containment as in any oral solid plant, with the added point that a continuous line keeps running during an upset: the containment case has to cover a diversion stream going to a bin for hours, not a single batch reject.",
+   "patents": {
+    "note": "The unit operations are long off patent. Filings cover feeder and blender control, PAT methods and traceability software, so look at the control system and the model, not the hardware.",
+    "examples": []
+   },
+   "first_tests": [
+    "Force a refill on the lowest-dose feeder at the worst moment and prove the diversion rule catches the excursion",
+    "Run a tracer step change and measure the residence time distribution of the line as built, then compare it with the model used for fencing",
+    "Run the real API at the real loading, not a surrogate matrix, before committing the formulation",
+    "Run to the full intended run time once, and look for drift and for build-up in the downspouts and feed frame"
+   ],
+   "sources": [
+    "wahlich-2021",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "twin-screw-wet-granulation",
+   "name": "Continuous twin screw wet granulation and drying",
+   "summary": "Powder and liquid meet inside a co-rotating twin screw barrel, so granulation that took half an hour in a high-shear bowl happens in seconds, feeding a continuous dryer.",
+   "unit_ops": [
+    "loss-in-weight feeders",
+    "twin screw granulator with conveying and kneading elements",
+    "liquid dosing pump",
+    "continuous fluid bed dryer",
+    "milling",
+    "blending with extragranular excipients",
+    "tablet press"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Wahlich (2021) reports Merck and GEA running a ConsiGma line for 120 hours and producing 15 million tablets at 99.5 percent yield, with a continuous 10-chamber fluid bed dryer and one dryer averaging 60 seconds drying time, which shortens the residence time distribution and the material to divert. Plath et al. (2021) characterise an 11 mm granulator at 1 kg/h in detail.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 65,
+    "waste_typical": 2,
+    "note": "Granulation and drying both change in character, not only in size, and the published scale-up rules are weak, so treat the balances as part proven."
+   },
+   "strengths": [
+    "Granulation times are far shorter than batch and distribution is more homogeneous (Wahlich, 2021)",
+    "Residence time is predictable enough to model: Plath et al. (2021) fit mean residence time as a bilinear function of specific feed load and liquid-to-solid ratio with Q squared 0.907",
+    "Continuous drying of 60 seconds removes the long dryer hold that dominates a batch cycle",
+    "Liquid-to-solid ratio is the strongest handle on granule size, so one variable does most of the formulation work"
+   ],
+   "watch_outs": [
+    "Hold-up drives instability. Plath et al. (2021) report mass flow pulsations appearing as a second residence time peak and say instability is to be expected above about 14.2 g hold-up in their 11 mm machine",
+    "Specific feed load does not scale: the same authors state it is specific to the system and not suitable for scale-up",
+    "Screw length did not behave as expected, changing size and shape little, which the authors call unexpected and leave open",
+    "Simulation does not close the gap: current models hold only under specific boundary conditions and screw configurations, so a multiscale approach is still needed",
+    "Oven drying in the lab and fluid bed drying in the plant are not the same: the study dried at 40 degrees in an oven specifically to avoid the fines industrial fluid bed drying produces"
+   ],
+   "failure_modes": [
+    "Over-wet lumps forming in front of a kneading zone and surging through as a slug",
+    "Mass flow pulsation that the downstream dryer and press see as a weight variation with no feeder alarm",
+    "Fouling on the screws and barrel wall, which changes the effective free volume part way through a campaign",
+    "Attrition in the kneading sections at low feed load, which makes fines rather than granules",
+    "Drying moving off target so the granules go to the press wet or over-dried, with hardness following"
+   ],
+   "control": "Powder and liquid mass flow, screw speed, specific feed load, liquid-to-solid ratio, barrel temperature, torque and the hold-up it implies, granule size and moisture at the dryer exit. Measure the residence time distribution for the configuration you will run: Plath et al. (2021) matched a camera method against UV-visible sampling at R squared 0.9957 and 0.9749 on two runs.",
+   "safety": "A barrel under torque with solvent-free water granulation is low hazard chemically, but the dryer is a dust and static environment and the mill is an ignition source: the dust explosion case is made on the dried granule, not the wet mass.",
+   "patents": {
+    "note": "Twin screw granulation hardware comes from polymer processing and the base art is old. Filings concentrate on integrated line layouts, dryer design and control. Check the line vendor's integration claims rather than the granulator.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map hold-up against mass flow and residence time until pulsation appears, and set the operating window inside it",
+    "Measure the residence time distribution on the exact screw configuration, then change one element and measure again",
+    "Dry on the real dryer, not in an oven, before judging the size distribution or the fines",
+    "Run a 24 hour campaign and open the barrel afterwards to see where material has built up"
+   ],
+   "sources": [
+    "plath-2021",
+    "wahlich-2021",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "hot-melt-extrusion-asd",
+   "name": "Hot melt extrusion for amorphous solid dispersions",
+   "summary": "Drug and polymer are melted and mixed under shear in an extruder, so a poorly soluble drug leaves as a glassy dispersion rather than a crystal, in a step that is continuous by nature.",
+   "unit_ops": [
+    "feeders for drug and polymer",
+    "twin screw extruder with conveying, kneading and mixing elements",
+    "die and strand or film take-off",
+    "cooling and pelletising or milling",
+    "blending and compression or capsule filling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "A standard route for amorphous dispersions, run on twin screw extruders. Matic et al. (2020) describe a fast-track development path to a first clinical batch in about six months, with formulation development in weeks on under 10 g of API and screening up to four months on under 100 g.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "The process is continuous from the start, so the usual batch-to-continuous risk is absent; the risk sits in the thermal history and the physical stability of the product."
+   },
+   "strengths": [
+    "Continuous by nature, so there is no batch step to convert and no intermediate to hold",
+    "Solvent free, which removes a residual solvent specification and a drying step",
+    "Small material demand in development: tens of grams can settle a formulation",
+    "A wide excipient set is available, with Matic et al. (2020) noting most pharmaceutical polymeric excipients are chemically stable up to about 200 degrees"
+   ],
+   "watch_outs": [
+    "The process window is narrow and specific: Matic et al. (2020) name process windows valid for only one formulation and one extruder, and empirical screw design and scale-up, as the standing risks",
+    "Geometric scale-up is the wrong rule. The paper contrasts scaling on screw diameter ratio, which disregards thermomechanical history, with matching specific mechanical energy, melt temperature and residence time distribution across scales",
+    "Degradation is thermomechanical, not just thermal, so a lower barrel temperature at higher shear is not automatically safer",
+    "The polymer itself degrades: reactive impurities such as free radicals and aldehydes come from thermal treatment of the carrier, not from the drug",
+    "Moisture sensitivity may force humidity control in the process area",
+    "Drug loading is set by where crystallinity appears: the cited work raised loading until trace crystallinity was detected by polarised light microscopy"
+   ],
+   "failure_modes": [
+    "Amorphous phase separation and recrystallisation on storage, which passes release and fails stability",
+    "A hot spot in a kneading zone degrading drug or polymer while the barrel set points look correct",
+    "Torque rising beyond the machine limit as the formulation or the feed changes, stopping the line",
+    "Strand or film dimension drift, which changes cooling rate and therefore the glassy state",
+    "A scale-up that keeps temperature and misses residence time, so the clinical and commercial products are not the same solid"
+   ],
+   "control": "Feed rates, screw speed and the specific mechanical energy that follows, barrel and melt temperature profile, torque, die pressure, and strand dimension; with in-line measurement where available, such as the UV-visible spectrometer and laser diameter gauge in the cited equipment list. Match specific mechanical energy, peak melt temperature and mean residence time, not screw diameter, when moving scale.",
+   "safety": "Hot polymer melt and a die under pressure, plus milling of a glassy solid downstream with the usual dust and potency controls. Degradation products from the polymer are an occupational as well as a product question.",
+   "patents": {
+    "note": "Extrusion hardware art is old and from polymer processing; pharmaceutical filings cover specific drug-polymer dispersions and dosage forms. Search the dispersion, not the extruder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a thermomechanical stress trial at the highest planned screw speed and lowest feed, then assay for degradation products from both drug and polymer",
+    "Hold samples from the extremes of the process window on accelerated stability and look for recrystallisation, not only assay",
+    "Measure residence time distribution and specific mechanical energy at both scales before transferring",
+    "Push drug loading until polarised light microscopy shows trace crystallinity, then set the formulation below it with a stated margin"
+   ],
+   "sources": [
+    "matic-2020",
+    "ich-q13"
+   ]
+  },
+  {
+   "id": "integrated-continuous-bioprocessing",
+   "name": "Perfusion culture with continuous capture",
+   "summary": "A perfusion bioreactor keeps cells at high density while harvest flows out continuously into a multi-column capture step, so a small reactor replaces a very large fed-batch one.",
+   "unit_ops": [
+    "perfusion bioreactor with cell retention",
+    "continuous harvest clarification",
+    "periodic counter-current capture chromatography",
+    "viral inactivation",
+    "polishing chromatography",
+    "virus retention filtration",
+    "ultrafiltration and diafiltration"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Pollock et al. (2017) model published practice: alternating tangential flow perfusion over 28 days from a reactor up to 1,500 litres at a peak 50 million cells per millilitre, against fed-batch over 12 days from up to 20,000 litres at 10 million cells per millilitre; three-column periodic counter-current capture at 65 g/L binding capacity against 40 g/L in batch, on a 0.1 m bed against 0.25 m. Genzyme holds a granted patent on an integrated continuous system using two multi-column chromatography systems.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 2,
+    "note": "Cell retention, continuous capture and the control system are all new against a fed-batch plant, and the published economics do not hold at every scale."
+   },
+   "strengths": [
+    "A far smaller reactor for the same output: 1,500 litres in perfusion against 20,000 litres fed-batch in the modelled case",
+    "Resin is the expensive consumable and continuous capture cuts it: the paper cites 40 to 50 percent lower resin volume and buffer use for semicontinuous chromatography and about a tenfold resin reduction in its own case, against Protein A resin at 8,000 dollars a litre",
+    "Capital falls: continuous capture gave about 25 percent capital expenditure savings in the model",
+    "Water and consumable use fall, with water at 2,150 to 5,500 kg per kg product against 3,900 to 7,250 for the fed-batch base case"
+   ],
+   "watch_outs": [
+    "The economics are scale and company dependent. The paper found alternating tangential flow strategies could not match fed-batch economics at commercial scale, and fed-batch with continuous capture was the most consistent choice across scales",
+    "Labour roughly 2.5 times fed-batch, because continuous capture runs for the whole perfusion culture",
+    "Contamination risk accumulates with every media addition: the model assumes 1 in 1,000 per addition, giving about 1 percent upstream risk for fed-batch against 2.8 percent for 28 daily perfusion exchanges, and overall batch risk of 1.2 percent in the base case against 5.1 and 7.4 percent for the perfusion strategies",
+    "Capture is semicontinuous, not continuous, and it needs a 24 hour shift pattern against 12 hours for batch",
+    "Earlier perfusion systems are noted for filter fouling and premature culture termination"
+   ],
+   "failure_modes": [
+    "Cell retention device fouling, which ends the culture early and loses the whole campaign rather than one batch",
+    "Contamination part way through a 28 day run, which costs four weeks of output",
+    "Resin fouling or capacity loss across many more cycles than batch chromatography sees, so late cycles underperform",
+    "A clarification or filter failure propagating because there is no hold tank to stop at",
+    "Loss of the control system on an integrated line, where upstream and downstream can no longer be decoupled"
+   ],
+   "control": "Perfusion rate and cell-specific perfusion rate, viable cell density and viability, titre, retention device pressure, and on the capture side cycle count, breakthrough and resin capacity. ICH Q13 (2023) asks for the residence time distribution of transfer steps to be evaluated, and for single-use connections and filters to be integrity tested without interrupting the process, which is the practical difficulty on an integrated line.",
+   "safety": "Biological containment across a line that runs for weeks, with single-use connections made and broken while the process is live. The operational risk is sterility, not energy: design the line so an integrity test or a connection change does not require a shutdown.",
+   "patents": {
+    "note": "Integrated continuous protein manufacture is actively patented, including the combination of two multi-column chromatography systems in one line, so check the line architecture and not only the unit operations.",
+    "examples": [
+     {
+      "number": "US10711034B2",
+      "title": "Integrated Continuous Manufacturing of Therapeutic Protein Drug Substances",
+      "assignee": "Genzyme Corporation",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US20170218012A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the retention device to the full intended culture length at least twice, and record pressure rather than only viability",
+    "Cycle the capture resin to the full planned cycle count on real harvest and measure capacity at the end, not at the start",
+    "Make and break a single-use connection on a live line, deliberately, and prove the integrity test works without stopping",
+    "Cost the labour at 24 hour cover before comparing with fed-batch, because that is where the modelled advantage went"
+   ],
+   "sources": [
+    "pollock-2017",
+    "ich-q13",
+    "us10711034"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "An oral solid with a well-behaved, reasonably dosed API",
+   "prefer": "continuous-direct-compression",
+   "why": "Fewest steps, familiar equipment and the best regulatory precedent: Wahlich (2021) calls it the simplest continuous process and likely to be highly capable, with Cpk above 1.33. Spend the budget on the control system and the diversion rule, not the hardware."
+  },
+  {
+   "if": "A formulation that will not flow or compress without granulation",
+   "prefer": "twin-screw-wet-granulation",
+   "why": "Seconds instead of half an hour in a bowl, and a 60 second continuous dryer. Budget for residence time distribution work on your exact screw configuration, because specific feed load does not scale (Plath et al., 2021)."
+  },
+  {
+   "if": "A poorly soluble drug needing an amorphous dispersion",
+   "prefer": "hot-melt-extrusion-asd",
+   "why": "Continuous by nature and solvent free. Scale on specific mechanical energy, melt temperature and residence time distribution rather than screw diameter, and prove physical stability rather than assay."
+  },
+  {
+   "if": "A drug substance step that is energetic, very hot or very cold",
+   "prefer": "flow-api-synthesis",
+   "why": "A small reactor holds conditions no vessel can, and the inventory at risk is grams. Plan for fouling: the published fixes are running hot enough to keep the product molten or redesigning the step."
+  },
+  {
+   "if": "A drug substance step that makes solids",
+   "prefer": "cstr-cascade-slurry",
+   "why": "A tube will block. Stages or an oscillatory baffled tube keep solids suspended, at the cost of a start-up inventory of several stage volumes and trace-heated transfer lines."
+  },
+  {
+   "if": "Crystallisation where yield and purity matter more than a narrow size distribution",
+   "prefer": "msmpr-crystallisation",
+   "why": "Familiar stirred tanks, steady state in two to three residence times, and mother liquor recycle to recover yield. Expect to trade a point or two of purity for it (Brown et al., 2017)."
+  },
+  {
+   "if": "Crystallisation where a narrow, reproducible size distribution is the product",
+   "prefer": "plug-flow-crystallisation",
+   "why": "Plug flow gives narrower distributions than a stirred cascade. Only attempt it seeded, and treat anti-fouling control as a design item with granted art to check."
+  },
+  {
+   "if": "A therapeutic protein, at clinical scale or for a small or medium company",
+   "prefer": "integrated-continuous-bioprocessing",
+   "why": "Pollock et al. (2017) put the saving at about 40 to 50 percent of cost per launch for small and medium companies at clinical scale, while fed-batch with continuous capture was the most consistent choice overall and perfusion could not match fed-batch economics at commercial scale."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Scale-up rules for twin screw granulation that transfer between machines",
+   "why_thin": "Plath et al. (2021) state that specific feed load is specific to the system and not suitable for scale-up, that screw length changed granule size and shape far less than expected, and that current simulations hold only under specific boundary conditions and screw configurations.",
+   "source": "plath-2021"
+  },
+  {
+   "idea": "Continuous film coating",
+   "why_thin": "Wahlich (2021) names coating as the hardest unit operation to make continuous, with continuous coaters finishing in under 15 minutes against about 40 in batch, but most lines still stop at the uncoated tablet.",
+   "source": "wahlich-2021"
+  },
+  {
+   "idea": "Plug flow crystallisation in production, not in papers",
+   "why_thin": "Brown et al. (2017) state that plug flow crystallisers are not heavily in operation throughout the pharmaceutical industry, citing capital cost and operator familiarity, and the longest published run in the chapter is about 10 hours.",
+   "source": "brown-2017"
+  },
+  {
+   "idea": "Telescoped multi-step flow synthesis at manufacturing scale",
+   "why_thin": "Baumann and Baxendale (2015) show five-step sequences with in-line scavenging, but note that scavenger resin capacity limits throughput so such routes suit screening quantities rather than manufacture.",
+   "source": "baumann-2015"
+  },
+  {
+   "idea": "Perfusion economics at commercial scale",
+   "why_thin": "Pollock et al. (2017) found alternating tangential flow strategies could not match fed-batch economics at commercial scale, needing four parallel perfusion reactors for 40 batches a year, with labour about 2.5 times fed-batch.",
+   "source": "pollock-2017"
+  },
+  {
+   "idea": "Stability expectations for continuously made products",
+   "why_thin": "ICH Q13 (2023) notes that the ICH Q1A minimum pilot scale of one-tenth of full production scale may not necessarily be applicable to continuous manufacturing, and allows a single start-up and shutdown to supply stability batches if variability is included, which leaves the practice to be settled case by case.",
+   "source": "ich-q13"
+  }
+ ],
+ "source_list": {
+  "ich-q13": {
+   "title": "ICH guideline Q13 on continuous manufacturing of drug substances and drug products (step 5)",
+   "publisher": "International Council for Harmonisation, adopted by the European Medicines Agency; same text issued by the FDA",
+   "year": 2023,
+   "url": "https://www.ema.europa.eu/en/documents/scientific-guideline/ich-guideline-q13-continuous-manufacturing-drug-substances-drug-products-step-5_en.pdf"
+  },
+  "baumann-2015": {
+   "title": "The synthesis of active pharmaceutical ingredients (APIs) using continuous flow chemistry",
+   "publisher": "Beilstein Journal of Organic Chemistry 11, 1194-1219 (Baumann and Baxendale), via PubMed Central",
+   "year": 2015,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4578405"
+  },
+  "brown-2017": {
+   "title": "Continuous crystallisation (chapter in Continuous Manufacturing of Pharmaceuticals, pp. 169-226)",
+   "publisher": "John Wiley and Sons (Brown, McGlone and Florence, CMAC, University of Strathclyde), Strathprints repository",
+   "year": 2017,
+   "url": "https://strathprints.strath.ac.uk/75559/1/Brown_etal_Wiley_2017_Continuous_crystallisation.pdf"
+  },
+  "wahlich-2021": {
+   "title": "Review: Continuous Manufacturing of Small Molecule Solid Oral Dosage Forms",
+   "publisher": "Pharmaceutics 13(8), 1311 (Wahlich, Academy of Pharmaceutical Sciences), via PubMed Central",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8400279"
+  },
+  "plath-2021": {
+   "title": "Parametric Study of Residence Time Distributions and Granulation Kinetics as a Basis for Process Modeling of Twin-Screw Wet Granulation",
+   "publisher": "Pharmaceutics 13(5), 645 (Plath, Korte, Sivanesapillai and Weinhart), via PubMed Central",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8147328"
+  },
+  "matic-2020": {
+   "title": "Developing HME-Based Drug Products Using Emerging Science: a Fast-Track Roadmap from Concept to Clinical Batch",
+   "publisher": "AAPS PharmSciTech 21(5), 176 (Matic, Paudel, Bauer, Lara Garcia, Biedrzycka and Khinast), via PubMed Central",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7308264"
+  },
+  "pollock-2017": {
+   "title": "Integrated continuous bioprocessing: Economic, operational, and environmental feasibility for clinical and commercial antibody manufacture",
+   "publisher": "Biotechnology Progress 33(4), 854-866 (Pollock, Coffman, Ho and Farid), via PubMed Central",
+   "year": 2017,
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5575510/"
+  },
+  "us10766014": {
+   "title": "US10766014B2, Systems with anti-fouling control and methods for controlling fouling within a channel of a plug flow crystallizer (Purdue Research Foundation)",
+   "publisher": "Google Patents",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US10766014B2/en"
+  },
+  "us10711034": {
+   "title": "US10711034B2 / US20170218012A1, Integrated Continuous Manufacturing of Therapeutic Protein Drug Substances (Genzyme)",
+   "publisher": "Google Patents",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US20170218012A1/en"
+  }
+ }
+}

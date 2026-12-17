@@ -202,6 +202,11 @@ export async function deleteAccount(env, u) {
     env.APP.prepare('DELETE FROM projects WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM watch_prefs WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM plans WHERE user_id = ?1').bind(u.id),
+    // What they asked and which pages they used go with the account (the privacy page promises this).
+    env.APP.prepare('DELETE FROM signals WHERE id IN (SELECT sig_id FROM signal_acct WHERE acct = ?1)').bind(u.id),
+    env.APP.prepare('DELETE FROM signal_acct WHERE acct = ?1').bind(u.id),
+    env.APP.prepare('DELETE FROM events WHERE acct = ?1').bind(u.id),
+    env.APP.prepare("UPDATE usage_log SET acct = '' WHERE acct = ?1").bind(u.id),
     env.APP.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
   ]);
