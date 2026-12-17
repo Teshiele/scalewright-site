@@ -1,0 +1,583 @@
+{
+ "family": "cell-and-gene-therapy",
+ "title": "Cell and gene therapy manufacturing (viral vectors, autologous and allogeneic)",
+ "challenge": "Move from manual, open steps to closed, automated processes with a cost of goods payers accept.",
+ "industries": [
+  "pharma"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "In this family the process is most of the cost of goods, and the published comparisons disagree by an order of magnitude on yield and by a factor of three on full capsids. A programme that picks its route from a vendor deck rather than from its own head-to-head run is choosing its cost per dose blind. Downstream decides the answer as often as upstream: one chromatography study recovered about 5 per cent of the vector by one route and 59 to 65 per cent by another from the same material.",
+ "evidence_ids": [
+  "bio-clinical-2021",
+  "fda-process-validation-2011",
+  "begley-ellis-2012"
+ ],
+ "related_cases": [
+  "pfizer-biontech-vaccine",
+  "emergent-baltimore"
+ ],
+ "routes": [
+  {
+   "id": "adherent-flatware-transfection",
+   "name": "Adherent flatware with triple transient transfection",
+   "summary": "HEK293 or HEK293T cells grown in cell stacks or roller bottles and transfected with plasmids for each run. The route most early clinical vector was made on, and the one most programmes are trying to leave.",
+   "unit_ops": [
+    "cell expansion in flatware",
+    "plasmid and PEI complexing",
+    "transient transfection",
+    "harvest by lysis or supernatant collection",
+    "clarification",
+    "affinity or ion exchange capture",
+    "polishing",
+    "sterile filtration and fill"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for early approved vector products and most academic clinical supply; the comparison literature treats it as the reference the newer routes are measured against.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 4,
+    "note": "Only one step is new to a team that has made vector before, but the step count per batch rises linearly with the number of stacks, which is where the labour and contamination risk sit. Waste: High: single-use plastic per stack, plasmid-bearing media, and lysis buffers; most of the vector is lost downstream."
+   },
+   "strengths": [
+    "Works for almost any serotype or pseudotype without building a cell line",
+    "Transgene changes take weeks, not a year",
+    "Equipment is cheap and familiar, so a first clinical batch is reachable fast"
+   ],
+   "watch_outs": [
+    "Every batch buys GMP plasmid, which is the single largest consumable cost in most programmes",
+    "Scale comes from running more stacks in parallel, so operator hours and open manipulations scale with demand",
+    "Batch-to-batch variability is reported as a feature of transient transfection, not a defect to be tuned out"
+   ],
+   "failure_modes": [
+    "Contamination in open flatware handling",
+    "Transfection efficiency drifting with plasmid lot or cell passage",
+    "Harvest recovery falling when freeze-thaw lysis is used, which one fixed-bed study found suboptimal"
+   ],
+   "control": "Cell count and viability at transfection, plasmid ratio and complexing time, vector genomes per square centimetre at harvest, and full to empty capsid ratio after polishing.",
+   "safety": "Open handling of viral vector and of cells in a biosafety cabinet; the containment level follows the vector, with lentivirus handled above AAV.",
+   "patents": {
+    "note": "One granted patent claims large-scale PEI transfection in a fixed bed, which bears on scaling this route rather than on the flatware form of it.",
+    "examples": [
+     {
+      "number": "US11781102B2",
+      "title": "Large-scale PEI-mediated plasmid transfection",
+      "assignee": "Trizell Ltd, listed current assignee Ferring Ventures Ltd",
+      "year": 2023,
+      "url": "https://patents.google.com/patent/US11781102B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the same transgene three times and report the spread in vector genomes per square centimetre, not the best run",
+    "Cost the GMP plasmid per dose at the clinical batch size you actually need",
+    "Measure recovery across clarification and capture before believing any upstream titre"
+   ],
+   "sources": [
+    "lennaertz-2013",
+    "stibbs-2024",
+    "liu-2024"
+   ]
+  },
+  {
+   "id": "fixed-bed-adherent-transfection",
+   "name": "Fixed-bed bioreactor with transient transfection",
+   "summary": "The same adherent cells and the same plasmids, but grown on polyester carriers in a closed fixed bed with pH and dissolved oxygen control, which replaces dozens of stacks with one vessel.",
+   "unit_ops": [
+    "seeding onto fixed-bed carriers",
+    "controlled expansion",
+    "transfection by recirculation",
+    "harvest from the bed",
+    "clarification",
+    "capture",
+    "polishing",
+    "fill"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Fixed beds are offered from about 0.5 square metres at bench scale to 66 to 500 square metres at production scale, and have been used for AAV from a packaging cell line and for serotype 5 by triple transfection.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "Two steps change at once: the growth surface and the way the transfection mix reaches the cells. Both have to be requalified, which is why yields per square centimetre often start below flatware. Waste: Lower plastic per square metre than flatware, but the harvest volume and the buffer load still dominate."
+   },
+   "strengths": [
+    "Closed system, so lower contamination risk and fewer operators per batch",
+    "A single vessel replaces a room of stacks, which is what makes commercial volume feasible",
+    "Process control, pH and dissolved oxygen, that flatware cannot offer"
+   ],
+   "watch_outs": [
+    "Published comparisons show per-square-centimetre yields near or below flatware at first: one report gave about 53 per cent of the flatware control for transfection, and a packaging-cell run gave 4.5 against 3.1 times ten to the eighth vector genomes per square centimetre",
+    "Harvest from a fixed bed is its own development problem; freeze-thaw was reported as suboptimal",
+    "You still buy plasmid every batch, so the biggest cost line is unchanged"
+   ],
+   "failure_modes": [
+    "Uneven cell distribution through the bed, giving dead zones",
+    "Poor vector recovery from the carriers at harvest",
+    "Gradients in the bed that only appear at the larger bed depth"
+   ],
+   "control": "Glucose and lactate through the run, cell density per square centimetre by nuclei count, vector genomes per square centimetre, and recovery from the bed at harvest.",
+   "safety": "Closed vessel reduces operator exposure; the lysis and harvest steps remain the exposure point.",
+   "patents": {
+    "note": "The large-scale PEI transfection patent explicitly claims a fixed bed of at least five litres with recirculation, so this route is the one it reads onto most directly.",
+    "examples": [
+     {
+      "number": "US11781102B2",
+      "title": "Large-scale PEI-mediated plasmid transfection",
+      "assignee": "Trizell Ltd, listed current assignee Ferring Ventures Ltd",
+      "year": 2023,
+      "url": "https://patents.google.com/patent/US11781102B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Compare yield per square centimetre against your own flatware control, not against a vendor figure",
+    "Develop the harvest before the expansion: it is where the vector is lost",
+    "Check bed depth effects by sampling carriers from top and bottom of the bed"
+   ],
+   "sources": [
+    "lennaertz-2013",
+    "stibbs-2024"
+   ]
+  },
+  {
+   "id": "suspension-transient-transfection",
+   "name": "Suspension transient transfection in single-use stirred tanks",
+   "summary": "HEK293-derived suspension cells transfected with plasmid and PEI in a single-use bioreactor. The default route for new AAV and lentiviral programmes because it scales by volume rather than by surface area.",
+   "unit_ops": [
+    "suspension expansion",
+    "plasmid and PEI complexing",
+    "transfection in the bioreactor",
+    "harvest and lysis",
+    "clarification and nuclease treatment",
+    "affinity capture",
+    "anion exchange polishing",
+    "formulation and fill"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Comparison studies run this route from 2 litres to 200 litres; one three-litre study reported about 9 times ten to the thirteenth vector genomes per litre from HSV co-infection against about half that from PEI transfection in the same cells.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 4,
+    "note": "Suspension removes the surface-area ceiling but adds mixing, transfection timing and lysis at volume, each of which behaves differently at 200 litres than at 2. Waste: Large buffer and media volumes per dose, and a high proportion of empty capsids that have to be separated and discarded."
+   },
+   "strengths": [
+    "Scales by vessel volume, which is the only route to many thousands of doses from one batch",
+    "Closed and single-use, so changeover between products is fast",
+    "Serotype-agnostic, and transgene changes do not need a new cell line"
+   ],
+   "watch_outs": [
+    "Full capsid fraction is the weak point: one head-to-head gave about 71 per cent full for HEK transient against about 93 per cent for the insect-cell route, and another gave 6 to 11 per cent full for PEI against about 28 to 32 per cent for HSV co-infection",
+    "Host-cell DNA was reported about ten-fold higher than the insect-cell comparator",
+    "GMP plasmid supply becomes a scheduling constraint as much as a cost at 200 litre scale"
+   ],
+   "failure_modes": [
+    "Transfection complex formed at the wrong time or shear, giving a low-productivity batch",
+    "Aggregation, which was reported more often for this route than for the insect-cell comparator",
+    "Truncated genome species that only appear on sequencing, not on titre"
+   ],
+   "control": "Viable cell density at transfection, complex incubation time, vector genomes per litre, full to empty ratio by analytical ultracentrifugation or electron microscopy, residual host-cell DNA and residual plasmid.",
+   "safety": "Closed bioreactor; the exposure risk sits in lysis, clarification and the chromatography suite.",
+   "patents": {
+    "note": "A granted patent covers raising media salt concentration to improve rAAV production in suspension-adapted cells, which touches the media design of this route.",
+    "examples": [
+     {
+      "number": "US11208630B2",
+      "title": "AAV production using suspension adapted cells",
+      "assignee": "University of Florida Research Foundation",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/US11208630B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Report full to empty ratio before reporting titre, because the empties set your downstream size",
+    "Sequence the packaged genome and look for truncated species",
+    "Run the plasmid supply chain as a schedule risk, with a second qualified supplier"
+   ],
+   "sources": [
+    "liu-2024",
+    "trivedi-2021",
+    "rieser-2021"
+   ]
+  },
+  {
+   "id": "stable-producer-line",
+   "name": "Stable producer cell line with continuous or repeated harvest",
+   "summary": "A cell line that carries the vector components in its genome and makes vector without plasmid, harvested continuously from a perfused fixed bed or repeatedly from a tank.",
+   "unit_ops": [
+    "producer line construction and banking",
+    "expansion",
+    "perfused production",
+    "continuous harvest",
+    "clarification",
+    "capture",
+    "polishing",
+    "fill"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "A published ten-day fixed-bed run with a lentiviral producer line reached about 9.1 times ten to the fourth transducing units per square centimetre at 1.5 vessel volumes a day with pH lowered to 6.85, with a coefficient of variation of 6.4 per cent across three runs.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 35,
+    "waste_typical": 4,
+    "note": "Three things are new at once: the cell line, the perfusion regime and the continuous downstream feed. Cell line construction alone is a year of work before any process data exists. Waste: Perfusion media volume is the dominant waste stream: one study's harvest rose from 4.5 to 15.3 litres as the perfusion rate went from 0.5 to 2 vessel volumes a day."
+   },
+   "strengths": [
+    "No plasmid or transfection reagent per batch, which removes the largest consumable cost",
+    "Run-to-run variability reported in single-digit percentages, far tighter than transient transfection",
+    "Continuous harvest takes labile vector out of the vessel quickly, which matters when the half-life is about 21 hours at 37 degrees"
+   ],
+   "watch_outs": [
+    "Building the line is the project: protease and envelope proteins are cytotoxic to the producer cells",
+    "Each new transgene needs a new line, so the route suits one product at volume, not a pipeline",
+    "Perfusion raises the volume the downstream has to process, and dilutes the product"
+   ],
+   "failure_modes": [
+    "Silencing or loss of the integrated construct over passages",
+    "Autotransduction of the producer cells, which the study named as a loss mechanism",
+    "Downstream overwhelmed by the perfusate volume at higher perfusion rates"
+   ],
+   "control": "Perfusion rate in vessel volumes a day, pH setpoint, infectious and physical titre per square centimetre, physical to infectious particle ratio, and construct stability over the production passages.",
+   "safety": "Closed and continuous, so lower operator exposure than batch harvest; cell banking work is the containment-critical step.",
+   "patents": {
+    "note": "No patent was verified for this route in this pass. Treat the published producer lines as licensed technology until the licence is checked.",
+    "examples": []
+   },
+   "first_tests": [
+    "Price the cell line build and the year it takes before comparing cost per dose",
+    "Measure physical to infectious particle ratio at each perfusion rate, not only titre",
+    "Hold the line for the number of passages a commercial campaign needs and test the construct at the end"
+   ],
+   "sources": [
+    "stibbs-2024"
+   ]
+  },
+  {
+   "id": "baculovirus-insect-cell",
+   "name": "Baculovirus infection of insect cells",
+   "summary": "Sf9 insect cells in suspension infected with baculoviruses carrying the AAV components. No mammalian cells and no plasmid, which is why it carries most of the large AAV batches made today.",
+   "unit_ops": [
+    "baculovirus seed stock production",
+    "Sf9 expansion",
+    "infection",
+    "harvest and lysis",
+    "clarification",
+    "capture",
+    "polishing",
+    "fill"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "A head-to-head study ran this route from 2 to 50 litres and reported about 40-fold higher yields than suspension HEK transfection, with 93.2 per cent full capsids by electron microscopy against 70.8 per cent.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "A team coming from mammalian culture changes the host, the helper system and the impurity profile at once. The literature calls it a learning curve, not a drop-in. Waste: Lower per dose than mammalian transfection because of the higher yield, but the baculovirus seed stock is an extra production train with its own waste."
+   },
+   "strengths": [
+    "The highest reported yields and full-capsid fractions in the public comparisons",
+    "Scales in suspension with no surface-area limit and no plasmid cost",
+    "Insect cells do not carry the mammalian adventitious agent risk profile"
+   ],
+   "watch_outs": [
+    "Baculovirus genome instability over passages is the known weakness, so the seed stock has a working life",
+    "The capsid protein ratio differs from the mammalian route: the comparison found a lower VP1 fraction, which bears on potency",
+    "Residual baculovirus and insect-cell impurities are a downstream problem the mammalian route does not have"
+   ],
+   "failure_modes": [
+    "Seed stock drifting out of specification after repeated passage, with productivity reported to fall after roughly passage 30",
+    "Genome truncation at the inverted terminal repeat ends, reported for this route",
+    "Potency differences traced to the VP1 to VP2 to VP3 ratio rather than to titre"
+   ],
+   "control": "Multiplicity of infection, time of harvest, vector genomes per litre, full to empty ratio, VP ratio by capillary electrophoresis or mass spectrometry, and residual baculovirus DNA.",
+   "safety": "Insect cell culture at low containment; the baculovirus seed train and the lysis step are the handling points.",
+   "patents": {
+    "note": "No patent was verified for this route in this pass. The platform has a long patent history, so check freedom to operate with counsel before scale-up.",
+    "examples": []
+   },
+   "first_tests": [
+    "Qualify the seed stock over the passage range a campaign needs, and set a retirement rule",
+    "Measure the VP ratio and in vivo potency, not only vector genomes",
+    "Develop baculovirus and insect-cell impurity clearance before scaling the upstream"
+   ],
+   "sources": [
+    "liu-2024"
+   ]
+  },
+  {
+   "id": "rhsv-coinfection",
+   "name": "Recombinant HSV co-infection in suspension cells",
+   "summary": "Two recombinant herpes simplex viruses, one carrying the AAV genome and one the rep and cap genes, co-infected into suspension mammalian cells. Plasmid-free, and harvested a day earlier than transfection.",
+   "unit_ops": [
+    "rHSV seed stock production in helper cells",
+    "suspension expansion",
+    "co-infection",
+    "harvest and lysis",
+    "clarification",
+    "capture",
+    "polishing",
+    "fill"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "A three-litre study in suspension Expi293F reported about 2.72 times ten to the fourteenth vector genomes a batch, roughly twice the PEI comparator, with about 28 to 32 per cent full capsids against 6 to 11 per cent for PEI.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 4,
+    "note": "The host cells are familiar but the helper system, the seed train and the impurity panel are all new, and residual HSV DNA was found in every stock in the published work. Waste: Comparable to suspension transfection, with an extra seed-virus train."
+   },
+   "strengths": [
+    "No plasmid cost and a shorter production window, about two days to harvest against three",
+    "Higher full-capsid fraction and higher yield per litre than PEI transfection in the same cells",
+    "Lower host-cell protein than the transfection comparator in that study"
+   ],
+   "watch_outs": [
+    "Residual HSV DNA was detected in every stock, up to about 6.75 per cent of the AAV genome signal at one locus, and the authors flagged those numbers as for information only",
+    "The published work covers one serotype and one transgene",
+    "Rep protein toxicity to the producer cells is a recurring limit in this family of systems"
+   ],
+   "failure_modes": [
+    "Seed virus stock titre falling in engineered helper lines",
+    "Viability collapse after co-infection, which one study managed by dropping the temperature",
+    "Run-to-run spread: one of three published runs was markedly lower than the others"
+   ],
+   "control": "Multiplicity of infection for each seed virus, harvest timing, vector genomes per litre and per cell, full to empty ratio, and residual HSV DNA by locus.",
+   "safety": "Herpesvirus seed stocks raise the containment level above a plasmid-based route; the seed train is the controlling hazard.",
+   "patents": {
+    "note": "The authors of the main published comparison disclose patents and founder roles tied to the HSV system, so assume the platform is encumbered and check the licence position first.",
+    "examples": []
+   },
+   "first_tests": [
+    "Repeat with your own serotype and transgene before believing the yield advantage",
+    "Build the residual HSV DNA assay before the process, because regulators will ask for it",
+    "Test seed stock consistency across the lots a campaign would need"
+   ],
+   "sources": [
+    "trivedi-2021",
+    "liu-2024"
+   ]
+  },
+  {
+   "id": "autologous-closed-automated",
+   "name": "Autologous cell therapy in a closed automated device",
+   "summary": "One patient's cells, engineered and expanded inside a closed benchtop device instead of in open flasks. Each batch is one dose, so the economics are labour and footprint, not titre.",
+   "unit_ops": [
+    "apheresis receipt",
+    "selection",
+    "activation",
+    "transduction or editing",
+    "expansion",
+    "wash and concentrate",
+    "formulation and cryopreservation",
+    "release testing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Approved CAR-T products are made this way; published platforms include closed benchtop systems alongside gas-permeable flasks and rocking bioreactors, with early protocols running 9 to 14 days of expansion and newer ones harvesting after about 2 days or with no expansion at all.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "The unit operations are the same as the manual process. What changes is enclosure and automation, which is why the risk sits in transfer and comparability rather than in the biology. Waste: A cassette and its buffers per dose; small in absolute terms, large per dose."
+   },
+   "strengths": [
+    "Closed operation allows a lower cleanroom grade, which is the main capital saving",
+    "Automation removes a large labour load: one cited review put labour above 200 hours a batch and around 71 per cent of batch production cost",
+    "Shorter processes reduce the vein-to-vein time that clinicians care about"
+   ],
+   "watch_outs": [
+    "Final formulation and cryopreservation are still manual in most centres, so the process is not fully closed end to end",
+    "Device throughput sets capacity: more doses means more devices and more floor space, with no economy of scale inside a batch",
+    "Release testing can be the schedule, not the process: culture-based sterility takes 10 to 15 days against about 3 hours for a rapid PCR method"
+   ],
+   "failure_modes": [
+    "Manufacturing failure from poor starting T cell quality or yield, which the literature names as a persistent cause",
+    "Comparability gaps when moving a manual process into a device",
+    "Staff shortage, named as a main constraint in the published landscape review"
+   ],
+   "control": "Starting cell dose and viability, transduction efficiency, fold expansion, phenotype at harvest, and the release panel including sterility, potency and vector copy number.",
+   "safety": "Closed cassettes reduce operator exposure to vector; the open steps that remain, formulation and fill, are the exposure points.",
+   "patents": {
+    "note": "No patent was verified for this route in this pass. The device platforms are proprietary and the consumable is the commercial lock-in, so read the supply agreement as carefully as the patents.",
+    "examples": []
+   },
+   "first_tests": [
+    "Time and cost a batch in labour hours before and after automation, not in cycle time alone",
+    "Run the comparability study between manual and device batches early, while a change is still cheap",
+    "Put rapid sterility testing in the plan, because it can shorten vein-to-vein more than the culture step does"
+   ],
+   "sources": [
+    "dias-2024"
+   ]
+  },
+  {
+   "id": "allogeneic-banked",
+   "name": "Allogeneic cell therapy from a banked cell source",
+   "summary": "Many doses from one donor or one induced pluripotent stem cell bank, made as a batch and frozen. The route that turns a cell therapy into a product rather than a service.",
+   "unit_ops": [
+    "source and master cell bank creation",
+    "bank characterisation",
+    "differentiation or engineering",
+    "expansion in flasks, cell factories or bioreactors",
+    "purification of the target cell",
+    "formulation and cryopreservation",
+    "release and comparability testing"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Described in the clinical translation literature as the direction of travel, with small parent banks of about 10 to 20 vials and master cell bank characterisation that the authors say may easily exceed 100,000 dollars.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 30,
+    "waste_typical": 2,
+    "note": "Four new things at once: the banked source, differentiation, scale expansion and purification to a single marker. This is a Gate A to B problem dressed as a manufacturing choice. Waste: Media and single-use plastic per dose fall sharply against autologous, which is the point of the route."
+   },
+   "strengths": [
+    "Doses come off the shelf, so the clinical logistics of apheresis and vein-to-vein disappear",
+    "Cost per dose falls with batch size, unlike autologous manufacture",
+    "One characterised bank supports every batch, so the testing cost is spread"
+   ],
+   "watch_outs": [
+    "Bank characterisation is expensive and slow, and it has to cover preclinical and clinical work",
+    "Comparability has to be re-proved at every optimisation step, which caps how much you can improve the process once in the clinic",
+    "Purifying the target cell with a single surface marker is named as the cost and closed-system constraint"
+   ],
+   "failure_modes": [
+    "Genomic drift in the bank, which is why cytogenetics sits on the release panel and sequencing is sometimes run for information only",
+    "Differentiation yield varying between banks, so the dose per batch moves",
+    "A fresh-versus-frozen decision taken late, which forces a process change after clinical data exists"
+   ],
+   "control": "Bank identity, sterility, mycoplasma and viral testing, karyotype, differentiation yield and purity, dose count per batch, and post-thaw viability and potency.",
+   "safety": "Standard biological containment, with animal-derived reagents raising the adventitious agent testing burden.",
+   "patents": {
+    "note": "No patent was verified for this route in this pass. Cell sources and differentiation protocols are heavily licensed, so the bank's provenance is a legal question as much as a technical one.",
+    "examples": []
+   },
+   "first_tests": [
+    "Decide fresh or frozen before the first clinical batch, because it is a process change later",
+    "Cost the master cell bank characterisation as a line item, not an overhead",
+    "Prove post-thaw potency, not only viability, at the dose the clinic will use"
+   ],
+   "sources": [
+    "mckenna-2023",
+    "dias-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need a first clinical batch of a new vector in months, not years",
+   "prefer": "adherent-flatware-transfection",
+   "why": "Fastest to a batch with no cell line to build, as long as you accept the plasmid cost and labour, and do not design the commercial plant around it."
+  },
+  {
+   "if": "One product at large volume with the transgene fixed",
+   "prefer": "stable-producer-line",
+   "why": "Removes the plasmid and transfection reagent cost per batch, and the published run-to-run spread was 6.4 per cent against the variability transient transfection is known for."
+  },
+  {
+   "if": "A pipeline of several transgenes at clinical scale",
+   "prefer": "suspension-transient-transfection",
+   "why": "Scales by volume and needs no new cell line per product, which is worth the empty capsids and the batch variability."
+  },
+  {
+   "if": "Your limit is the fraction of full capsids, not the titre",
+   "prefer": "baculovirus-insect-cell",
+   "why": "Reported 93.2 per cent full capsids against 70.8 per cent for suspension HEK transfection in the same head-to-head, with about 40-fold higher yield."
+  },
+  {
+   "if": "You are moving an autologous process out of open flasks",
+   "prefer": "autologous-closed-automated",
+   "why": "Closed operation allows a lower cleanroom grade and cuts the labour that one cited review put above 200 hours a batch."
+  },
+  {
+   "if": "You want cost per dose to fall with batch size",
+   "prefer": "allogeneic-banked",
+   "why": "Doses come from one characterised bank rather than one patient, so the testing cost is spread; the bank characterisation and comparability work is the project."
+  },
+  {
+   "if": "You cannot say where your vector goes between the bioreactor and the vial",
+   "prefer": "suspension-transient-transfection",
+   "why": "Before changing route, measure each downstream step: published chromatography routes recovered about 5 per cent by one sequence and 59 to 65 per cent by another from the same material."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "In vivo engineering with lipid nanoparticles, removing ex vivo cell manufacture altogether",
+   "why_thin": "The published landscape review lists nanoparticle formulation equipment among CAR-T tooling but reports no in vivo manufacturing route or cost data.",
+   "source": "dias-2024"
+  },
+  {
+   "idea": "Continuous perfusion production of AAV from a stable line",
+   "why_thin": "The continuous fixed-bed work that exists is for lentivirus; nothing comparable for AAV was found in this pass.",
+   "source": "stibbs-2024"
+  },
+  {
+   "idea": "Cell-free or enzymatic production of the vector genome",
+   "why_thin": "Every route compared in the public head-to-heads still starts from plasmid or from a virus seed stock made in cells.",
+   "source": "liu-2024"
+  },
+  {
+   "idea": "Point-of-care manufacture inside hospitals",
+   "why_thin": "The landscape review covers academic GMP facilities near patients but does not treat decentralised production as a model with data behind it.",
+   "source": "dias-2024"
+  },
+  {
+   "idea": "Scalable replacement for ultracentrifugation in full-capsid separation",
+   "why_thin": "The chromatography comparison still leaves about 19 per cent empties in the full fraction at roughly 70 per cent step yield, and calls the ultracentrifugation gold standard poorly scalable.",
+   "source": "rieser-2021"
+  }
+ ],
+ "source_list": {
+  "liu-2024": {
+   "title": "Systematic comparison of rAAV vectors manufactured using large-scale suspension cultures of Sf9 and HEK293 cells",
+   "publisher": "Molecular Therapy",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10787191"
+  },
+  "stibbs-2024": {
+   "title": "Continuous manufacturing of lentiviral vectors using a stable producer cell line in a fixed-bed bioreactor",
+   "publisher": "Molecular Therapy: Methods & Clinical Development",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10907162/"
+  },
+  "dias-2024": {
+   "title": "CAR-T cell manufacturing landscape: Lessons from the past decade and considerations for early clinical development",
+   "publisher": "Molecular Therapy: Methods & Clinical Development",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11088187"
+  },
+  "lennaertz-2013": {
+   "title": "Viral vector production in the integrity iCELLis single-use fixed-bed bioreactor, from bench-scale to industrial scale",
+   "publisher": "BMC Proceedings",
+   "year": 2013,
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3980326/"
+  },
+  "trivedi-2021": {
+   "title": "Comparison of highly pure rAAV9 vector stocks produced in suspension by PEI transfection or HSV infection",
+   "publisher": "Molecular Therapy: Methods & Clinical Development",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8760416"
+  },
+  "rieser-2021": {
+   "title": "Liquid chromatography routes for the purification of recombinant adeno-associated virus vectors",
+   "publisher": "Pharmaceutics",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8158740"
+  },
+  "mckenna-2023": {
+   "title": "Development of allogeneic iPS cell-based therapy: from bench to bedside",
+   "publisher": "EMBO Molecular Medicine",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9906386"
+  }
+ }
+}
