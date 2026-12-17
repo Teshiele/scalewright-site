@@ -255,7 +255,7 @@ export default {
         const u = await ACC.user(env, request);
         if (!u) return fail('Please sign in again.', 401, origin);
         const F = { '/makers/meta': () => MK.meta(env), '/makers/search': () => MK.search(env, body),
-          '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
+          '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/draft': () => MK.briefDraft(env, u, body), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
           '/brief/decide': () => MK.briefDecide(env, u, body, ctx), '/brief/widen': () => MK.briefWiden(env, u, body, ctx),
           '/brief/close': () => MK.briefClose(env, u, body), '/brief/follow': () => MK.briefFollow(env, u, body),
           '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),

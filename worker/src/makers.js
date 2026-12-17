@@ -6,6 +6,7 @@
 // - Declines reach the buyer only as a number. Payment never changes matching (there is none in the beta).
 // - Briefs go only to firms that have claimed their profile; unclaimed matches wait in the owner's queue.
 import { send, shell, button } from './account.js';
+import * as DOC from './briefdoc.js';
 
 const DAY = 86400000;
 const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B-\u001F]/g, '').trim().slice(0, n);
@@ -167,7 +168,8 @@ const newId = () => 'B-' + [...crypto.getRandomValues(new Uint8Array(4))].map((x
 
 export async function briefSave(env, u, body, ctx) {
   const tax = (await kv(env, 'taxonomy')) || {};
-  const b = cleanBrief(body || {}, tax);
+  const b0 = cleanBrief(body || {}, tax);
+  const b = { ...b0, ...DOC.extra(body || {}), doc: DOC.cleanDoc(body && body.doc, b0) };
   const c = completeness(b);
   if (c.missing.length) return { error: 'Please complete: ' + c.missing.join(', ') + '.', status: 400, missing: c.missing };
   const lim = await limits(env, u);
@@ -211,6 +213,21 @@ async function mailFirmBrief(env, ref, id, b) {
       shell('A new brief matches your profile', `<p>A buyer on First Tonne is looking for ${esc(b.product)}${b.scale ? ' at ' + esc(b.scale) + ' scale' : ''}. It matched your capability profile ${esc(ref)}.</p><p>The buyer&rsquo;s name is shared once you register interest and they accept. Please reply by ${esc(RESPOND_DAYS)} days from today, even if it is a no: one tap.</p>${button(link, 'Open the brief')}`),
       `A new brief matches your profile ${ref}: ${link}`);
   }
+}
+
+// The AI editor: drafts the professional brief for the buyer to check, edit and approve. Nothing is saved here.
+export async function briefDraft(env, u, body) {
+  const tax = (await kv(env, 'taxonomy')) || {};
+  const b = cleanBrief(body || {}, tax), x = { ...DOC.extra(body || {}), answers: Array.isArray(body && body.answers) ? body.answers : [] };
+  const c = completeness(b);
+  if (c.missing.length) return { error: 'Please complete: ' + c.missing.join(', ') + '.', status: 400, missing: c.missing };
+  if (!env.ANTHROPIC_API_KEY) return { doc: null, questions: [] };
+  const n = await env.APP.prepare("SELECT COUNT(*) AS n FROM events WHERE acct = ?1 AND kind = 'brief-draft' AND day = ?2").bind(u.id, now().slice(0, 10)).first();
+  if (n && n.n >= DOC.DRAFTS_A_DAY) return { error: 'That is a lot of drafts for one day. Your brief can still be sent as it is.', status: 429 };
+  await env.APP.prepare("INSERT INTO events (ts, day, acct, kind, area) VALUES (?1, ?2, ?3, 'brief-draft', 'makers')").bind(Date.now(), now().slice(0, 10), u.id).run();
+  // Notes the buyer keeps back until they accept a firm never reach the draft, so they cannot leak into it.
+  const r = await DOC.draft(env, b.confidential ? { ...b, notes: '' } : b, x, tax, u.id);
+  return r;
 }
 
 export async function briefList(env, u) {
@@ -331,7 +348,9 @@ export async function firmMe(env, u) {
       WHERE f.ref IN (${active.map((_, i) => '?' + (i + 1)).join(',')}) AND f.sent IS NOT NULL ORDER BY f.sent DESC LIMIT 60`).bind(...active).all()).results || [];
     inbox = ib.map((x) => { const b = J(x.body, {}); return { id: x.brief_id, ref: x.ref, sent: x.sent, deadline: x.deadline, status: x.status, open: x.bstatus === 'open',
       caps: J(x.caps, []), brief: { title: b.title, product: b.product, sector: b.sector, steps: b.steps, scale: b.scale, volume: b.volume, timing: b.timing,
-        regions: b.regions, quality: b.quality, notes: b.confidential ? '' : b.notes, confidential: b.confidential } }; });
+        regions: b.regions, quality: b.quality, notes: b.confidential ? '' : b.notes, confidential: b.confidential,
+        doc: b.doc || null, ramp: b.ramp || [], proven: b.proven || '', specs: b.specs || '', market: b.market || '', created: x.created,
+        region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '' } }; });
   }
   const stats = active.length ? await env.APP.prepare(`SELECT COUNT(*) AS matched, SUM(CASE WHEN sent IS NOT NULL THEN 1 ELSE 0 END) AS sent, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) AS introduced FROM brief_firms WHERE ref IN (${active.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...active).first() : null;
   return { email: u.email, firms, pending: links.filter((l) => l.status === 'pending').map((l) => ({ website: l.website, since: l.since })), inbox, stats: stats || {}, free_mail: FREE_MAIL.test(u.email) };
