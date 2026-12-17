@@ -27,19 +27,20 @@
     'gas-solid-catalysis': { caps: ['high-pressure', 'calcination-kilns'], sector: 'bulk-chemicals' },
     'high-temperature-kilns-furnaces': { caps: ['calcination-kilns'], sector: 'advanced-materials' },
     'hydrometallurgy-leaching': { caps: ['extraction', 'crystallisation'], sector: 'batteries' },
+    'additive-manufacturing': { caps: ['additive-manufacturing', 'metal-forming'], sector: 'advanced-materials' },
     'low-carbon-iron-steel': { caps: ['calcination-kilns'], sector: 'advanced-materials' },
-    'membrane-separation': { caps: ['dsp', 'extraction'], sector: 'fine-chemicals' },
+    'membrane-separation': { caps: ['dsp', 'extraction'], sector: 'membranes-water' },
     'polymerisation-recycling': { caps: ['polymerisation', 'compounding-extrusion'], sector: 'polymers' },
-    'solvent-extraction-ion-exchange': { caps: ['extraction'], sector: 'fine-chemicals' },
-    'syngas-to-fuels': { caps: ['high-pressure', 'distillation'], sector: 'bulk-chemicals' },
+    'solvent-extraction-ion-exchange': { caps: ['extraction'], sector: 'critical-minerals' },
+    'syngas-to-fuels': { caps: ['high-pressure', 'distillation'], sector: 'sustainable-fuels' },
     'thermochemical-conversion': { caps: ['calcination-kilns', 'distillation'], sector: 'bulk-chemicals' },
     'thin-film-deposition': { caps: ['coating-deposition'], sector: 'semis-electronics' },
-    'water-electrolysis': { caps: ['electrochemistry', 'coating-deposition'], sector: 'hydrogen-energy' }
+    'water-electrolysis': { caps: ['electrochemistry', 'coating-deposition'], sector: 'electrolysers-fuel-cells' }
   };
   // Case library sector -> manufacturer sector.
-  var SECTOR = { batteries: 'batteries', carbon: 'bulk-chemicals', chemicals: 'fine-chemicals', 'food-ag': 'food-ingredients', fuels: 'bulk-chemicals',
-    'heavy-industry': 'advanced-materials', hydrogen: 'hydrogen-energy', materials: 'advanced-materials', medtech: 'medical-devices', pharma: 'pharma-small-molecule',
-    semis: 'semis-electronics', synbio: 'industrial-biotech', 'water-minerals': 'advanced-materials' };
+  var SECTOR = { batteries: 'batteries', carbon: 'carbon-capture', chemicals: 'fine-chemicals', 'food-ag': 'food-ingredients', fuels: 'sustainable-fuels',
+    'heavy-industry': 'advanced-materials', hydrogen: 'electrolysers-fuel-cells', materials: 'advanced-materials', medtech: 'medical-devices', pharma: 'pharma-small-molecule',
+    semis: 'semis-electronics', synbio: 'industrial-biotech', 'water-minerals': 'critical-minerals' };
   // Words in the reader's own text -> capabilities. Checked in order; the first few hits win.
   var WORDS = [
     [/mammalian|cho cell|cell culture|antibod|insect cell/i, 'fermentation-mammalian'], [/ferment|bioreactor|e\.? ?coli|yeast|fungal|microb|strain/i, 'fermentation-microbial'],
@@ -47,7 +48,7 @@
     [/hydrogenat/i, 'hydrogenation'], [/high[- ]pressure|autoclave/i, 'high-pressure'], [/cryogen|low[- ]temperature chem/i, 'cryogenic'],
     [/nitrat|azide|phosgene|organometall|grignard|hazardous/i, 'hazardous-chemistry'], [/high[- ]potency|cytotoxic|hpapi|containment/i, 'high-potency'],
     [/continuous|flow chem|flow reactor/i, 'continuous-flow'], [/crystalli|particle|precipitat/i, 'crystallisation'], [/mill|micronis|micronization|grind/i, 'milling-micronisation'],
-    [/distil|fractionat/i, 'distillation'], [/extract|leach|solvent recovery|supercritical/i, 'extraction'], [/polymeris|polymeriz|resin|monomer/i, 'polymerisation'],
+    [/3d print|additive manuf|powder bed|binder jet/i, 'additive-manufacturing'], [/distil|fractionat/i, 'distillation'], [/extract|leach|solvent recovery|supercritical/i, 'extraction'], [/polymeris|polymeriz|resin|monomer/i, 'polymerisation'],
     [/compound|extru/i, 'compounding-extrusion'], [/calcin|kiln|furnace|sinter|roast/i, 'calcination-kilns'], [/electroly|electrochem/i, 'electrochemistry'],
     [/coating|cvd|pvd|ald\b|thin film|deposition/i, 'coating-deposition'], [/fill[- ]finish|aseptic|sterile/i, 'sterile-fill-finish'], [/tablet|capsule|solid dosage/i, 'solid-dosage'],
     [/electrode|slurry|calender/i, 'electrode-coating'], [/cell assembly|pouch cell|cylindrical cell/i, 'cell-assembly']
