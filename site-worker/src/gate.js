@@ -90,7 +90,7 @@ export async function gate(request, env, url) {
   const res = await env.ASSETS.fetch(new Request(new URL(path, url).toString(), { headers: { Accept: 'text/html' } }));
   if (res.status !== 200 || !(res.headers.get('Content-Type') || '').includes('text/html')) return res;
   const html = await res.text();
-  const out = new Response(teaser(html, signin), { status: 200, headers: res.headers });
+  const out = new Response(withAccountLink(teaser(html, signin), request), { status: 200, headers: res.headers });
   out.headers.set('Cache-Control', 'no-store');
   out.headers.set('Vary', 'Cookie');
   out.headers.delete('Content-Length'); out.headers.delete('ETag');
@@ -140,3 +140,14 @@ sessionStorage.setItem('ft-gate-try','1');fetch('/auth/session',{method:'POST',h
     .replace(/<script src="https:\/\/challenges\.cloudflare\.com[^"]*"[^>]*><\/script>/g, '')
     .replace(/<div id="ftacc"[^>]*><\/div>/g, '');
 }
+
+// A small account link in the header on every page: "Account" once signed in, "Sign in" before. It sits beside
+// MENU on phones and after the main menu on wide screens, so the menu itself stays as it is.
+const ACCT_CSS = '<style>.hd .acct{order:9;margin-left:14px;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap}.hd .acct:hover{border-color:#2EE9FF;color:#2EE9FF}@media (max-width:900px){.hd .acct{order:0;margin-left:auto;margin-right:10px;padding:10px 12px}}</style>';
+export function withAccountLink(html, request) {
+  if (!html.includes('<button class="menu"')) return html;
+  const signedIn = !!cookieOf(request);
+  const link = signedIn ? '<a class="acct" href="/me/">Account</a>' : '<a class="acct" href="/me/">Sign in</a>';
+  return html.replace('<button class="menu"', link + '<button class="menu"').replace('</head>', ACCT_CSS + '</head>');
+}
+export { cookieOf };

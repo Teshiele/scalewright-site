@@ -1,7 +1,7 @@
 // First Tonne site Worker: serves the built site (../site) from Cloudflare
 // Workers static assets. It replaces Netlify's _redirects and _headers, and it
 // checks the sign-in before it sends any page outside the public shop window.
-import { gate } from './gate.js';
+import { gate, withAccountLink } from './gate.js';
 
 const HOME = 'firsttonne.com';
 
@@ -83,11 +83,15 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(request);
-    // On the preview copy, point pages and scripts at the preview service.
+    // On the preview copy, point pages and scripts at the preview service. Pages also get the account link.
     const api = apiOf(env), type = res.headers.get('Content-Type') || '';
-    if (api !== LIVE_API && res.status === 200 && /text\/html|javascript/.test(type)) {
-      const body = (await res.text()).split(LIVE_API).join(api);
+    const isHtml = res.status === 200 && type.includes('text/html');
+    if (isHtml || (api !== LIVE_API && res.status === 200 && /javascript/.test(type))) {
+      let body = await res.text();
+      if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
+      if (isHtml) body = withAccountLink(body, request);
       const out = withHeaders(new Response(body, res), path, url.hostname);
+      if (isHtml) out.headers.set('Vary', 'Cookie');
       out.headers.delete('Content-Length'); out.headers.delete('ETag');
       return out;
     }
