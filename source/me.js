@@ -160,7 +160,7 @@
   var SET_CSS = '<style id="msetcss">.mset-v{max-width:640px}.mset-v .mrow2{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid #1F2733}' +
     '.mset-v .mrow2:first-of-type{border-top:0;padding-top:4px}.mset-v .mlab{font:500 11px/1.6 Plex,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#9AA4AD;margin:2px 0 0}' +
     '.mset-v .mval p{margin:0 0 6px}.mset-v .mval .mcheck{margin:0 0 12px}.mset-v .mval .mcheck:last-child{margin-bottom:0}.mset-v .mplan{margin:0}' +
-    '.mset-v .mdelrow{margin:28px 0 0;padding-top:18px;border-top:1px solid #1F2733}@media (max-width:640px){.mset-v .mrow2{grid-template-columns:1fr}}</style>';
+    '.mset-v .mdelrow{margin:28px 0 0;padding-top:18px;border-top:1px solid #1F2733}.mset-v .mbk{margin-top:22px}@media (max-width:640px){.mset-v .mrow2{grid-template-columns:1fr}}</style>';
   /* Account settings (/me/#settings): who is signed in, the plan and today's use, the two emails, sign out and,
      kept small at the bottom, deleting the account. Reached from the header's Account menu. */
   function settings(me) {
@@ -175,7 +175,7 @@
       row('Emails', '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in your projects&rsquo; sectors and your next open gate.</label>' +
         '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Every week: what moved at the plants you follow, funding deadlines coming up and new cases. Nothing new, no email.</label>') +
       '<p class="small mute mdelrow">Done with First Tonne? <button type="button" class="linkbtn small" id="mdel">Delete my account</button> and everything saved in it.</p>' +
-      '<p class="small"><a href="#" id="mback">&larr; Back to your projects</a></p></div>';
+      '<p class="small mbk"><a href="#" id="mback">&larr; Back to your projects</a></p></div>';
     $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; });
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
     $('#mwk').addEventListener('change', function (e) { call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
