@@ -1,0 +1,67 @@
+{
+ "slug": "eavor-geretsried",
+ "name": "Eavor-Loop Geretsried",
+ "org": "Eavor Technologies",
+ "tech": "Closed-loop geothermal: pairs of vertical wells joined by multilateral horizontal sections, circulating fluid through sealed rock without producing formation water, for combined heat and power",
+ "sector": "geothermal",
+ "country": "Germany",
+ "place": "Geretsried, Bavaria",
+ "lat": 47.86,
+ "lon": 11.47,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "8 MW electric and 64 MW thermal across four Eavor-Loops, each loop being two vertical wells with six horizontal laterals from each, with each pair of laterals forming about 16 km of continuous wellbore",
+ "target": "Bring the remaining loops into service and supply heat to the local municipality alongside grid power",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "financing",
+  "timing",
+  "policy"
+ ],
+ "why": "The first commercial closed-loop geothermal plant, and a rare case where the first plant's hard number is drilling performance rather than output: the company reports halved drilling time per lateral, three times longer bit runs and over 40 per cent lower well construction cost. Closed-loop geothermal lives or dies on cost per metre drilled, so those are the figures that decide whether a second plant exists.",
+ "updates": [
+  {
+   "date": "2025-10-28",
+   "status": "building",
+   "text": "Eavor reported drilling performance gains at what it calls its first commercial project: a 50 per cent reduction in drilling time per lateral, three times longer bit runs, more than 80 per cent less wellbore intersection and ranging time using its active magnetic ranging, and over 40 per cent lower well construction cost than cemented casing by using a sealant on open-hole laterals. It also described a path to 35 per cent more energy output per loop, which is a projection rather than a measured result.",
+   "src": [
+    "eavor-drilling"
+   ]
+  },
+  {
+   "date": "2026-01-08",
+   "status": "ramping",
+   "text": "The facility produced power to the grid for the first time on 4 December 2025. It is designed for 8 MW electric and 64 MW thermal from four loops, with heat to supply the local municipality. Construction began in October 2022 and drilling in July 2023, with commissioning milestones through late 2024. Funding includes a EUR 91.6m European Commission Innovation Fund grant and German feed-in tariffs of roughly EUR 250 per MWh.",
+   "src": [
+    "pm-grid"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "eavor-drilling",
+   "title": "Eavor announces significant drilling performance gains at Geretsried geothermal project",
+   "publisher": "Eavor Technologies (press release)",
+   "date": "2025-10-28",
+   "url": "https://eavor.com/press-releases/eavor-announces-significant-drilling-performance-gains-at-geretsried-geothermal-project/"
+  },
+  {
+   "id": "pm-grid",
+   "title": "Eavor's first-of-its-kind closed-loop geothermal project produces grid power in Germany",
+   "publisher": "POWER Magazine",
+   "date": "2026-01-08",
+   "url": "https://www.powermag.com/eavors-first-of-its-kind-closed-loop-geothermal-project-produces-grid-power-in-germany/"
+  }
+ ],
+ "vendor": "The drilling performance gains, the cost reduction against cemented casing and the path to more output per loop are the company's own statements. No total project cost is published in either source.",
+ "seats": {
+  "investor": "A EUR 91.6m grant and a roughly EUR 250 per MWh tariff sit behind first power. The number that matters next is cost per metre drilled, not megawatts.",
+  "board": "Construction started October 2022, drilling July 2023, first grid power December 2025. Three years from ground to grid is the schedule a second project inherits.",
+  "cto-founder": "The product being proven is drilling, not generation. Halved drilling time per lateral is the result that makes the next plant financeable.",
+  "engineer": "Each loop is two verticals with six laterals a side and about 16 km of continuous wellbore per pair. Intersecting those wells underground is the engineering risk.",
+  "scientist": "A closed loop takes heat by conduction through sealed rock, not by producing fluid, so thermal drawdown around the loop sets long-term output.",
+  "policy": "EU Innovation Fund money and a German feed-in tariff together made a first-of-a-kind well programme possible. Heat for the town is the public return."
+ },
+ "checked": "2026-12-17"
+}

@@ -1,0 +1,67 @@
+{
+ "slug": "liberation-richmond-fermentation",
+ "name": "Liberation Bioindustries Richmond precision fermentation plant",
+ "org": "Liberation Bioindustries (formerly Liberation Labs)",
+ "tech": "Precision fermentation with engineered microbes, run as contract capacity, with a dedicated downstream processing line",
+ "sector": "food-ag",
+ "country": "United States",
+ "place": "Richmond, Indiana",
+ "lat": 39.83,
+ "lon": -84.89,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Company figure: 600,000 litres of fermentation capacity, with a dedicated downstream processing line",
+ "target": "Commercial production was expected at the end of 2024 when ground was broken in June 2023; in January 2026 the company said production was expected to begin in 2026",
+ "watch": [
+  "timing",
+  "unit-economics",
+  "ramp-up",
+  "financing",
+  "market"
+ ],
+ "why": "The first purpose-built commercial precision fermentation plant in the United States built to sell capacity rather than to make one company's own product. Precision fermentation start-ups have been stuck renting pharmaceutical fermenters that were never designed for food-grade economics, so this plant is the sector's test of whether purpose-built capacity closes that gap. It is also a clean public record of schedule slip: commercial production was expected at the end of 2024 and was still ahead of the plant in January 2026.",
+ "updates": [
+  {
+   "date": "2023-07-10",
+   "status": "building",
+   "text": "Ground was broken in late June 2023 on a 600,000 litre precision fermentation plant at Richmond, Indiana, the company's first purpose-built facility and the first of six it said it planned to build. The site was chosen for shipping routes, the local talent pool and access to inputs including sugar. Commercial production was expected at the end of 2024. No investment figure was given.",
+   "src": [
+    "md-groundbreaking"
+   ]
+  },
+  {
+   "date": "2026-01-21",
+   "status": "commissioning",
+   "text": "The plant was described as nearing completion and approaching operational launch, with production expected to begin in 2026, about two years later than the target set at groundbreaking. Company claim: more than half of the plant's capacity is under contract or in advanced negotiations. Early work includes commercial volumes of a dairy protein for a Dutch start-up. The company rebranded from Liberation Labs to Liberation Bioindustries, and co-founder Etan Bendheim moved from chief business officer to chief executive while co-founder Mark Warner moved from chief executive to chief technology officer.",
+   "src": [
+    "vg-nears"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "md-groundbreaking",
+   "title": "Liberation Labs breaks ground on Indiana precision fermentation plant",
+   "publisher": "Manufacturing Dive",
+   "date": "2023-07-10",
+   "url": "https://www.manufacturingdive.com/news/liberation-labs-breaks-ground-richmond-indiana-precision-fermentation-plant/685644/"
+  },
+  {
+   "id": "vg-nears",
+   "title": "Liberation Bioindustries Restructures Leadership as Indiana Facility Nears Completion",
+   "publisher": "vegconomist",
+   "date": "2026-01-21",
+   "url": "https://vegconomist.com/company-news/liberation-bioindustries-restructures-leadership-indiana-facility-nears-completion/"
+  }
+ ],
+ "vendor": "The 600,000 litre capacity, the share of capacity said to be contracted, and the production dates are the company's own figures as reported. No investment figure, no yield or titre and no cost of goods has been published in these sources.",
+ "seats": {
+  "investor": "Commercial production slipped from end-2024 to some point in 2026 with no public investment figure. Ask what the slip did to the contracted volumes and to cost per kilo before modelling revenue.",
+  "board": "A plant built to sell capacity carries customer risk, not just build risk. More than half of capacity is said to be contracted or in negotiation, which means the rest is not.",
+  "cto-founder": "This is the plant that tests whether purpose-built food-grade fermentation beats renting pharma fermenters. If your plan assumes that capacity, check its start date against your own launch.",
+  "engineer": "600,000 litres with a dedicated downstream line is the point where recovery, not fermentation, usually sets the cost. Downstream was designed in here rather than bolted on.",
+  "scientist": "Titre, yield and productivity are not published, so a strain that works in the lab cannot be matched to this plant's economics from public data alone.",
+  "policy": "A first-of-a-kind contract fermentation plant is shared infrastructure for many small firms. Its schedule, not its groundbreaking, is what decides whether those firms can scale at home."
+ },
+ "checked": "2026-12-17"
+}

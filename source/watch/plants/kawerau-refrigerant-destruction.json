@@ -1,0 +1,66 @@
+{
+ "slug": "kawerau-refrigerant-destruction",
+ "name": "Kawerau synthetic refrigerant destruction plant",
+ "org": "Trust for the Destruction of Synthetic Refrigerants, under the Cool-Safe programme, with technology from PyroGenesis",
+ "tech": "Steam plasma arc destruction of end-of-life synthetic refrigerant gases, powered by geothermal electricity",
+ "sector": "chemicals",
+ "country": "New Zealand",
+ "place": "Kawerau, Bay of Plenty",
+ "lat": -38.09,
+ "lon": 176.7,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Up to 100,000 kg of refrigerants a year",
+ "target": "Destroy collected CFCs, HFCs and HCFCs in New Zealand instead of shipping them abroad",
+ "watch": [
+  "policy",
+  "unit-economics",
+  "market",
+  "quality"
+ ],
+ "why": "Described as the first plant of its kind in the Southern Hemisphere. It is a small plant whose economics rest entirely on a stewardship scheme and on gases being collected rather than vented, which is a policy question, not an engineering one.",
+ "updates": [
+  {
+   "date": "2026-03-19",
+   "status": "commissioning",
+   "text": "The plant officially opened at Kawerau. The Trust for the Destruction of Synthetic Refrigerants put NZ$10 million into it. Its chairperson described a plasma torch running at 5,000C that breaks the gases into atoms, with steam and calcium carbonate added, leaving water, carbon dioxide and calcium fluoride salt. The torch was due to be switched on the following month. The Ministry for the Environment is cited that HFCs are 94 per cent of F-gas emissions.",
+   "src": [
+    "rnz-2026"
+   ]
+  },
+  {
+   "date": "2026-03-24",
+   "status": "commissioning",
+   "text": "The plant was reported as the first of its kind in the Southern Hemisphere, able to destroy up to 100,000 kg of refrigerants a year, valued at around $10 million, using steam plasma arc technology developed by the Canadian company PyroGenesis and powered by nearby geothermal electricity. It handles CFCs, HFCs and HCFCs collected under the Cool-Safe stewardship programme.",
+   "src": [
+    "wn-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "rnz-2026",
+   "title": "New multimillion-dollar plant in Kawerau to become home to Southern Hemisphere first",
+   "publisher": "RNZ, published by the Bay of Plenty Times",
+   "date": "2026-03-19",
+   "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/new-multimillion-dollar-plant-in-kawerau-to-become-home-to-southern-hemisphere-first/SVS3SX62WFET5LOYPSWQDM6RPE"
+  },
+  {
+   "id": "wn-2026",
+   "title": "New high-tech refrigerant destruction plant opens in Kawerau",
+   "publisher": "Waatea News",
+   "date": "2026-03-24",
+   "url": "https://waateanews.com/2026/03/25/economy-new-high-tech-refrigerant-destruction-plant-opens-in-kawerau/"
+  }
+ ],
+ "vendor": "The trust's NZ$10 million and the capacity figure come from the trust and from reporting of it; the currency is New Zealand dollars as the sources give it. Neither source confirms the plasma torch running.",
+ "seats": {
+  "investor": "NZ$10 million, no product to sell: revenue comes from a stewardship levy on refrigerant. The question is collection volume, not price.",
+  "board": "Opened in March 2026 with the torch due on the following month. \"Opened\" and \"destroying gas\" are different dates; ask which one you are being shown.",
+  "cto-founder": "The plant was sited next to geothermal power because a plasma torch is an electricity bill with a reactor attached. Siting was the cost decision.",
+  "engineer": "Steam plasma at 5,000C with calcium carbonate dosing to fix fluorine as calcium fluoride. Off-gas monitoring and torch electrode life are the duties to watch.",
+  "scientist": "Destruction efficiency on mixed, contaminated end-of-life gas is the real test; clean-gas figures say little about what arrives in a cylinder.",
+  "policy": "A first for the region, built because the gases must otherwise be exported. It only works if collection is mandated and funded, which is a policy lever, not a plant feature."
+ },
+ "checked": "2026-12-17"
+}

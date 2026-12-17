@@ -1,0 +1,545 @@
+{
+ "family": "direct-lithium-extraction",
+ "title": "Direct lithium extraction and brine processing",
+ "challenge": "Turn a column result into a plant that keeps sorbent life and recovery with real brines.",
+ "industries": [
+  "battery materials",
+  "minerals and mining",
+  "water treatment",
+  "geothermal and oilfield operations"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Brine is the cheap end of the lithium business and the hard end of the plant business. USGS reports world production outside the United States rose about 31 per cent to roughly 290,000 tonnes in 2025, while the US average contract price for lithium carbonate fell 31 per cent to about USD 9,000 a tonne, so a first-of-a-kind extraction plant is being built into a falling price. Fatoki et al. (2026) place most field DLE projects at TRL 7 to 9 and say plainly that full commercial viability cannot be validated without multi-year data: the column works, the decade does not yet exist. Every route here lives or dies on three things a lab column hides, which are sorbent or membrane life in a real brine, the freshwater and acid the desorption step really needs, and what the divalent ions and silica do to the kit over a year.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "evaporation-ponds",
+   "name": "Solar evaporation ponds, then purification (the incumbent baseline)",
+   "summary": "Pump brine to lined ponds, let the sun concentrate it over 12 to 24 months, strip magnesium, boron and calcium with lime and solvent, then carbonate to battery-grade lithium carbonate.",
+   "unit_ops": [
+    "lined evaporation ponds",
+    "liming and boron removal",
+    "solvent extraction polish",
+    "carbonation",
+    "crystallisation and drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route behind most salar production. USGS lists four brine operations in Argentina, two in Chile and six in China for 2025.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "Nothing here is new; the risk is hydrology and weather, not unit operations. Balances are proven over decades, but pond inventory means a mistake takes a year to show and a year to clear.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Lowest energy and reagent cost per tonne of any route, because the sun does the concentrating",
+    "Decades of operating data and bankable design rules",
+    "Tolerates feed variation: the ponds average it out"
+   ],
+   "watch_outs": [
+    "12 to 24 months of working capital sits in the ponds before the first tonne",
+    "Recovery is low: much of the lithium leaves with the waste salts and the entrained liquor",
+    "Water consumption and aquifer drawdown are the licence risk, not the engineering risk",
+    "Rain or an unusually humid season stalls the whole plant and there is no way to speed it up"
+   ],
+   "failure_modes": [
+    "A wet year halves the evaporation rate and the carbonate plant runs dry",
+    "Pond liner leaks that are found only by a mass balance that will not close",
+    "Co-crystallised salts lock up lithium in the waste pile"
+   ],
+   "control": "Pond level, density and composition at each stage, with the salt sequence (halite, sylvite, carnallite, bischofite) as the real process control. The decision that matters is when to transfer a pond, and it is taken on density and Mg/Li ratio, not on a timer.",
+   "safety": "Low process hazard. The real exposures are lime dust handling, strong brines and the solvent extraction circuit, plus the civil risk of working around large ponds.",
+   "patents": {
+    "note": "Not a patent field. The art is public and a century old; what is proprietary is the specific salar's pond sequence and hydrological model.",
+    "examples": []
+   },
+   "first_tests": [
+    "Two full years of evaporation rate and rainfall data for the actual site, not a regional average",
+    "A salt sequence test on real brine, to find where lithium co-precipitates",
+    "A hydrological model with a drawdown case the regulator will accept"
+   ],
+   "sources": [
+    "usgs-lithium-2026",
+    "fatoki-2026"
+   ]
+  },
+  {
+   "id": "alumina-sorbent",
+   "name": "Aluminium hydroxide (gibbsite) sorbent, water desorption",
+   "summary": "Pass brine over a granular lithium-aluminium layered double hydroxide sorbent that takes up LiCl, then strip it with water. The oldest DLE route and the only one with long commercial service.",
+   "unit_ops": [
+    "packed adsorption columns",
+    "water desorption",
+    "reverse osmosis or evaporative concentration",
+    "impurity polish",
+    "carbonation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The long-running route for continental brine, including US production from a Nevada brine operation. Albemarle's published sorbent work (US20170333867A1, priority 2014) describes intercalating lithium into compressed granular aluminium hydroxide to make the LiX.2Al(OH)3 sorbent.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The adsorption step is proven; the concentration step behind it usually is not, because water desorption produces a dilute eluate that then has to be concentrated.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Desorbs with water rather than acid, so no acid circuit and no acid-driven sorbent loss",
+    "Longest commercial track record of any DLE route",
+    "Works on continental brines in the hundreds of mg/L range"
+   ],
+   "watch_outs": [
+    "Capacity is low relative to newer sieves, so the vessel count and brine throughput are large",
+    "Fatoki et al. (2026) note the freshwater demand of desorption is the standing criticism of alumina sorbents, and that newer bead systems claim up to tenfold less",
+    "A dilute eluate means an energy-hungry concentration train sits downstream of a low-energy front end",
+    "Fines generation and bed compaction over cycles"
+   ],
+   "failure_modes": [
+    "Sorbent attrition that shows up as rising pressure drop and falling capacity over months, not hours",
+    "Silica or carbonate scaling in the bed when the feed is not softened",
+    "Freshwater supply becoming the licence constraint in an arid basin"
+   ],
+   "control": "Breakthrough curves per column, cycle time, eluate lithium concentration and the water-to-lithium ratio. Capacity decline per 100 cycles is the number that decides the sorbent replacement budget.",
+   "safety": "Brine handling and confined-space work on columns. Low chemical hazard compared with acid or solvent routes.",
+   "patents": {
+    "note": "A crowded and partly expired field. Sorbent composition and granulation are where the live filings sit.",
+    "examples": [
+     {
+      "number": "US20170333867A1",
+      "title": "Sorbents for Recovery of Lithium Values from Brines",
+      "assignee": "Albemarle Corp",
+      "year": 2015,
+      "status": "abandoned application",
+      "url": "https://patents.google.com/patent/US20170333867A1"
+     }
+    ]
+   },
+   "first_tests": [
+    "A 500-cycle column test on real brine, reporting capacity at cycle 1 and cycle 500",
+    "A water balance for desorption against the site's actual freshwater allocation",
+    "Pressure drop and fines measurement across the same cycle test"
+   ],
+   "sources": [
+    "fatoki-2026",
+    "usgs-lithium-2026",
+    "pat-albemarle-sorbent"
+   ]
+  },
+  {
+   "id": "ion-sieve-adsorption",
+   "name": "Manganese or titanium lithium-ion sieve adsorption",
+   "summary": "Spinel or layered oxide sieves (lambda-MnO2, H2TiO3) with lithium-sized vacancies take up lithium selectively, then give it back to a dilute acid or ammonium strip.",
+   "unit_ops": [
+    "sieve granulation or bead forming",
+    "adsorption columns or stirred contactors",
+    "acid or ammonium desorption",
+    "neutralisation",
+    "concentration and polish"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Widely piloted, especially on high-magnesium Chinese brines. Fatoki et al. (2026) report a hybrid lambda-MnO2 in PAN beads reaching 49.0 mg Li/g at 200 mg/L lithium in simulated brine, against under 10 mg/g for crown-ether sorbents.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "Two steps are usually new to the operator: making or buying granulated sieve at tonne scale, and running an acid desorption and neutralisation loop. Published balances are from simulated brine more often than real brine.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "The highest selectivity-to-capacity combination of the sorbent family",
+    "Works where Mg/Li is high enough to rule out ponds",
+    "Granulation into beads or PAN composites is now routine at pilot scale"
+   ],
+   "watch_outs": [
+    "Manganese dissolution in the acid strip, which both loses sorbent and contaminates the eluate; Fatoki et al. list Mn dissolution, slow kinetics and powdering as the standing failure set",
+    "Binder-bound beads trade capacity and kinetics for strength, so a lab powder result does not transfer",
+    "Acid consumption and the neutralisation salt it creates are a real operating cost and a waste stream",
+    "Ammonium buffers in some titanium systems bring their own effluent problem"
+   ],
+   "failure_modes": [
+    "Capacity falling by tens of per cent over the first few hundred cycles while the lab data showed tens of cycles",
+    "Powdering that blinds the bed and forces a shutdown to re-pack",
+    "Manganese carry-over into the carbonate product, failing battery spec late in the chain"
+   ],
+   "control": "Strip acid strength and contact time, sorbent capacity trend per cycle block, dissolved Mn or Ti in the eluate as the sorbent-health indicator, and bed differential pressure.",
+   "safety": "Acid handling and storage, hydrogen from acid on metals, and dust when dry sieve powder is handled before granulation.",
+   "patents": {
+    "note": "Heavy filing from Chinese institutes and producers on sieve composition and granulation; freedom to operate must be checked per composition, which is outside this library's scope.",
+    "examples": []
+   },
+   "first_tests": [
+    "A cycle test on real brine of at least 300 cycles, with dissolved Mn or Ti measured every block",
+    "A granulated-bead test, never a loose-powder test, for anything meant to scale",
+    "An acid and neutralisation balance, costed, before the flowsheet is frozen"
+   ],
+   "sources": [
+    "fatoki-2026"
+   ]
+  },
+  {
+   "id": "ion-exchange-beads-reactor",
+   "name": "Ion-exchange beads in a stirred reactor (coated particle systems)",
+   "summary": "Coated ion-exchange particles are cycled between brine and acid in agitated reactors with particle retention, rather than in a packed bed, to cut cycle time and freshwater use.",
+   "unit_ops": [
+    "stirred ion-exchange reactors",
+    "particle traps or screens",
+    "acid regeneration",
+    "eluate polish",
+    "concentration"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Lilac Solutions is the named developer of the coated-particle approach; its earliest granted patent, US10150056B2 (priority 2016), claims an ion-exchange particle with a protective coating that resists dissolution in acid. Fatoki et al. (2026) report vendor figures of 80 to 98 per cent recovery across 50 to 2,000 mg/L lithium and up to tenfold less freshwater than alumina sorbents; these are vendor claims.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "note": "A reactor-based ion exchange train with particle retention is new to almost every operator, and the proprietary particle means the owner cannot second-source it. Treat published balances as single-vendor data.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Faster kinetics than a packed bed because the particles are fully suspended",
+    "The coating is aimed squarely at the acid-dissolution failure that limits bare sieves",
+    "Vendors report performance across a very wide feed range, which suits oilfield and geothermal brines"
+   ],
+   "watch_outs": [
+    "Single-source technology: the particle, the reactor and the service all come from one supplier, which is a commercial risk, not a technical one",
+    "Attrition in an agitated vessel is harsher than in a bed, so particle strength is the whole ball game",
+    "Particle traps are a fouling point and a maintenance item",
+    "Almost all published performance is the vendor's own; independent multi-year data does not exist"
+   ],
+   "failure_modes": [
+    "Coating damage after some number of cycles, after which the route degrades to a bare sieve with Mn or Ti loss",
+    "Fines passing the traps and reporting to the eluate or the tailings",
+    "A demonstration result on one brine not reproducing on a brine with different silica or organics"
+   ],
+   "control": "Particle inventory and size distribution, acid strength, cycles per day, lithium in the raffinate, and metal loss in the eluate. Track particle inventory as rigorously as recovery.",
+   "safety": "Acid circuit, rotating equipment on pressurised slurry service, and the usual brine exposure.",
+   "patents": {
+    "note": "An active and deliberately broad portfolio around coated particles, reactors and particle retention. Anyone designing a bead-in-reactor flowsheet should read it first; the numbers below are the ones verified on Google Patents for this entry.",
+    "examples": [
+     {
+      "number": "US10150056B2",
+      "title": "Lithium extraction with coated ion exchange particles",
+      "assignee": "Lilac Solutions Inc.",
+      "year": 2018,
+      "status": "granted (priority 2016)",
+      "url": "https://patents.google.com/patent/US10150056"
+     }
+    ]
+   },
+   "first_tests": [
+    "A cycle test long enough to break the coating, run until capacity falls, not stopped at a target",
+    "Particle size distribution before and after that test",
+    "The same test on a second brine from a different basin"
+   ],
+   "sources": [
+    "fatoki-2026",
+    "pat-lilac-coated"
+   ]
+  },
+  {
+   "id": "licensed-lss-package",
+   "name": "Licensed lithium-selective sorption package (vendor-engineered plant)",
+   "summary": "Buy the sorbent, the column design, the cycle and the guarantee as one licensed package, and run it on your brine rather than developing a route.",
+   "unit_ops": [
+    "vendor sorption columns",
+    "vendor cycle control",
+    "lithium chloride concentration",
+    "third-party conversion to carbonate or hydroxide"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Smackover Lithium (Standard Lithium 55 per cent, Equinor 45 per cent) ran Koch Technology Solutions' Li-Pro Lithium Selective Sorption at its South West Arkansas field pilot: a three-month run on 2,385 barrels of brine, over 497 cycles, producing about 970 gallons of 6 per cent lithium chloride, with recovery stated as over 99 per cent against a 95 per cent design figure at an average feed of 427 mg/L. Every one of those numbers is the company's own claim in its announcement.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "The sorption step arrives proven by the licensor, which is exactly what the RAND predictors reward; the unproven part moves downstream to conversion, which in the cited pilot was handed to three third-party vendors.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Someone else owns the sorbent development risk and will put a performance figure in a contract",
+    "Shortest route from resource to a bankable flowsheet",
+    "Field pilots on the owner's own brine are part of the package, so the feed question is answered before FID"
+   ],
+   "watch_outs": [
+    "A recovery figure from a three-month run says nothing about year three; sorbent life is the licensor's number, not an observed one",
+    "The conversion step to battery-grade carbonate is often not in the package, so the flowsheet has a seam in it",
+    "Licence and royalty terms set the floor cost for the life of the plant",
+    "Impurity rejection reported as 'within acceptable tolerance' is not a number a buyer can design to"
+   ],
+   "failure_modes": [
+    "The pilot brine and the production brine differ (different well, different depth, different organics) and capacity falls",
+    "The conversion vendors cannot make battery spec from the eluate the sorption step actually produces",
+    "Scale-up from 497 cycles to continuous duty exposes a sorbent attrition rate nobody measured"
+   ],
+   "control": "Recovery per cycle against the design figure, feed assay per well, eluate lithium and impurity profile, and cycles completed. Insist the licensor reports capacity decline, not just recovery.",
+   "safety": "Standard brine and reagent handling, plus the hazards of whichever conversion route is bolted on.",
+   "patents": {
+    "note": "The licensor's own portfolio is the point of the route: the owner is buying freedom to operate as much as kit. Verify the licence covers the product forms you intend to sell.",
+    "examples": []
+   },
+   "first_tests": [
+    "A field pilot on brine from the production wells, not an exploration well",
+    "A written sorbent life and replacement-cost schedule from the licensor",
+    "An eluate sample sent to the intended conversion vendor before the licence is signed"
+   ],
+   "sources": [
+    "smackover-2025",
+    "fatoki-2026"
+   ]
+  },
+  {
+   "id": "solvent-extraction",
+   "name": "Solvent extraction of lithium from high-magnesium brine",
+   "summary": "Contact brine with an organic phase (organophosphorus extractants with an iron co-extractant, or crown ethers) that pulls lithium over magnesium, then strip with acid.",
+   "unit_ops": [
+    "mixer-settlers or columns",
+    "organic phase make-up",
+    "acid stripping",
+    "organic regeneration",
+    "aqueous polish"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used industrially on high-magnesium brines, chiefly in China. Fatoki et al. (2026) describe crown ethers as giving the best selectivity at high synthesis cost, and organophosphorus extractants as cheaper but facing solvent degradation, divalent co-extraction and acid consumption.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "note": "A liquid-liquid route with no solids handling, which is the one structural advantage it has over every sorbent route. Entrainment losses and organic degradation are what the balances miss.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "No sorbent to attrit, powder or replace",
+    "Handles Mg/Li ratios that defeat ponds",
+    "Mixer-settler design and scale-up rules are mature from the copper and uranium industries"
+   ],
+   "watch_outs": [
+    "Organic inventory loss by entrainment is both a cost and an environmental exposure in a brine basin",
+    "Degradation products build up and must be bled, which means an organic regeneration circuit nobody budgets for at the pilot stage",
+    "Acid consumption and the co-extraction of divalent ions push reagent cost up",
+    "Crown ethers price themselves out of most flowsheets"
+   ],
+   "failure_modes": [
+    "Crud formation at the interface, which stops a mixer-settler train as surely as a blocked bed",
+    "Entrained organic reporting to the aqueous product and failing battery spec",
+    "Iron co-extractant chemistry drifting and taking selectivity with it"
+   ],
+   "control": "Organic-to-aqueous ratio, pH at each stage, entrainment measurement in both phases, and the degradation product assay that tells you when to bleed and regenerate.",
+   "safety": "Flammable and often toxic organic inventory, so the fire case and the containment case dominate the design. Kerosene-class diluents in large volumes beside brine ponds are a bund and firewater problem before they are a chemistry problem.",
+   "patents": {
+    "note": "Extractant composition and the iron co-extraction trick carry most of the filing. Check both the extractant and the diluent.",
+    "examples": []
+   },
+   "first_tests": [
+    "A long contact test to find crud, not a clean shake-out test",
+    "Entrainment and organic loss per cycle, converted into an annual make-up cost",
+    "A degradation test with real brine organics present"
+   ],
+   "sources": [
+    "fatoki-2026"
+   ]
+  },
+  {
+   "id": "membrane-nf-ed",
+   "name": "Nanofiltration plus electrodialysis or selective membranes",
+   "summary": "Reject divalent ions through nanofiltration, then concentrate and separate lithium electrically, through conventional electrodialysis or lithium-conducting solid electrolyte membranes.",
+   "unit_ops": [
+    "pre-treatment and softening",
+    "nanofiltration",
+    "electrodialysis stacks or LATP membrane cells",
+    "concentration",
+    "polish"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Pilot scale. Fatoki et al. (2026) report nanofiltration rejecting up to 98.5 per cent of MgCl2 while rejecting up to 46.2 per cent of LiCl in one study, electrodialysis cost estimates of USD 2,600 to 28,000 per tonne of lithium carbonate at 5,000 to 70,000 kWh per tonne, and LATP solid-electrolyte membranes reporting 97.4 per cent current efficiency.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "note": "Three new steps for most operators and the widest cost band in this whole family: an order of magnitude between the best and worst published electrodialysis estimates is not an engineering estimate, it is a research range.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No sorbent and no organic inventory; the selectivity sits in a replaceable module",
+    "Modular, so capacity is added in increments instead of one large train",
+    "Solid-electrolyte membranes report very high current efficiency in the lab"
+   ],
+   "watch_outs": [
+    "Fouling and scaling by silica and calcium sulphate is the stated limit, and brine is the worst feed there is for both",
+    "Nanofiltration also rejects a substantial share of the lithium, so recovery and selectivity trade directly",
+    "The published cost and energy ranges are too wide to finance against",
+    "Membrane cost and life dominate the economics and are the least published number"
+   ],
+   "failure_modes": [
+    "Irreversible silica fouling within weeks on an unsoftened feed",
+    "Stack short-circuiting or leakage as gaskets age in hot brine",
+    "A pilot run on softened synthetic brine that cannot be repeated on raw brine"
+   ],
+   "control": "Flux and transmembrane pressure trend, specific energy per kg of lithium, Mg/Li ratio across each stage, and cleaning interval. The honest performance figure is energy per kg after fouling, not before.",
+   "safety": "Electrical hazards on wet plant, hydrogen and chlorine evolution at the electrodes in chloride brines, and the cleaning chemicals.",
+   "patents": {
+    "note": "Membrane composition (LATP and related solid electrolytes) and stack design are both actively filed. Module suppliers often licence rather than sell.",
+    "examples": []
+   },
+   "first_tests": [
+    "A fouling run on raw, unsoftened brine until flux falls by a stated fraction",
+    "Specific energy measured at the end of that run, not at the start",
+    "A lithium loss balance across the nanofiltration step, since that is where recovery quietly goes"
+   ],
+   "sources": [
+    "fatoki-2026"
+   ]
+  },
+  {
+   "id": "electrochemical-intercalation",
+   "name": "Electrochemical intercalation (rocking-chair lithium capture)",
+   "summary": "Run a battery electrode in brine: intercalate lithium into LiMn2O4 or FePO4 under potential, move the electrode or reverse the current in a recovery solution, and release concentrated lithium.",
+   "unit_ops": [
+    "electrode manufacture",
+    "intercalation cell",
+    "rinse",
+    "release cell",
+    "product polish"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Laboratory and early pilot. Fatoki et al. (2026) report LiMn2O4 electrodes holding about 85 per cent capacity over 100 cycles in simulated brine, and a membrane-free FePO4/LiFePO4 system recovering up to 84 per cent from Dead Sea brine with over 99.95 per cent carbonate purity and about 21 per cent energy saving.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 25,
+    "note": "Electrode manufacture at plant scale is itself a factory, which is why the new-step count is the highest in this family. Published balances come from simulated brine and cycle counts in the hundreds.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Can produce a concentrated, clean lithium stream in one step, with the purity figures to match",
+    "No sorbent attrition in the classical sense and no organic inventory",
+    "Lowest reagent demand of any route here: electrons instead of acid"
+   ],
+   "watch_outs": [
+    "100 cycles at 85 per cent capacity is a laboratory result; a plant needs thousands of cycles",
+    "Electrode area scales linearly with throughput, so the capital cost does not benefit from scale the way a vessel does",
+    "Fouling and side reactions in real brine (organics, sulphide, iron) are barely characterised",
+    "You must build or buy an electrode factory to feed the plant"
+   ],
+   "failure_modes": [
+    "Manganese dissolution and capacity fade, the same failure as the sieve route arriving by a different door",
+    "Mechanical failure of the electrode assembly under repeated swelling",
+    "A simulated-brine result that does not survive the first drum of real brine"
+   ],
+   "control": "Capacity per cycle, coulombic efficiency, specific energy per kg of lithium, and dissolved transition metal in both solutions as the electrode-health signal.",
+   "safety": "Electrical hazard on wet plant, gas evolution at the electrodes, and the electrode manufacturing hazards (solvent, binder, powder) that come with making the active material.",
+   "patents": {
+    "note": "Filing is largely academic and start-up, on electrode chemistry and cell configuration. No verified patent is listed here because none was confirmed on a patent office page for this entry; treat any number quoted elsewhere as unverified until it is read.",
+    "examples": []
+   },
+   "first_tests": [
+    "A 1,000-cycle test on real brine, reporting capacity fade per 100 cycles",
+    "Dissolved manganese or iron in both solutions through that test",
+    "A costed electrode replacement schedule based on the observed fade"
+   ],
+   "sources": [
+    "fatoki-2026"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A salar with low Mg/Li, a long project life, secure water rights and patient capital",
+   "prefer": "evaporation-ponds",
+   "why": "Nothing beats free evaporation on operating cost, and the route is bankable. The price you pay is a year of brine inventory and a licence fight about water."
+  },
+  {
+   "if": "Continental brine, hundreds of mg/L lithium, and freshwater available for desorption",
+   "prefer": "alumina-sorbent",
+   "why": "The only DLE route with long commercial service. Budget for the concentration train behind it, which is where the energy goes."
+  },
+  {
+   "if": "High magnesium brine and no appetite for an organic inventory",
+   "prefer": "ion-sieve-adsorption",
+   "why": "Best selectivity of the sorbent family; assume manganese dissolution and acid consumption are the two numbers that decide the business case."
+  },
+  {
+   "if": "Dilute oilfield or geothermal brine, and a schedule that will not wait for in-house development",
+   "prefer": "licensed-lss-package or ion-exchange-beads-reactor",
+   "why": "Both put the sorbent risk on a vendor and come with field pilots on your own brine. Both leave you single-sourced for the life of the plant, and both move the unproven step downstream to conversion."
+  },
+  {
+   "if": "High magnesium brine, an operator with hydrometallurgical mixer-settler experience, and a site that can carry a large organic inventory",
+   "prefer": "solvent-extraction",
+   "why": "No solids to attrit and mature scale-up rules; the fire case and entrainment losses are the price."
+  },
+  {
+   "if": "A research programme rather than a plant, or a brine nobody has a sorbent for",
+   "prefer": "membrane-nf-ed or electrochemical-intercalation",
+   "why": "Both are genuinely promising and neither has cycle counts or cost bands a lender will accept. Fund them as experiments with an honest TRL, not as a flowsheet."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Multi-year sorbent life data on real brine, published by anyone",
+   "why_thin": "Fatoki et al. (2026) place most field projects at TRL 7 to 9 but say commercial viability cannot be validated without multi-year data; every life figure in the field today is a vendor's.",
+   "source": "fatoki-2026"
+  },
+  {
+   "idea": "Desorption without freshwater",
+   "why_thin": "Water use in desorption is the criticism alumina sorbents have never shaken, and the newer claims of tenfold reduction are vendor figures on bead systems, not independent measurements.",
+   "source": "fatoki-2026"
+  },
+  {
+   "idea": "An electrodialysis cost band narrower than an order of magnitude",
+   "why_thin": "Published estimates span USD 2,600 to 28,000 per tonne of lithium carbonate at 5,000 to 70,000 kWh per tonne, which is a research range, not an engineering one.",
+   "source": "fatoki-2026"
+  },
+  {
+   "idea": "Electrode manufacture at the scale an electrochemical plant would need",
+   "why_thin": "Published electrochemical results stop at about 100 cycles in simulated brine; nobody has shown the electrode factory that a commercial plant implies.",
+   "source": "fatoki-2026"
+  },
+  {
+   "idea": "Independent impurity rejection figures from field pilots",
+   "why_thin": "The Smackover field test reported rejection only as 'within acceptable tolerance' of design criteria, with no numbers, which is typical of the disclosure in this field.",
+   "source": "smackover-2025"
+  },
+  {
+   "idea": "Standard datasets for model transfer between brines",
+   "why_thin": "Fatoki et al. note that AI and modelling work in DLE is limited by sparse standardised datasets and poor transferability between brines.",
+   "source": "fatoki-2026"
+  }
+ ],
+ "source_list": {
+  "fatoki-2026": {
+   "title": "Review of Direct Lithium Extraction Methods: Recent Advances and Outlook",
+   "publisher": "Batteries (Fatoki, Parupelli, Kaur, Mathew, Rehmat and Desai), vol. 12 no. 4, article 133",
+   "year": 2026,
+   "url": "https://www.mdpi.com/2313-0105/12/4/133"
+  },
+  "usgs-lithium-2026": {
+   "title": "Lithium, Mineral Commodity Summaries 2026",
+   "publisher": "U.S. Geological Survey",
+   "year": 2026,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf"
+  },
+  "smackover-2025": {
+   "title": "Smackover Lithium Successfully Completes Derisking of DLE Technology With Final Field-Test at South West Arkansas Project",
+   "publisher": "Standard Lithium and Equinor joint venture announcement (company claims)",
+   "year": 2025,
+   "url": "https://www.nasdaq.com/press-release/smackover-lithium-successfully-completes-derisking-dle-technology-final-field-test-0"
+  },
+  "pat-lilac-coated": {
+   "title": "US10150056B2, Lithium extraction with coated ion exchange particles",
+   "publisher": "Google Patents (assignee Lilac Solutions Inc.)",
+   "year": 2018,
+   "url": "https://patents.google.com/patent/US10150056"
+  },
+  "pat-albemarle-sorbent": {
+   "title": "US20170333867A1, Sorbents for Recovery of Lithium Values from Brines",
+   "publisher": "Google Patents (assignee Albemarle Corp; application abandoned)",
+   "year": 2015,
+   "url": "https://patents.google.com/patent/US20170333867A1"
+  }
+ }
+}

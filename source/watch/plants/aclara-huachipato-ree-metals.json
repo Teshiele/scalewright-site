@@ -1,0 +1,67 @@
+{
+ "slug": "aclara-huachipato-ree-metals",
+ "name": "Aclara Metals rare earth metals and alloys demonstration plant",
+ "org": "Aclara Metals SpA, a 50-50 joint venture of Aclara Resources and CAP S.A.",
+ "tech": "Molten salt electrolysis turning separated neodymium-praseodymium oxide into magnet-grade metal and alloys",
+ "sector": "materials",
+ "country": "Chile",
+ "place": "CAP's Huachipato industrial complex, Talcahuano, Biobio region",
+ "lat": -36.74,
+ "lon": -73.13,
+ "status": "ramping",
+ "gate": "C",
+ "capacity": "Nameplate 175 kg of rare earth metal a day, with a target purity of at least 99.5%",
+ "target": "Production campaigns to validate stable industrial operation and quality, feeding the engineering of a planned commercial metals plant in Louisiana; more than one tonne of NdPr metal targeted for December 2026",
+ "watch": [
+  "scale-physics",
+  "quality",
+  "ramp-up",
+  "market",
+  "unit-economics"
+ ],
+ "why": "Rare earth metallisation barely exists outside China, and this is the first plant in Latin America to take separated oxide through to magnet-grade metal. It is a demonstration plant, not a commercial one, and it is being run deliberately as the engineering basis for a commercial plant elsewhere, which makes it an unusually clear example of a company buying real operating data before committing to a first commercial build.",
+ "updates": [
+  {
+   "date": "2026-10-08",
+   "status": "commissioning",
+   "text": "Aclara Resources and its partner CAP inaugurated the demonstration plant at CAP's Huachipato steelworks in Talcahuano. It uses molten salt electrolysis to convert neodymium-praseodymium oxides, at up to 175 kg of rare earth metal a day with a target purity of at least 99.5%. No cost was published. A possible second stage would add dysprosium oxide to make an NdPrDy alloy. The plant was described as replicating one of four known metallisation processes, in a step that is scarce and almost absent in the West rather than as a world first.",
+   "src": [
+    "mw-inaugurate"
+   ]
+  },
+  {
+   "date": "2026-11-17",
+   "status": "ramping",
+   "text": "The plant produced magnet-grade NdPr metal at an average purity of 99.4%, confirmed by independent laboratory testing, slightly below the 99.5% target. It reached its nameplate 175 kg a day, with 560 kg made over just over three days of continuous operation and 767 kg cumulatively. The company targeted more than one tonne in December, said the operating data would inform the planned commercial metals plant at Project Dynamo in Louisiana and refine a digital twin of the electrolysis process, and said qualification trials with several magnet makers were being discussed using this metal as sample material.",
+   "src": [
+    "mtn-magnet-grade"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mw-inaugurate",
+   "title": "Aclara, CAP inaugurate Chile rare earth metals, alloys demo plant",
+   "publisher": "Mining Weekly (Creamer Media)",
+   "date": "2026-10-08",
+   "url": "https://www.miningweekly.com/article/aclara-cap-inaugurate-chile-rare-earth-metals-alloys-demo-plant-2026-10-08"
+  },
+  {
+   "id": "mtn-magnet-grade",
+   "title": "Aclara produces magnet-grade REE metal",
+   "publisher": "Metal Tech News",
+   "date": "2026-11-17",
+   "url": "https://www.metaltechnews.com/story/2026/11/18/mining-tech/aclara-produces-magnet-grade-ree-metal/3027.html"
+  }
+ ],
+ "vendor": "The daily rate, the cumulative kilograms and the December target are the company's own figures. The 99.4% average purity is stated as confirmed by independent laboratory testing. No capital cost, energy use or cost per kilogram has been published.",
+ "seats": {
+  "investor": "A demonstration plant whose stated purpose is to de-risk a commercial build elsewhere. No cost and no cost per kilogram are published, so judge it on data produced, not on tonnes.",
+  "board": "Nameplate was reached over three days of continuous running, not a quarter. Ask for the longest continuous campaign before treating the rate as proven.",
+  "cto-founder": "This is what buying operating data before a first commercial plant looks like: run the real process at small scale, feed the engineering, and keep the commercial decision open.",
+  "engineer": "Molten salt electrolysis at 175 kg a day is where electrode wear, salt chemistry and heat balance show up. Three days continuous is a start, not a demonstrated availability.",
+  "scientist": "Average purity came in at 99.4% against a 99.5% target, verified by an outside laboratory. That gap, not the headline grade, is the number magnet makers will qualify against.",
+  "policy": "Rare earth metallisation is almost absent outside China, so a plant that proves the step in Latin America matters to supply chains well beyond its 175 kg a day."
+ },
+ "checked": "2026-12-17"
+}

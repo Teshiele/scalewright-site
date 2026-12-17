@@ -83,6 +83,12 @@
  ],
  "sources": [
   {
+   "title": "Arrival Form 20-F, annual report for the year ended 31 December 2020",
+   "publisher": "U.S. Securities and Exchange Commission",
+   "date": "2021-05-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001835059/000119312521145066/d168811d20f.htm"
+  },
+  {
    "title": "British EV startup Arrival forced into administration just years after spectacular stock debut",
    "publisher": "The Driven",
    "date": "2024-02-08",
@@ -104,6 +110,12 @@
  "checked": "2026-12-15",
  "gate_note": "The first plant combined a new product and a new manufacturing model before either was proven.",
  "metrics": {
-  "nameplate": "never"
+  "capital_raised_usd_m": 400,
+  "nameplate": "never",
+  "public_money": "no",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "The $400m is the PIPE alone, 40,000,000 shares at $10.00 in the business combination that closed on 24 March 2021, so it is a lower bound on the money raised, not the total. Arrival's own 20-F planned four microfactories in operation by the end of 2022, 11 by the end of 2023 and 31 by the end of 2024, with production starting at Rock Hill, South Carolina in Q4 2021 and Bicester in Q3 2022. None of those targets was met and the UK business entered administration in February 2024, so nameplate is never. The filing publishes no capital cost or vehicles-a-year figure per microfactory, so no plan-versus-final cost can be coded."
  }
 }

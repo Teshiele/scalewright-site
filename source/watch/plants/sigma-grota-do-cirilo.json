@@ -1,0 +1,67 @@
+{
+ "slug": "sigma-grota-do-cirilo",
+ "name": "Greentech plant, Grota do Cirilo",
+ "org": "Sigma Lithium",
+ "tech": "Crushing and dense media separation of hard-rock spodumene into lithium concentrate, run with dry-stacked tailings and recycled water instead of a tailings dam",
+ "sector": "water-minerals",
+ "country": "Brazil",
+ "place": "Aracuai and Itinga, Minas Gerais",
+ "lat": -16.85,
+ "lon": -42.07,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "270,000 tonnes a year of lithium concentrate in phase one, about 36,700 tonnes of lithium carbonate equivalent, with phases two and three targeted at 766,000 tonnes a year subject to a feasibility study (company, 2023)",
+ "target": "Hold phase one at nameplate and decide on the phase two and three expansion",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "market",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "why": "A first commercial plant that was commissioned on schedule and reached 75 per cent of nameplate within days of starting, which is rare enough on this map to be worth recording. It is also the first plant at this scale to run a lithium concentrator with dry-stacked tailings and recycled water rather than a tailings dam, so the environmental design is part of the process, not an add-on.",
+ "updates": [
+  {
+   "date": "2022-12-21",
+   "status": "commissioning",
+   "text": "Commissioning of the first module began in mid-December 2022 with the dry crushing circuit, which the company said was on time and within budget. Crushing commissioning tests were completed and expected to finish by February 2023, with the wet dense media separation circuit due to start commissioning in February and finish in April, when commercial production was intended to begin, and battery-grade lithium targeted in the second quarter of 2023. The substation and transformer were energised and the secondary and tertiary crushers reached mechanical completion. A newly commissioned system pumps water from the Rio Jequitinhonha and removes solid residues so it can be used in the plant.",
+   "src": [
+    "mw-commissioning"
+   ]
+  },
+  {
+   "date": "2023-04-17",
+   "status": "operating",
+   "text": "Sigma announced first production from the Greentech plant, with the dense media separation circuit running at 75 per cent of nameplate throughput in initial runs and full capacity expected by July 2023. Phase one capacity is 270,000 tonnes a year of concentrate, about 36,700 tonnes of lithium carbonate equivalent, with phases two and three targeted at 766,000 tonnes a year. The company says the plant uses 100 per cent recycled water and 100 per cent dry-stacked tailings. A first shipment of about 15,000 tonnes was targeted for May 2023, and about 300,000 tonnes of ultra-fine tailings from phase one were to be sold.",
+   "src": [
+    "sgml-first"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mw-commissioning",
+   "title": "Sigma starts Greentech plant commissioning on time, within budget",
+   "publisher": "Mining Weekly (Creamer Media)",
+   "date": "2022-12-21",
+   "url": "https://www.miningweekly.com/article/sigma-starts-greentech-plant-commissioning-on-time-within-budget-2022-12-21"
+  },
+  {
+   "id": "sgml-first",
+   "title": "Sigma Lithium initiates production of green lithium: zero tailings and low carbon",
+   "publisher": "Sigma Lithium Corporation (news release)",
+   "date": "2023-04-17",
+   "url": "https://www.newswire.ca/news-releases/sigma-lithium-initiates-production-of-green-lithium-zero-tailings-and-low-carbon-828402774.html"
+  }
+ ],
+ "vendor": "The zero tailings dam and 100 per cent recycled water claims, the throughput percentages, the on time and within budget statement and the expansion capacity are the company's own. No capital cost is published in either source.",
+ "seats": {
+  "investor": "Phase one reached 75 per cent of nameplate in its first runs. Ask for the shipped tonnes and the realised price, because concentrate sells against a moving market.",
+  "board": "Commissioning ran module by module, crushing first and separation second. That sequence is why the schedule held, and it is repeatable.",
+  "cto-founder": "The environmental design is the process here: dry stacking and recycled water remove the permit that usually delays a concentrator, and they change the plant layout.",
+  "engineer": "Dense media separation is forgiving on throughput and unforgiving on feed size. The crushing circuit decides what the wet plant can do.",
+  "scientist": "Concentrate grade, not tonnage, is what the converter pays for. Recovery at coarse sizes is where the recoverable lithium is won or lost.",
+  "policy": "A lithium concentrator in Minas Gerais that avoids a tailings dam is a regulatory precedent in a country that has lived with dam failures."
+ },
+ "checked": "2026-12-17"
+}

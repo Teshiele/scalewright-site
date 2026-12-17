@@ -1,0 +1,66 @@
+{
+ "slug": "hyosung-bio-bdo-vietnam",
+ "name": "Hyosung TNC bio-BDO plant",
+ "org": "Hyosung TNC, with fermentation technology from Geno",
+ "tech": "Fermentation of sugarcane-derived sugars directly into 1,4-butanediol, then PTMG and spandex downstream",
+ "sector": "synbio",
+ "country": "Vietnam",
+ "place": "Phu My II Industrial Park, reported as Ho Chi Minh City",
+ "lat": 10.58,
+ "lon": 107.03,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "50,000 t/y of bio-BDO at the start, with infrastructure to scale to 200,000 t/y (company figures)",
+ "target": "A fully integrated bio-BDO to bio-spandex chain, with USDA BioPreferred status and production-based carbon footprint results targeted for the third quarter of 2026",
+ "watch": [
+  "unit-economics",
+  "feedstock",
+  "market",
+  "ramp-up"
+ ],
+ "why": "The first commercial-scale plant making a bulk chemical intermediate, BDO, by fermentation and feeding it straight into the company's own downstream product. It removes the usual problem of a bio-based intermediate with nobody to buy it.",
+ "updates": [
+  {
+   "date": "2026-05-15",
+   "status": "operating",
+   "text": "Supply of bio-BDO from the USD 1 billion facility at Phu My II Industrial Park was reported to have begun, with an initial 50,000 t/y and infrastructure to scale to 200,000 t/y. The fermentation technology comes from Geno and converts sugarcane sugars, sourced from Brazil under the VIVE programme, directly to 1,4-butanediol. The company describes it as the world's only fully integrated commercial-scale system from bio-BDO to bio-spandex. USDA BioPreferred status and a carbon footprint from actual production were targeted for the third quarter of 2026.",
+   "src": [
+    "bpm-2026"
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "status": "operating",
+   "text": "The bio-BDO plant was reported to have recently begun commercial operations, converting sugarcane-derived sugars, with the butanediol going to PTMG and spandex lines in Dong Nai. Total investment was given as USD 1 billion and capacity as 50,000 t/y, expandable to 200,000 t/y depending on market growth. No start date for commercial operation was given.",
+   "src": [
+    "kt-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bpm-2026",
+   "title": "Hyosung TNC begins Bio-BDO supply from Vietnam as it prepares for industrial-scale production",
+   "publisher": "bioplastics MAGAZINE",
+   "date": "2026-05-15",
+   "url": "https://www.bioplasticsmagazine.com/en/news/meldungen/20260515-Hyosung-TNC-begins-Bio-BDO-supply-from-Vietnam-as-it-prepares-for-industrial-scale-production.php"
+  },
+  {
+   "id": "kt-2026",
+   "title": "Hyosung chairman Cho Hyun-joon completes bio-spandex base in Vietnam",
+   "publisher": "The Korea Times",
+   "date": "2026-10-06",
+   "url": "https://www.koreatimes.co.kr/business/20261006/hyosung-chairman-cho-hyun-joon-completes-bio-spandex-base-in-vietnam"
+  }
+ ],
+ "vendor": "Capacity, investment and the \"world's only fully integrated\" description are the company's own. The two sources place the plant differently: both say Ho Chi Minh City, while the named site, Phu My II Industrial Park, sits in Ba Ria-Vung Tau province, so the map dot follows the named park.",
+ "seats": {
+  "investor": "USD 1 billion for a bio-based intermediate whose buyer is the same company's spandex lines. Integration is the hedge against a thin external market for bio-BDO.",
+  "board": "No start date for commercial operation appears in either source, five months apart. Ask for the first-product date and steady-state rate before counting this as running.",
+  "cto-founder": "Licensed fermentation technology, own downstream demand, feedstock certified through a sugarcane programme. The company bought the biology and kept the market.",
+  "engineer": "50,000 t/y of fermentation product into a polymer chain built for petrochemical BDO. Impurity profile and consistency decide whether the downstream lines notice the switch.",
+  "scientist": "Direct fermentation to 1,4-butanediol at this scale is the claim worth watching: titre, rate and yield at 50,000 t/y are not published.",
+  "policy": "A bulk chemical made from sugar in Vietnam, with certification targeted for the third quarter of 2026. Certification is what lets the carbon claim be checked."
+ },
+ "checked": "2026-12-17"
+}

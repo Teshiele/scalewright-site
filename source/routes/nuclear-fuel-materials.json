@@ -1,0 +1,621 @@
+{
+ "family": "nuclear-fuel-materials",
+ "title": "Advanced nuclear fuel and materials (HALEU, TRISO, molten salt)",
+ "challenge": "Make a fuel that a new reactor design can actually be licensed and loaded with, when the enriched feedstock does not yet exist at scale, the fabrication routes were last run decades ago or only in a laboratory, and the defects that matter are measured in particles per hundred thousand.",
+ "industries": [
+  "Advanced nuclear reactors",
+  "Nuclear fuel fabrication",
+  "Uranium conversion and enrichment",
+  "High-temperature ceramics",
+  "Specialty metals and alloys"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Every advanced reactor programme depends on a fuel plant that does not exist yet, and the fuel plant depends on a feedstock supply that does not exist yet either. GAO-26-107385 records about 475 million dollars of federal HALEU contracts between 2019 and mid-2026, a demonstration cascade of 16 centrifuges that produced 900 kg of HALEU as UF6, and demand estimates that differ by an order of magnitude; it also states that a deconversion capability to turn that UF6 into usable material does not yet exist. Downstream, the fabrication routes split into a proven pellet line being re-licensed for higher enrichment, a coated-particle route with decades of irradiation data but no commercial plant, a metal route that ran at EBR-II and then stopped, and two salt routes that are chemistry rather than manufacturing. The RAND pioneer plant work is the right lens for all of them, because the common failures here are new unit operations in series, incomplete material balances, and cost figures extrapolated from studies written in 1978.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup",
+  "doe-liftoff-nuclear-2023",
+  "gao-oced-2024"
+ ],
+ "routes": [
+  {
+   "id": "uo2-pellet",
+   "name": "UO2 powder pressing and sintering (the pellet baseline)",
+   "summary": "Convert enriched UF6 to UO2 powder, granulate it, press green pellets in a die, sinter them in a reducing atmosphere, then centreless grind to diameter and load them into cladding. This is the route every light water reactor fuel plant already runs, and it is the yardstick a new fuel form has to beat, including for the first HALEU-fuelled cores.",
+   "unit_ops": [
+    "UF6 conversion to UO2 powder",
+    "granulation and lubricant addition",
+    "die pressing of green pellets",
+    "sintering in hydrogen-bearing atmosphere",
+    "centreless grinding",
+    "rod loading, welding and inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard in licensed light water reactor fuel plants worldwide. The INL cost basis report uses a ceramic UOX reference plant as the comparison point for every advanced fuel module it prices.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 3,
+    "note": "No new unit operations for a plant that already presses pellets. Raising enrichment above 5 per cent is the change that bites: the INL report names enrichment level as the driver of criticality controls, smaller batch sizes and the Category I, II or III classification of the facility, so the same unit operations are re-licensed and re-laid-out rather than reinvented."
+   },
+   "strengths": [
+    "Decades of licensed operating data, qualified suppliers and trained operators",
+    "Pellet geometry and burnup behaviour are modelled to a standard regulators already accept",
+    "Scrap recovery and recycle are established parts of the plant"
+   ],
+   "watch_outs": [
+    "Above 5 per cent enrichment the criticality case, not the furnace, sets the plant layout and the batch size (inl-23-73254)",
+    "The INL report notes that Western production cost data is thin and that its figures are largely extrapolated from 1978 NASAP studies, so quoted costs per kgU are not a quote"
+   ],
+   "failure_modes": [
+    "Density or grain size off specification, so the pellet swells or densifies differently in reactor",
+    "Chipped or cracked pellets after grinding, which show up as rejects rather than as reactor failures",
+    "Criticality safety non-compliance as enrichment rises, which stops the line rather than spoiling a batch"
+   ],
+   "control": "Powder flow and moisture, press tonnage and dwell, sintering temperature profile and atmosphere dew point, pellet density and diameter, open porosity, grain size.",
+   "safety": "Uranium oxide dust, hydrogen in the sintering furnace, and criticality control on every vessel, hopper and store as enrichment rises.",
+   "patents": {
+    "note": "Pellet pressing and sintering is old art and the base process is long out of patent; current filings sit on additives, burnable poisons and accident-tolerant coatings rather than on the route itself.",
+    "examples": []
+   },
+   "first_tests": [
+    "Press and sinter a dozen pellets at the target enrichment surrogate and measure the density distribution across the batch, not the mean",
+    "Write the criticality safety case for the planned batch size before you buy a press",
+    "Grind to tolerance and count the rejects: grinding yield is what sets the real cost per pellet"
+   ],
+   "sources": [
+    "inl-23-73254",
+    "pnnl-37404",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "haleu-feedstock",
+   "name": "HALEU feedstock: centrifuge cascade enrichment or HEU downblending",
+   "summary": "Everything downstream needs uranium enriched between 5 and 20 per cent. Two routes exist today: enriching natural uranium in a centrifuge cascade, or downblending existing highly enriched uranium. Both end in UF6 that must then be deconverted to oxide or metal before a fuel plant can use it, and that deconversion step is itself a gap.",
+   "unit_ops": [
+    "centrifuge cascade enrichment of UF6, or blending of HEU with lower-assay uranium",
+    "sampling and assay",
+    "cylinder handling and transport under HALEU-specific packaging",
+    "deconversion of UF6 to UO2, UF4 or metal"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "GAO-26-107385 records Centrus operating a 16-centrifuge demonstration cascade at Piketon, Ohio, which completed 900 kg of HALEU as UF6 in June 2025, with a DOE option exercised for a further 900 kg by 30 June 2026. The same report states DOE anticipates being able to provide about 21.2 MTU of HALEU from downblending by 2028, and that in January 2026 DOE announced task orders of 900 million dollars each to Centrus and General Matter to build enrichment capacity.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 5,
+    "note": "The centrifuge itself is proven; the new steps are HALEU-specific packaging and transport, and deconversion at assay, which GAO says is a capability that does not yet exist and for which DOE has contracted six companies. RAND's finding that a plant with unproven steps and incomplete balances overruns is the right lens here, because the published figures are demonstration figures."
+   },
+   "strengths": [
+    "Centrifuge separation is a mature unit operation at low assay, so the physics is not the risk",
+    "Downblending gives real material years before new enrichment capacity exists",
+    "Government demand and funding are now explicit, which shortens the queue for the first movers"
+   ],
+   "watch_outs": [
+    "GAO-26-107385 states DOE's actions are not supported by an economic analysis and that DOE has not developed a written strategic plan, cost estimates or an integrated schedule",
+    "Demand estimates differ by an order of magnitude: GAO cites a Nuclear Energy Institute estimate of 125 MTU by 2025 and 700 MTU by 2030 against an Idaho National Laboratory range of 3,450 to 7,175 MTU by 2050",
+    "The chicken-and-egg problem GAO names: enrichers will not invest without reactor commitments and reactor developers cannot commit without fuel",
+    "Mass shrinks down the chain. GAO records that 900 kg of HALEU as UF6 equates to about 600 kg of HALEU after deconversion, so a cascade figure is not a fuel figure"
+   ],
+   "failure_modes": [
+    "Material arrives as UF6 with no deconversion slot booked, so it sits in cylinders",
+    "Packaging or transport approval for HALEU assay is late and strands qualified material",
+    "A programme built on an allocation that is cut: GAO records 15 companies applying to DOE's 2024 allocation and 8 receiving conditional commitments"
+   ],
+   "control": "Assay by mass spectrometry on every cylinder, criticality control on all cascade and blending equipment, cylinder inventory and material balance accounting to safeguards standards.",
+   "safety": "UF6 reacts with water to form HF, which PNNL-37404 names as a process hazard at salt and oxide plants alike; cylinder over-pressurisation and loss of containment are the scenarios that matter.",
+   "patents": {
+    "note": "Centrifuge design is export-controlled and largely held as classified or proprietary art rather than published patents, so there is little to read. Treat any vendor claim about separative work per machine as a vendor claim.",
+    "examples": []
+   },
+   "first_tests": [
+    "Ask the supplier for the deconversion route and the booked slot, not the enrichment figure",
+    "Convert a cylinder's worth to the oxide or metal your plant actually feeds on, and weigh what comes out",
+    "Write the material balance from mine to pellet before signing: the losses, not the assay, decide how much fuel you get"
+   ],
+   "sources": [
+    "gao-26-107385",
+    "pnnl-37404",
+    "rand-pioneer-cost",
+    "rand-startup"
+   ]
+  },
+  {
+   "id": "sol-gel-kernel",
+   "name": "Sol-gel kernels by internal gelation",
+   "summary": "Make the fuel kernel as a droplet rather than a pressed powder. A chilled broth of acid-deficient uranyl nitrate with hexamethylenetetramine and urea is dropped into hot oil or hot water, where it gels into a sphere; the spheres are washed, dried, calcined and sintered to a dense oxide or oxycarbide kernel of the required diameter.",
+   "unit_ops": [
+    "broth preparation and chilling",
+    "droplet forming through a vibrating nozzle",
+    "gelation in a heated column",
+    "washing and ageing",
+    "drying",
+    "calcination",
+    "sintering to density",
+    "sieving and shape sorting"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "ORNL/TM-2013/241 describes internal gelation as the kernel route for its TRISO work, and PNNL-37404 lists kernel preparation by internal gelation, washing, drying, calcination and sintering as the first unit operations of a TRISO fuel plant. AGR-1 reference TRISO kernels are quoted in PNNL-31427 at a mean diameter of 349.7 micrometres.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 55,
+    "waste_typical": 25,
+    "note": "A wet chemistry front end bolted to a ceramic back end. Three steps are new to a pellet plant: broth chemistry, droplet forming and gelation. The liquid waste balance is the weak part of most published work, and off-specification spheres are a yield loss at every sieve."
+   },
+   "strengths": [
+    "Produces spheres of controlled diameter and density without pressing, which no powder route matches",
+    "Kernel composition can be tuned, including the oxycarbide kernels that PNNL-31427 says mitigate kernel migration",
+    "Scales by adding nozzles rather than by building a bigger press"
+   ],
+   "watch_outs": [
+    "PNNL-37404 states that nitric acid reacts exothermically with uranium oxides and releases nitrogen oxides, which can pressurise confined equipment",
+    "Sphericity and diameter distribution, not mean diameter, decide how the coating step behaves, and published work reports means",
+    "Washing and drying generate a nitrate-bearing aqueous stream that the cost studies rarely price"
+   ],
+   "failure_modes": [
+    "Off-round or doubled spheres that survive sieving and then crack in coating",
+    "Density gradient through the kernel after too fast a calcination, which shows up as a reactor problem years later",
+    "Nitrogen oxide pressurisation in a closed vessel during digestion"
+   ],
+   "control": "Broth composition and temperature, nozzle frequency and amplitude, column temperature profile, wash water conductivity, drying and calcination ramp rates, sintered density, diameter distribution and sphericity by image analysis.",
+   "safety": "Nitric acid and nitrogen oxides, organic gelation media, and criticality control on every liquid vessel, which is harder than on a powder line because the geometry is wet.",
+   "patents": {
+    "note": "Core gelation chemistry dates from the 1960s and 1970s and is out of patent; current filings sit on the fuel forms built from the kernels.",
+    "examples": [
+     {
+      "number": "US3992258A",
+      "title": "Coated nuclear fuel particles and process for making the same",
+      "assignee": "Westinghouse Electric Corp",
+      "year": 1976,
+      "url": "https://patents.google.com/patent/US3992258A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run one nozzle for an hour and measure the diameter distribution and sphericity of every sphere, not a sample",
+    "Calcine and sinter three ramp rates and section the kernels for density gradient",
+    "Measure the nitrate load of the wash stream and price its disposal before designing the column"
+   ],
+   "sources": [
+    "ornl-2013-241",
+    "pnnl-37404",
+    "pnnl-31427",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "triso-cvd-coating",
+   "name": "TRISO coating in a fluidised bed (buffer, IPyC, SiC, OPyC)",
+   "summary": "Coat each kernel with four layers in a vertical fluidised bed: a porous buffer carbon, an inner pyrolytic carbon, a silicon carbide pressure shell and an outer pyrolytic carbon. The carbon layers come from acetylene and propylene in argon, the SiC from methyltrichlorosilane with hydrogen. The coated particle, not the reactor, is the containment.",
+   "unit_ops": [
+    "fluidised-bed coater charging",
+    "buffer carbon deposition",
+    "inner pyrolytic carbon deposition",
+    "silicon carbide deposition from methyltrichlorosilane",
+    "outer pyrolytic carbon deposition",
+    "particle sorting and layer inspection",
+    "burn-leach defect assay"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "ORNL/TM-2013/241 describes coating in a vertical fluidised bed with propylene and acetylene in argon for the carbon layers and methyltrichlorosilane with hydrogen for SiC. PNNL-37404 adds overcoating and carbonisation as the steps that follow. The AGR programme in the United States and the German HTR programme are the two largest irradiated datasets, and PNNL-31427 reports layer failure fractions from both.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 35,
+    "note": "Four deposition steps in series on a moving bed of particles, each of which must coat every particle in the batch to the same thickness. Yield is set by the worst particle, not the average, which is why defect fractions are reported per hundred thousand. Gas utilisation is low, so most of the feed leaves as soot and off-gas."
+   },
+   "strengths": [
+    "Each particle carries its own pressure vessel, so a single failure releases one particle's inventory rather than a core's",
+    "PNNL-31427 reports SiC layer failure fractions of 1.9 in 100,000 under irradiation (8 of 412,336 particles) and 6.5 in 100,000 at 1600 degrees Celsius (3 of 45,804)",
+    "Decades of irradiation data exist, which is rare for a new fuel form"
+   ],
+   "watch_outs": [
+    "PNNL-37404 names methyltrichlorosilane as releasing hydrogen chloride on contact with moisture, and acetylene, propylene, methane and hydrogen as flammable process gases; graphite dust is a deflagration hazard",
+    "PNNL-31427 records SiC thermal decomposition starting above about 1800 degrees Celsius, with all particles failed at 2600 degrees, so the coating is a temperature-limited containment, not an absolute one",
+    "Layer thickness and anisotropy are measured on a sample; the particles that matter are the ones not sampled"
+   ],
+   "failure_modes": [
+    "Pressure-vessel failure of the coated particle. PNNL-31427 cites measured rates at 1600 degrees Celsius of 0.6 in 1,000 for one category and 2.6 in 1,000 for another, against an NGNP service envelope of 1250 degrees, 20 per cent FIMA and 5 times 10 to the 25 neutrons per square metre",
+    "Inner pyrolytic carbon cracking driven by irradiation shrinkage, which then loads the SiC layer locally",
+    "Kernel migration up a thermal gradient, worse for oxide kernels in prismatic cores; PNNL-31427 notes oxycarbide kernels mitigate it, and that German oxide particles built substantial carbon monoxide pressure where US oxycarbide particles did not",
+    "Soot incorporation or a thin spot in the SiC, which the burn-leach assay finds only statistically"
+   ],
+   "control": "Bed fluidisation and temperature, gas flows and ratios, deposition rate per layer, layer thickness and density by ceramography, SiC anisotropy, defect fraction by burn-leach on a counted sample.",
+   "safety": "Flammable hydrocarbons and hydrogen at temperature, hydrogen chloride from the chlorosilane, graphite dust deflagration, and criticality control on a bed of enriched kernels.",
+   "patents": {
+    "note": "The four-layer particle itself is long out of patent, as the 1976 Westinghouse filing shows. Live filings cover the fuel forms built from coated particles rather than the coating stack.",
+    "examples": [
+     {
+      "number": "US3992258A",
+      "title": "Coated nuclear fuel particles and process for making the same",
+      "assignee": "Westinghouse Electric Corp",
+      "year": 1976,
+      "url": "https://patents.google.com/patent/US3992258A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Coat one batch and burn-leach the whole batch, not a sample, to get a defect fraction with a real denominator",
+    "Section 50 particles and measure the SiC thickness distribution; the thinnest particle is the one that fails",
+    "Run a heating test to 1600 degrees Celsius and count released fission product surrogates against the published fractions before claiming a number of your own"
+   ],
+   "sources": [
+    "ornl-2013-241",
+    "pnnl-37404",
+    "pnnl-31427",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "fcm-compact",
+   "name": "Fully ceramic micro-encapsulated compacts (hot pressing coated particles into SiC)",
+   "summary": "Overcoat the finished TRISO particles with a silicon carbide powder slurry, press them cold into a shape, then hot press under inert gas so the overcoat densifies into a continuous SiC matrix. The result is a pellet or compact where the matrix, not a graphite binder, is the second barrier.",
+   "unit_ops": [
+    "slurry overcoating in a heated rotating drum",
+    "cold compaction in a steel die",
+    "assembly with a SiC sleeve",
+    "hot pressing under inert atmosphere",
+    "diamond-wheel grinding to dimension",
+    "dimensional and density inspection"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "ORNL/TM-2013/241 describes the full sequence for the ATR ATF-1 rodlets: particles sprayed with a SiC nanopowder slurry in a heated rotating drum, cold compacted in a steel die inside a SiC sleeve, hot pressed under inert atmosphere up to 1900 degrees Celsius for about an hour at roughly 10 MPa, then ground with a diamond wheel to within about 10 micrometres.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 35,
+    "waste_typical": 20,
+    "note": "This route is pressed on top of a route that is itself only at demonstration. Overcoating, cold pressing, hot pressing and precision grinding are all new relative to a pellet plant, and hot pressing at 1900 degrees Celsius is a batch operation whose throughput sets the whole plant. RAND's pioneer plant work is the right warning: the step count and the solids handling both sit at the high-risk end."
+   },
+   "strengths": [
+    "A continuous SiC matrix rather than a carbon binder, so the compact itself resists oxidation and holds fission products",
+    "Dimensional tolerance of about 10 micrometres after grinding, as reported in ORNL/TM-2013/241, which makes it usable in existing rod geometries",
+    "Patented and actively prosecuted, so the art is documented rather than folklore"
+   ],
+   "watch_outs": [
+    "Hot pressing is a batch step at 1900 degrees Celsius; scaling means more presses, not a bigger press, and press time is the cost",
+    "The pressing load is applied through particles that each carry a brittle SiC shell, so the compaction step can damage the containment it is meant to protect",
+    "PNNL-37404 lists resin binders and carbonisation among the overcoating hazards for compact routes generally"
+   ],
+   "failure_modes": [
+    "Particles cracked during cold compaction or hot pressing, which converts a coated-particle fuel into a bare-kernel fuel in the places it matters",
+    "Matrix porosity or incomplete densification, leaving a path through the compact",
+    "Grinding damage at the surface, exposing particles in the outermost layer"
+   ],
+   "control": "Overcoat thickness and uniformity, green density, press temperature, pressure and dwell, matrix density and porosity, particle integrity by radiography or sectioning, final dimensions.",
+   "safety": "High-temperature press under inert gas, ceramic dust, and criticality control on a store of fuelled compacts.",
+   "patents": {
+    "note": "The FCM concept is under live patent protection. The assignee has changed, which is itself worth checking before any licensing conversation.",
+    "examples": [
+     {
+      "number": "US10032528B2",
+      "title": "Fully ceramic micro-encapsulated (FCM) fuel for CANDUs and other reactors",
+      "assignee": "Ultra Safe Nuclear Corp (original); Standard Nuclear Inc (current)",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/US10032528B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Press one compact and section it: count how many particles cracked, because that number is the route",
+    "Measure matrix density across the compact, not at its centre",
+    "Grind to tolerance and inspect the surface for exposed particles before measuring anything else"
+   ],
+   "sources": [
+    "ornl-2013-241",
+    "pnnl-37404",
+    "pnnl-31427",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "metal-fuel-injection-casting",
+   "name": "Metal fuel by injection casting and sodium bonding",
+   "summary": "Reduce uranium to metal, alloy it, melt it and draw it by vacuum into quartz moulds to form slugs, then load the slugs into cladding with a sodium bond to carry heat across the gap. The EBR-II fuel cycle ran this way, and fast reactor developers are returning to it.",
+   "unit_ops": [
+    "magnesiothermic or calciothermic reduction of uranium tetrafluoride to metal",
+    "alloying and melting",
+    "injection casting into quartz moulds",
+    "slug demoulding, shearing and inspection",
+    "sodium bonding and cladding",
+    "settling, welding and inspection"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "INL/RPT-23-73254 states there are two basic metallurgical techniques for uranium and uranium-alloy fuel manufacture, casting and extrusion, and describes injection casting into quartz moulds followed by sodium bonding and cladding. It records EBR-II operating on the order of 1.6 MTU a year, a HALEU metal baseline case of 50 MTU a year, research reactor fuel at 1 to 10 MTU a year, and a NASAP reference plant at 2 MTHM a day, about 520 MTU a year.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 30,
+    "note": "The unit operations were demonstrated decades ago at small scale and then stopped, which is a different risk from never having been done. INL is explicit that its cost figures are largely extrapolated from 1978 NASAP studies, so published dollars per kgU are a planning basis, not a quote: it gives DU-metal blanket fabrication at 110 dollars per kgU in 1978 money and 362 dollars per kgU in 2017 money, DUF6 to metal reduction at 5 to 15 dollars per kgU, and research reactor fuel at 10,000 to 30,000 dollars per kg U."
+   },
+   "strengths": [
+    "High thermal conductivity and high heavy-metal density, which is why fast reactor designers want it",
+    "The route is documented in detail from an operating fuel cycle rather than from a concept study",
+    "Scrap recycles naturally, because the product is a metal"
+   ],
+   "watch_outs": [
+    "INL records uranium metal as oxidising readily, with finely divided metal pyrophoric and a melting point of 1132 degrees Celsius",
+    "PNNL-37404 names sodium and beryllium exposure as the governing hazards of metal fuel plants alongside pyrophoricity",
+    "Quartz moulds are consumables; mould breakage and slug reject rate, not melting, set the throughput",
+    "The spread between 1.6 MTU a year demonstrated and 520 MTU a year in the reference plant is more than two orders of magnitude"
+   ],
+   "failure_modes": [
+    "Incomplete mould fill or voids in the slug, found only by radiography",
+    "Pyrophoric fines from shearing and handling igniting in air",
+    "Sodium bond voids or incomplete settling, so the gap does not conduct",
+    "Cladding weld failure on inspection, which is a rework loss rather than a reactor event"
+   ],
+   "control": "Melt temperature and vacuum, mould preheat, fill time, slug diameter and density, radiographic inspection for voids, sodium fill and bond continuity, weld integrity, inert atmosphere oxygen and moisture.",
+   "safety": "Pyrophoric uranium fines, molten metal, sodium, beryllium if alloyed, an inert atmosphere enclosure that is also a confined space, and criticality control at enrichment.",
+   "patents": {
+    "note": "Casting of uranium rod is documented in expired patents, which makes the art readable; the live filings are on alloys and on sodium-free bonding concepts.",
+    "examples": [
+     {
+      "number": "US6793005B2",
+      "title": "Method and apparatus for continuously casting uranium rod",
+      "assignee": "Korea Atomic Energy Research Institute and Korea Hydro and Nuclear Power",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/US6793005B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cast one mould load and radiograph every slug; the void fraction is the route's real yield",
+    "Shear a slug in a glovebox and measure how much pyrophoric fine material is produced per kilogram",
+    "Bond and section one pin to see whether the sodium actually wets the full length"
+   ],
+   "sources": [
+    "inl-23-73254",
+    "pnnl-37404",
+    "rand-pioneer-cost",
+    "rand-startup"
+   ]
+  },
+  {
+   "id": "fluoride-fuel-salt",
+   "name": "Fluoride fuel salt (UF4 in FLiBe)",
+   "summary": "Make uranium tetrafluoride, either by fluorinating uranium dioxide with hydrogen fluoride or by reducing uranium hexafluoride with hydrogen, then blend it into a lithium fluoride and beryllium fluoride carrier under an inert atmosphere and purify the melt by hydrofluorination. The fuel is a liquid, so the fuel plant is a chemical plant.",
+   "unit_ops": [
+    "UF4 production by HF fluorination of UO2, or by hydrogen reduction of UF6 in a hot-wall or cold-wall reactor",
+    "carrier salt preparation (LiF and BeF2)",
+    "blending under inert atmosphere",
+    "hydrofluorination and purification of the melt",
+    "sampling, assay and canning"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "PNNL-37404 sets out both UF4 routes, the hot-wall and cold-wall reactor variants of the hydrogen reduction of UF6, and the blending of the fuel salt into FLiBe under an inert atmosphere followed by hydrofluorination. It is written as a guidance assessment for the regulator, which is the clearest sign of where this route sits.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 30,
+    "waste_typical": 25,
+    "note": "A wholly new plant type: a hot fluoride chemistry plant handling enriched uranium and beryllium, where the hazards are HF and chlorine-class rather than dust. Published material balances are laboratory balances. RAND's pioneer plant findings on step count and incomplete balances apply directly, and the beryllium inventory adds an occupational control the oxide plants do not need."
+   },
+   "strengths": [
+    "No pellet, no cladding and no fuel fabrication tolerance to hold, which removes a whole class of defects",
+    "Online refuelling and fission product removal are possible in principle, which changes the fuel cycle economics",
+    "Carrier salt chemistry has a long experimental record from the molten salt reactor programme"
+   ],
+   "watch_outs": [
+    "PNNL-37404 names hydrogen fluoride, the reaction of UF6 with water to form HF, over-pressurisation and aspiration as the process hazards",
+    "Beryllium in FLiBe brings a strict occupational exposure regime that is separate from the radiological one",
+    "Salt purity drives corrosion of the whole primary circuit, so the fuel plant's specification is really a materials specification for the reactor"
+   ],
+   "failure_modes": [
+    "Residual oxide or moisture in the salt, which turns into a corrosion problem in the reactor rather than a visible fuel defect",
+    "HF release during fluorination or hydrofluorination",
+    "Over-pressurisation of a closed vessel when UF6 contacts moisture",
+    "Assay drift between batches, so the loaded core composition is not what the design assumed"
+   ],
+   "control": "HF and hydrogen flows, reactor wall temperature, melt temperature, oxide and moisture content of the salt, uranium assay, redox potential of the melt, inert atmosphere integrity, beryllium air monitoring.",
+   "safety": "Hydrogen fluoride, UF6 hydrolysis to HF, beryllium exposure, hot salt handling, and criticality control on liquid inventory, which is harder than on a solid because the geometry moves.",
+   "patents": {
+    "note": "Fuel salt preparation filings are concentrated with the reactor developers. The electrochemical route below is the clearest published example of a fuel salt production claim.",
+    "examples": [
+     {
+      "number": "EP3497062B1",
+      "title": "Electro-synthesis of uranium chloride fuel salts",
+      "assignee": "TerraPower LLC",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/EP3497062B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Make a kilogram of salt and measure oxide and moisture content, then put a coupon of the intended alloy in it hot and weigh what you lose",
+    "Run the hydrofluorination step and account for the fluorine, because the HF balance is the safety case",
+    "Assay three consecutive batches: batch-to-batch assay spread is what the reactor designer actually needs from you"
+   ],
+   "sources": [
+    "pnnl-37404",
+    "inl-23-73254",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "chloride-fuel-salt",
+   "name": "Chloride fuel salt (UCl3 by carbochlorination and reduction, or electrosynthesis)",
+   "summary": "Make uranium tetrachloride by carbochlorination, typically with carbon tetrachloride, then reduce it to uranium trichloride with hydrogen, or make the trichloride directly by passing current through a molten chloride salt bearing the tetrachloride. Fast-spectrum molten salt designs need the chloride, not the fluoride.",
+   "unit_ops": [
+    "carbochlorination of uranium oxide to UCl4",
+    "hydrogen reduction of UCl4 to UCl3, or electrochemical reduction in the melt",
+    "carrier chloride salt preparation and drying",
+    "blending under inert atmosphere",
+    "sampling, assay and canning"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "PNNL-37404 describes UCl4 production by carbochlorination with carbon tetrachloride and UCl3 by hydrogen reduction, and names chlorine, over-pressurisation and aspiration among the hazards. TerraPower's granted European patent claims the electrochemical alternative: melting a UCl4-bearing salt and passing a current to reduce part of it to UCl3, with agitation.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 25,
+    "waste_typical": 30,
+    "note": "The least-proven of the eight routes at plant scale. Chlorine chemistry on enriched uranium, with hygroscopic salts that must stay dry from synthesis to the reactor. Treat any throughput or cost figure as a laboratory extrapolation; the published work is process chemistry, not plant design."
+   },
+   "strengths": [
+    "Chloride salts suit a fast neutron spectrum, which fluorides do not, so for some designs this is the only route",
+    "The electrochemical route removes the gas-phase chlorination step and is documented in a granted, active patent",
+    "Liquid fuel again removes fabrication tolerances and cladding"
+   ],
+   "watch_outs": [
+    "Chlorine and carbon tetrachloride handling are both named hazards in PNNL-37404, and carbon tetrachloride is itself a controlled substance in many jurisdictions, which is a supply question before it is a process question",
+    "Chloride salts are strongly hygroscopic, so moisture ingress anywhere in the chain shows up as corrosion in the reactor",
+    "Isotopically tailored chlorine, where a design calls for it, is an entirely separate enrichment problem that no commercial supplier serves today"
+   ],
+   "failure_modes": [
+    "Residual UCl4 or oxychloride in the product, which changes the melt chemistry and the corrosion rate",
+    "Moisture pickup during transfer or storage",
+    "Chlorine release from the chlorination step",
+    "Electrode or cell failure in the electrochemical route, which stops production rather than spoiling product"
+   ],
+   "control": "Chlorine and reductant flows, melt temperature, current and charge passed in the electrochemical route, agitation, UCl3 to UCl4 ratio, oxide and moisture content, uranium assay, inert atmosphere dew point.",
+   "safety": "Chlorine, carbon tetrachloride, hygroscopic hot salt, over-pressurisation of closed vessels, and criticality control on liquid and on a melt whose composition is changing.",
+   "patents": {
+    "note": "The electrochemical route is held under an active granted patent with an anticipated expiry in 2037, so a developer planning this route should read it before designing the cell. This is a note on what is published, not advice on freedom to operate.",
+    "examples": [
+     {
+      "number": "EP3497062B1",
+      "title": "Electro-synthesis of uranium chloride fuel salts",
+      "assignee": "TerraPower LLC",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/EP3497062B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Make 100 grams and measure the UCl3 to UCl4 ratio and the oxychloride content; that ratio is the product specification",
+    "Leave a sample in the intended container for a month and re-measure moisture",
+    "Run the electrochemical cell on a surrogate and measure current efficiency before committing to either route"
+   ],
+   "sources": [
+    "pnnl-37404",
+    "inl-23-73254",
+    "rand-pioneer-cost"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Your reactor can run on pellets at up to 19.75 per cent enrichment",
+   "prefer": "uo2-pellet",
+   "why": "Spend the effort on the criticality case and the feedstock contract, not on a new fuel form. INL/RPT-23-73254 is clear that enrichment level, not the furnace, drives the plant layout above 5 per cent."
+  },
+  {
+   "if": "You need a high-temperature gas or pebble core and want the longest irradiation record",
+   "prefer": "triso-cvd-coating",
+   "why": "Coated particles are the only advanced fuel form with decades of German and AGR irradiation data, and PNNL-31427 publishes measured layer failure fractions you can argue a licence against."
+  },
+  {
+   "if": "You want a coated-particle fuel with a continuous ceramic second barrier rather than a carbon binder",
+   "prefer": "fcm-compact",
+   "why": "The SiC matrix resists oxidation and holds fission products, and ORNL/TM-2013/241 documents the full press sequence. Read the live patent and budget for press time before anything else."
+  },
+  {
+   "if": "Your spectrum is fast and the core is solid",
+   "prefer": "metal-fuel-injection-casting",
+   "why": "High conductivity and heavy-metal density are why fast reactor designers want metal, and the route is documented from an operating fuel cycle rather than a concept study."
+  },
+  {
+   "if": "Your reactor is a thermal or epithermal molten salt design",
+   "prefer": "fluoride-fuel-salt",
+   "why": "FLiBe chemistry has the longest experimental record of any salt, but accept that you are building a hot fluoride chemical plant with a beryllium exposure regime, not a fuel fabrication shop."
+  },
+  {
+   "if": "Your reactor is a fast-spectrum molten salt design",
+   "prefer": "chloride-fuel-salt",
+   "why": "Fluorides will not give you a fast spectrum. This is the least proven route of the eight, so prove the UCl3 to UCl4 ratio and the moisture control before anything downstream."
+  },
+  {
+   "if": "You do not yet know where your enriched uranium comes from or in what chemical form",
+   "prefer": "haleu-feedstock",
+   "why": "Ask for the deconversion route and its booked capacity before the assay. GAO records that 900 kg of HALEU as UF6 becomes about 600 kg after deconversion, and that the deconversion capability does not yet exist."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published, independently costed deconversion route from HALEU as UF6 to oxide and to metal at commercial rate",
+   "why_thin": "GAO-26-107385 states that a deconversion capability does not yet exist and that DOE has contracted six companies to develop one, with no economic analysis behind the programme.",
+   "source": "gao-26-107385"
+  },
+  {
+   "idea": "Coated-particle defect fractions measured on whole production batches rather than counted samples",
+   "why_thin": "PNNL-31427 reports failure fractions with denominators in the hundreds of thousands drawn from irradiation and heating campaigns, not from routine production assay at commercial throughput.",
+   "source": "pnnl-31427"
+  },
+  {
+   "idea": "Continuous rather than batch hot pressing of fuelled ceramic compacts",
+   "why_thin": "ORNL/TM-2013/241 describes hot pressing at up to 1900 degrees Celsius for about an hour per load, so press time sets plant throughput and no continuous alternative is published.",
+   "source": "ornl-2013-241"
+  },
+  {
+   "idea": "Isotopically tailored chlorine at commercial scale for fast-spectrum chloride fuels",
+   "why_thin": "PNNL-37404 sets out the chloride salt production chemistry without addressing chlorine isotope supply, and no commercial supplier serves it today.",
+   "source": "pnnl-37404"
+  },
+  {
+   "idea": "Sodium-free bonding for metal fuel",
+   "why_thin": "INL/RPT-23-73254 describes sodium bonding as the reference route for injection-cast metal fuel, which carries the sodium hazard into both the fabrication plant and the back end.",
+   "source": "inl-23-73254"
+  },
+  {
+   "idea": "A public material balance from mine to loaded core for any advanced fuel",
+   "why_thin": "Every published figure covers a single step, and RAND's pioneer plant work identifies incomplete material balances as one of the strongest predictors of cost growth.",
+   "source": "rand-pioneer-cost"
+  },
+  {
+   "idea": "Independent qualification data for fuel made by a new entrant rather than a national laboratory",
+   "why_thin": "The published fabrication records are laboratory records; GAO describes a programme of task orders and conditional commitments rather than qualified commercial supply.",
+   "source": "gao-26-107385"
+  }
+ ],
+ "source_list": {
+  "pnnl-37404": {
+   "title": "Chemical Process Safety at TRISO-Based, Metal-Based, and Salt-Based Fuel Fabrication Facilities: Technical Assessment and Guidance Assessment",
+   "publisher": "Pacific Northwest National Laboratory for the US Nuclear Regulatory Commission, PNNL-37404 Rev. 1 (TLR-RES/DE/REB-2025-15)",
+   "year": 2025,
+   "url": "https://www.nrc.gov/docs/ML2523/ML25230A132.pdf"
+  },
+  "ornl-2013-241": {
+   "title": "The Production Process, Thermophysical Properties, and Quality Assurance Process for the Provision of Enhanced Accident Tolerant Fuels: ORNL Rodlets for the ATR ATF-1 Experiment",
+   "publisher": "Oak Ridge National Laboratory, ORNL/TM-2013/241",
+   "year": 2013,
+   "url": "https://info.ornl.gov/sites/publications/Files/Pub44457.pdf"
+  },
+  "pnnl-31427": {
+   "title": "TRISO Fuel: Properties and Failure Modes",
+   "publisher": "Pacific Northwest National Laboratory for the US Nuclear Regulatory Commission, PNNL-31427",
+   "year": 2021,
+   "url": "https://www.nrc.gov/docs/ML2117/ML21175A152.pdf"
+  },
+  "gao-26-107385": {
+   "title": "Nuclear Fuel: Actions Needed to Enhance Cost Reporting and Economic Analysis for Federal Uranium Supply Efforts",
+   "publisher": "US Government Accountability Office, GAO-26-107385",
+   "year": 2026,
+   "url": "https://www.gao.gov/assets/gao-26-107385.pdf"
+  },
+  "inl-23-73254": {
+   "title": "Advanced Fuel Cycle Cost Basis Report, Module D1-6A: Contact-Handled All-U Metal or U-Metal Alloy Uranium Fuel Fabrication (with Module D1-6B)",
+   "publisher": "Idaho National Laboratory, INL/RPT-23-73254 Rev. 1",
+   "year": 2023,
+   "url": "https://nric.inl.gov/content/uploads/34/2024/11/RPT-23-73254-Advanced-Fuel-Cycle-Cost-Basis-Report-Module-D1-6A-Contact-Handled-All-U-Metal-or-U-Metal-Alloy-Uranium-Fuel-Fabrication-Module-D1-6B-Contact-Handled-UPu-Metal-Alloy-Fuel-Fabrication.pdf"
+  },
+  "rand-pioneer-cost": {
+   "title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants",
+   "publisher": "RAND Corporation, R-2569-DOE",
+   "year": 1981,
+   "url": "https://www.rand.org/pubs/reports/R2569.html"
+  },
+  "rand-startup": {
+   "title": "Understanding the Outcomes of Mega-Projects: A Quantitative Analysis of Very Large Civilian Projects",
+   "publisher": "RAND Corporation, R-3560-PSSP",
+   "year": 1988,
+   "url": "https://www.rand.org/pubs/reports/R3560.html"
+  }
+ }
+}

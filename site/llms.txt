@@ -60,257 +60,6 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <!-- cases:start -->
 ## Deep tech case library
 
@@ -320,7 +69,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
 - [Method and codebook](https://firsttonne.com/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library
 - [Data as CSV](https://firsttonne.com/cases/cases.csv): every case with its coded fields (CC BY 4.0)
-- [What public funding bought](https://firsttonne.com/cases/public-funding/): the 47 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
+- [What public funding bought](https://firsttonne.com/cases/public-funding/): the 48 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
 
 - [A123 Systems: a celebrated cell maker undone by one bad batch and one customer](https://firsttonne.com/cases/a123-systems/): A plant built for a few young customers carries their risk as well as yours. (Batteries and energy storage; 2001–2013; Gate D; Acquired or absorbed)
 - [Ambri: a grid battery that could not fund its factory](https://firsttonne.com/cases/ambri-liquid-metal/): The jump from pilot to factory needs a funding plan, not hope. (Batteries and energy storage; 2010–2024; Gate C; Shut down)
@@ -509,7 +258,17 @@ Evidence-backed process routes by family: what each route is, where it runs comm
 - [Algae and photobioreactors](https://firsttonne.com/routes/algae-and-photobioreactors/): Hold productivity outdoors against contamination, light limits and harvesting cost.
 - [Continuous pharmaceutical manufacturing (flow chemistry, continuous drug product)](https://firsttonne.com/routes/continuous-pharma/): Replace batch steps with continuous ones the regulator accepts, with control strategy and traceability.
 - [Thin-film deposition and coating (CVD, ALD, PVD, slot-die, roll-to-roll)](https://firsttonne.com/routes/thin-film-deposition/): Hold film uniformity and defect density over larger areas and higher speeds.
+- [Perovskite and tandem solar manufacturing](https://firsttonne.com/routes/perovskite-solar/): Turn record lab cells into modules that keep efficiency and pass durability tests.
+- [Semiconductor, compound semiconductor and photonics fabrication](https://firsttonne.com/routes/semiconductor-fab/): Reach yield on larger wafers and new materials (SiC, GaN, photonics) at fab cost.
+- [Nanomaterials and advanced carbons (graphene, CNT, silicon anode, aerogels)](https://firsttonne.com/routes/nanomaterials-carbon/): Make consistent material at tonnes, with dispersion, dust safety and a spec customers can qualify.
+- [Powder handling, milling, blending and granulation](https://firsttonne.com/routes/powder-processing/): Keep powders flowing, blended and safe: the slow ramp-up risk RAND flagged in solids plants.
 - [Additive manufacturing and advanced metal forming](https://firsttonne.com/routes/additive-manufacturing/): Get qualified, repeatable parts at a cost per part that beats conventional routes.
+- [Composites, ceramics and solid electrolytes](https://firsttonne.com/routes/composites-ceramics/): Sinter or cure large, defect-free parts and films with tight dimensions.
+- [Advanced nuclear fuel and materials (HALEU, TRISO, molten salt)](https://firsttonne.com/routes/nuclear-fuel-materials/): Qualify fuel and materials under regulation, with a supply chain that barely exists.
+- [Direct lithium extraction and brine processing](https://firsttonne.com/routes/direct-lithium-extraction/): Turn a column result into a plant that keeps sorbent life and recovery with real brines.
+- [Medical device and diagnostics manufacturing](https://firsttonne.com/routes/medical-device-manufacturing/): Move from prototypes to validated, high-yield production under quality-system rules.
+- [Fuel cell and electrolyser components (MEA, catalyst coating, stacks)](https://firsttonne.com/routes/fuel-cells-electrolyser-components/): Coat and assemble membranes and catalysts with low defects and low platinum-group metal use.
+- [Electrosynthesis and CO2 electroreduction](https://firsttonne.com/routes/electrosynthesis-co2/): Keep current density, selectivity and electrode life at industrial area.
 
 ### Scope of work by seat
 
@@ -558,9 +317,10 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 
 A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.
 
-- [Plant watch](https://firsttonne.com/watch/): 65 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
+- [Plant watch](https://firsttonne.com/watch/): 77 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
 - [Funding calls](https://firsttonne.com/funding/): 8 open grants, loans and auctions with deadlines
 - [ATLab Valenciennes](https://firsttonne.com/watch/orano-med-atlab-valenciennes/): Orano Med, France; status operating
+- [Aclara Metals rare earth metals and alloys demonstration plant](https://firsttonne.com/watch/aclara-huachipato-ree-metals/): Aclara Metals SpA, a 50-50 joint venture of Aclara Resources and CAP S.A., Chile; status ramping
 - [Afrigen mRNA technology transfer hub](https://firsttonne.com/watch/afrigen-mrna-hub/): Afrigen Biologics, with the World Health Organization and the Medicines Patent Pool, South Africa; status operating
 - [AirPlant One e-jet fuel plant](https://firsttonne.com/watch/twelve-airplant-one/): Twelve, United States; status commissioning
 - [Avantium FDCA flagship plant](https://firsttonne.com/watch/avantium-delfzijl-fdca/): Avantium, Netherlands; status ramping
@@ -568,9 +328,9 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [BioNTech Kigali mRNA manufacturing site](https://firsttonne.com/watch/biontech-kigali/): BioNTech Rwanda, Rwanda; status commissioning
 - [Biovac integrated multi-vaccine plant](https://firsttonne.com/watch/biovac-cape-town-vaccines/): The Biovac Institute, South Africa; status building
 - [Bonfim second-generation ethanol plant](https://firsttonne.com/watch/raizen-bonfim-e2g/): Raízen, Brazil; status paused
+- [Boston Metal do Brasil molten oxide electrolysis plant](https://firsttonne.com/watch/boston-metal-brasil-moe/): Boston Metal do Brasil, Brazil; status commissioning
 - [Brandenburg an der Havel perovskite tandem module line](https://firsttonne.com/watch/oxford-pv-brandenburg/): Oxford PV, Germany; status operating
 - [Camacari green hydrogen and ammonia plant](https://firsttonne.com/watch/unigel-camacari-hydrogen/): Unigel, Brazil; status stopped
-- [Camaçari green hydrogen and ammonia plant](https://firsttonne.com/watch/unigel-camacari-h2/): Unigel, Brazil; status stopped
 - [Cambridge Energy Storage Project](https://firsttonne.com/watch/form-cambridge/): Form Energy with Great River Energy, United States; status building
 - [Cape Station enhanced geothermal plant](https://firsttonne.com/watch/fervo-cape-station/): Fervo Energy, United States; status operating
 - [Cauldron Bio-fab](https://firsttonne.com/watch/cauldron-bio-fab-mackay/): Cauldron Ferm, Australia; status planned
@@ -579,10 +339,14 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [Coega green ammonia project](https://firsttonne.com/watch/hive-coega-ammonia/): Hive Hydrogen South Africa, South Africa; status planned
 - [Commercial precision fermentation plant](https://firsttonne.com/watch/lidestri-fermentum-rochester/): LiDestri Foods and Fermentum, United States; status operating
 - [Darlington New Nuclear, Unit 1](https://firsttonne.com/watch/darlington-bwrx300/): Ontario Power Generation, Canada; status building
-- [Dholera semiconductor fab](https://firsttonne.com/watch/tata-psmc-dholera-fab/): Tata Electronics with Powerchip Semiconductor Manufacturing Corporation, India; status building
+- [Diamond New Energy lithium processing plant](https://firsttonne.com/watch/nasarawa-lithium-plant/): Jiuling Lithium and Canmax Technologies, with the Nasarawa State Government, Nigeria; status operating
+- [Eavor-Loop Geretsried](https://firsttonne.com/watch/eavor-geretsried/): Eavor Technologies, Germany; status ramping
+- [Eneabba rare earths refinery](https://firsttonne.com/watch/iluka-eneabba-refinery/): Iluka Resources, Australia; status building
+- [FPT advanced semiconductor testing and packaging plant](https://firsttonne.com/watch/fpt-bac-ninh-chip-test/): FPT Analysis Technologies JSC, part of FPT, Vietnam; status commissioning
 - [Factory 01 air-protein plant](https://firsttonne.com/watch/solar-foods-factory-01/): Solar Foods, Finland; status operating
 - [FlagshipONE e-methanol plant](https://firsttonne.com/watch/orsted-flagshipone/): Ørsted, Sweden; status stopped
 - [Freedom Pines Fuels](https://firsttonne.com/watch/lanzajet-freedom-pines/): LanzaJet, United States; status ramping
+- [Greentech plant, Grota do Cirilo](https://firsttonne.com/watch/sigma-grota-do-cirilo/): Sigma Lithium, Brazil; status operating
 - [HPA First Project, Stage Two](https://firsttonne.com/watch/alpha-hpa-gladstone/): Alpha HPA, Australia; status building
 - [HTR-PM demonstration plant](https://firsttonne.com/watch/htr-pm-shidaowan/): China Huaneng, Tsinghua University and CNNC, China; status operating
 - [Haru Oni e-fuels pilot plant](https://firsttonne.com/watch/hif-haru-oni/): HIF Global, Chile; status operating
@@ -590,13 +354,16 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [Hekinan Unit 4 ammonia co-firing](https://firsttonne.com/watch/jera-hekinan-ammonia/): JERA, Japan; status planned
 - [Hermes and Hermes 2 reactors](https://firsttonne.com/watch/kairos-hermes/): Kairos Power, United States; status building
 - [Holyoke low-carbon cement plant](https://firsttonne.com/watch/sublime-holyoke/): Sublime Systems, United States; status paused
+- [Hyosung TNC bio-BDO plant](https://firsttonne.com/watch/hyosung-bio-bdo-vietnam/): Hyosung TNC, with fermentation technology from Geno, Vietnam; status operating
 - [Hyphen green hydrogen and ammonia project](https://firsttonne.com/watch/hyphen-namibia/): Hyphen Hydrogen Energy (Nicholas Holdings and ENERTRAG, with the Namibian government), Namibia; status planned
 - [Hywind Tampen](https://firsttonne.com/watch/hywind-tampen/): Equinor and the Snorre and Gullfaks licence partners, Norway; status operating
 - [Jorf Hydrogen Platform green ammonia demonstrator](https://firsttonne.com/watch/hydrojeel-jorf-ammonia/): HydroJeel (INNOVX), for OCP Group, Morocco; status planned
 - [Jorf hydrogen platform green ammonia plant](https://firsttonne.com/watch/jorf-hydrogen-platform/): HydroJeel, a subsidiary of INNOVX, for OCP Group, Morocco; status planned
 - [Kakinada renewable ammonia plant (AMGA-K1)](https://firsttonne.com/watch/am-green-kakinada/): AM Green, India; status building
+- [Kawerau synthetic refrigerant destruction plant](https://firsttonne.com/watch/kawerau-refrigerant-destruction/): Trust for the Destruction of Synthetic Refrigerants, under the Cool-Safe programme, with technology from PyroGenesis, New Zealand; status commissioning
 - [Kuqa solar hydrogen plant](https://firsttonne.com/watch/sinopec-kuqa/): Sinopec, China; status operating
 - [Kwinana lithium hydroxide refinery](https://firsttonne.com/watch/covalent-kwinana/): Covalent Lithium (Wesfarmers and SQM), Australia; status ramping
+- [Liberation Bioindustries Richmond precision fermentation plant](https://firsttonne.com/watch/liberation-richmond-fermentation/): Liberation Bioindustries (formerly Liberation Labs), United States; status commissioning
 - [Linglong One (ACP100) small modular reactor](https://firsttonne.com/watch/linglong-one/): China National Nuclear Corporation, China; status commissioning
 - [Longlaville PET biorecycling plant](https://firsttonne.com/watch/carbios-longlaville/): Carbios, France; status planned
 - [MADIBA multi-vaccine plant](https://firsttonne.com/watch/madiba-diamniadio/): Institut Pasteur de Dakar, Senegal; status building
@@ -606,12 +373,15 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [Moses Lake silicon anode plant](https://firsttonne.com/watch/sila-moses-lake/): Sila, United States; status ramping
 - [Natrium, Kemmerer Unit 1](https://firsttonne.com/watch/natrium-kemmerer/): TerraPower, United States; status building
 - [NeoSmelt electric smelting furnace pilot](https://firsttonne.com/watch/neosmelt-kwinana/): BlueScope, BHP, Rio Tinto, Woodside and Mitsui, Australia; status planned
+- [Nolans rare earths project](https://firsttonne.com/watch/arafura-nolans/): Arafura Rare Earths, Australia; status planned
 - [Northvolt Ett gigafactory](https://firsttonne.com/watch/northvolt-ett/): Lyten (formerly Northvolt), Sweden; status restarting
 - [Ohio One fab, module 1](https://firsttonne.com/watch/intel-ohio-one/): Intel, United States; status building
 - [Ola cell gigafactory](https://firsttonne.com/watch/ola-gigafactory/): Ola Electric, India; status ramping
 - [Paysandú e-fuels complex](https://firsttonne.com/watch/hif-paysandu/): HIF Global, Uruguay; status planned
 - [Project Cypress direct air capture hub](https://firsttonne.com/watch/project-cypress/): Battelle with Climeworks and Heirloom, United States; status paused
+- [Project Villeta green fertiliser plant](https://firsttonne.com/watch/atome-villeta-fertiliser/): ATOME PLC, Paraguay; status planned
 - [QUT Pioneer BioPilot](https://firsttonne.com/watch/qut-pioneer-biopilot/): Queensland University of Technology, with Australia's Food and Beverage Accelerator, Australia; status operating
+- [Rapidus IIM-1 2nm fab](https://firsttonne.com/watch/rapidus-chitose-iim1/): Rapidus Corporation, with IBM and imec technology partnerships, Japan; status building
 - [SAFFAIRE Sky Energy SAF plant, Sakai](https://firsttonne.com/watch/saffaire-sakai-saf/): SAFFAIRE SKY ENERGY (JGC Holdings 48 per cent, Cosmo Oil 48 per cent, REVO International 4 per cent), Japan; status operating
 - [SPARC fusion demonstration machine](https://firsttonne.com/watch/cfs-sparc/): Commonwealth Fusion Systems, United States; status building
 - [STRATOS direct air capture plant](https://firsttonne.com/watch/stratos-dac/): 1PointFive (Occidental), United States; status commissioning
@@ -620,6 +390,7 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [Sterling Biotech precision fermentation dairy protein plant](https://firsttonne.com/watch/sterling-biotech-bharuch/): Sterling Biotech, a joint venture of Perfect Day and Zydus Lifesciences, India; status building
 - [Tarfaya green ammonia plant](https://firsttonne.com/watch/ocp-tarfaya-ammonia/): OCP Group, Morocco; status planned
 - [Tata Electronics Dholera semiconductor fab](https://firsttonne.com/watch/tata-dholera-fab/): Tata Electronics with Powerchip Semiconductor Manufacturing Corporation, India; status building
+- [Taubate eVTOL plant](https://firsttonne.com/watch/eve-taubate-evtol/): Eve Air Mobility, with Embraer, Brazil; status planned
 - [Thacker Pass lithium, Phase 1](https://firsttonne.com/watch/thacker-pass/): Lithium Americas with General Motors, United States; status building
 - [Valo Aircraft Assembly Centre](https://firsttonne.com/watch/vertical-aerospace-cotswold/): Vertical Aerospace, United Kingdom; status commissioning
 - [Ynfarm insect protein plant](https://firsttonne.com/watch/ynsect-ynfarm/): Ÿnsect, France; status stopped
@@ -654,7 +425,7 @@ Plant watch (https://firsttonne.com/watch/) is not openly licensed: quote it wit
 Who can make it: contract manufacturers, CDMOs, tollers and open pilot plants by process step, with live counts of anonymous capability profiles by scale and region, and what to put in a brief. A buyer sends one free brief; firms that fit answer; names are shared only when a firm says yes.
 
 - [Capability directory](https://firsttonne.com/makers/capabilities/)
-- [For manufacturers](https://firsttonne.com/makers/for-manufacturers/): how contract manufacturers receive briefs, ask buyers questions anonymously, reply with equipment fit and timing, what buyers see and what it costs
+- [For manufacturers](https://firsttonne.com/makers/for-manufacturers/): how contract manufacturers receive briefs, what buyers see and what it costs
 - [Microbial fermentation](https://firsttonne.com/makers/capabilities/fermentation-microbial/): Growing bacteria, yeast or fungi in stirred or air-lift vessels to make enzymes, proteins, organic acids, biomass or bio-based chemicals. Contract capacity runs from bench fermenters through pilot vessels to production tanks.
 - [Mammalian and insect cell culture](https://firsttonne.com/makers/capabilities/fermentation-mammalian/): Culturing CHO, HEK, insect or other cells in single-use or stainless bioreactors, for antibodies, recombinant proteins, vaccines and cell therapies.
 - [Protein expression](https://firsttonne.com/makers/capabilities/protein-expression/): Producing a recombinant protein in a chosen host, from construct to a first purified batch, often as a step before larger contract manufacture.

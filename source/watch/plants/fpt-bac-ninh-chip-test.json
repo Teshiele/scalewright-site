@@ -1,0 +1,67 @@
+{
+ "slug": "fpt-bac-ninh-chip-test",
+ "name": "FPT advanced semiconductor testing and packaging plant",
+ "org": "FPT Analysis Technologies JSC, part of FPT",
+ "tech": "Semiconductor back-end: functional testing, burn-in, reliability and durability testing, failure analysis and packaging",
+ "sector": "semis",
+ "country": "Vietnam",
+ "place": "Yen Phong II-C Industrial Park, Bac Ninh province",
+ "lat": 21.22,
+ "lon": 105.96,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Company figure: six functional testing lines on about 1,600 square metres in phase 1, with a maximum design capacity of 300 million chips a year as reported at trial operation",
+ "target": "Phase 1 lines to be completed during 2026; phase 2 from 2028 to 2030 would take the plant to about 6,000 square metres, 18 more testing lines and three reliability zones",
+ "watch": [
+  "timing",
+  "ramp-up",
+  "quality",
+  "market",
+  "policy"
+ ],
+ "why": "The first chip testing and packaging plant in Vietnam owned and operated by a domestic company, so it is a regional first rather than a new technology. Back-end test and packaging is where a country's semiconductor industry usually starts, and the record here is unusually clean: announced in January 2026, trial operation in November 2026, with the capacity figure appearing only at trial, not at announcement.",
+ "updates": [
+  {
+   "date": "2026-01-29",
+   "status": "building",
+   "text": "FPT Software announced the plant at Yen Phong II-C Industrial Park, Bac Ninh. Phase 1, for 2026 to 2027, covers about 1,600 square metres with six functional testing lines plus a reliability and durability area for burn-in, reliability testing and failure analysis, and the six lines were expected to be finished during 2026. Phase 2, for 2028 to 2030, would add about 6,000 square metres, 18 testing lines, three reliability and endurance zones and more packaging types. No investment figure and no chips-a-year capacity were given; the company stated an ambition to reach billions of units a year in phase 2, and described the plant as the first fully owned and operated by Vietnamese entities.",
+   "src": [
+    "fpt-announce"
+   ]
+  },
+  {
+   "date": "2026-11-03",
+   "status": "commissioning",
+   "text": "Trial operation began, nine months after the announcement, run by FPT Analysis Technologies JSC. Six testing lines were reported on the 1,600 square metre site with a maximum design capacity of 300 million chips a year. No investment figure was published. FPT said it is the first chip testing and packaging plant of its kind in Vietnam owned and operated by a domestic company.",
+   "src": [
+    "tn-trial"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "fpt-announce",
+   "title": "FPT established Advanced Semiconductor Testing and Packaging Plant",
+   "publisher": "FPT Software",
+   "date": "2026-01-29",
+   "url": "https://fptsoftware.com/newsroom/news-and-press-releases/news/fpt-established-advanced-semiconductor-testing-and-packaging-plant"
+  },
+  {
+   "id": "tn-trial",
+   "title": "Vietnam's FPT starts trial operations at chip testing-packaging plant",
+   "publisher": "TechNode Global",
+   "date": "2026-11-03",
+   "url": "https://technode.global/2026/11/03/vietnams-fpt-starts-trial-operations-at-chip-testing-packaging-plant/"
+  }
+ ],
+ "vendor": "The line count, floor areas, phase dates and the 300 million chips a year design capacity are the company's own figures. No investment, yield or test throughput has been published, and the billions of units a year named for phase 2 is an ambition, not a committed capacity.",
+ "seats": {
+  "investor": "No investment figure has been published at announcement or at trial. The capacity number appeared only at trial operation, so any earlier model of this plant was built without one.",
+  "board": "Phase 2 is dated 2028 to 2030 and is described as an ambition. Treat phase 1's six lines as the committed scope and ask what phase 2 depends on.",
+  "cto-founder": "Back-end test and packaging is the cheapest entry into semiconductors and the usual first step for a country. A domestic owner changes who you negotiate capacity with.",
+  "engineer": "Functional test, burn-in, reliability and failure analysis in one place means feedback on field failures stays inside the plant rather than crossing a border.",
+  "scientist": "Test capability sets what can be qualified locally. Without it, a device designed here still has to be proved somewhere else.",
+  "policy": "A first domestically owned test and packaging plant is the measurable step between designing chips and keeping their value at home. Watch phase 1 completion, not the announcement."
+ },
+ "checked": "2026-12-17"
+}

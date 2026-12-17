@@ -1,0 +1,597 @@
+{
+ "family": "nanomaterials-carbon",
+ "title": "Nanomaterials and advanced carbons (graphene, CNT, silicon anode, aerogels)",
+ "challenge": "Make a nanomaterial at tonnes a year without losing the property that made it worth making.",
+ "industries": ["advanced materials", "batteries and energy storage", "semiconductors and electronics", "chemicals and materials"],
+ "updated": "2026-12-17",
+ "why_it_matters": "Nanomaterials are the clearest case in this library of a route that works beautifully in a flask and gets worse, not just dearer, with every order of magnitude. The sourced numbers show why. Licht and Licht put chemical vapour deposition of carbon nanotubes at 0.2 to 10 kWh per gram of product and a carbon footprint of 480 to 34,000 grams of carbon dioxide equivalent per gram, with bulk material under 95 per cent purity selling at 100 to 200 dollars a kilogram and high-purity material at 60 to 1,000 dollars a gram: a four-order spread in price tracking a four-order spread in purity. Guo et al. are blunter about fibres: the turbulence and temperature gradients that give good growth in a small tube cannot be held in a large reactor, carbon deposits on the furnace wall and kills the catalyst, and defect-free ultrahigh-strength fibre at industrial scale is still unsolved, which is why published fibre strengths run from about 2.2 to 9.6 gigapascals on lab samples against the 80 to 100 gigapascals the aerospace case needs. On the graphene side Hutapea et al. show the same shape: pure-solvent liquid phase exfoliation gives under 0.1 milligrams per millilitre, additives lift it to about 1 milligram per millilitre, and electrochemical exfoliation yields swing from under 40 per cent on graphite rods to 96 per cent on graphite foil for the same chemistry. The decision in this family is therefore rarely which nanostructure you want. It is which route lets you specify a product at all: a route whose output distribution is tight enough to write a specification against, and whose per-batch cost survives the yield you actually get. Several of the routes below are cheap per kilogram and give a material nobody can specify; one or two are dear and give a material a customer will qualify. Pick for the specification first.",
+ "evidence_ids": ["rand-pioneer-cost", "rand-startup"],
+ "routes": [
+  {
+   "id": "fluidised-bed-cvd-cnt",
+   "name": "Fluidised bed chemical vapour deposition of multi-wall carbon nanotubes",
+   "summary": "A supported metal catalyst is fluidised in a hot reactor while a hydrocarbon feed decomposes on it, growing multi-wall nanotubes on each particle until the bed is discharged and the catalyst is leached out.",
+   "unit_ops": [
+    "catalyst preparation and support impregnation",
+    "catalyst calcination and reduction",
+    "fluidised bed reactor at growth temperature under hydrocarbon and carrier gas",
+    "bed discharge and gas-solid separation",
+    "acid leaching to remove catalyst and support",
+    "washing, filtration and drying",
+    "milling or dispersion into a masterbatch",
+    "off-gas handling and hydrogen or tail-gas recovery"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Licht and Licht report bulk nanotubes under 95 per cent purity selling at 100 to 200 dollars a kilogram, which is the price of a commodity grade made at scale rather than a laboratory product. They name no producers and publish no plant capacities, so treat the price as the only sourced evidence of commercial scale here.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 50,
+    "note": "The reactor itself is established art for a firm that already runs fluidised beds, so one new step covers the leaching and purification train most newcomers underestimate. Balances are poor: Licht and Licht put consumables at 5 to 9 grams of hydrogen, acetylene or ethylene and 600 to 650 grams of argon per gram of nanotube, so the carbon that ends up in the product is a small fraction of what passes through. The waste figure is dominated by spent acid and dissolved catalyst, not by carbon."
+   },
+   "strengths": [
+    "The only carbon nanotube route in this family with a sourced commodity price behind it, which means a buyer can be quoted a number",
+    "Catalyst and support are conventional materials, so the front end is a supported-catalyst plant rather than a bespoke one",
+    "Batch discharge gives a natural lot structure to specify and test against, unlike continuous spinning",
+    "Water use is low: Licht and Licht put it at 0.1 to 1 gram per gram of product"
+   ],
+   "watch_outs": [
+    "Energy is the whole economics: Licht and Licht give 0.2 to 10 kWh per gram, a fifty-fold spread, so a plan built on the low end is a plan built on the best published case",
+    "Argon at 600 to 650 grams per gram of product means recovery is not an optimisation, it is a condition of the business case",
+    "The purity you sell decides your market: the same source shows a gap from 100 to 200 dollars a kilogram under 95 per cent to 60 to 1,000 dollars a gram above 98 per cent, and purification is what sits between them",
+    "The carbon footprint range of 480 to 34,000 grams of carbon dioxide equivalent per gram will be asked about by any customer with a scope 3 target, and the low end is not the default"
+   ],
+   "failure_modes": [
+    "Catalyst deactivation by carbon encapsulation before the bed is fully grown, giving low carbon conversion and a bed that looks grown but is not",
+    "Defluidisation as tube growth changes particle size and density, turning a fluidised bed into a slugging or channelling one",
+    "Amorphous carbon co-deposition when the temperature or feed rate runs high, which purification cannot fully remove",
+    "Residual metal catalyst above the customer's limit, which in electronics and medical markets is a specification failure rather than a quality nuisance"
+   ],
+   "control": "Growth temperature, hydrocarbon partial pressure and residence time in the bed, with carbon conversion per pass as the operating variable. Licht and Licht's example growth condition is 800 degrees Celsius for one hour with methane and ammonia at 70 and 50 standard cubic centimetres a minute, and they note atmospheric-pressure deposition with precursor hydrides running at 510 to 770 kelvin, so the window depends entirely on the precursor chosen.",
+   "safety": "Hydrocarbon and hydrogen at temperature in a vessel with a fluidised metal catalyst: the hazards are flammable gas release, hydrogen in the off-gas and pyrophoric reduced catalyst on discharge. The acid leach adds a hot mineral acid step with dissolved transition metals. Respirable nanotube dust is the one to design the building around, since it is handled at every discharge, filtration and drying step.",
+   "patents": {
+    "note": "The tube is old art. What is filed on is catalyst composition, support, and reactor internals that keep a bed fluidised while the particles grow. Search the catalyst and the distributor plate, not the nanotube.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure carbon conversion per pass, not yield on catalyst: the argon and hydrocarbon numbers above mean the gas loop, not the bed, sets your cost",
+    "Run the same recipe to twice the bed depth and watch for defluidisation before believing any scale factor",
+    "Assay residual metal on the purified product against the tightest customer specification you intend to serve, not against your own",
+    "Meter electricity on a single batch and convert to kWh per gram: if you land near 10 rather than 0.2, the business case is a different one"
+   ],
+   "sources": ["licht-2025"]
+  },
+  {
+   "id": "floating-catalyst-cvd-cnt-fibre",
+   "name": "Floating catalyst CVD with direct fibre spinning",
+   "summary": "Catalyst precursor and carbon source are injected together into a hot tube, nanotubes nucleate and grow in the gas phase, and the resulting aerogel of tubes is drawn continuously out of the reactor and condensed into a fibre or film.",
+   "unit_ops": [
+    "catalyst precursor and promoter metering into the carrier gas",
+    "vertical or horizontal furnace at growth temperature",
+    "gas-phase nucleation and growth",
+    "aerogel draw-down and winding",
+    "densification by solvent condensation or roller pressing",
+    "post-draw tensioning, annealing or doping",
+    "furnace wall cleaning between campaigns"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Guo et al. report production rates up to 120 metres an hour from a lignin-derived carbon source and single-wall nanotube output up to 159.39 milligrams an hour from a metal-organic-framework catalyst precursor, and state that catalyst uniformity, structural defects and property consistency limit industrial use. Those are laboratory rates, so this is recorded as pilot rather than commercial.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 30,
+    "note": "Three new steps for almost any firm: gas-phase growth, continuous aerogel draw and in-line densification have no close analogue in conventional processing. Guo et al. report carbon conversion as high as 90 per cent with ceramic heating rods that flatten the thermal gradient, but that is the best published case, not the typical one, and it does not count the carbon deposited on the furnace wall, which they name as a direct cause of lost catalyst activity."
+   },
+   "strengths": [
+    "Makes the product in one pass: tube growth, assembly and fibre formation happen in the same reactor, with no dispersion or spinning dope to handle",
+    "Guo et al. report carbon conversion as high as 90 per cent and up to 50 per cent higher aspect ratio when ceramic heating rods flatten the thermal gradient, so there is a sourced lever on the main loss",
+    "Post-treatment moves properties a long way on published samples: drawing above 20 per cent reaches 4.6 gigapascals, roller pressing of a film reaches 9.6 gigapascals, and two-step annealing adds about 10 per cent strength and 35 per cent modulus",
+    "Continuous output suits a product sold by the metre, where a batch route would have to be spliced"
+   ],
+   "watch_outs": [
+    "Guo et al. state plainly that the turbulence and temperature gradients which work at small scale are hard to hold in large reactors, and that gas dynamics cause inconsistent growth: this is the scale-up risk, and it is named by the authors, not inferred",
+    "Carbon deposits on the furnace wall inhibit catalyst activity and continuous production, so run length between cleans is a capacity variable, not a maintenance detail",
+    "The gap between published sample strength and the application case is wide: 2.2 to 9.6 gigapascals on treated samples against the 80 to 100 gigapascals quoted for the aerospace concept in the same paper, which the authors present as conceptual",
+    "Heat treatment has a cliff: the same source reports 1600 degrees Celsius preserving the tubes and 1800 degrees degrading them, so the annealing window is narrow",
+    "Machine learning models in this area were mostly built for array growth, not floating catalyst growth, and the authors say industrial fluctuations in temperature, reactor age and raw material are hard for them to handle"
+   ],
+   "failure_modes": [
+    "Catalyst particles growing past the diameter that nucleates a tube, so the run makes carbon-coated metal instead of nanotubes",
+    "Wall deposition progressively starving the gas phase of catalyst and ending continuous operation mid-campaign",
+    "Fibre breakage at the draw point when aerogel density or draw speed drifts, which stops the line rather than degrading the product",
+    "Property drift along a spool from catalyst feed or temperature wander, so a single spool fails a specification written on its first metre"
+   ],
+   "control": "Catalyst precursor and promoter feed rate, growth temperature and the furnace thermal profile, carrier gas flow and the draw speed, with the aerogel's appearance at the draw point as the operator's real-time signal. Guo et al.'s growth window is 1000 to 1300 degrees Celsius with gas flow of 500 to 5000 standard cubic centimetres a minute, and they report catalyst activity probability of 0.995 with deactivation of 0.005 per millimetre, which is the number that sets how long a tube can grow.",
+   "safety": "Hydrogen and hydrocarbon at 1000 degrees Celsius and above, often with a volatile organometallic catalyst precursor such as ferrocene and a sulphur promoter: flammable gas, hot surfaces and metal-organic handling together. The draw and densification end adds solvent vapour. Respirable fibre and aerogel fragments at the winder are the exposure that distinguishes this route from powder routes, because the material is handled as a low-density airborne solid by design.",
+   "patents": {
+    "note": "Filings cluster on the injector and the thermal profile that make gas-phase growth reproducible, and on the draw and densification train, rather than on the tube. Search the reactor and the spinning head.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run to the end of a campaign and weigh the wall deposit: that mass, divided by run hours, is your real capacity ceiling",
+    "Test strength along a whole spool at intervals, not on a selected sample, and report the distribution rather than the best value",
+    "Hold the recipe and change only reactor diameter: if conversion falls, the thermal gradient is the constraint the authors warn about",
+    "Measure residual catalyst metal in the fibre, because it is the specification most electronics and medical buyers will set"
+   ],
+   "sources": ["guo-2025"]
+  },
+  {
+   "id": "molten-carbonate-co2-electrolysis-carbon",
+   "name": "Molten carbonate electrolysis of carbon dioxide to carbon nanomaterials",
+   "summary": "Carbon dioxide is absorbed into a molten lithium carbonate bath and electrolysed between a metal cathode and an inert oxygen anode, depositing carbon nanotubes or nano-scaffolds on the cathode and releasing oxygen.",
+   "unit_ops": [
+    "carbonate melt preparation and carbon dioxide absorption",
+    "electrolysis cell at melt temperature with inert anode",
+    "cathode harvest and melt separation",
+    "washing to remove entrained carbonate",
+    "drying and classification",
+    "electrolyte make-up and recycle",
+    "oxygen off-gas handling"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Licht and Licht describe a 100 tonne a year carbon dioxide module and a planned 1 million tonne a year facility making about a quarter of a million tonnes of graphene nano-carbons, with a 1 kilotonne unit built from kilns of 3.3 by 1.8 metres plus additional height. Two of the authors state they directly participate in the scale-up of this process, so every figure in this route is a vendor claim and is recorded as one.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 20,
+    "note": "Four new steps for anyone outside molten-salt electrolysis: the melt, the inert anode, the cathode harvest and the carbonate recycle are each unfamiliar. The balance figure is deliberately low because the only published mass numbers come from the firm scaling the route: about 3.7 grams of carbon dioxide consumed per gram of product, no water consumed excluding purification, and no independently measured melt or carbonate loss."
+   },
+   "strengths": [
+    "The sourced electricity figure is the lowest in this family by three orders of magnitude: 0.007 kWh per gram against 0.2 to 10 kWh per gram for chemical vapour deposition, both from the same review",
+    "Cell voltage of 0.8 to 2 volts against about 4 volts for aluminium smelting, at hundreds of milliamps per square centimetre, puts the electrochemistry in a range industry already operates",
+    "Uses carbon dioxide as the feedstock rather than a hydrocarbon, which makes the carbon accounting an argument for the product rather than against it",
+    "A cheaper electrolyte route is named: strontium carbonate at about 1,700 dollars a tonne against lithium carbonate quoted at 10,000 to 75,000 dollars a tonne over 2022 to 2024"
+   ],
+   "watch_outs": [
+    "Every number here comes from authors who state they participate in scaling this process, and the review's own conflict statement says so: treat the comparison with chemical vapour deposition as a vendor claim until someone outside the company repeats it",
+    "The product is temperature-sensitive in a narrow band: 770 degrees Celsius in lithium carbonate gives nanotubes, while 670 degrees in a 50/50 sodium and lithium carbonate melt gives nano-scaffolds instead, so a melt composition or temperature drift changes the product, not just the quality",
+    "Sodium carbonate content changes the outcome above 20 weight per cent, which makes electrolyte make-up a product specification variable",
+    "The leap claimed is large: from a 100 tonne a year module to a 1 million tonne a year facility is four orders of magnitude, and no intermediate operating plant is cited",
+    "A 350 kiloamp industrial cell current is quoted but not tied to a demonstrated carbon cell, so the scale-up of the electrode as well as the chemistry is unproven in the source"
+   ],
+   "failure_modes": [
+    "Anode consumption if the inert anode is not in fact inert at the operating condition, which contaminates the product with anode metal",
+    "Carbonate entrainment in the harvested carbon, giving a product that fails an ash or alkali specification",
+    "Melt composition drift changing the product from nanotubes to scaffolds mid-campaign",
+    "Cathode harvest difficulty at scale: the published runs are 16 hours in a laboratory pot, and there is no sourced evidence of continuous harvesting"
+   ],
+   "control": "Melt temperature and composition, cell voltage and current density, and carbon dioxide concentration in the melt. Licht and Licht's reported run is 16 hours of electrolysis at a carbon dioxide concentration of 0.05 in 770 degree Celsius lithium carbonate, with Muntz brass cathodes in a 304 stainless steel pot and an inert oxygen anode, and they put energy at 2 to 4 gigajoules per tonne of carbon dioxide processed.",
+   "safety": "A molten alkali carbonate bath near 770 degrees Celsius with oxygen evolved at the anode: molten salt burns and splash, oxygen enrichment near hot metal, and alkali dust at harvest and make-up. Water ingress into a molten salt bath is the event to design out. The carbon product itself is reported stable in nitrogen to 1000 degrees Celsius and resistant to oxidation to 600 degrees against about 300 degrees for amorphous carbon, so the dust hazard is respirable rather than reactive.",
+   "patents": {
+    "note": "Filings in this area sit on melt composition, electrode materials and the harvest step rather than on the carbon. Treat the originator's own portfolio as the map of the route, and read it for what is claimed about electrolyte make-up, since that is where the product specification lives.",
+    "examples": []
+   },
+   "first_tests": [
+    "Have an independent laboratory repeat the energy and mass numbers before building anything: the sourced figures all come from the scaling party",
+    "Hold a melt at composition for a long campaign and assay the product hourly, since temperature and sodium content change what is made, not just how much",
+    "Assay the harvested carbon for anode and cathode metals, which is the test that distinguishes a real inert anode from a slowly dissolving one",
+    "Price the electrolyte inventory at the lithium carbonate range quoted, not the strontium alternative, until the cheaper melt is demonstrated on the product you intend to sell"
+   ],
+   "sources": ["licht-2025"]
+  },
+  {
+   "id": "graphite-oxidation-reduction-graphene",
+   "name": "Graphite oxidation and reduction (Hummers-type) to graphene oxide and reduced graphene oxide",
+   "summary": "Graphite is oxidised with permanganate in strong acid to give water-dispersible graphene oxide, which is exfoliated and then chemically or thermally reduced to restore conductivity.",
+   "unit_ops": [
+    "graphite feed sizing",
+    "oxidation in sulphuric acid with permanganate",
+    "quench and peroxide addition",
+    "repeated washing and acid recovery",
+    "exfoliation by sonication or shear",
+    "chemical or thermal reduction",
+    "filtration, drying or spray drying",
+    "effluent treatment for manganese and sulphate"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Hutapea et al. name the chemistry in detail (potassium permanganate, sulphuric acid and sodium nitrate as oxidants; sodium borohydride, hydrazine and ascorbic acid as reductants) and treat it as the established bulk route, but give no yields, concentrations or producers in the text we read, and the review's comparison table was not readable. Record the chemistry as sourced and the scale as inferred from its place in the review.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 70,
+    "note": "A conventional wet chemistry plant can run this, so one new step covers the exfoliation and reduction train. Waste is the dominant number in the family: the washes to remove acid and manganese are many times the product mass, which is why effluent treatment, not reaction, sets the plant footprint."
+   },
+   "strengths": [
+    "Ordinary chemical engineering unit operations throughout: stirred reactors, filtration and drying, with no furnace above a kiln and no vacuum",
+    "Graphene oxide disperses in water, so the intermediate can be sold, shipped and formulated without solvents",
+    "The oxidation level is a dial: it sets dispersibility and the defect level, so one plant can serve several specifications",
+    "Feedstock is graphite, which is traded with known specifications and several suppliers"
+   ],
+   "watch_outs": [
+    "The product is not graphene: reduction restores conductivity only partly, and the defect level that survives is what the customer actually buys",
+    "Manganese and sulphate in the effluent are the permitting issue, and they scale with product, not with plant sophistication",
+    "Hydrazine as a reductant brings a toxicology problem into the plant that ascorbic acid avoids at a cost in performance; the review names all three without ranking them",
+    "The washing train, not the reactor, decides both capital and yield, and it is the step most often sized from laboratory practice"
+   ],
+   "failure_modes": [
+    "Thermal runaway during permanganate addition, which is the classic hazard of this chemistry at scale",
+    "Incomplete washing leaving residual acid or manganese that shows up as corrosion or catalysis in the customer's product",
+    "Restacking of sheets during drying, so a material that was exfoliated in suspension is sold as graphite powder",
+    "Over-reduction or over-oxidation moving the defect ratio outside the customer's window, which is a specification failure rather than a visible defect"
+   ],
+   "control": "Oxidant to graphite ratio, addition rate and bath temperature during oxidation; then reductant choice, temperature and time. The ratio of the defect to graphitic Raman bands is the cheapest in-process measure of the result, and Hutapea et al. use it throughout their comparison of routes.",
+   "safety": "Strong acid plus permanganate is an exothermic oxidation with a documented history of runaways: the addition step needs cooling capacity, an addition-rate interlock and a quench plan, not just a procedure. Peroxide quench adds oxygen release. If hydrazine is the reductant, it brings its own toxicity and flammability regime. Dried product is a respirable fine powder.",
+   "patents": {
+    "note": "The base chemistry is long out of patent. Live filings are on the continuous or flow version of the oxidation, on washing and acid recovery, and on reduction chemistries that avoid hydrazine. Search the process train, not the material.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the oxidation addition at plant cooling capacity, not laboratory capacity, and record the temperature excursion: this is the step that decides whether the plant is buildable",
+    "Weigh the wash water per kilogram of product and cost the effluent treatment before costing the reactor",
+    "Measure the defect ratio on dried product, not on suspension, so restacking shows up",
+    "Qualify one reductant against the customer's performance test before choosing between hydrazine and ascorbic acid, since the safety case follows that choice"
+   ],
+   "sources": ["hutapea-2025"]
+  },
+  {
+   "id": "liquid-phase-exfoliation-graphene",
+   "name": "Liquid phase exfoliation of graphite to few-layer graphene",
+   "summary": "Graphite is dispersed in a matched solvent or surfactant solution and split into few-layer sheets by sonication, high-shear mixing or microfluidisation, then classified by centrifugation to remove unexfoliated material.",
+   "unit_ops": [
+    "graphite dispersion in solvent or surfactant solution",
+    "sonication, high-shear mixing or microjet homogenisation",
+    "centrifugal classification",
+    "concentration or solvent exchange",
+    "drying or formulation into an ink or masterbatch",
+    "solvent recovery",
+    "recycle of unexfoliated graphite"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Hutapea et al. report concentrations below 0.1 milligrams per millilitre in pure organic solvents of 30 to 40 millijoules per square metre surface tension, up to about 1 milligram per millilitre with organic salts such as sodium citrate after two hours of sonication giving one to three layers, and about 0.29 milligrams per millilitre with Triton X-100 surfactant giving sheets one to three nanometres thick, under five layers, with a flake area of 46.83 square micrometres and over 80 per cent still dispersed after 700 hours.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 25,
+    "note": "Mixing, centrifugation and drying are standard, so the new step is the classification and recycle loop that decides yield. Balances are poor because most of the graphite fed comes back unexfoliated: the sourced concentrations are tenths of a milligram per millilitre, so the recycle stream is the main stream and whether it can be re-exfoliated decides the economics."
+   },
+   "strengths": [
+    "No chemistry: the sheets are not oxidised, so the defect level is set by the starting graphite rather than by the process",
+    "Equipment is conventional process plant, and Hutapea et al. show the lever is formulation, with additives moving concentration about tenfold",
+    "Dispersion stability can be designed in: over 80 per cent still dispersed after 700 hours on the sourced surfactant system, which is what an ink customer buys",
+    "Intercalation is a documented pre-step: potassium intercalation widened interlayer spacing from 0.34 to about 0.53 nanometres in the same review"
+   ],
+   "watch_outs": [
+    "Concentration is the whole problem: under 0.1 milligrams per millilitre in pure solvent means almost all of what you pump is solvent, and solvent recovery becomes the plant",
+    "The additives that raise concentration stay in the product, so surfactant removal or tolerance has to be agreed with the customer before the route is chosen",
+    "Ionic liquids give high concentration and few layers but Hutapea et al. name price and viscosity as the limits, so they are a laboratory answer at present",
+    "Sonication does not scale by making the bath bigger: energy per unit volume falls, which is why the published high-concentration results are hard to reproduce at plant size",
+    "Flake size and layer number are a distribution, not a value, and centrifugal classification trades yield for tightness every time"
+   ],
+   "failure_modes": [
+    "Reaggregation during drying or concentration, giving a powder that behaves as graphite",
+    "Defect generation by over-sonication, which converts a low-defect route into a high-defect one",
+    "Solvent residue in the dried product when high-boiling amides are used, which is a specification failure in electronics",
+    "Classification drift producing lots with the same assay but different flake-size distributions, which customers detect as inconsistent performance"
+   ],
+   "control": "Solvent surface tension match, additive type and concentration, energy input per unit volume and time, and centrifuge speed and time. The sourced solvent window is 30 to 40 millijoules per square metre surface tension for amide solvents; the sourced sonication time for the one milligram per millilitre result is two hours.",
+   "safety": "The hazard sits in the solvents rather than the material: the amides named in the review are reproductive toxins with occupational limits that dictate containment, and their recovery loop is the main process safety item. Sonication and high-shear equipment add noise and aerosol generation. Dried few-layer graphene is a respirable fine powder.",
+   "patents": {
+    "note": "Filings concentrate on the exfoliation hardware and on additive packages that raise concentration, since the material itself is not novel. Search the mixer, the homogeniser and the formulation.",
+    "examples": []
+   },
+   "first_tests": [
+    "Report concentration and flake-size distribution together: either alone can be made to look good at the other's expense",
+    "Re-exfoliate the centrifuge underflow and see whether it yields: if it does not, your graphite consumption is several times your product",
+    "Measure energy per unit volume as you scale the vessel, and expect the published concentration to fall with it",
+    "Agree a surfactant or solvent residue limit with the customer before picking the additive, because that choice is hard to reverse"
+   ],
+   "sources": ["hutapea-2025"]
+  },
+  {
+   "id": "flash-joule-heating-graphene",
+   "name": "Flash Joule heating of waste carbon to turbostratic graphene",
+   "summary": "A conductive carbon source that is not graphene is packed between electrodes and hit with a capacitor discharge, heating it to graphitising temperature in under a second and leaving turbostratic graphene with no solvent and no furnace.",
+   "unit_ops": [
+    "feedstock sizing, drying and conductivity adjustment",
+    "packing and compaction between electrodes",
+    "capacitor bank charge",
+    "flash discharge",
+    "cool-down and discharge of product",
+    "volatile and off-gas capture",
+    "sieving and packaging"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Rice University holds a granted patent on the method (US12054391, 2024), which describes synthesising graphene by applying a voltage pulse across a conductive carbon source that is substantially not graphene. No capacity, cost or operating plant is recorded in the sources read here, so the maturity is recorded as demonstration on the strength of the patent and the published method alone.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 15,
+    "note": "Four new steps because nothing in it resembles ordinary process plant: pulsed power, electrode packing, sub-second thermal processing and the off-gas capture that comes with flashing a mixed feedstock. The balance figure is low and uncertain because none of the sources read here gives a mass yield; what is sourced is the method, not its accounting."
+   },
+   "strengths": [
+    "No solvent, no furnace and no catalyst, which removes three of the cost centres that dominate the other routes in this family",
+    "Takes conductive waste carbon rather than graphite, so the feedstock can be a liability someone pays to remove",
+    "Sub-second residence time means the equipment is small for the throughput it processes, which changes the capital shape of the plant",
+    "The intellectual property position is clear and public: a granted United States patent naming the method, which makes the route easy to assess rather than guess at"
+   ],
+   "watch_outs": [
+    "The product is turbostratic, not AB-stacked: it is a different material from exfoliated graphene and has to be qualified separately with every customer",
+    "Feedstock conductivity has to be engineered, which quietly reintroduces a preparation step the route is supposed to avoid",
+    "Pulsed power at the scale needed is an electrical engineering project, and grid impact and power quality are a siting constraint rather than a design detail",
+    "None of the sources read here gives mass yield, energy per kilogram or cost, so any business case is currently built on figures that are not in the public record"
+   ],
+   "failure_modes": [
+    "Incomplete conversion in the centre of the charge when packing density or contact resistance varies across the electrode",
+    "Electrode erosion contaminating the product with electrode metal",
+    "Uncontrolled release of volatiles from a mixed waste feedstock during the flash, which is both an emissions and a pressure event",
+    "Batch-to-batch variability tracking feedstock variability, which is the price of taking waste as a feed"
+   ],
+   "control": "Pulse voltage and duration, charge packing density and contact resistance, and feedstock conductivity and moisture. Because the thermal history is set by the discharge rather than by a controller, the controlled variables are electrical and mechanical, not thermal.",
+   "safety": "A capacitor bank discharging into a packed solid is a stored-energy hazard first: arc flash, electrode ejection and pressure release from flashed volatiles. The feedstock may carry whatever came with the waste stream it was made from, so characterise it before flashing rather than after. Product handling is respirable fine powder as in the other routes.",
+   "patents": {
+    "note": "This is the one route in the family where the method itself is the claimed invention rather than the apparatus around it, which makes the patent the first thing to read and freedom to operate a real question. Nothing here is freedom-to-operate advice: take that from a qualified attorney.",
+    "examples": [
+     {
+      "number": "US12054391",
+      "title": "Flash joule heating synthesis method and compositions thereof",
+      "assignee": "Rice University (William Marsh Rice University)",
+      "year": "2024",
+      "url": "https://patents.google.com/patent/US12054391"
+     }
+    ]
+   },
+   "first_tests": [
+    "Publish a mass yield per flash before anything else, because the public record does not contain one",
+    "Flash the same feedstock at three packing densities and assay the centre and the edge of the charge separately",
+    "Qualify the turbostratic product against a customer test, not against a graphene specification written for exfoliated material",
+    "Model the grid connection for the pulse duty before choosing a site"
+   ],
+   "sources": ["tour-patent-2024"]
+  },
+  {
+   "id": "silane-cvi-silicon-carbon-anode",
+   "name": "Silane chemical vapour infiltration of porous carbon for silicon anodes",
+   "summary": "Silane is decomposed inside the pores of a porous carbon scaffold at moderate temperature, depositing amorphous nano-silicon within the pore volume so that lithiation expansion is absorbed by the scaffold instead of the electrode.",
+   "unit_ops": [
+    "porous carbon scaffold manufacture or purchase",
+    "scaffold drying and loading",
+    "silane chemical vapour infiltration in a fluidised bed, rotary or continuous-flow reactor",
+    "optional carbon overcoat by hydrocarbon deposition",
+    "passivation and discharge",
+    "classification and blending with graphite",
+    "silane abatement and hydrogen handling"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Zeng et al. record that Group14 Technologies introduced this architecture in 2016 and released its SCC55 material commercially in 2022, at gram to kilogram scale, with third-party testing using kilogram-scale continuous manufacturing. They give no plant capacity in tonnes a year or gigawatt hours. Group14 holds a granted patent on passivated silicon-carbon composites made by chemical vapour infiltration into a porous carbon scaffold (US12046744, 2024).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 20,
+    "note": "Two new steps for a battery materials maker: the infiltration itself and the silane handling train. Zeng et al. name gas utilisation and exhaust losses as a scale-up problem, which is why the balance figure is below half: a long infiltration at low silane partial pressure means much of the silane fed leaves unreacted or deposits where it is not wanted."
+   },
+   "strengths": [
+    "The expansion problem is solved structurally rather than chemically: Zeng et al. report about 26 per cent volume expansion for the blended material at 450 to 650 milliamp hours a gram, comparable to graphite, against about 60 to 80 per cent for other silicon-carbon composites at about 600",
+    "Published performance is strong and broad: final capacities of 748 to 1502.8 milliamp hours a gram across their table, first-cycle efficiencies of 74.64 to 92.9 per cent, and 1301 milliamp hours a gram held over 800 cycles at 1 C in one study",
+    "A commercial product exists and has been through third-party testing at kilogram scale, which is further than most routes in this family",
+    "The scaffold is a purchasable input: commercial porous carbon at 0.85 cubic centimetres a gram pore volume and hard carbons at 0.6 to 1.0 are named in the same table, so the front end need not be built"
+   ],
+   "watch_outs": [
+    "Deposition uniformity fights cost directly: Zeng et al. say the process needs long reaction times, and that faster deposition causes surface-weighted silicon growth and pore blockage, which is the central trade of the route",
+    "Infiltration times in the sourced table run from 45 minutes to 14 hours, with one fluidised bed example at 560 degrees Celsius for 340 minutes at 2.5 litres a minute: a plant sized on the short end is sized on the easy product",
+    "Calendering can collapse the pores that make the route work, so a particle-level gain does not survive to the electrode unless the electrode is designed with it",
+    "Batch-to-batch reproducibility is rarely reported in the literature the authors review, which is the number a cell maker will ask for first",
+    "Most published results come from dilute half-cell loadings; the authors call for areal capacities near or above 3 milliamp hours per square centimetre and full-cell metrics, so discount any datasheet that does not give them",
+    "The cost projection in circulation, below 125 dollars a kilowatt hour at pack level, is a model output from the company's own BatPaC analysis, not a demonstrated manufacturing cost, and the review says so"
+   ],
+   "failure_modes": [
+    "Pore mouth blockage early in the infiltration, leaving silicon on the outside of the particle where it expands against the electrode",
+    "Silane depletion down a fixed bed, so the bottom and top of the charge carry different silicon loadings",
+    "Pore collapse during electrode calendering, which turns a 26 per cent expansion material into a 60 per cent one",
+    "First-cycle efficiency falling with silicon content, which is visible across the sourced table and sets a ceiling on how much silicon is useful"
+   ],
+   "control": "Deposition temperature, silane partial pressure and flow, and infiltration time, against the scaffold's pore volume as the target. The sourced window is about 400 to 560 degrees Celsius: examples include silane in argon at 500 degrees with 30 millilitres a minute of silane and 200 of argon for 10 hours followed by an acetylene coat at 550 degrees for 15 hours, a 9 to 1 argon to silane mix at 400 degrees for 360 minutes, and a 5 to 95 silane to argon mix at 430 degrees for 90 minutes. Silicon content in the sourced studies runs from about 5 to about 80 weight per cent.",
+   "safety": "Silane is pyrophoric and its handling, abatement and leak detection are the plant: this is the step that decides where the plant can be built and who will insure it. Hydrogen is released by the decomposition. Pore-filled silicon-carbon powder is reactive to moisture and air until passivated, which is why the sourced route includes a passivation step and why discharge is the hazardous operation rather than the reaction.",
+   "patents": {
+    "note": "This route has an active and specific portfolio from the firm that commercialised it, written around chemical vapour infiltration into a porous carbon scaffold and the passivation of the resulting composite. Read it before designing a process, and take freedom-to-operate advice from a qualified attorney rather than from this library.",
+    "examples": [
+     {
+      "number": "US12046744",
+      "title": "Passivated silicon-carbon composite materials",
+      "assignee": "Group14 Technologies Inc",
+      "year": "2024",
+      "url": "https://patents.google.com/patent/US12046744"
+     }
+    ]
+   },
+   "first_tests": [
+    "Report areal capacity at or above 3 milliamp hours per square centimetre in a full cell, which the review names as the missing measurement, before reporting anything else",
+    "Section particles after infiltration and measure the silicon profile from surface to centre: that profile is the route's real quality metric",
+    "Calender a real electrode and re-measure expansion, because the 26 per cent figure belongs to the particle, not the coating",
+    "Run ten consecutive batches and publish the spread in silicon content and first-cycle efficiency, since the literature the authors reviewed rarely does",
+    "Meter silane in and silicon deposited: the gap is the gas utilisation problem the authors name, and it is a cost, an emission and an abatement load at once"
+   ],
+   "sources": ["zeng-2026", "g14-patent-2024"]
+  },
+  {
+   "id": "silica-aerogel-sol-gel-drying",
+   "name": "Silica aerogel by sol-gel followed by supercritical or ambient pressure drying",
+   "summary": "A silica sol is gelled, aged, solvent-exchanged and surface-modified, then dried either by supercritical carbon dioxide extraction or at ambient pressure after silylation, giving a monolith, blanket or granule with porosity above 80 per cent.",
+   "unit_ops": [
+    "sol preparation from alkoxide or water glass",
+    "gelation and ageing",
+    "solvent exchange to ethanol or liquid carbon dioxide",
+    "surface modification by silylation",
+    "supercritical carbon dioxide extraction, or ambient pressure drying",
+    "fibre or polymer reinforcement and lamination for composites",
+    "cutting, calendering and packaging",
+    "solvent and carbon dioxide recovery"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Cabot holds a granted patent on making an aerogel-containing blanket from a water-based slurry of hydrophobic aerogels, fibres and a wetting agent, dried and calendared (US8021583, 2011), which shows the composite form has been a commercial manufacturing problem for well over a decade. Rushd et al. give the material properties but name no producers and no cost figures in the text read here.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 35,
+    "note": "Two new steps for a wet chemistry plant: the solvent exchange and whichever drying route is chosen. The balance figure reflects the solvent, not the silica: multiple exchanges mean solvent inventory and recovery dominate the mass flow, and the silylation reagents leave as chlorinated or siloxane by-products."
+   },
+   "strengths": [
+    "The property is exceptional and well characterised: Rushd et al. give porosity of 80 to 99.8 per cent, specific surface area of 500 to 1200 square metres a gram, pore volume above 4 cubic centimetres a gram for pristine material, and thermal conductivity as low as 0.015 to 0.020 watts per metre kelvin",
+    "There is a documented engineering path from a fragile monolith to a usable product: fibre reinforcement raises flexural strength to roughly 1 to 5 megapascals from a monolithic compressive strength of 0.01 to 0.30",
+    "Hydrophobicity is controllable and measurable: a water contact angle of 130 to 150 degrees after silylation, with moisture uptake falling from 10 to 20 weight per cent untreated to below 5 per cent modified",
+    "A cheaper feedstock route exists and is under active investigation: sodium silicate in place of the alkoxides"
+   ],
+   "watch_outs": [
+    "Reinforcement costs you the property you are selling: thermal conductivity rises from 0.015 to 0.020 for pristine material to 0.025 to 0.035 for fibre-reinforced composites and 0.040 to 0.080 for polymer-crosslinked ones, so the product specification and the mechanical specification pull in opposite directions",
+    "Supercritical extraction is a pressure-vessel batch operation with a long cycle, so capacity comes from vessel count rather than vessel size, and the carbon dioxide loop is a plant of its own",
+    "Ambient pressure drying removes the pressure vessel but adds silylation chemistry with TMCS, HMDS or MTMS, which trades capital for reagent cost and a chlorinated by-product stream",
+    "The sources read here give no drying pressure, temperature or duration and no cost figures, so cycle time and cost have to be established by the project rather than taken from the literature",
+    "Ageing time and temperature are named as a balance to be struck without published values, which means the slowest step in the plant is the least documented one"
+   ],
+   "failure_modes": [
+    "Gel cracking during drying when capillary stress exceeds the aged network's strength, which is the failure the whole silylation and supercritical choice exists to prevent",
+    "Shrinkage in ambient pressure drying when silylation is incomplete, giving a dense xerogel rather than an aerogel",
+    "Dust generation and shedding from blankets in service, which is both a performance loss and an exposure issue at the customer",
+    "Moisture uptake in use on under-modified material, which raises thermal conductivity in service rather than on test"
+   ],
+   "control": "Sol composition and water to alkoxide ratio, gelation and ageing time and temperature, completeness of solvent exchange, and silylation reagent and time; then either pressure and temperature above the carbon dioxide critical point of 31.1 degrees Celsius for supercritical extraction, or the drying profile for the ambient route. Contact angle and moisture uptake are the practical in-process measures of whether modification is complete.",
+   "safety": "Two distinct safety cases depending on the drying route. Supercritical extraction is a high-pressure vessel operation with a large carbon dioxide inventory: asphyxiation and stored-energy release are the hazards, and relief sizing is the design issue. Ambient pressure drying replaces that with flammable solvent inventory and chlorosilane chemistry, which releases hydrogen chloride on contact with moisture. Both routes end with a low-density respirable silica dust at cutting and packaging.",
+   "patents": {
+    "note": "The monolith is old art. Live filings are on composite forms: blankets, slurry-cast sheets, reinforcement schemes and the drying train that makes them continuous. Search the composite and the drying step, not the aerogel.",
+    "examples": [
+     {
+      "number": "US8021583",
+      "title": "Aerogel containing blanket",
+      "assignee": "Cabot Corp",
+      "year": "2011",
+      "url": "https://patents.google.com/patent/US8021583"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure thermal conductivity on the reinforced product you intend to sell, not on a pristine monolith: the sourced ranges differ by a factor of four",
+    "Time a full supercritical cycle at production vessel size including fill, extraction and depressurisation, because cycle time, not reaction, is the capacity",
+    "Run the ambient pressure route to the same density target and compare total cost including reagents and by-product handling before choosing between the two",
+    "Age gels for two and for four times your laboratory ageing time and compare crack rate, since ageing is the published unknown",
+    "Test moisture uptake after a humidity soak, not on fresh material, because that is the number that decides in-service performance"
+   ],
+   "sources": ["rushd-2026", "cabot-patent-2011"]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Selling carbon nanotubes into a price-sensitive bulk market such as conductive additives",
+   "prefer": "fluidised-bed-cvd-cnt",
+   "why": "The only route here with a sourced commodity price behind it, at 100 to 200 dollars a kilogram under 95 per cent purity. Build the programme around the argon and hydrocarbon recovery loop and the electricity meter, because Licht and Licht's 0.2 to 10 kWh per gram range is where the business case lives or dies."
+  },
+  {
+   "if": "The product is a continuous fibre, tape or film rather than a powder",
+   "prefer": "floating-catalyst-cvd-cnt-fibre",
+   "why": "It makes the assembled product in one pass, which no powder route can. Accept that Guo et al. name reactor gas dynamics and furnace wall deposition as unsolved at scale, and plan the project around run length between cleans and the property distribution along a spool."
+  },
+  {
+   "if": "Carbon dioxide feedstock and low electricity per gram are the point of the project",
+   "prefer": "molten-carbonate-co2-electrolysis-carbon",
+   "why": "The sourced electricity figure of 0.007 kWh per gram is three orders of magnitude below chemical vapour deposition in the same review. Treat every number as a vendor claim, because the authors state they participate in scaling it, and make independent replication the first milestone rather than a later one."
+  },
+  {
+   "if": "A conventional wet chemistry plant wants a graphene product it can sell tonnes of",
+   "prefer": "graphite-oxidation-reduction-graphene",
+   "why": "It uses the unit operations the plant already has. Size the washing train and the manganese and sulphate effluent treatment first, and run the permanganate addition at plant cooling capacity before anything else: that step decides whether the plant is buildable."
+  },
+  {
+   "if": "The customer needs low-defect sheets and will not accept an oxidised and reduced material",
+   "prefer": "liquid-phase-exfoliation-graphene",
+   "why": "It leaves the sheet chemistry alone, so the defect level comes from the graphite. Design around concentration: at under 0.1 milligrams per millilitre in pure solvent the plant is a solvent recovery plant, and whether the unexfoliated underflow can be re-exfoliated decides the graphite bill."
+  },
+  {
+   "if": "The feedstock is conductive waste carbon and capital intensity matters more than a known specification",
+   "prefer": "flash-joule-heating-graphene",
+   "why": "No solvent, no furnace, no catalyst and a sub-second residence time. Go in knowing that the product is turbostratic and must be qualified separately, that none of the public sources read here gives a mass yield or energy per kilogram, and that the method itself is under a granted patent."
+  },
+  {
+   "if": "Making silicon anode material for cells that have to survive calendering and a real electrode",
+   "prefer": "silane-cvi-silicon-carbon-anode",
+   "why": "It is the only route here where the expansion problem is solved structurally, at about 26 per cent against 60 to 80 for other silicon-carbon composites. Budget for silane handling as the plant-defining item, and treat deposition uniformity against cycle time as the trade the whole project turns on."
+  },
+  {
+   "if": "Selling thermal insulation performance rather than a nanomaterial",
+   "prefer": "silica-aerogel-sol-gel-drying",
+   "why": "The property is exceptional and well characterised, and there is a documented path from fragile monolith to usable blanket. Choose the drying route on total cost, not on capital: supercritical extraction buys a pressure vessel and a carbon dioxide loop, ambient pressure drying buys chlorosilane chemistry and a by-product stream."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published mass and energy balance for flash Joule heating at kilogram scale",
+   "why_thin": "The method is granted and public (US12054391, Rice University, 2024) and the route removes solvent, furnace and catalyst at once, which should make it the cheapest graphene route in this family. But none of the sources read here gives a mass yield, an energy per kilogram or a cost, so every comparison with exfoliation or oxidation is currently an argument from first principles. Whoever publishes a measured balance on a kilogram batch, with the product characterised against a customer specification rather than against graphene, settles a question the field is arguing about without data.",
+   "source": "tour-patent-2024"
+  },
+  {
+   "idea": "Independent replication of molten carbonate carbon dioxide electrolysis energy and mass numbers",
+   "why_thin": "Licht and Licht report 0.007 kWh per gram of electricity, about 3.7 grams of carbon dioxide consumed per gram of product, no water consumption excluding purification, and 2 to 4 gigajoules per tonne of carbon dioxide processed, against 0.2 to 10 kWh per gram for chemical vapour deposition. The review's own conflict statement records that two authors directly participate in the scale-up of this process. A single independent laboratory repeating the energy and mass balance on the same melt and product would either validate the best decarbonisation claim in carbon nanomaterials or close it, and nobody appears to have published one.",
+   "source": "licht-2025"
+  },
+  {
+   "idea": "Batch-to-batch reproducibility data for silicon chemical vapour infiltration",
+   "why_thin": "Zeng et al. review dozens of studies reporting capacities from 748 to 1502.8 milliamp hours a gram and first-cycle efficiencies from 74.64 to 92.9 per cent, and then note that batch-to-batch reproducibility is rarely reported at all. For a material a cell maker has to qualify, the spread across ten consecutive batches matters more than the best single result. The same gap applies to areal capacity: the authors call for 3 milliamp hours per square centimetre and above in full cells, and most published work is dilute half-cell data.",
+   "source": "zeng-2026"
+  },
+  {
+   "idea": "Carbon nanotube fibre strength reported as a distribution along a spool",
+   "why_thin": "Guo et al. collect fibre strengths from 2.2 to 9.6 gigapascals on treated samples, against 80 to 100 gigapascals quoted for the aerospace case, which they present as conceptual. Every figure is a selected sample. For a product sold by the metre, the number that decides whether it can be designed with is the lowest strength in a kilometre, not the highest in a centimetre. No source read here reports one.",
+   "source": "guo-2025"
+  },
+  {
+   "idea": "Published drying cycle times and costs for aerogel manufacture",
+   "why_thin": "Rushd et al. give an unusually complete set of material properties, from 80 to 99.8 per cent porosity to 0.015 watts per metre kelvin conductivity and 130 to 150 degree contact angles, and then give no drying pressure, temperature or duration and no cost. Since cycle time sets capacity in a batch pressure-vessel plant and reagent cost sets it in the ambient route, the two numbers that decide which drying route to build are the two the literature does not publish.",
+   "source": "rushd-2026"
+  }
+ ],
+ "source_list": {
+  "licht-2025": {
+   "title": "Carbon Nanotube Production Pathways: A Review of Chemical Vapor Deposition and Electrochemical CO2 Conversion, Such as C2CNT",
+   "publisher": "Crystals, MDPI (Licht and Licht; the authors state they participate in the scale-up of the C2CNT process), doi 10.3390/cryst15100887",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2073-4352/15/10/887"
+  },
+  "guo-2025": {
+   "title": "Advancing Carbon Nanotube Fibers: Addressing Challenges from Production to Application",
+   "publisher": "ACS Central Science (Guo, Dong, Han, Jiang, Sun, Sun, Zhang and Peng), doi 10.1021/acscentsci.5c00155",
+   "year": 2025,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12203435/"
+  },
+  "hutapea-2025": {
+   "title": "Comprehensive Review of Graphene Synthesis Techniques: Advancements, Challenges, and Future Directions",
+   "publisher": "Micro, MDPI (Hutapea, Manik, Ndruru, Huang, Goei, Tok and Siburian), doi 10.3390/micro5030040",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2673-8023/5/3/40"
+  },
+  "zeng-2026": {
+   "title": "Silicon-Deposited Porous Carbon Anodes: A Design Paradigm for Next-Generation High-Energy-Density Lithium-Ion Batteries",
+   "publisher": "Nano Letters 26(40), 13713 to 13729 (Zeng, Li, Mollania, Mejia-Centeno, Khan, Tian, Cabot and Sun), doi 10.1021/acs.nanolett.6c03725",
+   "year": 2026,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13674327"
+  },
+  "rushd-2026": {
+   "title": "Silica Aerogel Composites: Synthesis, Characterization and Applications",
+   "publisher": "Catalysts 16(9), 820, MDPI (Rushd, Arifuzzaman, Rahman, Hoque and Rahman), doi 10.3390/catal16090820",
+   "year": 2026,
+   "url": "https://www.mdpi.com/2073-4344/16/9/820"
+  },
+  "tour-patent-2024": {
+   "title": "Flash joule heating synthesis method and compositions thereof (US12054391)",
+   "publisher": "United States Patent and Trademark Office, assignee Rice University (William Marsh Rice University)",
+   "year": 2024,
+   "url": "https://patents.google.com/patent/US12054391"
+  },
+  "g14-patent-2024": {
+   "title": "Passivated silicon-carbon composite materials (US12046744)",
+   "publisher": "United States Patent and Trademark Office, assignee Group14 Technologies Inc",
+   "year": 2024,
+   "url": "https://patents.google.com/patent/US12046744"
+  },
+  "cabot-patent-2011": {
+   "title": "Aerogel containing blanket (US8021583)",
+   "publisher": "United States Patent and Trademark Office, assignee Cabot Corp",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US8021583"
+  }
+ }
+}
