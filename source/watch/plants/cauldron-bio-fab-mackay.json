@@ -1,0 +1,81 @@
+{
+ "slug": "cauldron-bio-fab-mackay",
+ "name": "Cauldron Bio-fab",
+ "org": "Cauldron Ferm",
+ "tech": "Hyper-fermentation, a continuous precision fermentation process using proprietary media, run as a contract manufacturing plant for engineered-microbe products",
+ "sector": "synbio",
+ "country": "Australia",
+ "place": "Mackay, Queensland",
+ "lat": -21.14,
+ "lon": 149.19,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "Projected at more than 1,000 tonnes of product a year; the company's existing demonstration plant in New South Wales is 25,000 litres, and one report notes the planned plant is smaller than the 200,000 litre and larger reactors usually called commercial scale",
+ "target": "Build the first end-to-end contract plant for precision fermented products in the Asia-Pacific region, at a capital cost the company says is 40 per cent below a conventional fed-batch line of equivalent output",
+ "watch": [
+  "unit-economics",
+  "feedstock",
+  "financing",
+  "scale-physics"
+ ],
+ "why": "A first-of-a-kind continuous precision fermentation plant, and a test of the claim that continuous beats fed-batch on capital cost. The sugar feedstock that makes Mackay attractive is also the industry's bottleneck.",
+ "updates": [
+  {
+   "date": "2024-09-30",
+   "status": "planned",
+   "text": "The Queensland Government backed the Cauldron Bio-fab at Mackay through its Industry Partnership Program. The company called it a first-of-a-kind facility and said it would be the first and largest end-to-end contract manufacturer for precision fermented bioproducts in the Asia-Pacific region, with projected annual production of more than 1,000 tonnes against its current 25,000 litre demonstration plant in New South Wales. No funding amount or construction timeline was given.",
+   "src": [
+    "bw-ipp"
+   ]
+  },
+  {
+   "date": "2024-10-23",
+   "status": "planned",
+   "text": "Reporting on the design said the hyper-fermentation line delivers over 275 per cent more product volume than a 500,000 litre fed-batch line, needs 40 per cent less capital expenditure and cuts manufacturing cost by up to half, using the company's proprietary media. The technology is described as overcoming the known problems of continuous fermentation rather than as conventional continuous operation.",
+   "src": [
+    "fn-design"
+   ]
+  },
+  {
+   "date": "2025-09-27",
+   "status": "planned",
+   "text": "A feature on Mackay's fermentation cluster, built around the A$18m upgrade of the QUT Pioneer BioPilot, reported that no company anywhere has shown large-scale food production by precision fermentation to be economically viable, that sugar feedstock is a significant bottleneck, and that Cauldron's planned Mackay plant is commercial in name but smaller than the 200,000 litre and larger reactors normally used at commercial scale. It noted one Australian company had to brew in Wuhan for lack of local capacity.",
+   "src": [
+    "fa-biopilot"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bw-ipp",
+   "title": "Cauldron Receives Queensland Government Support to Develop First of a Kind Biomanufacturing Facility",
+   "publisher": "Business Wire (company release)",
+   "date": "2024-09-30",
+   "url": "https://www.businesswire.com/news/home/20240930625149/en/Cauldron-Receives-Queensland-Government-Support-to-Develop-First-of-a-Kind-Biomanufacturing-Facility"
+  },
+  {
+   "id": "fn-design",
+   "title": "Cauldron Ferm's new precision fermentation facility in Queensland set to reduce production cost, raise capacity",
+   "publisher": "FoodNavigator",
+   "date": "2024-10-23",
+   "url": "https://www.foodnavigator.com/Article/2024/10/23/cauldron-ferm-s-new-precision-fermentation-facility-in-queensland-set-to-reduce-production-cost-raise-capacity/"
+  },
+  {
+   "id": "fa-biopilot",
+   "title": "$18m bioreactor upgrade in sugar country aims high but scaling challenges loom",
+   "publisher": "Forbes Australia",
+   "date": "2025-09-27",
+   "url": "https://www.forbes.com.au/covers/innovation/18m-bioreactor-upgrade-in-sugar-country-aims-high-but-scaling-challenges-loom/"
+  }
+ ],
+ "vendor": "The capital cost saving, the 275 per cent volume claim and the tonnage projection are the company's own statements. Money is in Australian dollars, as the source gives it.",
+ "seats": {
+  "investor": "The whole case is a capital cost claim: 40 per cent less than fed-batch for the same output. Ask for the quote behind it, not the percentage.",
+  "board": "Two years from government backing with no construction date and no funding figure published. Treat the start of construction as the real decision.",
+  "cto-founder": "A contract plant needs several customers to fill it, and each one brings its own organism. Changeover and cleaning set the real capacity.",
+  "engineer": "Continuous fermentation fails on contamination and on strain stability over long runs, not on volume. Sterility boundaries and run length are the design.",
+  "scientist": "Productivity gains come from the media and the organism. Holding titre over a continuous run is a different experiment from a good batch.",
+  "policy": "Queensland is backing it to turn sugar country into a fermentation cluster. One published report says the sugar supply is itself the bottleneck."
+ },
+ "checked": "2026-12-17"
+}

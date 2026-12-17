@@ -8,10 +8,10 @@
  "place": "Coronel Xavier Chaves, Minas Gerais",
  "lat": -21.03,
  "lon": -44.22,
- "status": "commissioning",
+ "status": "ramping",
  "gate": "D",
- "capacity": "Not stated in the sources used here; products planned are ferro-tin and a ferro-tantalum-niobium alloy",
- "target": "First sales planned for early 2025 (not confirmed in the sources used here)",
+ "capacity": "The company says the industrial plant is designed for 12,000 tonnes a year, starting with five electrolytic cells and adding cells as demand grows; the pilot plant was reported at about 400 tonnes a year",
+ "target": "Reach full operation, which the company expected by September 2026, and prove the cell in commercial service before the same technology is tried on steel",
  "case": "boston-metal-moe",
  "watch": [
   "scale-physics",
@@ -34,6 +34,14 @@
    "src": [
     "argus-2024-11"
    ]
+  },
+  {
+   "date": "2025-04-06",
+   "status": "ramping",
+   "text": "The company said industrial scale production at Coronel Xavier Chaves would begin the following month, making tantalum, niobium and tin from slags and tailings, with full operation expected by September 2026. It gave a design capacity of 12,000 tonnes a year, production starting in five electrolytic cells with more added as demand grows, investment of R$1bn through 2026, projected annual revenue of R$2bn, 150 direct jobs and up to 300 across the supply chain, and said the factory was built in ten months.",
+   "src": [
+    "ddc-2025-04"
+   ]
   }
  ],
  "sources": [
@@ -50,14 +58,21 @@
    "publisher": "Argus Media",
    "date": "2024-11-26",
    "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2632719-q-a-boston-metal-brazil-s-sales-to-start-in-early-2025"
+  },
+  {
+   "id": "ddc-2025-04",
+   "title": "Boston Metal inicia producao em escala industrial em Minas Gerais",
+   "publisher": "Diario do Comercio",
+   "date": "2025-04-06",
+   "url": "https://diariodocomercio.com.br/economia/boston-metal-inicia-producao-escala-industrial-minas-gerais/"
   }
  ],
- "vendor": false,
+ "vendor": "The capacity, investment, revenue projection and schedule are the company's own statements, reported by the Brazilian press. Money is in Brazilian reais, as the source gives it.",
  "checked": "2026-12-17",
  "seats": {
   "investor": "A smaller, higher-value first market for a steel technology: revenue from tantalum and niobium before green steel is ready.",
-  "board": "Starting with a niche product lets the cell technology earn money and data while the main market matures. Ask what each step proves.",
-  "cto-founder": "A beachhead play: run the core technology on a high-value waste stream first, where the price can carry first-plant costs.",
+  "board": "Full operation was expected by September 2026 against production starting in May 2025. Ask for cell availability and tonnes shipped, not tonnes announced.",
+  "cto-founder": "Modular cells let capacity follow demand instead of one large line. It also means the learning curve is counted in cells, not in plants.",
   "engineer": "Electrolysis cells at very high temperature on a variable slag feed. Electrode life and feed variation are the things to watch.",
   "scientist": "Molten oxide electrolysis separates metals from oxides with electricity. Slag chemistry varies more than ore does.",
   "policy": "Turns mining waste into critical metals in Brazil. A model for recovering value from tailings and slag."
