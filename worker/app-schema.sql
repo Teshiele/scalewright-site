@@ -64,13 +64,6 @@ CREATE TABLE IF NOT EXISTS brief_firms (brief_id TEXT NOT NULL, ref TEXT NOT NUL
   reminded TEXT, status TEXT NOT NULL, reason TEXT, note TEXT, capacity_date TEXT, responded TEXT, introduced TEXT, reply14 TEXT, outcome60 TEXT,
   asked14 TEXT, asked60 TEXT, PRIMARY KEY (brief_id, ref));
 CREATE INDEX IF NOT EXISTS brief_firms_ref ON brief_firms (ref);
--- Anonymous questions on a brief: a manufacturer that received it asks, the buyer answers. Neither side's identity is
--- shown, and contact details are stripped from the text. shared = 1 shows the answer to every manufacturer on the brief.
-CREATE TABLE IF NOT EXISTS brief_qs (id INTEGER PRIMARY KEY AUTOINCREMENT, brief_id TEXT NOT NULL, ref TEXT NOT NULL, created TEXT NOT NULL,
-  q TEXT NOT NULL, a TEXT, answered TEXT, shared INTEGER NOT NULL DEFAULT 0);
-CREATE INDEX IF NOT EXISTS brief_qs_b ON brief_qs (brief_id);
--- The structured part of a manufacturer's "interested" reply (equipment fit, proposed next step, earliest start).
-CREATE TABLE IF NOT EXISTS brief_replies (brief_id TEXT NOT NULL, ref TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (brief_id, ref));
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
 -- First contact with listed firms (claim-your-profile outreach) and the opt-out list. suppress.k is a domain or a ref.
 CREATE TABLE IF NOT EXISTS outreach (ref TEXT PRIMARY KEY, channel TEXT, status TEXT NOT NULL, updated TEXT NOT NULL, note TEXT);
