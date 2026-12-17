@@ -51,7 +51,20 @@
     [/3d print|additive manuf|powder bed|binder jet/i, 'additive-manufacturing'], [/distil|fractionat/i, 'distillation'], [/extract|leach|solvent recovery|supercritical/i, 'extraction'], [/polymeris|polymeriz|resin|monomer/i, 'polymerisation'],
     [/compound|extru/i, 'compounding-extrusion'], [/calcin|kiln|furnace|sinter|roast/i, 'calcination-kilns'], [/electroly|electrochem/i, 'electrochemistry'],
     [/coating|cvd|pvd|ald\b|thin film|deposition/i, 'coating-deposition'], [/fill[- ]finish|aseptic|sterile/i, 'sterile-fill-finish'], [/tablet|capsule|solid dosage/i, 'solid-dosage'],
-    [/electrode|slurry|calender/i, 'electrode-coating'], [/cell assembly|pouch cell|cylindrical cell/i, 'cell-assembly']
+    [/electrode|slurry|calender/i, 'electrode-coating'], [/cell assembly|pouch cell|cylindrical cell/i, 'cell-assembly'],
+    [/co-?pack|private label|white label/i, 'co-packing'], [/beverage|drink|bottling|canning/i, 'beverage-production'], [/gumm|chewable/i, 'gummies-confectionery'],
+    [/softgel|soft gel/i, 'softgel-encapsulation'], [/microencaps|encapsulat/i, 'microencapsulation'], [/aerosol/i, 'aerosol-filling'], [/detergent|cleaner|laundry/i, 'detergent-manufacture'],
+    [/cream|lotion|emulsion/i, 'emulsions'], [/granulat|agglomerat/i, 'granulation'], [/herbicide|pesticide|fungicide|insecticide|crop protection|biostimulant/i, 'agro-formulation'],
+    [/catalyst/i, 'catalyst-manufacture'], [/precipitat|precursor/i, 'precipitation'], [/gasif|pyroly|torrefa|hydrothermal/i, 'gasification-pyrolysis'],
+    [/fischer|hydrotreat|methanol synth|ammonia synth|e-?fuel|\bsaf\b/i, 'catalytic-upgrading'], [/biogas|anaerobic dig/i, 'anaerobic-digestion'],
+    [/carbon capture|co2 capture|sorbent|amine/i, 'gas-separation'], [/black mass|leach|electrowin|hydrometall/i, 'hydrometallurgy'], [/smelt|pyrometall/i, 'pyrometallurgy'],
+    [/depolymer|solvolysis|glycolysis|chemical recycl/i, 'depolymerisation'], [/shred|regrind|mechanical recycl/i, 'mechanical-recycling'],
+    [/membrane|hollow fib/i, 'membrane-manufacture'], [/fib(re|er) spin|electrospin/i, 'fibre-spinning'], [/nonwoven|textile/i, 'nonwovens-textiles'],
+    [/composite|carbon fib|prepreg/i, 'composites'], [/ceramic/i, 'ceramic-forming'], [/glass/i, 'glass-processing'], [/metal powder|atomis|metal injection/i, 'powder-metallurgy'],
+    [/casting|forging|foundry/i, 'casting-forging'], [/weld|fabricat|skid/i, 'fabrication-welding'], [/pcb|smt|electronics assembly|box build/i, 'electronics-assembly'],
+    [/wafer|mems|lithograph/i, 'wafer-fab'], [/wire bond|die attach|flip[- ]chip/i, 'semiconductor-packaging'], [/lens|optic|photonic/i, 'optics-fabrication'],
+    [/microfluid|lab on a chip/i, 'microfluidics'], [/lateral flow|rapid test/i, 'lateral-flow'], [/reagent|assay kit|diagnostic/i, 'reagent-manufacture'],
+    [/radiopharm|isotope/i, 'radiopharma'], [/cold chain|frozen storage/i, 'cold-chain']
   ];
   function caps(text) { var out = []; WORDS.forEach(function (w) { if (out.length < 3 && w[0].test(text || '') && out.indexOf(w[1]) < 0) out.push(w[1]); }); return out; }
   var STAGE = { lab: 'lab', 'pilot-decision': 'pilot', pilot: 'pilot', 'first-plant': 'commercial', 'plant-two': 'commercial' };

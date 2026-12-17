@@ -30,7 +30,9 @@
     "cryogenic",
     "continuous-flow",
     "electrochemistry",
-    "polymerisation"
+    "polymerisation",
+    "alkoxylation-sulfonation",
+    "catalyst-manufacture"
    ]
   ],
   [
@@ -42,7 +44,9 @@
     "extraction",
     "spray-drying",
     "freeze-drying",
-    "calcination-kilns"
+    "calcination-kilns",
+    "drying",
+    "precipitation"
    ]
   ],
   [
@@ -53,7 +57,12 @@
     "sterile-fill-finish",
     "blow-fill-seal",
     "packaging-labelling",
-    "sterilisation"
+    "sterilisation",
+    "liquids-semisolids",
+    "clinical-supply",
+    "granulation",
+    "softgel-encapsulation",
+    "microencapsulation"
    ]
   ],
   [
@@ -67,7 +76,64 @@
     "coating-deposition",
     "electrode-coating",
     "cell-assembly",
-    "device-assembly"
+    "device-assembly",
+    "membrane-manufacture",
+    "fibre-spinning",
+    "nonwovens-textiles",
+    "composites",
+    "ceramic-forming",
+    "glass-processing",
+    "powder-metallurgy",
+    "casting-forging",
+    "fabrication-welding",
+    "heat-treatment",
+    "surface-finishing"
+   ]
+  ],
+  [
+   "Consumer goods and food",
+   [
+    "co-packing",
+    "food-processing",
+    "beverage-production",
+    "aseptic-uht-retort",
+    "liquid-blending",
+    "powder-blending",
+    "liquid-filling",
+    "aerosol-filling",
+    "emulsions",
+    "gummies-confectionery",
+    "detergent-manufacture",
+    "agro-formulation",
+    "blow-moulding",
+    "thermoforming",
+    "packaging-converting"
+   ]
+  ],
+  [
+   "Energy, metals and recycling",
+   [
+    "gasification-pyrolysis",
+    "catalytic-upgrading",
+    "anaerobic-digestion",
+    "gas-separation",
+    "hydrometallurgy",
+    "pyrometallurgy",
+    "mechanical-recycling",
+    "depolymerisation"
+   ]
+  ],
+  [
+   "Electronics, optics and diagnostics",
+   [
+    "electronics-assembly",
+    "wafer-fab",
+    "semiconductor-packaging",
+    "optics-fabrication",
+    "microfluidics",
+    "reagent-manufacture",
+    "lateral-flow",
+    "radiopharma"
    ]
   ],
   [
@@ -77,7 +143,8 @@
     "analytical-qc",
     "gmp",
     "food-grade",
-    "cleanroom"
+    "cleanroom",
+    "cold-chain"
    ]
   ]
  ],
@@ -726,6 +793,687 @@
     "additive-manufacturing"
    ],
    "also": "3d printing additive powder bed fusion slm dmls laser sintering binder jet metal printing prototyping"
+  },
+  "liquids-semisolids": {
+   "name": "Liquids and semi-solids",
+   "what": "Making solutions, suspensions, syrups, creams, gels and ointments, from development batches to commercial filling in tubes, bottles and jars.",
+   "brief": [
+    "Dose form and target viscosity or texture",
+    "Batch size and annual volume",
+    "Pack type and fill size",
+    "Quality standard (GMP, cosmetic GMP or food)"
+   ],
+   "routes": [],
+   "also": "liquids syrups suspensions creams gels ointments topical semi-solid"
+  },
+  "clinical-supply": {
+   "name": "Clinical trial supply",
+   "what": "Making, packaging, labelling, kitting and shipping clinical trial material to trial sites, including blinding, comparator sourcing and storage.",
+   "brief": [
+    "Trial phase, number of sites and countries",
+    "Dose form and pack, and whether blinding is needed",
+    "Storage temperature",
+    "Timeline to first patient"
+   ],
+   "routes": [
+    "continuous-pharma"
+   ],
+   "also": "clinical trial supplies kitting blinding comparator ctm"
+  },
+  "granulation": {
+   "name": "Granulation and agglomeration",
+   "what": "Turning powders into free-flowing granules by wet, dry, fluid-bed or roller-compaction granulation, for tablets, fertilisers, detergents, catalysts and food powders.",
+   "brief": [
+    "Material, and whether it is heat or moisture sensitive",
+    "Target granule size and density",
+    "Batch or hourly throughput",
+    "Solvents or binders involved"
+   ],
+   "routes": [
+    "crystallisation-solids"
+   ],
+   "also": "granulation agglomeration fluid bed roller compaction granules pelletising"
+  },
+  "drying": {
+   "name": "Industrial drying",
+   "what": "Removing water or solvent at scale in fluid-bed, drum, belt, paddle or vacuum dryers, for chemicals, minerals, food and biomass.",
+   "brief": [
+    "Material and moisture in and out",
+    "Heat sensitivity and solvent type",
+    "Throughput per hour or batch",
+    "Dust or explosion hazards"
+   ],
+   "routes": [
+    "crystallisation-solids",
+    "thermochemical-conversion"
+   ],
+   "also": "drying dryer fluid bed drum dryer belt dryer vacuum dryer paddle dryer"
+  },
+  "liquid-blending": {
+   "name": "Liquid blending",
+   "what": "Toll blending and mixing of liquids, solutions and dispersions to a customer recipe, from drums and IBCs to bulk tankers.",
+   "brief": [
+    "Recipe components and any hazardous ones",
+    "Batch size and annual volume",
+    "Pack type (drum, IBC, bulk)",
+    "Quality or food-contact needs"
+   ],
+   "routes": [],
+   "also": "blending mixing toll blending liquids dispersions solutions"
+  },
+  "powder-blending": {
+   "name": "Powder blending and filling",
+   "what": "Dry blending of powders and filling into bags, tubs, sachets and stick packs, for food, supplements, chemicals and agriculture.",
+   "brief": [
+    "Ingredients and any allergens or hazards",
+    "Batch size and blend uniformity needed",
+    "Pack format and fill weight",
+    "Annual volume"
+   ],
+   "routes": [],
+   "also": "powder blending dry blending sachets stick packs tubs powder filling"
+  },
+  "liquid-filling": {
+   "name": "Liquid filling and bottling",
+   "what": "Non-sterile filling of liquids into bottles, pouches, sachets and tubes, with capping, labelling and case packing.",
+   "brief": [
+    "Product viscosity and any hazards",
+    "Container type and fill volume",
+    "Units per year and per run",
+    "Labelling and coding needs"
+   ],
+   "routes": [],
+   "also": "liquid filling bottling bottles pouches sachets tubes capping"
+  },
+  "aerosol-filling": {
+   "name": "Aerosol filling",
+   "what": "Filling aerosol cans and other pressurised containers with propellant, for personal care, household, technical and medical products.",
+   "brief": [
+    "Formulation and propellant",
+    "Can size and valve type",
+    "Units per year",
+    "Regulatory market (for example EU, US)"
+   ],
+   "routes": [],
+   "also": "aerosol filling pressurised can propellant spray bag on valve"
+  },
+  "emulsions": {
+   "name": "Emulsions, creams and gels",
+   "what": "Making emulsions, creams, lotions and gels for cosmetics, home care and food, with homogenisers and vacuum mixers.",
+   "brief": [
+    "Formulation, or whether you need one developed",
+    "Batch size and annual volume",
+    "Pack and fill size",
+    "Standard (cosmetic GMP ISO 22716, food, pharma)"
+   ],
+   "routes": [],
+   "also": "emulsions creams lotions gels homogeniser vacuum mixer cosmetics"
+  },
+  "softgel-encapsulation": {
+   "name": "Softgel encapsulation",
+   "what": "Encapsulating oils and liquid fills in soft gelatin or plant-based shells for supplements and medicines.",
+   "brief": [
+    "Fill material and shell type (gelatin or vegan)",
+    "Capsule size and count per year",
+    "Standard (supplement GMP or pharma GMP)",
+    "Packaging needed"
+   ],
+   "routes": [],
+   "also": "softgel soft gel capsules encapsulation liquid filled capsules"
+  },
+  "microencapsulation": {
+   "name": "Microencapsulation",
+   "what": "Wrapping actives in protective shells or matrices for controlled release, taste masking or stability, by spray drying, coacervation, fluid-bed coating or extrusion.",
+   "brief": [
+    "Active ingredient and what it needs protecting from",
+    "Release profile wanted",
+    "Particle size",
+    "Quantity for trials and for launch"
+   ],
+   "routes": [],
+   "also": "microencapsulation encapsulation controlled release coating taste masking"
+  },
+  "gummies-confectionery": {
+   "name": "Gummies and confectionery",
+   "what": "Depositing gummies, chewables, lozenges and other confectionery formats, often for supplements and functional foods.",
+   "brief": [
+    "Active ingredients and dose per piece",
+    "Gelatin, pectin or other base",
+    "Pieces per year",
+    "Packaging format"
+   ],
+   "routes": [],
+   "also": "gummies chewables confectionery lozenges candy depositing"
+  },
+  "co-packing": {
+   "name": "Co-packing and private label",
+   "what": "Producing and packing finished consumer goods under the brand owner's name, for food, drink, home care, beauty and supplements.",
+   "brief": [
+    "Product category and recipe ownership",
+    "Units per year and per run",
+    "Packaging, and who supplies it",
+    "Certifications your retailers require"
+   ],
+   "routes": [],
+   "also": "co-packer co-packing co-manufacturer private label white label contract packer"
+  },
+  "food-processing": {
+   "name": "Food processing",
+   "what": "Mixing, cooking, baking, frying, extruding and forming foods at pilot or commercial scale, including alternative protein products.",
+   "brief": [
+    "Product and process steps",
+    "Batch or hourly throughput",
+    "Allergens and certifications needed",
+    "Chilled, frozen or ambient"
+   ],
+   "routes": [
+    "cultivated-and-fermented-food"
+   ],
+   "also": "food processing food manufacturing baking cooking extrusion plant based alternative protein"
+  },
+  "beverage-production": {
+   "name": "Beverage production",
+   "what": "Producing and bottling drinks, including carbonated, ready-to-drink, functional and alcoholic beverages, into cans, bottles or cartons.",
+   "brief": [
+    "Beverage type and recipe ownership",
+    "Pack format and size",
+    "Run length and annual volume",
+    "Preservation (pasteurised, aseptic, HPP)"
+   ],
+   "routes": [],
+   "also": "beverage drinks bottling canning rtd ready to drink carbonated"
+  },
+  "aseptic-uht-retort": {
+   "name": "Aseptic, UHT, HPP and retort",
+   "what": "Shelf-life processing of foods and drinks by aseptic filling, UHT, high-pressure processing or retort sterilisation.",
+   "brief": [
+    "Product and target shelf life",
+    "Process wanted, or whether you need advice",
+    "Pack type",
+    "Annual volume"
+   ],
+   "routes": [],
+   "also": "aseptic uht hpp high pressure processing retort shelf stable"
+  },
+  "detergent-manufacture": {
+   "name": "Detergents and cleaners",
+   "what": "Making detergents, cleaners and surfactant-based products: liquids, powders, pods and tablets, for household and industrial use.",
+   "brief": [
+    "Product format (liquid, powder, pod, tablet)",
+    "Formulation ownership",
+    "Annual volume and pack sizes",
+    "Eco-label or regulatory needs"
+   ],
+   "routes": [],
+   "also": "detergent cleaners laundry dishwashing surfactant home care pods"
+  },
+  "agro-formulation": {
+   "name": "Agrochemical formulation",
+   "what": "Formulating crop protection actives and biologicals into emulsifiable concentrates, suspension concentrates, water-dispersible granules and seed treatments, and packing them.",
+   "brief": [
+    "Active ingredient and formulation type",
+    "Batch size and annual volume",
+    "Registration status and markets",
+    "Packaging sizes"
+   ],
+   "routes": [],
+   "also": "agrochemical formulation crop protection pesticide herbicide biostimulant ec sc wg seed treatment"
+  },
+  "blow-moulding": {
+   "name": "Blow moulding",
+   "what": "Moulding plastic bottles and containers by extrusion or stretch blow moulding, often alongside filling.",
+   "brief": [
+    "Container size, shape and material",
+    "Units per year",
+    "Tooling: existing or new",
+    "Food or pharma contact needs"
+   ],
+   "routes": [
+    "polymerisation-recycling"
+   ],
+   "also": "blow moulding blow molding bottles pet hdpe containers"
+  },
+  "thermoforming": {
+   "name": "Thermoforming",
+   "what": "Forming plastic sheet into trays, blisters, clamshells and packaging parts.",
+   "brief": [
+    "Part size and material",
+    "Units per year",
+    "Tooling: existing or new",
+    "Food or medical contact needs"
+   ],
+   "routes": [],
+   "also": "thermoforming trays blisters clamshells vacuum forming"
+  },
+  "packaging-converting": {
+   "name": "Packaging converting and printing",
+   "what": "Printing and converting films, labels, cartons and flexible packaging to the customer's design.",
+   "brief": [
+    "Packaging type and material",
+    "Print method and colours",
+    "Quantity per run and per year",
+    "Food contact or recyclability needs"
+   ],
+   "routes": [],
+   "also": "packaging converting printing labels cartons flexible packaging pouches films"
+  },
+  "catalyst-manufacture": {
+   "name": "Catalyst manufacture",
+   "what": "Making catalysts and sorbents by impregnation, precipitation, extrusion, pelletising, calcination and activation, from kilograms for testing to tonnes for a plant.",
+   "brief": [
+    "Catalyst type, support and active metals",
+    "Form (powder, pellet, extrudate, coated)",
+    "Quantity for testing and for first fill",
+    "Any precious metal handling"
+   ],
+   "routes": [
+    "gas-solid-catalysis",
+    "catalytic-hydrogenation"
+   ],
+   "also": "catalyst manufacture catalyst production sorbent zeolite impregnation extrusion pellets"
+  },
+  "precipitation": {
+   "name": "Precipitation and co-precipitation",
+   "what": "Precipitating solids from solution under controlled conditions, for battery precursors, pigments, inorganic salts and specialty powders.",
+   "brief": [
+    "Product and target particle size and shape",
+    "Feed solutions and any hazards",
+    "Batch or continuous, and throughput",
+    "Washing and drying steps needed"
+   ],
+   "routes": [
+    "battery-cathode-synthesis",
+    "crystallisation-solids"
+   ],
+   "also": "precipitation co-precipitation precursor pcam pigments inorganic salts"
+  },
+  "alkoxylation-sulfonation": {
+   "name": "Alkoxylation and sulfonation",
+   "what": "Ethoxylation, propoxylation, sulfonation and related surfactant chemistry in dedicated pressure reactors.",
+   "brief": [
+    "Starting material and target product",
+    "Batch size and annual volume",
+    "Specifications to meet",
+    "Any ethylene oxide handling limits"
+   ],
+   "routes": [
+    "exothermic-liquid-reactions"
+   ],
+   "also": "ethoxylation alkoxylation propoxylation sulfonation surfactants ethylene oxide"
+  },
+  "gasification-pyrolysis": {
+   "name": "Gasification and pyrolysis",
+   "what": "Thermal conversion of biomass, waste or plastics by gasification, pyrolysis, torrefaction or hydrothermal liquefaction, for testing feedstocks or making product samples.",
+   "brief": [
+    "Feedstock and how much you can supply",
+    "Product wanted (syngas, oil, char)",
+    "Scale of test, hours of operation",
+    "Analysis needed"
+   ],
+   "routes": [
+    "thermochemical-conversion",
+    "syngas-to-fuels"
+   ],
+   "also": "gasification pyrolysis torrefaction hydrothermal liquefaction htl biochar syngas"
+  },
+  "catalytic-upgrading": {
+   "name": "Catalytic upgrading and synthesis",
+   "what": "Hydrotreating, reforming, Fischer-Tropsch, methanol and ammonia synthesis and similar catalytic steps for fuels and chemicals, usually at pilot scale.",
+   "brief": [
+    "Feed and target product",
+    "Pressure and temperature range",
+    "Run length and quantity of product",
+    "Catalyst: yours or theirs"
+   ],
+   "routes": [
+    "syngas-to-fuels",
+    "ammonia-hydrogen-carriers",
+    "gas-solid-catalysis"
+   ],
+   "also": "hydrotreating reforming fischer tropsch methanol ammonia synthesis e-fuels saf upgrading"
+  },
+  "anaerobic-digestion": {
+   "name": "Anaerobic digestion and biogas",
+   "what": "Digesting organic feedstocks to biogas and upgrading it to biomethane, for testing feedstocks or making gas and digestate.",
+   "brief": [
+    "Feedstock and quantity",
+    "Test duration",
+    "Biogas or biomethane quality needed",
+    "Digestate handling"
+   ],
+   "routes": [],
+   "also": "anaerobic digestion biogas biomethane upgrading digestate"
+  },
+  "gas-separation": {
+   "name": "Gas separation and capture",
+   "what": "Absorption, adsorption and membrane separation of gases, including carbon capture solvent and sorbent testing on real or synthetic flue gas.",
+   "brief": [
+    "Gas composition and flow",
+    "Solvent or sorbent to test",
+    "Test duration and data needed",
+    "Site: real flue gas or synthetic"
+   ],
+   "routes": [
+    "carbon-capture-solvents",
+    "membrane-separation"
+   ],
+   "also": "gas separation carbon capture co2 capture absorption adsorption psa amine solvent sorbent"
+  },
+  "hydrometallurgy": {
+   "name": "Hydrometallurgy",
+   "what": "Recovering metals by leaching, solvent extraction, ion exchange, precipitation and electrowinning, from ores, concentrates, black mass and other residues.",
+   "brief": [
+    "Feed material and quantity available",
+    "Metals to recover and purity needed",
+    "Batch or continuous test",
+    "Reagent and effluent limits"
+   ],
+   "routes": [
+    "hydrometallurgy-leaching",
+    "solvent-extraction-ion-exchange",
+    "battery-recycling"
+   ],
+   "also": "hydrometallurgy leaching solvent extraction ion exchange electrowinning black mass metals recovery"
+  },
+  "pyrometallurgy": {
+   "name": "Pyrometallurgy",
+   "what": "Smelting, roasting and refining metals at high temperature, from test furnaces to production.",
+   "brief": [
+    "Feed material and quantity",
+    "Target metal or alloy",
+    "Furnace type, if known",
+    "Off-gas and slag handling"
+   ],
+   "routes": [
+    "low-carbon-iron-steel",
+    "high-temperature-kilns-furnaces"
+   ],
+   "also": "pyrometallurgy smelting roasting refining furnace metal"
+  },
+  "mechanical-recycling": {
+   "name": "Mechanical recycling",
+   "what": "Shredding, sorting, washing and regrinding plastics, textiles, batteries and other waste, and repelletising recovered material.",
+   "brief": [
+    "Waste stream and contamination",
+    "Throughput",
+    "Output form and quality needed",
+    "Food-contact or certification needs"
+   ],
+   "routes": [
+    "polymerisation-recycling",
+    "battery-recycling"
+   ],
+   "also": "mechanical recycling shredding sorting washing regrind repelletising"
+  },
+  "depolymerisation": {
+   "name": "Chemical recycling",
+   "what": "Breaking polymers back to monomers or feedstocks by depolymerisation, solvolysis, glycolysis or dissolution, at test or pilot scale.",
+   "brief": [
+    "Polymer and contamination",
+    "Process route, if chosen",
+    "Quantity of feed and product",
+    "Purity of recovered monomer"
+   ],
+   "routes": [
+    "polymerisation-recycling"
+   ],
+   "also": "chemical recycling depolymerisation solvolysis glycolysis methanolysis dissolution advanced recycling"
+  },
+  "membrane-manufacture": {
+   "name": "Membrane manufacture",
+   "what": "Casting flat-sheet membranes, spinning hollow fibres and assembling modules for water, gas and process separations.",
+   "brief": [
+    "Membrane material and format",
+    "Area or module count",
+    "Testing needed",
+    "Coating or post-treatment steps"
+   ],
+   "routes": [
+    "membrane-separation"
+   ],
+   "also": "membrane manufacture membrane casting hollow fibre spinning modules"
+  },
+  "fibre-spinning": {
+   "name": "Fibre spinning",
+   "what": "Spinning fibres by melt, wet, dry or electrospinning, from small trial lines to production.",
+   "brief": [
+    "Polymer or dope and fibre type",
+    "Fibre diameter and properties",
+    "Quantity for trials and launch",
+    "Downstream processing"
+   ],
+   "routes": [],
+   "also": "fibre spinning fiber melt spinning wet spinning electrospinning filament"
+  },
+  "nonwovens-textiles": {
+   "name": "Nonwovens and technical textiles",
+   "what": "Making nonwovens and technical textiles by spunbond, meltblown, needle-punch, weaving or knitting, with coating and lamination.",
+   "brief": [
+    "Material and fabric weight",
+    "Width and roll length",
+    "Quantity",
+    "Finishes or lamination"
+   ],
+   "routes": [],
+   "also": "nonwovens technical textiles spunbond meltblown needle punch weaving knitting lamination"
+  },
+  "composites": {
+   "name": "Composites",
+   "what": "Making fibre-reinforced composite parts by layup, resin transfer moulding, filament winding, pultrusion or prepreg processing.",
+   "brief": [
+    "Part size and fibre and resin system",
+    "Parts per year",
+    "Tooling: existing or new",
+    "Certification (for example aerospace)"
+   ],
+   "routes": [],
+   "also": "composites carbon fibre glass fibre layup rtm filament winding pultrusion prepreg"
+  },
+  "ceramic-forming": {
+   "name": "Ceramic forming and sintering",
+   "what": "Forming technical ceramics by pressing, tape casting, slip casting or ceramic injection moulding, then sintering.",
+   "brief": [
+    "Ceramic material and part geometry",
+    "Tolerances and density",
+    "Quantity",
+    "Machining or finishing after sintering"
+   ],
+   "routes": [
+    "high-temperature-kilns-furnaces"
+   ],
+   "also": "technical ceramics pressing tape casting slip casting ceramic injection moulding sintering"
+  },
+  "glass-processing": {
+   "name": "Glass processing",
+   "what": "Melting, forming, cutting, tempering and coating glass for optical, technical and packaging uses.",
+   "brief": [
+    "Glass type and part form",
+    "Quantity",
+    "Tolerances and coatings",
+    "Testing needed"
+   ],
+   "routes": [],
+   "also": "glass processing melting forming tempering coating technical glass"
+  },
+  "powder-metallurgy": {
+   "name": "Powder metallurgy",
+   "what": "Making metal powders and parts by atomisation, metal injection moulding, pressing and sintering.",
+   "brief": [
+    "Alloy and powder or part spec",
+    "Quantity",
+    "Density and tolerances",
+    "Post-processing"
+   ],
+   "routes": [
+    "additive-manufacturing"
+   ],
+   "also": "powder metallurgy metal powders atomisation metal injection moulding mim sintering"
+  },
+  "casting-forging": {
+   "name": "Casting and forging",
+   "what": "Casting metals in sand, investment or die moulds and forging parts, from prototypes to series.",
+   "brief": [
+    "Alloy and part size",
+    "Quantity per year",
+    "Tolerances and machining",
+    "Certification needs"
+   ],
+   "routes": [
+    "low-carbon-iron-steel"
+   ],
+   "also": "casting forging foundry investment casting die casting sand casting"
+  },
+  "fabrication-welding": {
+   "name": "Fabrication and welding",
+   "what": "Fabricating vessels, frames, skids and modular plant sections, with coded welding and pressure equipment certification.",
+   "brief": [
+    "What is being built and size",
+    "Material and pressure rating",
+    "Codes to meet (ASME, PED)",
+    "Delivery and installation"
+   ],
+   "routes": [],
+   "also": "fabrication welding skids modules pressure vessels asme ped steel fabrication"
+  },
+  "heat-treatment": {
+   "name": "Heat treatment and HIP",
+   "what": "Heat treating, annealing, hardening and hot isostatic pressing of metal parts.",
+   "brief": [
+    "Alloy and part size",
+    "Treatment and spec",
+    "Batch quantity",
+    "Certification needs"
+   ],
+   "routes": [
+    "additive-manufacturing"
+   ],
+   "also": "heat treatment annealing hardening hot isostatic pressing hip"
+  },
+  "surface-finishing": {
+   "name": "Surface finishing",
+   "what": "Plating, anodising, passivation, polishing and other finishing of metal and plastic parts.",
+   "brief": [
+    "Substrate and finish",
+    "Part size and quantity",
+    "Specs to meet",
+    "Masking or selective areas"
+   ],
+   "routes": [],
+   "also": "plating anodising passivation electropolishing surface finishing"
+  },
+  "electronics-assembly": {
+   "name": "Electronics assembly",
+   "what": "PCB and SMT assembly, box build, cable harnesses and testing, from prototypes to series production.",
+   "brief": [
+    "Board count and complexity",
+    "Units per year",
+    "Components: you or they source",
+    "Testing and certification"
+   ],
+   "routes": [],
+   "also": "electronics assembly pcb smt pcba box build cable harness ems"
+  },
+  "wafer-fab": {
+   "name": "Wafer fabrication and MEMS",
+   "what": "Processing wafers for semiconductors, MEMS, sensors and thin-film devices: lithography, deposition, etching and dicing.",
+   "brief": [
+    "Device type and wafer size",
+    "Process steps and materials",
+    "Wafers per run and per year",
+    "Cleanroom class needed"
+   ],
+   "routes": [
+    "thin-film-deposition"
+   ],
+   "also": "wafer fab foundry mems lithography etching semiconductor fabrication"
+  },
+  "semiconductor-packaging": {
+   "name": "Semiconductor packaging",
+   "what": "Packaging dies: die attach, wire bonding, flip-chip, encapsulation and testing.",
+   "brief": [
+    "Die type and package",
+    "Units per year",
+    "Reliability tests needed",
+    "Volume ramp"
+   ],
+   "routes": [],
+   "also": "semiconductor packaging die attach wire bonding flip chip osat"
+  },
+  "optics-fabrication": {
+   "name": "Optics fabrication",
+   "what": "Grinding, polishing and coating lenses, mirrors and optical components, and assembling photonic modules.",
+   "brief": [
+    "Component and material",
+    "Tolerances and coatings",
+    "Quantity",
+    "Testing needed"
+   ],
+   "routes": [
+    "thin-film-deposition"
+   ],
+   "also": "optics lenses polishing optical coatings photonics assembly"
+  },
+  "microfluidics": {
+   "name": "Microfluidics",
+   "what": "Making microfluidic chips and cartridges by moulding, embossing, laser structuring or lamination, with assembly and reagent loading.",
+   "brief": [
+    "Chip material and feature size",
+    "Quantity",
+    "Bonding and reagent loading",
+    "Quality standard (ISO 13485)"
+   ],
+   "routes": [],
+   "also": "microfluidics microfluidic chips cartridges lab on chip"
+  },
+  "reagent-manufacture": {
+   "name": "Diagnostic reagents",
+   "what": "Producing diagnostic reagents, antibodies, enzymes and assay kits, with filling and kit assembly.",
+   "brief": [
+    "Reagent type and quantity",
+    "Quality standard (ISO 13485)",
+    "Fill and kit format",
+    "Storage temperature"
+   ],
+   "routes": [],
+   "also": "diagnostic reagents ivd antibodies enzymes assay kits"
+  },
+  "lateral-flow": {
+   "name": "Lateral flow tests",
+   "what": "Making lateral flow and rapid test strips: striping, lamination, cutting and cassette assembly.",
+   "brief": [
+    "Assay and format",
+    "Tests per year",
+    "Who supplies the reagents",
+    "Regulatory route"
+   ],
+   "routes": [],
+   "also": "lateral flow rapid tests test strips cassettes point of care"
+  },
+  "radiopharma": {
+   "name": "Radiopharmaceuticals",
+   "what": "Producing and handling radiopharmaceuticals and radioisotopes under licence, with hot cells and short-shelf-life logistics.",
+   "brief": [
+    "Isotope and product",
+    "Dose count and schedule",
+    "Clinical or commercial",
+    "Delivery region"
+   ],
+   "routes": [],
+   "also": "radiopharmaceuticals radioisotopes hot cells nuclear medicine"
+  },
+  "cold-chain": {
+   "name": "Cold chain storage and distribution",
+   "what": "Storing and shipping products at controlled, cold or frozen temperatures, including ultra-cold for cell and gene therapies.",
+   "brief": [
+    "Temperature range",
+    "Volume and duration",
+    "Destinations",
+    "Quality standard (GDP)"
+   ],
+   "routes": [
+    "cell-and-gene-therapy"
+   ],
+   "also": "cold chain frozen storage cryogenic storage gdp distribution ultra cold"
   }
  }
 }
