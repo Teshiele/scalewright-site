@@ -1,112 +1,133 @@
 {
-  "slug": "solyndra",
-  "title": "Solyndra: a novel solar design overtaken by the cost curve",
-  "org": "Solyndra",
-  "tech": "Cylindrical CIGS thin-film solar modules",
-  "sector": "solar-wind",
-  "country": "United States",
-  "years": "2005–2011",
-  "stage": "first-plant",
-  "gate": "C",
-  "gates_at_risk": [
-    "A"
+ "slug": "solyndra",
+ "title": "Solyndra: a novel solar design overtaken by the cost curve",
+ "org": "Solyndra",
+ "tech": "Cylindrical CIGS thin-film solar modules",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2005–2011",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "A"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "market",
+  "misrepresentation",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "policy",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Solyndra made cylindrical thin-film solar panels and won a $535 million federal loan guarantee in 2009 to build a new factory. Its costs stayed far above conventional silicon panels as their prices collapsed, and it filed for bankruptcy in September 2011. A 2015 Inspector General report found its executives had given the government misleading information to secure the loan.",
+ "timeline": [
+  [
+   "2005",
+   "Founded to make cylindrical CIGS modules that need no tracking or heavy mounting."
   ],
-  "outcome": "shut-down",
-  "failures": [
-    "unit-economics",
-    "market",
-    "misrepresentation",
-    "financing"
+  [
+   "2009",
+   "Receives the first loan guarantee under the federal programme, $535 million, for a new factory."
   ],
-  "roles": [
-    "investor",
-    "policy",
-    "board",
-    "cto-founder"
+  [
+   "2010–2011",
+   "Silicon panel prices fall sharply; Solyndra cannot get its costs near the market price."
   ],
-  "topics": [
-    "money"
+  [
+   "September 2011",
+   "Files for bankruptcy."
   ],
-  "summary": "Solyndra made cylindrical thin-film solar panels and won a $535 million federal loan guarantee in 2009 to build a new factory. Its costs stayed far above conventional silicon panels as their prices collapsed, and it filed for bankruptcy in September 2011. A 2015 Inspector General report found its executives had given the government misleading information to secure the loan.",
-  "timeline": [
-    [
-      "2005",
-      "Founded to make cylindrical CIGS modules that need no tracking or heavy mounting."
-    ],
-    [
-      "2009",
-      "Receives the first loan guarantee under the federal programme, $535 million, for a new factory."
-    ],
-    [
-      "2010–2011",
-      "Silicon panel prices fall sharply; Solyndra cannot get its costs near the market price."
-    ],
-    [
-      "September 2011",
-      "Files for bankruptcy."
-    ],
-    [
-      "August 2015",
-      "The Department of Energy Inspector General reports that Solyndra misrepresented facts to obtain the guarantee."
-    ]
-  ],
-  "lessons": [
-    "Your cost target is set by the incumbent’s future price, not its price today.",
-    "A different design has to be cheaper at scale, not just better in the lab.",
-    "Public lenders need the same diligence on sales and contract claims as private ones."
-  ],
-  "questions": [
-    "What will the incumbent’s product cost when our first plant reaches full output?",
-    "Which of our advantages survive if the incumbent halves its price?",
-    "Could a lender verify every sales figure in our application?"
-  ],
-  "lesson": "Your cost target is the incumbent’s future price, not today’s.",
-  "chapters": [
-    4,
-    15,
-    17,
-    16
-  ],
-  "tools": [
-    "tea",
-    "diligence"
-  ],
-  "keywords": [
-    "solar",
-    "photovoltaic",
-    "PV",
-    "CIGS",
-    "thin film",
-    "module",
-    "loan guarantee",
-    "polysilicon",
-    "cost curve",
-    "factory"
-  ],
-  "sources": [
-    {
-      "title": "Special report: the Department of Energy’s loan guarantee to Solyndra (11-0078-I)",
-      "publisher": "US Department of Energy Office of Inspector General",
-      "date": "2015-08-26",
-      "url": "https://www.energy.gov/ig/articles/special-report-11-0078-i"
-    },
-    {
-      "title": "Remember Solyndra? The mistake was worse than we thought",
-      "publisher": "Fortune",
-      "date": "2015-08-27",
-      "url": "https://fortune.com/2015/08/27/remember-solyndra-mistake/"
-    },
-    {
-      "title": "Solyndra misled government to secure $535m loan guarantee, investigation finds",
-      "publisher": "pv magazine",
-      "date": "2015-08-27",
-      "url": "https://www.pv-magazine.com/2015/08/27/solyndra-misled-government-to-secure-535m-loan-guarantee-investigation-finds_100020835/"
-    }
-  ],
-  "checked": "2026-12-16",
-  "gate_note": "The decision to build a large new factory assumed costs and demand that the falling price of silicon panels made impossible.",
-  "metrics": {
-    "public_money": "yes",
-    "note": "$535 million federal loan guarantee. Over $500 million was disbursed in the two years after approval in September 2009; losses to taxpayers were in excess of $500 million; the company stopped operating and filed for bankruptcy in September 2011, laying off 1,100 employees (DOE Inspector General 11-0078-I). The public record does not give the factory’s planned and final cost in one place, so no cost growth is coded."
+  [
+   "August 2015",
+   "The Department of Energy Inspector General reports that Solyndra misrepresented facts to obtain the guarantee."
+  ]
+ ],
+ "lessons": [
+  "Your cost target is set by the incumbent’s future price, not its price today.",
+  "A different design has to be cheaper at scale, not just better in the lab.",
+  "Public lenders need the same diligence on sales and contract claims as private ones."
+ ],
+ "questions": [
+  "What will the incumbent’s product cost when our first plant reaches full output?",
+  "Which of our advantages survive if the incumbent halves its price?",
+  "Could a lender verify every sales figure in our application?"
+ ],
+ "lesson": "Your cost target is the incumbent’s future price, not today’s.",
+ "chapters": [
+  4,
+  15,
+  17,
+  16
+ ],
+ "tools": [
+  "tea",
+  "diligence"
+ ],
+ "keywords": [
+  "solar",
+  "photovoltaic",
+  "PV",
+  "CIGS",
+  "thin film",
+  "module",
+  "loan guarantee",
+  "polysilicon",
+  "cost curve",
+  "factory"
+ ],
+ "sources": [
+  {
+   "title": "Special report: the Department of Energy’s loan guarantee to Solyndra (11-0078-I)",
+   "publisher": "US Department of Energy Office of Inspector General",
+   "date": "2015-08-26",
+   "url": "https://www.energy.gov/ig/articles/special-report-11-0078-i"
+  },
+  {
+   "title": "Remember Solyndra? The mistake was worse than we thought",
+   "publisher": "Fortune",
+   "date": "2015-08-27",
+   "url": "https://fortune.com/2015/08/27/remember-solyndra-mistake/"
+  },
+  {
+   "title": "Solyndra misled government to secure $535m loan guarantee, investigation finds",
+   "publisher": "pv magazine",
+   "date": "2015-08-27",
+   "url": "https://www.pv-magazine.com/2015/08/27/solyndra-misled-government-to-secure-535m-loan-guarantee-investigation-finds_100020835/"
+  },
+  {
+   "title": "Solyndra, Inc. Form S-1/A (amended registration statement)",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2010-03-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001443115/000119312510058567/ds1a.htm"
+  },
+  {
+   "title": "Market Dynamics That May Have Contributed to Solyndra's Bankruptcy (CRS Report R42058)",
+   "publisher": "Congressional Research Service",
+   "date": "2011-10-25",
+   "url": "https://www.everycrsreport.com/reports/R42058.html"
   }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The decision to build a large new factory assumed costs and demand that the falling price of silicon panels made impossible.",
+ "metrics": {
+  "cost_plan_usd_m": 733,
+  "nameplate": "never",
+  "capital_raised_usd_m": 1500,
+  "public_money": "yes",
+  "approx": [
+   "cost_plan_usd_m"
+  ],
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Fab 2 Phase I was estimated at $733 million, with Phase I and Phase II together about $1.38 billion (Solyndra Form S-1/A, 2010; CRS R42058, 25 October 2011). Phase I was designed for an annualised run rate of 250 MW a year by the end of the first half of 2012 and never reached it: by July 2011 Solyndra had sold about 750,000 modules in total, roughly 100 MW of installed capacity. CRS puts total money raised since 2005 at more than $1.5 billion, including the $535 million federal loan guarantee, of which about $527 million had been drawn by the bankruptcy announcement; an independent analysis of the S-1 put manufacturing cost above $6 a watt against a $3.24 selling price. No final Fab 2 cost is in the public record, so no cost growth is coded. Over $500 million was lost to taxpayers; the company stopped operating and filed for Chapter 11 on 6 September 2011, laying off 1,100 employees (DOE Inspector General 11-0078-I)."
+ }
 }

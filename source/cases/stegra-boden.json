@@ -84,13 +84,13 @@
   {
    "title": "Stegra lands funding to complete world’s first major green-steel mill",
    "publisher": "Canary Media",
-   "date": "",
+   "date": "2026-04-14",
    "url": "https://www.canarymedia.com/articles/green-steel/stegra-funding-complete-mill"
   },
   {
    "title": "Stegra seeks more capital (again) for green steel megaplant on ‘significantly higher than assumed’ costs",
    "publisher": "ESG Today",
-   "date": "",
+   "date": "2026-10-01",
    "url": "https://www.esgtoday.com/stegra-seeks-more-capital-to-build-green-steel-megaplant-on-significantly-higher-than-assumed-costs/"
   },
   {
@@ -109,6 +109,12 @@
  "checked": "2026-12-15",
  "gate_note": "The first plant combined new hydrogen, ironmaking and steelmaking steps at once, which drove cost risk.",
  "metrics": {
-  "public_money": "yes"
+  "capital_raised_usd_m": 7640,
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "About EUR 6.5 billion, reported as $7.64 billion, in loans and equity had been raised before April 2026, when a Wallenberg-led group put in a further EUR 1.4 billion, reported as $1.65 billion, so the raised total is higher than the figure coded here (Canary Media, 14 April 2026). In October 2026 the company said costs were significantly higher than assumed and more capital was needed (ESG Today, 1 October 2026), and in December 2026 the Swedish government said it would consider increasing state participation (GMK Center, 2 December 2026). Capacity is given as 2.5 million tonnes of steel a year initially, with plans to double it, and elsewhere as 5 million tonnes a year. The plant was planned to be finished by late 2026 and is not built, so no cost or ramp figures are coded."
  }
 }
