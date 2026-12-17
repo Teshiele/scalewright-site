@@ -1,0 +1,66 @@
+{
+ "slug": "afrigen-mrna-hub",
+ "name": "Afrigen mRNA technology transfer hub",
+ "org": "Afrigen Biologics, with the World Health Organization and the Medicines Patent Pool",
+ "tech": "mRNA vaccine manufacturing built from published sequence and process knowledge, then transferred to partner manufacturers",
+ "sector": "pharma",
+ "country": "South Africa",
+ "place": "Cape Town",
+ "lat": -33.92,
+ "lon": 18.42,
+ "status": "operating",
+ "gate": "C",
+ "capacity": "Clinical trial material for phase I and II studies; no commercial dose capacity is published",
+ "target": "Technology transfer to 15 partner organisations in low and middle income countries, and a pipeline that can be sold sustainably",
+ "watch": [
+  "quality",
+  "financing",
+  "market",
+  "partner"
+ ],
+ "why": "The first African facility certified to make investigational biological products, and the template for 15 other manufacturers. Its problem is not the science but whether anyone buys what the partners make.",
+ "updates": [
+  {
+   "date": "2025-06-16",
+   "status": "operating",
+   "text": "Foundational mRNA technology had been transferred to 15 partner organisations in low and middle income countries through the hub, four years after the WHO and the Medicines Patent Pool set it up. Biovac, also in Cape Town, was the first partner. No product or trial stage was named.",
+   "src": [
+    "healthe-hub"
+   ]
+  },
+  {
+   "date": "2026-05-27",
+   "status": "operating",
+   "text": "Afrigen's Cape Town facility received Good Manufacturing Practice certification from the South African Health Products Regulatory Authority, described as the first African facility certified to manufacture investigational biological products for phase I and II trials. The Medicines Patent Pool and the WHO both said the next phase has to be sustainable, since new entrants' products may cost more than established manufacturers'.",
+   "src": [
+    "hpw-gmp"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "healthe-hub",
+   "title": "mRNA technology transfer programme reaches key milestone",
+   "publisher": "Health-e News",
+   "date": "2025-06-16",
+   "url": "https://health-e.org.za/2025/06/16/mrna-technology-transfer-programme-reaches-key-milestone/"
+  },
+  {
+   "id": "hpw-gmp",
+   "title": "‘Failure was never an option’: South Africa’s mRNA hub awarded good manufacturing practice certification",
+   "publisher": "Health Policy Watch",
+   "date": "2026-05-27",
+   "url": "https://healthpolicy-watch.news/failure-was-never-an-option-south-africas-mrna-hub-awarded-good-manufacturing-practice-certification/"
+  }
+ ],
+ "vendor": "No capacity, cost or funding figures are published in these sources.",
+ "seats": {
+  "investor": "Certification is a licence to make trial material, not a revenue line. The sponsors themselves say the open question is whether partners can sell at a price governments will pay.",
+  "board": "Four years from launch to GMP certification for clinical material. Use that as the realistic clock for a technology transfer programme, not the launch press release.",
+  "cto-founder": "The hub rebuilt an mRNA process from published knowledge and transferred it to 15 sites. Transfer, not invention, is where most of the work and the schedule sat.",
+  "engineer": "GMP for phase I and II material is a quality system milestone, not a scale milestone. Nothing here says what a commercial batch size would look like.",
+  "scientist": "The platform was reconstructed without the originator's dossier, so process characterisation and comparability work had to be done from scratch.",
+  "policy": "Public money built capability in a new region. Whether it survives depends on procurement, because 15 new manufacturers now need buyers."
+ },
+ "checked": "2026-12-17"
+}
