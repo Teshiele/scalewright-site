@@ -1,0 +1,39 @@
+# Deploys the website to Cloudflare Workers (static assets + site-worker/).
+# Pushes to main deploy "first-tonne-site" (firsttonne.com once the domain moves).
+# Pushes to other branches deploy "first-tonne-preview", a preview copy at
+# first-tonne-preview.<subdomain>.workers.dev that never touches the live site.
+# Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets already used
+# by the case matcher. It skips itself until they exist.
+name: Deploy website to Cloudflare
+on:
+  push:
+    paths: ['site/**', 'site-worker/**', '.github/workflows/site-worker.yml']
+  workflow_dispatch:
+concurrency:
+  group: site-worker-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+      - name: Stage the built site (Netlify rule files are handled by the Worker)
+        if: env.HAS_TOKEN == 'true'
+        run: |
+          cp -r site site-worker/dist
+          rm -f site-worker/dist/_redirects site-worker/dist/_headers
+          echo "$(find site-worker/dist -type f | wc -l) files staged"
+      - name: Deploy
+        if: env.HAS_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: site-worker
+          command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview' }}
+      - name: Skipped
+        if: env.HAS_TOKEN != 'true'
+        run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the website was not deployed to Cloudflare."

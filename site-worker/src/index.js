@@ -1,0 +1,73 @@
+// First Tonne site Worker: serves the built site (../site) from Cloudflare
+// Workers static assets. It replaces Netlify's _redirects and _headers, and is
+// where the sign-in check will go (phase 2 and 3 of the beta build plan).
+
+const HOME = 'firsttonne.com';
+
+// Old and spare domains that forward to firsttonne.com, path kept.
+const FORWARD_HOSTS = new Set([
+  'www.firsttonne.com',
+  'teshiele.com', 'www.teshiele.com',
+  'firstton.com', 'www.firstton.com',
+  'scalewrightadvisory.com', 'www.scalewrightadvisory.com',
+]);
+
+// Short links kept from the Netlify _redirects file.
+const PATH_REDIRECTS = {
+  '/free-course': '/five-gates/',
+  '/free-course/': '/five-gates/',
+  '/free-video': '/five-gates/',
+  '/video': '/five-gates/',
+  '/gates': '/five-gates/',
+  '/first-of-a-kind': '/book/',
+  '/firstofakind': '/book/',
+  '/books': '/library/',
+  '/series': '/library/',
+  '/score': '/scorecard/',
+  '/download': '/scorecard/',
+  '/courses': '/course/',
+  '/learn': '/course/',
+};
+
+const JS = 'text/javascript; charset=utf-8';
+
+function withHeaders(res, path, host) {
+  const out = new Response(res.body, res);
+  const h = out.headers;
+  h.set('X-Content-Type-Options', 'nosniff');
+  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  if (path.startsWith('/assets/') && res.status === 200) h.set('Cache-Control', 'public, max-age=2592000');
+  if (path.endsWith('.mjs')) h.set('Content-Type', JS);
+  // Keep preview copies out of search results.
+  if (host.endsWith('.workers.dev')) h.set('X-Robots-Tag', 'noindex');
+  return out;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (FORWARD_HOSTS.has(url.hostname)) {
+      url.hostname = HOME;
+      url.protocol = 'https:';
+      url.port = '';
+      return Response.redirect(url.toString(), 301);
+    }
+
+    const path = url.pathname;
+    const to = PATH_REDIRECTS[path];
+    if (to) return Response.redirect(new URL(to + url.search, url).toString(), 301);
+
+    // Share links /b/<id> are opened by the /ask/ page.
+    if (path === '/b' || path.startsWith('/b/')) {
+      const ask = new URL('/ask/', url);
+      const res = await env.ASSETS.fetch(new Request(ask.toString(), request));
+      const out = withHeaders(res, path, url.hostname);
+      out.headers.set('X-Robots-Tag', 'noindex');
+      return out;
+    }
+
+    const res = await env.ASSETS.fetch(request);
+    return withHeaders(res, path, url.hostname);
+  },
+};
