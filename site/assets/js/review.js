@@ -204,7 +204,7 @@
     B.counts(function (c) {
       var n = c ? B.best(c, caps) : 0;
       box.innerHTML = '<div class="amk"><p class="kick">Need a partner to run the next step?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne match this work. ' : '') +
-        'Turn it into a manufacturing brief in two minutes. Firms see it without your name; you choose whom to meet.</p><button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
+        'Turn it into a manufacturing brief in two minutes. Manufacturers see it without your name; you choose whom to meet.</p><button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
       $('#amkgo').addEventListener('click', function () { B.go({ product: j.title, steps: caps, scale: B.scale(j.stage || ''), title: j.title, from: 'review' }); });
     });
   }

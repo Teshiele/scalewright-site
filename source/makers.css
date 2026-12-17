@@ -135,3 +135,12 @@ dl.fbd-at{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;bor
 @media print{body.fbd-print .fbd-next,body.fbd-print .fbd-hl li{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .fbd-at div:last-child:nth-child(odd){grid-column:1/-1}
 .mksub{max-width:100%;overflow-x:auto;scrollbar-width:none}.mksub::-webkit-scrollbar{display:none}
+/* Spacing (Tesh, 17 Dec): buttons never touch each other or the text around them, and long words wrap. */
+.mkbtns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 8px}
+.mkbtns .btn{margin:0}
+@media (max-width:640px){.mkbtns{flex-direction:column;align-items:stretch}.mkbtns .btn{text-align:center}}
+.mkcap .btn,.prose .btn{white-space:normal}
+.mkcap-list b{overflow-wrap:anywhere}
+.hero .mksub + .kick{margin-top:4px}
+#mkb button[type=submit]{margin-top:18px}#mkb button[type=submit] + p{margin-top:12px}
+.mkfrom{margin-top:10px}

@@ -136,3 +136,7 @@ a.cite:hover{background:var(--o);color:#07090D}
 .amk .kick{margin:0 0 4px}.amk p{margin:0 0 12px}.amk b{color:#fff}
 .mkwho{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 0;padding:10px 12px;border-radius:10px;background:rgba(46,233,255,.06);border:1px solid rgba(46,233,255,.18);font-size:14px}
 .mkwho b{color:#fff}.mkwho .btn{white-space:nowrap}
+.amk .btn{margin-top:4px}.amk p{line-height:1.6}
+.mkwho{padding:12px 14px;gap:12px}.mkwho span{flex:1 1 200px;line-height:1.5}
+@media (max-width:640px){.mkwho .btn{width:100%;text-align:center}}
+.mkwho + .mkwho{margin-top:10px}

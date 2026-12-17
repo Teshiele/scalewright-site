@@ -26,13 +26,13 @@ def build(gen, V, head, tail=''):
         cards = ''.join(f'<li><a href="/makers/capabilities/{k}/"><b>{esc(C["items"][k]["name"])}</b><span class="mkc-n"><!--mkc:n:{k}--></span></a></li>' for k in keys)
         groups += f'<h2>{esc(g)}</h2><ul class="mkcap-list">{cards}</ul>'
     body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/capabilities/')}
-<p class="kick">Manufacturers &middot; Capability directory</p>
+<p class="kick">Capability directory</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,68px)">Who can <em>make</em> it</h1>
 <p class="lede w">Contract manufacturers, tollers and open pilot plants by process step: what each step involves, what to put in a brief, and how many firms on First Tonne list it today.</p>
 <p class="mkc-total"><!--mkc:total--></p></div></section>
 <section class="tight"><div class="wrap prose mkcap">{groups}
 <p class="rnote">Counts are of anonymous capability profiles, built from each firm&rsquo;s own public website and checked by hand. A firm&rsquo;s name is shared only when it says yes to a buyer&rsquo;s brief. Firms are never ranked by payment.</p>
-<p><a class="btn" href="/makers/#new">Send a brief</a></p></div></section>'''
+<div class="mkbtns"><a class="btn" href="/makers/#new">Send a brief</a></div></div></section>'''
     gen.page('/makers/capabilities/', 'Contract manufacturers by process step: capability directory',
              'Find contract manufacturers, CDMOs, tollers and open pilot plants by process step, from fermentation and crystallisation to electrode coating and fill-finish.',
              body, cur='/makers/', head=head, tail=tail)
@@ -43,14 +43,14 @@ def build(gen, V, head, tail=''):
 <p class="kick"><a href="/makers/capabilities/">Capability directory</a></p>
 <h1 class="display" style="font-size:clamp(34px,5vw,60px)">{esc(it["name"])}: contract manufacturers</h1>
 <p class="lede w">{esc(it["what"])}</p>
-<p><a class="btn" href="/makers/?cap={k}#new">Send a brief for {esc(it["name"].lower())}</a></p></div></section>
+<div class="mkbtns"><a class="btn" href="/makers/?cap={k}#new">Send a brief</a></div></div></section>
 <section class="tight"><div class="wrap prose">
 <h2>On First Tonne today</h2><!--mkc:cap:{k}-->
 <h2>What to put in your brief</h2><ul>{brief}</ul>
 <p>One brief goes to every firm whose profile fits. Firms see it without your name; the ones with capacity say so, and you choose whom to meet. It is free.</p>
 {f"<h2>Process routes that use it</h2><ul>{routes}</ul>" if routes else ""}
 <p class="rnote">Counts are of anonymous capability profiles, built from each firm&rsquo;s own public website and checked by hand. Names are shared only when a firm says yes to a brief.</p>
-<p><a class="btn" href="/makers/?cap={k}#new">Send a brief</a> <a class="btn ghost" href="/makers/capabilities/">All capabilities</a></p></div></section>'''
+<div class="mkbtns"><a class="btn" href="/makers/?cap={k}#new">Send a brief</a><a class="btn ghost" href="/makers/capabilities/">All capabilities</a></div></div></section>'''
         gen.page(f'/makers/capabilities/{k}/', f'{it["name"]}: contract manufacturers and CDMOs',
                  f'Contract manufacturers for {it["name"].lower()}: what the work involves, what to put in a brief, and how many firms on First Tonne list it, by scale and region.',
                  body, cur='/makers/', head=head, tail=tail)
@@ -66,10 +66,10 @@ def build(gen, V, head, tail=''):
     ]
     ol = ''.join(f'<li><b>{t}.</b> {d}</li>' for t, d in steps)
     body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/for-manufacturers/')}
-<p class="kick">Manufacturers &middot; For manufacturers</p>
+<p class="kick">For manufacturers</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,64px)">Real projects, <em>sent to you</em></h1>
 <p class="lede w">First Tonne helps deep tech companies find contract manufacturers, tollers and open pilot plants. Buyers describe what they need once, in a structured brief, and we send it to the manufacturers whose capabilities fit.</p>
-<p><a class="btn" href="/makers/#firm">Manage your profile</a></p></div></section>
+<div class="mkbtns"><a class="btn" href="/makers/#firm">Manage your profile</a></div></div></section>
 <section class="tight"><div class="wrap prose">
 <h2>How it works</h2><ol>{ol}</ol>
 <h2>What it costs</h2>
@@ -84,7 +84,7 @@ def build(gen, V, head, tail=''):
 <h2>Your profile</h2>
 <p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
 <p>Profiles are never ranked by payment, and any sponsored placement will always be labelled.</p>
-<p><a class="btn" href="/makers/#firm">Manage your profile</a> <a class="btn ghost" href="/makers/capabilities/">See the capability directory</a></p>
+<div class="mkbtns"><a class="btn" href="/makers/#firm">Manage your profile</a><a class="btn ghost" href="/makers/capabilities/">See the capability directory</a></div>
 </div></section>'''
     gen.page('/makers/for-manufacturers/', 'For manufacturers: how First Tonne briefs work',
              'How First Tonne sends contract manufacturers, CDMOs and tollers structured briefs from deep tech companies: what buyers see, how introductions work, and what it costs.',

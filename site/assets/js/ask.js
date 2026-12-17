@@ -564,7 +564,7 @@
     B.counts(function (v) {
       var n = v ? B.best(v, caps) : 0, lab = v && v.labels ? (v.labels.capabilities[caps[0]] || '') : '';
       box.innerHTML = '<div class="amk"><p class="kick">Need a partner to make it?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne list ' + esc(lab.split(' (')[0].split(':')[0].toLowerCase()) + '. ' : '') +
-        'Turn this briefing into a manufacturing brief in two minutes. Firms see it without your name; you choose whom to meet.</p>' +
+        'Turn this briefing into a manufacturing brief in two minutes. Manufacturers see it without your name; you choose whom to meet.</p>' +
         '<button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
       $('#amkgo').addEventListener('click', function () { B.go({ product: state.q || j.title, notes: (j.verdict || {}).headline ? 'From a First Tonne briefing: ' + j.verdict.headline : '', steps: caps, sector: sector, scale: scale, title: j.title, from: 'briefing' }); });
     });
