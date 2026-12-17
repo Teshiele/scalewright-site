@@ -32,7 +32,7 @@
 <h1 class="display" style="font-size:clamp(44px,7vw,88px)">Find the holes <em>before</em> they do</h1>
 <p class="lede w">A sceptical diligence read of your deck, plan, TEA or grant application, tested against the library.</p>
 <p class="lede w">No document to hand? <a href="/estimate/">Score your estimate</a> against the published cost and schedule guides in thirteen questions.</p>
-<form class="aform rform" id="rform" data-api="https://case-matcher.teshiele-devprasad.workers.dev/review" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" data-v="34">
+<form class="aform rform" id="rform" data-api="https://case-matcher.teshiele-devprasad.workers.dev/review" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" data-v="35">
 <p class="ail">What is it?</p>
 <div class="aroles" role="group" aria-label="Kind of document"><button type="button" class="arole rkind" data-v="deck" aria-pressed="true">Investor deck</button><button type="button" class="arole rkind" data-v="plan" aria-pressed="false">Business or project plan</button><button type="button" class="arole rkind" data-v="tea" aria-pressed="false">Techno-economic analysis</button><button type="button" class="arole rkind" data-v="grant" aria-pressed="false">Grant or loan application</button><button type="button" class="arole rkind" data-v="design" aria-pressed="false">Design basis or technical report</button><button type="button" class="arole rkind" data-v="other" aria-pressed="false">Something else</button></div>
 <label class="rdrop" id="rdrop" for="rfile"><input type="file" id="rfile" accept=".pdf,.txt,.md,.csv,.tsv,application/pdf,text/plain" class="sr">
@@ -76,7 +76,7 @@ if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){if(v.trim())fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:v,kind:k,page:location.pathname})}).catch(function(){})};
 send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=8" defer></script>
-<div id="ftacc" data-api="https://case-matcher.teshiele-devprasad.workers.dev" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" hidden></div><script src="/assets/js/me.js?v=34" defer></script>
-<script src="/assets/js/review.js?v=34" defer></script>
+<div id="ftacc" data-api="https://case-matcher.teshiele-devprasad.workers.dev" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" hidden></div><script src="/assets/js/me.js?v=35" defer></script>
+<script src="/assets/js/review.js?v=35" defer></script>
 </body>
 </html>
