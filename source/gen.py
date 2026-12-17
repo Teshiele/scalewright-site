@@ -31,7 +31,7 @@ BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
 # one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
-NAV=[('/','Ask'),('/evidence/','Evidence'),('/watch/','Watch'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
+NAV=[('/','Ask'),('/makers/','Manufacturers'),('/evidence/','Evidence'),('/watch/','Watch'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
@@ -185,7 +185,7 @@ def dock(path):
             '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
-NAV_OF=(('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
+NAV_OF=(('/makers/','/makers/'),('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
         ('/ask/','/'),('/review/','/'),('/me/','/'),('/b/','/'),
         ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'),
         ('/tools/','/tools/'),('/calc/','/tools/'),('/estimate/','/tools/'),('/scorecard/','/tools/'),('/five-gates/','/tools/'),('/field-guide/','/tools/'),
@@ -228,7 +228,8 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     body=contents_rail(body)
     # Page and section titles read on one line: a <br> inside a heading becomes a space.
     import re as _hre; body=_hre.sub(r'<(h1|h2 class="big[^"]*")([^>]*)>(.*?)</(h1|h2)>',lambda m:m.group(0).replace('<br>',' '),body,flags=_hre.S)
-    nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
+    # Contract manufacturers is the one item marked out in the menu (Tesh, 17 Dec 2026): it is where the site earns.
+    nav=''.join(f'<a href="{h}"'+(' class="navx"' if h=='/makers/' else '')+(' aria-current="page"' if h==cur else '')+'>'+(f'{t}<span class="navnew">New</span>' if h=='/makers/' else t)+'</a>' for h,t in NAV)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
@@ -247,7 +248,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=46">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=47">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
