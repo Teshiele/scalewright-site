@@ -50,6 +50,30 @@ ${dress(body)}
 </td></tr></table></body></html>`;
 const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:${BRAND.cyan};border-radius:10px"><a href="${href}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#06212A;text-decoration:none">${label}</a></td></tr></table>`;
 
+// ---------- plans ----------
+// Each account has a plan, and every limit asks the plan, so moving from the free beta to paid plans is a
+// settings change (PLANS and DEFAULT_PLAN in wrangler.toml), not a rebuild. Accounts made before plans existed
+// have no row and get the default plan.
+export const defaultPlan = (env) => env.DEFAULT_PLAN || 'beta';
+const PLAN_FALLBACK = { label: 'Beta', ask_day: 10, ask_hour: 5, review_day: 3, month_usd: 8 };
+export function planOf(env, u) {
+  let all = {};
+  try { all = JSON.parse(env.PLANS || '{}'); } catch { /* fall back below */ }
+  const key = (u && u.plan && all[u.plan]) ? u.plan : defaultPlan(env);
+  const p = { ...PLAN_FALLBACK, ...(all[key] || {}) };
+  if (env.ACCOUNT_MONTH_CAP_USD && !(all[key] && 'month_usd' in all[key])) p.month_usd = Number(env.ACCOUNT_MONTH_CAP_USD);
+  return { key, ...p };
+}
+async function usedToday(env, u) {
+  const day = new Date().toISOString().slice(0, 10), mon = day.slice(0, 7);
+  const r = await env.APP.prepare(`SELECT
+      SUM(CASE WHEN day = ?2 AND kind IN ('ask', 'match') THEN 1 ELSE 0 END) AS ask,
+      SUM(CASE WHEN day = ?2 AND kind = 'review' THEN 1 ELSE 0 END) AS review,
+      SUM(CASE WHEN mon = ?3 THEN cost_micros ELSE 0 END) AS cost
+    FROM usage_log WHERE acct = ?1 AND mon = ?3`).bind(u.id, day, mon).first().catch(() => null);
+  return { ask: Number((r && r.ask) || 0), review: Number((r && r.review) || 0), month_usd: Math.round(Number((r && r.cost) || 0) / 1e4) / 100 };
+}
+
 // ---------- sign-in ----------
 export async function login(env, body) {
   const email = clip(body && body.email, 254).toLowerCase();
@@ -79,7 +103,14 @@ export async function verify(env, body) {
   await env.APP.prepare('DELETE FROM login_tokens WHERE hash = ?1').bind(h).run();
   if (!row) return { error: 'This sign-in link has expired or was already used. Please ask for a new one.', status: 400 };
   let u = await env.APP.prepare('SELECT id FROM users WHERE email = ?1').bind(row.email).first();
-  if (!u) { u = { id: rid(12) }; await env.APP.prepare("INSERT INTO users (id, email, created, digest) VALUES (?1, ?2, datetime('now'), 1)").bind(u.id, row.email).run(); }
+  if (!u) {
+    u = { id: rid(12) };
+    // Every new account starts on the default plan (the free beta while it runs).
+    await env.APP.batch([
+      env.APP.prepare("INSERT INTO users (id, email, created, digest) VALUES (?1, ?2, datetime('now'), 1)").bind(u.id, row.email),
+      env.APP.prepare("INSERT OR IGNORE INTO plans (user_id, plan, since) VALUES (?1, ?2, datetime('now'))").bind(u.id, defaultPlan(env)),
+    ]);
+  }
   const s = rid(32);
   await env.APP.batch([
     env.APP.prepare("DELETE FROM sessions WHERE expires < datetime('now')"),
@@ -90,7 +121,7 @@ export async function verify(env, body) {
 export async function user(env, request) {
   const m = (request.headers.get('Authorization') || '').match(/^Bearer ([\w-]{30,64})$/);
   if (!m) return null;
-  return env.APP.prepare("SELECT u.id AS id, u.email AS email, u.digest AS digest FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.hash = ?1 AND s.expires >= datetime('now')")
+  return env.APP.prepare("SELECT u.id AS id, u.email AS email, u.digest AS digest, p.plan AS plan FROM sessions s JOIN users u ON u.id = s.user_id LEFT JOIN plans p ON p.user_id = u.id WHERE s.hash = ?1 AND s.expires >= datetime('now')")
     .bind(await sha(m[1])).first();
 }
 export async function logout(env, request) {
@@ -123,7 +154,10 @@ function cleanProject(p) {
 export async function me(env, u) {
   const { results } = await env.APP.prepare('SELECT id, created, updated, body FROM projects WHERE user_id = ?1 ORDER BY updated DESC').bind(u.id).all();
   const w = await env.APP.prepare('SELECT body, weekly FROM watch_prefs WHERE user_id = ?1').bind(u.id).first();
-  return { email: u.email, digest: !!u.digest, projects: results.map((r) => ({ id: r.id, created: r.created, updated: r.updated, ...JSON.parse(r.body) })),
+  const p = planOf(env, u), used = await usedToday(env, u);
+  return { email: u.email, digest: !!u.digest,
+    plan: { key: p.key, label: p.label, ask_day: p.ask_day, review_day: p.review_day, month_usd: p.month_usd, used },
+    projects: results.map((r) => ({ id: r.id, created: r.created, updated: r.updated, ...JSON.parse(r.body) })),
     watch: { ...(w ? JSON.parse(w.body) : { plants: [], sectors: [] }), weekly: !!(w && w.weekly) } };
 }
 
@@ -167,6 +201,7 @@ export async function deleteAccount(env, u) {
   await env.APP.batch([
     env.APP.prepare('DELETE FROM projects WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM watch_prefs WHERE user_id = ?1').bind(u.id),
+    env.APP.prepare('DELETE FROM plans WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
   ]);

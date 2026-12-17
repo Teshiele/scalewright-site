@@ -1,6 +1,8 @@
 /* The scale-up assistant on /ask/. Sends the question to the AI service, which searches the library and answers
    with numbered sources. Nothing is stored here except the last question in this tab (sessionStorage). */
 (function () {
+  function authH() { var h = { 'Content-Type': 'application/json' }, s = ''; try { s = localStorage.getItem('ft-sess') || ''; } catch (e) {} if (s) h.Authorization = 'Bearer ' + s; return h; }
+  var SIGNIN = function () { return 'Please sign in to use this. It is free during the beta. <a href="/me/?next=' + encodeURIComponent(location.pathname + location.search) + '">Sign in free</a>'; };
   var F = document.getElementById('aform'); if (!F) return;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   var ta = $('#aq'), count = $('#acount'), res = $('#ares'), out = $('#aout');
@@ -754,11 +756,12 @@
     var lateT = setTimeout(function () { late = true; ctl.abort(); }, 150000);
     Promise.all([token(), lib()]).then(function (r) {
       if (state.cancelled) throw new Error('cancelled');
-      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl.signal,
+      return fetch(API, { method: 'POST', headers: authH(), signal: ctl.signal,
         body: JSON.stringify({ q: q, role: state.role, job: state.job, context: state.context, prev: state.prev, facts: state.facts, token: r[0] }) });
-    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
         if (state.cancelled) return;
+        if (x.status === 401) throw new Error('signin');
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The assistant is not available right now.');
         stopWork(); show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
@@ -766,6 +769,7 @@
         if (state.cancelled) return;
         if (late || (err && (err.name === 'TimeoutError' || err.name === 'AbortError'))) { fail('The engine did not come back in time on this one. Please ask it again, or narrow the question. <a href="/cases/match/">Find similar cases instead</a>.'); return; }
         if (err && err.message === 'blocked') { sayBlocked(); fail(BLOCKED); return; }
+        if (err && err.message === 'signin') { fail(SIGNIN()); return; }
         fail(esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.');
       }).then(function () { clearTimeout(lateT); btn.disabled = false; state.ctl = null; if (state.cancelled) ta.focus(); });
   }

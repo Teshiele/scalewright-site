@@ -7,6 +7,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var sess = function () { try { return localStorage.getItem('ft-sess') || ''; } catch (e) { return ''; } };
+  /* The site keeps the session in a cookie too, so it can open signed-in pages. Hand it over after signing in,
+     and take it back on sign out. */
+  var cookie = function () { var s = sess(); if (!s) return Promise.resolve(); return fetch('/auth/session', { method: 'POST', headers: { Authorization: 'Bearer ' + s } }).catch(function () {}); };
+  var uncookie = function () { return fetch('/auth/session?out=1', { method: 'POST' }).catch(function () {}); };
+  /* Where to go after signing in: the locked page the reader came from (same site only). */
+  var NEXT = 'ft-next';
+  var nextOf = function (v) { return v && /^\/(?!\/)[^\s\\]*$/.test(v) && !/^\/me\//.test(v) ? v : ''; };
+  function goNext() { var n = ''; try { n = nextOf(localStorage.getItem(NEXT)); localStorage.removeItem(NEXT); } catch (e) {} if (n) { location.replace(n); return true; } return false; }
   function call(path, body) {
     var h = { 'Content-Type': 'application/json' }; if (sess()) h.Authorization = 'Bearer ' + sess();
     return fetch(BASE + path, { method: 'POST', headers: h, body: JSON.stringify(body || {}) }).then(function (r) {
@@ -101,6 +109,8 @@
     });
   }
   function signin(note) {
+    var back = ''; try { back = nextOf(localStorage.getItem(NEXT)); } catch (e) {}
+    if (!note && back) note = 'Sign in free to open that page. You will come straight back to it.';
     M.innerHTML = (note ? '<p class="small" role="alert">' + note + '</p>' : '') + '<div id="mgoo"></div><form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
       '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
     features().then(function (f) {
@@ -125,17 +135,17 @@
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
       watchBox(me) +
-      '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' +
+      '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' + planBox(me.plan) +
       '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
       '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
     var wk = $('#mwk'); if (wk) wk.addEventListener('change', function (e) { var w = me.watch || {}; call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     paintWatch(me);
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
-    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
+    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
     $('#mdel').addEventListener('click', function () {
       var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete everything'; return; }
-      call('/me/delete').then(function () { localStorage.removeItem('ft-sess'); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+      call('/me/delete').then(uncookie).then(function () { localStorage.removeItem('ft-sess'); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
   function edit(p, d) {
@@ -179,8 +189,15 @@
       call('/project/delete', { id: p.id }).then(function () { location.hash = ''; load(); });
     });
   }
+  function planBox(p) {
+    if (!p) return '';
+    var u = p.used || {};
+    return '<p class="small mplan"><b>' + esc(p.label) + ' plan</b>' + (p.key === 'beta' ? ': everything on First Tonne, free while the site is in beta.' : '.') +
+      '<br><span class="mute">Today: ' + (u.ask || 0) + ' of ' + p.ask_day + ' AI answers, ' + (u.review || 0) + ' of ' + p.review_day + ' reviews. Resets at midnight UTC.</span></p>';
+  }
   function load() {
     if (!sess()) return signin();
+    cookie();
     msg('<span class="spin"></span> Opening your projects…');
     Promise.all([call('/me'), lib()]).then(function (r) {
       var me = syncWatch(r[0]), d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
@@ -190,14 +207,17 @@
   }
   function start() { features().then(function (f) {
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
-    var q = new URLSearchParams(location.search), stop = q.get('stop');
+    var q = new URLSearchParams(location.search), stop = q.get('stop'), nx = nextOf(q.get('next'));
+    if (nx) { try { localStorage.setItem(NEXT, nx); } catch (e) {} history.replaceState(null, '', '/me/' + location.hash);
+      /* already signed in on this device: refresh the cookie and go straight back */
+      if (sess()) { msg('<span class="spin"></span> Opening the page…'); return cookie().then(function () { if (!goNext()) load(); }); } }
     if (stop) { history.replaceState(null, '', '/me/'); return call('/stop', { stop: stop }).then(function () { msg('Done: you will get no more check-in emails. Your project files are kept; <a href="/me/">open them</a> any time.'); }, function (e) { msg(esc(e.message)); }); }
     if (/^#e=/.test(location.hash)) { var why = location.hash; history.replaceState(null, '', '/me/');
       return signin(why === '#e=google' ? 'Google sign-in did not complete. Please try again, or use your email below.' : 'Google sign-in is not switched on yet. Please use your email below.'); }
     var t = location.hash.match(/^#t=([\w-]{20,64})$/);
     if (t) {
       history.replaceState(null, '', '/me/'); msg('<span class="spin"></span> Signing you in…');
-      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
+      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); return cookie(); }).then(function () { if (!goNext()) load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
     }
     load();
   }); }

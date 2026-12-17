@@ -13,3 +13,9 @@ binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
 run_worker_first = true
+
+# "on": everything outside the public shop window needs a signed-in session (see src/gate.js). The account
+# store (APP) is bound by the deploy workflow: first-tonne-app for the live site, first-tonne-app-preview
+# for the preview. With no store bound, nothing is locked.
+[vars]
+GATE = "on"

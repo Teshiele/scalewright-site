@@ -15,7 +15,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))  # public settings only: matcher API URL, Turnstile site key
-V = '12'  # bump to bust caches of cases.css / cases.js
+V = '13'  # bump to bust caches of cases.css / cases.js
 
 # ---------------- taxonomy ----------------
 SECTORS = collections.OrderedDict([

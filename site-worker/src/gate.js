@@ -1,0 +1,141 @@
+// The sign-in gate (phase 3 of the beta build plan).
+//
+// The shop window is public: home, the books, about, privacy, the method page, the sign-in page and every
+// file the site needs to draw them. Everything else needs a signed-in session. A visitor without one gets a
+// short summary of the page (its title, its first line and its search description, so search engines can
+// still index it) and a sign-in button that brings them back to the same page afterwards.
+//
+// The session is the same one the account service issues: after signing in, the browser hands its token to
+// POST /auth/session on this site, which checks it in the account store and keeps it in an HttpOnly cookie on
+// this domain. The check reads the account store directly (the APP binding), so a page costs one small query.
+// If the store is not bound, or GATE is not "on", nothing is locked.
+
+const COOKIE = 'ft_s';
+const DAYS = 90; // the account service keeps sessions for 90 days
+
+// Paths anyone can open. A path is public if it is a root-level file (robots.txt, sitemap.xml, llms.txt,
+// favicon, search verification files) or starts with one of these.
+const PUBLIC = ['/about/', '/book/', '/privacy/', '/reference/', '/read/', '/library/', '/field-guide/',
+  '/five-gates/', '/scorecard/', '/course/', '/me/', '/b/', '/auth/'];
+// Inside /assets/, only the book companion downloads are locked; styles, scripts, fonts and images are not.
+const LOCKED_ASSETS = ['/assets/tools/'];
+
+export function isPublic(path) {
+  if (path === '/' || path === '/index.html') return true;
+  if (!path.slice(1).includes('/')) return true; // root-level files
+  if (path.startsWith('/assets/')) return !LOCKED_ASSETS.some((p) => path.startsWith(p));
+  const p = path.endsWith('/') ? path : path + '/';
+  return PUBLIC.some((x) => p.startsWith(x));
+}
+
+const enc = new TextEncoder();
+const sha = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', enc.encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+const TOKEN = /^[\w-]{30,64}$/;
+
+function cookieOf(request) {
+  const m = (request.headers.get('Cookie') || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{30,64})`));
+  return m ? m[1] : '';
+}
+async function valid(env, token) {
+  if (!TOKEN.test(token || '')) return false;
+  try {
+    const r = await env.APP.prepare("SELECT 1 AS ok FROM sessions WHERE hash = ?1 AND expires >= datetime('now')").bind(await sha(token)).first();
+    return !!r;
+  } catch (e) { console.log('gate check failed:', e && e.message); return null; }
+}
+const setCookie = (v, age) => `${COOKIE}=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
+const json = (o, status, extra) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(extra || {}) } });
+
+export const gateOn = (env) => env.GATE === 'on' && !!env.APP;
+
+// Returns a Response when the gate answers the request itself, or null to serve the file as usual.
+export async function gate(request, env, url) {
+  const path = url.pathname;
+
+  // The browser hands over its session after signing in (and on any page where it has one but no cookie yet).
+  if (path === '/auth/session') {
+    if (request.method === 'DELETE' || (request.method === 'POST' && url.searchParams.get('out') === '1'))
+      return json({ ok: true }, 200, { 'Set-Cookie': setCookie('', 0) });
+    if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
+    const o = request.headers.get('Origin');
+    if (o && o !== url.origin) return json({ error: 'Not allowed.' }, 403);
+    if (!gateOn(env)) return json({ ok: true, gate: false }, 200);
+    const t = ((request.headers.get('Authorization') || '').match(/^Bearer (\S+)$/) || [])[1] || '';
+    const ok = await valid(env, t);
+    if (ok === null) return json({ error: 'Please try again in a moment.' }, 503);
+    if (!ok) return json({ error: 'Please sign in again.' }, 401, { 'Set-Cookie': setCookie('', 0) });
+    return json({ ok: true }, 200, { 'Set-Cookie': setCookie(t, DAYS * 86400) });
+  }
+
+  if (!gateOn(env) || isPublic(path)) return null;
+  const ok = await valid(env, cookieOf(request));
+  if (ok) return null;
+  if (ok === null) return null; // never lock readers out because the account store hiccuped
+
+  const next = path + url.search;
+  const signin = `/me/?next=${encodeURIComponent(next)}`;
+  const accept = request.headers.get('Accept') || '', dest = request.headers.get('Sec-Fetch-Dest') || '';
+  const isPage = dest === 'document' || (!dest && accept.includes('text/html'));
+  const looksHtml = path.endsWith('/') || path.endsWith('.html') || !/\.[a-z0-9]{2,5}$/i.test(path);
+
+  // The docked assistant's panel, fetched on every page: tell it to show a sign-in prompt instead.
+  if (path === '/ask/panel.html') return json({ error: 'signin', signin: '/me/?next=' }, 401);
+  // Data files and downloads.
+  if (!looksHtml) {
+    if (isPage) return new Response(null, { status: 302, headers: { Location: signin, 'Cache-Control': 'no-store' } });
+    return json({ error: 'Please sign in to use this. It is free during the beta.', signin }, 401);
+  }
+
+  // A locked page: the real page's frame and summary, with a sign-in box where its content would be.
+  const res = await env.ASSETS.fetch(new Request(new URL(path, url).toString(), { headers: { Accept: 'text/html' } }));
+  if (res.status !== 200 || !(res.headers.get('Content-Type') || '').includes('text/html')) return res;
+  const html = await res.text();
+  const out = new Response(teaser(html, signin), { status: 200, headers: res.headers });
+  out.headers.set('Cache-Control', 'no-store');
+  out.headers.set('Vary', 'Cookie');
+  out.headers.delete('Content-Length'); out.headers.delete('ETag');
+  return out;
+}
+
+const strip = (s) => String(s || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const esc = (s) => String(s).replace(/&(?![a-z#0-9]+;)/gi, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+export function teaser(html, signin) {
+  const main = (html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '';
+  const h1 = (main.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || '';
+  const kick = strip((main.match(/<p class="kick[^"]*"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '');
+  const lede = strip((main.match(/<p class="lede[^"]*"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '');
+  const desc = ((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '').trim();
+  const title = h1 ? h1.replace(/<(?!\/?em\b)[^>]+>/g, '').trim() : esc(strip((html.match(/<title>([^<]*)/) || [])[1] || '').split('|')[0].trim());
+  // The search description is usually longer than the first line; show both when they differ.
+  const extra = desc && strip(desc) !== lede ? `<p class="gate-sum">${desc}</p>` : '';
+  const body = `
+<section class="hero lib-hero gate-hero"><div class="wrap">
+<p class="kick">${kick ? esc(kick) + ' &middot; ' : ''}Free with sign-in</p>
+<h1 class="display gate-h1">${title}</h1>
+${lede ? `<p class="lede w">${esc(lede)}</p>` : ''}
+${extra}
+<div class="gate-box">
+<p class="gate-k">Sign in to read on</p>
+<p>The cases, Plant watch, the route library, the answers and the AI tools are open to everyone with a free account while First Tonne is in beta. The books stay free to read without one.</p>
+<p class="gate-act"><a class="btn" href="${esc(signin)}">Sign in free</a> <a class="btn ghost" href="/book/">Read the book</a></p>
+<p class="small mute mb0">Google or your email. No password and no card. <a href="/privacy/">How we use your account</a>.</p>
+</div>
+</div></section>
+<style>
+.gate-sum{max-width:62ch;color:var(--mute,#9aa4ad);margin:0 0 8px}
+.gate-box{margin-top:28px;max-width:560px;border:1px solid rgba(127,127,127,.28);border-radius:14px;padding:22px 22px 18px}
+.gate-k{font-weight:700;margin:0 0 6px}
+.gate-act{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 12px}
+</style>
+<script>(function(){var s='';try{s=localStorage.getItem('ft-sess')||''}catch(e){}if(!s||sessionStorage.getItem('ft-gate-try'))return;
+sessionStorage.setItem('ft-gate-try','1');fetch('/auth/session',{method:'POST',headers:{Authorization:'Bearer '+s}}).then(function(r){if(r.ok)location.reload()})})();</script>
+`;
+  return html
+    .replace(/(<main\b[^>]*>)[\s\S]*?<\/main>/, `$1${body}</main>`)
+    // Page scripts that would look for content that is not there. The menu, the docked assistant and the
+    // motion script stay.
+    .replace(/<script src="\/assets\/js\/(?!dock\.js|motion\.js)[^"]*"[^>]*><\/script>/g, '')
+    .replace(/<script src="https:\/\/challenges\.cloudflare\.com[^"]*"[^>]*><\/script>/g, '')
+    .replace(/<div id="ftacc"[^>]*><\/div>/g, '');
+}

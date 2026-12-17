@@ -33,3 +33,5 @@ CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEG
 CREATE INDEX IF NOT EXISTS notes_day ON notes (day);
 -- Plant watch: what each signed-in reader follows, and whether they asked for the weekly email (off until they tick it).
 CREATE TABLE IF NOT EXISTS watch_prefs (user_id TEXT PRIMARY KEY, body TEXT NOT NULL, weekly INTEGER NOT NULL DEFAULT 0, last_weekly TEXT);
+-- Access plans: every account gets the default plan (the free beta) when it is made. Limits live in PLANS in wrangler.toml.
+CREATE TABLE IF NOT EXISTS plans (user_id TEXT PRIMARY KEY, plan TEXT NOT NULL, since TEXT NOT NULL);
