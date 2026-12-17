@@ -26,6 +26,12 @@ jobs:
           cp -r site site-worker/dist
           rm -f site-worker/dist/_redirects site-worker/dist/_headers
           echo "$(find site-worker/dist -type f | wc -l) files staged"
+      - name: Serve firsttonne.com from this Worker (main only)
+        if: env.HAS_TOKEN == 'true' && github.ref == 'refs/heads/main'
+        working-directory: site-worker
+        run: |
+          printf '\n[[routes]]\npattern = "firsttonne.com/*"\nzone_name = "firsttonne.com"\n\n[[routes]]\npattern = "www.firsttonne.com/*"\nzone_name = "firsttonne.com"\n' >> wrangler.toml
+          tail -8 wrangler.toml
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v3
