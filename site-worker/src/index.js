@@ -1,6 +1,7 @@
 // First Tonne site Worker: serves the built site (../site) from Cloudflare
-// Workers static assets. It replaces Netlify's _redirects and _headers, and is
-// where the sign-in check will go (phase 2 and 3 of the beta build plan).
+// Workers static assets. It replaces Netlify's _redirects and _headers, and it
+// checks the sign-in before it sends any page outside the public shop window.
+import { gate } from './gate.js';
 
 const HOME = 'firsttonne.com';
 
@@ -67,6 +68,10 @@ export default {
 
     const to = PATH_REDIRECTS[path];
     if (to) return Response.redirect(new URL(to + url.search, url).toString(), 301);
+
+    // Sign-in: public pages pass straight through; locked ones need a signed-in session.
+    const g = await gate(request, env, url);
+    if (g) return withHeaders(g, path, url.hostname);
 
     // Share links /b/<id> are opened by the /ask/ page.
     if (path === '/b' || path.startsWith('/b/')) {

@@ -73,7 +73,11 @@
     loading = true;
     css('/assets/css/cases.css?v=' + V); css('/assets/css/ask.css?v=' + V);
     if (KEY) js('https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit').catch(function () {});
-    return fetch('/ask/panel.html?v=' + V).then(function (r) { return r.text(); }).then(function (h) {
+    return fetch('/ask/panel.html?v=' + V).then(function (r) {
+      /* signed out: the assistant is for signed-in readers, so the panel asks them to sign in */
+      if (r.status === 401) { var e = new Error('signin'); e.signin = true; throw e; }
+      return r.text();
+    }).then(function (h) {
       P.innerHTML = h;
       /* tell the assistant which page it was opened from, so the answer reads it first */
       var F = P.querySelector('#aform');
@@ -83,8 +87,15 @@
       P.querySelector('#ftpx').addEventListener('click', close);
       return js('/assets/js/ask.js?v=' + V);
     }).then(function () { loaded = true; loading = false; })
-      .catch(function () {
+      .catch(function (err) {
         loading = false;
+        if (err && err.signin) {
+          P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Ask about this page</p>'
+            + '<button type="button" class="ftp-x" onclick="document.getElementById(\'ftdock\').click()">Close</button></div>'
+            + '<p>The assistant answers from the cases, Plant watch and the books, with sources. It is free during the beta: sign in with Google or your email, no password.</p>'
+            + '<p><a class="btn" href="/me/?next=' + encodeURIComponent(location.pathname + location.search) + '">Sign in free</a></p>';
+          return;
+        }
         P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Ask about this page</p>'
           + '<button type="button" class="ftp-x" onclick="document.getElementById(\'ftdock\').click()">Close</button></div>'
           + '<p>The assistant could not load here. <a href="/ask/">Open it on its own page</a>.</p>';
