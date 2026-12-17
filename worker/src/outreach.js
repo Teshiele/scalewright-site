@@ -93,12 +93,12 @@ export function claimFormText(env, firm, tax) {
   const s = summary(firm, tax), site = SITE(env);
   return `Hello ${firm.name} team,
 
-First Tonne helps start-ups and scale-ups find the right manufacturer for each step from the lab to full-scale production. We have listed ${firm.name} from your public website. Buyers see your profile only as ${s.ref}${s.caps.length ? ` (${s.caps.slice(0, 4).join(', ')})` : ''}, never your name.
+First Tonne helps start-ups and scale-ups find the right manufacturer for each step from the lab to full-scale production. We have listed ${firm.name} from your public website. Buyers see your profile only as ${s.ref}${s.caps.length ? ` (${s.caps.slice(0, 4).join('; ')})` : ''}, never your name.
 
 You can claim your verified profile free to correct it, receive matching briefs and choose which buyers to meet: ${site}/makers/?claim=${encodeURIComponent(firm.ref)}#firm
 How it works for manufacturers: ${site}/makers/for-manufacturers/
 
-If you would rather not be listed, reply and we will remove you.
+If anything is wrong, or you would rather not be listed, email hello@firsttonne.com and we will put it right.
 
 The First Tonne team
 ${POSTAL}`;
