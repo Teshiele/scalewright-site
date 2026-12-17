@@ -1,0 +1,66 @@
+{
+ "slug": "jorf-hydrogen-platform",
+ "name": "Jorf hydrogen platform green ammonia plant",
+ "org": "HydroJeel, a subsidiary of INNOVX, for OCP Group",
+ "tech": "Wind and solar powered electrolysis feeding ammonia synthesis, to replace imported ammonia in fertiliser production",
+ "sector": "hydrogen",
+ "country": "Morocco",
+ "place": "Jorf industrial park, port of Jorf Lasfar, El Jadida",
+ "lat": 33.12,
+ "lon": -8.63,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "100,000 tonnes of green ammonia a year, all of it intended for OCP's own fertiliser production at first",
+ "target": "Production targeted by the end of 2026",
+ "watch": [
+  "timing",
+  "financing",
+  "unit-economics",
+  "policy"
+ ],
+ "why": "A demonstrator sized at 100,000 tonnes a year, meant as the template for a 1 million tonne plant at Tarfaya. If the template slips, the larger project's dates slip with it, and the buyer is the same company.",
+ "updates": [
+  {
+   "date": "2025-02-14",
+   "status": "planned",
+   "text": "A EUR 30m non-refundable grant from the PtX Development Fund, approved by KGAL Investment Management and KfW, awarded to HydroJeel's Jorf hydrogen platform, selected from 98 expressions of interest across seven countries; production targeted by the end of 2026, with no confirmation that construction had started.",
+   "src": [
+    "mwn-jorf"
+   ]
+  },
+  {
+   "date": "2025-06-13",
+   "status": "planned",
+   "text": "Jorf described as aiming at 100,000 tonnes a year by 2026 and as the template for the 1 million tonne Tarfaya project, which received RFNBO pre-certification from CertifHy.",
+   "src": [
+    "ae-jorf"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mwn-jorf",
+   "title": "German Fund Backs 100,000-ton Green Ammonia Project in Morocco",
+   "publisher": "Morocco World News",
+   "date": "2025-02-14",
+   "url": "https://www.moroccoworldnews.com/2025/02/171292/german-fund-backs-100000-ton-green-ammonia-project-in-morocco/"
+  },
+  {
+   "id": "ae-jorf",
+   "title": "RFNBO pre-certification for Morocco-based renewable ammonia project",
+   "publisher": "Ammonia Energy Association",
+   "date": "2025-06-13",
+   "url": "https://ammoniaenergy.org/articles/rfnbo-pre-certification-for-morocco-based-renewable-ammonia-project/"
+  }
+ ],
+ "vendor": "Capacities and dates are the developers' own; no construction milestone has been published in these sources.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A EUR 30m grant de-risks the demonstrator, and the offtake is the parent company's own fertiliser plants. That removes market risk and hides the true cost of the ammonia.",
+  "board": "Production was targeted for the end of 2026 and no construction milestone is public. Ask for the schedule before treating the 2027 Tarfaya date as real.",
+  "cto-founder": "Captive offtake inside the group is the fastest way to get a first plant built. It also means nobody outside tests the product or the price.",
+  "engineer": "Ammonia synthesis dislikes a variable hydrogen supply. Buffer storage and turndown on the synthesis loop are the design choices to ask about.",
+  "scientist": "RFNBO pre-certification applies to the larger Tarfaya project's plans, not to delivered molecules from Jorf. Certification of a plan is not a measurement.",
+  "policy": "German development money is funding a template plant whose output stays inside one company. The public interest case rests on what is disclosed from it."
+ }
+}

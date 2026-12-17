@@ -1,0 +1,81 @@
+{
+ "slug": "eramet-centenario-dle",
+ "name": "Centenario direct lithium extraction plant",
+ "org": "Eramet",
+ "tech": "Direct lithium extraction from brine with an adsorbent, then conversion to battery-grade lithium carbonate, in place of evaporation ponds",
+ "sector": "batteries",
+ "country": "Argentina",
+ "place": "Centenario-Ratones salar, Salta province",
+ "lat": -24.85,
+ "lon": -66.95,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "24,000 tonnes a year of battery-grade lithium carbonate in the first phase",
+ "target": "Close to 100 per cent of nameplate before the end of 2026; 2026 guidance 17,000 to 20,000 tonnes",
+ "watch": [
+  "ramp-up",
+  "unit-economics",
+  "market",
+  "feedstock"
+ ],
+ "why": "One of the first industrial-scale direct lithium extraction plants outside China, built to replace the evaporation ponds that have set the pace of lithium supply for decades. Its ramp-up is the public test of whether DLE works at plant scale.",
+ "updates": [
+  {
+   "date": "2024-07-03",
+   "status": "commissioning",
+   "text": "Plant inaugurated, with construction completed in under three years (company announcement).",
+   "src": [
+    "mining-cent"
+   ]
+  },
+  {
+   "date": "2024-12-24",
+   "status": "commissioning",
+   "text": "First battery-grade lithium carbonate delivered from the plant.",
+   "src": [
+    "mining-cent"
+   ]
+  },
+  {
+   "date": "2026-08-18",
+   "status": "ramping",
+   "text": "8,440 tonnes LCE produced in the first half of 2026 against 710 tonnes a year earlier; averaged 85 per cent of nameplate in the second quarter and 90 per cent in June, after first-quarter gas supply constraints and equipment maintenance. A pre-feasibility study for an 11,000 tonne expansion is complete.",
+   "src": [
+    "pm-cent"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mining-cent",
+   "title": "Eramet produces first lithium from Centenario plant in Argentina",
+   "publisher": "MINING.COM",
+   "date": "2024-12-27",
+   "url": "https://www.mining.com/eramet-produces-first-lithium-from-centenario-plant-in-argentina/"
+  },
+  {
+   "id": "pm-cent",
+   "title": "Eramet Targets Full Production at Centenario Ratones and Expects to Reach 100% Capacity before Year-End",
+   "publisher": "Panorama Minero",
+   "date": "2026-08-18",
+   "url": "https://www.panorama-minero.com/en/news/eramet-targets-full-production-at-centenario-ratones-and-expects-to-reach-100-capacity-before-year-end"
+  },
+  {
+   "id": "cent-first",
+   "title": "Eramet delivers first lithium carbonate from Centenario DLE plant",
+   "publisher": "Euronext company news",
+   "date": "2024-12-24",
+   "url": "https://live.euronext.com/en/products/equities/company-news/2024-12-24-eramet-delivers-first-lithium-carbonate-centenario-dle"
+  }
+ ],
+ "vendor": "Cost-curve position and ramp-up timing are Eramet's own statements; the half-year output figures are from its reported results.",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "Two years from first product to roughly 90 per cent of a 24,000 tonne nameplate, in a falling lithium price. The division turned a EUR 61m half-year EBITDA after a EUR 37m loss a year earlier.",
+  "board": "The first quarter was lost to gas supply and maintenance, not to the extraction technology. Ask which constraint is structural before funding the 11,000 tonne expansion.",
+  "cto-founder": "DLE removes the ponds but adds a chemical plant that needs steady utilities. The ramp was paced by gas and equipment, which is the usual first-plant pattern.",
+  "engineer": "Adsorbent life, brine chemistry variation and water and energy use per tonne are the numbers to ask for. Nameplate here means sustained, not peak, throughput.",
+  "scientist": "Selective adsorption from a specific brine does not transfer to another salar unchanged. Impurity profiles differ, and so does carbonate quality.",
+  "policy": "Built under Argentina's investment regime, with a second phase eligible for RIGI incentives. The plant is the reference case for DLE permitting in the region."
+ }
+}
