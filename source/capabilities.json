@@ -63,6 +63,7 @@
     "injection-moulding",
     "extrusion-tubing",
     "metal-forming",
+    "additive-manufacturing",
     "coating-deposition",
     "electrode-coating",
     "cell-assembly",
@@ -711,6 +712,20 @@
    ],
    "routes": [],
    "also": "clean room iso class"
+  },
+  "additive-manufacturing": {
+   "name": "Additive manufacturing",
+   "what": "Building metal, polymer or ceramic parts layer by layer by powder bed fusion, directed energy deposition, binder jetting, extrusion or resin printing. Contract printers range from prototype bureaus to qualified series production with post-processing, heat treatment and inspection.",
+   "brief": [
+    "Material and printing process, if you know it",
+    "Part size, quantity per year and how many design changes to expect",
+    "Tolerances, surface finish and post-processing needed",
+    "Qualification or certification the parts must meet"
+   ],
+   "routes": [
+    "additive-manufacturing"
+   ],
+   "also": "3d printing additive powder bed fusion slm dmls laser sintering binder jet metal printing prototyping"
   }
  }
 }
