@@ -73,7 +73,7 @@ if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){if(v.trim())fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:v,kind:k,page:location.pathname})}).catch(function(){})};
 send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=8" defer></script>
-<div id="ftacc" data-api="https://case-matcher.teshiele-devprasad.workers.dev" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" hidden></div><script src="/assets/js/briefmap.js?v=40" defer></script><script src="/assets/js/me.js?v=39" defer></script>
+<div id="ftacc" data-api="https://case-matcher.teshiele-devprasad.workers.dev" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" hidden></div><script src="/assets/js/briefmap.js?v=41" defer></script><script src="/assets/js/me.js?v=39" defer></script>
 <script src="/assets/js/ask.js?v=39" defer></script>
 </body>
 </html>
