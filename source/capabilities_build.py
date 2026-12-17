@@ -10,7 +10,7 @@ def esc(x): return html.escape(str(x), quote=True)
 # The sub-menu shared by every page in the Manufacturers section (Tesh, 17 Dec 2026: capability pages sit in their
 # own sub-menu so the main menu stays uncluttered).
 def subnav(cur):
-    items = [('/makers/', 'Briefs and profiles'), ('/makers/capabilities/', 'Capability directory')]
+    items = [('/makers/', 'Briefs'), ('/makers/capabilities/', 'Directory'), ('/makers/for-manufacturers/', 'For manufacturers')]
     return '<nav class="mksub" aria-label="Manufacturers">' + ''.join(
         f'<a href="{h}"' + (' aria-current="page"' if h == cur else '') + f'>{t}</a>' for h, t in items) + '</nav>'
 
@@ -55,4 +55,39 @@ def build(gen, V, head, tail=''):
                  f'Contract manufacturers for {it["name"].lower()}: what the work involves, what to put in a brief, and how many firms on First Tonne list it, by scale and region.',
                  body, cur='/makers/', head=head, tail=tail)
         urls.append(f'/makers/capabilities/{k}/')
+    # For manufacturers: how it works, what buyers see, and what it costs. Linked from every brief email.
+    # The brief itself never mentions cost (Tesh, 17 Dec 2026); this page is where a manufacturer reads it.
+    steps = [
+        ('Your capability profile', 'We build an anonymous capability profile from your public website: process steps, scales, sectors, certifications and region. Buyers see it under a reference code, never your name. Claim it by signing in with an email address at your company&rsquo;s own domain.'),
+        ('A brief arrives when a project fits', 'When a buyer&rsquo;s brief matches your profile, we email it to the people who claimed your profile. You read the whole brief: what is to be made, volumes and growth path, timing, quality, and where the project stands.'),
+        ('One tap: interested or not', 'Say you are interested, or decline with a reason. Please answer within a few days; a brief nobody answers passes to the next manufacturer that fits.'),
+        ('The buyer chooses whom to meet', 'When you say you are interested, the buyer sees your name and profile. If they choose you, both sides are introduced by email and you take it from there.'),
+        ('A short check later', 'A couple of weeks and a couple of months after an introduction, we ask both sides one or two questions, so briefs keep getting better matched.'),
+    ]
+    ol = ''.join(f'<li><b>{t}.</b> {d}</li>' for t, d in steps)
+    body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/for-manufacturers/')}
+<p class="kick">Manufacturers &middot; For manufacturers</p>
+<h1 class="display" style="font-size:clamp(36px,5.5vw,64px)">Real projects, <em>sent to you</em></h1>
+<p class="lede w">First Tonne helps deep tech companies find contract manufacturers, tollers and open pilot plants. Buyers describe what they need once, in a structured brief, and we send it to the manufacturers whose capabilities fit.</p>
+<p><a class="btn" href="/makers/#firm">Manage your profile</a></p></div></section>
+<section class="tight"><div class="wrap prose">
+<h2>How it works</h2><ol>{ol}</ol>
+<h2>What it costs</h2>
+<p>Receiving briefs, reading them and saying you are interested are free, and always will be.</p>
+<p>During the beta, introductions are free too. After the beta, a modest fee will apply only when a buyer chooses to meet you and you receive their contact details. Prices will be published here well in advance, you can pay by card or by invoice and purchase order, and nothing is ever charged without your agreement first.</p>
+<h2>What makes a brief worth reading</h2>
+<ul><li>Every brief states what is to be made, the quantity with its unit, the scale, the timing and the region before it can be sent.</li>
+<li>Our editor turns the buyer&rsquo;s facts into a clear, plain brief, and the buyer approves every word. Numbers come only from the buyer.</li>
+<li>Many briefs show the growth path from this job to full scale, how the project is funded and when the buyer plans to decide.</li>
+<li>Briefs are screened before they go out. If one is not a real project, tap &ldquo;not a real project&rdquo; and we review the buyer.</li>
+<li>Every brief is non-binding on both sides until you agree terms directly.</li></ul>
+<h2>Your profile</h2>
+<p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
+<p>Profiles are never ranked by payment, and any sponsored placement will always be labelled.</p>
+<p><a class="btn" href="/makers/#firm">Manage your profile</a> <a class="btn ghost" href="/makers/capabilities/">See the capability directory</a></p>
+</div></section>'''
+    gen.page('/makers/for-manufacturers/', 'For manufacturers: how First Tonne briefs work',
+             'How First Tonne sends contract manufacturers, CDMOs and tollers structured briefs from deep tech companies: what buyers see, how introductions work, and what it costs.',
+             body, cur='/makers/', head=head, tail=tail)
+    urls.append('/makers/for-manufacturers/')
     return urls

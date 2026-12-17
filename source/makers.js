@@ -164,8 +164,8 @@
         '<p class="ail">Process steps you need *</p><div class="aroles mksteps">' + Object.keys(T.taxonomy.capabilities).map(function (k) { return '<button type="button" class="arole" data-k="' + k + '" aria-pressed="false">' + esc(lab('capabilities', k)) + '</button>'; }).join('') + '</div>' +
         '<p class="ail">Where it can be made *</p><div class="aroles mkreg">' + REGIONS.map(function (r) { return '<button type="button" class="arole" data-k="' + r + '" aria-pressed="false">' + r + '</button>'; }).join('') + '</div>' +
         '<label class="small mcheck"><input type="checkbox" id="b-must"> Only in these regions</label>' +
-        '<p class="ail">Where this is going <span class="mute">(firms answer faster when they see the growth)</span></p><div class="mkramp"><select id="b-unit" aria-label="Unit">' + UNITS.map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select>' +
-        rrow('today', 'e.g. 0.2') + rrow('this-brief', 'e.g. 1.5') + rrow('next', 'e.g. 50') + rrow('full', 'e.g. 5000') + '</div>' +
+        '<p class="ail">Volumes, with a unit *<span class="mute"> This brief is required; the rest show the growth, and manufacturers answer faster when they see it.</span></p><div class="mkramp"><select id="b-unit" aria-label="Unit"><option value="">Choose a unit</option>' + UNITS.map(function (u) { return '<option>' + u + '</option>'; }).join('') + '</select>' +
+        rrow('today', 'e.g. 0.2') + rrow('this-brief', 'Required, e.g. 1.5') + rrow('next', 'e.g. 50') + rrow('full', 'e.g. 5000') + '</div>' +
         '<label class="ail" for="b-proven">What is already proven</label><textarea id="b-proven" rows="2" maxlength="600" placeholder="e.g. Process run at 10 L, 30 batches, yield 85%"></textarea>' +
         '<p class="ail">Where the process stands</p>' + chipset('mkmat', MAT, true) +
         '<label class="small mcheck mktrial"><input type="checkbox" id="b-trial"> <span><b>Open to starting with a trial run</b><br><span class="mute">Manufacturers say yes more often to a small first step. Your brief offers one or two small trial runs on whatever equipment suits them, before larger batches.</span></span></label>' +
@@ -178,8 +178,8 @@
         '<p class="ail">How the project is funded</p>' + chipset('mkfund', FUND, true) +
         '<label class="ail" for="b-dec">You plan to choose a firm by</label><input id="b-dec" type="month">' +
         '<p class="small mute">Shown to firms as a range, never your name. Funding and a decision date are the two things firms say tell them a brief is real.</p></details>' +
-        '<label class="ail" for="b-notes">Anything else a firm needs to judge fit</label><textarea id="b-notes" rows="3" maxlength="1500" placeholder="Materials, equipment, tech transfer, what you need from the firm."></textarea>' +
-        '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a firm</label>' +
+        '<label class="ail" for="b-notes">Anything else a manufacturer needs to judge fit</label><textarea id="b-notes" rows="3" maxlength="1500" placeholder="Materials, equipment, tech transfer, what you need from the manufacturer."></textarea>' +
+        '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a manufacturer</label>' +
         '<div class="mkmeter"><span id="b-bar"></span></div><p class="small mute" id="b-pct"></p>' +
         '<button class="btn" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
         '<p class="small" id="b-out" aria-live="polite"></p></form>';
@@ -207,9 +207,10 @@
         $('#b-must').checked = !!d.region_must; $('#b-conf').checked = !!d.confidential;
       };
       var meter = function () {
-        var d = read(), need = [d.product.length >= 3, !!d.sector, d.steps.length > 0, !!d.scale, d.volume.length >= 2, !!d.timing, d.regions.length > 0];
+        var d = read(), need = [d.product.length >= 3, !!d.sector, d.steps.length > 0, !!d.scale, d.volume.length >= 2, !!d.timing, d.regions.length > 0,
+          !!$('#b-unit').value && d.ramp.some(function (p) { return p.stage === 'this-brief'; })];
         var extra = (d.ramp.length >= 2 ? 1 : 0) + (d.proven.length >= 10 || d.maturity ? 1 : 0) + (d.scope.length ? 1 : 0) + (d.funding ? 1 : 0) + (d.decide_by ? 1 : 0);
-        var pct = Math.round(100 * (need.filter(Boolean).length + extra) / 12);
+        var pct = Math.round(100 * (need.filter(Boolean).length + extra) / 13);
         $('#b-bar').style.width = pct + '%'; $('#b-pct').textContent = pct + '% complete' + (pct < 100 ? (need.every(Boolean) ? '. Growth numbers, funding and a decision date make firms want the work.' : '. Fill the starred fields to continue.') : '. A strong brief.');
         try { sessionStorage.setItem(draftKey, JSON.stringify(d)); } catch (e) {}
       };
@@ -217,7 +218,11 @@
       var FROM = { briefing: 'your briefing', review: 'your red-team review', project: 'your project file', route: 'the route library', capability: 'the capability directory' };
       if (FROM[draft.from]) { var nb = document.createElement('p'); nb.className = 'small mkfrom'; nb.innerHTML = 'Started from ' + FROM[draft.from] + '. We filled in what we could; check each fact and add the rest.'; $('.mkstep').after(nb); }
       $('#mkb').addEventListener('submit', function (e) {
-        e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'), d = read(); btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';
+        e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'), d = read();
+        var miss = [[d.product.length >= 3, 'what needs making'], [!!d.sector, 'sector'], [!!d.scale, 'scale'], [d.volume.length >= 2, 'how much, how often'], [!!d.timing, 'when'], [d.steps.length > 0, 'process steps'], [d.regions.length > 0, 'where it can be made'],
+          [!!$('#b-unit').value, 'a unit for the volumes'], [d.ramp.some(function (p) { return p.stage === 'this-brief'; }), 'the quantity for this brief']].filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; });
+        if (miss.length) { out.textContent = 'Please add ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.'; return; }
+        btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';
         call('/brief/draft', d).then(function (r) { review(d, r.doc, r.questions || []); }).catch(function (err) { out.textContent = err.message; btn.disabled = false; });
       });
     }).catch(oops);

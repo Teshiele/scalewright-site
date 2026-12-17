@@ -328,7 +328,7 @@ gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, 
          mbody, cur='/me/', head=HEAD, tail=ACC)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
-MV = '41'  # cache version of makers.js and makers.css; bump on each change to them
+MV = '42'  # cache version of makers.js and makers.css; bump on each change to them
 CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}">'
 # ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
 shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')
@@ -531,7 +531,7 @@ if os.path.exists(OUT + '/llms.txt'):
     _C = json.load(open(os.path.join(HERE, 'capabilities.json'), encoding='utf-8'))
     _L = ['', '<!-- caps:start -->', '## Contract manufacturers by process step', '',
           'Who can make it: contract manufacturers, CDMOs, tollers and open pilot plants by process step, with live counts of anonymous capability profiles by scale and region, and what to put in a brief. A buyer sends one free brief; firms that fit answer; names are shared only when a firm says yes.', '',
-          f'- [Capability directory]({SITE}/makers/capabilities/)']
+          f'- [Capability directory]({SITE}/makers/capabilities/)', f'- [For manufacturers]({SITE}/makers/for-manufacturers/): how contract manufacturers receive briefs, what buyers see and what it costs']
     _L += [f'- [{it["name"]}]({SITE}/makers/capabilities/{k}/): {it["what"]}' for k, it in _C['items'].items()]
     _L += ['<!-- caps:end -->', '']
     open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_ll + '\n' + '\n'.join(_L))

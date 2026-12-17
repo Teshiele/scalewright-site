@@ -134,3 +134,4 @@ dl.fbd-at{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;bor
 .fbd .fbd-trial h4::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:1px}
 @media print{body.fbd-print .fbd-next,body.fbd-print .fbd-hl li{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .fbd-at div:last-child:nth-child(odd){grid-column:1/-1}
+.mksub{max-width:100%;overflow-x:auto;scrollbar-width:none}.mksub::-webkit-scrollbar{display:none}

@@ -142,7 +142,9 @@ const fit = (s) => (s >= 8 ? 'Strong fit' : s >= 5 ? 'Good fit' : 'Possible fit'
 // ---------- the screen every brief passes before it reaches a firm ----------
 function completeness(b) {
   const need = [['product', b.product.length >= 3], ['sector', !!b.sector], ['steps', b.steps.length > 0], ['scale', !!b.scale],
-    ['volume', b.volume.length >= 2], ['timing', !!b.timing], ['regions', b.regions.length > 0]];
+    ['volume', b.volume.length >= 2], ['timing', !!b.timing], ['regions', b.regions.length > 0],
+    // A quantity with its unit for this brief, so no brief goes out with an unspecified volume (Tesh, 17 Dec).
+    ['quantity and unit for this brief', !b.ramp || b.ramp.some((p) => p.stage === 'this-brief' && p.qty > 0 && !!p.unit)]];
   const missing = need.filter((x) => !x[1]).map((x) => x[0]);
   const extra = (b.quality ? 1 : 0) + (b.notes.length >= 40 ? 1 : 0);
   return { pct: Math.round(100 * ((need.length - missing.length) + extra) / (need.length + 2)), missing };
@@ -190,7 +192,7 @@ export async function briefSave(env, u, body, ctx) {
   const tax = (await kv(env, 'taxonomy')) || {};
   const b0 = cleanBrief(body || {}, tax);
   const b = { ...b0, ...DOC.extra(body || {}), doc: DOC.cleanDoc(body && body.doc, b0) };
-  const c = completeness(b);
+  const c = completeness({ ...b, ramp: b.ramp || [] });
   if (c.missing.length) return { error: 'Please complete: ' + c.missing.join(', ') + '.', status: 400, missing: c.missing };
   const lim = await limits(env, u);
   if (lim.used_open >= lim.open) return { error: `You can have ${lim.open} briefs open at once during the beta. Close or finish one first.`, status: 429 };
@@ -230,8 +232,8 @@ async function mailFirmBrief(env, ref, id, b) {
   const link = `${SITE(env)}/makers/#f=${id}&r=${ref}`;
   for (const to of await firmEmails(env, ref)) {
     await send(env, to, `New brief for ${ref}: ${b.title || b.product}`.slice(0, 120),
-      shell('A new brief matches your profile', `<p>A buyer on First Tonne is looking for ${esc(b.product)}${b.scale ? ' at ' + esc(b.scale) + ' scale' : ''}. It matched your capability profile ${esc(ref)}.</p><p>The buyer&rsquo;s name is shared once you register interest and they accept. Please reply by ${esc(RESPOND_DAYS)} days from today, even if it is a no: one tap.</p>${button(link, 'Open the brief')}`),
-      `A new brief matches your profile ${ref}: ${link}`);
+      shell('A new brief matches your profile', `<p>A buyer on First Tonne is looking for ${esc(b.product)}${b.scale ? ' at ' + esc(b.scale) + ' scale' : ''}. It matched your capability profile ${esc(ref)}.</p><p>The buyer&rsquo;s name is shared once you register interest and they accept. Please reply by ${esc(RESPOND_DAYS)} days from today, even if it is a no: one tap.</p>${button(link, 'Open the brief')}<p style="font-size:13px;color:#5E6773">New to First Tonne? <a href="${SITE(env)}/makers/for-manufacturers/">How it works for manufacturers</a>.</p>`),
+      `A new brief matches your profile ${ref}: ${link}\n\nHow it works for manufacturers: ${SITE(env)}/makers/for-manufacturers/`);
   }
 }
 
@@ -239,7 +241,7 @@ async function mailFirmBrief(env, ref, id, b) {
 export async function briefDraft(env, u, body) {
   const tax = (await kv(env, 'taxonomy')) || {};
   const b = cleanBrief(body || {}, tax), x = { ...DOC.extra(body || {}), answers: Array.isArray(body && body.answers) ? body.answers : [] };
-  const c = completeness(b);
+  const c = completeness({ ...b, ramp: x.ramp || [] });
   if (c.missing.length) return { error: 'Please complete: ' + c.missing.join(', ') + '.', status: 400, missing: c.missing };
   if (!env.ANTHROPIC_API_KEY) return { doc: null, questions: [] };
   const n = await env.APP.prepare("SELECT COUNT(*) AS n FROM events WHERE acct = ?1 AND kind = 'brief-draft' AND day = ?2").bind(u.id, now().slice(0, 10)).first();
