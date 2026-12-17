@@ -141,13 +141,31 @@ sessionStorage.setItem('ft-gate-try','1');fetch('/auth/session',{method:'POST',h
     .replace(/<div id="ftacc"[^>]*><\/div>/g, '');
 }
 
-// A small account link in the header on every page: "Account" once signed in, "Sign in" before. It sits beside
-// MENU on phones and after the main menu on wide screens, so the menu itself stays as it is.
-const ACCT_CSS = '<style>.hd .acct{order:9;margin-left:14px;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap}.hd .acct:hover{border-color:#2EE9FF;color:#2EE9FF}@media (max-width:900px){.hd .acct{order:0;margin-left:auto;margin-right:10px;padding:10px 12px}}</style>';
+// The account menu in the header on every page. Signed out it is a "Sign in" link. Signed in it reads "Account"
+// and opens a small menu: who is signed in, the plan, the account page and Sign out. It sits beside MENU on phones
+// and after the main menu on wide screens, so the menu itself stays as it is. The cookie sets the first paint;
+// the script then checks this browser's session, so a page kept from before signing in still shows the right state.
+const ACCT_API = 'https://case-matcher.teshiele-devprasad.workers.dev';
+const ACCT_CSS = '<style>.hd .acw{order:9;margin-left:14px;position:relative}.hd .acct{display:inline-block;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;background:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap;cursor:pointer}.hd .acct:hover,.hd .acct[aria-expanded=true]{border-color:#2EE9FF;color:#2EE9FF}.hd .acm{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;max-width:86vw;background:#0B1017;border:1px solid #1C2532;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:20}.hd .acm p{margin:0 0 4px;font-size:14px;color:#EEF2F7;overflow-wrap:anywhere}.hd .acm .acp{color:#9AA4AD;font-size:13px;margin-bottom:12px}.hd.acopen{z-index:60}.hd .acm a,.hd .acm button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;color:#EEF2F7;background:none;border:0;border-top:1px solid #1C2532;padding:11px 0;text-decoration:none;cursor:pointer}.hd .acm a:hover,.hd .acm button:hover{color:#2EE9FF}@media (max-width:900px){.hd .acw{order:0;margin-left:auto;margin-right:10px}.hd .acct{padding:10px 12px}}</style>';
+const ACCT_JS = `<script>(function(){var w=document.getElementById('ftacw');if(!w)return;var b=w.querySelector('.acct'),m=w.querySelector('.acm'),s='',e='',pl='';
+try{s=localStorage.getItem('ft-sess')||'';e=localStorage.getItem('ft-email')||'';pl=localStorage.getItem('ft-plan')||''}catch(x){}
+if(!s){b.textContent='Sign in';b.setAttribute('href','/me/');return}
+var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+b.textContent='Account';b.setAttribute('role','button');b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
+m.innerHTML=(e?'<p>Signed in as <b>'+esc(e)+'</b></p>':'<p>Signed in</p>')+'<p class="acp">'+esc(pl||'Beta plan')+', free during the beta</p><a href="/me/">Your projects and plan</a><button type="button" class="aco">Sign out</button>';
+var hd=w.closest('.hd');var open=function(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');if(hd)hd.classList.toggle('acopen',!!o)};
+b.addEventListener('click',function(ev){ev.preventDefault();open(m.hidden);
+if(!e&&!m.hidden){e='…';fetch('${ACCT_API}/me',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!j.email)return;e=j.email;try{localStorage.setItem('ft-email',e);if(j.plan)localStorage.setItem('ft-plan',j.plan.label+' plan')}catch(x){}m.querySelector('p').innerHTML='Signed in as <b>'+esc(e)+'</b>'}).catch(function(){})}});
+document.addEventListener('click',function(ev){if(!w.contains(ev.target))open(false)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')open(false)});
+m.querySelector('.aco').addEventListener('click',function(){var t=this;t.disabled=true;t.textContent='Signing out…';
+fetch('${ACCT_API}/logout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).catch(function(){})
+.then(function(){return fetch('/auth/session?out=1',{method:'POST'}).catch(function(){})})
+.then(function(){try{['ft-sess','ft-email','ft-plan'].forEach(function(k){localStorage.removeItem(k)});sessionStorage.removeItem('ft-gate-try')}catch(x){}location.href='/'})})})();</script>`;
 export function withAccountLink(html, request) {
   if (!html.includes('<button class="menu"')) return html;
   const signedIn = !!cookieOf(request);
-  const link = signedIn ? '<a class="acct" href="/me/">Account</a>' : '<a class="acct" href="/me/">Sign in</a>';
-  return html.replace('<button class="menu"', link + '<button class="menu"').replace('</head>', ACCT_CSS + '</head>');
+  const w = `<div class="acw" id="ftacw"><a class="acct" href="/me/">${signedIn ? 'Account' : 'Sign in'}</a><div class="acm" hidden></div></div>`;
+  return html.replace('<button class="menu"', w + '<button class="menu"').replace('</head>', ACCT_CSS + '</head>').replace('</body>', ACCT_JS + '</body>');
 }
 export { cookieOf };

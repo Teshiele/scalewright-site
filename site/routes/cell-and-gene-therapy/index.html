@@ -148,7 +148,7 @@ if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){if(v.trim())fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:v,kind:k,page:location.pathname})}).catch(function(){})};
 send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=8" defer></script>
-<script src="/assets/js/routes.js?v=31" defer></script>
+<script src="/assets/js/routes.js?v=33" defer></script>
 <button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel" data-v="23" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" data-pin="1"><span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>
 <div class="ftscrim" id="ftscrim" hidden></div>
 <aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>
