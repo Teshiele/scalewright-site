@@ -1,0 +1,523 @@
+{
+ "family": "thin-film-deposition",
+ "title": "Thin-film deposition and coating (CVD, ALD, PVD, slot-die, roll-to-roll)",
+ "challenge": "Hold film uniformity and defect density over larger areas and higher speeds.",
+ "industries": [
+  "semiconductors and electronics",
+  "solar and wind",
+  "batteries",
+  "advanced materials",
+  "displays and packaging"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Thin films are where area beats chemistry. A recipe that works on a coupon has to hold across a metre of panel or a kilometre of web, and the thing that breaks is almost never the reaction: it is uniformity, defect density and the step from a demonstrator to a production width. Hoye et al. say outright that film-thickness uniformity across large areas remains a major technical bottleneck for spatial ALD, and ORNL's assessment of industrial roll-to-roll work is that it is still largely empirical, with the link between formulation and final device performance poorly understood. The NREL flexible CIGS programme is the honest record of what that costs: raising web speed from 51 to 61 cm per minute dropped mean efficiency from 10.5% to 9.8%, mostly in fill factor, and two thickness tools disagreed by 10 to 15% until they were corrected against XRF.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "magnetron-sputtering",
+   "name": "Magnetron sputtering (DC, pulsed DC and reactive)",
+   "summary": "Material is knocked off a target by an argon plasma held close to the target by magnets, and lands on a substrate moving past under vacuum. Reactive sputtering adds oxygen or nitrogen to grow an oxide or nitride from a metal target.",
+   "unit_ops": [
+    "vacuum chamber and pumping",
+    "planar or rotatable magnetron cathodes",
+    "substrate transport (in-line carriers or a web)",
+    "reactive gas control",
+    "in-line thickness or sheet-resistance metrology"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard way to lay down metals, transparent conductive oxides and barrier stacks on architectural glass, displays, hard coatings and flexible photovoltaics. The NREL/Global Solar flexible CIGS line used sputtered layers either side of the absorber on a moving web.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Usually no new unit operations if the plant already owns a coater; the risk sits in source and chamber geometry, not in the chemistry. Material balances are well proven, but target utilisation and the fraction of material that lands on shields are often guessed at pilot scale.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Dense, well-adhered films at low substrate temperature, which suits plastic and foil",
+    "Works for almost any material that can be made into a target, alloys included",
+    "Mature, vendor-supported equipment with in-line metrology and long run times"
+   ],
+   "watch_outs": [
+    "Cross-web or cross-pane uniformity is fixed by source design and chamber geometry; the NREL report found cross-web uniformity set by source design and zone geometry, and down-web uniformity by source stability and closed-loop control",
+    "Reactive sputtering has a hysteresis between metallic and poisoned target modes; a loop that holds the transition is needed or rate and stoichiometry jump",
+    "Target utilisation and erosion-track drift change the rate over a target's life, so the recipe is not constant",
+    "Capital and vacuum running cost per square metre are high next to solution coating"
+   ],
+   "failure_modes": [
+    "Arcing on a poisoned target leaving pinholes and spitting defects in the film",
+    "Rate drift over the target's life taken for a process change, so the recipe is retuned against the wrong cause",
+    "Pinholes and particles from shield flaking, which kill barrier and device yield before they change the average thickness",
+    "Thickness uniformity that passes on a coupon and fails across a full pane or web width"
+   ],
+   "control": "Hold the discharge in a closed loop on an optical or partial-pressure signal for reactive runs, not on gas flow alone. Pulsed DC or mid-frequency power to suppress arcing on dielectric films. Track rate against cumulative target energy, and use in-line optical transmission, XRF or eddy-current sheet resistance across the width, not a single lane.",
+   "safety": "High voltage and vacuum interlocks. Target materials and their oxides can be toxic dusts (cadmium, selenium, indium compounds) when chambers are opened for cleaning; treat shield cleaning as a dust exposure job with the right respiratory controls and waste route.",
+   "patents": {
+    "note": "The core process is decades old and out of patent. What is still protected is cathode and chamber geometry, arc-suppression power supplies, and rotatable target construction. Search the equipment maker's filings rather than the process.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map thickness and composition across the full intended width, not on a centre coupon, at the production line speed",
+    "Run the reactive hysteresis curve and prove the control loop holds the working point through a start, a stop and a gas upset",
+    "Measure rate against cumulative target energy over at least one target life",
+    "Count pinholes or defects on a long run, not on a short one, since shield flaking appears with hours"
+   ],
+   "sources": [
+    "nrel-51604",
+    "ornl-r2r-fy2020"
+   ]
+  },
+  {
+   "id": "evaporation-coevaporation",
+   "name": "Thermal evaporation and multi-source co-evaporation",
+   "summary": "Material is heated in effusion sources until it evaporates and condenses on the substrate. Co-evaporation runs several sources at once so the film's composition is set by the ratio of their rates.",
+   "unit_ops": [
+    "high-vacuum chamber",
+    "effusion or boat sources",
+    "rate sensors and closed-loop source control",
+    "heated substrate or web transport",
+    "in-line composition metrology (XRF)"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for OLED small-molecule layers, metal contacts and CIGS absorbers. The NREL/Global Solar programme ran roll-to-roll co-evaporated CIGS on flexible substrate at production scale.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "Co-evaporation is the classic case of a route that works in the lab and fights engineering at scale. The NREL report calls multisource co-evaporation the most flexible approach but says it comes 'at the cost of severe engineering challenges in scaling'. Balances are weakest on source efficiency and on material deposited where it is not wanted.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Composition and grading can be tuned source by source, which is how the best CIGS and OLED stacks are made",
+    "No plasma damage to the growing film or the substrate beneath it",
+    "Low-temperature enough for foil and some plastics"
+   ],
+   "watch_outs": [
+    "Scaling the source, not the recipe, is the hard part; uniformity across the width depends on effusion source design and zone geometry",
+    "Web speed trades against quality: the NREL line measured 10.5% mean efficiency with 55.7% fill factor at 51 cm/min against 9.8% and 53.5% at 61 cm/min, the loss mostly in fill factor",
+    "Thinning the absorber to save material cost quality: 1.31 um gave 9.7% against 11.2% at 1.69 um, and the sub-1.0 um goal was not met",
+    "Tool-to-tool thickness measurements disagreed by 10 to 15% before XRF correction and 2 to 5% after, so cross-tool metrology has to be reconciled before any uniformity claim",
+    "Feedstock supply can bind: the same programme names selenium supply as a notable problem"
+   ],
+   "failure_modes": [
+    "Source spitting or depletion that puts a composition band down the length of a roll",
+    "Uniformity that holds across the width but drifts down-web as sources age within a single long run",
+    "A speed increase signed off on efficiency alone, with the fill factor loss found only in module test",
+    "Chasing thinner films for material cost and losing more in efficiency than the saving"
+   ],
+   "control": "Closed-loop rate control on each source, with composition checked by in-line XRF against a reconciled reference, not by thickness sensors alone. Hold web length and speed as recipe parameters: the NREL line moved from 300 m to 600 m rolls with a 1 km target, and electrical yield above 8% efficiency 'can exceed 95%' only with that control in place.",
+   "safety": "Hot sources and molten charges; selenium and cadmium compounds are toxic and the chamber interior is a contaminated surface. Plan source reload and chamber clean as the main exposure events.",
+   "patents": {
+    "note": "Source and manifold designs for large-area and roll-to-roll co-evaporation are the active area; absorber recipes themselves are mostly published. Check the equipment vendor's own filings for the source geometry you intend to buy.",
+    "examples": []
+   },
+   "first_tests": [
+    "Build or buy one production-width source and map composition across the full width before committing to the line",
+    "Run a speed ladder and measure fill factor, not only efficiency, at each speed",
+    "Reconcile every thickness and composition tool against XRF before using any uniformity number",
+    "Secure and test the feedstock supply for the elements with thin markets"
+   ],
+   "sources": [
+    "nrel-51604"
+   ]
+  },
+  {
+   "id": "thermal-cvd",
+   "name": "Thermal chemical vapour deposition",
+   "summary": "A gas or vapour precursor reacts or decomposes on a hot substrate and leaves a solid film. Rates are set by precursor supply and surface temperature, so the reactor has to hold both uniform over the whole area.",
+   "unit_ops": [
+    "heated reactor (tube, belt or batch)",
+    "precursor vaporiser and mass-flow control",
+    "exhaust abatement and scrubbing",
+    "temperature mapping and control zones"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Long established for silicon epitaxy, polysilicon, silicon nitride and oxide in semiconductors, hard coatings on tools, and CdTe and TCO layers in photovoltaics.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "Precursor conversion is usually low and the rest leaves as waste or deposits on the reactor wall, so balances close poorly unless abatement and wall deposits are measured rather than assumed.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Conformal coverage over texture and features that line-of-sight methods miss",
+    "High rates and dense films, and the throughput of a hot-wall batch reactor is hard to beat per unit of capital",
+    "Well understood kinetics for the mainstream chemistries"
+   ],
+   "watch_outs": [
+    "Depletion down the gas path: the first part of the load sees richer gas than the last, which shows up as a thickness gradient only at full load",
+    "Wall deposits change the reactor between cleans, so the process drifts on a cycle rather than randomly",
+    "Precursor cost and conversion drive the operating cost more than power does",
+    "Hot-wall reactors limit the substrates you can use, and the thermal budget may rule out foil or plastic"
+   ],
+   "failure_modes": [
+    "Thickness gradient down the load, found when the reactor is run full for the first time",
+    "Particles from flaking wall deposits late in a clean cycle",
+    "Gas-phase nucleation instead of surface growth when precursor partial pressure or temperature is pushed for rate, giving a hazy powdery film",
+    "Abatement sized for the lab flow and swamped at plant flow"
+   ],
+   "control": "Multi-zone temperature control with a mapped, not nominal, profile; precursor delivery by vaporiser pressure and mass flow with a measured injection profile along the load. Count runs since the last clean as a recipe variable. Keep an in-line or at-line thickness check at both ends of the load, not the middle.",
+   "safety": "Many precursors are pyrophoric, toxic or corrosive (silane, hydrides, metal-organics, chlorides). Silane needs a gas cabinet, excess-flow and leak detection designed in. Exhaust must be abated before it reaches the stack, and pump oil and wall deposits are hazardous waste.",
+   "patents": {
+    "note": "Process chemistry for the common films is long out of patent; precursor molecules and reactor injector designs are where live filings sit. Check the precursor supplier's patent family before designing around one molecule.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the reactor full, not with a single coupon, and map thickness from the gas inlet to the exhaust",
+    "Measure the drift across a full clean cycle and set the clean interval from that, not from the vendor's figure",
+    "Close a real mass balance including wall deposits and abatement load",
+    "Prove the gas safety system with an induced leak test before first precursor"
+   ],
+   "sources": [
+    "ornl-r2r-fy2020"
+   ]
+  },
+  {
+   "id": "pecvd-large-area",
+   "name": "Plasma-enhanced CVD on large areas",
+   "summary": "A capacitively coupled plasma breaks the precursor so the film grows well below the temperature thermal CVD needs. On large panels the electrode itself becomes an electrical problem before it becomes a chemical one.",
+   "unit_ops": [
+    "parallel-plate plasma reactor",
+    "RF or VHF generator and matching network",
+    "precursor and dilution gas control",
+    "electrode and showerhead design",
+    "in-line optical or ellipsometric thickness check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The workhorse for silicon nitride passivation on solar cells, thin-film silicon, display thin-film transistors and barrier coatings. Liu et al. cite the industrial driver as 1 m by 1 m glass panels and chambers running up to 200 MHz.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "Precursor use is low-conversion and the plasma physics does not scale with a simple ratio, so a lab recipe rarely transfers to a production electrode without rework. Treat the electrode as a new unit operation, not a bigger one.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Deposition well below thermal CVD temperature, so plastic, foil and finished devices survive it",
+    "High rate for passivation and barrier layers at industrial scale",
+    "Film stress, hydrogen content and refractive index are tunable through plasma conditions"
+   ],
+   "watch_outs": [
+    "Standing waves across the electrode make the plasma centre-peaked above a frequency that falls as the electrode grows; Liu et al. give the condition as f greater than about c divided by 2.6 times the wavelength reduction factor times the electrode radius, roughly 154 MHz for a 15 cm radius with a reduction factor of 5, and note the factor depends strongly on chamber design, power and pressure",
+    "The skin effect takes over at higher plasma density and peaks the deposit at the edge instead; for a 3 cm gap it matters around an electron density of 5e16 per cubic metre, so PECVD near 1e16 is standing-wave and edge dominated while etch plasmas near 1e17 are skin dominated",
+    "No single fix covers the whole range: shaped electrodes work for moderate-density PECVD but not where skin effects dominate, and lens shapes are strongly frequency dependent and sensitive to machining accuracy",
+    "Powder formation in the gas phase at high power or pressure, which lands as particles"
+   ],
+   "failure_modes": [
+    "A centre-peaked or edge-peaked film on the first full-size panel after a uniform result on a small tool",
+    "Uniformity tuned at one frequency and lost when the frequency or power is changed for rate",
+    "Particle counts that rise through a campaign as chamber deposits build",
+    "Film stress that passes on glass and cracks or curls the product on foil"
+   ],
+   "control": "Treat uniformity as an electrode design problem: reported fixes are a lens-shaped electrode (shown to suppress standing-wave non-uniformity at 67.8 MHz in a 1 m reactor), a dual-electrode power split that reached uniformity within about 3.5% when centre and side powers were close, and a segmented electrode (3 by 3 subelectrodes on a 2.4 by 2.8 square metre electrode at 60 MHz with neighbours 180 degrees out of phase) which in simulation essentially removed the standing wave. Expect to combine a shaped electrode with source-parameter control rather than rely on one.",
+   "safety": "Silane and ammonia or other hydrides, RF exposure, and pyrophoric powder in the chamber and pump line. The chamber clean chemistry (often fluorinated) has its own abatement and greenhouse-gas duty.",
+   "patents": {
+    "note": "Live filings cluster on electrode and showerhead geometry, phase-shift and segmented drive, and chamber clean chemistry. Large-area VHF reactor design is still an active patent area, so check it before copying a published electrode shape.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map thickness and refractive index over the full panel at the production frequency and power, before buying the tool",
+    "Measure the uniformity sensitivity to frequency, power and pressure so the operating window is known, not assumed",
+    "Run a long campaign and track particle counts to set the clean interval",
+    "Measure film stress on the real substrate, not on glass witness pieces"
+   ],
+   "sources": [
+    "liu-2015",
+    "chen-2023"
+   ]
+  },
+  {
+   "id": "spatial-ald",
+   "name": "Spatial atomic layer deposition, rigid and roll-to-roll",
+   "summary": "Instead of pulsing and purging the whole chamber in time, the precursor and co-reactant zones are separated in space and the substrate or web moves between them. Each pass is one cycle, so the slowest part of conventional ALD disappears.",
+   "unit_ops": [
+    "close-proximity injector head or rotating drum",
+    "gas-bearing or mechanical substrate handling",
+    "nitrogen gas curtains between zones",
+    "web transport or wafer track",
+    "thickness and barrier metrology"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used in production for silicon solar cell passivation: Hoye et al. cite a 2010 requirement of 2000 to 3000 wafers per hour, with LeviTech at 3600 and SoLayTec at 4500 wafers per hour, and Chen et al. put SoLayTec rigid-wafer throughput above 4000 wafers per hour with six to eight chambers. Roll-to-roll spatial ALD remains at demonstration scale.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "For most products this is a genuinely new unit operation with few plant references, and precursor use per square metre at production gap and speed is rarely measured at pilot. Score it as new steps, not as a faster ALD.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Much faster than conventional ALD: Hoye et al. report up to 1.2 nm per second against 0.05 to 0.3 nm per second, because purge steps 'can take up to 50% of the total deposition time' in the conventional process",
+    "Runs near atmospheric pressure, so no load-lock and no high-vacuum capital; Chen et al. report atmospheric roll-to-roll alumina at 100 degrees C, 0.11 to 0.13 nm per cycle, 76 ms cycle times and web speed around 1 m/s",
+    "Low temperature windows (roughly 100 to 200 degrees C thermally, 75 to 150 degrees C plasma-enhanced) suit foil, polymer and finished devices",
+    "Pinhole-free barrier films: water vapour transmission around 1e-5 g per square metre per day for tin oxide and alumina, against about 1e-6 for conventional ALD at 200 degrees C"
+   ],
+   "watch_outs": [
+    "Hoye et al. state plainly that 'film-thickness uniformity across large areas remains a major technical bottleneck'",
+    "The gap is the process: close-proximity heads run channels around 0.7 mm wide at 1.4 mm spacing over about 50 mm of coating width, and gas-bearing heads at only 10 to 20 micrometres; a 100 to 200 micrometre gap cuts the reactor volume to millilitres but leaves no tolerance for web flutter, substrate bow or particles",
+    "Economics can be beaten by scale rather than speed: large batch ALD reportedly above 10,000 wafers per hour 'has largely displaced SALD in mainstream PV', so the faster route is not automatically the cheaper one",
+    "Chemistry windows are narrow and material specific: tungsten oxide grew at 5 nm per minute at 350 degrees C with no film at all at 300 degrees C, and epitaxy was lost above about 80 nm",
+    "Published web demonstrations are short and narrow (Maydannik's drum reactor at 300 by 100 square millimetres, Ali et al. at 7 mm per second on polyethylene terephthalate at 50 degrees C); the step from a demonstrator to a wide web is the unproven part"
+   ],
+   "failure_modes": [
+    "Head crash or scoring when the web flutters or a particle passes through a gap of tens of micrometres",
+    "Zone cross-talk when the gas curtain is weak or the speed is raised, giving CVD-like growth instead of self-limiting ALD and losing the conformality the route was bought for",
+    "A barrier that meets its transmission rate on a coupon and fails on a roll because a handful of defects dominate, not the average film",
+    "A process window found at one temperature that gives no film at all 50 degrees C lower"
+   ],
+   "control": "Hold the gap, the web tension and the curtain flows, and prove saturation at the production speed rather than inferring it from growth per cycle at low speed. Measure growth per cycle against speed; the point where it falls away marks the real throughput limit. Water vapour transmission has to be measured on rolls, not coupons, because defects set it.",
+   "safety": "Trimethylaluminium and similar metal-organics are pyrophoric and are being handled near atmospheric pressure rather than behind a vacuum boundary, so the enclosure and the exhaust path carry the containment duty. Ozone or oxygen plasma co-reactants add their own exposure controls.",
+   "patents": {
+    "note": "The injector head and substrate-handling geometry are the protected part; the chemistry is published. Two granted and verified filings worth reading before designing a head.",
+    "examples": [
+     {
+      "number": "US10422038B2",
+      "title": "Dual gas bearing substrate positioning system",
+      "assignee": "Eastman Kodak Co",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/US10422038"
+     }
+    ]
+   },
+   "first_tests": [
+    "Prove self-limiting growth at the production speed and gap, not at laboratory speed",
+    "Run a long web with real tension and edge quality and count head contacts and defects",
+    "Measure water vapour transmission on a full roll, with a defect map, not an average thickness",
+    "Walk the temperature window down and up to find where the film stops growing, before fixing the recipe"
+   ],
+   "sources": [
+    "hoye-2025",
+    "chen-2023",
+    "us10422038"
+   ]
+  },
+  {
+   "id": "slot-die-solution-coating",
+   "name": "Slot-die and gravure solution coating, then drying",
+   "summary": "A metered slurry or solution is delivered through a die or picked up by an engraved roll onto a moving web, then dried. The film's quality is set as much by the drying as by the coating.",
+   "unit_ops": [
+    "slot die, slide die or gravure roll",
+    "metering pump and shim or engraving",
+    "web handling and tension control",
+    "multi-zone dryer",
+    "in-line thickness and defect metrology"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for battery electrodes, fuel-cell and electrolyser catalyst layers, membranes, optical films and printed electronics. The ORNL roll-to-roll laboratory collaboration ran slot-die, slide-die, gravure and electrospinning cases with national-lab metrology.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The coating step is well proven; the drying step usually is not, and slurry rheology at plant shear rates is often measured too late. ORNL's own assessment is that industrial roll-to-roll development 'is still largely empirical in nature' and that linking material formulation to final device performance remains poorly understood.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No vacuum, high area rates and low capital per square metre next to any vacuum route",
+    "Pre-metered: what the pump delivers is what lands, so loading is set by flow and speed rather than by a transfer efficiency",
+    "ORNL notes established methods have 'homogeneity and uniformity superior to spraying methods', although they still need further adaptation",
+    "Multi-layer and patterned coating are possible in one pass"
+   ],
+   "watch_outs": [
+    "Loading uniformity depends on the coating gap in a way that is easy to miss: ORNL measured platinum loading variation of 4 to 7% with larger coating gaps against 10 to 40% with smaller gaps",
+    "Hitting the target loading at all is not automatic: against a 0.1 mg platinum per square centimetre target, one trial's mean loading was 0.351, three and a half times too high",
+    "Drying, not coating, usually sets the defect level, through cracking, skinning, binder migration and interlayer defects; ORNL flagged interlayer defect potential and ribbing-induced striations in its modelling work",
+    "Line speeds in published demonstrations are modest (a slot-die model case at 3 ft/min, a gravure trial at 4.5 ft/min) against a battery target of 50 square feet per minute, about five times current throughput, and ten times for printed electronics",
+    "In-line defect detection is itself a target rather than a given: ORNL set 300 ft/min in air and 20 ft/min in vacuum as goals"
+   ],
+   "failure_modes": [
+    "Edge beads and striations that pass visual inspection and fail at cell assembly",
+    "Cracks and delamination that appear only when the dryer is run at line speed rather than lab speed",
+    "Loading drift with pump speed taken for a coating fault; ORNL found platinum loading rose with ink pump speed",
+    "A slurry that coats well on day one and changes as it ages in the day tank"
+   ],
+   "control": "Set loading from pump flow, web speed and coating width as a calculated figure and confirm it by in-line measurement, not by wet thickness. Control the dryer as a profile, not a temperature. ORNL used fast optical transmission spectroscopy for in-line non-destructive evaluation of multilayer membranes and assemblies, plus XRF, dark lock-in thermography and surface profilometry. Measure slurry rheology at the shear rates the die actually imposes.",
+   "safety": "Solvent vapour and dryer explosion risk where the solvent is flammable (N-methyl-2-pyrrolidone and others): the dryer needs lower-explosive-limit control and relief. Dry powder handling upstream carries a dust explosion duty, and nanomaterial inks have their own exposure controls.",
+   "patents": {
+    "note": "Die internals, shims, edge control and cover arrangements are actively patented by cell makers as well as coating equipment firms. One verified granted example.",
+    "examples": [
+     {
+      "number": "US11127936B2",
+      "title": "Coating apparatus",
+      "assignee": "LG Energy Solution (filed as LG Chem)",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/US11127936"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a coating-gap ladder and measure loading variation at each gap, across the width",
+    "Dry at line speed in a pilot dryer with the real profile before fixing the dryer length",
+    "Measure slurry viscosity against shear rate and against age in the tank",
+    "Qualify an in-line thickness or loading measurement at the intended line speed, not at a crawl"
+   ],
+   "sources": [
+    "ornl-r2r-fy2020",
+    "us11127936"
+   ]
+  },
+  {
+   "id": "electrodeposition",
+   "name": "Electrodeposition and electroless plating",
+   "summary": "Metal ions in a bath are reduced onto a conductive substrate under an applied current, or chemically without current. Thickness follows current density, so the current distribution across the part is the process.",
+   "unit_ops": [
+    "plating cells and rectifiers or pulse supplies",
+    "bath chemistry make-up and filtration",
+    "anode and shield or thieving arrangement",
+    "rinse, dry and waste treatment"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Copper interconnect in semiconductors, printed circuit board plating, decorative and functional metal coatings, foil production and some battery current collectors.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "Scale risk sits in current distribution and bath ageing, not in the reaction. Balances close well on metal but poorly on additives, which are consumed and need analysis rather than dosing by recipe.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Very low capital per square metre, no vacuum, and high rates for thick metal",
+    "Fills features and vias that line-of-sight routes cannot reach",
+    "Scales by area and current rather than by chamber, so throughput is bought cheaply"
+   ],
+   "watch_outs": [
+    "Current density is never uniform: edges and high points plate thicker, so shields, thieves and anode geometry do the work that recipe tuning cannot",
+    "Organic additives (brighteners, levellers, suppressors) are consumed and degrade, so the bath is a living system needing analysis, bleed and make-up",
+    "Hydrogen evolution lowers current efficiency and can embrittle the substrate",
+    "Rinse water and spent bath are the largest waste stream in this family, with metals and chelants that need treatment before discharge"
+   ],
+   "failure_modes": [
+    "Thickness distribution that passes on a small panel and fails on a production panel because the current distribution changed",
+    "Pitting and roughness from an additive balance that drifted, found in product rather than in bath analysis",
+    "Adhesion failure from a surface preparation step that was adequate at lab cleanliness and not at plant",
+    "A permit problem rather than a process problem: the waste treatment plant sized from the coating area, not from the rinse volume"
+   ],
+   "control": "Control by current density and charge passed, with the distribution validated on a full-size part. Run bath analysis for metal, acid and each additive on a schedule, with cyclic voltammetric stripping or the supplier's equivalent for additives. Treat filtration and bleed rate as process parameters.",
+   "safety": "Strong acids and alkalis, hydrogen evolution in enclosed cells, and in some chemistries cyanide or chromium compounds with their own regulatory status. Mixing acid and cyanide streams is a fatal-gas scenario, so segregate drains by design.",
+   "patents": {
+    "note": "Bath additive packages and their combinations are the protected part and are often held as trade secrets rather than patents, which makes freedom to operate hard to read from the patent record alone. Equipment geometry and pulse waveforms also carry filings.",
+    "examples": []
+   },
+   "first_tests": [
+    "Plate a full-size part and map thickness, before designing the cell",
+    "Age a bath through several turnovers and measure how the deposit changes",
+    "Measure current efficiency, not just thickness, so the hydrogen fraction is known",
+    "Size rinse water and waste treatment from measured drag-out, not from coating area"
+   ],
+   "sources": [
+    "ornl-r2r-fy2020"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Dense metal, oxide or barrier film on glass, foil or a finished device, and vacuum capital is affordable",
+   "prefer": "magnetron-sputtering",
+   "why": "The most production-proven route per square metre, with in-line metrology and long campaigns; the risk is cathode geometry and reactive control, both of which vendors have solved before."
+  },
+  {
+   "if": "The film's composition has to be graded or tuned layer by layer, as in CIGS or OLED stacks",
+   "prefer": "evaporation-coevaporation",
+   "why": "Only co-evaporation gives source-by-source control, but budget for severe source scaling engineering and a speed-versus-quality trade."
+  },
+  {
+   "if": "Conformal coverage over texture or features, and the substrate tolerates heat",
+   "prefer": "thermal-cvd",
+   "why": "Highest throughput per unit of capital for conformal films; the work is depletion down the load and wall-deposit drift, not the chemistry."
+  },
+  {
+   "if": "Conformal or passivating film on something that cannot be heated, over a large panel",
+   "prefer": "pecvd-large-area",
+   "why": "Low-temperature and fast, but treat the electrode as a new unit operation: standing waves and skin effects decide uniformity before the gas does."
+  },
+  {
+   "if": "Angstrom-level thickness control or a pinhole-free barrier on a web",
+   "prefer": "spatial-ald",
+   "why": "Up to 1.2 nm per second against 0.05 to 0.3 for conventional ALD, at near-atmospheric pressure; the gap, web flutter and wide-web uniformity are unproven, and batch ALD may still win on cost."
+  },
+  {
+   "if": "Thick functional layers over large areas at low cost, as in electrodes and catalyst layers",
+   "prefer": "slot-die-solution-coating",
+   "why": "Lowest capital per square metre and pre-metered loading; the drying step, not the die, is where the programme is usually lost."
+  },
+  {
+   "if": "Thick metal, or filling features, on a conductive substrate",
+   "prefer": "electrodeposition",
+   "why": "Cheapest route by far for metal, and it fills what line-of-sight cannot; the work is current distribution, additive control and the waste stream."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Wide-web spatial ALD that runs for a shift without a head contact",
+   "why_thin": "Published roll-to-roll demonstrations are short and narrow, and Hoye et al. name large-area thickness uniformity as a major bottleneck while gas-bearing heads run at gaps of only 10 to 20 micrometres.",
+   "source": "hoye-2025"
+  },
+  {
+   "idea": "In-line defect detection fast enough for production line speeds, especially in vacuum",
+   "why_thin": "ORNL sets 300 ft/min in air and 20 ft/min in vacuum as targets rather than capabilities, which means defects on a fast vacuum line are still found after the fact.",
+   "source": "ornl-r2r-fy2020"
+  },
+  {
+   "idea": "Drying models that predict cracking and binder migration from formulation",
+   "why_thin": "ORNL reports industrial roll-to-roll development as still largely empirical, with the link between material formulation and final device performance poorly understood.",
+   "source": "ornl-r2r-fy2020"
+  },
+  {
+   "idea": "One electrode design that holds uniformity across the whole large-area plasma range",
+   "why_thin": "Liu et al. conclude no single method suffices: lens electrodes suit moderate-density PECVD and fail where skin effects dominate, so shaped electrodes have to be combined with source-parameter control.",
+   "source": "liu-2015"
+  },
+  {
+   "idea": "Sub-micron CIGS absorbers at full efficiency",
+   "why_thin": "The NREL programme measured 9.7% at 1.31 micrometres against 11.2% at 1.69, and did not meet its sub-1.0 micrometre goal.",
+   "source": "nrel-51604"
+  }
+ ],
+ "source_list": {
+  "nrel-51604": {
+   "title": "Cost and Reliability Improvement for CIGS-Based PV on Flexible Substrate: May 24, 2006 - July 31, 2010",
+   "publisher": "NREL subcontract report NREL/SR-5200-51604 (Wiedeman, Global Solar Energy)",
+   "year": 2011,
+   "url": "https://www.nrel.gov/docs/fy11osti/51604.pdf"
+  },
+  "ornl-r2r-fy2020": {
+   "title": "Roll-to-Roll Advanced Materials Manufacturing DOE Laboratory Collaboration FY2020 Final Report",
+   "publisher": "Oak Ridge National Laboratory",
+   "year": 2020,
+   "url": "https://info.ornl.gov/sites/publications/Files/Pub153659.pdf"
+  },
+  "hoye-2025": {
+   "title": "Spatial Atomic Layer Deposition for Energy and Electronic Devices",
+   "publisher": "PRX Energy 4, 017002 (Hoye, Munoz-Rojas, Sun, Okcu, Asgarimoghaddam, MacManus-Driscoll, Musselman)",
+   "year": 2025,
+   "url": "https://journals.aps.org/prxenergy/pdf/10.1103/PRXEnergy.4.017002"
+  },
+  "chen-2023": {
+   "title": "Atmospheric pressure atomic layer deposition: recent applications and new emerging applications",
+   "publisher": "Dalton Transactions (Chen, Nijboer, Kovalgin, Nijmeijer, Roozeboom, Luiten-Olieman), University of Twente",
+   "year": 2023,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2023/dt/d3dt01204b"
+  },
+  "liu-2015": {
+   "title": "Electromagnetic effects in high-frequency large-area capacitive discharges: A review",
+   "publisher": "Journal of Vacuum Science & Technology A 33(2) 020801 (Liu, Zhang, Bogaerts, Wang)",
+   "year": 2015,
+   "url": "https://medialibrary.uantwerpen.be/oldcontent/container2642/files/jvsta15electromagnetic.pdf"
+  },
+  "us10422038": {
+   "title": "US 10,422,038 B2 - Dual gas bearing substrate positioning system",
+   "publisher": "Eastman Kodak Co, via Google Patents",
+   "year": 2019,
+   "url": "https://patents.google.com/patent/US10422038"
+  },
+  "us11127936": {
+   "title": "US 11,127,936 B2 - Coating apparatus",
+   "publisher": "LG Energy Solution (filed as LG Chem), via Google Patents",
+   "year": 2021,
+   "url": "https://patents.google.com/patent/US11127936"
+  }
+ }
+}

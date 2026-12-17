@@ -45,3 +45,23 @@ CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTE
   acct TEXT NOT NULL, kind TEXT NOT NULL, area TEXT, path TEXT);
 CREATE INDEX IF NOT EXISTS events_day ON events (day);
 CREATE INDEX IF NOT EXISTS events_acct ON events (acct);
+-- Contract manufacturer map. firms is loaded from the private list by POST /admin/firms (ADMIN_TOKEN); names,
+-- websites and contacts never leave the service except in an accepted introduction or the owner's queue.
+CREATE TABLE IF NOT EXISTS firms (ref TEXT PRIMARY KEY, slug TEXT, name TEXT, website TEXT, domain TEXT, country TEXT, region TEXT, loc TEXT,
+  site_regions TEXT, types TEXT, sectors TEXT, scale TEXT, capabilities TEXT, certifications TEXT, volume TEXT, about TEXT, contact TEXT,
+  updated TEXT, run TEXT);
+CREATE INDEX IF NOT EXISTS firms_domain ON firms (domain);
+-- What a firm changed on its own profile (verified profile). Kept apart so a reload of the list never overwrites it.
+CREATE TABLE IF NOT EXISTS firm_edits (ref TEXT PRIMARY KEY, body TEXT NOT NULL, updated TEXT NOT NULL, by_user TEXT);
+-- Accounts that manage a firm's profile. status 'pending' holds a claim the owner checks (ref = 'pending:<site>').
+CREATE TABLE IF NOT EXISTS firm_users (user_id TEXT NOT NULL, ref TEXT NOT NULL, status TEXT NOT NULL, since TEXT NOT NULL, website TEXT,
+  PRIMARY KEY (user_id, ref));
+CREATE INDEX IF NOT EXISTS firm_users_ref ON firm_users (ref);
+CREATE TABLE IF NOT EXISTS briefs (id TEXT PRIMARY KEY, user_id TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL, status TEXT NOT NULL,
+  body TEXT NOT NULL, screen TEXT, deadline TEXT, widened INTEGER);
+CREATE INDEX IF NOT EXISTS briefs_user ON briefs (user_id);
+CREATE TABLE IF NOT EXISTS brief_firms (brief_id TEXT NOT NULL, ref TEXT NOT NULL, matched TEXT, score INTEGER, caps TEXT, sent TEXT, opened TEXT,
+  reminded TEXT, status TEXT NOT NULL, reason TEXT, note TEXT, capacity_date TEXT, responded TEXT, introduced TEXT, reply14 TEXT, outcome60 TEXT,
+  asked14 TEXT, asked60 TEXT, PRIMARY KEY (brief_id, ref));
+CREATE INDEX IF NOT EXISTS brief_firms_ref ON brief_firms (ref);
+CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);

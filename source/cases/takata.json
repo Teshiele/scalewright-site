@@ -72,6 +72,12 @@
  ],
  "sources": [
   {
+   "title": "Takata Air Bag Recall Spotlight",
+   "publisher": "NHTSA, US Department of Transportation",
+   "date": "2024",
+   "url": "https://www.nhtsa.gov/equipment/takata-recall-spotlight"
+  },
+  {
    "title": "US Department of Transportation expands and accelerates Takata air bag inflator recall",
    "publisher": "US Department of Transportation",
    "date": "2016-05-04",
@@ -85,5 +91,12 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The product was qualified and in mass production; the failure mode only appeared after years in hot, humid climates."
+ "gate_note": "The product was qualified and in mass production; the failure mode only appeared after years in hot, humid climates.",
+ "metrics": {
+  "fatalities": 28,
+  "min": [
+   "fatalities"
+  ],
+  "note": "NHTSA's Takata recall spotlight page states it \"has confirmed that 28 people in the United States have been killed\" by exploding Takata phase-stabilised ammonium nitrate inflators, and that \"at least 400 people in the United States have allegedly been injured\". Both are United States figures only, so the death count is coded as a lower bound for the defect worldwide. Approximately 67 million Takata air bags (priority groups 1 to 12) have been recalled in the US. No cost is coded: the public record does not give a total cost for the recall and remediation programme."
+ }
 }

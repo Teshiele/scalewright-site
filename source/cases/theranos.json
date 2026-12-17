@@ -82,6 +82,12 @@
  ],
  "sources": [
   {
+   "title": "Theranos, CEO Holmes, and Former President Balwani Charged With Massive Fraud",
+   "publisher": "US Securities and Exchange Commission, press release 2018-41",
+   "date": "2018-03-14",
+   "url": "https://www.sec.gov/news/press-release/2018-41"
+  },
+  {
    "title": "Former Theranos CEO Holmes guilty of fraud and conspiracy",
    "publisher": "PBS NewsHour",
    "date": "2022-01-03",
@@ -101,5 +107,13 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The technology never cleared the earliest gates, but the company went to market as if it had."
+ "gate_note": "The technology never cleared the earliest gates, but the company went to market as if it had.",
+ "metrics": {
+  "capital_raised_usd_m": 700,
+  "nameplate": "never",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "The SEC's charging release (14 March 2018) says the defendants raised \"more than $700 million from investors\", so the figure is coded as a lower bound. The same release says Theranos told investors it would generate more than $100 million in revenue in 2014 and that it \"generated a little more than $100,000 in revenue from operations in 2014\". No plant cost is coded: the asset was an analyser that never worked as claimed, not a plant, and the public record gives no total build cost."
+ }
 }

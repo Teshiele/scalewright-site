@@ -43,6 +43,21 @@ jobs:
         run: |
           printf '\n[[routes]]\npattern = "firsttonne.com/*"\nzone_name = "firsttonne.com"\n\n[[routes]]\npattern = "www.firsttonne.com/*"\nzone_name = "firsttonne.com"\n' >> wrangler.toml
           tail -8 wrangler.toml
+      - name: Forward the old domains once they are on Cloudflare (main only)
+        if: env.HAS_TOKEN == 'true' && github.ref == 'refs/heads/main'
+        working-directory: site-worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        # Each old domain gets Worker routes only when its zone is active in this Cloudflare account, so a
+        # domain still on Hostinger DNS (and Netlify) is left alone. src/index.js 301s these hosts to firsttonne.com.
+        run: |
+          for Z in teshiele.com firstton.com scalewrightadvisory.com; do
+            ST=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=$Z" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const z=(JSON.parse(s).result||[])[0];process.stdout.write(z?z.status:"none")}catch{process.stdout.write("none")}})')
+            if [ "$ST" = "active" ]; then
+              printf '\n[[routes]]\npattern = "%s/*"\nzone_name = "%s"\n\n[[routes]]\npattern = "www.%s/*"\nzone_name = "%s"\n' "$Z" "$Z" "$Z" "$Z" >> wrangler.toml
+              echo "$Z: active on Cloudflare, forwarding from this Worker."
+            else echo "$Z: $ST on Cloudflare, left as it is."; fi
+          done
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v3

@@ -327,6 +327,20 @@ gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, 
          mbody, cur='/me/', head=HEAD, tail=ACC)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
+CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={V}">'
+# ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
+shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')
+shutil.copy(os.path.join(HERE, 'makers.css'), OUT + '/assets/css/makers.css')
+kbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick">Contract manufacturers &middot; Beta &middot; Free</p>
+<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Find who can <em>make</em> it</h1>
+<p class="lede w">Contract manufacturers, tollers and open pilot plants, worldwide. Describe what you need once; the firms that fit answer, and you meet the ones that say yes.</p>
+<div id="mk"><noscript><p>This page needs JavaScript.</p></noscript></div>
+</div></section>'''
+gen.page('/makers/', 'Contract manufacturers: find who can make it', 'Find contract manufacturers, tollers and open pilot plants by process step, scale and region, and send one brief to the firms that fit.',
+         kbody, cur='/makers/', head=CHEAD_K, tail=ACC + f'\n<script src="/assets/js/makers.js?v={V}" defer></script>')
+_m = open(OUT + '/makers/index.html').read(); open(OUT + '/makers/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
+
 # ---------------- the /calc/ page: the assistant's calculators as plain forms ----------------
 shutil.copy(os.path.join(HERE, 'calc.js'), OUT + '/assets/js/calc.js')
 open(OUT + '/assets/js/calc-page.js', 'w').write(open(os.path.join(HERE, 'calc-page.js')).read().replace('__V__', V))

@@ -1644,3 +1644,10 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .pt-two{display:grid;grid-template-columns:1fr 1fr;gap:30px}@media (max-width:700px){.pt-two{grid-template-columns:1fr}}
 .pt-top{padding-left:20px;font-size:15px}.pt-top li{margin:4px 0}
 @media (max-width:620px){.pt-ins-l{grid-template-columns:1fr}}
+
+/* The marked menu item: contract manufacturers (see NAV in gen.py). */
+.nav a.navx{color:var(--o);border:1px solid rgba(46,233,255,.55);border-radius:999px;padding:8px 12px 8px 14px;box-shadow:0 0 14px rgba(46,233,255,.18);display:inline-flex;align-items:center;gap:8px;transition:box-shadow .25s ease,background .25s ease}
+.nav a.navx:hover,.nav a.navx[aria-current]{color:var(--o);background:rgba(46,233,255,.08);box-shadow:0 0 22px rgba(46,233,255,.32)}
+.nav a.navx .navnew{font:600 10px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;background:var(--o);color:#07090D;border-radius:999px;padding:4px 6px}
+@media (max-width:860px){.nav a.navx{padding:10px 14px 10px 16px}}
+@media (prefers-reduced-motion:reduce){.nav a.navx{transition:none}}
