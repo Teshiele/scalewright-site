@@ -1,0 +1,576 @@
+{
+ "family": "syngas-to-fuels",
+ "title": "Syngas and CO2 to fuels and chemicals (Fischer-Tropsch, methanol, e-fuels)",
+ "challenge": "Integrate gas cleaning, conversion and upgrading at a size where the economics close.",
+ "industries": [
+  "fuels",
+  "chemicals",
+  "aviation",
+  "shipping",
+  "hydrogen"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Once you have clean syngas or CO2 plus hydrogen, the chemistry to make fuels is old and well licensed. The first plants that fail usually fail upstream (dirty feed gas, unsteady hydrogen) or on price, not in the synthesis reactor. Methanol from gas is fully mature; gasoline from methanol and diesel from gas have run for decades at a few sites; fuels from waste and from CO2 are still at their first plants, and several have closed.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "fulcrum-sierra",
+  "red-rock-biofuels",
+  "lanzatech-shougang",
+  "lanzajet-freedom-pines",
+  "range-fuels"
+ ],
+ "routes": [
+  {
+   "id": "gas-to-liquids-ft",
+   "name": "Natural gas to liquids by Fischer-Tropsch (GTL)",
+   "summary": "Make syngas from natural gas with pure oxygen, grow it into long-chain waxes over a cobalt catalyst, then hydrocrack the wax into diesel, kerosene, naphtha and specialty products.",
+   "unit_ops": [
+    "air separation for oxygen",
+    "syngas generation (partial oxidation or reforming)",
+    "Fischer-Tropsch synthesis (cobalt, low temperature)",
+    "wax hydrocracking and isomerisation",
+    "product distillation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Shell Bintulu, Malaysia, described by Shell as the world's first commercial GTL plant; it was back at its 12,000 barrels a day design rate in June 2000, about 2.5 years after a December 1997 explosion (Oil & Gas Journal, 2000).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "The steps are known to licensors; the risk is integration and size: oxygen plant, synthesis and upgrading must all run together."
+   },
+   "strengths": [
+    "Very clean, sulphur-free products that also sell as specialty waxes and solvents",
+    "Long operating record at the first commercial plant",
+    "Uses gas that has no pipeline or LNG outlet"
+   ],
+   "watch_outs": [
+    "Few plants and few licensors, so terms are restrictive (ExxonMobil authors, 2008; competitor view)",
+    "Economics depend on the gap between gas and oil prices",
+    "Every product needs upgrading, adding units and cost"
+   ],
+   "failure_modes": [
+    "Air separation unit explosion from hydrocarbons building up in liquid oxygen: Shell said forest-fire haze particles caused the 1997 Bintulu blast (Oil & Gas Journal, 2000)",
+    "Catalyst deactivation and wax handling problems",
+    "Capital overruns on very large integrated sites"
+   ],
+   "control": "Oxygen purity and air intake quality, syngas H2:CO ratio, synthesis temperature and conversion, catalyst activity, wax quality to the hydrocracker.",
+   "safety": "Large oxygen plant (hydrocarbon build-up in the cold box), high-pressure hydrogen and carbon monoxide, hot wax and hydrocarbon fires.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Check the long-term gas versus oil price spread you need",
+    "Get air-intake quality data for the site (haze, flares, nearby plants)",
+    "Ask licensors for operating data on catalyst life at plant scale"
+   ],
+   "sources": [
+    "ogj-bintulu-2000",
+    "shell-smds",
+    "zhao-mtg-2008"
+   ]
+  },
+  {
+   "id": "gas-to-methanol",
+   "name": "Natural gas to methanol by reforming and synthesis",
+   "summary": "Reform natural gas to syngas (steam reforming, autothermal reforming or both) and convert it to methanol over a copper catalyst in a recycle loop.",
+   "unit_ops": [
+    "gas cleaning",
+    "steam or autothermal reforming",
+    "syngas compression",
+    "methanol synthesis loop",
+    "distillation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "A Turkmenistan gas-to-gasoline complex started what Topsoe called the world's largest autothermal-reforming methanol plant, 5,225 tonnes a day, in January 2020 (Topsoe, 2020; vendor claim).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Mature chemistry and equipment; first-plant risk comes only from new single-train sizes or a new gas source."
+   },
+   "strengths": [
+    "Mature, licensed by several firms",
+    "Methanol is a traded commodity and a platform for fuels and chemicals",
+    "Single trains now reach several thousand tonnes a day (Topsoe, 2020; vendor claim)"
+   ],
+   "watch_outs": [
+    "Margins track gas price and methanol price swings",
+    "Record sizes carry the same scale-up risk as any first unit",
+    "Heavy carbon dioxide emissions unless captured"
+   ],
+   "failure_modes": [
+    "Reformer tube failures and refractory damage",
+    "Catalyst poisoning by sulphur or chlorides",
+    "Loop compressor outages"
+   ],
+   "control": "Steam to carbon ratio, reformer outlet temperature, loop pressure and recycle ratio, catalyst activity, gas sulphur.",
+   "safety": "High-pressure hydrogen and carbon monoxide, hot reformers, toxic and flammable methanol.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Confirm gas composition and sulphur over time",
+    "Benchmark your train size against operating references",
+    "Test catalyst life on your gas at licensor pilot"
+   ],
+   "sources": [
+    "topsoe-atr-2020"
+   ]
+  },
+  {
+   "id": "methanol-to-gasoline",
+   "name": "Methanol to gasoline over a zeolite catalyst (MTG)",
+   "summary": "Turn methanol into dimethyl ether and then into gasoline-range hydrocarbons over a ZSM-5 zeolite, in staged reactors that remove the large heat release.",
+   "unit_ops": [
+    "methanol (crude or refined) feed",
+    "dimethyl ether reactor",
+    "fixed-bed zeolite gasoline reactors",
+    "heavy gasoline treating for durene",
+    "product separation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Motunui, New Zealand, opened 1986 using Mobil's MTG process and closed as a synfuel plant in 1999; the site has made methanol since (Engineering New Zealand). A Turkmenistan gas-to-gasoline complex started in 2020 with a gasoline loop after the methanol plant (Topsoe, 2020; vendor claim).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Commercial history exists, but each plant has been a one-off; heat removal and durene handling are the design points."
+   },
+   "strengths": [
+    "Mostly one product: low-sulphur, low-benzene gasoline, with about 90% of the hydrocarbon in the methanol ending up as gasoline (ExxonMobil authors, 2008; vendor claim)",
+    "Smaller reactors than Fischer-Tropsch, about 80 t versus about 2,200 t cited (ExxonMobil authors, 2008; vendor claim)",
+    "Can follow any methanol source, including captured CO2"
+   ],
+   "watch_outs": [
+    "The reaction releases a lot of heat (about 600 °C adiabatic rise), so it is split into stages (ExxonMobil authors, 2008)",
+    "Durene in the gasoline needs an extra treating step",
+    "Motunui stopped making gasoline: the economics depended on oil prices"
+   ],
+   "failure_modes": [
+    "Catalyst coking that forces frequent regeneration",
+    "Temperature runaway if staging or cooling fails",
+    "Product off-spec from durene"
+   ],
+   "control": "Reactor inlet temperature and staging, catalyst regeneration cycle, methanol water content, durene level.",
+   "safety": "Strongly exothermic reactors, flammable methanol and gasoline, hydrogen in treating.",
+   "patents": {
+    "note": "The core Mobil patents on zeolite conversion of methanol have expired; the examples below were checked on Google Patents.",
+    "examples": [
+     {
+      "number": "US3894107A",
+      "title": "Conversion of alcohols, mercaptans, sulfides, halides and/or amines",
+      "assignee": "Mobil Oil",
+      "year": 1975,
+      "url": "https://patents.google.com/patent/US3894107A/en"
+     },
+     {
+      "number": "US4709113A",
+      "title": "Conversion of crude methanol to gasoline with extraction",
+      "assignee": "Mobil Oil (later ExxonMobil Oil Corp)",
+      "year": 1987,
+      "url": "https://patents.google.com/patent/US4709113A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run catalyst life and regeneration cycles on your methanol (crude or refined)",
+    "Model the oil price at which gasoline beats selling methanol",
+    "Check durene against local fuel specifications"
+   ],
+   "sources": [
+    "zhao-mtg-2008",
+    "engnz-motunui",
+    "topsoe-atr-2020"
+   ]
+  },
+  {
+   "id": "co2-to-methanol",
+   "name": "Captured CO2 and hydrogen to methanol",
+   "summary": "React captured carbon dioxide with hydrogen from electrolysis or by-product hydrogen over a copper catalyst to make methanol, using a synthesis loop adapted to the extra water made.",
+   "unit_ops": [
+    "CO2 capture and cleaning",
+    "hydrogen supply (electrolysis or by-product)",
+    "compression",
+    "CO2 hydrogenation loop",
+    "distillation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "CRI's George Olah plant at Svartsengi, Iceland, opened 2012 at about 5 million litres a year and was raised to 4,000 t a year in 2015; a CRI-technology plant at Anyang, China has 110,000 t a year of capacity, at a reported USD 90 million (ThinkGeoEnergy, 2012; Bioenergy International, 2023).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "Close to conventional methanol synthesis; the new parts are CO2 feed, water make and variable hydrogen supply."
+   },
+   "strengths": [
+    "Builds on methanol catalysts and equipment that are already mature",
+    "Plants now run at 100,000 t a year scale in China (Bioenergy International, 2023)",
+    "Methanol is a fuel for ships and trucks and a chemical feedstock"
+   ],
+   "watch_outs": [
+    "Cost is set by hydrogen and power price",
+    "Emission savings claims come from audits commissioned by the company (Bioenergy International, 2023)",
+    "Variable renewable hydrogen does not suit a loop that likes steady feed"
+   ],
+   "failure_modes": [
+    "Catalyst activity loss from water and impurities in CO2",
+    "Turndown problems when hydrogen supply drops",
+    "Offtake priced below production cost"
+   ],
+   "control": "H2:CO2 ratio, loop pressure and temperature, water removal, CO2 impurity levels, hydrogen buffer.",
+   "safety": "High-pressure hydrogen, toxic and flammable methanol.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure impurities in your CO2 source and test catalyst life on it",
+    "Model the hydrogen buffer needed for your power profile",
+    "Secure methanol offtake with a price that covers hydrogen cost"
+   ],
+   "sources": [
+    "tge-cri-2012",
+    "bei-cri-2023"
+   ]
+  },
+  {
+   "id": "waste-ft-fuels",
+   "name": "Waste or biomass gasification to Fischer-Tropsch fuels",
+   "summary": "Gasify waste or biomass, clean the gas to synthesis standard, run Fischer-Tropsch and send syncrude to a refinery for jet or diesel.",
+   "unit_ops": [
+    "feed preparation",
+    "gasification",
+    "deep gas cleaning",
+    "Fischer-Tropsch synthesis",
+    "syncrude upgrading (often at a partner refinery)"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Fulcrum Sierra BioFuels, Nevada, started in May 2022, shipped its first syncrude in December 2022, struggled to run consistently and shut in May 2024; the company filed for Chapter 11 with more than USD 456 million owed to over 200 creditors (Waste Dive, 2024; Argus, 2024).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 4,
+    "note": "Solid, variable feed plus synthesis-grade gas cleaning: the combination RAND links to the worst pioneer plant performance."
+   },
+   "strengths": [
+    "Uses wastes and residues with low or negative cost",
+    "Fischer-Tropsch fuel is approved for jet blending",
+    "Downstream synthesis is proven on natural gas"
+   ],
+   "watch_outs": [
+    "Gas cleaning for synthesis is far harder than for burning",
+    "Equipment changes after start-up were costly and slow at Fulcrum (Argus, 2024)",
+    "Financing assumed fast ramp-up"
+   ],
+   "failure_modes": [
+    "Feed handling and gasifier outages",
+    "Impurities that poison the Fischer-Tropsch catalyst",
+    "Inconsistent operation that never reaches design rate"
+   ],
+   "control": "Feed size and moisture, gasifier temperature, tar and trace contaminant levels after cleaning, synthesis conversion.",
+   "safety": "Toxic carbon monoxide, hydrogen, dust in feed handling, hot solids.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run your actual feed through the full gas cleaning train for weeks, not hours",
+    "Prove catalyst life on real cleaned gas",
+    "Plan the finance for a slow ramp-up"
+   ],
+   "sources": [
+    "wastedive-fulcrum-2024",
+    "argus-fulcrum-2024"
+   ]
+  },
+  {
+   "id": "power-to-liquid-ft",
+   "name": "Power-to-liquid: CO2 and green hydrogen to Fischer-Tropsch e-fuels",
+   "summary": "Turn CO2 and electrolytic hydrogen into syngas, then into synthetic crude by Fischer-Tropsch in compact modular reactors, and refine it into e-kerosene and e-diesel.",
+   "unit_ops": [
+    "CO2 supply",
+    "hydrogen supply",
+    "CO2-to-syngas conversion",
+    "modular Fischer-Tropsch synthesis",
+    "syncrude refining"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "INERATEC ERA ONE, Frankfurt-Höchst, Germany, opened June 2025 with up to 2,500 t a year of e-fuels, using biogenic CO2 from a biogas plant and by-product hydrogen from chlorine production (renewable-carbon.eu, 2025; company release).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "Gas-phase and modular, which helps, but CO2-to-syngas and FT on variable hydrogen have little run time at scale."
+   },
+   "strengths": [
+    "No solid feed: CO2 and hydrogen are clean inputs",
+    "Modular units can be added step by step",
+    "Meets EU e-fuel blending mandates for aviation"
+   ],
+   "watch_outs": [
+    "Cost is dominated by hydrogen and power",
+    "Plants so far are small, thousands of tonnes a year",
+    "Claims of 'largest' and performance come from companies"
+   ],
+   "failure_modes": [
+    "Hydrogen supply interruptions",
+    "Low conversion in the CO2-to-syngas step",
+    "Cost far above fossil jet without mandates or premiums"
+   ],
+   "control": "H2:CO2 ratio, syngas composition, reactor temperature, catalyst activity, hydrogen buffer level.",
+   "safety": "Hydrogen and carbon monoxide under pressure, flammable liquids.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Get hydrogen and CO2 supply contracts with real availability figures",
+    "Run the modular unit on the hydrogen profile you will have",
+    "Price offtake against the mandate penalty, not fossil jet"
+   ],
+   "sources": [
+    "rc-ineratec-2025"
+   ]
+  },
+  {
+   "id": "gas-fermentation-ethanol",
+   "name": "Gas fermentation of industrial off-gas to ethanol",
+   "summary": "Feed carbon monoxide rich off-gas from a steel mill to bacteria that make ethanol, then recover and dry the ethanol.",
+   "unit_ops": [
+    "off-gas conditioning",
+    "gas fermentation bioreactors",
+    "cell retention",
+    "ethanol recovery by distillation",
+    "water treatment"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "LanzaTech and Shougang's plant at the Jingtang steel mill, Caofeidian, China, began operating on 3 May 2018 with 46,000 t (16 million gallons) of ethanol a year (Chemical Engineering, 2018).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "The bioreactor is the new step; gas-liquid mass transfer and microbe stability decide the rate."
+   },
+   "strengths": [
+    "Uses an existing waste gas, so feed is cheap and steady when the mill runs",
+    "Bacteria tolerate gas impurities that would poison chemical catalysts",
+    "Ethanol can go on to jet fuel"
+   ],
+   "watch_outs": [
+    "Tied to the host plant's operation and future",
+    "Gas-to-liquid mass transfer limits rate",
+    "Few plants with public operating data"
+   ],
+   "failure_modes": [
+    "Culture upsets or contamination",
+    "Low gas uptake from poor mass transfer",
+    "Host plant outages cutting feed"
+   ],
+   "control": "Gas composition and flow, pH, nutrient dosing, cell density, dissolved gas, product concentration.",
+   "safety": "Toxic carbon monoxide, flammable ethanol.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Characterise your off-gas over a full operating cycle of the host plant",
+    "Run long pilot campaigns to show culture stability",
+    "Agree feed terms with the host for the plant's life"
+   ],
+   "sources": [
+    "che-lanzatech-2018"
+   ]
+  },
+  {
+   "id": "alcohol-to-jet",
+   "name": "Ethanol to jet fuel (alcohol-to-jet)",
+   "summary": "Dehydrate ethanol to ethylene, join it into longer chains, then hydrogenate and fractionate it into jet fuel and diesel.",
+   "unit_ops": [
+    "ethanol dehydration",
+    "oligomerisation",
+    "hydrogenation",
+    "fractionation"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "LanzaJet Freedom Pines, Georgia, USA, described as the world's first ethanol-to-jet plant; it started after a delay in 2025 and the company said in November 2025 it had fully launched production (Bloomberg, 2025; Biofuels Digest, 2025).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "Each step is known in petrochemicals; joining them on ethanol feed at plant scale is new."
+   },
+   "strengths": [
+    "Uses ethanol, a widely traded liquid",
+    "Steps are borrowed from petrochemical practice",
+    "Can take ethanol from gas fermentation or crops"
+   ],
+   "watch_outs": [
+    "Cost set by ethanol price and carbon score",
+    "First plant started late",
+    "Few operating plants"
+   ],
+   "failure_modes": [
+    "Start-up delays from integrating the steps",
+    "Catalyst life shorter than planned",
+    "Fuel certification or carbon-score shortfall"
+   ],
+   "control": "Dehydration temperature, oligomerisation selectivity, hydrogenation, product cut points.",
+   "safety": "Flammable ethanol, ethylene and fuels; hydrogen.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Fix ethanol supply and its carbon score",
+    "Run integrated pilot campaigns end to end",
+    "Confirm fuel approval for your product"
+   ],
+   "sources": [
+    "bloomberg-lanzajet-2025",
+    "bfd-lanzajet-2025"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You have stranded natural gas and want a traded product",
+   "prefer": "gas-to-methanol",
+   "why": "Mature and licensed by several firms; methanol can be sold or converted later."
+  },
+  {
+   "if": "You need gasoline and already make methanol",
+   "prefer": "methanol-to-gasoline",
+   "why": "One main product and smaller reactors than Fischer-Tropsch; the core patents have expired."
+  },
+  {
+   "if": "You need jet or diesel from fossil gas at large scale",
+   "prefer": "gas-to-liquids-ft",
+   "why": "The only route with a long commercial record for those products, but few licensors and big sites."
+  },
+  {
+   "if": "You have cheap captured CO2 and steady hydrogen",
+   "prefer": "co2-to-methanol",
+   "why": "Closest to conventional methanol and already at 100,000 t a year scale."
+  },
+  {
+   "if": "You sit next to a steel mill or other CO-rich off-gas",
+   "prefer": "gas-fermentation-ethanol",
+   "why": "Microbes handle dirty gas and the first plant has run since 2018."
+  },
+  {
+   "if": "You must make jet fuel from waste or residues",
+   "prefer": "waste-ft-fuels",
+   "why": "It is the only route to that product from solid waste, but the first plants have failed upstream: fund long feed and gas cleaning trials first."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A public operating record for a commercial waste-to-Fischer-Tropsch plant",
+   "why_thin": "The first US plant shut within two years of start-up and no running plant with public data was found.",
+   "source": "wastedive-fulcrum-2024"
+  },
+  {
+   "idea": "Power-to-liquid Fischer-Tropsch above a few thousand tonnes a year",
+   "why_thin": "The largest plant found in Europe makes up to 2,500 t a year.",
+   "source": "rc-ineratec-2025"
+  },
+  {
+   "idea": "Methanol-to-gasoline on CO2-based methanol",
+   "why_thin": "Commercial MTG has run on gas-based methanol; no plant on CO2 methanol was found.",
+   "source": "zhao-mtg-2008"
+  }
+ ],
+ "source_list": {
+  "ogj-bintulu-2000": {
+   "title": "Shell restarts damaged Bintulu GTL plant",
+   "publisher": "Oil & Gas Journal",
+   "year": 2000,
+   "url": "https://www.ogj.com/articles/2000/06/shell-restarts-damaged-bintulu-gtl-plant.html"
+  },
+  "shell-smds": {
+   "title": "Shell Middle Distillate Synthesis",
+   "publisher": "Shell Malaysia (company page)",
+   "year": 2026,
+   "url": "https://www.shell.com.my/business/shell-middle-distillate-synthesis/about-smds.html"
+  },
+  "zhao-mtg-2008": {
+   "title": "Coal to clean gasoline",
+   "publisher": "X. Zhao, R. McGihon and S. Tabak, ExxonMobil (vendor), Hydrocarbon Engineering, via NETL",
+   "year": 2008,
+   "url": "https://netl.doe.gov/File Library/Research/Coal/energy systems/gasification/gasifipedia/article_coaltoliquids_hydrocarboneng.pdf"
+  },
+  "topsoe-atr-2020": {
+   "title": "World's largest ATR-based methanol plant has been put into successful operation",
+   "publisher": "Topsoe (vendor)",
+   "year": 2020,
+   "url": "https://www.topsoe.com/press-releases/worlds-largest-atr-based-methanol-plant-has-been-put-into-successful-operation"
+  },
+  "engnz-motunui": {
+   "title": "Motunui Synthetic Fuels Plant (Synfuel)",
+   "publisher": "Engineering New Zealand, heritage record",
+   "year": 2026,
+   "url": "https://www.engineeringnz.org/programmes/heritage/heritage-records/motunui-synthetic-fuels-plant/"
+  },
+  "tge-cri-2012": {
+   "title": "Opening of CO2 to Methanol plant at Svartsengi geothermal plant",
+   "publisher": "ThinkGeoEnergy",
+   "year": 2012,
+   "url": "https://www.thinkgeoenergy.com/opening-of-co2-to-methanol-plant-at-svartsengi-geothermal-plant/"
+  },
+  "bei-cri-2023": {
+   "title": "Taking carbon-recycled methanol to new heights",
+   "publisher": "Bioenergy International",
+   "year": 2023,
+   "url": "https://bioenergyinternational.com/taking-carbon-recycled-methanol-to-new-heights/"
+  },
+  "wastedive-fulcrum-2024": {
+   "title": "Fulcrum BioEnergy shutters Nevada waste-to-SAF facility, CEO departs",
+   "publisher": "Waste Dive",
+   "year": 2024,
+   "url": "https://www.wastedive.com/news/fulcrum-bioenergy-sierra-biofuels-reno-nevada-shutdown-eric-pryor/717916/"
+  },
+  "argus-fulcrum-2024": {
+   "title": "Fulcrum Bioenergy files for Chapter 11 relief",
+   "publisher": "Argus Media",
+   "year": 2024,
+   "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2608211-fulcrum-bioenergy-files-for-chapter-11-relief"
+  },
+  "rc-ineratec-2025": {
+   "title": "INERATEC opens ERA ONE: Europe's largest e-Fuel production plant goes into operation in Frankfurt",
+   "publisher": "renewable-carbon.eu (company release)",
+   "year": 2025,
+   "url": "https://renewable-carbon.eu/news/ineratec-opens-era-one-europes-largest-e-fuel-production-plant-goes-into-operation-in-frankfurt/"
+  },
+  "che-lanzatech-2018": {
+   "title": "LanzaTech starts up waste-to-ethanol plant in China",
+   "publisher": "Chemical Engineering",
+   "year": 2018,
+   "url": "https://www.chemengonline.com/lanzatech-starts-up-waste-to-ethanol-plant-in-china/"
+  },
+  "bloomberg-lanzajet-2025": {
+   "title": "World’s first ethanol-to-jet plant to start running after delay",
+   "publisher": "Bloomberg",
+   "year": 2025,
+   "url": "https://www.bloomberg.com/news/articles/2025-07-17/world-s-first-ethanol-to-jet-plant-to-start-running-after-delay"
+  },
+  "bfd-lanzajet-2025": {
+   "title": "LanzaJet fully launches production at Freedom Pines Fuels facility in Georgia",
+   "publisher": "Biofuels Digest",
+   "year": 2025,
+   "url": "https://biofuelsdigest.com/lanzajet-fully-launches-production-at-freedom-pines-fuels-facility-in-georgia/"
+  }
+ }
+}

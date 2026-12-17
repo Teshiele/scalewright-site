@@ -1984,6 +1984,23 @@
    ]
   },
   {
+   "id": "route-9",
+   "role": "engineer",
+   "q": "We make methanol from captured CO2. Is turning it into gasoline or using Fischer-Tropsch the better route to a drop-in fuel?",
+   "must": [
+    [
+     "methanol"
+    ],
+    [
+     "gasoline",
+     "fischer"
+    ]
+   ],
+   "expect": [
+    "/routes/syngas-to-fuels/"
+   ]
+  },
+  {
    "id": "gen-5",
    "q": "What is the second valley and where does it start?",
    "must": [
