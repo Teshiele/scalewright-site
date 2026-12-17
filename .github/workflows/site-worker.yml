@@ -33,6 +33,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: site-worker
+          wranglerVersion: '4.173.1'
           command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview' }}
       - name: Skipped
         if: env.HAS_TOKEN != 'true'
