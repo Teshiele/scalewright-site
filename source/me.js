@@ -77,8 +77,7 @@
   }
   function watchBox(me) {
     var w = me.watch || { plants: [] };
-    return '<div class="macct mwatch"><h2 class="side-h">Plants you follow</h2><div id="mwl" class="small">' + (w.plants.length ? 'Loading…' : 'None yet. Open <a href="/watch/">Plant watch</a> and press Follow on the plants that matter to you.') + '</div>' +
-      '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Email me every week: what moved at the plants I follow, funding deadlines coming up and new cases. Nothing new, no email.</label></div>';
+    return '<div class="macct mwatch"><h2 class="side-h">Plants you follow</h2><div id="mwl" class="small">' + (w.plants.length ? 'Loading…' : 'None yet. Open <a href="/watch/">Plant watch</a> and press Follow on the plants that matter to you.') + '</div></div>';
   }
   function paintWatch(me) {
     var el = $('#mwl'), w = me.watch || { plants: [] }; if (!el || !w.plants.length) return;
@@ -141,17 +140,31 @@
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
       watchBox(me) +
-      '<div class="macct" id="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' + planBox(me.plan) +
-      '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
-      '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
+      '<p class="small mute mset"><a href="#settings">Account settings</a>: sign-in, plan, emails, sign out.</p>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
-    var wk = $('#mwk'); if (wk) wk.addEventListener('change', function (e) { var w = me.watch || {}; call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     paintWatch(me);
+  }
+  /* Account settings (/me/#settings): who is signed in, the plan and today's use, the two emails, sign out and,
+     kept small at the bottom, deleting the account. Reached from the header's Account menu. */
+  function settings(me) {
+    var w = me.watch || {};
+    try { localStorage.setItem('ft-email', me.email || ''); if (me.plan) localStorage.setItem('ft-plan', me.plan.label + ' plan'); } catch (e) {}
+    if (window.ftAcct) window.ftAcct();
+    M.innerHTML = '<p class="small"><a href="#" id="mback">&larr; Your projects</a></p><div class="mset-v"><h2>Account settings</h2>' +
+      '<div class="macct"><h2 class="side-h">Signed in</h2><p class="small">' + esc(me.email) + '</p></div>' +
+      '<div class="macct"><h2 class="side-h">Plan</h2>' + planBox(me.plan) + '</div>' +
+      '<div class="macct"><h2 class="side-h">Emails</h2>' +
+      '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> A short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
+      '<label class="small mcheck"><input type="checkbox" id="mwk"' + (w.weekly ? ' checked' : '') + '> Every week: what moved at the plants I follow, funding deadlines coming up and new cases. Nothing new, no email.</label></div>' +
+      '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button></div>' +
+      '<p class="small mute mdelrow">Done with First Tonne? <button type="button" class="linkbtn small" id="mdel">Delete my account</button> and all its project files.</p></div>';
+    $('#mback').addEventListener('click', function (e) { e.preventDefault(); location.hash = ''; });
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
+    $('#mwk').addEventListener('change', function (e) { call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); location.href = '/'; }); });
     $('#mdel').addEventListener('click', function () {
-      var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete everything'; return; }
-      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+      var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Tap again to delete everything'; return; }
+      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); if (window.ftAcct) window.ftAcct(); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
   function edit(p, d) {
@@ -208,7 +221,7 @@
     Promise.all([call('/me'), lib()]).then(function (r) {
       var me = syncWatch(r[0]), d = r[1], h = location.hash.match(/^#p=([\w-]{8,20})$/);
       var p = h && me.projects.filter(function (x) { return x.id === h[1]; })[0];
-      if (p) edit(p, d); else list(me, d);
+      if (p) edit(p, d); else if (location.hash === '#settings') settings(me); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
   }
   function start() { features().then(function (f) {
@@ -228,5 +241,5 @@
     load();
   }); }
   start();
-  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || !location.hash) load(); });
+  window.addEventListener('hashchange', function () { if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
 })();
