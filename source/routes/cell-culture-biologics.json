@@ -1,0 +1,574 @@
+{
+ "family": "cell-culture-biologics",
+ "title": "Mammalian cell culture and biologics (fed-batch, perfusion, single-use)",
+ "challenge": "Get grams per litre out of a living culture, at a scale and quality a regulator will accept, without betting the plant on one vessel size.",
+ "industries": [
+  "pharma",
+  "biologics",
+  "vaccines"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Almost every capacity decision in biologics is really a choice between buying volume and buying productivity. Volume is proven and expensive; productivity is cheaper and newer. The published record is unusually good here, because the companies doing the intensifying have published their own numbers, and those numbers say the gain is large, the chemistry is unchanged, and the risk has moved into media logistics, cell retention hardware and what the harvest does to purification.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "fda-process-validation-2011",
+  "fda-shortages-2019"
+ ],
+ "related_cases": [
+  "genzyme-allston",
+  "emergent-baltimore",
+  "novo-wegovy-supply"
+ ],
+ "routes": [
+  {
+   "id": "fed-batch-stainless",
+   "name": "Conventional fed-batch in large stainless steel",
+   "summary": "Seed train into a stainless steel production bioreactor, fed on a bolus or continuous schedule for a fixed run, then one harvest. The industry default for established antibodies.",
+   "unit_ops": [
+    "seed train (vial to N-1)",
+    "stainless production bioreactor",
+    "bolus or continuous feeding",
+    "single harvest by centrifugation and depth filtration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Yongky et al. (2019) record fed-batch run up to 25,000 L, with runs lasting 10 to 20 days, and conventional inoculation near 0.5 million cells/mL.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "No new steps when an existing plant already runs this train. The balances are well proven; the usual surprises are contamination and product quality, not chemistry."
+   },
+   "strengths": [
+    "Best understood process in biologics; regulators, CMOs and operators all know it",
+    "Volume, not productivity, carries the output, so a titre miss can be met by running more vessels",
+    "Single harvest keeps downstream simple and batch definition obvious"
+   ],
+   "watch_outs": [
+    "Capital and cleaning validation are both heavy; a stainless train is a decade-long commitment to one scale",
+    "Changeover between products is slow, and cleaning between campaigns is a documented contamination route",
+    "A low-titre clone locks you into vessel count, which is the most expensive way to buy capacity"
+   ],
+   "failure_modes": [
+    "Viral or bacterial contamination shutting a plant for months",
+    "Cross-contamination between products sharing equipment",
+    "Clone instability over a campaign, so later batches drift out of specification"
+   ],
+   "control": "Dissolved oxygen, pH and temperature, the feed schedule, and offline or online viable cell density. Product quality is held by the feed and by harvest timing, not by the vessel.",
+   "safety": "Biological containment, steam and clean-in-place chemicals, and confined-space work inside large vessels.",
+   "patents": {
+    "note": "The arrangement itself is long out of patent. What stays proprietary is the cell line, the medium and the feed schedule.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the clone for the full intended campaign length and look for drift in titre and glycosylation",
+    "Prove your cleaning and changeover before you share equipment between products",
+    "Check that downstream can take the harvest volume at the titre you actually get"
+   ],
+   "sources": [
+    "yongky-2019"
+   ]
+  },
+  {
+   "id": "fed-batch-single-use",
+   "name": "Fed-batch in single-use bioreactors, scaled out",
+   "summary": "The same fed-batch process run in disposable bag bioreactors, usually capped around 2,000 L, with more capacity bought by adding vessels rather than making one bigger.",
+   "unit_ops": [
+    "single-use seed bags and rocking bioreactors",
+    "single-use stirred production bioreactor (typically up to 2,000 L)",
+    "single-use feed and harvest manifolds",
+    "single-pass or depth-filter harvest"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Xu et al. (2020) ran an intensified commercial-intent process in a 2,000 L single-use bioreactor with 1,210 L working volume, harvesting about 1,800 L, with a 500 L perfusion N-1 stage alongside.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "Few new steps, but a new plant start-up still bites: Xu et al. attribute part of a lower downstream yield to pump tuning and wrongly determined dead volumes at a new facility."
+   },
+   "strengths": [
+    "No cleaning validation between products, so changeover is fast and multi-product plants are practical",
+    "Lower capital and faster build than stainless at the same output",
+    "Scale-out means the risk of each added increment is small and known"
+   ],
+   "watch_outs": [
+    "Tripathi and Shrivastava (2019) note that bag systems carry leaching and media-binding risks, and that operating cost stays high at large scale because bags are bought continuously",
+    "Supply of bags and single-use assemblies becomes a single point of failure for the whole plant",
+    "Above about 2,000 L the format runs out, so very large volumes still need stainless"
+   ],
+   "failure_modes": [
+    "Bag integrity failure losing a full batch late in the run",
+    "A change in film or supplier altering cell growth, found only after a batch underperforms",
+    "Extractables and leachables questions arriving at the regulatory filing, not at the plant"
+   ],
+   "control": "Same as stainless fed-batch, plus incoming-material control on films and assemblies, and integrity testing before inoculation.",
+   "safety": "Biological containment, manual handling of large liquid bags, and waste volumes of contaminated plastic.",
+   "patents": {
+    "note": "Core bag-and-impeller patents from the early 2000s have lapsed, but current assemblies, ports and sensor interfaces are still patent ground worth checking before copying a vendor design.",
+    "examples": [
+     {
+      "number": "US6844186B2",
+      "title": "Disposable vessel",
+      "assignee": "Wheaton USA Inc, now listed as Wheaton Industries Inc on the record",
+      "year": 2005,
+      "url": "https://patents.google.com/patent/US6844186"
+     }
+    ]
+   },
+   "first_tests": [
+    "Qualify two suppliers for every critical single-use assembly before you depend on the format",
+    "Run a film-change comparability study while you still have time to react",
+    "Measure dead volumes and pump calibration in the real plant, not the model"
+   ],
+   "sources": [
+    "xu-2020",
+    "tripathi-2019"
+   ]
+  },
+  {
+   "id": "intensified-fed-batch-perfusion-seed",
+   "name": "Intensified fed-batch with a perfusion N-1 seed",
+   "summary": "Run the last seed stage in perfusion to reach very high cell density, then inoculate the production bioreactor an order of magnitude denser than normal, so the same vessel makes far more product per run.",
+   "unit_ops": [
+    "perfusion N-1 bioreactor with ATF or TFF cell retention",
+    "high-density inoculation of the production bioreactor",
+    "fed-batch production",
+    "single harvest"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Yang et al. (2014, Biogen Idec) took an N-1 perfusion seed past 40 million cells/mL, inoculated production at 10 million cells/mL, and reached a 5 g/L titre in 12 days instead of 17, which they put at roughly 30% more manufacturing capacity. Xu et al. (2020) reached about 103 million cells/mL at N-1, seeded production at 16.9 million cells/mL, and report about 8 times the normalised titre of the conventional process. Rittershaus et al. (2022) ran the platform at 5 L, 200 L and 500 L, reaching 104 million cells/mL at the two larger scales.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Adds a perfusion stage and its media logistics to a proven train. The chemistry is unchanged, so most of the risk is equipment, control and media supply."
+   },
+   "strengths": [
+    "Large output gain from the vessels you already have, which is the cheapest capacity there is",
+    "Shorter production runs, so more batches a year from the same plant",
+    "Rittershaus et al. report a capacitance probe controlling perfusion per cell rather than per volume, saving about 25% of media against volume-based control"
+   ],
+   "watch_outs": [
+    "Yongky et al. (2019) are blunt that perfusion needs specialised equipment, large media volumes and storage vessels, which is what makes it hard at scale",
+    "Media and buffer hold capacity, not the bioreactor, usually becomes the binding constraint",
+    "Downstream can be overwhelmed: Yongky et al. harvested one cell line on day 10 because its titre exceeded downstream capacity"
+   ],
+   "failure_modes": [
+    "Cell retention device fouling or failing mid-seed, losing the inoculum and the slot",
+    "Doubling time lengthening at high density, so the final density cannot be extrapolated and the seed misses its target (Rittershaus et al. report the lowest inoculation density missing target within 7 days)",
+    "Higher host cell protein at harvest from denser cultures, pushing the problem into purification"
+   ],
+   "control": "Cell-specific perfusion rate (Rittershaus et al. use 0.04 nL/cell/day as the platform set point, having tested 0.02 to 0.12), online capacitance for cell density, and an offline volume-based strategy held in reserve if the probe fails.",
+   "safety": "As fed-batch, plus large volumes of media in motion and more sterile connections to make and break.",
+   "patents": {
+    "note": "Alternating tangential flow, the usual retention device, was covered by Shevitz's filtration patent, which has now expired; the process patent on perfusion with alternating tangential flow was revoked in Europe. Check the current assemblies rather than the principle.",
+    "examples": [
+     {
+      "number": "US6544424B1",
+      "title": "Fluid filtration system",
+      "assignee": "Refined Technology Co, with Repligen Corp listed as a current assignee on the record",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/US6544424"
+     },
+     {
+      "number": "EP1720972B1",
+      "title": "Process for cell culturing by continuous perfusion and alternating tangential flow (record shows legal status: revoked)",
+      "assignee": "DSM IP Assets BV, with Patheon Holdings I BV listed as current assignee on the record",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/EP1720972B1/show.php"
+     }
+    ]
+   },
+   "first_tests": [
+    "Size the media hold and the cold chain before the bioreactor; that is what usually caps the process",
+    "Run the N-1 at the real scale, not only at 5 L, because density does not extrapolate",
+    "Put the harvest through the actual purification train at the new titre and measure host cell protein"
+   ],
+   "sources": [
+    "yang-2014",
+    "rittershaus-2022",
+    "xu-2020",
+    "yongky-2019"
+   ]
+  },
+  {
+   "id": "intensified-fed-batch-enriched-seed",
+   "name": "Intensified fed-batch with a non-perfusion enriched seed",
+   "summary": "Reach a high inoculation density using an enriched batch or fed-batch seed instead of perfusion, trading some seed density for much simpler equipment.",
+   "unit_ops": [
+    "enriched batch or fed-batch N-1 in a disposable bioreactor",
+    "high-density inoculation",
+    "fed-batch production",
+    "single harvest"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Yongky et al. (2019) grew non-perfusion seeds to 22 to 34 million cells/mL in 200 L disposable bioreactors, against 41 to 62 million for perfusion seeds, and found final normalised titres similar across seed types. Raising inoculation density from 0.5 to 6 million cells/mL raised titre more than 3-fold for one cell line and 1.7 and 2.3-fold for two others.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "A medium change and a denser inoculum on an existing train. The least disruptive way to buy a large part of the intensification gain."
+   },
+   "strengths": [
+    "No perfusion equipment, no retention device and no large media hold",
+    "Yongky et al. report titre parity with perfusion seeds for the lines they tested, so most of the prize comes without the complexity",
+    "Fits inside a plant already qualified for disposable seed bioreactors"
+   ],
+   "watch_outs": [
+    "Over-enriched media can inhibit growth: Yongky et al. flag osmolality in the 370 to 415 mOsm/kg range",
+    "Seed density tops out well below perfusion, so the very highest intensification is out of reach",
+    "Standard batch medium peaked then lost viability quickly in their work, so the medium has to be developed, not assumed"
+   ],
+   "failure_modes": [
+    "Viability falling through the seed stage, so the inoculum is dense but unhealthy",
+    "Medium formulation that works for one clone and not the next, which breaks the platform claim",
+    "Quality drift at higher density found late, in glycosylation or charge variants"
+   ],
+   "control": "Seed medium composition and osmolality, inoculation density, and viability at transfer.",
+   "safety": "As conventional fed-batch.",
+   "patents": {
+    "note": "No current patent was verified for this entry; the content is medium formulation, which is usually held as trade secret.",
+    "examples": []
+   },
+   "first_tests": [
+    "Screen seed media on at least three clones before calling it a platform",
+    "Hold osmolality in the tested range and watch viability, not only density",
+    "Compare product quality against the conventional process at both ends of the density range"
+   ],
+   "sources": [
+    "yongky-2019"
+   ]
+  },
+  {
+   "id": "intermittent-perfusion-fed-batch",
+   "name": "Intermittent-perfusion fed-batch (ultra-intensified)",
+   "summary": "A hybrid: fed-batch with one or more perfusion cycles inserted in the mid to late production stage, seeded very dense from a perfusion expansion and a concentration step.",
+   "unit_ops": [
+    "ATF perfusion expansion and cell concentration",
+    "very high-density inoculation (reported 20 to 80 million cells/mL)",
+    "fed-batch with intermittent perfusion cycles",
+    "single harvest"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Xiang et al. (2024), all authors from WuXi Biologics, report an average titre gain of about 45% over intensified fed-batch across eight recombinant CHO lines, and up to about 6 times the productivity of traditional fed-batch and 3 times that of intensified fed-batch. These are the developer's own figures and should be read as such.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "A new combination of proven steps, with the perfusion cycles and the concentration step both new to most plants, and little independent data."
+   },
+   "strengths": [
+    "Attacks the specific failure of intensified fed-batch, which Xiang et al. describe as fast cell death and productivity that is hard to sustain",
+    "The authors say it scales up in existing facilities rather than needing a new plant",
+    "Keeps a single harvest, so downstream and batch definition stay conventional"
+   ],
+   "watch_outs": [
+    "The public record is one paper from the developer; no independent plant data was found",
+    "The concentration step after perfusion expansion is a shear and sterility risk at scale",
+    "Media consumption per batch rises sharply, so the cost case depends on media price"
+   ],
+   "failure_modes": [
+    "Cell death during or after the perfusion cycle, which is the problem the route exists to solve",
+    "Product quality shifting with each perfusion cycle, making comparability hard to argue",
+    "Sterility breach at the concentration step"
+   ],
+   "control": "Timing and number of perfusion cycles, bolus feeds on non-perfusion days, and seeding density.",
+   "safety": "As perfusion, plus the handling of concentrated cell slurries.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Repeat the comparison on your own clone against your own intensified fed-batch, not against a conventional baseline",
+    "Measure product quality after each perfusion cycle, not only at harvest",
+    "Cost the media per gram before the capacity gain is believed"
+   ],
+   "sources": [
+    "xiang-2024"
+   ]
+  },
+  {
+   "id": "continuous-perfusion-production",
+   "name": "Continuous perfusion in the production bioreactor",
+   "summary": "Hold the production culture at steady state for weeks to months, continuously feeding fresh medium and withdrawing product through a cell retention device, so the product spends little time in the vessel.",
+   "unit_ops": [
+    "production bioreactor with ATF or TFF cell retention",
+    "continuous medium feed and harvest",
+    "chilled harvest hold or directly connected capture",
+    "multi-column capture chromatography"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Yongky et al. (2019) note perfusion is usually run up to 1,000 L against fed-batch at up to 25,000 L, with perfusion runs lasting months. Tripathi and Shrivastava (2019) cite a 2-fold volumetric productivity gain over an optimised fed-batch, and about 30% saving for integrated continuous processing with disposables against stainless batch. Xu et al. (2020) report under 5-fold volumetric productivity gain for a stable antibody against 40-fold for an unstable enzyme, which is the clearest statement of where this route pays.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "New steps, continuous operation and a different batch definition. High process-development and automation load, and most plants have no prior data at this mode."
+   },
+   "strengths": [
+    "Short residence time protects unstable or protease-sensitive products, which is the strongest case for it",
+    "Small vessels for the same output, so a smaller and cheaper facility",
+    "Steady state makes in-process control and real-time release more tractable in principle"
+   ],
+   "watch_outs": [
+    "Tripathi and Shrivastava report perfusion decreasing antibody productivity in one study, with a transition phase before metabolites and quality reach steady state",
+    "Product retention on the retention membrane is real and measurable: the 2021 ATF study found polysulfone fibres retained 15 to 43% more product than polyethersulfone, higher harvest flowrate added about 13%, higher exchange rate up to 31%, and 0.65 micron pores 38% more than 0.2 micron",
+    "In-line sensors for process analytical control are, in Tripathi and Shrivastava's words, still in need of improvement"
+   ],
+   "failure_modes": [
+    "Membrane fouling and column clogging part-way through a months-long run",
+    "A contamination event costing the whole campaign rather than one batch",
+    "Steady state drifting so that late material differs from early material, with no clean batch boundary to contain it"
+   ],
+   "control": "Perfusion rate, bleed rate and cell density set points, membrane pore size and material chosen against the actual particle size distribution in the broth, and harvest flowrate.",
+   "safety": "Months of continuous aseptic operation, many sterile connections, and large volumes of medium and waste.",
+   "patents": {
+    "note": "The alternating tangential flow filtration patent has expired and the European process patent on perfusion by alternating tangential flow was revoked, so the principle is open; current disposable retention units are not.",
+    "examples": [
+     {
+      "number": "US6544424B1",
+      "title": "Fluid filtration system",
+      "assignee": "Refined Technology Co, with Repligen Corp listed as a current assignee on the record",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/US6544424"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure product retention on the exact fibre material and pore size you intend to buy, on your own broth",
+    "Run one campaign to its full intended length before designing the plant around it",
+    "Decide and document what a batch is, and how you would contain a deviation found on day 40"
+   ],
+   "sources": [
+    "yongky-2019",
+    "tripathi-2019",
+    "xu-2020",
+    "atf-retention-2021"
+   ]
+  },
+  {
+   "id": "fixed-bed-adherent",
+   "name": "Fixed-bed bioreactors for adherent cells",
+   "summary": "Grow anchorage-dependent cells on a compacted fibre bed with medium circulating through it, replacing stacked trays and roller bottles for viral vaccines and vectors.",
+   "unit_ops": [
+    "single-use fixed-bed bioreactor",
+    "medium recirculation through the bed",
+    "infection or transfection in place",
+    "harvest by lysis or supernatant collection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Knowles et al. (2013, ATMI LifeSciences) report scale-up of a Vero process from a 0.53 m2 bench unit to a 660 m2 industrial bed, reaching 2.3 x 10^5 cells/cm2 and 1.5 x 10^12 cells in 11 days from a seed of 3,200 cells/cm2. Their table gives bovine herpes virus titres of 2.2 x 10^7 pfu/cm2 at 4 m2 and 3.3 x 10^7 at 66 m2, which is the scalability claim.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Replaces a known manual process with a closed one. The unit operation is proven, but output per square metre has to be re-proven for each cell and virus pair."
+   },
+   "strengths": [
+    "Replaces hundreds of trays or roller bottles with one closed vessel, cutting labour and contamination routes",
+    "Knowles et al. report comparable cell densities per square centimetre at bench and large scale for HEK293, and glucose and lactate profiles comparable with a tray control",
+    "Single-use, so changeover between products is fast"
+   ],
+   "watch_outs": [
+    "Bed compaction, bed height and medium velocity all change the result; Knowles et al. tested compactions of 96 and 144 g/L and bed heights of 2, 4 and 10 cm",
+    "The record is partly vendor-authored and some productivity figures are withheld as confidential, including the output of the 660 m2 Vero run",
+    "Cells in the middle of a deep bed cannot be seen or sampled, so the process is harder to observe than a stirred tank"
+   ],
+   "failure_modes": [
+    "Uneven cell distribution through the bed, giving lower yield per square metre than the bench predicted",
+    "Nutrient or oxygen gradients in a deeper bed that did not exist at small scale",
+    "No way to rescue a run once the bed is seeded badly"
+   ],
+   "control": "Seeding density per square centimetre, medium linear velocity, glucose and lactate, and time of infection.",
+   "safety": "Live virus containment, and a closed system that must stay closed.",
+   "patents": {
+    "note": "Fixed-bed carriers and vessel internals are live patent ground and worth clearing before copying a vendor's bed design; no specific current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run your own cell and virus pair at two bed depths before choosing a scale",
+    "Ask the vendor for output per square metre at the largest bed, in writing, and treat withheld figures as unproven",
+    "Plan the harvest and clarification for the cell mass you will actually produce"
+   ],
+   "sources": [
+    "knowles-2013"
+   ]
+  },
+  {
+   "id": "transient-transfection-supply",
+   "name": "Transient transfection for early material",
+   "summary": "Skip the stable cell line: transfect a suspension host in the production vessel and harvest days later, to get grams of protein in weeks rather than months.",
+   "unit_ops": [
+    "plasmid DNA manufacture",
+    "suspension host expansion",
+    "transfection in the production bioreactor",
+    "short harvest and purification"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Girard et al. (2002) report two 100 L transient transfections in a standard stirred bioreactor, using more than 75 mg of plasmid DNA per run with suspension-adapted HEK 293 EBNA cells, yielding more than 0.5 g of antibody, with the whole process including DNA preparation and cell expansion taking under a month.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Adds plasmid supply and a transfection step. Proven for early material; the balances do not hold as volumes and expectations grow."
+   },
+   "strengths": [
+    "Material in weeks, with no cell line development on the critical path",
+    "One host and one seed train serve many proteins, which suits a discovery portfolio",
+    "Useful when the molecule may never need a commercial process"
+   ],
+   "watch_outs": [
+    "Yield per litre is low compared with a stable line, so it buys time rather than capacity",
+    "Plasmid DNA becomes the constraint and the cost; the 2002 work needed more than 75 mg a run at 100 L",
+    "A process that works for early material will usually have to be replaced, so plan the handover rather than the scale-up"
+   ],
+   "failure_modes": [
+    "Transfection efficiency falling as volume rises, so the yield per litre drops at the scale you need",
+    "Plasmid supply or quality limiting the campaign",
+    "Product quality from transient material differing from the eventual stable-line material, which weakens the early data"
+   ],
+   "control": "DNA to cell ratio, complex formation, cell density at transfection, and harvest timing; the 2002 work tracked transfection with a GFP vector at 2 to 4% of the DNA.",
+   "safety": "Biological containment and handling of transfection reagents.",
+   "patents": {
+    "note": "Transfection reagents and methods remain patent ground; no current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Test transfection efficiency at each scale you intend to use, not only at bench",
+    "Secure plasmid supply and its quality specification before planning the campaign",
+    "Compare transient and stable-line product quality early, so the later switch is not a surprise"
+   ],
+   "sources": [
+    "girard-2002"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You have an approved antibody and need more of it from an existing plant",
+   "prefer": "intensified-fed-batch-perfusion-seed",
+   "why": "Published gains of 30% more capacity to several times the titre from the vessels you already own, with the chemistry unchanged."
+  },
+  {
+   "if": "You want most of that gain without perfusion equipment",
+   "prefer": "intensified-fed-batch-enriched-seed",
+   "why": "Yongky et al. (2019) found titre parity with perfusion seeds, using only an enriched seed medium."
+  },
+  {
+   "if": "You are building a multi-product plant for clinical and early commercial supply",
+   "prefer": "fed-batch-single-use",
+   "why": "No cleaning validation between products, lower capital and faster build; accept the bag supply risk."
+  },
+  {
+   "if": "Your product is unstable or protease-sensitive",
+   "prefer": "continuous-perfusion-production",
+   "why": "Short residence time is the real prize; Xu et al. (2020) cite 40-fold volumetric productivity for an unstable enzyme against under 5-fold for a stable antibody."
+  },
+  {
+   "if": "You need very large volumes of one established product",
+   "prefer": "fed-batch-stainless",
+   "why": "Still the only route proven to 25,000 L, and the one every regulator and operator knows."
+  },
+  {
+   "if": "You make a viral vaccine or vector in anchorage-dependent cells",
+   "prefer": "fixed-bed-adherent",
+   "why": "Replaces trays and roller bottles with one closed vessel, with published scale-up from 0.53 to 660 square metres."
+  },
+  {
+   "if": "You need grams of a new protein in weeks and may never need a plant",
+   "prefer": "transient-transfection-supply",
+   "why": "Buys time, not capacity; plan the handover to a stable line from the start."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Independent plant data on ultra-intensified fed-batch",
+   "why_thin": "The public record is one paper by the developer's own staff, reporting up to 6 times traditional fed-batch productivity, with no independent replication found.",
+   "source": "xiang-2024"
+  },
+  {
+   "idea": "Perfusion production above 1,000 L",
+   "why_thin": "Perfusion is usually run up to 1,000 L while fed-batch has run to 25,000 L; what breaks between those two numbers is not in the public record.",
+   "source": "yongky-2019"
+  },
+  {
+   "idea": "Product retention data for the retention membranes people actually buy",
+   "why_thin": "The one systematic study covers fibre material, pore size and flowrate on a research broth, and shows retention differences of 15 to 43%; equivalent data per product is not published.",
+   "source": "atf-retention-2021"
+  },
+  {
+   "idea": "What very high cell density does to purification",
+   "why_thin": "Several papers note host cell protein rising with density and then report that final levels were acceptable, without publishing the purification burden it created.",
+   "source": "xu-2020"
+  },
+  {
+   "idea": "Output per square metre at the largest fixed beds",
+   "why_thin": "The scale-up record gives bed areas up to 660 square metres but withholds the productivity of the largest run as confidential.",
+   "source": "knowles-2013"
+  }
+ ],
+ "source_list": {
+  "yongky-2019": {
+   "title": "Process intensification in fed-batch production bioreactors using non-perfusion seed cultures",
+   "publisher": "mAbs 11(8):1502-1514",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6816350"
+  },
+  "yang-2014": {
+   "title": "Perfusion seed cultures improve biopharmaceutical fed-batch production capacity and product quality",
+   "publisher": "Biotechnology Progress 30(3):616-625",
+   "year": 2014,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24574326/"
+  },
+  "rittershaus-2022": {
+   "title": "N-1 Perfusion Platform Development Using a Capacitance Probe for Biomanufacturing",
+   "publisher": "Bioengineering (Basel) 9(4):128",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9029935"
+  },
+  "xu-2020": {
+   "title": "Biomanufacturing evolution from conventional to intensified processes for productivity improvement: a case study",
+   "publisher": "mAbs 12(1):1770669",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7531520"
+  },
+  "xiang-2024": {
+   "title": "Developing an ultra-intensified fed-batch cell culture process with greatly improved performance and productivity",
+   "publisher": "Biotechnology and Bioengineering 121(2):696-709",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37994547/"
+  },
+  "atf-retention-2021": {
+   "title": "Optimized process operations reduce product retention and column clogging in ATF-based perfusion cell cultures",
+   "publisher": "Applied Microbiology and Biotechnology 105(24):9125-9136",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34811605/"
+  },
+  "tripathi-2019": {
+   "title": "Recent Developments in Bioprocessing of Recombinant Proteins: Expression Hosts and Process Development",
+   "publisher": "Frontiers in Bioengineering and Biotechnology 7:420",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6932962"
+  },
+  "knowles-2013": {
+   "title": "Linear scalability of virus production in the integrity iCELLis single-use fixed-bed bioreactors from bench to industrial scale",
+   "publisher": "BMC Proceedings 7(Suppl 6):P60 (authors from ATMI LifeSciences)",
+   "year": 2013,
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3980293/"
+  },
+  "girard-2002": {
+   "title": "100-liter transient transfection",
+   "publisher": "Cytotechnology 38(1-3):15-21",
+   "year": 2002,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3449920"
+  }
+ }
+}
