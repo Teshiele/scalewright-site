@@ -1,111 +1,117 @@
 {
- "slug": "amyris",
- "title": "Amyris: from renewable diesel to squalane to bankruptcy",
- "org": "Amyris",
- "tech": "Engineered yeast fermentation of sugar to farnesene and other molecules",
- "sector": "synbio",
- "country": "United States and Brazil",
- "years": "2007–2023",
- "stage": "first-plant",
- "gate": "D",
- "gates_at_risk": [
-  "B",
-  "C"
- ],
- "outcome": "pivoted",
- "failures": [
-  "scale-physics",
-  "unit-economics",
-  "financing"
- ],
- "roles": [
-  "investor",
-  "board",
-  "scientist",
-  "cto-founder"
- ],
- "topics": [
-  "money"
- ],
- "summary": "Amyris engineered yeast to turn sugar into farnesene, a molecule it planned to sell first as a renewable diesel and jet fuel. Production costs at its Brazilian plants stayed far above fuel prices, so it moved to higher-value molecules such as squalane for cosmetics and then into its own consumer beauty brands. Years of losses and heavy borrowing followed, and Amyris filed for Chapter 11 bankruptcy in August 2023 with about $1.1 billion of debt.",
- "timeline": [
-  [
-   "2007–2010",
-   "Develops a yeast platform for farnesene and goes public in 2010 with a renewable fuels plan."
+  "slug": "amyris",
+  "title": "Amyris: from renewable diesel to squalane to bankruptcy",
+  "org": "Amyris",
+  "tech": "Engineered yeast fermentation of sugar to farnesene and other molecules",
+  "sector": "synbio",
+  "country": "United States and Brazil",
+  "years": "2007–2023",
+  "stage": "first-plant",
+  "gate": "D",
+  "gates_at_risk": [
+    "B",
+    "C"
   ],
-  [
-   "2012",
-   "Production in Brazil starts but costs and yields fall short; the company turns away from fuels."
+  "outcome": "pivoted",
+  "failures": [
+    "scale-physics",
+    "unit-economics",
+    "financing"
   ],
-  [
-   "2013–2019",
-   "Shifts to specialty ingredients such as squalane, flavours and sweeteners."
+  "roles": [
+    "investor",
+    "board",
+    "scientist",
+    "cto-founder"
   ],
-  [
-   "2019–2022",
-   "Builds a group of consumer beauty brands and a new plant in Brazil while losses mount."
+  "topics": [
+    "money"
   ],
-  [
-   "August 2023",
-   "Files for Chapter 11 with about $1.1 billion of debt."
-  ]
- ],
- "lessons": [
-  "Fermentation yield and titre at full scale decide whether a commodity product is possible.",
-  "Moving up the value chain can save the technology but rarely the balance sheet.",
-  "Too many pivots at once spread scarce cash and attention thin."
- ],
- "questions": [
-  "What yield, titre and rate do we need at full scale to hit the price our market pays?",
-  "If the first market fails, which higher-value market could carry the plant?",
-  "How many business lines are we funding at once, and which one pays the bills?"
- ],
- "lesson": "Yield and titre at full scale decide whether a commodity product is possible.",
- "chapters": [
-  4,
-  5,
-  17
- ],
- "tools": [
-  "tea"
- ],
- "keywords": [
-  "synthetic biology",
-  "fermentation",
-  "yeast",
-  "farnesene",
-  "squalane",
-  "renewable diesel",
-  "biofuel",
-  "Brazil",
-  "sugarcane",
-  "bankruptcy",
-  "pivot"
- ],
- "sources": [
-  {
-   "title": "Bio venture Amyris files Ch. 11 with $1.1B in debt",
-   "publisher": "Law360",
-   "date": "2023-08",
-   "url": "https://law360.com/bankruptcy-authority/articles/1709684"
-  },
-  {
-   "title": "Amyris’ bankruptcy filing: complete details",
-   "publisher": "Biofuels Digest",
-   "date": "2023",
-   "url": "https://biofuelsdigest.com/?p=172760"
-  },
-  {
-   "title": "Amyris, Inc. Form 10-K for fiscal year 2022",
-   "publisher": "US Securities and Exchange Commission (EDGAR)",
-   "date": "2023-03",
-   "url": "https://www.sec.gov/Archives/edgar/data/1365916/000136591623000023/amrs-20221231.htm"
+  "summary": "Amyris engineered yeast to turn sugar into farnesene, a molecule it planned to sell first as a renewable diesel and jet fuel. Production costs at its Brazilian plants stayed far above fuel prices, so it moved to higher-value molecules such as squalane for cosmetics and then into its own consumer beauty brands. Years of losses and heavy borrowing followed, and Amyris filed for Chapter 11 bankruptcy in August 2023 with about $1.1 billion of debt.",
+  "timeline": [
+    [
+      "2007–2010",
+      "Develops a yeast platform for farnesene and goes public in 2010 with a renewable fuels plan."
+    ],
+    [
+      "2012",
+      "Production in Brazil starts but costs and yields fall short; the company turns away from fuels."
+    ],
+    [
+      "2013–2019",
+      "Shifts to specialty ingredients such as squalane, flavours and sweeteners."
+    ],
+    [
+      "2019–2022",
+      "Builds a group of consumer beauty brands and a new plant in Brazil while losses mount."
+    ],
+    [
+      "August 2023",
+      "Files for Chapter 11 with about $1.1 billion of debt."
+    ]
+  ],
+  "lessons": [
+    "Fermentation yield and titre at full scale decide whether a commodity product is possible.",
+    "Moving up the value chain can save the technology but rarely the balance sheet.",
+    "Too many pivots at once spread scarce cash and attention thin."
+  ],
+  "questions": [
+    "What yield, titre and rate do we need at full scale to hit the price our market pays?",
+    "If the first market fails, which higher-value market could carry the plant?",
+    "How many business lines are we funding at once, and which one pays the bills?"
+  ],
+  "lesson": "Yield and titre at full scale decide whether a commodity product is possible.",
+  "chapters": [
+    4,
+    5,
+    17
+  ],
+  "tools": [
+    "tea"
+  ],
+  "keywords": [
+    "synthetic biology",
+    "fermentation",
+    "yeast",
+    "farnesene",
+    "squalane",
+    "renewable diesel",
+    "biofuel",
+    "Brazil",
+    "sugarcane",
+    "bankruptcy",
+    "pivot"
+  ],
+  "sources": [
+    {
+      "title": "Bio venture Amyris files Ch. 11 with $1.1B in debt",
+      "publisher": "Law360",
+      "date": "2023-08",
+      "url": "https://law360.com/bankruptcy-authority/articles/1709684"
+    },
+    {
+      "title": "Amyris’ bankruptcy filing: complete details",
+      "publisher": "Biofuels Digest",
+      "date": "2023",
+      "url": "https://biofuelsdigest.com/?p=172760"
+    },
+    {
+      "title": "Amyris, Inc. Form 10-K for fiscal year 2012",
+      "publisher": "US Securities and Exchange Commission (EDGAR)",
+      "date": "2013-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/0001365916/000136591613000013/amrs201210k.htm"
+    },
+    {
+      "title": "Amyris, Inc. Form 10-K for fiscal year 2022",
+      "publisher": "US Securities and Exchange Commission (EDGAR)",
+      "date": "2023-03",
+      "url": "https://www.sec.gov/Archives/edgar/data/1365916/000136591623000023/amrs-20221231.htm"
+    }
+  ],
+  "checked": "2026-12-15",
+  "gate_note": "The choice of a first market at fuel prices was made before full-scale fermentation economics were proven.",
+  "metrics": {
+    "nameplate": "partly",
+    "note": "Brotas, Brazil: construction began in August 2011, Biofene production began in December 2012 and the first shipment left the plant on 1 February 2013; the plant was designed around six 200,000 litre fermenters and for up to one million tons of raw sugarcane a year. Accumulated deficit was US$586.3 million at 31 December 2012, with US$30.7 million of cash and US$104.2 million of total debt (Amyris 10-K for 2012). Barra Bonita, Brazil: initial production June 2022, three of five lines running by the second half of 2022 and the last two expected in 2023; principal on all debt was US$923.0 million at 31 December 2022, including US$690.0 million of 2026 convertible notes (Amyris 10-K for 2022). Neither filing gives a plant capital cost, so none is coded."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "The choice of a first market at fuel prices was made before full-scale fermentation economics were proven.",
- "metrics": {
-  "nameplate": "partly",
-  "note": "Barra Bonita, Brazil: initial production June 2022 and three of five lines running by the second half of 2022, with the last two expected in 2023. Principal on all debt was US$923.0 million at 31 December 2022, including US$690.0 million of 2026 convertible notes (Amyris 10-K for 2022). Plant capital cost is not given in the filing."
- }
 }
