@@ -201,7 +201,7 @@
     "basic oxygen furnace"
    ],
    "maturity": "pilot",
-   "commercial_examples": "NeoSmelt (BlueScope, BHP, Rio Tinto, with Woodside proposed) plans a 30,000 to 40,000 t a year molten iron pilot at Kwinana, Western Australia, with an investment decision targeted for 2026 and operation from 2028; the WA Government pledged AUD 75 million (BHP, 2024).",
+   "commercial_examples": "NeoSmelt (BlueScope, BHP, Rio Tinto, with Woodside proposed) plans a 30,000 to 40,000 t a year molten iron pilot at Kwinana, Western Australia; the WA Government pledged AUD 75 million (BHP, 2024). Start-up has moved from 2028 to 2029, with an investment decision due at the end of 2026 (S&P Global, 2026).",
    "rand": {
     "new_steps_typical": 2,
     "solids": true,
@@ -237,6 +237,7 @@
    ],
    "sources": [
     "neosmelt-2024",
+    "neosmelt-delay-2026",
     "ieefa-ore-2022"
    ]
   },
@@ -440,8 +441,8 @@
  "unexplored": [
   {
    "idea": "Hydrogen DRI with smelting on Pilbara-type hematite at production scale",
-   "why_thin": "The first pilot of this combination is planned for 2028.",
-   "source": "neosmelt-2024"
+   "why_thin": "The first pilot of this combination is now planned for 2029.",
+   "source": "neosmelt-delay-2026"
   },
   {
    "idea": "Hydrogen fluidised-bed reduction run continuously at industrial scale since Circored",
@@ -495,6 +496,12 @@
    "publisher": "Primetals Technologies (vendor)",
    "year": 2021,
    "url": "https://www.primetals.com/en/news/hyfor-pilot-plant-under-operation-the-next-step-for-carbon-free-hydrogen-based-direct-reduction-is-done/"
+  },
+  "neosmelt-delay-2026": {
+   "title": "BlueScope delays Australian low-carbon iron pilot plant to 2029",
+   "publisher": "S&P Global",
+   "year": 2026,
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/043026-bluescope-delays-australian-low-carbon-iron-pilot-plant-to-2029"
   },
   "neosmelt-2024": {
    "title": "BlueScope, BHP and Rio Tinto select WA for Australia's largest ironmaking electric smelting furnace",

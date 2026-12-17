@@ -1,0 +1,57 @@
+{
+ "slug": "sinopec-kuqa",
+ "name": "Kuqa solar hydrogen plant",
+ "org": "Sinopec",
+ "tech": "Alkaline water electrolysis powered by a dedicated solar farm, supplying a refinery",
+ "sector": "hydrogen",
+ "country": "China",
+ "place": "Kuqa, Xinjiang",
+ "lat": 41.72,
+ "lon": 82.96,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "Reported as 20,000 tonnes of hydrogen a year (S&P, 2024) and as 10,000 tonnes a year (People's Daily, 2026); 260 MW of electrolysers",
+ "target": "Actual output against capacity not published",
+ "case": "",
+ "watch": [
+  "ramp-up",
+  "scale-physics"
+ ],
+ "why": "Once the world's largest green hydrogen plant, and an early public lesson in running electrolysers on variable solar power: the ramp-up was slower than planned.",
+ "updates": [
+  {
+   "date": "2023-08-30",
+   "status": "ramping",
+   "text": "Fully completed and put into operation. By 21 December 2023 it had delivered about 2,000 tonnes of hydrogen to Sinopec's Tahe refinery. The ramp-up was slower than expected: output was cut when solar supply fell, and electrolysers struggle at low power, with a risk of gas mixing.",
+   "src": [
+    "sp-2024-01"
+   ]
+  },
+  {
+   "date": "2026-08-20",
+   "status": "operating",
+   "text": "Sinopec said the plant had \"operated safely and steadily for more than three years\", with the hydrogen replacing natural gas-based hydrogen at the Tahe refinery. No output or utilisation figures were given.",
+   "src": [
+    "pd-2026-08"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "sp-2024-01",
+   "title": "China's hydrogen ambitions may ride on Sinopec's Kuqa project in Xinjiang",
+   "publisher": "S&P Global",
+   "date": "2024-01-11",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/011124-chinas-hydrogen-ambitions-may-ride-on-sinopecs-kuqa-project-in-xinjiang"
+  },
+  {
+   "id": "pd-2026-08",
+   "title": "China's hydrogen industry moves into large-scale commercialization",
+   "publisher": "People's Daily",
+   "date": "2026-08-20",
+   "url": "https://en.people.cn/n3/2026/0820/c90000-20490549.html"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}

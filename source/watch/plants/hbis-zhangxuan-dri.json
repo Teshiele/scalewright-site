@@ -1,0 +1,57 @@
+{
+ "slug": "hbis-zhangxuan-dri",
+ "name": "Zhangxuan hydrogen-rich DRI plant",
+ "org": "HBIS Group",
+ "tech": "Energiron shaft-furnace direct reduction on hydrogen-rich coke oven gas, feeding an electric furnace",
+ "sector": "heavy-industry",
+ "country": "China",
+ "place": "Xuanhua, Zhangjiakou, Hebei",
+ "lat": 40.61,
+ "lon": 115.06,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "600,000 tonnes of DRI a year in phase one, of a planned 1.2 million tonnes",
+ "target": "Phase two (to 1.2 million tonnes) not dated in the sources",
+ "case": "",
+ "watch": [
+  "feedstock",
+  "scale-physics"
+ ],
+ "why": "The first large shaft furnace running on gas with more than 60 per cent hydrogen. It shows how far a plant can go toward hydrogen DRI using gas it already has.",
+ "updates": [
+  {
+   "date": "2023-06-05",
+   "status": "operating",
+   "text": "Produced an industrial batch of DRI at 94 per cent metallisation using coke oven gas enriched to more than 60 per cent hydrogen. Phase one is 600,000 tonnes a year; HBIS plans 1.2 million.",
+   "src": [
+    "gmk-2023-06"
+   ]
+  },
+  {
+   "date": "2024-12-25",
+   "status": "operating",
+   "text": "China Daily reported phase one of the 1.2 million tonne demonstration had been running for two years, with its DRI going to an electric furnace, and a new 1.5 million tonne casting line for car body steel starting on 16 December.",
+   "src": [
+    "cd-2024-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "gmk-2023-06",
+   "title": "HBIS produced industrial volumes of DRI using hydrogen gas enrichment technology",
+   "publisher": "GMK Center",
+   "date": "2023-06-05",
+   "url": "https://gmk.center/en/news/hbis-produced-industrial-volumes-of-dri-using-hydrogen-gas-enrichment-technology/"
+  },
+  {
+   "id": "cd-2024-12",
+   "title": "Hebei steelmaker embracing greener future",
+   "publisher": "China Daily",
+   "date": "2024-12-25",
+   "url": "https://www.chinadaily.com.cn/a/202412/25/WS676b71d5a310f1265a1d4d06.html"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}

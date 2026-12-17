@@ -1,0 +1,58 @@
+{
+ "slug": "jera-hekinan-ammonia",
+ "name": "Hekinan Unit 4 ammonia co-firing",
+ "org": "JERA",
+ "tech": "20 per cent ammonia co-fired with coal in a 1 GW power unit",
+ "sector": "hydrogen",
+ "country": "Japan",
+ "place": "Hekinan, Aichi",
+ "lat": 34.83,
+ "lon": 136.96,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "1 GW unit at 20 per cent ammonia; about 500,000 tonnes of ammonia a year",
+ "target": "Commercial co-firing planned for FY2027; ammonia supply from Blue Point expected from 2029",
+ "case": "",
+ "watch": [
+  "feedstock",
+  "unit-economics"
+ ],
+ "why": "The first commercial-scale use of ammonia as a power station fuel. The burner works; the open questions are supply and cost.",
+ "updates": [
+  {
+   "date": "2024-07-01",
+   "status": "planned",
+   "text": "A two-month trial at rated 1 GW output with 20 per cent ammonia ended in June: NOx no higher than coal alone, SOx down 20 per cent, N2O below detection. JERA began preparing for continuous commercial co-firing.",
+   "src": [
+    "ae-2024-07"
+   ]
+  },
+  {
+   "date": "2026-07-01",
+   "status": "planned",
+   "text": "IEEFA reported commercial co-firing planned for FY2027, needing 500,000 tonnes of ammonia a year, with the supply project (Blue Point) due to start production in 2029 and its capital cost estimate up from over USD 2 billion (2022) to USD 4 billion (2025).",
+   "src": [
+    "ieefa-2026-07"
+   ],
+   "approx": true
+  }
+ ],
+ "sources": [
+  {
+   "id": "ae-2024-07",
+   "title": "JERA concludes successful co-firing trial at Hekinan",
+   "publisher": "Ammonia Energy Association",
+   "date": "2024-07-01",
+   "url": "https://ammoniaenergy.org/articles/jera-concludes-successful-co-firing-trial-at-hekinan"
+  },
+  {
+   "id": "ieefa-2026-07",
+   "title": "Japan's ammonia co-firing strategy constrained by cost, supply, and timing",
+   "publisher": "IEEFA",
+   "date": "2026-07",
+   "url": "https://ieefa.org/sites/default/files/2026-07/IEEFA%20Briefing%20Note_Japan%27s%20ammonia%20co-firing%20strategy_July%202028_0.pdf"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}

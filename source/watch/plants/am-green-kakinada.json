@@ -1,0 +1,57 @@
+{
+ "slug": "am-green-kakinada",
+ "name": "Kakinada renewable ammonia plant (AMGA-K1)",
+ "org": "AM Green",
+ "tech": "Renewable hydrogen to ammonia, converting an existing gas-based ammonia and urea complex, with wind, solar and pumped hydro",
+ "sector": "hydrogen",
+ "country": "India",
+ "place": "Kakinada, Andhra Pradesh",
+ "lat": 16.99,
+ "lon": 82.28,
+ "status": "building",
+ "gate": "D",
+ "capacity": "1 million tonnes of ammonia a year, in two phases",
+ "target": "Commercial supply 2028 (was early 2027)",
+ "case": "",
+ "watch": [
+  "timing",
+  "market"
+ ],
+ "why": "India's first renewable ammonia mega-project and a test of whether a brownfield conversion with pumped hydro can make firm green ammonia for export.",
+ "updates": [
+  {
+   "date": "2025-04-09",
+   "status": "building",
+   "text": "The CEO said renewable ammonia production would start in early 2027, with a binding offtake agreement with Uniper.",
+   "src": [
+    "sp-2025-04"
+   ]
+  },
+  {
+   "date": "2026-03-11",
+   "status": "building",
+   "text": "First major equipment erected after a 2024 investment decision; commercial supply now expected in 2028. Uniper agreed in January 2026 to take up to 500,000 tonnes a year from 2028. Power from about 4.5 GW of wind and solar and a 1.68 GW / 10.8 GWh pumped hydro plant.",
+   "src": [
+    "ae-2026-03"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "sp-2025-04",
+   "title": "INTERVIEW: AM Green set for 2027 renewable ammonia launch with binding Uniper deal -- CEO",
+   "publisher": "S&P Global",
+   "date": "2025-04-09",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/energy-transition/040925-interview-am-green-set-for-2027-renewable-ammonia-launch-with-binding-uniper-deal----ceo"
+  },
+  {
+   "id": "ae-2026-03",
+   "title": "AM Green: production nears at India's first renewable ammonia mega-project",
+   "publisher": "Ammonia Energy Association",
+   "date": "2026-03-11",
+   "url": "https://ammoniaenergy.org/articles/am-green-production-nears-at-indias-first-renewable-ammonia-mega-project"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}

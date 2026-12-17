@@ -1,0 +1,57 @@
+{
+ "slug": "ola-gigafactory",
+ "name": "Ola cell gigafactory",
+ "org": "Ola Electric",
+ "tech": "Lithium-ion 4680-format NMC cells made in-house",
+ "sector": "batteries",
+ "country": "India",
+ "place": "Krishnagiri, Tamil Nadu",
+ "lat": 12.52,
+ "lon": 78.21,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "6 GWh installed; 20 GWh allocated under India's cell incentive scheme",
+ "target": "Stabilise 6 GWh first; 20 GWh not in the next couple of quarters",
+ "case": "",
+ "watch": [
+  "ramp-up",
+  "quality"
+ ],
+ "why": "India's first large in-house cell plant. Its yield curve shows what a new cell maker faces even with the factory shell already built for 20 GWh.",
+ "updates": [
+  {
+   "date": "2025-07-16",
+   "status": "ramping",
+   "text": "Ola said it had begun producing its own 4680 cells, to power its vehicles from the second quarter of FY2026, with no plans beyond 5 GWh until FY2029.",
+   "src": [
+    "ml-2025-07"
+   ]
+  },
+  {
+   "date": "2026-11-20",
+   "status": "ramping",
+   "text": "Capacity reached 6 GWh after a further 3.5 GWh line began commercial operation on 23 September 2026. Cell yields were in the mid-70s per cent, aiming for the mid-80s within months and eventually 90.",
+   "src": [
+    "acp-2026-11"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ml-2025-07",
+   "title": "Ola Electric, India to scale cell capacity; no plans beyond 5 GWh until FY 2029",
+   "publisher": "MarkLines",
+   "date": "2025-07-16",
+   "url": "https://www.marklines.com/en/news/329660"
+  },
+  {
+   "id": "acp-2026-11",
+   "title": "Ola Electric Targets 20 GWh Cell Capacity Under Rs 400 Cr/GWh Capex",
+   "publisher": "Autocar Professional",
+   "date": "2026-11-20",
+   "url": "https://www.autocarpro.in/news/ola-electric-targets-20-gwh-cell-capacity-under-rs-400-crgwh-capex-136043"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}

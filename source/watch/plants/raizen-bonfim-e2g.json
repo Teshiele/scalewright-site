@@ -1,0 +1,57 @@
+{
+ "slug": "raizen-bonfim-e2g",
+ "name": "Bonfim second-generation ethanol plant",
+ "org": "Raízen",
+ "tech": "Cellulosic ethanol from sugarcane bagasse and straw",
+ "sector": "fuels",
+ "country": "Brazil",
+ "place": "Guariba, São Paulo",
+ "lat": -21.36,
+ "lon": -48.23,
+ "status": "paused",
+ "gate": "E",
+ "capacity": "82 million litres of cellulosic ethanol a year",
+ "target": "Production concentrated at the Univalem plant; other plants preserved (Dec 2026)",
+ "case": "",
+ "watch": [
+  "unit-economics",
+  "financing"
+ ],
+ "why": "Opened as the world's largest cellulosic ethanol plant, the second of about 20 planned. The plan has shrunk to one producing site under the parent's debt restructuring.",
+ "updates": [
+  {
+   "date": "2024-05-31",
+   "status": "operating",
+   "text": "Opened at Guariba with 82 million litres a year of capacity, described as the world's largest second-generation ethanol plant (company-sponsored article).",
+   "src": [
+    "bl-2024-05"
+   ]
+  },
+  {
+   "date": "2026-12-03",
+   "status": "paused",
+   "text": "Raízen concentrated its second-generation ethanol production at the Univalem plant in Valparaíso; its other plants, which include Bonfim, are kept but no longer the producing site. This is part of a restructuring covering R$61.4 billion of debt. Raízen had aimed for about 20 such plants by 2030/31.",
+   "src": [
+    "rt-2026-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bl-2024-05",
+   "title": "Raízen opens the world's largest Second-Generation Ethanol plant",
+   "publisher": "Bloomberg Línea (branded content)",
+   "date": "2024-05-31",
+   "url": "https://www.bloomberglinea.com/2024/05/31/raizen-opens-the-worlds-largest-second-generation-ethanol-plant/"
+  },
+  {
+   "id": "rt-2026-12",
+   "title": "Raízen Cuts Cane-Waste Ethanol to One Plant",
+   "publisher": "The Rio Times",
+   "date": "2026-12-03",
+   "url": "https://riotimesonline.com/raizen-limits-e2g-ethanol-to-univalem-plant-valparaiso"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17"
+}
