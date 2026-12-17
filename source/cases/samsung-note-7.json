@@ -1,99 +1,108 @@
 {
- "slug": "samsung-note-7",
- "title": "Galaxy Note 7: two battery defects at mass-production speed",
- "org": "Samsung Electronics",
- "tech": "Lithium-ion pouch cells in a flagship smartphone",
- "sector": "batteries",
- "country": "South Korea",
- "years": "2016–2017",
- "stage": "plant-two",
- "gate": "E",
- "gates_at_risk": [],
- "outcome": "shut-down",
- "failures": [
-  "quality",
-  "ramp-up",
-  "partner"
- ],
- "roles": [
-  "engineer",
-  "board",
-  "cto-founder"
- ],
- "topics": [
-  "customers",
-  "safety"
- ],
- "summary": "Samsung launched the Galaxy Note 7 in August 2016 with a large battery in a tight case. Within weeks phones caught fire, and Samsung recalled them. Replacement phones, using cells from a second supplier, also caught fire, and Samsung stopped the product in October 2016. In January 2017 it reported two different defects: in the first supplier’s cells a corner design squeezed the electrodes, and in the second supplier’s cells, rushed to fill the gap, welding burrs pierced the separator and some lacked insulation tape.",
- "timeline": [
-  [
-   "August 2016",
-   "Launch."
+  "slug": "samsung-note-7",
+  "title": "Galaxy Note 7: two battery defects at mass-production speed",
+  "org": "Samsung Electronics",
+  "tech": "Lithium-ion pouch cells in a flagship smartphone",
+  "sector": "batteries",
+  "country": "South Korea",
+  "years": "2016–2017",
+  "stage": "plant-two",
+  "gate": "E",
+  "gates_at_risk": [],
+  "outcome": "shut-down",
+  "failures": [
+    "quality",
+    "ramp-up",
+    "partner"
   ],
-  [
-   "September 2016",
-   "Global recall after battery fires."
+  "roles": [
+    "engineer",
+    "board",
+    "cto-founder"
   ],
-  [
-   "October 2016",
-   "Replacement phones also catch fire; Note 7 discontinued."
+  "topics": [
+    "customers",
+    "safety"
   ],
-  [
-   "January 2017",
-   "Investigation finds separate defects in cells from two suppliers."
-  ]
- ],
- "lessons": [
-  "The fix rushed in under pressure can carry a new defect.",
-  "A tight design margin in energy-dense cells leaves no room for manufacturing variation.",
-  "Second-source qualification cannot be compressed to weeks without risk."
- ],
- "questions": [
-  "How much design margin do our cells have against normal manufacturing variation?",
-  "How fast are we qualifying a replacement supplier, and what are we skipping?",
-  "Who can stop a launch or a recall fix if the data are not in?"
- ],
- "lesson": "The fix rushed in under pressure can carry a new defect.",
- "chapters": [
-  19,
-  12,
-  11
- ],
- "tools": [
-  "checklists"
- ],
- "keywords": [
-  "lithium-ion",
-  "battery safety",
-  "smartphone",
-  "Samsung",
-  "Note 7",
-  "recall",
-  "quality",
-  "second source",
-  "separator",
-  "manufacturing defect"
- ],
- "sources": [
-  {
-   "title": "Samsung pins blame on batteries for Galaxy Note 7 fires",
-   "publisher": "NPR",
-   "date": "2017-01-22",
-   "url": "https://www.npr.org/sections/thetwo-way/2017/01/22/511134871/samsung-pins-blame-on-batteries-for-galaxy-note-7-meltdowns"
-  },
-  {
-   "title": "Samsung blames two different battery flaws for the Note 7 fires",
-   "publisher": "Engadget",
-   "date": "2017-01-22",
-   "url": "https://www.engadget.com/2017-01-22-samsung-blames-two-different-battery-flaws-for-the-note-7-fires.html"
-  },
-  {
-   "title": "Samsung investigation reveals new details about Note7 battery failures",
-   "publisher": "Consumer Reports",
-   "date": "2017-01",
-   "url": "https://www.consumerreports.org/smartphones/samsung-investigation-new-details-note7-battery-failures/"
+  "summary": "Samsung launched the Galaxy Note 7 in August 2016 with a large battery in a tight case. Within weeks phones caught fire, and Samsung recalled them. Replacement phones, using cells from a second supplier, also caught fire, and Samsung stopped the product in October 2016. In January 2017 it reported two different defects: in the first supplier’s cells a corner design squeezed the electrodes, and in the second supplier’s cells, rushed to fill the gap, welding burrs pierced the separator and some lacked insulation tape.",
+  "timeline": [
+    [
+      "August 2016",
+      "Launch."
+    ],
+    [
+      "September 2016",
+      "Global recall after battery fires."
+    ],
+    [
+      "October 2016",
+      "Replacement phones also catch fire; Note 7 discontinued."
+    ],
+    [
+      "January 2017",
+      "Investigation finds separate defects in cells from two suppliers."
+    ]
+  ],
+  "lessons": [
+    "The fix rushed in under pressure can carry a new defect.",
+    "A tight design margin in energy-dense cells leaves no room for manufacturing variation.",
+    "Second-source qualification cannot be compressed to weeks without risk."
+  ],
+  "questions": [
+    "How much design margin do our cells have against normal manufacturing variation?",
+    "How fast are we qualifying a replacement supplier, and what are we skipping?",
+    "Who can stop a launch or a recall fix if the data are not in?"
+  ],
+  "lesson": "The fix rushed in under pressure can carry a new defect.",
+  "chapters": [
+    19,
+    12,
+    11
+  ],
+  "tools": [
+    "checklists"
+  ],
+  "keywords": [
+    "lithium-ion",
+    "battery safety",
+    "smartphone",
+    "Samsung",
+    "Note 7",
+    "recall",
+    "quality",
+    "second source",
+    "separator",
+    "manufacturing defect"
+  ],
+  "sources": [
+    {
+      "title": "Samsung pins blame on batteries for Galaxy Note 7 fires",
+      "publisher": "NPR",
+      "date": "2017-01-22",
+      "url": "https://www.npr.org/sections/thetwo-way/2017/01/22/511134871/samsung-pins-blame-on-batteries-for-galaxy-note-7-meltdowns"
+    },
+    {
+      "title": "Samsung blames two different battery flaws for the Note 7 fires",
+      "publisher": "Engadget",
+      "date": "2017-01-22",
+      "url": "https://www.engadget.com/2017-01-22-samsung-blames-two-different-battery-flaws-for-the-note-7-fires.html"
+    },
+    {
+      "title": "Samsung investigation reveals new details about Note7 battery failures",
+      "publisher": "Consumer Reports",
+      "date": "2017-01",
+      "url": "https://www.consumerreports.org/smartphones/samsung-investigation-new-details-note7-battery-failures/"
+    },
+    {
+      "title": "Samsung Electronics Estimates Mid-3 Trillion Won Negative Impact for Q4 2016 and Q1 2017 Due to Galaxy Note7 Discontinuation",
+      "publisher": "Samsung Electronics (Samsung Global Newsroom)",
+      "date": "2016-10-14",
+      "url": "https://news.samsung.com/global/samsung-electronics-estimates-mid-3-trillion-won-negative-impact-for-q4-2016-and-q1-2017-due-to-galaxy-note7-discontinuation"
+    }
+  ],
+  "checked": "2026-12-15",
+  "gate_note": "At mass production, a tight design and a rushed second source each failed.",
+  "metrics": {
+    "note": "No USD figure is coded because Samsung published the impact in won. In its newsroom statement of 14 October 2016 Samsung Electronics put the operating profit impact of discontinuing the Galaxy Note7 at about KRW 3.5 trillion across the fourth quarter of 2016 and the first quarter of 2017, roughly KRW 2.5 trillion in Q4 2016 and about KRW 1 trillion in Q1 2017, and said the direct costs had already been taken in its revised third-quarter guidance of 11 October 2016, so the continuing hit was lost revenue. This is a product recall, not a plant build, so cost_plan and cost_final do not apply; no nameplate, delay or ramp figure is published."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "At mass production, a tight design and a rushed second source each failed."
 }
