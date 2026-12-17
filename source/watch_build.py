@@ -168,9 +168,10 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
     CH = changes(plants)
 
     # ---------- feeds ----------
-    feed_plants = [{k: p[k] for k in ('slug', 'name', 'org', 'tech', 'sector', 'country', 'place', 'lat', 'lon', 'status', 'gate', 'capacity', 'target', 'case', 'watch', 'why', 'vendor', 'checked', 'last')}
-                   | {'url': f'{SITE}/watch/{p["slug"]}/', 'updates': p['updates'], 'sources': p['sources'], 'metrics': p.get('metrics', {})} for p in plants]
-    meta = {'name': 'First Tonne Plant watch', 'licence': 'CC BY 4.0', 'built': today, 'url': f'{SITE}/watch/'}
+    # Plant watch data is NOT openly licensed (Tesh, 17 Dec 2026: a paid tier is planned). Publish only the slim index
+    # the /me/ page needs (name, org, status, last news), never the timelines, sources or seat lines in bulk.
+    feed_plants = [{k: p[k] for k in ('slug', 'name', 'org', 'sector', 'country', 'status', 'last')} | {'url': f'{SITE}/watch/{p["slug"]}/'} for p in plants]
+    meta = {'name': 'First Tonne Plant watch', 'rights': 'All rights reserved. Not licensed for reuse; quote with a link to the plant page.', 'built': today, 'url': f'{SITE}/watch/'}
     json.dump(meta | {'plants': feed_plants}, open(OUT + '/watch/plants.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(meta | {'changes': CH[:200]}, open(OUT + '/watch/changes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump({'name': 'First Tonne funding calls', 'built': today, 'url': f'{SITE}/funding/', 'note': 'Deadlines move: confirm on the funder\'s page.', 'calls': calls},
@@ -235,7 +236,7 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
  <aside class="pw-side">
   <h2 class="pw-h">What moved</h2><ol class="pw-ups">{recent}</ol>
   <h2 class="pw-h">Funding deadlines</h2><ul class="pw-fund">{fund}</ul><p><a class="door-go" href="/funding/">All open calls &rarr;</a></p>
-  <h2 class="pw-h">Keep up</h2><p class="small">Follow plants on this page and they stay marked on this device. <a href="/watch/feed.xml">RSS feed</a> &middot; <a href="/watch/plants.json">Data (JSON)</a>.</p>{'<p class="small">Who holds the patents behind these plants: <a href="/patents/">Patent watch</a>.</p>' if PATFAM else ''}
+  <h2 class="pw-h">Keep up</h2><p class="small">Follow plants on this page and they stay marked on this device. <a href="/watch/feed.xml">RSS feed</a>.</p>{'<p class="small">Who holds the patents behind these plants: <a href="/patents/">Patent watch</a>.</p>' if PATFAM else ''}
   <p class="small pw-mail" hidden><a href="/me/">Sign in</a> to get a weekly email of what moved and the deadlines in your sector.</p>
  </aside>
 </div>
@@ -246,15 +247,14 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
 <li><b>Nothing is guessed.</b> An unknown date or number is left out, never estimated. Approximate dates are marked as approximate.</li>
 <li><b>Status and gate follow written rules.</b> Each status has a fixed meaning, shown on every plant&rsquo;s page, and the gate is the one the project faces now, from <a href="/five-gates/">Tesh&rsquo;s Five Gates</a>.</li>
 <li><b>Independent.</b> No company pays to be listed or to change what is said about it, and no paid databases are used.</li>
-<li><b>Open record.</b> The data is published as <a href="/watch/plants.json">JSON</a> and an <a href="/watch/feed.xml">RSS feed</a> under CC BY 4.0, and every change has a dated public history in the <a href="https://github.com/Teshiele/scalewright-site/commits/main/source/watch/plants">site&rsquo;s repository</a>.</li>
+<li><b>A dated record.</b> Updates are never edited away: each plant keeps its full timeline, so you can see what was said and when. New updates also go out on the <a href="/watch/feed.xml">RSS feed</a>.</li>
 <li><b>Checked every week.</b> Each plant page shows the date it was last checked. Spotted something wrong or out of date? Use the box at the foot of the page and it is corrected with a source.</li>
 </ul>
 <p class="small mute">A plant is listed when it is the first of its kind at commercial or near-commercial scale, the first of its technology in a region, or a new company&rsquo;s first commercial plant, and has public, dated reporting. Plants that copy a proven design are left out.</p></div>
 </div></section>'''
     ld = [{'@context': 'https://schema.org', '@type': 'Dataset', 'name': 'First Tonne Plant watch', 'url': f'{SITE}/watch/',
            'description': 'Status, gate and dated public sources for first-of-a-kind plants being built or started up.',
-           'license': 'https://creativecommons.org/licenses/by/4.0/', 'dateModified': today,
-           'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': f'{SITE}/watch/plants.json'}]}]
+           'dateModified': today}]
     wpage('/watch/', 'Plant watch: first-of-a-kind plants being built now',
              f'{len(plants)} first-of-a-kind plants followed from announcement to steady operation, on a map, with what moved this week and the dated source for every update.',
              body, head=WHEAD + '<link rel="alternate" type="application/rss+xml" title="First Tonne Plant watch" href="/watch/feed.xml">', ld=ld)
