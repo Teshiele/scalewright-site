@@ -13,7 +13,7 @@ CFG=dict(
   newsletter_url='',   # monthly newsletter sign-up link (e.g. LinkedIn newsletter), when it exists
   newsletter_name='The Gate Review',
   systeme_embed='',   # optional email-list form; the scorecard itself is a free direct download
-  contact_email='hello@teshiele.com',
+  contact_email='hello@firsttonne.com',
   launch='January 2027',
   # The library. Amazon links stay empty until each book is live on KDP; empty = no buy button.
   # read = the book's free web edition path once it exists (e.g. /read/pilot-optional/). show=False keeps a book off the site.
