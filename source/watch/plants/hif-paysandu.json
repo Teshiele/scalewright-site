@@ -1,0 +1,65 @@
+{
+ "slug": "hif-paysandu",
+ "name": "Paysandú e-fuels complex",
+ "org": "HIF Global",
+ "tech": "Green hydrogen from renewable power combined with captured biogenic CO2 to make e-methanol",
+ "sector": "fuels",
+ "country": "Uruguay",
+ "place": "Paysandú, near ALUR's bioethanol plant",
+ "lat": -32.32,
+ "lon": -58.08,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "Up to 876,000 tonnes of e-methanol a year in four production trains, using about 900,000 tonnes of CO2",
+ "target": "No construction or start dates published in the sources used here",
+ "watch": [
+  "financing",
+  "feedstock",
+  "market"
+ ],
+ "why": "Meant to be the first commercial-scale plant of its kind, scaling up the e-fuels process HIF piloted at Haru Oni in Chile.",
+ "updates": [
+  {
+   "date": "2025-11-27",
+   "status": "planned",
+   "text": "Uruguay's Ministry of Environment granted the project's environmental location feasibility approval. HIF put the investment at over $5.3 billion.",
+   "src": [
+    "hif-2025-11"
+   ]
+  },
+  {
+   "date": "2026-03-13",
+   "status": "planned",
+   "text": "HIF submitted its prior environmental authorisation application and impact study: up to 876,000 tonnes of e-methanol a year in four trains, recycling 900,000 tonnes of CO2, $5.3 billion (company release).",
+   "src": [
+    "hif-2026-03"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "hif-2025-11",
+   "title": "HIF Global Receives Environmental Location Feasibility Approval for e-Fuels Project in Uruguay",
+   "publisher": "HIF Global (company release)",
+   "date": "2025-11-27",
+   "url": "https://hifglobal.com/media/news-description/2025/11/27/hif-global-receives-environmental-location-feasibility-approval--------------------for-e-fuels-project-in-uruguay"
+  },
+  {
+   "id": "hif-2026-03",
+   "title": "HIF Global submitted Prior Environmental Authorization application for its e-Fuels project in Paysandú, Uruguay",
+   "publisher": "HIF Global (company release)",
+   "date": "2026-03-13",
+   "url": "https://hifglobal.com/media/news-description/2026/03/13/hif-global-submitted-prior-environmental-authorization-application-for-its-e-fuels-project-in-paysandú--uruguay"
+  }
+ ],
+ "seats": {
+  "investor": "A $5.3 billion plant still in permitting, with no construction date. The step from the Haru Oni pilot to 876,000 tonnes a year is very large.",
+  "board": "Four production trains give natural stage gates. Ask whether train one can stand alone financially if later trains slip.",
+  "cto-founder": "CO2 comes from a neighbouring bioethanol plant, but that supplies only part of the 900,000 tonnes needed. Feedstock CO2 is the hidden scale-up problem.",
+  "engineer": "Electrolysis, CO2 capture and methanol synthesis must run together on variable renewable power. Integration and turndown will set real output.",
+  "scientist": "CO2-to-methanol over copper-based catalysts is known chemistry. Running it on intermittent hydrogen supply is the newer part.",
+  "policy": "Uruguay's flagship e-fuels project, now in the high-complexity environmental review. Public hearings are the next milestone."
+ },
+ "vendor": true,
+ "checked": "2026-12-17"
+}

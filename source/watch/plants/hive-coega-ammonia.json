@@ -1,0 +1,65 @@
+{
+ "slug": "hive-coega-ammonia",
+ "name": "Coega green ammonia project",
+ "org": "Hive Hydrogen South Africa",
+ "tech": "Renewable power, solid oxide electrolysis (Topsoe) and an ammonia loop",
+ "sector": "hydrogen",
+ "country": "South Africa",
+ "place": "Coega, Nelson Mandela Bay, Eastern Cape",
+ "lat": -33.77,
+ "lon": 25.67,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "About 1 million tonnes of green ammonia a year, with about 2,930 MW of renewable power",
+ "target": "Final investment decision targeted for Q3 2027 and commercial operation in 2031 (company targets)",
+ "watch": [
+  "financing",
+  "market",
+  "scale-physics"
+ ],
+ "why": "One of the first large green ammonia export plants planned in Africa, and an early commercial use of solid oxide electrolysis at this scale.",
+ "updates": [
+  {
+   "date": "2026-05-19",
+   "status": "planned",
+   "text": "The environmental impact assessment was complete and front-end engineering design under way on the $5.8 billion project; the electrolyser and ammonia loop are about $1 billion of that. No final investment decision yet; offtakers in the Far East and Europe were not named.",
+   "src": [
+    "mw-2026-05"
+   ]
+  },
+  {
+   "date": "2026-09-18",
+   "status": "planned",
+   "text": "Hive awarded Técnicas Reunidas a $9 million FEED contract for the production and process plant, starting October 2026. The company targets a final investment decision by Q3 2027 and commercial operation in 2031.",
+   "src": [
+    "en-2026-09"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mw-2026-05",
+   "title": "South Africa's $5.8bn green hydrogen-ammonia project advancing",
+   "publisher": "Mining Weekly",
+   "date": "2026-05-19",
+   "url": "https://www.miningweekly.com/article/south-africas-58bn-green-hydrogen-ammonia-project-advancing-2026-05-19"
+  },
+  {
+   "id": "en-2026-09",
+   "title": "Coega green ammonia project, South Africa – update",
+   "publisher": "Engineering News",
+   "date": "2026-09-18",
+   "url": "https://www.engineeringnews.co.za/article/coega-green-ammonia-project-south-africa-update-2026-09-18"
+  }
+ ],
+ "seats": {
+  "investor": "A $5.8 billion project still before its final investment decision, targeted for Q3 2027. Unnamed offtakers and a 2031 start mean the risk sits in financing and contracts, not only technology.",
+  "board": "Seven years from start of work in 2019 to a planned decision in 2027. Ask what has to be signed, by whom, before FID is real.",
+  "cto-founder": "Choosing solid oxide electrolysis cuts the renewables bill by a claimed €0.5 billion or more, but swaps a proven stack for a newer one at large scale.",
+  "engineer": "About 2,930 MW of variable wind and solar feeding an ammonia loop that prefers steady load. Buffering and turndown design will decide uptime.",
+  "scientist": "Solid oxide cells run hot and use heat as well as power to split water. Degradation over long runs is the open question at this size.",
+  "policy": "A test of whether South Africa can host export-scale green ammonia. FID, grid access and port links in Nelson Mandela Bay are the milestones to track."
+ },
+ "vendor": false,
+ "checked": "2026-12-17"
+}
