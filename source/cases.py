@@ -50,7 +50,7 @@ FAILS = collections.OrderedDict([
 STAGES = collections.OrderedDict([
  ('lab', 'Lab'), ('pilot-decision', 'Pilot decision'), ('pilot', 'Pilot or demo'), ('first-plant', 'First plant'), ('plant-two', 'Running at scale')])
 ROLES = collections.OrderedDict([
- ('investor', 'Investors'), ('board', 'Boards and executives'), ('cto-founder', 'CTOs and founders'), ('engineer', 'Engineers'),
+ ('investor', 'Investors'), ('board', 'Boards and executives'), ('cto-founder', 'Founders, CEOs and CTOs'), ('engineer', 'Engineers'),
  ('scientist', 'Scientists'), ('policy', 'Policy and public funders')])
 TOPICS = collections.OrderedDict([('money', 'Money and funding'), ('customers', 'Customers'), ('safety', 'Safety'), ('ip', 'IP'), ('team', 'The team'), ('ai-data', 'AI and data')])
 TOOLS = collections.OrderedDict([

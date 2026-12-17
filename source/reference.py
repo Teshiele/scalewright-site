@@ -52,7 +52,7 @@ R['board'] = dict(
     read=[('foak', 23), ('foak', 8), ('foak', 10), ('foak', 21)],
     tools=['05', '01', '04'], stage='first-plant')
 R['cto-founder'] = dict(
-    name='CTOs and founders', one='CTO or founder', short='Get from a working result to a plant that pays, without the classic traps',
+    name='Founders, CEOs and CTOs', one='founder, CEO or CTO', short='Get from a working result to a plant that pays, without the classic traps',
     h1='For <em>CTOs</em> and founders', lede='You have to get from a result that works to a plant that pays, without running out of money or patience on the way. This page lines up the questions you&rsquo;ll face at each step, the companies that faced them before you, and the chapters that answer them.',
     qs=[('Do we need a pilot plant, and how big?', '/books/pilot-optional/#ch-4', 'Pilot Optional, ch 4', 'solar-foods-factory-01'),
         ('What will break when we scale up?', '/read/05-process-development-and-scale-up-science/', 'First of a Kind, ch 5', 'kior'),
@@ -382,7 +382,7 @@ def build(g, L):
 <nav class="rl-jump small"><a href="#scope">Scope</a><a href="#method">Method</a><a href="#sources">Sources</a><a href="#standards">Standards</a><a href="#who">Who</a><a href="#cite">How to cite</a></nav></div></section>
 <section class="tight prose-sec" id="scope"><div class="wrap g2" style="align-items:start"><div><p class="kick">Scope</p><h2>What it covers</h2></div><div class="prose">
 <p>Deep tech here means technology that has to be manufactured at scale before it can earn money: new materials, chemicals and fuels, batteries, biomanufacturing, semiconductors, clean energy, carbon capture, food technology and hardware. The reference covers the stretch from a working lab result (roughly technology readiness level 4) to the second commercial plant (level 9 and beyond).</p>
-<p>It is written for the six seats around that journey: <a href="/for/investor/">investors</a>, <a href="/for/board/">boards and executives</a>, <a href="/for/cto-founder/">CTOs and founders</a>, <a href="/for/engineer/">engineers</a>, <a href="/for/scientist/">scientists</a> and <a href="/for/policy/">policy makers and public funders</a>.</p>
+<p>It is written for the six seats around that journey: <a href="/for/investor/">investors</a>, <a href="/for/board/">boards and executives</a>, <a href="/for/cto-founder/">founders, CEOs and CTOs</a>, <a href="/for/engineer/">engineers</a>, <a href="/for/scientist/">scientists</a> and <a href="/for/policy/">policy makers and public funders</a>.</p>
 <p>It does not cover company formation, early-stage fundraising in general, or software scale-up, which are well served elsewhere.</p></div></div></section>
 <section class="alt tight" id="method"><div class="wrap g2" style="align-items:start"><div><p class="kick">Method</p><h2>One map, used everywhere</h2></div><div class="prose">
 <p><b>Tesh&rsquo;s Five Gates.</b> Every scale-up faces the same five decisions: A, lab to next scale; B, pilot to demonstration; C, the final investment decision; D, commissioning to steady operation; E, first plant to second plant. The books, the cases, the tools and the <a href="/scorecard/">scorecard</a> all use this one map, so a reader can move between them without translating. <a href="/five-gates/">The gates in full</a>.</p>

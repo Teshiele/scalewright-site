@@ -136,7 +136,7 @@
   var RATE = { ready: ['Ready for its gate', 'ok'], nearly: ['Nearly: fix the named points', 'mid'], 'not-yet': ['Not yet', 'bad'], unclear: ['Not enough shown to judge', 'mid'] };
   var GS = { shown: ['Shown', 'ok'], partly: ['Partly', 'mid'], 'not-shown': ['Missing', 'bad'], 'not-yet': ['Not yet due', 'na'] };
   var NV = { plausible: 'ok', optimistic: 'mid', unsupported: 'bad', inconsistent: 'bad' };
-  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'CTO or founder', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
+  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'Founder, CEO or CTO', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
   function gateStrip(j) {
     return '<div class="rgates" role="list">' + j.gates.map(function (g) {
       var s = GS[g.status] || GS['not-shown'];

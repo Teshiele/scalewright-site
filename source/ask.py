@@ -50,7 +50,7 @@ JOBS = [
  ('policy', 'programme', 'Judge a programme or grant ask', 'Describe the programme, the grant or loan, and what it is meant to achieve.',
   'Review a public funding programme or grant ask against audited experience: what audits and similar programmes show, the risks to the public money, conditions and milestones worth attaching, and questions for the applicant.'),
 ]
-ROLE_LABEL = collections.OrderedDict([('investor', 'Investor'), ('board', 'Board or executive'), ('cto-founder', 'CTO or founder'),
+ROLE_LABEL = collections.OrderedDict([('investor', 'Investor'), ('board', 'Board or executive'), ('cto-founder', 'Founder, CEO or CTO'),
                                       ('engineer', 'Engineer'), ('scientist', 'Scientist'), ('policy', 'Policy or public funder')])
 
 # ---------------- knowledge base: chunks ----------------

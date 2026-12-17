@@ -347,7 +347,7 @@
           (p.check ? '<p class="apmk"><b>Caught by:</b> ' + inline(p.check, j.sources) + '</p>' : '') + '</li>';
       }).join('') + '</ol></div>';
   }
-  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'CTO or founder', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
+  var SEATN = { investor: 'Investor', board: 'Board or executive', 'cto-founder': 'Founder, CEO or CTO', engineer: 'Engineer', scientist: 'Scientist', policy: 'Policy or public funder' };
   var TECH = { engineer: 1, scientist: 1 };
   function scaleTable(j) {
     var T = j.scale_table || []; if (!T.length) return '';
