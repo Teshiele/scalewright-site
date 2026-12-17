@@ -1,0 +1,633 @@
+{
+ "family": "perovskite-solar",
+ "title": "Perovskite and tandem solar manufacturing",
+ "challenge": "Turn record lab cells into modules that keep efficiency and pass durability tests.",
+ "industries": [
+  "solar and wind",
+  "semiconductors and electronics",
+  "advanced materials"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "No technology in this library has a wider gap between its record cell and its shipped module. The record is set on a square centimetre by spin coating, which is not a manufacturing process, and the route chosen to replace it decides everything downstream: whether the film can cover a textured wafer, whether the anneal fits under a plastic substrate's temperature ceiling, whether the quench can be done without an antisolvent, and what fraction of modules pass isolation testing. Three numbers in the sourced literature frame the problem. Efficiency falls as area grows, and the certified module figures sit several points below the cell records. Yield is almost never published at all: the one honest figure here, 60 to 70 per cent of modules surviving scribe alignment, comes from a laser patterning study rather than from any deposition paper. And durability still decides the business case, which a review of roll-to-roll work puts plainly by warning that its stability results should not be read as commercial readiness while matching silicon's 25-year life remains the open problem. One encapsulated tandem in the sourced work fell to 45 per cent of its initial efficiency outdoors while an unencapsulated twin in a glovebox kept 99.8 per cent for 1680 hours, which is the whole difficulty in one comparison. Every route below also carries lead through the plant, so the waste and containment duty is a permitting question before it is an engineering one.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "blade-coating",
+   "name": "Blade or meniscus coating with gas quenching",
+   "summary": "A bead of precursor ink is dragged across a heated substrate by a blade held a set gap above it, then the wet film is quenched with a nitrogen knife, vacuum flash or heat so the perovskite crystallises in one step.",
+   "unit_ops": [
+    "ink make-up and filtration under inert cover",
+    "heated vacuum chuck or conveyor",
+    "blade head with gap and speed control",
+    "gas-quench knife or vacuum flash chamber",
+    "annealing oven",
+    "in-line photoluminescence or transmission check"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "No merchant plant runs blade coating at module scale on its own account that we can source. It is the workhorse of pilot lines and the route behind several certified mini-modules: Kang and Yan cite an NREL-certified 21.8 per cent module on 26.9 cm2 from Huang's group, and 20.8 per cent on 81 cm2 of effective area using gas-quenched blade coating.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 10,
+    "note": "Counting the quench and the anneal as new steps for a plant that has only run vacuum coating. Material balances are poorly proven at area: Kang and Yan put blade coating's ink use at about a tenth of spin coating, but the fraction that ends up in the film at metre scale is rarely published. Treat the waste figure as an estimate from the ink-use claims, not a measured number."
+   },
+   "strengths": [
+    "Uses roughly a tenth of the ink that spin coating does, which matters because the lead-halide precursor is the expensive input",
+    "Open to air-side process windows: no vacuum chamber, so capital per square metre is far below co-evaporation",
+    "The highest certified small-module efficiencies reported in the review literature come from this route",
+    "Er-raji et al. measured about eight times less solution than spin coating for the same films"
+   ],
+   "watch_outs": [
+    "Thickness drifts across the sweep as the meniscus deforms, which Kang and Yan name directly; a long blade is not a scaled short blade",
+    "The quench is the whole process: Er-raji et al. found nitrogen at 20 psi already reduced crystallinity, and higher pressures made conversion worse",
+    "Stage temperature has a narrow window; above 25 C their film quality fell away",
+    "Humidity during coating changes the film, so the room is part of the recipe"
+   ],
+   "failure_modes": [
+    "Residual lead iodide and pinholes where conversion is incomplete",
+    "Streaks and thickness bands from gap or speed error, which show up as low fill factor not low current",
+    "Hysteresis between forward and reverse scans that hides itself in a single-direction measurement",
+    "Gas-quench turbulence patterns printed into the film"
+   ],
+   "control": "Gap, speed, ink volume per unit length, stage temperature, quench pressure and standoff, and the solvent's boiling point. Er-raji et al. treat solvent evaporation rate and wet film thickness as the two variables that set everything else, and found conversion followed an S-shaped curve against speed where one-step coating gives a U-shaped thickness curve, so the two routes do not share a process window.",
+   "safety": "Lead-halide precursors in dimethylformamide or dimethyl sulfoxide: reproductive toxins in a solvent that goes through gloves. Local exhaust at the head, closed ink transfer, and a lead-waste stream that is tracked from the start, because it decides whether the line can be permitted at scale.",
+   "patents": {
+    "note": "The coating geometry itself is old. What is filed on is the quench and anneal: pulsed-light and photonic sintering, vacuum-flash chambers, and solvent systems. Search the anneal, not the blade.",
+    "examples": [
+     {
+      "number": "US10714688B2",
+      "title": "Methods for forming a perovskite solar cell",
+      "assignee": "University of Louisville Research Foundation",
+      "year": "2020",
+      "url": "https://patents.google.com/patent/US10714688B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Coat one length at three speeds and three ink volumes and map conversion, not efficiency: X-ray diffraction for residual lead iodide tells you more at this stage than a current-voltage curve",
+    "Measure thickness at five points along a full-length sweep before you believe any champion cell",
+    "Run the same recipe on a humid day and a dry day and record the difference",
+    "Scan forward and reverse on every device and report both"
+   ],
+   "sources": [
+    "kang-2025",
+    "erraji-2025",
+    "soltani-2024",
+    "us10714688"
+   ]
+  },
+  {
+   "id": "slot-die-sheet",
+   "name": "Slot-die coating, sheet to sheet on glass",
+   "summary": "Ink is pumped through a shimmed die held a fixed gap above a glass pane that moves beneath it, laying a metered wet film whose thickness is set by flow rate and speed rather than by the operator's hand.",
+   "unit_ops": [
+    "metering pump and degassed ink loop",
+    "slot die with shim and gap setting",
+    "flatbed or conveyor substrate stage",
+    "air knife, vacuum or heated-head drying",
+    "annealing oven",
+    "edge-bead and stripe-edge trim"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "The route most pilot lines are built around because it is the one that transfers to production coaters. Kang and Yan report a mini-module at 19.28 per cent on 58.5 cm2 and 15.2 per cent on 12 cm2 after a uniform 5 by 10 cm layer; Soltani and Li cite a certified 18.6 per cent on an 810 cm2 large-area module and 22.4 per cent on a 26.02 cm2 mini-module from printing routes.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 8,
+    "note": "Metered delivery is the one thing in this family with a defensible material balance, because what the pump sends is what lands, less edge bead and purge. The unproven part is the drying step, not the coating."
+   },
+   "strengths": [
+    "Pre-metered: film thickness follows flow and speed, so it scales by widening the die rather than by re-learning the process",
+    "Low ink waste next to spin or spray, and the waste that exists is at the edges and in purges, where it can be captured",
+    "Stripes can be coated directly, which removes one patterning step later",
+    "The same head coats the transport layers, so one machine does three layers"
+   ],
+   "watch_outs": [
+    "Ribbing, dewetting and bubbles are the named defect set in Kang and Yan; all three are coating-window faults, not chemistry faults",
+    "Low ink flow leaves an incomplete film, which looks like a bad formulation and is not",
+    "Drying must be faster than it is for a thick industrial coating, so an air knife or vacuum flash is part of the design, not an add-on",
+    "Die and shim cleanliness sets the defect floor; dried precursor in the slot prints a line down every pane"
+   ],
+   "failure_modes": [
+    "Down-web thickness drift from pump pulsation",
+    "Cross-web ribbing at the wrong gap-to-wet-thickness ratio",
+    "Pinholes from dissolved gas in the ink",
+    "Edge bead that pushes the active area in and cuts the usable fraction of the pane"
+   ],
+   "control": "Flow rate, line speed, gap, shim width, ink temperature and the drying regime. The coating window is usually drawn as gap over wet thickness against capillary number, and the plant needs that window mapped on its own ink before it fixes a line speed.",
+   "safety": "Same lead and solvent exposure as blade coating, with more inventory in the loop. A pumped solvent loop adds leak and ignition paths, so the ink system wants inerting and a bund of its own.",
+   "patents": {
+    "note": "Slot-die hardware patents sit with coating-equipment makers and are mostly about die internals, gas bearings and edge control rather than perovskite. Perovskite-specific filings cluster on ink chemistry and on module integration.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map the coating window on your own ink before fixing a speed; a window borrowed from a paper is not yours",
+    "Coat a full pane and measure thickness on a nine-point grid, then make cells from the worst point as well as the best",
+    "Run the pump for an hour and look for pulsation in the dried film",
+    "Weigh what goes in and what is on the pane, so you have a real balance before the TEA uses an assumed one"
+   ],
+   "sources": [
+    "kang-2025",
+    "soltani-2024",
+    "jafarzadeh-2026"
+   ]
+  },
+  {
+   "id": "slot-die-roll-to-roll",
+   "name": "Roll-to-roll slot-die coating on flexible film",
+   "summary": "The same metered die coats a moving web of plastic carrying a transparent conductive oxide, with every layer coated in line and the electrode either evaporated or printed, so the product leaves as a roll rather than a pane.",
+   "unit_ops": [
+    "unwind, tension and web guiding",
+    "slot-die heads in series for electron transport, perovskite and hole transport",
+    "in-line drying with gas quench, hot air or vacuum",
+    "printed carbon or evaporated metal electrode",
+    "laser or mechanical patterning on the web",
+    "rewind and lamination"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Pilot lines only. Jafarzadeh et al. report fully roll-to-roll cells at about 15.5 per cent and fully roll-to-roll modules at 11.0 per cent on 50 cm2, with a hybrid module at 11.3 per cent on 94.6 cm2, all from 2024. They also cite a cost analysis of about USD 0.7 per watt at a million square metres a year, which is a model, not a plant.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 15,
+    "note": "A plant that has coated web before still faces new steps in the quench, the anneal under a temperature ceiling and the electrode. Balances are the weakest in this family: no published roll-to-roll run reports yield, and start-up and splice waste on a web line is usually the largest single loss."
+   },
+   "strengths": [
+    "The only route in the family with a credible path to metres per minute rather than panes per hour",
+    "Flexible product opens roofs and surfaces that cannot take glass",
+    "Material use per watt is the lowest of the solution routes",
+    "All three functional layers can be coated in one pass, which is where the cost case actually comes from"
+   ],
+   "watch_outs": [
+    "The plastic sets a hard temperature ceiling: Jafarzadeh et al. put it at about 140 C, which rules out several anneal recipes outright",
+    "Antisolvent dripping cannot be used on a web at all, so the quench has to do the whole job and gas quenching is sensitive to airflow turbulence",
+    "Humidity sensitivity during coating is called out directly, so the line needs an enclosure, not a clean room alone",
+    "The review warns in plain terms that stability results so far should not be read as commercial readiness, and that matching silicon's 25-year life is still the open problem"
+   ],
+   "failure_modes": [
+    "Pinholes and incomplete coverage",
+    "Non-uniform grain size down the web",
+    "Incomplete conversion with residual lead iodide",
+    "Cracking and delamination at bend radius or on rewind",
+    "No published yield at all, which is itself the finding"
+   ],
+   "control": "Web speed and tension, head gap, flow per head, dryer profile and quench airflow, with every layer's window nested inside the temperature ceiling the substrate sets. A splice or a tension excursion costs metres, so the control loop is as much mechanical as chemical.",
+   "safety": "Solvent-laden dryer exhaust at volume, lead-bearing ink on a continuous line, and a web that carries lead compounds into the rewind. Solvent recovery and a lead-capture duty on the dryer are design items from day one; so is what happens to off-spec roll.",
+   "patents": {
+    "note": "Filings here are mostly on web handling, gas-bearing drying and continuous production lines rather than on the perovskite. Chinese filings on continuous large-area production lines are the fastest-growing group.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run 100 metres before claiming a process: the first 10 metres of any web line are not representative",
+    "Record yield, not champion efficiency; the published literature has none, so your own number is your advantage",
+    "Test bend radius and rewind damage on coated roll before designing the lamination step",
+    "Measure what the anneal ceiling costs you in efficiency against the same ink on glass"
+   ],
+   "sources": [
+    "jafarzadeh-2026",
+    "soltani-2024",
+    "kang-2025"
+   ]
+  },
+  {
+   "id": "co-evaporation",
+   "name": "All-vacuum co-evaporation",
+   "summary": "Lead halide and organic halide are evaporated from separate sources under vacuum and condense together on the substrate, so the perovskite forms with no solvent anywhere in the process.",
+   "unit_ops": [
+    "high-vacuum chamber and pumping",
+    "multiple controlled evaporation sources",
+    "rate monitoring and closed-loop source control",
+    "substrate heating or cooling",
+    "in-situ thickness metrology",
+    "chamber cleaning and shield change-out"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The best-established module route in Kang and Yan's account, and the one closest to existing display and thin-film plant practice. They report 15.4 per cent on a mini-module, 18.13 per cent on 21 cm2 and 19.87 and 21.45 per cent on 14.4 cm2 mini-modules.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 20,
+    "note": "For a plant that already owns evaporators this is close to no new unit operation, which is exactly why it is the route incumbents pick. Balances are the best proven in the family, but a large share of the material lands on shields rather than on product, so the waste figure is high and real."
+   },
+   "strengths": [
+    "No solvent, so no drying window, no antisolvent and no humidity sensitivity",
+    "Conformal over texture, which is what makes it attractive for tandems on textured silicon",
+    "Thickness and composition are set by source rates, which are measurable in real time",
+    "Transfers directly into existing display and thin-film photovoltaic plant"
+   ],
+   "watch_outs": [
+    "Slow and vacuum-dependent, with high energy and equipment cost; Kang and Yan name all three",
+    "Organic halide sources are hard to control: the rate monitor sees a material that also coats the monitor",
+    "Material that does not land on the substrate lands on the shields, so running cost includes chamber downtime",
+    "Kang and Yan report that the vacuum process harmed hole blocking and forced a dual electron-transport-layer design, so the stack changes with the route"
+   ],
+   "failure_modes": [
+    "Source rate drift over a campaign, which walks the stoichiometry",
+    "Composition gradients across a large carrier",
+    "Flaking from shields landing on product",
+    "Interface damage that shows up as low open-circuit voltage rather than low current"
+   ],
+   "control": "Source temperatures and rates, substrate temperature, chamber pressure, and the shield and monitor change interval. The campaign length between cleans is the economic variable, and it is set by flaking, not by product quality.",
+   "safety": "Lead compounds as a dry powder and as a condensate on every surface in the chamber. Shield handling and chamber cleaning are the exposure route, and they are routine maintenance, not an upset, so the controls have to be routine too.",
+   "patents": {
+    "note": "Evaporator hardware is largely out of patent, so filings concentrate on source design for organic halides, gas-carrier delivery and the stack that the vacuum route forces. Several national filings exist on gas-carrier vapour deposition for perovskite; grant status varies by office and should be checked before relying on any of them.",
+    "examples": []
+   },
+   "first_tests": [
+    "Hold the organic halide rate for a full campaign length and record the drift, not the set point",
+    "Map composition across a full-size carrier, not a coupon in the middle",
+    "Count the shield change interval in your running cost before comparing with a solution route",
+    "Measure open-circuit voltage against a solution-made reference to see what the vacuum interface costs"
+   ],
+   "sources": [
+    "kang-2025",
+    "erraji-2025"
+   ]
+  },
+  {
+   "id": "hybrid-two-step",
+   "name": "Hybrid two-step: vapour-deposited inorganic layer, then solution conversion",
+   "summary": "Lead iodide, with caesium bromide where used, is evaporated under vacuum to give a conformal inorganic template, then an organic halide solution is coated over it and converts the template into perovskite in place.",
+   "unit_ops": [
+    "vacuum evaporation of the inorganic precursor",
+    "blade or slot-die coating of the organic halide solution",
+    "controlled solvent evaporation and conversion anneal",
+    "conversion check by X-ray diffraction or reflectance",
+    "tandem interconnection where used"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "The route behind the fully textured tandem work: Er-raji et al. reach a champion tandem of 27.8 per cent at 1903 mV open-circuit voltage on 2.5 by 2.5 cm substrates, with single junctions on textured silicon averaging 15.0 per cent and a champion at 17.0 per cent. Oxford Photovoltaics holds a granted US patent on vapour-depositing a precursor layer and converting it, aimed at surfaces with roughness of at least 50 nanometres.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 12,
+    "note": "Two deposition technologies in series means two process windows and a conversion step between them, which is why the new-step count is high even though each half is familiar. The conversion step is the one with no production precedent."
+   },
+   "strengths": [
+    "Conformal over micrometre-scale random pyramid texture, which is what the tandem market actually needs: Er-raji et al. coat industry-style random pyramids rather than planar wafers",
+    "Splits the hard problem in two: the vacuum step sets coverage, the solution step sets composition",
+    "Uses far less solution than spin coating, about eight times less in their measurement",
+    "Kang and Yan report 19.9 per cent on a 10 cm2 module from the vapour-plus-vapour version of the same idea"
+   ],
+   "watch_outs": [
+    "Conversion is solvent-led: n-butanol at 117 C boiling point gave full conversion where ethanol left residual lead iodide and pinholes",
+    "Ink volume has a floor and a ceiling: below 20 microlitres left residual lead iodide, above it left excess organic precursor",
+    "Room temperature beat any heated stage, which inverts the usual intuition from one-step coating",
+    "The stack's interfaces, not the absorber, limited their result: a 30 mV loss at the perovskite/C60 interface, a 170 meV offset at the hole-transport contact, and about 1.04 mA/cm2 of parasitic absorption in 13 nm of C60"
+   ],
+   "failure_modes": [
+    "Incomplete conversion leaving lead iodide at the bottom of the film, where it is hardest to see",
+    "Pinholes at pyramid valleys",
+    "Strong hysteresis cutting fill factor in single junctions",
+    "Outdoor degradation that laboratory storage does not predict: their encapsulated device fell to 45 per cent of initial efficiency outdoors in a Red Sea climate, with fill factor down 42.5 per cent, while an unencapsulated device in a glovebox kept 99.8 per cent over 1680 hours"
+   ],
+   "control": "Inorganic layer thickness and conformality, then solvent choice, coating speed around the 20 mm/s optimum they found, ink volume per area and stage temperature. Conversion is judged by X-ray diffraction for residual lead iodide, not by a current-voltage curve.",
+   "safety": "Both exposure routes at once: dry lead halide in the evaporator and chamber, and lead-bearing solution at the coater. Alcohol solvents lower the solvent hazard against dimethylformamide but raise the flammability duty.",
+   "patents": {
+    "note": "This is the most actively protected route in the family, because conformal coverage over texture is the thing tandem makers need and cannot design around easily. Oxford Photovoltaics' granted claim covers vapour-depositing an initial precursor layer onto a rough surface and treating it with further precursors; its priority runs back to 2015, so the family is old enough that national equivalents should be checked. Nothing here is advice on freedom to operate.",
+    "examples": [
+     {
+      "number": "US12230455B2",
+      "title": "Method of depositing a perovskite material",
+      "assignee": "Oxford Photovoltaics Ltd",
+      "year": "2025",
+      "url": "https://patents.google.com/patent/US12230455B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cross-section a converted film on textured substrate and look for lead iodide at the valleys before measuring anything electrical",
+    "Sweep solvent boiling point, speed and volume as a block, because their optima interact",
+    "Put an encapsulated device outdoors in the climate you intend to sell into, early: the glovebox number told them nothing about the field",
+    "Separate absorber loss from interface loss with a planar control before blaming the coating"
+   ],
+   "sources": [
+    "erraji-2025",
+    "kang-2025",
+    "us12230455"
+   ]
+  },
+  {
+   "id": "hybrid-cvd-conversion",
+   "name": "Vapour conversion of a metal-halide film (hybrid CVD)",
+   "summary": "A metal-halide film is laid down first, then held in a heated zone where organic halide vapour is carried over it and reacts in the solid state to form perovskite, with no solution step at all.",
+   "unit_ops": [
+    "metal-halide deposition by evaporation or coating",
+    "heated conversion tube or chamber with carrier gas",
+    "organic halide source and vapour delivery",
+    "pressure and temperature control",
+    "post-conversion anneal"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Research scale only. Kang and Yan report early work at 11.8 per cent, 6.22 per cent on 8.4 cm2 at 1 Torr with about 50 per cent material utilisation, and close to 10 per cent on a 10 by 10 cm substrate with caesium doping. A published international application from the Okinawa Institute of Science and Technology covers a rapid version of the same idea.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 35,
+    "waste_typical": 50,
+    "note": "The 50 per cent material utilisation figure Kang and Yan quote is the best published number for this route, which tells you how early it is. Balances are the least proven in the family."
+   },
+   "strengths": [
+    "No solvent and no drying window, like co-evaporation, but at far lower capital because the conversion step does not need high vacuum",
+    "Conformal, since conversion follows the template",
+    "Scales by lengthening the hot zone rather than by widening a coating head",
+    "Tolerates substrates that solution coating fouls"
+   ],
+   "watch_outs": [
+    "Efficiencies at area are well behind every other route in this family; nothing above about 10 per cent at 100 cm2 is published",
+    "Material utilisation around 50 per cent at best, so the organic halide is largely lost to the walls",
+    "Conversion depth is a diffusion problem: thicker templates convert at the surface and not at the base",
+    "Everything is published at research pressures and areas, so the process window at production length is unknown"
+   ],
+   "failure_modes": [
+    "Partial conversion with an unreacted core",
+    "Wall deposits that change the vapour concentration down the length of the run",
+    "Composition drift along the hot zone",
+    "Reproducibility that falls away as soon as the template thickness changes"
+   ],
+   "control": "Zone temperature profile, carrier gas flow, pressure, source loading and template thickness. The variable nobody reports is how the wall deposit changes the delivered concentration between cleans, which is what would decide a production run.",
+   "safety": "Organic halide vapour and lead-bearing deposits throughout the tube and on the walls. The cleaning duty is the exposure, as with co-evaporation, and the lower capital makes it tempting to run with less containment than the hazard warrants.",
+   "patents": {
+    "note": "Thin and early. The Okinawa filing below is a published international application, not a granted patent, and Google Patents shows its legal status as ceased, so it is an indication of direction rather than a live right. Several Chinese filings cover chemical-vapour routes to perovskite films; grant and status vary.",
+    "examples": [
+     {
+      "number": "WO2021250499A1",
+      "title": "Rapid hybrid chemical vapor deposition for perovskite solar modules",
+      "assignee": "Okinawa Institute of Science and Technology",
+      "year": "2021",
+      "url": "https://patents.google.com/patent/WO2021250499A1"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cross-section for an unreacted core before reporting any efficiency",
+    "Measure delivered vapour concentration at both ends of the hot zone",
+    "Run three campaigns between cleans and see what the wall deposit does",
+    "Compare material utilisation honestly against co-evaporation, which also loses most of its feed"
+   ],
+   "sources": [
+    "kang-2025",
+    "wo2021250499"
+   ]
+  },
+  {
+   "id": "inkjet-printing",
+   "name": "Inkjet printing",
+   "summary": "Ink is fired drop by drop from piezoelectric nozzles onto the substrate, so the pattern is written digitally and only where the film is wanted, with no mask, shim or blade.",
+   "unit_ops": [
+    "ink formulation to a tight viscosity and surface-tension window",
+    "piezoelectric print head array with nozzle monitoring",
+    "substrate stage with alignment",
+    "drying, vacuum flash or anneal",
+    "nozzle purge and maintenance station"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Early for modules. Kang and Yan report a green-solvent piezoelectric ink at 10.07 per cent on 52.4 cm2 without annealing, and fully inkjet-printed devices at 16.78 per cent on 120 cm2, which is the largest area in their account for any route.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 5,
+    "note": "Material use is the best in the family because ink lands only where the pattern is, but the balance is unproven at throughput, and purge volumes are rarely counted."
+   },
+   "strengths": [
+    "Digital patterning removes a separate scribing or masking step and makes variable geometry free",
+    "Lowest material use of any route here, because nothing is coated and then removed",
+    "Already a production technology in displays and printed electronics, so the equipment base exists",
+    "Works on non-flat and non-rectangular product, which no coating head does"
+   ],
+   "watch_outs": [
+    "Slow, because the nozzles are small: Kang and Yan name throughput as the limiting problem",
+    "Synchronising crystallisation across a printed area is difficult, since drops dry at different times in different places",
+    "Ink has to sit in a narrow viscosity and surface-tension window, which constrains the chemistry before the device does",
+    "Nozzle blocking with a lead-halide ink is an unsolved maintenance problem at production duty"
+   ],
+   "failure_modes": [
+    "Coffee-ring edges at every drop boundary",
+    "Banding where print swathes meet",
+    "Blocked or deviating nozzles printing a line fault down the panel",
+    "Grain structure that varies with print order rather than with recipe"
+   ],
+   "control": "Drop volume and spacing, waveform, substrate temperature, print order and the drying regime. Print order matters here in a way it does not for any coating route, because it sets the drying history of each part of the film.",
+   "safety": "Lead-bearing ink in a system designed to atomise it. Aerosol containment at the head and a purge stream that is captured rather than wiped are the controls that distinguish this route from the coating ones.",
+   "patents": {
+    "note": "Print-head patents belong to the head makers and are not perovskite-specific. Perovskite filings cluster on ink formulation, including green solvents, and on anneal-free processes. Expect crowding on ink chemistry rather than on hardware.",
+    "examples": []
+   },
+   "first_tests": [
+    "Print a full panel and look at swathe boundaries before looking at efficiency",
+    "Run the head for a shift and count nozzle failures, which decides whether the route is viable at all",
+    "Test whether the anneal-free claim survives your own encapsulation step",
+    "Measure purge volume and put it in the material balance"
+   ],
+   "sources": [
+    "kang-2025",
+    "soltani-2024"
+   ]
+  },
+  {
+   "id": "laser-monolithic-interconnection",
+   "name": "Monolithic module interconnection by laser scribing",
+   "summary": "Cells are cut and series-connected on the substrate by three laser scribes, P1 through the front contact, P2 through the functional layers and P3 through the back contact, so the module is made from one coated area rather than from separate cells.",
+   "unit_ops": [
+    "P1 scribe of the transparent conductive oxide",
+    "deposition of the functional stack",
+    "P2 scribe to open the interconnect",
+    "back electrode deposition",
+    "P3 scribe to isolate cells",
+    "alignment metrology between scribes",
+    "electrical isolation test"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Every monolithic thin-film module is interconnected this way, and perovskite modules follow the same pattern. Soto et al. report a single ultraviolet nanosecond laser doing all three scribes, giving a geometric fill factor of 99.3 per cent at 13.22 per cent efficiency on a 4.0 cm2 module with about 134 micrometres of dead area, and 98.8 per cent fill factor at 9.57 per cent on 10.8 cm2. Caelux has a published application covering laser-scribing a perovskite layer on a silicon module's top glass and connecting the two.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "The step is subtractive and the material loss is trivial, so the balance is easy. The risk here is yield, not mass: alignment between scribes is what breaks."
+   },
+   "strengths": [
+    "Turns coated area into a module without handling individual cells",
+    "Dead area can be held under one per cent of the module with one laser source, which removes the multi-laser capital Soto et al. were comparing against",
+    "Scribe geometry is a design variable: cell width trades transparent-oxide resistance against interconnect loss",
+    "Established in thin-film plant, so the equipment and the know-how exist"
+   ],
+   "watch_outs": [
+    "Parasitic heating next to the P3 scribe degrades the active layers, raising series resistance and cutting efficiency and fill factor, which is why wide multi-pass scribes cost more than their dead area suggests",
+    "P2 has to remove several layers without damaging the front contact, so the process is sensitive to fluence in both directions",
+    "Alignment between P2 and P3 limited their fabrication success rate to 60 to 70 per cent: that is a yield number, and it is the honest one",
+    "Wider cells raise sheet-resistance loss, so the geometry cannot simply be opened up to make scribing easier"
+   ],
+   "failure_modes": [
+    "Shunts across the P2 interconnect from incomplete removal or from redeposited debris",
+    "Series resistance from heat-damaged material beside the P3 line",
+    "Misalignment that shorts adjacent cells",
+    "One bad cell in a series string dragging the whole module, so a single scribe fault is a module fault"
+   ],
+   "control": "Laser fluence, pulse length, line width, repetition rate and scribe-to-scribe alignment, against the cell width chosen for the module's electrical design. The quantity to track is not scribe quality but the fraction of modules that pass isolation testing.",
+   "safety": "Class 4 laser enclosure, and a plume that carries lead-bearing debris: extraction and filtration at the scribe head, with filters handled as lead waste.",
+   "patents": {
+    "note": "Scribing hardware and sequence patents sit with laser and thin-film equipment makers. Perovskite-specific filings are mostly about where the perovskite sits in a tandem module and how the two junctions are connected, rather than about the scribe itself. The Caelux filing below is a published application, not a granted patent, and Google Patents shows its status as ceased.",
+    "examples": [
+     {
+      "number": "WO2022066707A1",
+      "title": "Methods and devices for integrated tandem solar module fabrication",
+      "assignee": "Caelux Corp",
+      "year": "2022",
+      "url": "https://patents.google.com/patent/WO2022066707A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Report the fraction of modules that pass isolation testing, not the best module: Soto et al.'s 60 to 70 per cent is the benchmark to beat",
+    "Measure series resistance either side of the P3 line to find heat damage you cannot see",
+    "Sweep P2 fluence until the front contact is damaged, so you know both edges of the window",
+    "Compare one laser source against three on capital and on dead area together, since the trade runs both ways"
+   ],
+   "sources": [
+    "soto-2025",
+    "kang-2025",
+    "wo2022066707"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A tandem on textured silicon, where the film has to cover micrometre-scale pyramids",
+   "prefer": "hybrid-two-step",
+   "why": "The only sourced route that coats industry-style random pyramids and reaches 27.8 per cent, and the route the one granted patent here is written around. Budget for two process windows in series and judge conversion by diffraction, not by a current-voltage curve."
+  },
+  {
+   "if": "A tandem on textured silicon and the plant already owns evaporators",
+   "prefer": "co-evaporation",
+   "why": "Conformal with no solvent at all and closest to existing display and thin-film practice, which is why incumbents pick it. Accept the throughput and the shield-cleaning cost, and expect the stack to change: the vacuum interface forced a dual electron-transport layer in the sourced work."
+  },
+  {
+   "if": "Glass modules, highest certified efficiency per unit of capital, and air-side processing is acceptable",
+   "prefer": "blade-coating",
+   "why": "The highest certified small-module figures in the review literature come from gas-quenched blade coating, at roughly a tenth of spin coating's ink use. The quench is the process; the thickness drift across the sweep is the thing that does not scale."
+  },
+  {
+   "if": "A pilot line meant to transfer to a production coater",
+   "prefer": "slot-die-sheet",
+   "why": "Pre-metered, so it scales by widening the die rather than by relearning the process, and the same head coats all three layers. Map the coating window on your own ink before fixing a line speed."
+  },
+  {
+   "if": "Flexible product, or a cost case that needs metres per minute",
+   "prefer": "slot-die-roll-to-roll",
+   "why": "The only route with a credible throughput path, and the published cost model lands near USD 0.7 per watt at a million square metres a year. Against that, the substrate caps the anneal near 140 C, antisolvent is unavailable and no run has published a yield."
+  },
+  {
+   "if": "Non-rectangular or variable product, or patterning cost matters more than throughput",
+   "prefer": "inkjet-printing",
+   "why": "Digital patterning removes a scribing step and wastes the least material, and it has produced the largest sourced area here at 120 cm2. Nozzle blocking at production duty is the unsolved problem."
+  },
+  {
+   "if": "The absorber route is settled and the module is losing efficiency between cells",
+   "prefer": "laser-monolithic-interconnection",
+   "why": "Dead area can be held under one per cent with a single nanosecond source. Track the fraction of modules passing isolation testing rather than scribe quality: alignment, not ablation, is where the yield went."
+  },
+  {
+   "if": "Low capital matters more than near-term efficiency and the work is still exploratory",
+   "prefer": "hybrid-cvd-conversion",
+   "why": "No vacuum and no solvent, and it scales by lengthening a hot zone. Nothing above about 10 per cent at 100 cm2 is published and utilisation is around half, so treat it as a research line, not a plant."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Published yield for any solution-coated perovskite module line",
+   "why_thin": "The only yield figure in the sourced literature is a 60 to 70 per cent fabrication success rate limited by scribe alignment, from a laser patterning study. The roll-to-roll review reports no yield at all, and a review of printing methods reports none either. Anyone who measures and holds a yield number has something the field does not.",
+   "source": "soto-2025"
+  },
+  {
+   "idea": "Quench control that is not sensitive to airflow turbulence",
+   "why_thin": "Gas quenching is the only option on a web, because antisolvent dripping cannot be used there, yet the review calls it turbulence-sensitive and needing fine tuning, and in the textured-tandem work 20 psi already cut crystallinity.",
+   "source": "jafarzadeh-2026"
+  },
+  {
+   "idea": "Anneal recipes that fit under a flexible substrate's temperature ceiling without losing efficiency",
+   "why_thin": "The ceiling is given as about 140 C, and the best fully roll-to-roll module in the review sits at 11.0 per cent on 50 cm2 against 21.8 per cent certified on rigid glass. What the ceiling actually costs has not been separated from what the web costs.",
+   "source": "jafarzadeh-2026"
+  },
+  {
+   "idea": "Field durability data that matches the laboratory claim",
+   "why_thin": "An encapsulated tandem fell to 45 per cent of initial efficiency outdoors in a hot coastal climate, with fill factor down 42.5 per cent, while an unencapsulated device in a glovebox held 99.8 per cent over 1680 hours. Outdoor data in the climate of sale is the missing measurement, not more storage tests.",
+   "source": "erraji-2025"
+  },
+  {
+   "idea": "Lead containment and end-of-life handling designed in at plant scale",
+   "why_thin": "Every route here carries lead through coating, drying, chamber cleaning or laser plume, and the sourced manufacturing literature treats it as a footnote. The permitting case for a first plant will not.",
+   "source": "kang-2025"
+  },
+  {
+   "idea": "Nozzle reliability for lead-halide inks at production duty",
+   "why_thin": "Inkjet has produced the largest sourced module area in this family, but the review's objection is throughput from small nozzles, and nobody publishes nozzle life or blocking rate with these inks over a shift.",
+   "source": "kang-2025"
+  }
+ ],
+ "source_list": {
+  "kang-2025": {
+   "title": "Emerging strategies for the large-scale fabrication of perovskite solar modules: from design to process",
+   "publisher": "Royal Society of Chemistry, open access (Kang and Yan, Hong Kong Polytechnic University)",
+   "year": 2025,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ee/d4ee05613b"
+  },
+  "jafarzadeh-2026": {
+   "title": "Scalable Manufacturing of Roll-to-Roll Slot-Die Coated Perovskite Solar Cells",
+   "publisher": "Advanced Science 13(33), e22103 (Jafarzadeh, Omrani, Hill, Ali, Sirbu and Lidzey), doi 10.1002/advs.202522103",
+   "year": 2026,
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/240548/1/Advanced%20Science%20-%202026%20-%20Jafarzadeh%20-%20Scalable%20Manufacturing%20of%20Roll%E2%80%90to%E2%80%90Roll%20Slot%E2%80%90Die%20Coated%20Perovskite%20Solar%20Cells.pdf"
+  },
+  "erraji-2025": {
+   "title": "Coating dynamics in two-step hybrid evaporated/blade-coated perovskites for scalable fully-textured perovskite/silicon tandem solar cells",
+   "publisher": "Royal Society of Chemistry, open access (Er-raji et al., Fraunhofer ISE and KAUST), doi 10.1039/d5el00073d",
+   "year": 2025,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/el/d5el00073d"
+  },
+  "soto-2025": {
+   "title": "Inverted perovskite solar modules with 99.3% geometrical fill factor via nanosecond single laser patterning",
+   "publisher": "Communications Engineering 4, article 198 (Soto, Duarte, Mendes and Andrade), doi 10.1038/s44172-025-00512-4",
+   "year": 2025,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12638776/"
+  },
+  "soltani-2024": {
+   "title": "Advancements in Manufacturing of High-Performance Perovskite Solar Cells and Modules Using Printing Technologies",
+   "publisher": "Energies 17, article 6344 (Soltani and Li, University of Alabama)",
+   "year": 2024,
+   "url": "https://par.nsf.gov/servlets/purl/10595686"
+  },
+  "us12230455": {
+   "title": "Method of depositing a perovskite material (US 12,230,455 B2, Oxford Photovoltaics Ltd, granted 2025)",
+   "publisher": "United States Patent and Trademark Office, via Google Patents",
+   "year": 2025,
+   "url": "https://patents.google.com/patent/US12230455B2/en"
+  },
+  "us10714688": {
+   "title": "Methods for forming a perovskite solar cell (US 10,714,688 B2, University of Louisville Research Foundation, granted 2020)",
+   "publisher": "United States Patent and Trademark Office, via Google Patents",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US10714688B2/en"
+  },
+  "wo2021250499": {
+   "title": "Rapid hybrid chemical vapor deposition for perovskite solar modules (WO 2021/250499 A1, Okinawa Institute of Science and Technology, published application)",
+   "publisher": "World Intellectual Property Organization, via Google Patents",
+   "year": 2021,
+   "url": "https://patents.google.com/patent/WO2021250499A1"
+  },
+  "wo2022066707": {
+   "title": "Methods and devices for integrated tandem solar module fabrication (WO 2022/066707 A1, Caelux Corp, published application)",
+   "publisher": "World Intellectual Property Organization, via Google Patents",
+   "year": 2022,
+   "url": "https://patents.google.com/patent/WO2022066707A1/en"
+  }
+ }
+}
