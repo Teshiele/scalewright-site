@@ -350,7 +350,7 @@ export async function firmMe(env, u) {
       caps: J(x.caps, []), brief: { title: b.title, product: b.product, sector: b.sector, steps: b.steps, scale: b.scale, volume: b.volume, timing: b.timing,
         regions: b.regions, quality: b.quality, notes: b.confidential ? '' : b.notes, confidential: b.confidential,
         doc: b.doc || null, ramp: b.ramp || [], proven: b.proven || '', specs: b.specs || '', market: b.market || '', created: x.created,
-        region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '' } }; });
+        region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '', trial: !!b.trial, trial_note: b.trial_note || '' } }; });
   }
   const stats = active.length ? await env.APP.prepare(`SELECT COUNT(*) AS matched, SUM(CASE WHEN sent IS NOT NULL THEN 1 ELSE 0 END) AS sent, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) AS introduced FROM brief_firms WHERE ref IN (${active.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...active).first() : null;
   return { email: u.email, firms, pending: links.filter((l) => l.status === 'pending').map((l) => ({ website: l.website, since: l.since })), inbox, stats: stats || {}, free_mail: FREE_MAIL.test(u.email) };

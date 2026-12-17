@@ -85,47 +85,51 @@
   var RSTAGE = { today: 'Today', 'this-brief': 'This brief', next: 'Next step', full: 'Full scale' };
   var fmt = function (n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'k' : String(Math.round(n * 100) / 100); };
   function rampSvg(r) {
-    if (!r || r.length < 1) return '';
+    if (!r || !r.length) return '';
     var max = Math.max.apply(null, r.map(function (p) { return p.qty; })), min = Math.min.apply(null, r.map(function (p) { return p.qty; }));
-    var lo = Math.log10(min) - 0.6, hi = Math.log10(max), W = 600, H = 240, bw = Math.min(110, (W - 40) / r.length - 24);
-    var y = function (q) { return hi === lo ? 40 : 170 - 130 * (Math.log10(q) - lo) / (hi - lo); };
-    var bars = r.map(function (p, i) {
-      var x = 20 + i * ((W - 40) / r.length) + ((W - 40) / r.length - bw) / 2, top = y(p.qty), cur = p.stage === 'this-brief';
-      return '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + (170 - top) + '" rx="6" class="' + (cur ? 'fr-cur' : 'fr-bar') + '"/>' +
-        '<text x="' + (x + bw / 2) + '" y="' + (top - 10) + '" text-anchor="middle" class="fr-v">' + esc(fmt(p.qty)) + ' ' + esc(p.unit) + '</text>' +
-        '<text x="' + (x + bw / 2) + '" y="196" text-anchor="middle" class="fr-l">' + esc(RSTAGE[p.stage] || '') + '</text>' +
-        '<text x="' + (x + bw / 2) + '" y="222" text-anchor="middle" class="fr-w">' + esc(p.when || '') + '</text>';
-    }).join('');
-    var path = r.length > 1 ? '<polyline class="fr-line" points="' + r.map(function (p, i) { return (20 + i * ((W - 40) / r.length) + ((W - 40) / r.length) / 2) + ',' + (y(p.qty) - 2); }).join(' ') + '"/>' : '';
-    return '<svg class="fr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Volumes from ' + esc(RSTAGE[r[0].stage]) + ' to ' + esc(RSTAGE[r[r.length - 1].stage]) + ', log scale">' +
-      '<line x1="10" y1="170" x2="' + (W - 10) + '" y2="170" class="fr-ax"/>' + bars + path + '</svg><p class="fbd-note">Log scale. Volumes as given by the buyer.</p>';
+    var lo = Math.log10(min) - 0.5, hi = Math.log10(max), W = 640, H = 230, n = r.length, col = (W - 20) / n, bw = Math.min(56, col * 0.42);
+    var y = function (q) { return hi === lo ? 60 : 168 - 120 * (Math.log10(q) - lo) / (hi - lo); };
+    var g = '<line x1="10" y1="168.5" x2="' + (W - 10) + '" y2="168.5" class="fr-ax"/>';
+    r.forEach(function (p, i) {
+      var cx = 10 + col * i + col / 2, top = y(p.qty), cur = p.stage === 'this-brief';
+      g += '<rect x="' + (cx - bw / 2) + '" y="' + top + '" width="' + bw + '" height="' + (168 - top) + '" rx="3" class="' + (cur ? 'fr-cur' : 'fr-bar') + '"/>' +
+        '<text x="' + cx + '" y="' + (top - 12) + '" text-anchor="middle" class="fr-v">' + esc(fmt(p.qty)) + '</text>' +
+        '<text x="' + cx + '" y="196" text-anchor="middle" class="fr-l' + (cur ? ' fr-lc' : '') + '">' + esc(RSTAGE[p.stage] || '') + '</text>' +
+        '<text x="' + cx + '" y="218" text-anchor="middle" class="fr-w">' + esc(p.when || '') + '</text>';
+    });
+    var unit = r[0].unit, a = r.filter(function (p) { return p.stage === 'this-brief'; })[0] || r[0], z = r[r.length - 1];
+    var mult = z.qty / a.qty >= 2 && z !== a ? Math.round(z.qty / a.qty) : 0;
+    return '<div class="fr-head"><span class="fr-unit">' + esc(unit) + '</span>' + (mult ? '<span class="fr-mult"><b>' + mult.toLocaleString() + '&times;</b> from this brief to ' + esc((RSTAGE[z.stage] || '').toLowerCase()) + '</span>' : '') + '</div>' +
+      '<svg class="fr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Planned volumes in ' + esc(unit) + ', log scale">' + g + '</svg><p class="fbd-note">Log scale. The buyer&rsquo;s own estimates.</p>';
   }
   function docHtml(b, meta) {
-    var d = b.doc || {}, m = meta || {};
-    var facts = [['Sector', lab('sectors', b.sector)], ['Scale', b.scale ? b.scale.charAt(0).toUpperCase() + b.scale.slice(1) : 'Any'], ['This job', b.volume], ['Start', TIMING[b.timing] || ''],
-      ['Where', (b.regions || []).join(', ') + (b.region_must ? ' only' : '') || 'Anywhere'], ['Quality', b.quality || 'Not specified']];
-    if (b.maturity) facts.push(['Process', MAT[b.maturity]]);
-    if (b.funding) facts.push(['Funding', FUND[b.funding]]);
-    if (b.decide_by) facts.push(['Choosing by', b.decide_by]);
-    if (b.materials) facts.push(['Raw materials', MATS[b.materials]]);
-    var notes = d.notes || {};
-    var sec = function (t, body) { return body ? '<div class="fbd-s"><h3>' + t + '</h3>' + body + '</div>' : ''; };
-    var p = function (t) { return t ? '<p>' + esc(t) + '</p>' : ''; };
-    return '<article class="fbd" id="fbd">' +
-      '<header class="fbd-mast"><span class="fbd-brand">First Tonne &middot; Manufacturing brief</span><span>' + esc(m.id || 'Draft') + (m.date ? ' &middot; ' + esc(m.date) : '') + '</span></header>' +
-      '<h1 class="fbd-h"' + (m.edit ? ' contenteditable="true" data-f="headline"' : '') + '>' + esc(d.headline || b.title || b.product) + '</h1>' +
-      '<p class="fbd-sum"' + (m.edit ? ' contenteditable="true" data-f="summary"' : '') + '>' + esc(d.summary || b.product) + '</p>' +
-      '<dl class="fbd-facts">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' +
-      sec('Where this is going', rampSvg(b.ramp) + (d.growth ? '<p' + (m.edit ? ' contenteditable="true" data-f="growth"' : '') + '>' + esc(d.growth) + '</p>' : (b.market ? p(b.market) : ''))) +
-      sec('The process', '<ol class="fbd-flow">' + (b.steps || []).map(function (k, i) {
-        return '<li><span class="fbd-n">' + (i + 1) + '</span><b>' + esc(lab('capabilities', k)) + '</b>' + (notes[k] || m.edit ? '<span class="fbd-sn"' + (m.edit ? ' contenteditable="true" data-k="' + k + '"' : '') + '>' + esc(notes[k] || '') + '</span>' : '') + '</li>';
+    var d = b.doc || {}, m = meta || {}, notes = d.notes || {}, N = 0;
+    var E = function (f) { return m.edit ? ' data-f="' + f + '"' : ''; };
+    var sec = function (t, body) { if (!body) return ''; N++; return '<section class="fbd-s"><h3><span>' + (N < 10 ? '0' : '') + N + '</span>' + t + '</h3>' + body + '</section>'; };
+    var p = function (t, f) { return t ? '<p' + (f ? E(f) : '') + '>' + esc(t) + '</p>' : ''; };
+    var rows = [['Sector', lab('sectors', b.sector)], ['Where', ((b.regions || []).join(', ') || 'Anywhere') + (b.region_must ? ' only' : '')], ['Quality', b.quality || 'To agree'],
+      b.maturity ? ['Process', MAT[b.maturity]] : null, b.materials ? ['Raw materials', MATS[b.materials]] : null, b.funding ? ['Funding', FUND[b.funding]] : null, b.decide_by ? ['Choosing a partner by', b.decide_by] : null].filter(Boolean);
+    var big = [['This job', b.volume], ['Scale', b.scale ? b.scale.charAt(0).toUpperCase() + b.scale.slice(1) : 'Any'], ['Start', TIMING[b.timing] || '']];
+    return '<article class="fbd' + (m.edit ? ' fbd-ed' : '') + '" id="fbd">' +
+      '<header class="fbd-top"><div class="fbd-mast"><span class="fbd-brand">first tonne<i></i></span><span class="fbd-kind">Manufacturing brief</span><span class="fbd-id">' + esc(m.id || 'Draft') + (m.date ? ' &middot; ' + esc(m.date) : '') + '</span></div>' +
+      '<h1 class="fbd-h"' + E('headline') + '>' + esc(d.headline || b.title || b.product) + '</h1>' +
+      '<p class="fbd-sum"' + E('summary') + '>' + esc(d.summary || b.product) + '</p>' +
+      '<div class="fbd-big">' + big.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('') + '</div></header>' +
+      '<div class="fbd-body">' +
+      '<table class="fbd-at"><tbody>' + rows.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table>' +
+      sec('Growth path', rampSvg(b.ramp) + (d.growth ? p(d.growth, 'growth') : p(b.market))) +
+      sec('Process', '<ol class="fbd-flow">' + (b.steps || []).map(function (k, i) {
+        return '<li><span class="fbd-n">' + (i + 1) + '</span><div><b>' + esc(lab('capabilities', k)) + '</b>' + (notes[k] || m.edit ? '<p' + (m.edit ? ' data-k="' + k + '"' : '') + '>' + esc(notes[k] || '') + '</p>' : '') + '</div></li>';
       }).join('') + '</ol>') +
-      sec('What the firm is asked to do', (b.scope || []).length ? '<div class="fbd-chips">' + b.scope.map(function (k) { return '<span>' + esc(SCOPE[k]) + '</span>'; }).join('') + '</div>' : '') +
-      sec('Where it stands', d.context ? '<p' + (m.edit ? ' contenteditable="true" data-f="context"' : '') + '>' + esc(d.context) + '</p>' : p(b.proven)) +
-      sec('Requirements', (d.requirements && d.requirements.length ? '<ul' + (m.edit ? ' data-f="requirements"' : '') + '>' + d.requirements.map(function (r) { return '<li' + (m.edit ? ' contenteditable="true"' : '') + '>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + (b.specs ? p(b.specs) : '') + ((b.hazards || []).length ? '<p class="fbd-haz"><b>Hazards flagged:</b> ' + b.hazards.map(function (k) { return esc(HAZ[k]); }).join(', ') + '</p>' : '')) +
-      sec('A good first job', d.success ? '<p' + (m.edit ? ' contenteditable="true" data-f="success"' : '') + '>' + esc(d.success) + '</p>' : '') +
-      (b.notes && !m.hideNotes ? sec('From the buyer', p(b.notes)) : b.confidential ? sec('From the buyer', '<p class="fbd-note">More detail is shared once the buyer accepts an introduction.</p>') : '') +
-      '<footer class="fbd-foot">The buyer&rsquo;s name and contact are shared when they accept a firm&rsquo;s interest. Prepared on First Tonne, firsttonne.com.<br><span class="fbd-fine">This brief is a high-level, non-binding description based on the best information available when it was written, and may change. It is not an offer, order or contract, and neither party is committed to anything until they agree terms directly. Figures are the buyer&rsquo;s own estimates.</span></footer></article>';
+      sec('Asked of the partner', (b.scope || []).length ? '<ul class="fbd-ticks">' + b.scope.map(function (k) { return '<li>' + esc(SCOPE[k]) + '</li>'; }).join('') + '</ul>' : '') +
+      sec('Where it stands', d.context ? p(d.context, 'context') : p(b.proven)) +
+      sec('Requirements', ((d.requirements || []).length ? '<ul class="fbd-ticks"' + E('requirements') + '>' + d.requirements.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + (b.specs ? p(b.specs) : '') +
+        ((b.hazards || []).length ? '<p class="fbd-haz"><span>Hazards</span>' + b.hazards.map(function (k) { return esc(HAZ[k]); }).join(' &middot; ') + '</p>' : '')) +
+      (d.trial || b.trial ? '<aside class="fbd-trial"><h4>Proposed first step</h4><p' + E('trial') + '>' + esc(d.trial || ('The buyer is open to starting with a small trial run' + (b.trial_note ? ' (' + b.trial_note + ')' : '') + ' to confirm fit before larger work.')) + '</p></aside>' : '') +
+      sec('A good first job', d.success ? p(d.success, 'success') : '') +
+      (b.notes && !m.hideNotes ? sec('From the buyer', '<blockquote>' + esc(b.notes) + '</blockquote>') : b.confidential ? sec('From the buyer', '<p class="fbd-note">More detail is shared once the buyer accepts an introduction.</p>') : '') +
+      '</div><footer class="fbd-foot"><p><b>How this works.</b> Firms whose capabilities fit receive this brief. A firm that is interested says so; the buyer then chooses whom to meet, and both are introduced by email.</p>' +
+      '<p class="fbd-fine">This brief is a high-level, non-binding description based on the best information available when it was written, and may change. It is not an offer, order or contract, and neither party is committed to anything until they agree terms directly. Figures are the buyer&rsquo;s own estimates. Prepared on First Tonne, firsttonne.com.</p></footer></article>';
   }
   function pdfBtn(name) { return '<button type="button" class="btn sm ghost fbd-pdf">Download PDF</button>'; }
   function wirePdf(name) { $$('.fbd-pdf').forEach(function (x) { x.addEventListener('click', function () { var t = document.title; document.title = name; document.body.classList.add('fbd-print'); window.print(); setTimeout(function () { document.title = t; document.body.classList.remove('fbd-print'); }, 500); }); }); }
@@ -152,6 +156,8 @@
         rrow('today', 'e.g. 0.2') + rrow('this-brief', 'e.g. 1.5') + rrow('next', 'e.g. 50') + rrow('full', 'e.g. 5000') + '</div>' +
         '<label class="ail" for="b-proven">What is already proven</label><textarea id="b-proven" rows="2" maxlength="600" placeholder="e.g. Process run at 10 L, 30 batches, yield 85%"></textarea>' +
         '<p class="ail">Where the process stands</p>' + chipset('mkmat', MAT, true) +
+        '<label class="small mcheck mktrial"><input type="checkbox" id="b-trial"> <span><b>Open to starting with a trial run</b><br><span class="mute">Firms say yes more often to a small first step. The editor proposes it in your brief.</span></span></label>' +
+        '<input id="b-trialn" maxlength="200" placeholder="Trial size, if you know it, e.g. one 50 L run" hidden>' +
         '<details class="mkmore"><summary>Help firms say yes <span class="mute">(optional, about a minute)</span></summary>' +
         '<p class="ail">What you need from the firm</p>' + chipset('mkscope', SCOPE) +
         '<p class="ail">Raw materials</p>' + chipset('mkmats', MATS, true) +
@@ -176,7 +182,7 @@
         return { title: $('#b-title').value, product: $('#b-prod').value, sector: $('#b-sec').value, scale: $('#b-scale').value, volume: $('#b-vol').value, timing: $('#b-time').value,
           steps: picked('.mksteps'), regions: picked('.mkreg'), region_must: $('#b-must').checked, quality: $('#b-q').value, notes: $('#b-notes').value, confidential: $('#b-conf').checked,
           proven: $('#b-proven').value, specs: $('#b-specs').value, maturity: picked('.mkmat')[0] || '', scope: picked('.mkscope'), materials: picked('.mkmats')[0] || '',
-          hazards: picked('.mkhaz'), funding: picked('.mkfund')[0] || '', decide_by: $('#b-dec').value,
+          hazards: picked('.mkhaz'), funding: picked('.mkfund')[0] || '', decide_by: $('#b-dec').value, trial: $('#b-trial').checked, trial_note: $('#b-trial').checked ? $('#b-trialn').value : '',
           ramp: $$('.mkramp-r').map(function (r) { return { stage: r.dataset.st, qty: parseFloat($('.mkr-q', r).value), when: $('.mkr-w', r).value, unit: unit }; }).filter(function (x) { return x.qty > 0; }) };
       };
       var fill = function (d) {
@@ -185,6 +191,7 @@
         $$('.mkreg .arole').forEach(function (b) { if ((d.regions || []).indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); });
         [['.mkmat', 'maturity'], ['.mkscope', 'scope'], ['.mkmats', 'materials'], ['.mkhaz', 'hazards'], ['.mkfund', 'funding']].forEach(function (g) { var v = [].concat(d[g[1]] || []); $$(g[0] + ' .arole').forEach(function (b) { if (v.indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); }); });
         if (d.decide_by) $('#b-dec').value = d.decide_by;
+        $('#b-trial').checked = !!d.trial; $('#b-trialn').hidden = !d.trial; if (d.trial_note) $('#b-trialn').value = d.trial_note;
         (d.ramp || []).forEach(function (p) { var r = $('.mkramp-r[data-st="' + p.stage + '"]'); if (r) { $('.mkr-q', r).value = p.qty; $('.mkr-w', r).value = p.when || ''; } if (p.unit) $('#b-unit').value = p.unit; });
         $('#b-must').checked = !!d.region_must; $('#b-conf').checked = !!d.confidential;
       };
@@ -196,6 +203,7 @@
         try { sessionStorage.setItem(draftKey, JSON.stringify(d)); } catch (e) {}
       };
       fill(draft); $('#mkb').addEventListener('input', meter); meter();
+      $('#b-trial').addEventListener('change', function () { $('#b-trialn').hidden = !$('#b-trial').checked; });
       $('#mkb').addEventListener('submit', function (e) {
         e.preventDefault(); var out = $('#b-out'), btn = $('#mkb button[type=submit]'), d = read(); btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';
         call('/brief/draft', d).then(function (r) { review(d, r.doc, r.questions || []); }).catch(function (err) { out.textContent = err.message; btn.disabled = false; });
@@ -206,13 +214,20 @@
     window.scrollTo(0, 0);
     var b = Object.assign({}, d, { doc: doc });
     M.innerHTML = '<p class="small mkback"><a href="#" id="mkre">&larr; Change the facts</a></p>' +
-      '<p class="small mute mkstep">Step 2 of 2 &middot; ' + (doc ? 'Your brief, drafted only from what you gave. Tap any text to edit it.' : 'Your brief as firms will see it.') + '</p>' +
+      '<div class="mkbar"><p class="small mute mkstep">Step 2 of 2 &middot; ' + (doc ? 'Drafted only from what you gave. Check every word.' : 'Your brief as firms will see it.') + '</p>' +
+      (doc ? '<button type="button" class="btn sm ghost" id="mked" aria-pressed="false">Edit wording</button>' : '') + '</div>' +
       docHtml(b, { edit: !!doc }) +
       (qs.length ? '<form class="aform mkq" id="mkq"><h2 class="side-h">Make it stronger</h2><p class="small mute">Answer any you can, then redraft. Skip them if you like.</p>' +
         qs.map(function (q, i) { return '<label class="ail" for="mkq' + i + '">' + esc(q.q) + '</label><p class="small mute mb0">' + esc(q.why) + '</p><textarea id="mkq' + i + '" rows="2" maxlength="400" data-q="' + esc(q.q) + '"></textarea>'; }).join('') +
         '<button class="btn sm ghost" type="submit">Redraft with my answers</button></form>' : '') +
       '<div class="mkgo"><button class="btn" type="button" id="mksend">Approve and send</button><p class="small mute">It goes to the firms whose profile fits. Your name stays hidden until you accept one.</p><p class="small" id="mkso" aria-live="polite"></p></div>';
     $('#mkre').addEventListener('click', function (e) { e.preventDefault(); form(); });
+    var ed = $('#mked'); if (ed) ed.addEventListener('click', function () {
+      var on = ed.getAttribute('aria-pressed') !== 'true'; ed.setAttribute('aria-pressed', on); ed.textContent = on ? 'Done editing' : 'Edit wording';
+      $('#fbd').classList.toggle('fbd-editing', on);
+      $$('#fbd [data-f], #fbd [data-k]').forEach(function (el) { (el.tagName === 'UL' ? $$('li', el) : [el]).forEach(function (x) { if (on) x.setAttribute('contenteditable', 'true'); else x.removeAttribute('contenteditable'); }); });
+      if (on) { var f = $('#fbd [data-f]'); if (f) f.focus(); }
+    });
     var grab = function () {
       if (!doc) return null;
       var o = { notes: {} };
