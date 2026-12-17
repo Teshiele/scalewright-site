@@ -11,6 +11,7 @@ import * as METER from './meter.js';
 import * as SIGNAL from './signals.js';
 import * as INS from './insights.js';
 import * as MK from './makers.js';
+import * as OUT from './outreach.js';
 
 // waitUntil where the runtime gives us a context, otherwise just let the promise run.
 const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
@@ -201,6 +202,23 @@ export default {
         console.log('admin failed:', e && e.message);
         return fail('That did not work.', 500, origin);
       }
+    }
+    // Outreach opt-out link (public, signed per firm) and the owner's export and progress marks (ADMIN_TOKEN).
+    if (path === '/o/unsub' && env.APP) {
+      const r = await OUT.unsub(env, url.searchParams.get('t'));
+      if (request.method === 'POST') return new Response(null, { status: r.ok ? 200 : 400 });
+      return new Response(OUT.unsubPage(r.ok), { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } });
+    }
+    if (path === '/admin/outreach/export' || path === '/admin/outreach/mark') {
+      const t = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/, '');
+      if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN || !env.APP) return fail('Not found.', 404, origin);
+      try {
+        if (request.method === 'GET' && path === '/admin/outreach/export') return reply(await OUT.exportList(env, url.searchParams.get('channel') || '', url.origin), 200, origin || '*');
+        if (request.method !== 'POST') return fail('Not found.', 404, origin);
+        let b; try { b = await request.json(); } catch { return fail('Bad request.', 400, origin); }
+        const r = await OUT.mark(env, b);
+        return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin || '*');
+      } catch (e) { console.log('outreach failed:', e && e.message); return fail('That did not work.', 500, origin); }
     }
     if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
