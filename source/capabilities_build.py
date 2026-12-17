@@ -64,7 +64,7 @@ def build(gen, V, head, tail=''):
     steps = [
         ('Your capability profile', 'We build an anonymous capability profile from your public website: process steps, scales, sectors, certifications and region. Buyers see it under a reference code, never your name. Claim it by signing in with an email address at your company&rsquo;s own domain.'),
         ('A brief arrives when a project fits', 'When a buyer&rsquo;s brief matches your profile, we email it to the people who claimed your profile. You read the whole brief: what is to be made, volumes and growth path, timing, quality, and where the project stands.'),
-        ('One tap: interested or not', 'Say you are interested, or decline with a reason. Please answer within a few days; a brief nobody answers passes to the next manufacturer that fits.'),
+        ('Ask, then answer', 'If something is unclear, ask the buyer a question on the brief; neither side sees who the other is. Then say you are interested, with how it fits your equipment, your earliest start and the next step you propose, or decline with a reason. Please answer within a few days; a brief nobody answers passes to the next manufacturer that fits.'),
         ('The buyer chooses whom to meet', 'When you say you are interested, the buyer sees your name and profile. If they choose you, both sides are introduced by email and you take it from there.'),
         ('A short check later', 'A couple of weeks and a couple of months after an introduction, we ask both sides one or two questions, so briefs keep getting better matched.'),
     ]
