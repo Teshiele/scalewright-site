@@ -103,3 +103,71 @@ If anything is wrong, or you would rather not be listed, email hello@firsttonne.
 The First Tonne team
 ${POSTAL}`;
 }
+
+// ---------- opt-out, export and progress (owner only, except the opt-out link) ----------
+// outreach: one row per firm reference, the first-contact state. suppress: domains that asked not to be contacted.
+const now = () => new Date().toISOString();
+async function key(env) {
+  return crypto.subtle.importKey('raw', new TextEncoder().encode('ft-outreach|' + (env.ADMIN_TOKEN || 'dev')), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+}
+async function sig(env, ref) {
+  const s = await crypto.subtle.sign('HMAC', await key(env), new TextEncoder().encode(ref));
+  return btoa(String.fromCharCode(...new Uint8Array(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '').slice(0, 22);
+}
+export async function unsubUrl(env, ref, base) { return `${base}/o/unsub?t=${encodeURIComponent(ref)}.${await sig(env, ref)}`; }
+
+// GET shows a confirmation page; POST (one-click List-Unsubscribe) records it straight away. Both record it.
+export async function unsub(env, t) {
+  const [ref, s] = String(t || '').split('.');
+  if (!ref || !s || s !== (await sig(env, ref))) return { ok: false };
+  const f = await env.APP.prepare('SELECT ref, domain FROM firms WHERE ref = ?1').bind(ref).first();
+  if (!f) return { ok: false };
+  await env.APP.batch([
+    env.APP.prepare("INSERT OR IGNORE INTO suppress (k, since, reason) VALUES (?1, ?2, 'opt-out')").bind(f.domain || ref, now()),
+    env.APP.prepare("INSERT INTO outreach (ref, channel, status, updated) VALUES (?1, '', 'opted-out', ?2) ON CONFLICT(ref) DO UPDATE SET status = 'opted-out', updated = excluded.updated").bind(ref, now()),
+  ]);
+  return { ok: true };
+}
+export const unsubPage = (ok) => shell(ok ? 'You will not hear from us again' : 'That link did not work',
+  ok ? '<p>We have recorded that your company does not want to be contacted by First Tonne. Nothing more is needed from you.</p><p>If you would also like your profile removed from the directory, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a>.</p>'
+     : '<p>Please email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we will stop contacting your company.</p>');
+
+// Every unclaimed, not suppressed firm with its first-contact channel and the ready message, for the sending tool
+// (channel=email) or for working through contact forms (channel=form). Claimed firms are left out: they are in.
+export async function exportList(env, want, base) {
+  const tax = JSON.parse(((await env.APP.prepare("SELECT v FROM kv WHERE k = 'taxonomy'").first()) || {}).v || '{}');
+  const firms = (await env.APP.prepare('SELECT * FROM firms').all()).results || [];
+  const claimed = new Set(((await env.APP.prepare("SELECT DISTINCT ref FROM firm_users WHERE status = 'active'").all()).results || []).map((r) => r.ref));
+  const sup = new Set(((await env.APP.prepare('SELECT k FROM suppress').all()).results || []).map((r) => r.k));
+  const st = Object.fromEntries((((await env.APP.prepare('SELECT ref, status FROM outreach').all()).results) || []).map((r) => [r.ref, r.status]));
+  const out = [];
+  for (const f of firms) {
+    if (claimed.has(f.ref) || sup.has(f.domain) || sup.has(f.ref) || st[f.ref] === 'opted-out') continue;
+    const ch = channel(f, false);
+    if (want && ch !== want) continue;
+    const c = J(f.contact, {}), row = { ref: f.ref, name: f.name, website: f.website, domain: f.domain, country: f.country, channel: ch, status: st[f.ref] || 'new' };
+    if (ch === 'email') {
+      const u = await unsubUrl(env, f.ref, base), m = claimEmail(env, f, tax, u);
+      Object.assign(row, { email: c.email, subject: m.subject, unsub_url: u, text: m.text });
+    } else if (ch === 'form') {
+      Object.assign(row, { form: c.form || '', contact_page: c.source || f.website, text: claimFormText(env, f, tax) });
+    }
+    out.push(row);
+  }
+  const by = out.reduce((a, r) => ((a[r.channel] = (a[r.channel] || 0) + 1), a), {});
+  return { counts: by, rows: out };
+}
+const STATUSES = ['new', 'sent', 'form-sent', 'form-captcha', 'skipped', 'bounced', 'opted-out'];
+export async function mark(env, body) {
+  const items = Array.isArray(body.items) ? body.items.slice(0, 500) : [];
+  const ok = items.filter((x) => x && typeof x.ref === 'string' && STATUSES.includes(x.status));
+  if (!ok.length) return { error: 'Nothing to record.', status: 400 };
+  await env.APP.batch(ok.map((x) => env.APP.prepare('INSERT INTO outreach (ref, channel, status, updated, note) VALUES (?1, ?2, ?3, ?4, ?5) ON CONFLICT(ref) DO UPDATE SET status = excluded.status, updated = excluded.updated, note = excluded.note')
+    .bind(x.ref.slice(0, 12), String(x.channel || '').slice(0, 10), x.status, now(), String(x.note || '').slice(0, 300))));
+  if (ok.some((x) => x.status === 'opted-out')) {
+    const refs = ok.filter((x) => x.status === 'opted-out').map((x) => x.ref);
+    const ds = (await env.APP.prepare(`SELECT domain FROM firms WHERE ref IN (${refs.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...refs).all()).results || [];
+    await env.APP.batch(ds.filter((d) => d.domain).map((d) => env.APP.prepare("INSERT OR IGNORE INTO suppress (k, since, reason) VALUES (?1, ?2, 'opt-out')").bind(d.domain, now())));
+  }
+  return { ok: true, recorded: ok.length };
+}
