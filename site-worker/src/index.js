@@ -91,7 +91,7 @@ export default {
       if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
       if (isHtml) body = withAccountLink(body, request);
       const out = withHeaders(new Response(body, res), path, url.hostname);
-      if (isHtml) out.headers.set('Vary', 'Cookie');
+      if (isHtml) { out.headers.set('Vary', 'Cookie'); out.headers.set('Cache-Control', 'private, no-cache'); }
       out.headers.delete('Content-Length'); out.headers.delete('ETag');
       return out;
     }

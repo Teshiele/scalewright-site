@@ -115,7 +115,8 @@
       '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
     features().then(function (f) {
       var box = $('#mgoo'); if (!f.google || !box) return;
-      box.innerHTML = '<a class="btn ghost mgoo" href="/auth/google/start">Continue with Google</a><p class="small mute mor">or use your email</p>';
+      /* Google's own button style (white, the four-colour G), so it reads as the sign-in people know */
+      box.innerHTML = '<a class="mgsi" href="/auth/google/start" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 16px;background:#fff;color:#1F1F1F;border:1px solid #747775;border-radius:24px;font:500 16px/1 Roboto,Arial,sans-serif;letter-spacing:.25px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a><p class="small mute mor">or use your email</p>';
     });
     $('#mlogin').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
@@ -130,7 +131,9 @@
   function list(me, d) {
     var L = d.labels;
     var pl = me.plan;
-    M.innerHTML = '<p class="small mtop">Signed in as <b>' + esc(me.email) + '</b>' + (pl ? ' &middot; <b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') : '') + ' &middot; <a href="#macct">Your account</a></p>' +
+    /* the header's Account menu reads these, so it can say who is signed in on every page */
+    try { localStorage.setItem('ft-email', me.email || ''); if (pl) localStorage.setItem('ft-plan', pl.label + ' plan'); } catch (e) {}
+    M.innerHTML = (pl ? '<p class="small mtop"><b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') + '. Today: ' + ((pl.used || {}).ask || 0) + ' of ' + pl.ask_day + ' AI answers, ' + ((pl.used || {}).review || 0) + ' of ' + pl.review_day + ' reviews.</p>' : '') +
       '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
       (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
         var f = p.facts || {}; return '<a class="mcard" href="#p=' + esc(p.id) + '"><b>' + esc(p.name) + '</b><span class="small mute">' + esc([L.sector[f.sector], L.stage[f.stage]].filter(Boolean).join(' · ') || 'No facts yet') + '</span>' + gateMini(p) +
@@ -144,10 +147,10 @@
     var wk = $('#mwk'); if (wk) wk.addEventListener('change', function (e) { var w = me.watch || {}; call('/me/watch', { plants: w.plants || [], sectors: w.sectors || [], weekly: e.target.checked }).catch(function () {}); });
     paintWatch(me);
     $('#mdig').addEventListener('change', function (e) { call('/me/digest', { on: e.target.checked }).catch(function () {}); });
-    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { localStorage.removeItem('ft-sess'); signin(); }); });
+    $('#mout').addEventListener('click', function () { call('/logout').then(function () {}, function () {}).then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); location.href = '/'; }); });
     $('#mdel').addEventListener('click', function () {
       var b = $('#mdel'); if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Press again to delete everything'; return; }
-      call('/me/delete').then(uncookie).then(function () { localStorage.removeItem('ft-sess'); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
+      call('/me/delete').then(uncookie).then(function () { ['ft-sess', 'ft-email', 'ft-plan'].forEach(function (k) { localStorage.removeItem(k); }); msg('Your account and all your project files have been deleted.'); }).catch(function (e) { b.textContent = e.message; });
     });
   }
   function edit(p, d) {
