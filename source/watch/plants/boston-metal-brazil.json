@@ -1,0 +1,65 @@
+{
+ "slug": "boston-metal-brazil",
+ "name": "Minas Gerais high-value metals plant",
+ "org": "Boston Metal",
+ "tech": "Molten oxide electrolysis recovering metals from tin mining slag",
+ "sector": "water-minerals",
+ "country": "Brazil",
+ "place": "Coronel Xavier Chaves, Minas Gerais",
+ "lat": -21.03,
+ "lon": -44.22,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Not stated in the sources used here; products planned are ferro-tin and a ferro-tantalum-niobium alloy",
+ "target": "First sales planned for early 2025 (not confirmed in the sources used here)",
+ "case": "boston-metal-moe",
+ "watch": [
+  "scale-physics",
+  "market"
+ ],
+ "why": "The first commercial use of molten oxide electrolysis, the same cell technology the company is developing for green steel.",
+ "updates": [
+  {
+   "date": "2023-01-05",
+   "status": "building",
+   "text": "Boston Metal said construction was underway at its Brazilian subsidiary to recover high-value metals from mining waste, with mining company Mineração Taboca signing an MOU.",
+   "src": [
+    "bw-2023-01"
+   ]
+  },
+  {
+   "date": "2024-11-26",
+   "status": "commissioning",
+   "text": "Pilot and demonstration plants were operating; the company planned first commercial sales of ferro-tin and a ferro-tantalum-niobium alloy at the start of 2025.",
+   "src": [
+    "argus-2024-11"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bw-2023-01",
+   "title": "Boston Metal Expands High-Value Metals Business in Brazil",
+   "publisher": "Business Wire (company release)",
+   "date": "2023-01-05",
+   "url": "https://www.businesswire.com/news/home/20230105005352/en"
+  },
+  {
+   "id": "argus-2024-11",
+   "title": "Q&A: Boston Metal Brazil's sales to start in early 2025",
+   "publisher": "Argus Media",
+   "date": "2024-11-26",
+   "url": "https://www.argusmedia.com/en/news-and-insights/latest-market-news/2632719-q-a-boston-metal-brazil-s-sales-to-start-in-early-2025"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A smaller, higher-value first market for a steel technology: revenue from tantalum and niobium before green steel is ready.",
+  "board": "Starting with a niche product lets the cell technology earn money and data while the main market matures. Ask what each step proves.",
+  "cto-founder": "A beachhead play: run the core technology on a high-value waste stream first, where the price can carry first-plant costs.",
+  "engineer": "Electrolysis cells at very high temperature on a variable slag feed. Electrode life and feed variation are the things to watch.",
+  "scientist": "Molten oxide electrolysis separates metals from oxides with electricity. Slag chemistry varies more than ore does.",
+  "policy": "Turns mining waste into critical metals in Brazil. A model for recovering value from tailings and slag."
+ }
+}

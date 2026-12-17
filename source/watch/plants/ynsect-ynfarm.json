@@ -1,0 +1,75 @@
+{
+ "slug": "ynsect-ynfarm",
+ "name": "Ynfarm insect protein plant",
+ "org": "Ÿnsect",
+ "tech": "Vertical farming of mealworms for feed and pet food protein",
+ "sector": "food-ag",
+ "country": "France",
+ "place": "Poulainville, near Amiens",
+ "lat": 49.95,
+ "lon": 2.31,
+ "status": "stopped",
+ "gate": "D",
+ "capacity": "Called the world's largest insect farm (capacity not stated in the sources used here)",
+ "target": "Company liquidated on 1 December 2025",
+ "case": "ynsect",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "financing"
+ ],
+ "why": "A heavily funded first-of-a-kind insect farm that never stabilised its process and closed in liquidation.",
+ "updates": [
+  {
+   "date": "2021-01-01",
+   "status": "ramping",
+   "text": "The plant opened on the northern industrial zone of Amiens, in 35-metre-tall buildings, after more than EUR 600 million was raised from the state, local authorities and private investors.",
+   "src": [
+    "gazette-2025-12"
+   ]
+  },
+  {
+   "date": "2025-03-01",
+   "status": "paused",
+   "text": "After a safeguard procedure in September 2024 and a call for buyers in January 2025, the company entered judicial reorganisation in March 2025.",
+   "src": [
+    "gazette-2025-12"
+   ]
+  },
+  {
+   "date": "2025-12-01",
+   "status": "stopped",
+   "text": "The commercial court ordered liquidation. Local officials cited an unstable industrial process, a less mature market and cheaper conventional proteins; the company said it could not secure financing in time.",
+   "src": [
+    "gazette-2025-12",
+    "agf-2025-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "gazette-2025-12",
+   "title": "La ferme géante Ynsect d'Amiens-Nord, c'est fini",
+   "publisher": "La Gazette France",
+   "date": "2025-12-03",
+   "url": "https://lagazettefrance.fr/article/la-ferme-geante-ynsect-d-amiens-nord-c-est-fini"
+  },
+  {
+   "id": "agf-2025-12",
+   "title": "Judicial liquidation for Ÿnsect as insect farming sector ‘struggles to become competitive’",
+   "publisher": "AgFunderNews",
+   "date": "2025-12-03",
+   "url": "https://agfundernews.com/judicial-liquidation-for-ynsect-as-insect-farming-sector-struggles-to-become-competitive"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "More than EUR 600 million raised did not save a plant that could not stabilise its process or beat soy and fishmeal on cost.",
+  "board": "Building the biggest plant before the process was stable left no room to recover. Ask for steady-state data before full scale.",
+  "cto-founder": "A warning about skipping steps: a giant first plant and a market that was not ready, at the same time.",
+  "engineer": "Officials named difficulty stabilising the industrial process as a cause. Living biology at warehouse scale is hard to control.",
+  "scientist": "The biology of rearing insects is known; consistent growth and yield in a huge automated farm was not.",
+  "policy": "Large public backing ended in liquidation. A case for staging public money against proven operating milestones."
+ }
+}

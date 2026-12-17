@@ -1,0 +1,66 @@
+{
+ "slug": "solar-foods-factory-01",
+ "name": "Factory 01 air-protein plant",
+ "org": "Solar Foods",
+ "tech": "Microbes grown on hydrogen, CO2 and air to make a protein powder (Solein)",
+ "sector": "food-ag",
+ "country": "Finland",
+ "place": "Vantaa",
+ "lat": 60.29,
+ "lon": 25.04,
+ "status": "operating",
+ "gate": "C",
+ "capacity": "Up to 160 tonnes of Solein a year (company estimate of maximum)",
+ "target": "Factory 02, a larger plant (no timeline in the sources used here)",
+ "case": "solar-foods-factory-01",
+ "watch": [
+  "unit-economics",
+  "policy"
+ ],
+ "why": "The first factory making food protein from air and electricity, a stepping stone to a much larger plant.",
+ "updates": [
+  {
+   "date": "2022-12-01",
+   "status": "planned",
+   "text": "The project was notified as a hydrogen IPCEI in September 2022 with up to EUR 110 million of state aid; Solar Foods received a first EUR 34 million grant in December 2022.",
+   "src": [
+    "sf-2024-04"
+   ]
+  },
+  {
+   "date": "2024-04-15",
+   "status": "operating",
+   "text": "Solar Foods opened Factory 01 in Vantaa, with up to 160 tonnes of Solein a year. Factory 02 would scale the process further.",
+   "src": [
+    "sf-2024-04",
+    "eb-2024-04"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "sf-2024-04",
+   "title": "Opening the window to the food industry's future: the world's first factory growing food out of thin air launches",
+   "publisher": "Solar Foods (press release)",
+   "date": "2024-04-15",
+   "url": "https://solarfoods.com/wp-content/uploads/2024/04/Solar-Foods-press-release-15-April-2024-Opening-the-window-to-the-food-industrys-future-the-worlds-first-factory-growing-food-out-of-thin-air-launches.pdf"
+  },
+  {
+   "id": "eb-2024-04",
+   "title": "Solar Foods starts Factory01",
+   "publisher": "European Biotechnology",
+   "date": "2024-04",
+   "url": "https://european-biotechnology.com/latest-news/solar-foods-starts-factory01/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A small first factory (160 t a year) built to win food approvals and customers before a far bigger plant. Value depends on Factory 02.",
+  "board": "A deliberate small step: prove the product and the market before committing to industrial scale.",
+  "cto-founder": "Shows the demo-plant route: a modest factory sized to supply samples and approvals, funded partly by EU state aid.",
+  "engineer": "Gas fermentation with hydrogen and oxygen in the same broth. Mass transfer and gas safety are the scale-up questions.",
+  "scientist": "A hydrogen-oxidising microbe grown for protein. Strain performance at larger volumes is the open question.",
+  "policy": "Funded under a hydrogen IPCEI, so a test of whether EU hydrogen money can seed new food production."
+ }
+}
