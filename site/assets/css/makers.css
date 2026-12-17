@@ -153,3 +153,5 @@ dl.fbd-at{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;bor
 #mkcn{margin:10px 0 0;min-height:1em}
 .mkcap-list li.mkc-zero a{opacity:.55}
 .mknone{padding:16px;border:1px dashed #243041;border-radius:12px}
+/* directory: keep the search, filters and first group close together */
+section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){padding-top:16px !important}#mkcn:empty{display:none}.mkcap .mkgrp:first-child h2{margin-top:8px}
