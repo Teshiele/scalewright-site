@@ -1,0 +1,66 @@
+{
+ "slug": "orano-med-atlab-valenciennes",
+ "name": "ATLab Valenciennes",
+ "org": "Orano Med",
+ "tech": "Industrial production and radiolabelling of lead-212 targeted alpha therapies, from thorium-228 generators through to patient doses",
+ "sector": "pharma",
+ "country": "France",
+ "place": "Onnaing, near Valenciennes",
+ "lat": 50.38,
+ "lon": 3.6,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Up to 10,000 doses a year, which the company says can be multiplied by five at full capacity, in more than 3,000 square metres",
+ "target": "Supply lead-212 radioligand therapies at industrial scale for clinical and commercial use, alongside a sister site in Indianapolis",
+ "watch": [
+  "quality",
+  "policy",
+  "ramp-up",
+  "partner"
+ ],
+ "why": "Europe's first industrial-scale plant for lead-212 alpha therapies, a medicine with a half-life measured in hours, so the plant, the logistics and the clinic are one system.",
+ "updates": [
+  {
+   "date": "2024-02-06",
+   "status": "building",
+   "text": "Construction started on ATLab Valenciennes in Onnaing, reported as Europe's first industrial-scale pharmaceutical facility for lead-212 radioligand therapies: more than 3,000 square metres, EUR 29m (USD 31m) of investment with almost EUR 3.8m of public support, and 25 direct jobs. Together with a similar facility in Indianapolis, Orano Med expected to make 10,000 doses a year from 2025, aiming for ten times that by the end of the decade.",
+   "src": [
+    "wnn-build"
+   ]
+  },
+  {
+   "date": "2026-10-06",
+   "status": "operating",
+   "text": "The facility was inaugurated as Europe's first industrial-scale site dedicated to lead-212 radioligand therapies, with a stated capacity of up to 10,000 doses a year and the potential to multiply that by five at full capacity, on an investment of EUR 29m with almost EUR 3.8m of France 2030 support. A similar site was being commissioned in Indianapolis.",
+   "src": [
+    "mc-open"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wnn-build",
+   "title": "Construction starts on French lead-212 production facility",
+   "publisher": "World Nuclear News",
+   "date": "2024-02-06",
+   "url": "https://world-nuclear-news.org/Articles/Construction-starts-on-French-lead-212-production"
+  },
+  {
+   "id": "mc-open",
+   "title": "Orano Med inaugurates Europe's first industrial-scale lead-212 radioligand therapy facility",
+   "publisher": "Manufacturing Chemist",
+   "date": "2026-10-06",
+   "url": "https://manufacturingchemist.com/orano-med-europe-first-industrial-scale-lead-212-radioligand"
+  }
+ ],
+ "vendor": "The dose capacity and the five-fold expansion potential are the company's own statements. Money is in euros, as the sources give it, with the dollar figure as the source converted it.",
+ "seats": {
+  "investor": "EUR 29m buys up to 10,000 doses a year. Price the throughput against a product whose isotope decays while it is in transit.",
+  "board": "Two sites, France and Indianapolis, for one product line. Ask whether that is redundancy or two first plants to commission at once.",
+  "cto-founder": "Capacity here is defined in doses, not tonnes. The scarce input is thorium-228 generators, so supply, not the building, is the ceiling.",
+  "engineer": "Shielded hot cells, short half-life and GMP in the same room. Equipment availability decides output because a missed slot cannot be made up later.",
+  "scientist": "Lead-212 alpha emitters need radiolabelling yields held tight batch to batch, with decay running the whole time the chemistry does.",
+  "policy": "Almost EUR 3.8m of France 2030 money sits behind Europe's first industrial alpha therapy plant, so access to the therapy is now a supply question."
+ },
+ "checked": "2026-12-17"
+}

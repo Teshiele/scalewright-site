@@ -10,8 +10,8 @@
  "lon": 25.04,
  "status": "operating",
  "gate": "C",
- "capacity": "Up to 160 tonnes of Solein a year (company estimate of maximum)",
- "target": "Factory 02, a larger plant (no timeline in the sources used here)",
+ "capacity": "Design capacity 160 tonnes of Solein a year, which the company says it reached in 2025; it plans to lift design capacity to 230 tonnes a year in 2026",
+ "target": "Hold full design capacity, lift it with productivity gains already shown at pilot scale, and reach a decision on the larger Factory 02, whose first phase is planned to be operational in 2028",
  "case": "solar-foods-factory-01",
  "watch": [
   "unit-economics",
@@ -35,6 +35,14 @@
     "sf-2024-04",
     "eb-2024-04"
    ]
+  },
+  {
+   "date": "2025-10-20",
+   "status": "operating",
+   "text": "The company said Factory 01 had reached its productivity targets of 1 g/l/h and an oxygen to carbon dioxide ratio of 2.7, the parameters it needs to run at the full design capacity of 160 tonnes a year. It had produced Solein continuously for eight months before a summer maintenance break and ramped back up after it. It plans to raise design capacity to 230 tonnes in 2026 using gains already shown at its pilot facility, where productivity has reached 1.6 g/l/h, and said the first phase of Factory 02 is planned to be operational in 2028.",
+   "src": [
+    "sf-2025-10"
+   ]
   }
  ],
  "sources": [
@@ -51,16 +59,23 @@
    "publisher": "European Biotechnology",
    "date": "2024-04",
    "url": "https://european-biotechnology.com/latest-news/solar-foods-starts-factory01/"
+  },
+  {
+   "id": "sf-2025-10",
+   "title": "Solar Foods' Factory 01 has reached its productivity targets",
+   "publisher": "Solar Foods (press release)",
+   "date": "2025-10-20",
+   "url": "https://solarfoods.com/solar-foods-factory-01-has-reached-its-productivity-targets/"
   }
  ],
- "vendor": false,
+ "vendor": "The productivity figures, the capacity numbers and the ramp account are the company's own statements.",
  "checked": "2026-12-17",
  "seats": {
-  "investor": "A small first factory (160 t a year) built to win food approvals and customers before a far bigger plant. Value depends on Factory 02.",
+  "investor": "A 160 tonne a year plant that reached its design capacity in 2025 and plans 230 tonnes in 2026. The value is in cost per tonne, and in whether Factory 02 follows.",
   "board": "A deliberate small step: prove the product and the market before committing to industrial scale.",
   "cto-founder": "Shows the demo-plant route: a modest factory sized to supply samples and approvals, funded partly by EU state aid.",
   "engineer": "Gas fermentation with hydrogen and oxygen in the same broth. Mass transfer and gas safety are the scale-up questions.",
-  "scientist": "A hydrogen-oxidising microbe grown for protein. Strain performance at larger volumes is the open question.",
+  "scientist": "Pilot productivity is 1.6 g/l/h against 1.0 g/l/h at the plant. That gap between pilot and plant is the number to explain, not to average away.",
   "policy": "Funded under a hydrogen IPCEI, so a test of whether EU hydrogen money can seed new food production."
  }
 }
