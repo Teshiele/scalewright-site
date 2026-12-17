@@ -2,6 +2,7 @@
 // and the monthly check-in email. Stored in D1 (binding APP). Switched on only when RESEND_API_KEY is set.
 // The browser keeps a session token in localStorage and sends it as a Bearer token; only its hash is stored.
 import LIB from './library.json';
+import { forget as forgetMakers } from './makers.js';
 
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -16,7 +17,7 @@ const FORMS = ['solids', 'liquids', 'gases', 'mixed'];
 export const on = (env) => !!(env.APP && env.RESEND_API_KEY);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-async function send(env, to, subject, html, text) {
+export async function send(env, to, subject, html, text) {
   const r = await fetch(env.RESEND_URL || 'https://api.resend.com/emails', {
     method: 'POST', headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ from: env.MAIL_FROM || 'First Tonne <hello@firsttonne.com>', to: [to], subject, html, text, ...(env.MAIL_REPLY_TO ? { reply_to: env.MAIL_REPLY_TO } : {}) }),
@@ -28,7 +29,7 @@ const BRAND = {
 };
 // One email shell in the site's own look: near-black card, cyan accent, serif headline.
 const dress = (b) => String(b).replace(/<a href="([^"]*)">/g, (m, h) => `<a href="${h}" style="color:${BRAND.cyan};text-decoration:none">`).replace(/color:#777/g, `color:${BRAND.mute}`);
-const shell = (title, body, foot) => `<!doctype html><html><body style="margin:0;padding:0;background:${BRAND.bg}">
+export const shell = (title, body, foot) => `<!doctype html><html><body style="margin:0;padding:0;background:${BRAND.bg}">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(title)}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.bg};padding:24px 12px">
 <tr><td align="center">
@@ -48,7 +49,7 @@ ${dress(body)}
 </td></tr>
 </table>
 </td></tr></table></body></html>`;
-const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:${BRAND.cyan};border-radius:10px"><a href="${href}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#06212A;text-decoration:none">${label}</a></td></tr></table>`;
+export const button = (href, label) => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0"><tr><td style="background:${BRAND.cyan};border-radius:10px"><a href="${href}" style="display:inline-block;padding:14px 26px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#06212A;text-decoration:none">${label}</a></td></tr></table>`;
 
 // ---------- plans ----------
 // Each account has a plan, and every limit asks the plan, so moving from the free beta to paid plans is a
@@ -207,6 +208,7 @@ export async function deleteAccount(env, u) {
     env.APP.prepare('DELETE FROM signal_acct WHERE acct = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM events WHERE acct = ?1').bind(u.id),
     env.APP.prepare("UPDATE usage_log SET acct = '' WHERE acct = ?1").bind(u.id),
+    ...forgetMakers(env, u.id),
     env.APP.prepare('DELETE FROM sessions WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
   ]);

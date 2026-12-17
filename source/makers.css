@@ -1,0 +1,36 @@
+/* /makers/: contract manufacturer profiles, briefs and the firm portal (source/makers.js). */
+#mk{max-width:760px}
+.mkhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin:0 0 8px}
+.mkn{margin:0;max-width:44ch}
+#mk .side-h{margin-top:34px}
+.mkl{list-style:none;padding:0;margin:0 0 12px}.mkl li{padding:14px 0;border-top:1px solid var(--line)}.mkl li:first-child{border-top:0}
+.mkf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}
+.mkf select{width:100%}
+.mkcard{border:1px solid var(--line);background:var(--ink3);border-radius:14px;padding:16px 18px;margin:0 0 10px;transition:border-color .25s ease}
+.mkcard.mkyes{border-color:var(--o);box-shadow:0 0 0 1px var(--o),0 0 24px rgba(46,233,255,.12)}
+.mkref{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 4px}
+.mkref b{font:600 15px/1.3 Plex,ui-monospace,monospace;letter-spacing:.04em}
+.mkst-t{margin-left:auto;color:var(--o)}
+.mkv{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
+.mkcs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.mkc{font:500 12px/1 Grotesk,sans-serif;border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--paper)}
+.mkt{margin:6px 0 18px;font-size:clamp(24px,3.4vw,34px)}
+.mkst{list-style:none;padding:0;margin:0 0 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;counter-reset:s}
+.mkst li{font:500 11px/1.3 Plex,ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#9AA4AD}
+.mkst li span{display:block;height:4px;border-radius:4px;background:var(--line);margin:0 0 8px;transition:background .4s ease}
+.mkst li.done span{background:rgba(46,233,255,.45)}.mkst li.now span{background:var(--o);box-shadow:0 0 10px var(--o)}.mkst li.now{color:var(--paper)}
+.mknext{border-left:2px solid var(--o);padding:4px 0 4px 14px;margin:0 0 12px}
+.mkwid{margin:18px 0 0}
+.mkmeter{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:18px 0 6px}
+.mkmeter span{display:block;height:100%;width:0;background:var(--o);transition:width .35s ease}
+.mksteps{max-height:280px;overflow:auto;padding:2px}
+.mkbadge{font:500 12px/1 Grotesk,sans-serif;background:var(--o);color:#07090D;border-radius:999px;padding:4px 9px;vertical-align:middle;margin-left:6px}
+.mkedit{margin:-4px 0 18px}.mkedit summary,.mkbody summary{cursor:pointer;color:var(--o)}
+.mkbody{margin:20px 0}
+#mk blockquote{margin:10px 0;padding:0 0 0 12px;border-left:2px solid var(--line)}
+.mkwhy{margin-top:22px}.mkfirm{margin-top:10px}
+@media (max-width:640px){.mkf{grid-template-columns:1fr 1fr}.mkst{grid-template-columns:repeat(3,1fr);row-gap:12px}.mkhead .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.mkmeter span,.mkst li span,.mkcard{transition:none}}
+#mk input:not([type]),#mk input[type=date]{display:block;width:100%;box-sizing:border-box;margin:0 0 14px;background:#07090D;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--paper);font:inherit}
+#mk input:not([type]):focus,#mk input[type=date]:focus{outline:none;border-color:var(--o)}
+#mk .aform .ail{display:block}

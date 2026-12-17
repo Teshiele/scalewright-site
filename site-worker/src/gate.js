@@ -175,7 +175,7 @@ fetch('${ACCT_API}/logout',{method:'POST',headers:{'Content-Type':'application/j
 function paint(){var s=st('ft-sess'),e=st('ft-email'),pl=st('ft-plan');
 if(!s){b.textContent='Sign in';b.removeAttribute('aria-haspopup');open(false);return}
 b.textContent='Account';b.setAttribute('aria-haspopup','true');if(!b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded','false');
-m.innerHTML=(e?'<p>Signed in as <b>'+esc(e)+'</b></p>':'<p>Signed in</p>')+'<p class="acp">'+esc(pl||'Beta plan')+', free during the beta</p><a href="/me/">Your projects</a><a href="/me/#settings">Account settings</a><button type="button" class="aco">Sign out</button>';
+m.innerHTML=(e?'<p>Signed in as <b>'+esc(e)+'</b></p>':'<p>Signed in</p>')+'<p class="acp">'+esc(pl||'Beta plan')+', free during the beta</p><a href="/me/">Your projects</a><a href="/makers/">Contract manufacturers</a><a href="/me/#settings">Account settings</a><button type="button" class="aco">Sign out</button>';
 m.querySelector('.aco').addEventListener('click',signout);[].forEach.call(m.querySelectorAll('a'),function(a){a.addEventListener('click',function(){open(false)})})}
 b.addEventListener('click',function(ev){var s=st('ft-sess');if(!s)return;ev.preventDefault();paint();open(!isOpen());
 if(isOpen()&&!st('ft-email'))fetch('${ACCT_API}/me',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+s},body:'{}'}).then(function(r){return r.json()}).then(function(j){if(!j.email)return;try{localStorage.setItem('ft-email',j.email);if(j.plan)localStorage.setItem('ft-plan',j.plan.label+' plan')}catch(x){}paint()}).catch(function(){})});

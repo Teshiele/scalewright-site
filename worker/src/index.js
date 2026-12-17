@@ -10,6 +10,7 @@ import * as ACC from './account.js';
 import * as METER from './meter.js';
 import * as SIGNAL from './signals.js';
 import * as INS from './insights.js';
+import * as MK from './makers.js';
 
 // waitUntil where the runtime gives us a context, otherwise just let the promise run.
 const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
@@ -148,7 +149,7 @@ const SIGN_IN = 'Please sign in to use this. It is free during the beta: firstto
 const reader = (env, request) => (ACC.on(env) ? ACC.user(env, request).catch(() => null) : Promise.resolve(null));
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => INS.purge(env))); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -184,6 +185,22 @@ export default {
       const t = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
       if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN || !env.APP) return fail('Not found.', 404, origin);
       return reply(await INS.report(env, url.searchParams.get('days')), 200, origin || '*');
+    }
+    // Private: the contract manufacturer list arrives from the private data repo, and the owner works the queue
+    // (held briefs, pending claims, matches still to invite). All need ADMIN_TOKEN.
+    if (path === '/admin/firms' || path === '/admin/queue' || path === '/admin/act') {
+      const t = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/, '');
+      if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN || !env.APP) return fail('Not found.', 404, origin);
+      try {
+        if (path === '/admin/queue' && request.method === 'GET') return reply(await MK.queue(env), 200, origin || '*');
+        if (request.method !== 'POST') return fail('Not found.', 404, origin);
+        let b; try { b = await request.json(); } catch { return fail('Bad request.', 400, origin); }
+        const r = path === '/admin/firms' ? await MK.load(env, b) : await MK.act(env, b, ctx);
+        return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin || '*');
+      } catch (e) {
+        console.log('admin failed:', e && e.message);
+        return fail('That did not work.', 500, origin);
+      }
     }
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
@@ -230,6 +247,27 @@ export default {
       if (!ok.ok) return fail('You have made a lot of share links today. Please try again tomorrow.', 429, origin);
       const r = await SHARE.create(env, body);
       return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+    }
+    // Contract manufacturer map: search profiles, send briefs, and the firm portal. Signed-in only.
+    if (path.startsWith('/makers/') || path.startsWith('/brief/') || path.startsWith('/firm/')) {
+      if (!env.APP) return fail('Not found.', 404, origin);
+      try {
+        const u = await ACC.user(env, request);
+        if (!u) return fail('Please sign in again.', 401, origin);
+        const F = { '/makers/meta': () => MK.meta(env), '/makers/search': () => MK.search(env, body),
+          '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
+          '/brief/decide': () => MK.briefDecide(env, u, body, ctx), '/brief/widen': () => MK.briefWiden(env, u, body, ctx),
+          '/brief/close': () => MK.briefClose(env, u, body), '/brief/follow': () => MK.briefFollow(env, u, body),
+          '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
+          '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx) }[path];
+        if (!F) return fail('Not found.', 404, origin);
+        const r = await F();
+        if (!r.error && ['/makers/search', '/brief/save', '/firm/respond'].includes(path)) void wu(ctx, INS.event(env, u.id, path.slice(1).replace('/', '-')));
+        return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+      } catch (e) {
+        console.log('makers failed:', e && e.message);
+        return fail('That did not work. Please try again in a few minutes.', 503, origin);
+      }
     }
     // Accounts: sign-in by emailed link, project files, gate tracker, check-in email settings.
     if (['/login', '/verify', '/me', '/logout', '/project/save', '/project/delete', '/me/digest', '/me/watch', '/me/delete', '/stop'].includes(path)) {
