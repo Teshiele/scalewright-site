@@ -1930,6 +1930,24 @@
    ]
   },
   {
+   "id": "route-6",
+   "role": "investor",
+   "q": "We are looking at a green iron start-up. Should we back hydrogen direct reduction or an electrolysis route, given the ore they can get?",
+   "must": [
+    [
+     "dri",
+     "direct reduc"
+    ],
+    [
+     "ore",
+     "pellet"
+    ]
+   ],
+   "expect": [
+    "/routes/low-carbon-iron-steel/"
+   ]
+  },
+  {
    "id": "gen-5",
    "q": "What is the second valley and where does it start?",
    "must": [

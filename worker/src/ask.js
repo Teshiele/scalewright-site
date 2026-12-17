@@ -109,7 +109,7 @@ export function retrieve(query, context, routeJob, seat) {
     if (kind === 'patent' && !forSeat(CH[i])) continue;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
     used[kind] = (used[kind] || 0) + 1; push(i);
-    if (picked.length >= 30) break;
+    if (picked.length >= 32) break; // the 48k character budget below still caps the total
   }
   // A plant on watch in the answer: add the one patent insight that names it, if there is one.
   const plantRefs = new Set(picked.filter((i) => CH[i].kind === 'plant').map((i) => CH[i].ref));
