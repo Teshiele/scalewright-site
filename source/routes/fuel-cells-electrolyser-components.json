@@ -1,0 +1,491 @@
+{
+  "family": "fuel-cells-electrolyser-components",
+  "title": "Fuel cell and electrolyser components (MEA, catalyst coating, stacks)",
+  "challenge": "Coat catalyst onto membranes or diffusion layers with few defects and little platinum-group metal, then assemble thousands of identical cells into stacks.",
+  "industries": [
+    "hydrogen",
+    "mobility",
+    "power",
+    "chemicals"
+  ],
+  "updated": "2026-12-17",
+  "why_it_matters": "The membrane electrode assembly is where the cost and the scrap sit. For PEM electrolysers, Strategic Analysis's cost model for DOE found stack cost is dominated by catalyst, then bipolar plate, membrane and porous transport layer, at both 1 MW and 100 MW system size, and put modelled stack manufacturing cost at about USD 200 to 550/kW with most of the economies of scale arriving around 100 to 200 MW a year. DOE's own water electrolysis assessment puts today's anode loading at about 2 mg of iridium per square centimetre, or 0.5 to 0.8 g/kW, against an ultimate target of 0.125 mg/cm2 total platinum-group metal, and names automated assembly and quality control of large-area cells as scale-up problems in their own right. A coating line is also a web line: NREL's work on roll-to-roll catalyst coated membranes raised throughput more than 500 times over lab spray coating, and brought with it web handling, membrane swelling and dust problems that no lab coater sees.",
+  "evidence_ids": [
+    "rand-pioneer-cost",
+    "rand-startup"
+  ],
+  "routes": [
+    {
+      "id": "decal-transfer-ccm",
+      "name": "Decal transfer onto the membrane (coat a liner, then hot press)",
+      "summary": "Catalyst ink is coated and dried on a release liner, then the dried layer is transferred to the membrane by heat and pressure, one side at a time or both together.",
+      "unit_ops": [
+        "ink mixing and milling",
+        "coating onto release liner",
+        "drying oven",
+        "hot press or hot lamination",
+        "liner peel"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The long-standing default for catalyst coated membranes in PEM fuel cells and electrolysers. NREL's MEA automation work with HyET made double-sided catalyst coated membranes by hot pressing at 140 degrees C with 55 kg/cm2 held for 15 minutes.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 85,
+        "waste_typical": 2,
+        "note": "The coating step is well proven, but transfer yield and liner peel are the parts that behave differently on a wide web than on a press platen. Count the transfer as a new step if the line has never run it continuously."
+      },
+      "strengths": [
+        "The membrane never sees wet solvent, so it does not swell or wrinkle during coating",
+        "Coating can be inspected and rejected on the liner before any membrane is committed",
+        "Equipment and process windows are widely published and understood"
+      ],
+      "watch_outs": [
+        "Hot pressing is a batch step in an otherwise continuous line, and press time (15 minutes in NREL's work) sets the takt",
+        "Incomplete transfer leaves catalyst on the liner: a direct loss of platinum-group metal and a variable loading",
+        "Every transfer adds an interface that can delaminate in service"
+      ],
+      "failure_modes": [
+        "Partial transfer or catalyst pull-out, giving patchy loading that only shows up in cell test",
+        "Membrane creep or thinning under press pressure, which later becomes a pinhole and a crossover failure",
+        "Liner release chemistry contaminating the catalyst layer"
+      ],
+      "control": "Press temperature, pressure and dwell; liner release force measured on every batch; catalyst loading measured by X-ray fluorescence on the coated liner and again on the finished assembly, so transfer efficiency is a number and not an assumption.",
+      "safety": "Solvent vapour from the drying oven (alcohols and water are the usual carriers), and dry catalyst powder handling at the ink stage, where platinum on carbon is both a dust and an ignition risk. Hot presses are a crush and burn hazard.",
+      "patents": {
+        "note": "Crowded and old. The transfer concept itself is long published; what is still being filed covers specific layer structures, release systems and ink chemistries. Searching the ink and liner chemistry matters more than searching the press.",
+        "examples": []
+      },
+      "first_tests": [
+        "Transfer efficiency by weighing or X-ray fluorescence on the liner before and after press, at three temperatures and pressures",
+        "Peel force on the liner after storage, not just when fresh",
+        "Cross-section of the pressed assembly to measure membrane thinning under the catalyst edge"
+      ],
+      "sources": [
+        "nrel-mea-automation-2025",
+        "park-2020-iscst"
+      ]
+    },
+    {
+      "id": "direct-slot-die-ccm",
+      "name": "Direct roll-to-roll slot-die coating onto the membrane",
+      "summary": "Catalyst ink is metered through a slot die straight onto the moving membrane web and dried in line, with no liner and no transfer step.",
+      "unit_ops": [
+        "ink mixing and rheology control",
+        "slot-die coating head",
+        "web handling under tension and heat",
+        "drying oven",
+        "in-line loading and defect inspection"
+      ],
+      "maturity": "pilot",
+      "commercial_examples": "Demonstrated at NREL for electrolyser anodes: iridium oxide and Nafion inks in water and alcohol coated directly onto the membrane, with single cells reaching 1.91 V at 2 A/cm2, which the authors call comparable to spray-coated catalyst coated membranes. NREL reports throughput more than 500 times lab-scale spray.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 60,
+        "waste_typical": 2,
+        "note": "Direct coating removes a step on paper but adds two unproven ones in practice: wet ink on a swelling membrane, and in-line drying of that web. Treat the balances as unproven until a full-width roll has been coated and tested."
+      },
+      "strengths": [
+        "Removes the liner, the transfer and the hot press, and with them a whole batch step and a loss of platinum-group metal",
+        "Highly scalable with good thickness control: NREL calls slot die the most controllable of the methods it compared",
+        "Loading and uniformity can be measured in line rather than after assembly"
+      ],
+      "watch_outs": [
+        "The membrane absorbs the dispersion medium and swells, then wrinkles; NREL found the water to alcohol ratio governs how fast absorption happens, and had to use heat and web tension to control it",
+        "The ink window is narrow: NREL saw cracking with 25:75 water to 1-propanol inks, a heterogeneous layer at 10 wt% iridium oxide and agglomeration at 30 wt% with a 90:10 mix",
+        "Higher loadings are harder to coat: in NREL's compressor work, 0.1 mg Pt/cm2 coated uniformly while 0.3 mg Pt/cm2 made the ink weep at the die lip and dry non-uniformly"
+      ],
+      "failure_modes": [
+        "Ribbing, streaking or weeping at the die, giving a loading stripe down the whole roll",
+        "Membrane wrinkle set in by the oven, which then prints through every cell cut from that roll",
+        "Crack networks in the dried layer from the wrong solvent ratio, invisible until the cell loses performance"
+      ],
+      "control": "Ink rheology and solvent ratio held as a recipe, not a range; contact angle on the membrane as an incoming check; die gap, pump rate and web speed interlocked; X-ray fluorescence for loading; web tension and oven profile tuned together because they trade off against each other.",
+      "safety": "Alcohol solvents in the ink and the oven, so the dryer is a flammable atmosphere to be designed for, not an afterthought. Iridium and platinum dust at the ink stage. Web lines bring nip and entanglement hazards that a laboratory coater does not.",
+      "patents": {
+        "note": "Active. Coating catalyst directly onto membranes is being filed on by membrane and catalyst suppliers; search by applicant rather than by keyword, and expect families covering ink composition and layer structure rather than the coating head.",
+        "examples": []
+      },
+      "first_tests": [
+        "Contact angle and absorption time of the chosen ink on the actual membrane lot",
+        "Coating window map: die gap and web speed against visible defects at the target loading",
+        "A full-width roll coated, then cells cut from the start, middle and end of it and tested against each other",
+        "Dried-layer cross-section for cracks at the chosen solvent ratio"
+      ],
+      "sources": [
+        "park-2020-jps",
+        "park-2020-iscst",
+        "nrel-mea-automation-2025"
+      ]
+    },
+    {
+      "id": "ultrasonic-spray-ccm",
+      "name": "Ultrasonic or air spray coating",
+      "summary": "Catalyst ink is atomised and sprayed onto a membrane or diffusion layer in passes until the target loading is reached.",
+      "unit_ops": [
+        "ink mixing",
+        "ultrasonic or air spray head on a gantry",
+        "heated vacuum platen",
+        "loading check"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "Standard for laboratory and small production volumes, and still the performance benchmark others are measured against. In NREL's electrochemical compression work, sprayed electrodes gave the highest current density at 400 bar of the methods compared.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 90,
+        "waste_typical": 3,
+        "note": "Nothing unproven in the chemistry, but overspray is a real yield loss and the method does not scale: NREL calls spray not very scalable because of capital cost and production rate."
+      },
+      "strengths": [
+        "Forgiving of ink formulation, so a new catalyst can be tried in days",
+        "Layer structure is often the most porous and best performing of the coating methods",
+        "No liner, no press, low tooling cost for a first product"
+      ],
+      "watch_outs": [
+        "Production rate per machine is low and capital per unit of output is high, so the cost case worsens as volume grows",
+        "Overspray wastes platinum-group metal, which is the single largest stack cost item",
+        "A process developed on a spray coater often will not transfer to slot die without reformulating the ink"
+      ],
+      "failure_modes": [
+        "Loading drift between passes and across a plate, giving cell-to-cell variation inside one stack",
+        "Mud cracking when a pass is laid on a layer that has not dried",
+        "A product qualified on sprayed electrodes that cannot be requalified on a scalable method without a performance loss"
+      ],
+      "control": "Pass count and flow rate per pass, platen temperature, and loading verified by X-ray fluorescence on every plate rather than by recipe. Record the ink age: sprayed inks settle.",
+      "safety": "Aerosolised catalyst ink is the main hazard, so enclosure and extraction are not optional. Alcohol carriers make the spray booth a flammable atmosphere.",
+      "patents": {
+        "note": "Mature. Spray application of catalyst inks is long published; filings now cover ink chemistry and multilayer structures.",
+        "examples": []
+      },
+      "first_tests": [
+        "Loading uniformity across a full plate by X-ray fluorescence, not a single spot",
+        "Side-by-side cells sprayed and slot-die coated from the same ink, to see the performance gap before committing to spray",
+        "Platinum-group metal mass balance over a shift, to put a number on overspray"
+      ],
+      "sources": [
+        "nrel-mea-automation-2025",
+        "park-2020-jps"
+      ]
+    },
+    {
+      "id": "gde-coated-gdl",
+      "name": "Catalyst coated gas diffusion electrode (coat the diffusion layer, not the membrane)",
+      "summary": "Catalyst is coated onto the gas diffusion layer, which is a stable porous substrate, and the membrane is joined dry at assembly.",
+      "unit_ops": [
+        "ink mixing",
+        "slot-die or dual slot-die coating onto the diffusion layer",
+        "drying",
+        "in-line inspection",
+        "dry assembly with the membrane"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "Run roll-to-roll in the DOE laboratory roll-to-roll collaboration: ORNL slot-die coated platinum on carbon ink onto diffusion layers, including a simultaneous dual slot-die coat of catalyst layer and ionomer overlayer, reaching 0.1 mg Pt/cm2 across multiple electrodes from 8 wt% slurries.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 70,
+        "waste_typical": 2,
+        "note": "The substrate does not swell, which removes the hardest part of direct membrane coating, but ink soaks into a porous layer and the loading uniformity reported in the collaboration was poor at small coating gaps."
+      },
+      "strengths": [
+        "The substrate is dimensionally stable, so web handling is ordinary rather than delicate",
+        "Coating defects can be found and cut out before the membrane is committed",
+        "Dual slot-die allows a catalyst layer and an ionomer overlayer in one pass"
+      ],
+      "watch_outs": [
+        "Loading control is the weak point: the collaboration reported 4 to 7 percent loading variation at larger coating gaps but 10 to 40 percent at smaller gaps, with the larger gaps also running too rich at 0.351 mg Pt/cm2 mean",
+        "Ink penetrates into the diffusion layer, so some catalyst sits where it cannot work",
+        "NREL found catalyst layers without an ionomer overlayer performed better than those with one, so the dual-coat advantage is not free"
+      ],
+      "failure_modes": [
+        "Streaking in the land areas, reported in the collaboration's coating trials",
+        "Catalyst buried in the substrate, giving a loading that looks right by X-ray fluorescence and wrong in a cell",
+        "Poor membrane-to-electrode contact at assembly, because the join is made dry"
+      ],
+      "control": "Coating gap chosen deliberately against the loading variation it brings, ink viscosity and solids content held tightly, and in-line loading measurement across the web width rather than at one lane.",
+      "safety": "Solvent and dust as for other ink routes. Carbon-based diffusion layers are combustible and shed fibres.",
+      "patents": {
+        "note": "Active on ink and layer structure. Dry-processed variants are being filed on separately (see the dry electrode route).",
+        "examples": []
+      },
+      "first_tests": [
+        "Loading variation measured across the full web width at two coating gaps before fixing the design",
+        "Cross-section to measure how far the ink has penetrated into the diffusion layer",
+        "Cells built with and without an ionomer overlayer from the same coating run"
+      ],
+      "sources": [
+        "doe-r2r-fy2020",
+        "lbnl-rif-defects"
+      ]
+    },
+    {
+      "id": "dry-electrode",
+      "name": "Dry or solvent-lean electrode processing",
+      "summary": "Catalyst, ionomer and binder are blended as powders and formed into a layer with little or no solvent, removing most of the drying duty.",
+      "unit_ops": [
+        "dry powder blending",
+        "optional light slurry or fibrillation step",
+        "coating or calendering onto the substrate",
+        "lamination"
+      ],
+      "maturity": "lab",
+      "commercial_examples": "Being filed on rather than published: Hyzon Motors' US 11,777,104 B2, granted 2023, claims dry blending a powder of catalyst, ionomer and polyether, then forming a slurry with a liquid carrier, coating and drying it. The same idea is already commercial in lithium battery electrodes, which is where the equipment knowledge sits.",
+      "rand": {
+        "new_steps_typical": 3,
+        "solids": true,
+        "balances_pct_typical": 30,
+        "waste_typical": 1,
+        "note": "Almost everything here is new at once: powder handling, a forming step with no published process window for this chemistry, and no in-line measurement developed for it. The waste case is the attraction, not the readiness."
+      },
+      "strengths": [
+        "Removes most of the solvent, the oven and the solvent recovery plant, which is a large share of a coating line's capital and energy",
+        "No wet ink means no membrane swelling, so direct coating onto the membrane becomes conceivable",
+        "Powder processing equipment is already proven at scale in battery electrode plants"
+      ],
+      "watch_outs": [
+        "No public process window: the patent literature describes the method, not the operating limits",
+        "Dry powder handling of platinum-group metals needs containment that a coating line does not have",
+        "Layer porosity and ionomer distribution, which set performance, are harder to control without a solvent"
+      ],
+      "failure_modes": [
+        "Non-uniform ionomer distribution, giving a layer with the right loading and the wrong performance",
+        "Powder segregation in the blend, so the first and last metres of a run differ",
+        "Dust explosion in powder handling if the blend's explosibility was never measured"
+      ],
+      "control": "Blend uniformity measured on samples through the batch, calender gap and temperature, and layer porosity measured rather than inferred. Until in-line measurement exists, this route needs more offline testing per metre than any other here.",
+      "safety": "This is the one route in the family where combustible dust is the leading hazard rather than a side issue: measure Kst and minimum ignition energy on the actual blend before any scale-up, and design the handling around the result.",
+      "patents": {
+        "note": "Early and active, so freedom to operate deserves a real search before committing. One granted US patent was verified for this entry; others are likely pending.",
+        "examples": [
+          {
+            "number": "US 11,777,104 B2",
+            "title": "Dry fuel cell electrodes and methods of manufacture",
+            "assignee": "Hyzon Motors Inc. (current assignee listed as Horizon New Energy Technologies (Hong Kong) Ltd)",
+            "year": 2023,
+            "url": "https://patents.google.com/patent/US11777104B2/en"
+          }
+        ]
+      },
+      "first_tests": [
+        "Dust explosibility (Kst, minimum ignition energy) on the actual powder blend, before anything else",
+        "Blend uniformity through a batch, by assay on samples taken at intervals",
+        "A short formed layer tested in a cell against a wet-coated control from the same catalyst lot"
+      ],
+      "sources": [
+        "patent-us11777104",
+        "doe-r2r-fy2020"
+      ]
+    },
+    {
+      "id": "ptl-bpp-coating",
+      "name": "Coated titanium porous transport layers and bipolar plates",
+      "summary": "Sintered porous titanium and the plates around it are given thin precious-metal coatings by physical vapour deposition to stop oxidation and keep contact resistance low.",
+      "unit_ops": [
+        "titanium powder sintering or felt forming",
+        "cleaning and etching",
+        "physical vapour deposition of platinum or gold",
+        "contact resistance test"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "Standard in PEM electrolyser stacks. Strategic Analysis's DOE cost model assumes a 1 mm sintered porous titanium anode layer at 50 percent porosity with a 100 nm platinum coating, 30-mil etched titanium bipolar plates, and 25 nm gold on the cathode plate with 25 nm platinum on the anode; NREL's model of the same stack assumed 30 percent porosity and a 100 nm gold coating instead.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 75,
+        "waste_typical": 2,
+        "note": "Sintering and coating are each ordinary industrially; what is not ordinary is doing both to this tolerance at gigawatt volume. DOE names automated assembly and large-area quality control as live scale-up problems."
+      },
+      "strengths": [
+        "Uses established powder metallurgy and vapour deposition industries rather than inventing a process",
+        "Coating thickness is small enough that metal cost is dominated by the catalyst, not the coating",
+        "Contact resistance can be measured directly, so the process has an honest in-line test"
+      ],
+      "watch_outs": [
+        "Titanium porous layers must be coated or they oxidise, and the coating adds both cost and resistance, as DOE's assessment states plainly",
+        "Cost models disagree about the right porosity and coating metal, which is a sign the design is not settled: the two public models differ on both and that difference is part of why one stack estimate is about 1.5 times the other",
+        "Titanium machining and etching generate fines that are a fire risk and a yield loss"
+      ],
+      "failure_modes": [
+        "Coating coverage missing inside the pore structure, so oxidation starts where it cannot be inspected",
+        "Rising cell resistance over months as an under-coated layer passivates",
+        "Plate flatness drifting out of tolerance, so clamping load is uneven across a large-area cell"
+      ],
+      "control": "Coating thickness by witness coupon in every deposition run, through-pore coverage checked by cross-section on a sample, and area-specific contact resistance tested on each lot rather than at qualification only.",
+      "safety": "Titanium fines are pyrophoric. Vapour deposition means vacuum systems and high voltage, and etching means acid handling, so three distinct hazard regimes sit in one cell.",
+      "patents": {
+        "note": "Coatings and porous layer structures are being filed on actively by stack makers and metal suppliers. Treat the specific coating stack as the patented part, not the deposition method.",
+        "examples": []
+      },
+      "first_tests": [
+        "Area-specific contact resistance before and after an accelerated oxidation hold",
+        "Cross-section of a coated porous layer to see how far the coating reaches into the pores",
+        "Flatness and thickness distribution across a full-size plate, not a coupon"
+      ],
+      "sources": [
+        "sa-h2-cost-2021",
+        "doe-electrolysis-assessment"
+      ]
+    },
+    {
+      "id": "inline-qc-web",
+      "name": "In-line inspection and defect rejection on the web",
+      "summary": "Not a coating route but the step that decides whether any of them is economic: finding coating defects, pinholes and loading errors while the web is moving, and cutting them out before they become cells.",
+      "unit_ops": [
+        "line-scan optical inspection",
+        "X-ray fluorescence loading measurement",
+        "infrared thermography with reactive flow",
+        "defect mapping and downstream rejection"
+      ],
+      "maturity": "pilot",
+      "commercial_examples": "NREL's MEA automation work used linear camera scanning at 2400 pixels per inch, about 11 micrometres a pixel, and detected defects and foreign objects, with dust the main obstacle. The reactive impinging flow method developed by Lawrence Berkeley, Tufts and NREL detects reduced-loading defects in gas diffusion electrodes by infrared thermography at web speeds of 3.048 and 9.144 m/min.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 50,
+        "waste_typical": 1,
+        "note": "The measurement physics is demonstrated; the integration is not. Treat in-line inspection as a development project in its own right, not as a camera bought with the coater."
+      },
+      "strengths": [
+        "Turns scrap from a yield number discovered at cell test into a metre of web cut out at the coater",
+        "Loading measurement by X-ray fluorescence gives a direct read on the most expensive material in the stack",
+        "Reactive impinging flow detects a defect type, low catalyst loading, that optical inspection cannot see at all"
+      ],
+      "watch_outs": [
+        "Dust defeats optical inspection: NREL found dust control the main problem and the glass encapsulation used to suppress it was not viable roll-to-roll",
+        "Sensitivity depends on the arrangement, not just the sensor: the reactive flow work needed blocking substrates on both sides of the electrode for a fourfold temperature differential before small defects could be seen",
+        "A detected defect is only useful if the line can map it and the downstream cutter can act on the map"
+      ],
+      "failure_modes": [
+        "Defects below the detection limit passing through and failing in service as crossover",
+        "False rejects from dust, which quietly destroy yield while looking like quality control working",
+        "A defect map that does not survive the slitting and cutting steps, so the bad metre is built anyway"
+      ],
+      "control": "Resolution matched to the smallest defect that matters, measured against seeded defects rather than assumed: NREL's test membranes carried deliberate pinholes of 25, 100 and 250 micrometres, and a 120 micrometre tool made one of 111 micrometres actual diameter. Dust control designed into the enclosure from the start.",
+      "safety": "The reactive flow method uses a hydrogen, oxygen and nitrogen mixture held below 4 percent hydrogen to stay non-flammable: that limit is the safety case, so gas blending and interlocks need the same care as the measurement.",
+      "patents": {
+        "note": "Detection methods have been filed on by national laboratories and equipment makers. Check before building, because several methods here originate in funded programmes with patent estates.",
+        "examples": []
+      },
+      "first_tests": [
+        "Seeded defect panel of known pinhole sizes run through the inspection at full web speed",
+        "Dust count in the coating enclosure over a shift, before buying a camera",
+        "A trial where the defect map is actually used to reject material downstream, end to end"
+      ],
+      "sources": [
+        "nrel-mea-automation-2025",
+        "lbnl-rif-defects"
+      ]
+    }
+  ],
+  "decision_guide": [
+    {
+      "if": "First product, low volume, and the catalyst or ink is still changing",
+      "prefer": "ultrasonic-spray-ccm",
+      "why": "Forgiving of formulation and cheap to tool, and it is still the performance benchmark; accept that it will not scale and plan the transfer early."
+    },
+    {
+      "if": "Volume is rising and the membrane is thin or swells badly",
+      "prefer": "decal-transfer-ccm",
+      "why": "The membrane never meets wet ink, and coating can be inspected on the liner before any membrane is committed."
+    },
+    {
+      "if": "Volume justifies a web line and the team can own ink rheology",
+      "prefer": "direct-slot-die-ccm",
+      "why": "It removes the liner, the transfer and the press, and NREL measured more than 500 times the throughput of lab spray, but the ink and web window is narrow."
+    },
+    {
+      "if": "The membrane cannot be coated wet at all, or the cell design joins dry",
+      "prefer": "gde-coated-gdl",
+      "why": "A porous substrate does not swell, so web handling is ordinary; budget for the loading variation that comes with the coating gap."
+    },
+    {
+      "if": "Solvent recovery or oven energy is the cost that breaks the case",
+      "prefer": "dry-electrode",
+      "why": "It removes most of the drying duty, but nothing about its operating window is public, so treat it as research with a dust hazard, not a process choice."
+    },
+    {
+      "if": "Any of the above at volume",
+      "prefer": "inline-qc-web",
+      "why": "Without in-line loading and defect detection the scrap is discovered at cell test, where the platinum-group metal is already spent."
+    }
+  ],
+  "unexplored": [
+    {
+      "idea": "In-line dust control good enough for 10 micrometre defect detection on a moving web",
+      "why_thin": "NREL found dust the main obstacle to camera inspection and the glass encapsulation that suppressed it was not viable roll-to-roll; it expects 10 micrometre defects to be detectable only with proper in-line dust control.",
+      "source": "nrel-mea-automation-2025"
+    },
+    {
+      "idea": "Slot-die coating at high catalyst loading",
+      "why_thin": "In NREL's work 0.1 mg Pt/cm2 coated uniformly while 0.3 mg Pt/cm2 made the ink weep at the die lip and dry unevenly, and electrolyser anodes need around 2 mg Ir/cm2 today.",
+      "source": "nrel-mea-automation-2025"
+    },
+    {
+      "idea": "Loading uniformity on porous diffusion layers at small coating gaps",
+      "why_thin": "The DOE roll-to-roll collaboration reported 10 to 40 percent loading variation at small gaps against 4 to 7 percent at larger ones, with the larger gaps running too rich.",
+      "source": "doe-r2r-fy2020"
+    },
+    {
+      "idea": "Published operating windows for dry-processed fuel cell electrodes",
+      "why_thin": "The method appears in granted patents but not in process literature, so porosity, ionomer distribution and the forming window have no public baseline.",
+      "source": "patent-us11777104"
+    },
+    {
+      "idea": "An agreed design for coated porous transport layers",
+      "why_thin": "Two public cost models of the same stack assume different porosity (50 against 30 percent) and different coating metals (platinum against gold), and that disagreement is part of why one stack estimate is about 1.5 times the other.",
+      "source": "sa-h2-cost-2021"
+    }
+  ],
+  "source_list": {
+    "nrel-mea-automation-2025": {
+      "title": "Membrane Electrode Assembly Manufacturing Automation Technology for the Electrochemical Compression of Hydrogen (NREL/TP-5900-95403)",
+      "publisher": "National Renewable Energy Laboratory with HyET Hydrogen USA, CRADA final report",
+      "year": 2025,
+      "url": "https://docs.nrel.gov/docs/fy25osti/95403.pdf"
+    },
+    "park-2020-jps": {
+      "title": "Roll-to-roll production of catalyst coated membranes for low-temperature electrolyzers",
+      "publisher": "Journal of Power Sources 479 (Park, Kang, Bender, Ulsh and Mauger, NREL)",
+      "year": 2020,
+      "url": "https://www.osti.gov/pages/biblio/1665785-roll-roll-production-catalyst-coated-membranes-low-temperature-electrolyzers"
+    },
+    "park-2020-iscst": {
+      "title": "Roll-to-Roll Direct Coating of Catalyst Inks on Membrane Films: Progress and Challenges",
+      "publisher": "National Renewable Energy Laboratory, 20th International Coating Science and Technology Symposium",
+      "year": 2020,
+      "url": "https://nrel.gov/docs/fy21osti/77527.pdf"
+    },
+    "doe-r2r-fy2020": {
+      "title": "DOE roll-to-roll advanced materials manufacturing laboratory collaboration, FY 2020 report (the PDF's visible text carries no formal title page)",
+      "publisher": "Oak Ridge National Laboratory with Argonne, Lawrence Berkeley, NREL and Sandia",
+      "year": 2020,
+      "url": "https://info.ornl.gov/sites/publications/Files/Pub153659.pdf"
+    },
+    "lbnl-rif-defects": {
+      "title": "Reactive impinging-flow technique for polymer-electrolyte-fuel-cell electrode-defect detection",
+      "publisher": "Journal of Power Sources 332 (Lawrence Berkeley National Laboratory, Tufts University and NREL)",
+      "year": null,
+      "url": "https://www.osti.gov/servlets/purl/1329463"
+    },
+    "sa-h2-cost-2021": {
+      "title": "Final Summary Report for H2 Production Pathways Cost Analysis (2016-2021)",
+      "publisher": "Strategic Analysis Inc. for the US DOE Hydrogen and Fuel Cell Technologies Office",
+      "year": 2021,
+      "url": "https://www.osti.gov/servlets/purl/2280867"
+    },
+    "doe-electrolysis-assessment": {
+      "title": "Hydrogen Shot: Water Electrolysis Technology Assessment",
+      "publisher": "US Department of Energy, Hydrogen and Fuel Cell Technologies Office",
+      "year": null,
+      "url": "https://www.energy.gov/sites/default/files/2024-12/hydrogen-shot-water-electrolysis-technology-assessment.pdf"
+    },
+    "patent-us11777104": {
+      "title": "US 11,777,104 B2, Dry fuel cell electrodes and methods of manufacture",
+      "publisher": "United States Patent and Trademark Office, via Google Patents (assignee Hyzon Motors Inc.)",
+      "year": 2023,
+      "url": "https://patents.google.com/patent/US11777104B2/en"
+    }
+  }
+}
