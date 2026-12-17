@@ -91,11 +91,26 @@
    "publisher": "Biofuels Digest",
    "date": "2017-11-08",
    "url": "https://www.biofuelsdigest.com/bdigest/2017/11/08/gevo-switches-to-ethanol-at-lucerne-as-it-waits-for-isobutanol-market-to-catch-up/"
+  },
+  {
+   "title": "Gevo, Inc. prospectus (Form 424B4)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2011-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001392380/000119312511029300/d424b4.htm"
+  },
+  {
+   "title": "Gevo, Inc. annual report for 2012 (Form 10-K)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2013-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001392380/000119312513124921/d445599d10k.htm"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The retrofitted first plant met contamination and then a thin market.",
  "metrics": {
-  "nameplate": "partly"
+  "nameplate": "partly",
+  "cost_plan_usd_m": 17,
+  "cost_final_usd_m": 56.1,
+  "note": "Retrofit plan in the February 2011 IPO prospectus: about $17 million to convert Luverne to 18 million gallons a year of isobutanol, after buying the plant for about $20.7 million. Capital spent on the retrofit to 31 December 2012 was about $56.1 million, of which about $21.7 million went on design features specific to the plant. Isobutanol start-up began in May 2012 and was paused in September 2012; the plant never ran at design, so no cost growth is coded."
  }
 }
