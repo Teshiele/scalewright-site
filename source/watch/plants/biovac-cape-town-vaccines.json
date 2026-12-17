@@ -1,0 +1,64 @@
+{
+ "slug": "biovac-cape-town-vaccines",
+ "name": "Biovac integrated multi-vaccine plant",
+ "org": "The Biovac Institute",
+ "tech": "Drug substance and fill-finish for oral cholera vaccine, with other vaccines planned",
+ "sector": "pharma",
+ "country": "South Africa",
+ "place": "Cape Town",
+ "lat": -33.94,
+ "lon": 18.5,
+ "status": "building",
+ "gate": "D",
+ "capacity": "Biovac says 30 to 40 million doses a year of oral cholera vaccine when fully operating, with a possible rise to 60 million; the facility is to include a drug substance suite and a glass vial fill-and-finish suite",
+ "target": "Finish the oral cholera facility, which the company expects in 2028, then add pneumonia, meningitis, polio and rotavirus vaccines.",
+ "watch": [
+  "financing",
+  "quality",
+  "ramp-up"
+ ],
+ "why": "Africa's first fully integrated vaccine plant, making drug substance rather than only filling vaccines made elsewhere.",
+ "updates": [
+  {
+   "date": "2026-04-16",
+   "status": "building",
+   "text": "Biovac announced a financing package for its Cape Town expansion: a EUR 75 million (R1.45 billion) quasi-equity investment from the European Investment Bank Group and a US$20 million loan from the International Finance Corporation. Business Day reported Biovac aims to spend US$150 million on new infrastructure, with the expansion expected to cost up to US$253 million, and is building on vacant land recently bought from the City of Cape Town. The first facility is for oral cholera vaccine in squeezable plastic tubes. Chief executive Morena Makhoana put capacity at 30 to 40 million doses a year, possibly rising to 60 million, with completion expected in 2028 and about 350 new jobs; all of those are the company's figures. Government holds 47.5% and the Kahma group 52.5%.",
+   "src": [
+    "bd-2026-04"
+   ]
+  },
+  {
+   "date": "2026-04-20",
+   "status": "building",
+   "text": "Fierce Pharma reported the package as US$108.3 million in total from the IFC, the EIB Group and the European Commission, and described the plant as Africa's first fully integrated vaccine plant, making oral cholera vaccine first and polio, pneumonia and meningitis later. It gave capacity as up to 40 million doses a year and completion by 2028, both company figures, and said Biovac claims this would address about 40% of the global cholera vaccine supply gap.",
+   "src": [
+    "fp-2026-04"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bd-2026-04",
+   "title": "Biovac launches ambitious new expansion plan",
+   "publisher": "TimesLIVE / Business Day",
+   "date": "2026-04-16",
+   "url": "https://www.timeslive.co.za/news/sci-tech/2026-04-16-biovac-launches-ambitious-new-expansion-plan/"
+  },
+  {
+   "id": "fp-2026-04",
+   "title": "Biovac nets $108M finance package to build Africa's first fully integrated vaccine plant",
+   "publisher": "Fierce Pharma",
+   "date": "2026-04-20",
+   "url": "https://www.fiercepharma.com/manufacturing/biovac-nets-108m-finance-package-build-africas-first-fully-integrated-vaccine-plant"
+  }
+ ],
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "US$108m of development finance against an expansion expected to cost up to US$253m. The gap, and who fills it, is the question to ask first.",
+  "board": "Moving from fill-finish to drug substance changes the regulatory and quality burden entirely. Ask what prequalification needs and when it starts.",
+  "cto-founder": "One product first, in one presentation, with four more vaccines behind it. Sequencing products through one plant is the plan to stress-test.",
+  "engineer": "A drug substance suite and a glass vial fill-and-finish suite in one plant, so changeover, containment and utilities design decide the real capacity.",
+  "scientist": "Oral cholera vaccine in squeezable tubes is a different presentation from vials; stability and process work are not read across from fill-finish experience.",
+  "policy": "A direct test of whether development finance can build African vaccine manufacturing: the company says it would cover about 40% of the global cholera supply gap."
+ }
+}

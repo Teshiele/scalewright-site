@@ -1,0 +1,64 @@
+{
+ "slug": "oxford-pv-brandenburg",
+ "name": "Brandenburg an der Havel perovskite tandem module line",
+ "org": "Oxford PV",
+ "tech": "Perovskite-on-silicon tandem solar cells and modules",
+ "sector": "solar-wind",
+ "country": "Germany",
+ "place": "Brandenburg an der Havel",
+ "lat": 52.41,
+ "lon": 12.56,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Oxford PV's own announcement calls the site a megawatt-scale pilot line; PV Tech reported it as a 100 MW facility. First market modules are 72-cell at 24.5% module efficiency, against a company record of 26.9%",
+ "target": "Supply more utility, specialty and pilot residential customers from Brandenburg while taking the process to a gigawatt-scale plant, which the chief executive said would be running in 2026 or 2027.",
+ "watch": [
+  "quality",
+  "unit-economics",
+  "ramp-up"
+ ],
+ "why": "The first commercial sale of perovskite-silicon tandem modules, from the line that has to prove the process before a gigawatt plant is built.",
+ "updates": [
+  {
+   "date": "2024-09-05",
+   "status": "operating",
+   "text": "Oxford PV announced the first commercial shipment of perovskite-silicon tandem panels, to a US customer, made at Brandenburg an der Havel. The company says it has been developing and commercialising the technology since 2014, that the panels are 72-cell at 24.5% module efficiency against a record of 26.9%, and that they produce up to 20% more energy than a standard silicon panel. Its announcement describes the site as a megawatt-scale pilot line, with gigawatt scale planned at a future site and no date given.",
+   "src": [
+    "opv-2024-09"
+   ]
+  },
+  {
+   "date": "2024-09-05",
+   "status": "operating",
+   "text": "PV Tech reported the same shipment, named the customer only as an undisclosed US company buying for a utility-scale project, described Brandenburg as a 100 MW facility serving as a modelling site for larger manufacturing, and reported the chief executive as saying a gigawatt-scale plant would be running in 2026 to 2027. No shipment quantity was given.",
+   "src": [
+    "pvt-2024-09"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "opv-2024-09",
+   "title": "20% more powerful tandem solar panels enter commercial use for the first time in the US",
+   "publisher": "Oxford PV (company announcement)",
+   "date": "2024-09-05",
+   "url": "https://oxfordpv.com/news/20-more-powerful-tandem-solar-panels-enter-commercial-use-first-time-us"
+  },
+  {
+   "id": "pvt-2024-09",
+   "title": "Oxford PV ships first commercial perovskite tandem modules",
+   "publisher": "PV Tech",
+   "date": "2024-09-05",
+   "url": "https://www.pv-tech.org/oxford-pv-ships-first-commercial-perovskite-tandem-modules/"
+  }
+ ],
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "Ten years from 2014 to a first commercial shipment, from a line the company itself calls megawatt-scale. The gigawatt plant is where the economics are decided, not here.",
+  "board": "Two descriptions of the same site, a pilot line and a 100 MW facility, are worth reconciling before any capacity claim is repeated.",
+  "cto-founder": "A small line sold into real projects first, then scale. It buys field data that no accelerated test gives you.",
+  "engineer": "Tandem modules add perovskite deposition on top of a silicon cell line. Film uniformity over full module area is the step that decides yield.",
+  "scientist": "Market modules are 24.5% efficient against a 26.9% record, so about two points are lost between the record device and the product.",
+  "policy": "Europe's first commercial tandem module line, and a test of whether the technology can be manufactured here rather than only invented here."
+ }
+}
