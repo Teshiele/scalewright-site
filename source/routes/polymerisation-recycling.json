@@ -1,0 +1,490 @@
+{
+ "family": "polymerisation-recycling",
+ "title": "Polymerisation and polymer recycling (mechanical, solvent-based, depolymerisation)",
+ "challenge": "Control molecular weight and heat at scale, or turn mixed waste into resin buyers accept.",
+ "industries": [
+  "chemicals",
+  "materials",
+  "packaging",
+  "textiles"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Mechanical recycling of clean PET bottles is mature and cheap. Everything harder, such as mixed plastics, polypropylene and coloured polyester, now runs through first plants, and their record is mixed: solids feed preparation and run rates have been the common failure, not the core chemistry. New bio-based polymers face a different problem: one maker has scaled PLA twice, while PHA ran out of money building its second plant.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "danimer-pha",
+  "avantium-fdca"
+ ],
+ "routes": [
+  {
+   "id": "mechanical-pet-bottle-to-bottle",
+   "name": "Mechanical bottle-to-bottle PET recycling with decontamination",
+   "summary": "Sort, wash and flake used PET bottles, then decontaminate and raise the viscosity under vacuum and heat so the pellets can go back into food-contact bottles.",
+   "unit_ops": [
+    "bale opening and sorting",
+    "grinding to flake",
+    "hot washing",
+    "vacuum decontamination and viscosity build (solid-state)",
+    "pelletising or direct preform feed"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Erema says a dozen Vacurema lines of 4 to 6 t an hour installed since 2020 make almost 350,000 t a year of rPET, and that the process meets European and North American food-safety requirements (vendor claim, Recycling Today, 2025). Chemco's plant at Sanand, Gujarat, India, is described as processing more than 1 billion bottles a year into food-grade rPET (company claim, Recycling Today, 2025).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Mature equipment sold as packages; the risk is feed quality and food-contact approval, not the process."
+   },
+   "strengths": [
+    "Lowest energy and cost of the recycling routes",
+    "Equipment bought as proven packages with food-contact approvals",
+    "Large installed base worldwide"
+   ],
+   "watch_outs": [
+    "Needs clean, sorted bottle feed; coloured and multilayer PET degrade quality",
+    "Polymer quality drops with each cycle",
+    "Feed price follows collection systems and virgin PET prices"
+   ],
+   "failure_modes": [
+    "Contaminated or wet feed lowering yield and quality",
+    "Yellowing or low viscosity in the product",
+    "Bale supply shortfalls"
+   ],
+   "control": "Feed sorting quality, wash temperature and chemistry, decontamination time and vacuum, intrinsic viscosity.",
+   "safety": "Rotating machinery, hot caustic wash, dust from grinding.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run your actual bale feed through a supplier's test line",
+    "Check the product against the food-contact approval you need",
+    "Measure yield loss from labels, caps and fines"
+   ],
+   "sources": [
+    "rt-erema-2025",
+    "rt-chemco-2025"
+   ]
+  },
+  {
+   "id": "solvent-purification-pp",
+   "name": "Solvent purification of polypropylene",
+   "summary": "Dissolve used polypropylene in a solvent under pressure, remove colour, odour and other polymers, and recover clean resin close to virgin quality.",
+   "unit_ops": [
+    "feed preparation and compaction",
+    "dissolution in solvent under pressure",
+    "filtration and extraction of contaminants",
+    "co-product (polyethylene) removal",
+    "solvent recovery",
+    "pelletising"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "PureCycle, Ironton, Ohio, US: nameplate 107 million lb a year. Mechanical completion in Q2 2023 and first pellets in June 2023; a leak in November 2023, a missed bondholder production test in December, a reliability shutdown in April 2024, and a restart in May 2024 (Resource Recycling, 2024). It made a record 7.2 million lb in Q3 2025 (company update, Recycling Today, 2025).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "Solids feed, a new combination of steps and little prior plant data: high cost-growth and slow-ramp risk."
+   },
+   "strengths": [
+    "Near-virgin resin from post-consumer polypropylene",
+    "A physical process, so the polymer chain is kept",
+    "Polypropylene has few other high-quality recycling routes"
+   ],
+   "watch_outs": [
+    "Ironton's best quarter in 2025 was about 7 million lb, against a 107 million lb a year nameplate",
+    "Solids handling and feed preparation caused repeated stops",
+    "Large solvent inventory under pressure"
+   ],
+   "failure_modes": [
+    "Leaks and mechanical failures in solids handling",
+    "Co-product removal holding back throughput",
+    "Missed production tests tied to bond financing"
+   ],
+   "control": "Feed composition, dissolution temperature and pressure, filtration performance, solvent recovery and losses.",
+   "safety": "Flammable solvent under pressure, leaks, dust from feed handling.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run long campaigns on real mixed feed, not clean pilot feed",
+    "Measure solvent loss per tonne",
+    "Test the solids handling and co-product removal at full rate before committing to a schedule"
+   ],
+   "sources": [
+    "rr-purecycle-2024",
+    "rt-purecycle-2025"
+   ]
+  },
+  {
+   "id": "pyrolysis-mixed-plastics",
+   "name": "Pyrolysis of mixed plastics to oil",
+   "summary": "Heat mixed plastic waste without air to crack it into an oil and gas, sold as fuel or as feed for steam crackers.",
+   "unit_ops": [
+    "feed sorting, shredding and drying",
+    "pyrolysis reactor",
+    "condensation of oil",
+    "gas handling and use as fuel",
+    "char removal",
+    "oil upgrading or blending"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Brightmark, Ashley, Indiana, US: financed with USD 185 million of state bonds (2019) and about USD 211 million of parent equity. Its subsidiaries said it was running at 5% of capacity when they filed for bankruptcy in March 2025, and the parent kept it with a winning bid of about USD 14.3 million (Waste Dive, 2025).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 3,
+    "note": "Variable solids feed, char and fouling, and products whose quality depends on the feed: classic slow-ramp risks."
+   },
+   "strengths": [
+    "Takes mixed and dirty plastics that mechanical recycling cannot",
+    "Product oil can feed existing refineries and crackers",
+    "Simple reactor concept"
+   ],
+   "watch_outs": [
+    "Ashley ran at about 5% of capacity before bankruptcy",
+    "Feed preparation and char handling are hard",
+    "Oil quality varies with the feed and needs upgrading"
+   ],
+   "failure_modes": [
+    "Fouling and coking of reactors and condensers",
+    "Feed contaminants (chlorine, moisture) damaging equipment and oil quality",
+    "Revenue too low to service debt at low run rates"
+   ],
+   "control": "Feed moisture and composition, reactor temperature and residence time, condenser performance, char removal.",
+   "safety": "Flammable gases and oils at high temperature, hydrogen chloride from PVC, fires in feed storage.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a continuous pilot for weeks on the real feed mix",
+    "Measure chlorine and contaminants in the oil against buyer specifications",
+    "Model revenue at 25% and 50% of nameplate, not only at nameplate"
+   ],
+   "sources": [
+    "wd-brightmark-2025"
+   ]
+  },
+  {
+   "id": "pet-methanolysis",
+   "name": "PET depolymerisation by methanolysis",
+   "summary": "Break hard-to-recycle polyester waste back into its monomers with methanol, purify them, and make new virgin-quality polyester.",
+   "unit_ops": [
+    "feed preparation and densifying",
+    "methanolysis reactor",
+    "monomer distillation and purification",
+    "polymerisation to new polyester"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Eastman, Kingsport, Tennessee, US: on-spec initial production in March 2024, described by the company as the world's largest polyester molecular recycling plant (company release, 2024). In July 2024 the CEO said it ran at about 70% when all units ran together, after problems with feed preparation, unsuitable feed sources, a product transfer issue and plugging (S&P Global, 2024).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Known chemistry run by an experienced polyester maker; the solids feed front end is where the first plant struggled."
+   },
+   "strengths": [
+    "Takes coloured and mixed polyester that mechanical recycling rejects",
+    "Makes virgin-quality monomers, so food contact is easier",
+    "Built inside an existing polyester site with its utilities and buyers"
+   ],
+   "watch_outs": [
+    "Feed preparation caused the early problems",
+    "Higher energy and cost than mechanical recycling",
+    "Depends on a steady supply of the right waste grades"
+   ],
+   "failure_modes": [
+    "Plugging and handling problems with waste feed",
+    "Feed contaminants reaching the reactor",
+    "Run rates held down by one weak unit"
+   ],
+   "control": "Feed quality and densification, reactor temperature, methanol ratio, distillation purity.",
+   "safety": "Flammable methanol at temperature and pressure, dust in feed handling.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Test every feed source for fitness before contracting it",
+    "Run the feed preparation line at scale before the reactor",
+    "Check monomer purity against virgin specifications"
+   ],
+   "sources": [
+    "bw-eastman-2024",
+    "spg-eastman-2024"
+   ]
+  },
+  {
+   "id": "enzymatic-pet-depolymerisation",
+   "name": "Enzymatic PET depolymerisation",
+   "summary": "Use an engineered enzyme in water at mild temperature to break PET waste into its monomers, then purify and repolymerise them.",
+   "unit_ops": [
+    "feed grinding and amorphisation",
+    "enzymatic depolymerisation reactor",
+    "monomer recovery and purification",
+    "enzyme production",
+    "repolymerisation (by partners)"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Carbios demonstration plant, Clermont-Ferrand, France, from September 2021: a 20 m³ reactor handling about 2 t of PET a cycle, to produce the process design package for a 40,000 t a year reference unit (Textile World, 2021). The first industrial plant at Longlaville was delayed again; in January 2026 commissioning was targeted for the first half of 2028, with pre-sales covering close to 50% of capacity and EUR 42.5 million of public aid confirmed (CHEManager, 2026).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 2,
+    "note": "New biocatalyst, solids feed and a long jump from 2 t batches to a 40,000 t a year plant."
+   },
+   "strengths": [
+    "Mild conditions and water as the medium",
+    "Works on coloured, mixed PET such as textiles",
+    "Makes monomers for virgin-quality PET"
+   ],
+   "watch_outs": [
+    "Scale jump from a 20 m³ demo to a commercial plant",
+    "Enzyme cost and supply at scale",
+    "The first plant has been delayed repeatedly"
+   ],
+   "failure_modes": [
+    "Enzyme activity lower or slower at plant scale",
+    "Feed pre-treatment cost higher than modelled",
+    "Financing gaps delaying construction"
+   ],
+   "control": "Temperature, pH, enzyme dosing, solids loading, conversion over time.",
+   "safety": "Generally mild; usual hazards of solids handling and caustic or acid used for pH control.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure conversion and enzyme use per tonne on your feed",
+    "Model enzyme cost at plant scale",
+    "Check monomer purity against bottle-grade specifications"
+   ],
+   "sources": [
+    "tw-carbios-2021",
+    "chem-carbios-2026"
+   ]
+  },
+  {
+   "id": "pla-fermentation-polymerisation",
+   "name": "Polylactic acid (PLA) from fermented sugar",
+   "summary": "Ferment sugar to lactic acid, convert it to lactide, and polymerise the lactide to PLA in one integrated plant.",
+   "unit_ops": [
+    "sugar preparation",
+    "lactic acid fermentation",
+    "lactic acid purification",
+    "lactide formation and purification",
+    "ring-opening polymerisation",
+    "pelletising"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "NatureWorks' second plant, in the Nakhon Sawan BioComplex, Thailand, integrates lactic acid from local sugarcane, lactide and polymer, at about 75,000 t a year; the company calls itself the first PLA maker to build a second plant of this scale (SpecialChem, 2026).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "The process is proven at one maker; a second integrated plant repeats a known design in a new place."
+   },
+   "strengths": [
+    "A proven bio-based polymer at tens of thousands of tonnes",
+    "Integrated plant controls the full chain from sugar",
+    "Uses existing plastics converting equipment"
+   ],
+   "watch_outs": [
+    "Few producers at scale",
+    "Market demand and price against fossil plastics",
+    "Composting and end-of-life systems vary by country"
+   ],
+   "failure_modes": [
+    "Lactide purity problems affecting polymer quality",
+    "Demand below plant capacity",
+    "Fermentation contamination"
+   ],
+   "control": "Fermentation pH and sterility, lactic acid purity, lactide optical purity, polymerisation temperature and catalyst.",
+   "safety": "Usual fermentation and chemical plant hazards; hot polymer and catalysts.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Secure offtake before sizing",
+    "Test the lactide purification on your lactic acid",
+    "Check the grades buyers need against what the plant can make"
+   ],
+   "sources": [
+    "sc-natureworks-2026"
+   ]
+  },
+  {
+   "id": "pha-fermentation",
+   "name": "Polyhydroxyalkanoate (PHA) by fermentation",
+   "summary": "Grow bacteria on plant oils or sugars so they store PHA inside their cells, then extract and purify it as a biodegradable plastic.",
+   "unit_ops": [
+    "feedstock preparation",
+    "aerobic fermentation",
+    "cell recovery",
+    "PHA extraction and purification",
+    "drying and compounding"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Danimer Scientific ran a PHA plant in Kentucky. Its greenfield Bainbridge, Georgia plant (62.5 million lb a year) had an engineering estimate of USD 515 to 665 million in December 2022; USD 187.4 million had been spent when construction was suspended pending financing at the end of 2023 (Danimer 10-K for 2023). The company filed for Chapter 11 in March 2025.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Fermentation is known, but extraction of an intracellular polymer and high capital per tonne make first plants risky."
+   },
+   "strengths": [
+    "Biodegrades in more environments than most bioplastics",
+    "Can use plant oils or waste feedstocks",
+    "Fits high-value uses where biodegradation matters"
+   ],
+   "watch_outs": [
+    "High capital cost per tonne (the Bainbridge estimate)",
+    "Sales did not keep up with capacity at Danimer",
+    "Extraction and purification costs"
+   ],
+   "failure_modes": [
+    "Capital cost rising beyond financing",
+    "Demand below plan",
+    "Polymer quality varying batch to batch"
+   ],
+   "control": "Fermentation oxygen transfer and feed rate, polymer content in cells, extraction yield and purity.",
+   "safety": "Usual fermentation hazards; solvents if used for extraction; dust in drying.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure cost per kilogram at pilot scale including extraction",
+    "Lock in buyers before building",
+    "Test the polymer in the customer's converting process"
+   ],
+   "sources": [
+    "sec-danimer-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You have clean, sorted PET bottles",
+   "prefer": "mechanical-pet-bottle-to-bottle",
+   "why": "Proven packaged equipment with food-contact approvals; the cheapest route."
+  },
+  {
+   "if": "You have coloured or mixed polyester, including textiles",
+   "prefer": "pet-methanolysis",
+   "why": "Running at one large site after a rough start; enzymatic routes are still a demo."
+  },
+  {
+   "if": "You want to recycle polypropylene to near-virgin quality",
+   "prefer": "solvent-purification-pp",
+   "why": "The only route aimed at this, but the first plant has run far below nameplate."
+  },
+  {
+   "if": "You have mixed, dirty plastics nobody else takes",
+   "prefer": "pyrolysis-mixed-plastics",
+   "why": "Takes the worst feed, but the Ashley plant shows how far below nameplate it can run; model low rates."
+  },
+  {
+   "if": "You need a bio-based polymer at scale now",
+   "prefer": "pla-fermentation-polymerisation",
+   "why": "Proven at tens of thousands of tonnes, by one producer."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Public run-rate data for solvent purification at full scale",
+   "why_thin": "The only plant reports quarterly output far below nameplate and few operating figures.",
+   "source": "rt-purecycle-2025"
+  },
+  {
+   "idea": "Enzymatic PET recycling at commercial scale",
+   "why_thin": "Only a 20 m³ demo has run; the first plant is targeted for 2028.",
+   "source": "chem-carbios-2026"
+  },
+  {
+   "idea": "Pyrolysis plants that sustain high run rates on mixed waste",
+   "why_thin": "The public record shows a large US plant at 5% of capacity.",
+   "source": "wd-brightmark-2025"
+  }
+ ],
+ "source_list": {
+  "rr-purecycle-2024": {
+   "title": "PureCycle reaches PP milestone at Ironton plant",
+   "publisher": "Resource Recycling",
+   "year": 2024,
+   "url": "https://resource-recycling.com/plastics/2024/07/10/purecycle-reaches-pp-milestone-at-ironton-plant"
+  },
+  "rt-purecycle-2025": {
+   "title": "PureCycle highlights continued growth in the third quarter of 2025 (company update)",
+   "publisher": "Recycling Today",
+   "year": 2025,
+   "url": "https://www.recyclingtoday.com/news/purecycle-highlights-continued-growth-in-the-third-quarter-of-2025"
+  },
+  "spg-eastman-2024": {
+   "title": "Eastman's Kingsport, Tennessee recycling facility operating at around 70% rates: CEO",
+   "publisher": "S&P Global Commodity Insights",
+   "year": 2024,
+   "url": "https://www.spglobal.com/commodity-insights/en/news-research/latest-news/chemicals/072624-eastmans-kingsport-tennessee-recycling-facility-operating-at-around-70-rates-ceo"
+  },
+  "bw-eastman-2024": {
+   "title": "Eastman Molecular Recycling Facility Achieves On-Spec Initial Production and Is Generating Revenue",
+   "publisher": "Business Wire (company release)",
+   "year": 2024,
+   "url": "https://www.businesswire.com/news/home/20240321275556/en/Eastman-Molecular-Recycling-Facility-Achieves-On-Spec-Initial-Production-and-Is-Generating-Revenue"
+  },
+  "wd-brightmark-2025": {
+   "title": "Brightmark retains Indiana chemical recycling facility through bankruptcy auction",
+   "publisher": "Waste Dive",
+   "year": 2025,
+   "url": "https://www.wastedive.com/news/brightmark-bankruptcy-ashley-indiana-sale-process/742791/"
+  },
+  "tw-carbios-2021": {
+   "title": "Carbios Launches Industrial Demonstration Plant For Its Unique Enzymatic Recycling Technology",
+   "publisher": "Textile World",
+   "year": 2021,
+   "url": "https://www.textileworld.com/textile-world/fiber-world/2021/09/carbios-launches-industrial-demonstration-plant-for-its-unique-enzymatic-recycling-technology/"
+  },
+  "chem-carbios-2026": {
+   "title": "Carbios Confirms Longlaville Plant Plans While Revising Project Schedule",
+   "publisher": "CHEManager",
+   "year": 2026,
+   "url": "https://chemanager-online.com/en/news/carbios-confirms-longlaville-plant-plans-while-revising-project-schedule"
+  },
+  "sc-natureworks-2026": {
+   "title": "Second NatureWorks PLA facility opens in Thailand: 75,000 MT annual capacity",
+   "publisher": "SpecialChem",
+   "year": 2026,
+   "url": "https://www.specialchem.com/plastics/news/second-natureworks-pla-facility-opens-in-thailand-75-000-mt-annual-capacity"
+  },
+  "rt-erema-2025": {
+   "title": "Erema large-volume Vacurema bottle-to-bottle PET systems (vendor news)",
+   "publisher": "Recycling Today",
+   "year": 2025,
+   "url": "https://www.recyclingtoday.com/news/erema-pet-plastic-recycling-bottles-large-volume-systems"
+  },
+  "rt-chemco-2025": {
+   "title": "Chemco Group commissions PET bottle recycling facility in Gujarat, India (company news)",
+   "publisher": "Recycling Today",
+   "year": 2025,
+   "url": "https://www.recyclingtoday.com/news/chemco-group-commissions-pet-bottle-recycling-facility-in-gujarat-india"
+  },
+  "sec-danimer-2024": {
+   "title": "Danimer Scientific, Inc. Form 10-K for fiscal year 2023",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "year": 2024,
+   "url": "https://www.sec.gov/Archives/edgar/data/1779020/000095017024038717/dnmr-20231231.htm"
+  }
+ }
+}
