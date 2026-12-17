@@ -1,7 +1,7 @@
 {
  "seat": "board",
  "title": "Board member",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "intro": "A board does not build a plant. It decides what evidence it will accept before releasing money, and whether the people in the room are capable of reading that evidence. This is what that looks like at each of the five gates.",
  "how_to_use": "Read down the gate the company is at. A deliverable here is done when it is in the board's own process, not in a management promise, and when it would survive someone asking, two years later, what the board knew.",
  "gates": [
@@ -11,36 +11,48 @@
    "question": "Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?",
    "your_job": "Set the terms on which this project is allowed to consume the company's money and attention, before anyone is emotionally committed.",
    "deliverables": [
-    {"name": "A stated risk appetite for this project",
+    {
+     "name": "A stated risk appetite for this project",
      "what": "How much capital and time the board is prepared to put at risk before the technology is proven, written down.",
      "done_when": "It is minuted, with a number.",
      "effort": "One meeting",
      "maps_to": "financing",
      "if_missing": "The limit is discovered retrospectively, after it has been passed.",
-     "pays_back": "Makes the later kill decision a matter of process rather than personality."},
-    {"name": "Independent verification required, not requested",
+     "pays_back": "Makes the later kill decision a matter of process rather than personality."
+    },
+    {
+     "name": "Independent verification required, not requested",
      "what": "A standing requirement that the core technical claim is checked by someone with no stake before the next funding step.",
      "done_when": "The requirement is in the gate criteria.",
      "effort": "Hours",
      "maps_to": "misrepresentation",
      "if_missing": "The board underwrites a result nobody outside the company has seen.",
      "pays_back": "Amgen scientists reproduced only 6 of 53 landmark preclinical studies. A board that requires verification once is not being difficult.",
-     "sources": ["begley-ellis"]},
-    {"name": "A technology maturation plan with an owner",
+     "sources": [
+      "begley-ellis"
+     ]
+    },
+    {
+     "name": "A technology maturation plan with an owner",
      "what": "The critical technology elements listed, the weakest named, and a plan with a person and a budget against it.",
      "done_when": "The board sees the plan, not a single readiness number.",
      "effort": "Weeks, by management",
      "maps_to": "scale-physics",
      "if_missing": "Everyone discusses the technology as one thing, and the one immature element sets the schedule in silence.",
      "pays_back": "The GAO's readiness assessment guide exists because a headline level hides exactly this.",
-     "sources": ["gao-tra"]},
-    {"name": "A conflicts register that includes the suppliers",
+     "sources": [
+      "gao-tra"
+     ]
+    },
+    {
+     "name": "A conflicts register that includes the suppliers",
      "what": "Who around the table benefits from the project proceeding: founders, funds, contractors, licensors, prospective suppliers.",
      "done_when": "It is written, current, and read before gate decisions.",
      "effort": "Hours",
      "maps_to": "leadership",
      "if_missing": "Every voice in the room is paid to continue, and the board mistakes that for consensus.",
-     "pays_back": "Costs nothing and changes how a gate discussion sounds."}
+     "pays_back": "Costs nothing and changes how a gate discussion sounds."
+    }
    ],
    "usually_missing": "A number for the risk appetite. Boards agree in principle that early work is risky and then find there was never a limit.",
    "questions": [
@@ -55,38 +67,52 @@
    "question": "Did the pilot run long enough, with recycles closed, to show what builds up? Has a customer tested the material?",
    "your_job": "Install the gate process now, while the decisions are still small enough to practise on.",
    "deliverables": [
-    {"name": "Written gate criteria in the board calendar",
+    {
+     "name": "Written gate criteria in the board calendar",
      "what": "For each remaining gate, the evidence that must exist before money is released, scheduled as a board decision.",
      "done_when": "The criteria are written before the evidence is gathered, not after.",
      "effort": "One meeting",
      "maps_to": "leadership",
      "if_missing": "Gates become milestones and milestones become announcements.",
      "pays_back": "Public project management systems are built on staged decision points for the same reason; the discipline is what makes a stop possible.",
-     "sources": ["doe-413-3b"]},
-    {"name": "The slow case beside the base case, every time",
+     "sources": [
+      "doe-413-3b"
+     ]
+    },
+    {
+     "name": "The slow case beside the base case, every time",
      "what": "Management presents both, with the funding consequence of the slow case, at every gate paper.",
      "done_when": "The board would notice if the slow case were missing.",
      "effort": "Ongoing",
      "maps_to": "financing",
      "if_missing": "The board only ever sees the plan that works.",
      "pays_back": "Nine in ten megaprojects overrun, often by half or more in real terms, which Flyvbjerg attributes partly to optimism and partly to how estimates are presented to decision makers.",
-     "sources": ["flyvbjerg-2014"]},
-    {"name": "An independent technical voice in the room",
+     "sources": [
+      "flyvbjerg-2014"
+     ]
+    },
+    {
+     "name": "An independent technical voice in the room",
      "what": "A non-executive or adviser with first-of-a-kind plant experience, whose income does not depend on the project proceeding.",
      "done_when": "They are appointed and they ask questions management did not expect.",
      "effort": "Months to recruit",
      "maps_to": "leadership",
      "if_missing": "Technical risk is assessed by people who cannot assess it.",
-     "pays_back": "Changes which questions get asked, which is most of what a board actually does."},
-    {"name": "Process safety on the agenda before there is a plant",
+     "pays_back": "Changes which questions get asked, which is most of what a board actually does."
+    },
+    {
+     "name": "Process safety on the agenda before there is a plant",
      "what": "A standing item: hazards identified, reactive and dust hazards screened, who is accountable.",
      "done_when": "The board has seen the hazard assessment for the pilot, not just the plan to do one.",
      "effort": "Ongoing",
      "maps_to": "safety",
      "if_missing": "Safety first appears on the agenda after the incident.",
      "pays_back": "At T2 Laboratories the process was scaled up without the runaway hazard being recognised, despite earlier warning signs, and four people were killed. The CSB noted that most chemical engineering courses do not teach reactive hazards.",
-     "sources": ["csb-t2-2009"],
-     "warning": "A board cannot delegate this to a plan that has not been done yet."}
+     "sources": [
+      "csb-t2-2009"
+     ],
+     "warning": "A board cannot delegate this to a plan that has not been done yet."
+    }
    ],
    "usually_missing": "Written criteria. Most boards at this stage have a gate in the calendar and no agreed definition of passing it.",
    "questions": [
@@ -101,54 +127,79 @@
    "question": "Is the estimate good enough, the ramp-up funded in its slow case, and are the kill criteria written down?",
    "your_job": "Make the largest decision the company will ever make on evidence that can be examined, and record what you relied on.",
    "deliverables": [
-    {"name": "A decision paper with the estimate's class on its face",
+    {
+     "name": "A decision paper with the estimate's class on its face",
      "what": "Estimate class, accuracy range, process and project contingency and their basis, all stated in the paper rather than in an annex.",
      "done_when": "A director who is not an engineer can see how firm the number is.",
      "effort": "Weeks, by management",
      "maps_to": "unit-economics",
      "if_missing": "A screening estimate is sanctioned as a budget.",
      "pays_back": "Published cost methodologies put process contingency at 40 per cent or more for a new concept with limited data, with project contingency of 15 to 30 per cent on top. A paper without those lines is not finished.",
-     "sources": ["netl-qgess-cost", "gao-cost"]},
-    {"name": "Independent assurance of the estimate and the schedule",
+     "sources": [
+      "netl-qgess-cost",
+      "gao-cost"
+     ]
+    },
+    {
+     "name": "Independent assurance of the estimate and the schedule",
      "what": "A review by people the project does not employ, covering both cost and schedule, reported to the board directly.",
      "done_when": "The reviewers' findings reach the board unedited.",
      "effort": "Weeks to months",
      "maps_to": "unit-economics",
      "if_missing": "The board assures itself using the project's own numbers.",
      "pays_back": "The US Department of Energy's project order requires that the owner is never the sole estimator. The principle holds in any company.",
-     "sources": ["doe-413-3b", "gao-schedule"]},
-    {"name": "Optimism bias named, and corrected for",
+     "sources": [
+      "doe-413-3b",
+      "gao-schedule"
+     ]
+    },
+    {
+     "name": "Optimism bias named, and corrected for",
      "what": "An explicit adjustment, with its basis, for the tendency of estimates like this one to be too low.",
      "done_when": "The adjustment is a number in the paper, not a sentence about being aware of the risk.",
      "effort": "Days",
      "maps_to": "unit-economics",
      "if_missing": "Awareness of optimism bias is recorded and then ignored, which is the usual outcome.",
      "pays_back": "The pattern repeats across sectors and decades, which means it is predictable, which means a board can price it.",
-     "sources": ["flyvbjerg-2014", "rand-r2569"]},
-    {"name": "Ramp-up money sanctioned with the capital",
+     "sources": [
+      "flyvbjerg-2014",
+      "rand-r2569"
+     ]
+    },
+    {
+     "name": "Ramp-up money sanctioned with the capital",
      "what": "The working capital and operating losses through a slow ramp, approved in the same decision as the plant.",
      "done_when": "It is one approval, not two.",
      "effort": "Days to decide, months to raise",
      "maps_to": "financing",
      "if_missing": "The board sanctions a plant the company cannot afford to start up.",
      "pays_back": "Of the 25 library cases decided at this gate, 11 failed on financing. Separating the two approvals is how a well-funded project runs out of money.",
-     "sources": ["rand-startup"],
-     "warning": "Approving construction without approving the ramp is the most expensive economy available to a board."},
-    {"name": "Kill criteria, written and dated",
+     "sources": [
+      "rand-startup"
+     ],
+     "warning": "Approving construction without approving the ramp is the most expensive economy available to a board."
+    },
+    {
+     "name": "Kill criteria, written and dated",
      "what": "The results that would stop the project after sanction, and who is obliged to bring them to the board.",
      "done_when": "They are in the minute of the sanction decision.",
      "effort": "Hours",
      "maps_to": "leadership",
      "if_missing": "After sanction there is no mechanism to stop, only a mood.",
-     "pays_back": "The only moment a board can write honest kill criteria is before the money is committed."},
-    {"name": "Process safety readiness governance",
+     "pays_back": "The only moment a board can write honest kill criteria is before the money is committed."
+    },
+    {
+     "name": "Process safety readiness governance",
      "what": "How the board will satisfy itself, before start-up, that the operating procedures, training and pre-startup review have actually been done.",
      "done_when": "The board has named what it will see and when.",
      "effort": "Days",
      "maps_to": "safety",
      "if_missing": "Start-up pressure compresses exactly the steps that prevent the incident.",
      "pays_back": "The regulations set out what a pre-startup safety review must confirm before hazardous chemicals are introduced. A board asking for it is asking for something specific.",
-     "sources": ["osha-psm"]}
+     "sources": [
+      "osha-psm"
+     ]
+    }
    ],
    "usually_missing": "The ramp-up approval and the kill criteria. Both are cheap to add to the paper and nearly impossible to add afterwards.",
    "questions": [
@@ -163,35 +214,54 @@
    "question": "Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?",
    "your_job": "See the ramp honestly, and act on the trigger you agreed rather than the story you are being told.",
    "deliverables": [
-    {"name": "An operating pack with downtime by cause",
+    {
+     "name": "An operating pack with downtime by cause",
      "what": "Rate, uptime, yield, quality and cash cost per unit, with losses attributed to feed, mechanical, quality, utilities or people.",
      "done_when": "The same format arrives every month without being requested.",
      "effort": "Ongoing",
      "maps_to": "ramp-up",
      "if_missing": "The board reads a narrative, and narratives improve faster than plants.",
-     "pays_back": "Ramp-up and operations is the largest failure type in the library, 33 of the 61 cases at this gate. The cause codes tell you which one you are in."},
-    {"name": "The replan trigger, armed",
+     "pays_back": "Ramp-up and operations is the largest failure type in the library, 33 of the 61 cases at this gate. The cause codes tell you which one you are in."
+    },
+    {
+     "name": "The replan trigger, armed",
      "what": "The agreed threshold that forces management to bring a revised plan, and the obligation on them to call it.",
      "done_when": "Everyone knows what it is and nobody has to be brave to raise it.",
      "effort": "Hours",
      "maps_to": "financing",
      "if_missing": "The plan is revised a little at a time until it is unrecognisable and the cash is gone.",
-     "pays_back": "The earlier the replan, the more options the company still has."},
-    {"name": "Incidents reported to the board unfiltered",
+     "pays_back": "The earlier the replan, the more options the company still has."
+    },
+    {
+     "name": "Incidents reported to the board unfiltered",
      "what": "Process safety incidents and near misses, including those with no injury, reaching the board directly.",
      "done_when": "Near misses appear in the pack, which means the reporting culture works.",
      "effort": "Ongoing",
      "maps_to": "safety",
      "if_missing": "A board learns of the hazard from the investigation.",
      "pays_back": "At Imperial Sugar the hazard was known for years before 14 people were killed. A board that sees near misses has the chance that board did not take.",
-     "sources": ["csb-imperial-sugar-2009"]},
-    {"name": "Operating capability and succession",
+     "sources": [
+      "csb-imperial-sugar-2009"
+     ]
+    },
+    {
+     "name": "Operating capability and succession",
      "what": "Whether the people running the plant have run one before, and who replaces the key few if they leave during the ramp.",
      "done_when": "The board has met them.",
      "effort": "Months",
      "maps_to": "leadership",
      "if_missing": "The hardest year of the company's life is run by people learning on it.",
-     "pays_back": "The ramp is where the company's value is won or lost, and it is run by about a dozen people."}
+     "pays_back": "The ramp is where the company's value is won or lost, and it is run by about a dozen people."
+    },
+    {
+     "name": "Benchmarks that fit a plant, not a software company",
+     "what": "The four or five numbers the board tracks monthly at this stage: uptime by cause, yield against design, cost per unit at the current rate, and customers still unqualified.",
+     "done_when": "They are on one page of the board pack, with last month beside them.",
+     "effort": "Weeks",
+     "maps_to": "leadership",
+     "if_missing": "The board tracks revenue and cash, and hears about the plant only once the ramp has stalled.",
+     "pays_back": "Recurring-revenue metrics say nothing about a plant that is not yet at rate. Choosing the operating numbers early is what lets a board tell a slow ramp from a broken one."
+    }
    ],
    "usually_missing": "Near misses. A pack that shows no incidents during a first start-up is not reassuring; it means the reporting has not started.",
    "questions": [
@@ -206,36 +276,57 @@
    "question": "Does the first plant know its real uptime and cost, and is the learning in documents rather than heads?",
    "your_job": "Make the company learn from the first plant in writing, and allocate the next capital against evidence rather than relief.",
    "deliverables": [
-    {"name": "A post-investment review, within a set time",
+    {
+     "name": "A post-investment review, within a set time",
      "what": "A written review of what the project cost, what it delivered, and what the board relied on when it approved it.",
      "done_when": "It is finished within months of operation, not years, and is read.",
      "effort": "Weeks",
      "maps_to": "leadership",
      "if_missing": "The company repeats the first plant's mistakes at twice the scale.",
      "pays_back": "The US Department of Energy requires lessons learned to be captured within 90 days of project completion, because after that the people and the detail disperse.",
-     "sources": ["doe-413-3b"]},
-    {"name": "Verified unit economics before plant two",
+     "sources": [
+      "doe-413-3b"
+     ]
+    },
+    {
+     "name": "Verified unit economics before plant two",
      "what": "Audited cash cost per unit from the operating plant over a sustained period, including a bad month.",
      "done_when": "The number is reconciled to the model that justified plant one.",
      "effort": "Weeks",
      "maps_to": "unit-economics",
      "if_missing": "Plant two is approved on plant one's design basis rather than its results.",
-     "pays_back": "The gap between the two is the single most useful number the company owns."},
-    {"name": "Learning held in documents, not in people",
+     "pays_back": "The gap between the two is the single most useful number the company owns."
+    },
+    {
+     "name": "Learning held in documents, not in people",
      "what": "Operating knowledge, failures and fixes written into procedures and design standards for the next plant.",
      "done_when": "A new engineer could find out why a thing is done that way.",
      "effort": "Months",
      "maps_to": "leadership",
      "if_missing": "The second plant repeats the first because the people who knew have moved on.",
      "pays_back": "Cost improvement between plants comes from plants actually built and run; this is how the company keeps it.",
-     "sources": ["rand-r3357"]},
-    {"name": "The plant two decision taken against the evidence",
+     "sources": [
+      "rand-r3357"
+     ]
+    },
+    {
+     "name": "The plant two decision taken against the evidence",
      "what": "A fresh gate decision for the next plant, using the first plant's results, with its own kill criteria.",
      "done_when": "It is treated as a new decision, not as a continuation.",
      "effort": "Weeks",
      "maps_to": "financing",
      "if_missing": "Momentum approves plant two, and the board finds out later what it funded.",
-     "pays_back": "The only discipline that stops a company scaling a loss."}
+     "pays_back": "The only discipline that stops a company scaling a loss."
+    },
+    {
+     "name": "The handover from founder-scientist to operator, decided in calm weather",
+     "what": "An honest account of which parts of the job the founder is still the best person for, which parts the plant needs every day, and what the board intends to do about the difference.",
+     "done_when": "The decision is written down with a date, whether the answer is to keep or to change.",
+     "effort": "Months",
+     "maps_to": "leadership",
+     "if_missing": "The question gets settled by a crisis during the ramp, and the company loses the founder and the quarter together.",
+     "pays_back": "Deciding early usually lets the founder keep the part they are irreplaceable at, the technology and the story, instead of losing the seat altogether."
+    }
    ],
    "usually_missing": "The review. Once a plant runs, nobody wants to reopen what the sanction paper assumed, which is exactly why the board should.",
    "questions": [
@@ -246,18 +337,83 @@
   }
  ],
  "source_list": {
-  "rand-r2569": {"title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants (R-2569)", "publisher": "RAND Corporation (Merrow, Phillips and Myers)", "year": 1981, "url": "https://www.rand.org/pubs/reports/R2569.html"},
-  "rand-startup": {"title": "Understanding Process Plant Schedule Slippage and Startup Costs (R-3215)", "publisher": "RAND Corporation", "year": 1986, "url": "https://www.rand.org/pubs/reports/R3215.html"},
-  "rand-r3357": {"title": "Cost improvement correlation for process plants (R-3357)", "publisher": "RAND Corporation (Merrow)", "year": 1989, "url": "https://www.rand.org/pubs/reports/R3357.html"},
-  "flyvbjerg-2014": {"title": "What You Should Know about Megaprojects and Why: An Overview", "publisher": "Project Management Journal (Flyvbjerg)", "year": 2014, "url": "https://www.pmi.org/learning/library/what-you-should-know-megaprojects-11656"},
-  "begley-ellis": {"title": "Drug development: Raise standards for preclinical cancer research", "publisher": "Nature (Begley and Ellis)", "year": 2012, "url": "https://www.doi.org/10.1038/483531A"},
-  "gao-tra": {"title": "Technology Readiness Assessment Guide (GAO-20-48G)", "publisher": "US Government Accountability Office", "year": 2020, "url": "https://www.gao.gov/products/GAO-20-48G"},
-  "gao-cost": {"title": "Cost Estimating and Assessment Guide (GAO-20-195G)", "publisher": "US Government Accountability Office", "year": 2020, "url": "https://www.gao.gov/products/gao-20-195g"},
-  "gao-schedule": {"title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)", "publisher": "US Government Accountability Office", "year": null, "url": "https://www.gao.gov/products/GAO-16-89G"},
-  "doe-413-3b": {"title": "DOE O 413.3B, Program and Project Management for the Acquisition of Capital Assets", "publisher": "US Department of Energy", "year": null, "url": "https://www.wbdg.org/FFC/DOE/DOEDIR/DOE_O_413.3B_Chg_6.pdf"},
-  "netl-qgess-cost": {"title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance", "publisher": "National Energy Technology Laboratory (US DOE)", "year": 2021, "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"},
-  "osha-psm": {"title": "Process Safety Management (OSHA 3132)", "publisher": "US Occupational Safety and Health Administration", "year": 2000, "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"},
-  "csb-t2-2009": {"title": "T2 Laboratories explosion and fire, final report", "publisher": "US Chemical Safety Board", "year": 2009, "url": "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"},
-  "csb-imperial-sugar-2009": {"title": "Imperial Sugar Company dust explosion and fire, final report", "publisher": "US Chemical Safety Board", "year": 2009, "url": "https://www.csb.gov/final-csb-report-on-imperial-sugar-disaster-concludes-inadequate-equipment-design-maintenance-and-housekeeping-led-to-massive-sugar-dust-explosions/"}
+  "rand-r2569": {
+   "title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants (R-2569)",
+   "publisher": "RAND Corporation (Merrow, Phillips and Myers)",
+   "year": 1981,
+   "url": "https://www.rand.org/pubs/reports/R2569.html"
+  },
+  "rand-startup": {
+   "title": "Understanding Process Plant Schedule Slippage and Startup Costs (R-3215)",
+   "publisher": "RAND Corporation",
+   "year": 1986,
+   "url": "https://www.rand.org/pubs/reports/R3215.html"
+  },
+  "rand-r3357": {
+   "title": "Cost improvement correlation for process plants (R-3357)",
+   "publisher": "RAND Corporation (Merrow)",
+   "year": 1989,
+   "url": "https://www.rand.org/pubs/reports/R3357.html"
+  },
+  "flyvbjerg-2014": {
+   "title": "What You Should Know about Megaprojects and Why: An Overview",
+   "publisher": "Project Management Journal (Flyvbjerg)",
+   "year": 2014,
+   "url": "https://www.pmi.org/learning/library/what-you-should-know-megaprojects-11656"
+  },
+  "begley-ellis": {
+   "title": "Drug development: Raise standards for preclinical cancer research",
+   "publisher": "Nature (Begley and Ellis)",
+   "year": 2012,
+   "url": "https://www.doi.org/10.1038/483531A"
+  },
+  "gao-tra": {
+   "title": "Technology Readiness Assessment Guide (GAO-20-48G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/GAO-20-48G"
+  },
+  "gao-cost": {
+   "title": "Cost Estimating and Assessment Guide (GAO-20-195G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/gao-20-195g"
+  },
+  "gao-schedule": {
+   "title": "Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)",
+   "publisher": "US Government Accountability Office",
+   "year": null,
+   "url": "https://www.gao.gov/products/GAO-16-89G"
+  },
+  "doe-413-3b": {
+   "title": "DOE O 413.3B, Program and Project Management for the Acquisition of Capital Assets",
+   "publisher": "US Department of Energy",
+   "year": null,
+   "url": "https://www.wbdg.org/FFC/DOE/DOEDIR/DOE_O_413.3B_Chg_6.pdf"
+  },
+  "netl-qgess-cost": {
+   "title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance",
+   "publisher": "National Energy Technology Laboratory (US DOE)",
+   "year": 2021,
+   "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"
+  },
+  "osha-psm": {
+   "title": "Process Safety Management (OSHA 3132)",
+   "publisher": "US Occupational Safety and Health Administration",
+   "year": 2000,
+   "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"
+  },
+  "csb-t2-2009": {
+   "title": "T2 Laboratories explosion and fire, final report",
+   "publisher": "US Chemical Safety Board",
+   "year": 2009,
+   "url": "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"
+  },
+  "csb-imperial-sugar-2009": {
+   "title": "Imperial Sugar Company dust explosion and fire, final report",
+   "publisher": "US Chemical Safety Board",
+   "year": 2009,
+   "url": "https://www.csb.gov/final-csb-report-on-imperial-sugar-disaster-concludes-inadequate-equipment-design-maintenance-and-housekeeping-led-to-massive-sugar-dust-explosions/"
+  }
  }
 }

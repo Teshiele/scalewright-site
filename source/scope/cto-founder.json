@@ -1,7 +1,7 @@
 {
  "seat": "cto-founder",
  "title": "CTO and founder",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "intro": "The seat that has to hold the whole thing together: the science, the plant, the people who will run it, and the money that pays for all three. This is what the job actually consists of at each of the five gates, as opposed to what the deck says it is.",
  "how_to_use": "Read down the gate you are at. Most of these are things only you can cause to happen, because they sit between functions and nobody else owns the gap.",
  "gates": [
@@ -11,42 +11,55 @@
    "question": "Is there a spec a customer has seen, a first cost model, and an honest list of what changes with scale?",
    "your_job": "Find the cheapest experiment that could kill the company, and run it first.",
    "deliverables": [
-    {"name": "A technology maturation plan, element by element",
+    {
+     "name": "A technology maturation plan, element by element",
      "what": "The critical technology elements listed separately, each with its current evidence, its target, and the work that closes the gap.",
      "done_when": "You can say which element is weakest without looking it up.",
      "effort": "Weeks",
      "maps_to": "scale-physics",
      "if_missing": "Effort goes to the interesting problem rather than the limiting one.",
      "pays_back": "Of almost 400 pre-commercial clean energy designs the IEA tracks, only about 3 per cent moved up two readiness levels in five years. Knowing which element is holding you is how you avoid being in the rest.",
-     "sources": ["gao-tra", "iea-commercialisation"]},
-    {"name": "The killing experiment, run early",
+     "sources": [
+      "gao-tra",
+      "iea-commercialisation"
+     ]
+    },
+    {
+     "name": "The killing experiment, run early",
      "what": "The cheapest test that would show the concept cannot work at scale: the heat removal, the impurity, the solids handling, the catalyst life.",
      "done_when": "It has been run, and the result is written down either way.",
      "effort": "Weeks to months",
      "maps_to": "scale-physics",
      "if_missing": "The company spends three years discovering it in the pilot plant.",
-     "pays_back": "The best possible use of early money, and the one thing a founder is uniquely able to authorise."},
-    {"name": "A specification written with a customer, not for one",
+     "pays_back": "The best possible use of early money, and the one thing a founder is uniquely able to authorise."
+    },
+    {
+     "name": "A specification written with a customer, not for one",
      "what": "The properties they need, the limits, the test methods they will use, and the volume at which they would commit.",
      "done_when": "Their technical people have agreed it.",
      "effort": "Months",
      "maps_to": "quality",
      "if_missing": "You optimise the wrong property for two years.",
-     "pays_back": "Also tells you how long their qualification takes, which is usually the longest pole in the commercial tent."},
-    {"name": "A bottom-up first cost model",
+     "pays_back": "Also tells you how long their qualification takes, which is usually the longest pole in the commercial tent."
+    },
+    {
+     "name": "A bottom-up first cost model",
      "what": "Cost per unit built from the measured material and energy inventory, not from a target price worked backwards.",
      "done_when": "Every line traces to a measurement or a quote.",
      "effort": "Weeks",
      "maps_to": "unit-economics",
      "if_missing": "The business case is an aspiration with a decimal point.",
-     "pays_back": "Usually reveals that one reagent, one utility or one recovery step decides whether this is a business."},
-    {"name": "An IP position you can explain in three sentences",
+     "pays_back": "Usually reveals that one reagent, one utility or one recovery step decides whether this is a business."
+    },
+    {
+     "name": "An IP position you can explain in three sentences",
      "what": "What is patented, what is kept as know-how, who owns the assignments, and whether anyone can block you in your target market.",
      "done_when": "An attorney has given an opinion and the assignments exist.",
      "effort": "Months",
      "maps_to": "market",
      "if_missing": "The strongest asset in the company turns out to belong to a university, or to be unusable where it matters.",
-     "pays_back": "Fixable now, very expensive later, and a standard early question in any serious diligence."}
+     "pays_back": "Fixable now, very expensive later, and a standard early question in any serious diligence."
+    }
    ],
    "usually_missing": "The killing experiment. It is the one piece of work with no upside in the telling, which is exactly why it gets deferred.",
    "questions": [
@@ -61,43 +74,57 @@
    "question": "Did the pilot run long enough, with recycles closed, to show what builds up? Has a customer tested the material?",
    "your_job": "Decide what the next scale is actually for, and start hiring the people who will run the plant long before you need them.",
    "deliverables": [
-    {"name": "The pilot decision, with its basis written down",
+    {
+     "name": "The pilot decision, with its basis written down",
      "what": "Whether to build a pilot at all, at what scale, and the specific questions it exists to answer. Including the option of answering them another way.",
      "done_when": "Each line of the pilot cost maps to a question you cannot answer otherwise.",
      "effort": "Weeks",
      "maps_to": "financing",
      "if_missing": "A pilot gets built because that is what companies do, and it answers questions nobody was asking.",
      "pays_back": "Precommercial plants run to roughly 100 to 200 million dollars, and public pilot capacity has long waits. This is the most expensive decision nobody writes down.",
-     "sources": ["nsceb-2025"]},
-    {"name": "Closed recycles and real feed in the pilot campaign",
+     "sources": [
+      "nsceb-2025"
+     ]
+    },
+    {
+     "name": "Closed recycles and real feed in the pilot campaign",
      "what": "Long enough continuous running, with the recycle loops closed and the feed you will actually buy, to see what accumulates.",
      "done_when": "You have seen a steady state, including the impurity build-up.",
      "effort": "Months",
      "maps_to": "feedstock",
      "if_missing": "The first plant discovers the accumulation, at a hundred times the scale.",
-     "pays_back": "The purge and the recovery steps that this reveals are cheap to design and brutal to retrofit."},
-    {"name": "Equipment strategy: what exists, what must be developed",
+     "pays_back": "The purge and the recovery steps that this reveals are cheap to design and brutal to retrofit."
+    },
+    {
+     "name": "Equipment strategy: what exists, what must be developed",
      "what": "For each unit operation, whether a vendor sells it at your scale and duty, or whether someone must develop it.",
      "done_when": "The developments are named and have owners and lead times.",
      "effort": "Months",
      "maps_to": "scale-physics",
      "if_missing": "A single bespoke machine sets the critical path and nobody notices until the schedule is published.",
      "pays_back": "Reducing the number of genuinely new steps is one of the few levers proven to improve how a pioneer plant performs.",
-     "sources": ["rand-r2569"]},
-    {"name": "A hiring plan for people who have run plants",
+     "sources": [
+      "rand-r2569"
+     ]
+    },
+    {
+     "name": "A hiring plan for people who have run plants",
      "what": "The operations, maintenance and process safety hires, with start dates set back from commissioning, not forward from funding.",
      "done_when": "The first plant hires are in the plan and the budget before the plant is sanctioned.",
      "effort": "Months to years",
      "maps_to": "leadership",
      "if_missing": "The company hires its plant manager three months before start-up, which is far too late to influence the design.",
-     "pays_back": "The people who will run it are the best reviewers of the design, and only if they are there while it is still a drawing."},
-    {"name": "A customer qualification plan with real lead times",
+     "pays_back": "The people who will run it are the best reviewers of the design, and only if they are there while it is still a drawing."
+    },
+    {
+     "name": "A customer qualification plan with real lead times",
      "what": "What each target customer must do to approve your material, how long their process takes, and what sample volumes it needs.",
      "done_when": "The timeline is built back from their approval, not forward from your plant.",
      "effort": "Weeks to plan, years to execute",
      "maps_to": "quality",
      "if_missing": "The plant is ready and the customer needs another eighteen months.",
-     "pays_back": "Quality and customer qualification is one of the heaviest failure types in the library at the last two gates, and most of it is lead time nobody scheduled."}
+     "pays_back": "Quality and customer qualification is one of the heaviest failure types in the library at the last two gates, and most of it is lead time nobody scheduled."
+    }
    ],
    "usually_missing": "Plant people, early. Everything else on this list is improved by having them, and they are always hired last.",
    "questions": [
@@ -112,50 +139,76 @@
    "question": "Is the estimate good enough, the ramp-up funded in its slow case, and are the kill criteria written down?",
    "your_job": "Freeze a design that can be built, keep enough owner's capability to be an intelligent client, and tell the truth about what is still unproven.",
    "deliverables": [
-    {"name": "Basic engineering complete enough to estimate from",
+    {
+     "name": "Basic engineering complete enough to estimate from",
      "what": "Process flow diagrams, heat and mass balance, equipment list, layout and major specifications at the maturity your estimate class assumes.",
      "done_when": "The design maturity matches the estimate class claimed, rather than exceeding it on paper.",
      "effort": "Months",
      "maps_to": "unit-economics",
      "if_missing": "A Class 4 estimate is presented against Class 2 expectations and the overrun is built in from day one.",
      "pays_back": "Public project systems expect substantial design maturity before a performance baseline is set, for precisely this reason.",
-     "sources": ["doe-413-3b", "netl-qgess-cost"]},
-    {"name": "Design freeze discipline, with a change process",
+     "sources": [
+      "doe-413-3b",
+      "netl-qgess-cost"
+     ]
+    },
+    {
+     "name": "Design freeze discipline, with a change process",
      "what": "A date after which changes need a decision, with their cost and schedule impact stated.",
      "done_when": "Changes have a log, an owner and a price.",
      "effort": "Ongoing",
      "maps_to": "ramp-up",
      "if_missing": "Improvement continues into construction, which is where improvement becomes overrun.",
-     "pays_back": "The single most controllable cause of cost growth on a first plant."},
-    {"name": "An owner's team that can be an intelligent client",
+     "pays_back": "The single most controllable cause of cost growth on a first plant."
+    },
+    {
+     "name": "An owner's team that can be an intelligent client",
      "what": "Enough engineering capability on your side to review, challenge and accept the contractor's work.",
      "done_when": "Someone on your payroll can say no to a drawing with reasons.",
      "effort": "Months",
      "maps_to": "leadership",
      "if_missing": "The contractor designs the plant it prefers to build.",
-     "pays_back": "Also the only way the operating team's knowledge gets into the design."},
-    {"name": "Long-lead and single-source items identified",
+     "pays_back": "Also the only way the operating team's knowledge gets into the design."
+    },
+    {
+     "name": "Long-lead and single-source items identified",
      "what": "The items with delivery longer than the construction window, and those with one credible supplier, each with a mitigation.",
      "done_when": "The list exists and the orders are placed on the critical ones.",
      "effort": "Weeks",
      "maps_to": "partner",
      "if_missing": "The schedule is set by one vendor who does not know they are on the critical path.",
-     "pays_back": "Partner dependence runs through the library's failures; this is the version of it you can still fix."},
-    {"name": "An operating readiness plan, resourced",
+     "pays_back": "Partner dependence runs through the library's failures; this is the version of it you can still fix."
+    },
+    {
+     "name": "An operating readiness plan, resourced",
      "what": "Procedures, training, competence records, spares, maintenance system and the pre-startup review, with dates and people.",
      "done_when": "It is a funded plan, not an intention.",
      "effort": "Months",
      "maps_to": "ramp-up",
      "if_missing": "Commissioning starts with procedures nobody has read and operators nobody has trained.",
      "pays_back": "The regulations list what a pre-startup safety review must confirm before hazardous chemicals are introduced; building to that list is cheaper than discovering it.",
-     "sources": ["osha-psm"]},
-    {"name": "The unproven list, given to the board in writing",
+     "sources": [
+      "osha-psm"
+     ]
+    },
+    {
+     "name": "The unproven list, given to the board in writing",
      "what": "What is still not demonstrated at scale, and what it would cost if each one goes wrong.",
      "done_when": "It is in the sanction paper with your name on it.",
      "effort": "Days",
      "maps_to": "misrepresentation",
      "if_missing": "Sanction happens on an implied certainty that nobody actually holds.",
-     "pays_back": "Protects the company and, bluntly, protects you. The risk you named is a risk; the one you did not is a failure."}
+     "pays_back": "Protects the company and, bluntly, protects you. The risk you named is a risk; the one you did not is a failure."
+    },
+    {
+     "name": "Non-dilutive money mapped onto the build schedule",
+     "what": "Which grants, loan guarantees and customer prepayments the project qualifies for, what each takes to win, and when the money would arrive against the long-lead orders.",
+     "done_when": "Each one has an owner and a decision date, and the ones you will not chase are marked as such.",
+     "effort": "Weeks",
+     "maps_to": "financing",
+     "if_missing": "Equity pays for steel a grant would have covered, and that dilution is permanent.",
+     "pays_back": "Grant and loan decisions are measured in quarters. Knowing which ones can land before the equipment order is placed is what makes them usable at all."
+    }
    ],
    "usually_missing": "Operating readiness. It is the first budget cut and the first cause of a slow ramp, in that order.",
    "questions": [
@@ -170,43 +223,66 @@
    "question": "Did the people who run the plant test the procedures? Is downtime tracked weekly, by cause?",
    "your_job": "Get the plant to rate without breaking the people or the equipment, and measure well enough to know what is actually limiting it.",
    "deliverables": [
-    {"name": "A start-up organisation with shift cover",
+    {
+     "name": "A start-up organisation with shift cover",
      "what": "Named people for every shift, including technical support at night, with a handover discipline.",
      "done_when": "Nobody essential is working every day for a month.",
      "effort": "Months",
      "maps_to": "ramp-up",
      "if_missing": "The ramp runs on four exhausted people and stops when one of them leaves.",
-     "pays_back": "Fatigue during start-up is where both the incidents and the resignations come from."},
-    {"name": "Procedures tested by the people who will use them",
+     "pays_back": "Fatigue during start-up is where both the incidents and the resignations come from."
+    },
+    {
+     "name": "Procedures tested by the people who will use them",
      "what": "Operators walking the written procedures on the real plant before hazardous material is introduced, and correcting them.",
      "done_when": "The procedures carry the operators' changes.",
      "effort": "Weeks",
      "maps_to": "safety",
      "if_missing": "The procedure is an engineering document, and the plant is run by something else.",
      "pays_back": "The required pre-startup review covers exactly this; doing it properly is the cheapest part of commissioning.",
-     "sources": ["osha-psm"]},
-    {"name": "Measurement good enough to find the bottleneck",
+     "sources": [
+      "osha-psm"
+     ]
+    },
+    {
+     "name": "Measurement good enough to find the bottleneck",
      "what": "Instrumentation and sampling that tell you which unit operation is limiting rate, rather than which one people believe is.",
      "done_when": "The constraint can be stated with data.",
      "effort": "Weeks",
      "maps_to": "ramp-up",
      "if_missing": "Months of capital spend on the wrong unit.",
-     "pays_back": "Debottlenecking without measurement is guessing with a cheque book."},
-    {"name": "Vendor support on site, contracted",
+     "pays_back": "Debottlenecking without measurement is guessing with a cheque book."
+    },
+    {
+     "name": "Vendor support on site, contracted",
      "what": "For the critical new equipment, the vendor's people present during commissioning, with the obligation in the purchase contract.",
      "done_when": "They are on site before the problem.",
      "effort": "Weeks, at purchase time",
      "maps_to": "partner",
      "if_missing": "A two-week wait for the one person who understands the machine.",
-     "pays_back": "Costs little at the order stage and is almost unobtainable once the plant is down."},
-    {"name": "Qualification campaigns run at commercial scale",
+     "pays_back": "Costs little at the order stage and is almost unobtainable once the plant is down."
+    },
+    {
+     "name": "Qualification campaigns run at commercial scale",
      "what": "The runs that prove the product to the customer, made on the real plant and assessed under a written protocol.",
      "done_when": "The protocol was written before the runs, and the deviations are explained.",
      "effort": "Months",
      "maps_to": "quality",
      "if_missing": "The plant runs and still cannot sell.",
      "pays_back": "Regulators are explicit that laboratory and pilot data add assurance but do not replace commercial-scale batches; serious customers take the same view.",
-     "sources": ["fda-process-validation"]}
+     "sources": [
+      "fda-process-validation"
+     ]
+    },
+    {
+     "name": "Other people's plants used without giving away the recipe",
+     "what": "What a toll manufacturer, contract manufacturer or EPC needs in order to run the step, separated from what makes it yours: recipes, analytical methods, equipment settings, and what the contract says about each.",
+     "done_when": "Someone outside the company could run the step, and the part you keep is written down and controlled.",
+     "effort": "Months",
+     "maps_to": "partner",
+     "if_missing": "Either the partner cannot run it without your people standing there, or they can run it without you at all.",
+     "pays_back": "Using plants that already exist is the fastest route to first product. What stops founders is trade secrets, and that is a documentation problem before it is a legal one."
+    }
    ],
    "usually_missing": "Night-shift technical cover and tested procedures. Both are obvious in hindsight and both lose to the start-up date.",
    "questions": [
@@ -221,36 +297,48 @@
    "question": "Does the first plant know its real uptime and cost, and is the learning in documents rather than heads?",
    "your_job": "Turn one plant's hard year into a design standard, and keep the people who lived it.",
    "deliverables": [
-    {"name": "A design standard for plant two, with the changes listed",
+    {
+     "name": "A design standard for plant two, with the changes listed",
      "what": "Every change you would make, with the reason and the evidence from this plant.",
      "done_when": "The list is written while the commissioning team is still here.",
      "effort": "Weeks",
      "maps_to": "scale-physics",
      "if_missing": "Plant two is plant one with the same faults and a bigger number.",
      "pays_back": "Cost improvement between plants comes from plants actually built and run. This document is how you collect it.",
-     "sources": ["rand-r3357"]},
-    {"name": "Second generation process targets, with owners",
+     "sources": [
+      "rand-r3357"
+     ]
+    },
+    {
+     "name": "Second generation process targets, with owners",
      "what": "Yield, energy, solvent, catalyst and cycle time targets for the next plant, each with the work that delivers it.",
      "done_when": "No target is a percentage assumed in a model.",
      "effort": "Months",
      "maps_to": "unit-economics",
      "if_missing": "The next business case contains savings nobody is accountable for.",
-     "pays_back": "The difference between a plant that scales and a plant that repeats."},
-    {"name": "Retention for the people who commissioned it",
+     "pays_back": "The difference between a plant that scales and a plant that repeats."
+    },
+    {
+     "name": "Retention for the people who commissioned it",
      "what": "A deliberate plan to keep the dozen people who now know how this technology behaves at scale.",
      "done_when": "They have reasons to stay that survive the end of the adrenaline.",
      "effort": "Ongoing",
      "maps_to": "leadership",
      "if_missing": "Your competitors hire your only experienced start-up team.",
-     "pays_back": "They are, at this moment, the most valuable asset the company has, and the easiest to lose."},
-    {"name": "A capacity strategy for the next plants",
+     "pays_back": "They are, at this moment, the most valuable asset the company has, and the easiest to lose."
+    },
+    {
+     "name": "A capacity strategy for the next plants",
      "what": "Where the next plants go, whether they are yours or licensed, and what capacity exists to make the next product generation.",
      "done_when": "The decision is taken deliberately rather than by whoever offers a site.",
      "effort": "Months",
      "maps_to": "market",
      "if_missing": "Growth is shaped by whoever turns up with land and a subsidy.",
      "pays_back": "Commercial plants in some sectors run to around two billion dollars and take two to five years to build, so this decision sets the next half decade.",
-     "sources": ["nsceb-2025"]}
+     "sources": [
+      "nsceb-2025"
+     ]
+    }
    ],
    "usually_missing": "The written design standard. The knowledge is in people's heads and the heads are being recruited.",
    "questions": [
@@ -261,14 +349,59 @@
   }
  ],
  "source_list": {
-  "rand-r2569": {"title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants (R-2569)", "publisher": "RAND Corporation (Merrow, Phillips and Myers)", "year": 1981, "url": "https://www.rand.org/pubs/reports/R2569.html"},
-  "rand-r3357": {"title": "Cost improvement correlation for process plants (R-3357)", "publisher": "RAND Corporation (Merrow)", "year": 1989, "url": "https://www.rand.org/pubs/reports/R3357.html"},
-  "gao-tra": {"title": "Technology Readiness Assessment Guide (GAO-20-48G)", "publisher": "US Government Accountability Office", "year": 2020, "url": "https://www.gao.gov/products/GAO-20-48G"},
-  "doe-413-3b": {"title": "DOE O 413.3B, Program and Project Management for the Acquisition of Capital Assets", "publisher": "US Department of Energy", "year": null, "url": "https://www.wbdg.org/FFC/DOE/DOEDIR/DOE_O_413.3B_Chg_6.pdf"},
-  "netl-qgess-cost": {"title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance", "publisher": "National Energy Technology Laboratory (US DOE)", "year": 2021, "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"},
-  "osha-psm": {"title": "Process Safety Management (OSHA 3132)", "publisher": "US Occupational Safety and Health Administration", "year": 2000, "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"},
-  "fda-process-validation": {"title": "Process Validation: General Principles and Practices", "publisher": "US Food and Drug Administration", "year": 2011, "url": "https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf"},
-  "iea-commercialisation": {"title": "Energy innovation has a commercialisation problem", "publisher": "International Energy Agency", "year": 2026, "url": "https://www.iea.org/commentaries/energy-innovation-has-a-commercialisation-problem"},
-  "nsceb-2025": {"title": "Scale U.S. Innovations (final report, recommendation 2.3)", "publisher": "US National Security Commission on Emerging Biotechnology", "year": 2025, "url": "https://www.biotech.senate.gov/final-report/chapters/chapter-2/section-3"}
+  "rand-r2569": {
+   "title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants (R-2569)",
+   "publisher": "RAND Corporation (Merrow, Phillips and Myers)",
+   "year": 1981,
+   "url": "https://www.rand.org/pubs/reports/R2569.html"
+  },
+  "rand-r3357": {
+   "title": "Cost improvement correlation for process plants (R-3357)",
+   "publisher": "RAND Corporation (Merrow)",
+   "year": 1989,
+   "url": "https://www.rand.org/pubs/reports/R3357.html"
+  },
+  "gao-tra": {
+   "title": "Technology Readiness Assessment Guide (GAO-20-48G)",
+   "publisher": "US Government Accountability Office",
+   "year": 2020,
+   "url": "https://www.gao.gov/products/GAO-20-48G"
+  },
+  "doe-413-3b": {
+   "title": "DOE O 413.3B, Program and Project Management for the Acquisition of Capital Assets",
+   "publisher": "US Department of Energy",
+   "year": null,
+   "url": "https://www.wbdg.org/FFC/DOE/DOEDIR/DOE_O_413.3B_Chg_6.pdf"
+  },
+  "netl-qgess-cost": {
+   "title": "Quality Guidelines for Energy System Studies: Cost Estimation Methodology for NETL Assessments of Power Plant Performance",
+   "publisher": "National Energy Technology Laboratory (US DOE)",
+   "year": 2021,
+   "url": "https://netl.doe.gov/projects/files/QGESSCostEstMethodforNETLAssessmentsofPowerPlantPerformance_022621.pdf"
+  },
+  "osha-psm": {
+   "title": "Process Safety Management (OSHA 3132)",
+   "publisher": "US Occupational Safety and Health Administration",
+   "year": 2000,
+   "url": "https://www.osha.gov/sites/default/files/publications/osha3132.pdf"
+  },
+  "fda-process-validation": {
+   "title": "Process Validation: General Principles and Practices",
+   "publisher": "US Food and Drug Administration",
+   "year": 2011,
+   "url": "https://www.fda.gov/files/drugs/published/Process-Validation--General-Principles-and-Practices.pdf"
+  },
+  "iea-commercialisation": {
+   "title": "Energy innovation has a commercialisation problem",
+   "publisher": "International Energy Agency",
+   "year": 2026,
+   "url": "https://www.iea.org/commentaries/energy-innovation-has-a-commercialisation-problem"
+  },
+  "nsceb-2025": {
+   "title": "Scale U.S. Innovations (final report, recommendation 2.3)",
+   "publisher": "US National Security Commission on Emerging Biotechnology",
+   "year": 2025,
+   "url": "https://www.biotech.senate.gov/final-report/chapters/chapter-2/section-3"
+  }
  }
 }

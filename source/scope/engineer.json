@@ -1,7 +1,7 @@
 {
  "seat": "engineer",
  "title": "Engineer",
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "intro": "What an engineer owes the project at each of the five gates: the deliverables, what counts as done, and what usually goes missing. Built from public audit and regulator guidance and from what was missing in the cases that failed.",
  "how_to_use": "Read down your current gate. For each deliverable, ask whether the evidence named under \"done when\" exists in a document someone else could check. If it only exists in someone's head, it is not done.",
  "gates": [
@@ -272,6 +272,15 @@
      "maps_to": "leadership",
      "if_missing": "Stopping becomes a personal decision rather than a pre-agreed one, so the project continues past the point anyone would have chosen in advance.",
      "pays_back": "Written in advance, they cost nothing. Written afterwards, they are an argument."
+    },
+    {
+     "name": "A second source for every step you do not own",
+     "what": "For each unit operation sent outside, the firms that could run it, what each has already made at that scale, the certifications it holds, and what qualifying a second would cost.",
+     "done_when": "No step has a single possible supplier without a written reason.",
+     "effort": "Weeks to months",
+     "maps_to": "feedstock",
+     "if_missing": "One toll manufacturer's maintenance shutdown becomes your production shutdown.",
+     "pays_back": "Qualifying a second source is cheap while the plant is still being designed and expensive once customers are waiting."
     }
    ],
    "usually_missing": "Of the 25 cases in the library decided at Gate C, 11 failed on a financing gap, 8 on unit economics and 8 on scale-up physics. Ten of the 25 are coded as what went right, so this gate separates projects more than any other.",
