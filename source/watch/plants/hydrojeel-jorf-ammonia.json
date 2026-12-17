@@ -1,0 +1,64 @@
+{
+ "slug": "hydrojeel-jorf-ammonia",
+ "name": "Jorf Hydrogen Platform green ammonia demonstrator",
+ "org": "HydroJeel (INNOVX), for OCP Group",
+ "tech": "Renewable-powered water electrolysis and ammonia synthesis for fertiliser feedstock",
+ "sector": "hydrogen",
+ "country": "Morocco",
+ "place": "Jorf Industrial Park, El Jadida",
+ "lat": 33.12,
+ "lon": -8.63,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "Target of about 100,000 tonnes of renewable ammonia a year; the electrolyser size has not been published",
+ "target": "Reach the 100,000 tonne target, which the developer has said it expects by the end of 2026, and act as the template for the much larger Tarfaya project.",
+ "watch": [
+  "financing",
+  "unit-economics",
+  "policy"
+ ],
+ "why": "A first renewable ammonia plant in Morocco, built next to the fertiliser industry that would buy its output.",
+ "updates": [
+  {
+   "date": "2025-02-14",
+   "status": "planned",
+   "text": "HydroJeel, an INNOVX subsidiary set up to develop renewable ammonia for OCP Group, was awarded a EUR 30 million non-refundable grant from the PtX Development Fund, approved by KGAL Investment Management and KfW, for the Jorf Hydrogen Platform at the Jorf Industrial Park. The project was chosen from 98 expressions of interest across seven countries, targets 100,000 tonnes of green ammonia a year and was reported as aiming to produce by the end of 2026. No construction progress was stated.",
+   "src": [
+    "mwn-2025-02"
+   ]
+  },
+  {
+   "date": "2025-06-13",
+   "status": "planned",
+   "text": "Ammonia Energy described Jorf as a demonstrator of about 100,000 tonnes a year of renewable ammonia, confirmed the February 2025 EUR 30 million PtX Development Fund grant from Germany's BMZ, and reported the developer's expectation of reaching the target in 2026, with Jorf acting as a template for the larger Tarfaya project. Construction status was not stated.",
+   "src": [
+    "ae-2025-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "mwn-2025-02",
+   "title": "German Fund Backs 100,000-ton Green Ammonia Project in Morocco",
+   "publisher": "Morocco World News",
+   "date": "2025-02-14",
+   "url": "https://www.moroccoworldnews.com/2025/02/171292/german-fund-backs-100000-ton-green-ammonia-project-in-morocco/"
+  },
+  {
+   "id": "ae-2025-06",
+   "title": "RFNBO pre-certification for Morocco-based renewable ammonia project",
+   "publisher": "Ammonia Energy Association",
+   "date": "2025-06-13",
+   "url": "https://ammoniaenergy.org/articles/rfnbo-pre-certification-for-morocco-based-renewable-ammonia-project"
+  }
+ ],
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A EUR 30m grant covers part of a 100,000 tonne demonstrator whose electrolyser size is not public. Ask for the capital cost per tonne before reading across to Tarfaya.",
+  "board": "A deliberate demonstrator ahead of a much larger project. The value is the template it produces, so define what it must prove.",
+  "cto-founder": "Built beside the fertiliser business that would buy the ammonia, which removes the offtake question most green ammonia projects cannot answer.",
+  "engineer": "Ammonia synthesis wants steady hydrogen while renewables do not supply it steadily. Buffering and turndown are the design questions here.",
+  "scientist": "No electrolyser capacity or efficiency figures have been published, so nothing can yet be checked against a design case.",
+  "policy": "Funded by Germany's PtX Development Fund, picked from 98 expressions of interest, so a test of grant-led demonstration in North Africa."
+ }
+}

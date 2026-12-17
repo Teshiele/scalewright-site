@@ -1,0 +1,64 @@
+{
+ "slug": "qut-pioneer-biopilot",
+ "name": "QUT Pioneer BioPilot",
+ "org": "Queensland University of Technology, with Australia's Food and Beverage Accelerator",
+ "tech": "Food-grade precision fermentation at pilot scale, with downstream purification and drying",
+ "sector": "synbio",
+ "country": "Australia",
+ "place": "Mackay, Queensland",
+ "lat": -21.15,
+ "lon": 149.14,
+ "status": "operating",
+ "gate": "B",
+ "capacity": "Eppendorf fermenters with working volumes of 100, 1,200 and 2,400 litres, with trials available up to 2,400 litres, plus downstream purification, drying, in-process quality control and analytics",
+ "target": "Run industry trials with genetically modified microorganisms now that the site is certified, and move companies from bench work to a scale a plant can be designed from.",
+ "watch": [
+  "scale-physics",
+  "policy",
+  "unit-economics"
+ ],
+ "why": "Described as Australia's first PC2-certified precision fermentation facility at pilot scale, the step most food fermentation companies cannot buy locally.",
+ "updates": [
+  {
+   "date": "2025-09-26",
+   "status": "operating",
+   "text": "Food & Drink Business reported that QUT had completed an A$18 million upgrade of the Mackay facility, funded by the Australian and Queensland governments with Australia's Food and Beverage Accelerator and in the works since the beginning of 2024. Eclipse Ingredients was named as a user, partnering on an A$5.5 million human lactoferrin study with QUT and others.",
+   "src": [
+    "fdb-2025-09"
+   ]
+  },
+  {
+   "date": "2026-09-28",
+   "status": "operating",
+   "text": "The site received physical containment level 2 certification from Australia's Office of the Gene Technology Regulator, which QUT and FaBA describe as the country's first PC2-compliant precision fermentation facility at pilot scale, their own claim. Companies can now run trials with recombinant strains. The facility runs Eppendorf fermenters at 100, 1,200 and 2,400 litre working volumes, with trials up to 2,400 litres, and was formerly the Mackay Renewable Biocommodities Pilot Plant on the site of an operating sugar mill.",
+   "src": [
+    "vc-2026-09"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "fdb-2025-09",
+   "title": "QUT completes $18m BioPilot facility upgrade",
+   "publisher": "Food & Drink Business",
+   "date": "2025-09-26",
+   "url": "https://www.foodanddrinkbusiness.com.au/news/qut-completes-18m-biopilot-facility-upgrade"
+  },
+  {
+   "id": "vc-2026-09",
+   "title": "QUT's Mackay BioPilot Gains Gene Technology Clearance, Opening Pilot-Scale Precision Fermentation to Industry",
+   "publisher": "vegconomist",
+   "date": "2026-09-28",
+   "url": "https://vegconomist.com/manufacturing-technology/quts-mackay-biopilot-gains-gene-technology-clearance-opening-pilot-scale-precision-fermentation-industry/"
+  }
+ ],
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "Shared pilot capacity at 2,400 litres lets a portfolio company test a process without building one. Cheaper evidence before any plant decision.",
+  "board": "Public money built the step between bench and plant. Using it is usually faster and cheaper than owning a pilot plant of your own.",
+  "cto-founder": "A 2,400 litre food-grade run with recombinant strains is the data a first plant design needs. Book the slot before the design freezes.",
+  "engineer": "100, 1,200 and 2,400 litre vessels in one place give two scale steps, so mixing, oxygen transfer and downstream recovery can be measured, not assumed.",
+  "scientist": "PC2 certification is what allows genetically modified strains at this scale, so the regulatory step, not the biology, was the gate here.",
+  "policy": "Australian and Queensland government funding of A$18m built shared infrastructure rather than one company's plant, which is the cheaper way to seed an industry."
+ }
+}

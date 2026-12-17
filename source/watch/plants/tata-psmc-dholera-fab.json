@@ -1,0 +1,66 @@
+{
+ "slug": "tata-psmc-dholera-fab",
+ "name": "Dholera semiconductor fab",
+ "org": "Tata Electronics with Powerchip Semiconductor Manufacturing Corporation",
+ "tech": "300 mm wafer foundry, reported to start on mature nodes before 28 nm",
+ "sector": "semis",
+ "country": "India",
+ "place": "Dholera, Gujarat",
+ "lat": 22.25,
+ "lon": 72.2,
+ "status": "building",
+ "gate": "D",
+ "capacity": "Approved at 50,000 wafer starts a month, with 28 nm high-performance compute and power management chips named in the government's approval; Tata Electronics has since said the fab will cover 28 to 110 nm, starting with 55 and 90 nm",
+ "target": "Reach commercial production, which India's technology minister has put at mid-2028, after an earlier target of the end of 2026.",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "partner",
+  "policy"
+ ],
+ "why": "India's first commercial wafer fab, and a test of whether a country can start a semiconductor industry from a single plant.",
+ "updates": [
+  {
+   "date": "2024-02-29",
+   "status": "building",
+   "text": "India's Cabinet approved three semiconductor units, among them the Tata Electronics and PSMC fab at Dholera, Gujarat, at Rs 91,000 crore and 50,000 wafer starts a month, covering 28 nm high-performance compute and power management chips. All three were to begin construction within 100 days, under a programme with an outlay of Rs 76,000 crore notified in December 2021. The government also approved a Tata assembly unit at Morigaon, Assam (Rs 27,000 crore, 48 million units a day) and a CG Power unit at Sanand (Rs 7,600 crore, 15 million units a day).",
+   "src": [
+    "pib-2024-02"
+   ]
+  },
+  {
+   "date": "2026-07-22",
+   "status": "building",
+   "text": "Dataquest reported, citing Bloomberg, that the fab will start mainly on 90 nm rather than 28 nm, and that India's technology minister Ashwini Vaishnaw put commercial production at mid-2028 against an earlier target of the end of 2026. Tata Electronics says the fab will cover 28 to 110 nm, starting with 55 and 90 nm before adding 28 nm, and PSMC says the partnership covers multiple nodes with 28 nm the most advanced. Reuters had reported in May 2026 that the fab will be a 300 mm plant.",
+   "src": [
+    "dq-2026-07"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "pib-2024-02",
+   "title": "Giant leap for India Semiconductor Mission: Cabinet approves three more semiconductor units",
+   "publisher": "Ministry of Electronics & IT, Press Information Bureau",
+   "date": "2024-02-29",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010135"
+  },
+  {
+   "id": "dq-2026-07",
+   "title": "Tata's India fab reportedly to launch at 90nm, instead of 28nm; Commercial production delayed to mid-2028",
+   "publisher": "Dataquest",
+   "date": "2026-07-22",
+   "url": "https://www.dqindia.com/semiconductors/tatas-india-fab-reportedly-to-launch-at-90nm-instead-of-28nm-commercial-production-delayed-to-mid-2028-12184812"
+  }
+ ],
+ "vendor": "Powerchip Semiconductor Manufacturing Corporation (process technology partner)",
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "Rs 91,000 crore approved, the starting node moved from 28 nm to 90 nm and first production from late 2026 to mid-2028. Both changes move the return, not just the date.",
+  "board": "The node the plant starts on decides which customers it can serve. Ask which qualified customers exist for 90 and 55 nm, not for the headline node.",
+  "cto-founder": "A licensed process from an established foundry is the fastest route into wafer manufacturing, and it makes the partner the critical path.",
+  "engineer": "A 300 mm line at 50,000 wafer starts a month needs yield learning on a mature node first; starting at 90 nm is a deliberate de-risking step.",
+  "scientist": "Nothing here is new physics. The difficulty is process control and defect density at volume, which only running wafers reveals.",
+  "policy": "The flagship of the India Semiconductor Mission, with an outlay of Rs 76,000 crore behind it, so its schedule is the programme's public measure."
+ }
+}
