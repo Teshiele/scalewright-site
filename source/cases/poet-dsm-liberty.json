@@ -87,15 +87,33 @@
    "url": "https://biodieselmagazine.com/articles/poet-dsm-halts-project-liberty-production-over-rfs-mismanagement-16722"
   },
   {
-   "title": "Launch of an integrated bio-refinery (Project Liberty final report)",
+   "title": "POET-DSM Project LIBERTY (2019 Project Peer Review)",
    "publisher": "US Department of Energy",
-   "date": "2019",
+   "date": "2019-03-04",
    "url": "https://www.energy.gov/sites/default/files/2019/04/f61/LIBERTY%20-%20Launch%20of%20an%20Integrated%20Bio-refinery_GO18121.pdf"
+  },
+  {
+   "title": "Fueling your car with farm waste is right around the corner",
+   "publisher": "Fortune",
+   "date": "2014-09-03",
+   "url": "https://fortune.com/2014/09/03/cellulosic-ethanol-plant-opens/"
+  },
+  {
+   "title": "POET-DSM: Project Liberty",
+   "publisher": "US Department of Energy",
+   "date": "2014-08-20",
+   "url": "https://www.energy.gov/cmei/fuels/poet-dsm-project-liberty"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The plant was built and running but never reached steady design output.",
  "metrics": {
-  "nameplate": "never"
+  "nameplate": "never",
+  "cost_final_usd_m": 275,
+  "public_money": "yes",
+  "approx": [
+   "cost_final_usd_m"
+  ],
+  "note": "About $275 million at opening in September 2014 (Fortune). DOE's 2019 peer review gives $100 million of DOE cost-shared funding and more than $175 million of cost share; biorefinery construction started 2012 and mechanical completion was certified July 2015. Design 20 million gallons a year, ramping to 25 million; pretreatment uptime was the main problem and equipment was redesigned or replaced in 2017. No planned cost is on record, so no cost growth is coded."
  }
 }
