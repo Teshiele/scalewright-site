@@ -19,7 +19,14 @@ const REGIONS = ['North America', 'Latin America', 'Europe', 'Africa', 'Asia', '
 const FREE_MAIL = /@(gmail|googlemail|outlook|hotmail|live|yahoo|icloud|me|aol|proton|protonmail|gmx|mail|yandex|qq|163|126)\./i;
 const BRIEF_FIELDS = ['title', 'product', 'sector', 'steps', 'scale', 'volume', 'timing', 'regions', 'region_must', 'quality', 'notes', 'confidential'];
 const DECLINE = ['no-capacity', 'not-our-process', 'scale-mismatch', 'region', 'too-early', 'not-a-real-project', 'other'];
-const SEND_TO = 8, CAP_UNLOCK = 5, RESPOND_DAYS = 10;
+const SEND_TO = 8, CAP_UNLOCK = 5, RESPOND_DAYS = 10, MAX_QS = 5;
+// Questions and answers stay anonymous both ways, so contact details are taken out of the text before it is kept.
+const scrub = (s, n) => clip(s, n)
+  .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[contact removed]')
+  .replace(/\b(https?:\/\/|www\.)\S+/gi, '[link removed]')
+  .replace(/\+\d[\d\s().-]{6,}\d/g, '[number removed]')
+  .replace(/\b\d{3}[\s.-]\d{3,4}[\s.-]\d{3,4}\b/g, '[number removed]');
+const FIT = ['as-is', 'with-changes', 'to-check'], NEXT = ['call', 'samples', 'site-visit', 'trial', 'proposal'];
 
 const enabled = (env) => !!env.APP;
 async function kv(env, k, v) {
@@ -280,8 +287,11 @@ export async function briefGet(env, u, body) {
         ask14: f.introduced && !f.reply14 && Date.now() - Date.parse(f.introduced) > 14 * DAY,
         ask60: f.introduced && !f.outcome60 && Date.now() - Date.parse(f.introduced) > 60 * DAY } : {}) };
   });
+  const reps = (await env.APP.prepare('SELECT ref, body FROM brief_replies WHERE brief_id = ?1').bind(x.id).all()).results || [];
+  reps.forEach((r) => { const c = cards.find((k) => k.ref === r.ref); if (c && c.name) c.reply = J(r.body, {}); });
+  const qs = ((await env.APP.prepare('SELECT id, ref, created, q, a, answered, shared FROM brief_qs WHERE brief_id = ?1 ORDER BY id').bind(x.id).all()).results || []);
   const declined = fs.filter((f) => f.status === 'declined').length, lapsed = fs.filter((f) => f.status === 'lapsed').length;
-  return { id: x.id, status: x.status, created: x.created, deadline: x.deadline, brief: J(x.body, {}), screen: J(x.screen, {}),
+  return { id: x.id, qs, status: x.status, created: x.created, deadline: x.deadline, brief: J(x.body, {}), screen: J(x.screen, {}),
     matched: fs.length, sent: fs.filter((f) => f.sent).length, opened: fs.filter((f) => f.opened).length, declined, lapsed,
     interested: fs.filter((f) => f.status === 'interested' || f.status === 'accepted').length, introduced: fs.filter((f) => f.status === 'accepted').length,
     cards: cards.slice(0, 16) };
@@ -374,6 +384,11 @@ export async function firmMe(env, u) {
         doc: b.doc || null, ramp: b.ramp || [], proven: b.proven || '', specs: b.specs || '', market: b.market || '', created: x.created,
         region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '', trial: !!b.trial, trial_note: b.trial_note || '' } }; });
   }
+  if (inbox.length) {
+    const ids = [...new Set(inbox.map((x) => x.id))];
+    const qs = (await env.APP.prepare(`SELECT id, brief_id, ref, created, q, a, answered, shared FROM brief_qs WHERE brief_id IN (${ids.map((_, i) => '?' + (i + 1)).join(',')}) ORDER BY id`).bind(...ids).all()).results || [];
+    inbox.forEach((x) => { x.qs = qs.filter((q) => q.brief_id === x.id && (q.ref === x.ref || (q.shared && q.a))).map((q) => ({ id: q.id, mine: q.ref === x.ref, q: q.q, a: q.a, answered: q.answered, created: q.created })); });
+  }
   const stats = active.length ? await env.APP.prepare(`SELECT COUNT(*) AS matched, SUM(CASE WHEN sent IS NOT NULL THEN 1 ELSE 0 END) AS sent, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) AS introduced FROM brief_firms WHERE ref IN (${active.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...active).first() : null;
   return { email: u.email, firms, pending: links.filter((l) => l.status === 'pending').map((l) => ({ website: l.website, since: l.since })), inbox, stats: stats || {}, free_mail: FREE_MAIL.test(u.email) };
 }
@@ -424,11 +439,51 @@ export async function firmRespond(env, u, body, ctx) {
   }
   await env.APP.prepare("UPDATE brief_firms SET status = 'interested', note = ?3, capacity_date = ?4, responded = ?5, opened = COALESCE(opened, ?5) WHERE brief_id = ?1 AND ref = ?2")
     .bind(id, ref, clip(body.note, 600), clip(body.capacity_date, 10), now()).run();
+  const rep = { fit: FIT.includes(body.fit) ? body.fit : '', fit_note: clip(body.fit_note, 300), next: NEXT.includes(body.next) ? body.next : '', lead: clip(body.lead, 60) };
+  if (rep.fit || rep.fit_note || rep.next || rep.lead) await env.APP.prepare('INSERT INTO brief_replies (brief_id, ref, body) VALUES (?1, ?2, ?3) ON CONFLICT(brief_id, ref) DO UPDATE SET body = excluded.body').bind(id, ref, JSON.stringify(rep)).run();
   if (env.RESEND_API_KEY) {
     const buyer = await env.APP.prepare('SELECT email FROM users WHERE id = ?1').bind(x.user_id).first();
     const b = J(x.body, {}), link = `${SITE(env)}/makers/#b=${id}`;
     const p = buyer ? send(env, buyer.email, `A firm is interested in your brief ${id}`, shell('A firm is interested in your brief', `<p>A contract manufacturer has confirmed interest and capacity for &ldquo;${esc(b.title || b.product)}&rdquo;. You can now see who it is, read its note, and accept or decline the introduction.</p>${button(link, 'See the firm')}`), `A firm is interested in your brief: ${link}`).catch(() => {}) : null;
     if (p && ctx && ctx.waitUntil) ctx.waitUntil(p);
+  }
+  return { ok: true };
+}
+
+// ---------- anonymous questions on a brief ----------
+// A manufacturer that received an open brief asks; the buyer answers on the brief's page. Neither sees who the other is.
+export async function firmAsk(env, u, body, ctx) {
+  const ref = clip(body.ref, 12), id = clip(body.id, 12), q = scrub(body.q, 500);
+  if (!(await mine(env, u, ref))) return { error: 'Not found.', status: 404 };
+  if (q.length < 5) return { error: 'Please write your question.', status: 400 };
+  const x = await env.APP.prepare("SELECT b.user_id, b.body FROM brief_firms f JOIN briefs b ON b.id = f.brief_id WHERE f.brief_id = ?1 AND f.ref = ?2 AND f.sent IS NOT NULL AND b.status = 'open' AND f.status NOT IN ('declined','lapsed','rejected')").bind(id, ref).first();
+  if (!x) return { error: 'That brief is closed.', status: 400 };
+  const n = await env.APP.prepare('SELECT COUNT(*) AS n FROM brief_qs WHERE brief_id = ?1 AND ref = ?2').bind(id, ref).first();
+  if (n && n.n >= MAX_QS) return { error: `Up to ${MAX_QS} questions per brief. Say you are interested to talk directly.`, status: 400 };
+  await env.APP.prepare('INSERT INTO brief_qs (brief_id, ref, created, q) VALUES (?1, ?2, ?3, ?4)').bind(id, ref, now(), q).run();
+  await env.APP.prepare("UPDATE brief_firms SET opened = COALESCE(opened, ?3), status = CASE WHEN status = 'sent' THEN 'opened' ELSE status END WHERE brief_id = ?1 AND ref = ?2").bind(id, ref, now()).run();
+  if (env.RESEND_API_KEY) {
+    const buyer = await env.APP.prepare('SELECT email FROM users WHERE id = ?1').bind(x.user_id).first();
+    const b = J(x.body, {}), link = `${SITE(env)}/makers/#b=${id}`;
+    const p = buyer ? send(env, buyer.email, `A manufacturer has a question about your brief ${id}`, shell('A question about your brief',
+      `<p>A contract manufacturer that received &ldquo;${esc(b.title || b.product)}&rdquo; has asked a question before deciding:</p><blockquote>${esc(q)}</blockquote><p>Answer it on your brief&rsquo;s page. They will not see your name or email.</p>${button(link, 'Answer the question')}`),
+      `A manufacturer asked about brief ${id}: ${q} Answer at ${link}`).catch(() => {}) : null;
+    if (p && ctx && ctx.waitUntil) ctx.waitUntil(p);
+  }
+  return { ok: true };
+}
+export async function briefAnswer(env, u, body, ctx) {
+  const id = clip(body.id, 12), a = scrub(body.a, 800);
+  if (!(await env.APP.prepare('SELECT 1 AS ok FROM briefs WHERE id = ?1 AND user_id = ?2').bind(id, u.id).first())) return { error: 'That brief was not found.', status: 404 };
+  if (a.length < 2) return { error: 'Please write your answer.', status: 400 };
+  const q = await env.APP.prepare('SELECT * FROM brief_qs WHERE id = ?1 AND brief_id = ?2').bind(Number(body.qid) || 0, id).first();
+  if (!q) return { error: 'That question was not found.', status: 404 };
+  await env.APP.prepare('UPDATE brief_qs SET a = ?2, answered = ?3, shared = ?4 WHERE id = ?1').bind(q.id, a, now(), body.shared ? 1 : 0).run();
+  if (env.RESEND_API_KEY) {
+    const link = `${SITE(env)}/makers/#f=${id}&r=${q.ref}`, to = await firmEmails(env, q.ref);
+    const p = Promise.all(to.map((e) => send(env, e, `The buyer answered your question on brief ${id}`, shell('Your question was answered',
+      `<blockquote>${esc(q.q)}</blockquote><p><b>The buyer&rsquo;s answer:</b> ${esc(a)}</p>${button(link, 'Open the brief')}`), `Answer on brief ${id}: ${a} ${link}`).catch(() => {})));
+    if (ctx && ctx.waitUntil) ctx.waitUntil(p);
   }
   return { ok: true };
 }
@@ -514,6 +569,8 @@ export async function daily(env) {
 // Deleting an account takes its briefs and firm links with it.
 export function forget(env, uid) {
   return [
+    env.APP.prepare('DELETE FROM brief_qs WHERE brief_id IN (SELECT id FROM briefs WHERE user_id = ?1)').bind(uid),
+    env.APP.prepare('DELETE FROM brief_replies WHERE brief_id IN (SELECT id FROM briefs WHERE user_id = ?1)').bind(uid),
     env.APP.prepare('DELETE FROM brief_firms WHERE brief_id IN (SELECT id FROM briefs WHERE user_id = ?1)').bind(uid),
     env.APP.prepare('DELETE FROM briefs WHERE user_id = ?1').bind(uid),
     env.APP.prepare('DELETE FROM firm_users WHERE user_id = ?1').bind(uid),

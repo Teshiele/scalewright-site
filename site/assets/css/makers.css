@@ -155,3 +155,9 @@ dl.fbd-at{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;bor
 .mknone{padding:16px;border:1px dashed #243041;border-radius:12px}
 /* directory: keep the search, filters and first group close together */
 section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){padding-top:16px !important}#mkcn:empty{display:none}.mkcap .mkgrp:first-child h2{margin-top:8px}
+
+/* anonymous Q&A on briefs, and the fuller interested reply */
+.mkqa .mkq-q{margin:4px 0 8px;font-size:16px;color:#EDEFF2}.mkqa .mkans{margin-top:8px;border:0;padding:0;background:none;box-shadow:none}.mkqa .mkans textarea{width:100%}
+.mkrep{display:grid;gap:6px;margin:8px 0}.mkrep div{display:grid;grid-template-columns:140px 1fr;gap:10px}.mkrep dt{color:#9AA4AD}.mkrep dd{margin:0}
+#mkyes .aroles{margin-bottom:10px}#mkyes #mkfn{margin-bottom:14px}#mkyes .mk2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){#mkyes .mk2{grid-template-columns:1fr}.mkrep div{grid-template-columns:1fr;gap:0}}
