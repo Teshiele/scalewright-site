@@ -14,7 +14,7 @@ head_sampling_rate = 1
 
 
 [vars]
-ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://teshiele.com,https://www.teshiele.com"
+ALLOWED_ORIGINS = "https://firsttonne.com,https://www.firsttonne.com,https://teshiele.com,https://www.teshiele.com,https://first-tonne-site.teshiele-devprasad.workers.dev,https://first-tonne-preview.teshiele-devprasad.workers.dev"
 # Netlify deploy previews may also call the matcher.
 PREVIEW_ORIGIN_RE = "^https://deploy-preview-[0-9]+--scalewrightadvisory\\.netlify\\.app$"
 MODEL = "claude-opus-5-5"

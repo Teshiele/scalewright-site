@@ -1,0 +1,73 @@
+{
+ "slug": "htr-pm-shidaowan",
+ "name": "HTR-PM demonstration plant",
+ "org": "China Huaneng, Tsinghua University and CNNC",
+ "tech": "Twin pebble-bed high-temperature gas-cooled reactors driving one turbine",
+ "sector": "nuclear",
+ "country": "China",
+ "place": "Shidao Bay, Shandong",
+ "lat": 36.97,
+ "lon": 122.48,
+ "status": "operating",
+ "gate": "E",
+ "capacity": "Two 250 MWt modules, one turbine: 150 MWe net, 211 MWe gross",
+ "target": "Commercial operation declared December 2023",
+ "case": "",
+ "watch": [
+  "timing",
+  "ramp-up"
+ ],
+ "why": "The first commercial pebble-bed high-temperature reactor and the reference for similar Western designs. Commercial operation came 11 years after first concrete, and load factors since have been low.",
+ "updates": [
+  {
+   "date": "2021-12-14",
+   "status": "commissioning",
+   "text": "First grid connection, nine years after construction started on 9 December 2012.",
+   "src": [
+    "wna-db"
+   ]
+  },
+  {
+   "date": "2023-12-06",
+   "status": "operating",
+   "text": "Entered commercial operation after a 168-hour demonstration run. Safety tests in August and September 2023 showed the reactors cooled naturally without emergency core cooling.",
+   "src": [
+    "wnn-2023-12"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "status": "operating",
+   "text": "The reactor database lists 150 MWe net (211 MWe gross) and annual load factors of 15.6 per cent in 2024 and 43.8 per cent in 2025, with 576 GWh supplied in 2025.",
+   "src": [
+    "wna-db"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wnn-2023-12",
+   "title": "China's demonstration HTR-PM enters commercial operation",
+   "publisher": "World Nuclear News",
+   "date": "2023-12-06",
+   "url": "https://www.world-nuclear-news.org/articles/chinese-HTR-PM-Demo-begins-commercial-operation"
+  },
+  {
+   "id": "wna-db",
+   "title": "Shidaowan HTR-PM 1",
+   "publisher": "World Nuclear Association reactor database",
+   "date": "2026-12-16",
+   "url": "https://world-nuclear.org/nuclear-reactor-database/details/Shidaowan-HTR-PM-1"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A warning for advanced reactor deals: commercial operation came 11 years after first concrete, and load factors since have been low.",
+  "board": "If you are asked to approve a first advanced reactor, compare its schedule and load factor with this one, the first commercial pebble-bed plant.",
+  "cto-founder": "Shows that commercial operation is not the end of ramp-up. Load factor in the first years is what buyers and funders will check.",
+  "engineer": "Low load factors after start-up point to the systems around the reactor, such as fuel handling and turbines, as much as the core. Look for root causes.",
+  "scientist": "The pebble-bed concept works at commercial scale here. The open question is reliability over years, which the load factor tracks.",
+  "policy": "A reference for Western high-temperature reactor programmes. Its long build and low early output are worth factoring into policy timelines."
+ }
+}

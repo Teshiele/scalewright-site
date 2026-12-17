@@ -1,0 +1,73 @@
+{
+ "slug": "linglong-one",
+ "name": "Linglong One (ACP100) small modular reactor",
+ "org": "China National Nuclear Corporation",
+ "tech": "Integrated pressurised water small modular reactor",
+ "sector": "nuclear",
+ "country": "China",
+ "place": "Changjiang, Hainan",
+ "lat": 19.46,
+ "lon": 108.89,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "125 MWe, about 1 billion kWh a year",
+ "target": "Commercial operation was targeted for the first half of 2026; now expected 2027 (tracker estimate)",
+ "case": "",
+ "watch": [
+  "timing",
+  "unit-economics"
+ ],
+ "why": "Set to be the first land-based commercial SMR anywhere. Whether a small reactor can be built and run at a competitive cost per megawatt is the question every SMR developer faces.",
+ "updates": [
+  {
+   "date": "2021-07-13",
+   "status": "building",
+   "text": "First concrete poured, with a planned construction period of 58 months.",
+   "src": [
+    "wnn-2025-12"
+   ]
+  },
+  {
+   "date": "2025-12-23",
+   "status": "commissioning",
+   "text": "Cold functional tests were completed in October and the non-nuclear turbine test passed on 23 December. A CNNC research official said commercial operation was expected in the first half of 2026.",
+   "src": [
+    "wnn-2025-12"
+   ]
+  },
+  {
+   "date": "2026-11-18",
+   "status": "commissioning",
+   "text": "The first-half 2026 target was missed. The regulator reported phase-two hot performance testing had begun; no fuel loading had been reported. A public tracker now estimates commercial operation in 2027.",
+   "src": [
+    "nnn-2026-11"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "wnn-2025-12",
+   "title": "Chinese SMR completes non-nuclear steam start up test",
+   "publisher": "World Nuclear News",
+   "date": "2025-12",
+   "url": "https://wnn.world-nuclear.org/articles/chinese-smr-completes-non-nuclear-steam-start-up-test"
+  },
+  {
+   "id": "nnn-2026-11",
+   "title": "Linglong One (Changjiang SMR) tracker",
+   "publisher": "Nuclear News Network",
+   "date": "2026-11-24",
+   "url": "https://www.nuclearnewsnetwork.com/tracker/changjiang-linglong-1"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A comparable for SMR deals: the first land-based commercial SMR missed its target. Model the late case in every SMR valuation.",
+  "board": "If you are approving an SMR, compare its timeline with this one, likely the first to run. A slip here is normal for a first unit.",
+  "cto-founder": "Shows that commissioning tests take time even after construction. Plan for months between building and power.",
+  "engineer": "Hot performance testing is a milestone; fuel loading is next. Track how long each commissioning step takes.",
+  "scientist": "The reactor uses proven light-water physics at small scale. The question is cost per megawatt, not the science.",
+  "policy": "A test of whether small reactors can be built at competitive cost. Its results will shape SMR policy elsewhere."
+ }
+}

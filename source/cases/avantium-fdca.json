@@ -93,12 +93,37 @@
    "publisher": "Biofuels Digest",
    "date": "",
    "url": "https://biofuelsdigest.com/avantium-pushes-back-startup-of-delfzijl-plant/"
+  },
+  {
+   "title": "Avantium to Build FDCA Flagship Plant",
+   "publisher": "CHEManager",
+   "date": "2021-12-15",
+   "url": "https://chemanager-online.com/en/news/avantium-to-build-fdca-flagship-plant"
+  },
+  {
+   "title": "Avantium focuses on maximising the potential of its FDCA and PEF technology",
+   "publisher": "Renewable Carbon News (Avantium release)",
+   "date": "2023-12-13",
+   "url": "https://renewable-carbon.eu/news/avantium-focuses-on-maximising-the-potential-of-its-fdca-and-pef-technology/"
+  },
+  {
+   "title": "Avantium delays operational start of FDCA plant, costs rise by millions",
+   "publisher": "Packaging Insights",
+   "date": "2026-01-27",
+   "url": "https://www.packaginginsights.com/news/avantium-fdca-plant-delay.html"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The first plant is in commissioning; construction quality set the pace.",
  "metrics": {
   "nameplate": "not-built",
-  "note": "Titanium weld remediation added about €7 million of capital spending."
+  "note": "Costs are in euros, so none are coded in USD. At the investment decision (December 2021, 5,000 tonnes a year) start-up was set for 2024, already a year behind the earlier plan. In December 2023 capital spending rose by EUR 33 million to EUR 149 million (EUR 159 million before risk sharing with the contractor Worley). In January 2026 titanium weld remediation added about EUR 7 million and moved start-up to mid-2026, at least two years after the 2024 date.",
+  "delay_years": 2,
+  "approx": [
+   "delay_years"
+  ],
+  "min": [
+   "delay_years"
+  ]
  }
 }

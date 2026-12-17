@@ -1,0 +1,66 @@
+{
+ "slug": "neosmelt-kwinana",
+ "name": "NeoSmelt electric smelting furnace pilot",
+ "org": "BlueScope, BHP, Rio Tinto, Woodside and Mitsui",
+ "tech": "Direct reduced iron melted in an electric smelting furnace, so lower-grade Pilbara ore can make low-carbon iron",
+ "sector": "heavy-industry",
+ "country": "Australia",
+ "place": "Kwinana, Western Australia",
+ "lat": -32.24,
+ "lon": 115.8,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "30,000 to 40,000 tonnes of molten iron a year",
+ "target": "Investment decision end of 2026; operation 2029 (was 2028)",
+ "case": "",
+ "watch": [
+  "feedstock",
+  "timing"
+ ],
+ "why": "The largest test yet of a route that could let the world's biggest iron ore exporters make low-carbon iron from ore too low-grade for hydrogen DRI with an arc furnace.",
+ "updates": [
+  {
+   "date": "2024-12-12",
+   "status": "planned",
+   "text": "Kwinana chosen for the pilot, with operation then expected in 2028 and an investment decision targeted for 2026. The WA Government committed AUD 75 million.",
+   "src": [
+    "bhp-2024-12"
+   ],
+   "approx": true
+  },
+  {
+   "date": "2026-04-30",
+   "status": "planned",
+   "text": "Start moved to 2029: the 2028 date was set before detailed engineering was done. The investment decision is due at the end of 2026. ARENA gave AUD 19.82 million towards a AUD 48.85 million feasibility study.",
+   "src": [
+    "sp-2026-04"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bhp-2024-12",
+   "title": "BlueScope, BHP and Rio Tinto select WA for Australia's largest ironmaking electric smelting furnace",
+   "publisher": "BHP (company release)",
+   "date": "2024-12-12",
+   "url": "https://www.bhp.com/news/media-centre/releases/2024/12/bluescope-bhp-and-rio-tinto-select-wa-for-australias-largest-ironmaking-electric-smelting-furnace"
+  },
+  {
+   "id": "sp-2026-04",
+   "title": "BlueScope delays Australian low-carbon iron pilot plant to 2029",
+   "publisher": "S&P Global",
+   "date": "2026-04-30",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/043026-bluescope-delays-australian-low-carbon-iron-pilot-plant-to-2029"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A comparable for iron and steel deals: a consortium of big names still moved the date once detailed engineering started.",
+  "board": "Shows why early dates are soft: the 2028 target was set before detailed engineering. Ask when your dates were set.",
+  "cto-founder": "A route that could let iron ore exporters make low-carbon iron. Funders will ask if detailed engineering backs your date.",
+  "engineer": "Electric smelting of lower-grade ore is new at this scale. Watch slag handling, refractory life and power use.",
+  "scientist": "Tests whether low-grade ore can feed a low-carbon iron route. The data will shape research on ore beneficiation and smelting.",
+  "policy": "Government feasibility funding is backing a test of this route. Its investment decision will show whether it moves forward."
+ }
+}

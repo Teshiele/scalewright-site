@@ -495,7 +495,8 @@ if os.path.exists(ll_path):
           f'- [{SITE}/routes/routes.json]({SITE}/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources',
           f'- [{SITE}/scope/scope.json]({SITE}/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it',
           f'- [{SITE}/answers/answers.json]({SITE}/answers/answers.json): every answer with its figure and its sources',
-          f'- [{SITE}/watch/plants.json]({SITE}/watch/plants.json): every plant on the watch list with its timeline and sources; changes at {SITE}/watch/changes.json; funding calls at {SITE}/funding/calls.json',
+          f'- [{SITE}/funding/calls.json]({SITE}/funding/calls.json): open funding calls with deadlines',
+          '', f'Plant watch ({SITE}/watch/) is not openly licensed: quote it with a link to the plant page.',
           '<!-- work:end -->', '']
     open(ll_path, 'w', encoding='utf-8').write(ll + '\n' + '\n'.join(W))
 

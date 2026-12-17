@@ -1,0 +1,15 @@
+# The First Tonne website on Cloudflare Workers (static assets + a small Worker).
+# Deployed by .github/workflows/site-worker.yml. The workflow copies ../site
+# into ./dist without Netlify's _redirects and _headers, which src/index.js
+# replaces. Until the domain moves, it is served only at the workers.dev preview.
+name = "first-tonne-site"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "404-page"
+html_handling = "auto-trailing-slash"
+run_worker_first = true

@@ -1,0 +1,66 @@
+{
+ "slug": "covalent-kwinana",
+ "name": "Kwinana lithium hydroxide refinery",
+ "org": "Covalent Lithium (Wesfarmers and SQM)",
+ "tech": "Spodumene concentrate to battery-grade lithium hydroxide, integrated with the Mt Holland mine",
+ "sector": "water-minerals",
+ "country": "Australia",
+ "place": "Kwinana, Western Australia",
+ "lat": -32.21,
+ "lon": 115.78,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "50,000 tonnes a year of lithium hydroxide",
+ "target": "Nameplate about 18 months after July 2025 first product; recoveries below design through FY2027",
+ "case": "",
+ "watch": [
+  "ramp-up",
+  "quality"
+ ],
+ "why": "One of the few Western hard-rock lithium refineries to reach product. Its ramp shows what a first refinery of this kind meets after start-up.",
+ "updates": [
+  {
+   "date": "2025-07-31",
+   "status": "ramping",
+   "text": "First battery-grade lithium hydroxide in July 2025; ramp-up to 50,000 tonnes a year planned over about 18 months, with commercial samples going to customers for qualification. Built within the cost guidance given in early 2023.",
+   "src": [
+    "cov-2025-08"
+   ],
+   "approx": true
+  },
+  {
+   "date": "2026-08-27",
+   "status": "ramping",
+   "text": "Wesfarmers said product quality was good but the ramp-up was hit by intermittent odour issues, and conversion recoveries would stay below design through FY2027. Customer qualification to finish in the second half of FY2027.",
+   "src": [
+    "sp-2026-08"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cov-2025-08",
+   "title": "Covalent Lithium achieves first product at Kwinana lithium hydroxide refinery",
+   "publisher": "Covalent Lithium (company release)",
+   "date": "2025-08",
+   "url": "https://www.covalentlithium.com/news/covalent-lithium-achieves-first-product-at-kwinana-lithium-hydroxide-refinery"
+  },
+  {
+   "id": "sp-2026-08",
+   "title": "Wesfarmers CEO confident of Australian lithium refinery ramp-up amid challenges",
+   "publisher": "S&P Global",
+   "date": "2026-08-27",
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/082726-wesfarmers-ceo-confident-of-australian-lithium-refinery-ramp-up-amid-challenges"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-17",
+ "seats": {
+  "investor": "A comparable for lithium refining deals: product reached spec, but recoveries stay below design for years. Model a long ramp.",
+  "board": "Ask whether your ramp plan includes customer qualification. Here it runs into the second half of FY2027, well after first product.",
+  "cto-founder": "Shows that first product is not the finish line: qualification with cell makers takes its own year or more. Plan cash for that gap.",
+  "engineer": "Odour issues and low recoveries are classic first-refinery problems. A good case for designing extra margin into hydroxide conversion steps.",
+  "scientist": "Recovery losses at scale point to process chemistry that behaves differently from the pilot. Worth studying if you work on conversion routes.",
+  "policy": "A test of building Western lithium refining capacity. The slow ramp is a reminder that supply-chain policy needs years, not months."
+ }
+}

@@ -303,8 +303,6 @@ When citing, please link to the chapter page and name the book and author.
 
 
 
-
-
 <!-- cases:start -->
 ## Deep tech case library
 
@@ -491,6 +489,9 @@ Evidence-backed process routes by family: what each route is, where it runs comm
 - [Leaching and hydrometallurgy (ores, concentrates, black mass)](https://firsttonne.com/routes/hydrometallurgy-leaching/): Dissolve the value metals selectively, handle residues and water, and close the reagent loop.
 - [Battery recycling (pyro, hydro and direct)](https://firsttonne.com/routes/battery-recycling/): Recover metals or cathode from mixed, variable scrap at a margin that survives metal price swings.
 - [Kilns, calciners and furnaces (including electrified heat)](https://firsttonne.com/routes/high-temperature-kilns-furnaces/): Deliver high-temperature heat uniformly at scale, with refractory life, atmosphere control and, increasingly, without fuel.
+- [Low-carbon iron and steel (hydrogen DRI, electrolysis, molten oxide)](https://firsttonne.com/routes/low-carbon-iron-steel/): Reduce iron ore without coke at a cost and ore grade the market supports.
+- [Cement and clinker alternatives and kiln capture](https://firsttonne.com/routes/cement-clinker-alternatives/): Cut process and fuel CO2 while meeting building codes and customer acceptance.
+- [Gasification and pyrolysis of biomass and waste](https://firsttonne.com/routes/thermochemical-conversion/): Turn variable, wet, dirty feed into clean syngas or oil; feed handling and tar have sunk many plants.
 
 ### Scope of work by seat
 
@@ -539,27 +540,38 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 
 A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.
 
-- [Plant watch](https://firsttonne.com/watch/): 19 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
+- [Plant watch](https://firsttonne.com/watch/): 30 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
 - [Funding calls](https://firsttonne.com/funding/): 8 open grants, loans and auctions with deadlines
 - [AirPlant One e-jet fuel plant](https://firsttonne.com/watch/twelve-airplant-one/): Twelve, United States; status commissioning
 - [BAM-2 silicon-carbon materials factory](https://firsttonne.com/watch/group14-bam2/): Group14 Technologies, United States; status building
+- [Bonfim second-generation ethanol plant](https://firsttonne.com/watch/raizen-bonfim-e2g/): Raízen, Brazil; status paused
 - [Cambridge Energy Storage Project](https://firsttonne.com/watch/form-cambridge/): Form Energy with Great River Energy, United States; status building
 - [Cape Station enhanced geothermal plant](https://firsttonne.com/watch/fervo-cape-station/): Fervo Energy, United States; status operating
 - [Darlington New Nuclear, Unit 1](https://firsttonne.com/watch/darlington-bwrx300/): Ontario Power Generation, Canada; status building
 - [Freedom Pines Fuels](https://firsttonne.com/watch/lanzajet-freedom-pines/): LanzaJet, United States; status ramping
+- [HTR-PM demonstration plant](https://firsttonne.com/watch/htr-pm-shidaowan/): China Huaneng, Tsinghua University and CNNC, China; status operating
+- [Hekinan Unit 4 ammonia co-firing](https://firsttonne.com/watch/jera-hekinan-ammonia/): JERA, Japan; status planned
 - [Hermes and Hermes 2 reactors](https://firsttonne.com/watch/kairos-hermes/): Kairos Power, United States; status building
 - [Holyoke low-carbon cement plant](https://firsttonne.com/watch/sublime-holyoke/): Sublime Systems, United States; status paused
+- [Hyphen green hydrogen and ammonia project](https://firsttonne.com/watch/hyphen-namibia/): Hyphen Hydrogen Energy (Nicholas Holdings and ENERTRAG, with the Namibian government), Namibia; status planned
+- [Kakinada renewable ammonia plant (AMGA-K1)](https://firsttonne.com/watch/am-green-kakinada/): AM Green, India; status building
+- [Kuqa solar hydrogen plant](https://firsttonne.com/watch/sinopec-kuqa/): Sinopec, China; status operating
+- [Kwinana lithium hydroxide refinery](https://firsttonne.com/watch/covalent-kwinana/): Covalent Lithium (Wesfarmers and SQM), Australia; status ramping
+- [Linglong One (ACP100) small modular reactor](https://firsttonne.com/watch/linglong-one/): China National Nuclear Corporation, China; status commissioning
 - [Mammoth direct air capture plant](https://firsttonne.com/watch/climeworks-mammoth/): Climeworks, Iceland; status ramping
 - [Mohawk Valley 200 mm silicon carbide fab](https://firsttonne.com/watch/wolfspeed-mohawk-valley/): Wolfspeed, United States; status operating
 - [Moses Lake silicon anode plant](https://firsttonne.com/watch/sila-moses-lake/): Sila, United States; status ramping
 - [Natrium, Kemmerer Unit 1](https://firsttonne.com/watch/natrium-kemmerer/): TerraPower, United States; status building
+- [NeoSmelt electric smelting furnace pilot](https://firsttonne.com/watch/neosmelt-kwinana/): BlueScope, BHP, Rio Tinto, Woodside and Mitsui, Australia; status planned
 - [Northvolt Ett gigafactory](https://firsttonne.com/watch/northvolt-ett/): Lyten (formerly Northvolt), Sweden; status restarting
 - [Ohio One fab, module 1](https://firsttonne.com/watch/intel-ohio-one/): Intel, United States; status building
+- [Ola cell gigafactory](https://firsttonne.com/watch/ola-gigafactory/): Ola Electric, India; status ramping
 - [Project Cypress direct air capture hub](https://firsttonne.com/watch/project-cypress/): Battelle with Climeworks and Heirloom, United States; status paused
 - [SPARC fusion demonstration machine](https://firsttonne.com/watch/cfs-sparc/): Commonwealth Fusion Systems, United States; status building
 - [STRATOS direct air capture plant](https://firsttonne.com/watch/stratos-dac/): 1PointFive (Occidental), United States; status commissioning
 - [Stegra green steel mill](https://firsttonne.com/watch/stegra-boden/): Stegra (formerly H2 Green Steel), Sweden; status building
 - [Thacker Pass lithium, Phase 1](https://firsttonne.com/watch/thacker-pass/): Lithium Americas with General Motors, United States; status building
+- [Zhangxuan hydrogen-rich DRI plant](https://firsttonne.com/watch/hbis-zhangxuan-dri/): HBIS Group, China; status operating
 
 ### Machine-readable data
 
@@ -569,5 +581,7 @@ Free to reuse under CC BY 4.0, with a credit and a link back. Every record carri
 - [https://firsttonne.com/routes/routes.json](https://firsttonne.com/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources
 - [https://firsttonne.com/scope/scope.json](https://firsttonne.com/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it
 - [https://firsttonne.com/answers/answers.json](https://firsttonne.com/answers/answers.json): every answer with its figure and its sources
-- [https://firsttonne.com/watch/plants.json](https://firsttonne.com/watch/plants.json): every plant on the watch list with its timeline and sources; changes at https://firsttonne.com/watch/changes.json; funding calls at https://firsttonne.com/funding/calls.json
+- [https://firsttonne.com/funding/calls.json](https://firsttonne.com/funding/calls.json): open funding calls with deadlines
+
+Plant watch (https://firsttonne.com/watch/) is not openly licensed: quote it with a link to the plant page.
 <!-- work:end -->

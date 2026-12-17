@@ -1,0 +1,567 @@
+{
+ "family": "low-carbon-iron-steel",
+ "title": "Low-carbon iron and steel (hydrogen DRI, electrolysis, molten oxide)",
+ "challenge": "Reduce iron ore without coke at a cost and ore grade the market supports.",
+ "industries": [
+  "steel",
+  "iron ore mining",
+  "hydrogen",
+  "heavy industry"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Ironmaking is where most steel emissions come from, and every low-carbon route trades one hard problem for another. Hydrogen in a shaft furnace works at pilot scale, but it needs scarce high-grade pellets, cheap power and a very large, integrated first plant, which is where the first big projects have struggled for money. Electrolysis routes avoid hydrogen and ore-grade limits but are years behind in scale. Smelting furnaces can bring lower-grade ore back in, at the cost of an extra step. The ore you can buy and the power price you can lock in usually decide the route before the technology does.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "hybrit",
+  "stegra-boden",
+  "boston-metal-moe"
+ ],
+ "routes": [
+  {
+   "id": "gas-shaft-dri-eaf",
+   "name": "Natural gas shaft DRI with electric arc furnace",
+   "summary": "Iron ore pellets are reduced to solid direct reduced iron (DRI) in a shaft furnace by reformed natural gas, then melted with scrap in an electric arc furnace. The commercial base that hydrogen routes build on.",
+   "unit_ops": [
+    "DR-grade pellet supply",
+    "gas reformer or in-situ reforming",
+    "shaft furnace",
+    "top gas scrubbing and recycle",
+    "hot or cold DRI/HBI discharge",
+    "electric arc furnace"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "140.8 Mt of DRI was made worldwide in 2024; Midrex says plants using its process made 76.2 Mt, 54.1 per cent of all DRI and 80.1 per cent of shaft-furnace DRI (vendor statistics, Midrex 2025).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Proven design. The risk in a new plant is the ore and the gas, not the shaft."
+   },
+   "strengths": [
+    "Decades of operating plants and two mature licensors",
+    "DRI carries carbon from the gas, which helps EAF melting",
+    "A plant can later take a rising share of hydrogen (see the hydrogen route)"
+   ],
+   "watch_outs": [
+    "Needs high-grade pellets: DR-grade ore ideally has at least 67 per cent iron, and ore above 66 per cent was about 3 per cent of seaborne supply in 2020, per Vale (IEEFA, 2022)",
+    "Still emits CO2 from natural gas; HYBRIT reports 383 kg fossil CO2 per tonne of DRI for natural gas reduction (LKAB, 2024)",
+    "Depends on cheap, secure gas"
+   ],
+   "failure_modes": [
+    "Loss of gas supply: the Trinidad Circored plant and nearby DRI plants closed when gas supply was lost (stahl + eisen, 2022)",
+    "Pellet quality problems (fines, clustering) that cut throughput",
+    "An EAF that cannot take the gangue of lower-grade pellets"
+   ],
+   "control": "Reducing gas composition and temperature, metallisation and carbon in the DRI, pellet quality checks, and top gas recycle balance.",
+   "safety": "Flammable and toxic reducing gas (CO and H2), hot DRI that can re-oxidise and self-heat in storage and shipping (hence briquetting to HBI), and EAF hazards.",
+   "patents": {
+    "note": "Mature licensed technology; no current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Reducibility and sticking tests on the actual pellet supply",
+    "Confirm a long-term DR-grade pellet contract before design",
+    "Model EAF slag and energy for the pellet gangue you will actually get"
+   ],
+   "sources": [
+    "midrex-dri-2024",
+    "ieefa-ore-2022",
+    "hybrit-2024",
+    "circored-trinidad-2022"
+   ]
+  },
+  {
+   "id": "hydrogen-shaft-dri",
+   "name": "Hydrogen shaft DRI with electric arc furnace",
+   "summary": "The same shaft furnace, with hydrogen from electrolysers replacing most or all natural gas. The route behind HYBRIT and Stegra.",
+   "unit_ops": [
+    "electrolysers and hydrogen storage",
+    "gas heater",
+    "shaft furnace",
+    "top gas water removal, bleed and recycle",
+    "DRI/HBI handling",
+    "electric arc furnace"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "HYBRIT's Luleå pilot has made more than 5,000 tonnes of hydrogen-reduced iron at 98 to 99 per cent metallisation over 175 process modes (LKAB, 2024). Stegra's first large plant in Boden is still being built and has needed more money after costs came in higher than assumed (Canary Media, 2026; ESG Today, 2026).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "The shaft is known; integrating electrolysers, storage and a hydrogen-only heat balance at full size is new."
+   },
+   "strengths": [
+    "Process CO2 falls sharply: HYBRIT reports 42 kg biogenic CO2 per tonne of DRI against 383 kg fossil CO2 for natural gas (LKAB, 2024)",
+    "Faster reduction kinetics and comparable metallisation to gas-based DRI (Berkeley, 2025)",
+    "Hydrogen storage can cut variable hydrogen cost by up to 40 per cent by buying power when cheap (LKAB, 2024)"
+   ],
+   "watch_outs": [
+    "Hydrogen reduction is endothermic, so the heat balance changes and more gas must be heated and recycled (Berkeley, 2025)",
+    "DRI has 0 to 1 per cent carbon against 1.5 to 4 per cent for gas DRI, which changes EAF practice (Berkeley, 2025)",
+    "Existing gas plants hit a compressor bottleneck beyond about 30 per cent hydrogen; cooling circuits need 50 to 70 per cent more flow (Berkeley, 2025)",
+    "Cost: at USD 4 to 6 per kg hydrogen the paper estimates about USD 200 a tonne more than conventional steel (Berkeley, 2025)"
+   ],
+   "failure_modes": [
+    "Capital and schedule overrun on a plant that integrates power, electrolysis and steel at once (Stegra, 2026)",
+    "Same pellet-grade limit as gas DRI",
+    "Electricity price exposure if storage is too small"
+   ],
+   "control": "Hydrogen inlet temperature and flow, water removal from the top gas, bleed rate for inerts, DRI metallisation and carbon, and electrolyser dispatch against power price.",
+   "safety": "Large hydrogen inventories and storage, hydrogen embrittlement of equipment, hot DRI handling, and electrical hazards at the electrolysers.",
+   "patents": {
+    "note": "One application by the HYBRIT joint venture was seen; status as the patent office lists it. Research only, not freedom-to-operate advice.",
+    "examples": [
+     {
+      "number": "CA 3205171",
+      "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/3205171/summary.html",
+      "title": "Bleed-off gas recovery in a direct reduction process",
+      "assignee": "Hybrit Development AB",
+      "year": 2022,
+      "note": "Application (priority SE, 2021): separate the top-gas bleed into a hydrogen-rich stream to recycle and an inert-rich stream. Not yet granted in Canada when seen."
+     }
+    ]
+   },
+   "first_tests": [
+    "Pilot-shaft runs on your pellets in pure hydrogen to check sticking, swelling and metallisation",
+    "Heat and gas balance for the shaft at your hydrogen inlet temperature",
+    "EAF trials with low-carbon DRI to settle carbon additions and foaming slag",
+    "Hourly power price model with storage size as a variable"
+   ],
+   "sources": [
+    "hybrit-2024",
+    "berkeley-h2-dri-2025",
+    "canary-stegra-2026",
+    "esgtoday-stegra-2026"
+   ]
+  },
+  {
+   "id": "fluid-bed-fines-reduction",
+   "name": "Fluidised-bed hydrogen reduction of ore fines",
+   "summary": "Ore fines are reduced by hydrogen in circulating and bubbling fluidised beds, skipping pelletising. Circored ran commercially in Trinidad; HYFOR is a newer pilot for ultra-fine ore.",
+   "unit_ops": [
+    "fines drying and preheating",
+    "circulating fluidised bed reduction",
+    "bubbling fluidised bed final reduction (Circored)",
+    "hydrogen recycle",
+    "hot briquetting to HBI"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The Circored plant in Trinidad started in May 1999, reached design in March 2001, ran up to 105 per cent of its 63 t/h design and made over 300,000 t of HBI before it was idled; the last blow was loss of its gas supply (stahl + eisen, 2022, vendor authors). Primetals' HYFOR pilot in Donawitz, Austria, started in April 2021 at about 800 kg of ore per run (vendor, 2021).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "Fines in fluid beds are the textbook RAND solids risk. Only one commercial plant has run, for a short period."
+   },
+   "strengths": [
+    "No pelletising, so it can use fines that are cheaper than pellets",
+    "HYFOR takes fines with all particles below 0.15 mm (vendor claim, Primetals 2021)",
+    "Circored was designed for pure hydrogen from the start"
+   ],
+   "watch_outs": [
+    "Little commercial operating history: one plant, which ran only a short time",
+    "Discharge system had to be modified after start-up in Trinidad (stahl + eisen, 2022)",
+    "Hot DRI fines must be briquetted before they can be shipped or stored safely"
+   ],
+   "failure_modes": [
+    "Sticking and defluidisation of fine iron at reduction temperature",
+    "Erosion and solids handling trouble in cyclones and discharge",
+    "Economics: the only plant was idled amid market and gas supply problems"
+   ],
+   "control": "Bed temperature (HYFOR preheats ore to about 900 C; hot DRI leaves at about 600 C, vendor 2021), gas velocity and pressure drop, metallisation, and briquette density (Circored kept above 5.2 g/cm3).",
+   "safety": "Hydrogen at temperature and pressure, hot reduced iron fines that can ignite in air, and hot briquetting.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Fluidisation and sticking tests on your fines across the reduction temperature range",
+    "Long continuous run, not batches, to find build-up",
+    "Hot briquette strength and re-oxidation tests"
+   ],
+   "sources": [
+    "circored-trinidad-2022",
+    "hyfor-2021"
+   ]
+  },
+  {
+   "id": "dri-electric-smelting",
+   "name": "DRI with an electric smelting furnace (for lower-grade ore)",
+   "summary": "Lower-grade pellets are reduced to DRI, then melted in an electric smelting furnace that separates the gangue as slag and makes hot metal for a basic oxygen furnace, keeping the existing steel shop.",
+   "unit_ops": [
+    "pellets from blast-furnace-grade ore",
+    "shaft furnace (gas first, hydrogen later)",
+    "electric smelting furnace",
+    "slag handling",
+    "basic oxygen furnace"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "NeoSmelt (BlueScope, BHP, Rio Tinto, with Woodside proposed) plans a 30,000 to 40,000 t a year molten iron pilot at Kwinana, Western Australia; the WA Government pledged AUD 75 million (BHP, 2024). Start-up has moved from 2028 to 2029, with an investment decision due at the end of 2026 (S&P Global, 2026).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Each unit exists in other industries, but the combination on hematite ore is not yet run at scale."
+   },
+   "strengths": [
+    "Uses ore that is too low-grade for DRI with an EAF, which matters because DR-grade ore is scarce (IEEFA, 2022)",
+    "Makes hot metal suited to the basic oxygen furnaces that steel mills already own (BHP, 2024)",
+    "Accepts a wider range of inputs than an EAF (BHP, 2024)"
+   ],
+   "watch_outs": [
+    "Extra electricity and an extra furnace step",
+    "Slag volume rises with gangue, so slag value and handling matter",
+    "Pilot results are not yet public"
+   ],
+   "failure_modes": [
+    "Slag chemistry or foaming that the furnace cannot handle",
+    "Electrode and refractory wear at high slag loads",
+    "Power cost or supply that makes the extra step uneconomic"
+   ],
+   "control": "DRI metallisation and carbon, slag basicity and temperature, power input per tonne, and hot metal chemistry for the BOF.",
+   "safety": "Molten metal and slag, water-metal explosion risk, high-power electrical systems, and reducing gas at the shaft.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Reduce and smelt your actual ore and measure slag volume and chemistry",
+    "Energy balance for the smelting step at your power price",
+    "Check BOF acceptance of the hot metal"
+   ],
+   "sources": [
+    "neosmelt-2024",
+    "neosmelt-delay-2026",
+    "ieefa-ore-2022"
+   ]
+  },
+  {
+   "id": "molten-oxide-electrolysis",
+   "name": "Molten oxide electrolysis",
+   "summary": "Iron ore is dissolved in a molten oxide electrolyte at about 1,600 C and split by electricity into liquid iron and oxygen, using an inert anode. No hydrogen and no pellets.",
+   "unit_ops": [
+    "ore feed",
+    "electrolysis cell with inert anodes",
+    "liquid metal tapping",
+    "oxygen off-gas handling",
+    "power supply and rectifiers"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Boston Metal started an industrial-scale cell in Woburn, Massachusetts in January 2025 and tapped about a tonne of metal on 17 February 2025; the cell makes a ton or two in about a month (MIT Technology Review, 2025). The company says its first demonstration plant follows in 2026 (vendor, 2025).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 30,
+    "waste_typical": 1,
+    "note": "A new cell type at a temperature where materials life is the question. Expect a long start-up."
+   },
+   "strengths": [
+    "One step from ore to liquid metal, run on electricity alone",
+    "Not tied to DR-grade ore or to hydrogen",
+    "The same cells can make other metals; Boston Metal's Brazil unit recovers metals from mining waste (vendor, 2025)"
+   ],
+   "watch_outs": [
+    "Anodes can degrade if conditions are not right; bigger reactors need more anodes, which adds complexity (MIT Technology Review, 2025)",
+    "Very high temperature for materials, refractories and tapping",
+    "Cost at scale is not yet known (MIT Technology Review, 2025)"
+   ],
+   "failure_modes": [
+    "Anode life too short at full size",
+    "Cell instability as anodes multiply",
+    "Power cost and availability for a continuous high-load process"
+   ],
+   "control": "Cell voltage and current per anode, electrolyte composition and temperature, tapping schedule, and anode condition monitoring.",
+   "safety": "Molten oxide and metal at about 1,600 C, very high currents, oxygen-rich off-gas, and water contact hazards.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Anode life tests at your target current density over months",
+    "Electrolyte tolerance to your ore's gangue",
+    "Energy per tonne measured on the largest cell available"
+   ],
+   "sources": [
+    "boston-metal-2025",
+    "techreview-moe-2025"
+   ]
+  },
+  {
+   "id": "low-temperature-electrowinning",
+   "name": "Low-temperature electrowinning of iron",
+   "summary": "Ore is dissolved in a water-based acid, impurities are removed, and iron is plated onto large cathode sheets at near-ambient temperature. Electra's route.",
+   "unit_ops": [
+    "ore leaching in acid",
+    "reduction of ferric to ferrous iron",
+    "pH adjustment and impurity precipitation",
+    "electrowinning cells",
+    "iron plate stripping and handling",
+    "acid regeneration"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Electra runs two pilot plants in Boulder, Colorado; a demonstration plant of up to 500 t a year is planned for mid-2026 and a commercial site possibly in 2029, with offtake deals including Nucor (Canary Media, 2025). Its stated goal is millions of tonnes by the end of the decade (vendor claim, AIST 2024).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 3,
+    "note": "Leaching and electrowinning are proven in copper and zinc, but not for iron at tonnage, and the impurity and acid loops are new."
+   },
+   "strengths": [
+    "Runs at about the temperature of a cup of coffee and can follow wind and solar output (Canary Media, 2025)",
+    "Takes higher-impurity ores than DRI plants accept (Canary Media, 2025)",
+    "No hydrogen or fossil fuel"
+   ],
+   "watch_outs": [
+    "Throughput per square metre of cathode is low, so plants need very large cell halls",
+    "Acid, residue and water handling at tonnage",
+    "Pilot output and costs have not been disclosed (Canary Media, 2025)"
+   ],
+   "failure_modes": [
+    "Impurities that carry into the plated iron",
+    "Acid loss or regeneration cost that breaks the economics",
+    "Cell and plate handling that does not scale to millions of tonnes"
+   ],
+   "control": "Leach solution chemistry and pH, ferric/ferrous ratio, current density and cell voltage, plate quality.",
+   "safety": "Acid handling, hydrogen evolution at cathodes, large electrical systems, and leach residue disposal.",
+   "patents": {
+    "note": "One granted US patent held by Electra's company was seen; status as the patent office lists it. Research only, not freedom-to-operate advice.",
+    "examples": [
+     {
+      "number": "US 12,435,437 B2",
+      "url": "https://patentsgazette.uspto.gov/week40/OG/html/1539-1/US12435437-20251007.html",
+      "title": "Impurity removal in an iron conversion system",
+      "assignee": "ElectraSteel, Inc.",
+      "year": 2025,
+      "note": "Dissolve ore in acid, reduce ferric to ferrous, raise pH to precipitate impurities, then electroplate iron."
+     }
+    ]
+   },
+   "first_tests": [
+    "Leach and purify your ore and measure what reaches the plated iron",
+    "Acid balance and regeneration cost per tonne",
+    "Current efficiency over long runs",
+    "Residue characterisation for disposal"
+   ],
+   "sources": [
+    "aist-electra-2024",
+    "canary-electra-2025",
+    "uspto-electra-2025"
+   ]
+  },
+  {
+   "id": "smelting-reduction-capture",
+   "name": "Smelting reduction with carbon capture (HIsarna)",
+   "summary": "Ore fines and coal go straight into a cyclone and smelting vessel, skipping coke ovens and sintering, and the off-gas is concentrated CO2 ready for capture.",
+   "unit_ops": [
+    "cyclone converter furnace",
+    "smelting reduction vessel",
+    "oxygen supply",
+    "off-gas cleaning",
+    "CO2 capture and storage"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "A 60,000 t a year pilot at IJmuiden ran campaigns from 2011; the third, in 2013, made iron continuously for two to three days at a time; large-scale demonstration was then unfunded and adoption at least ten years away (AIST, 2013).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "A new vessel with molten slag and solids; still depends on carbon capture being built."
+   },
+   "strengths": [
+    "Skips coke making and agglomeration",
+    "Concentrated off-gas makes capture easier",
+    "Tested with various coals and ores (AIST, 2013)"
+   ],
+   "watch_outs": [
+    "Still a coal route; the emissions gain depends on capture and storage",
+    "Only a theoretical 20 per cent emission cut without capture (AIST, 2013)",
+    "Long gap between pilot campaigns and any demonstration"
+   ],
+   "failure_modes": [
+    "Refractory and cooling problems in the smelting vessel",
+    "No funding for the demonstration step",
+    "Capture and storage not available at the site"
+   ],
+   "control": "Oxygen and coal injection, slag temperature and chemistry, off-gas composition, and hot metal quality.",
+   "safety": "Molten slag and metal, oxygen enrichment, CO-rich gas, and CO2 handling.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Confirm a CO2 store and capture plan before anything else",
+    "Long continuous campaigns, not days",
+    "Refractory life in the smelting vessel"
+   ],
+   "sources": [
+    "aist-hisarna-2013"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need low-carbon iron this decade and can secure DR-grade pellets",
+   "prefer": "gas-shaft-dri-eaf",
+   "why": "Proven; build it ready to take a rising share of hydrogen as price allows."
+  },
+  {
+   "if": "You have cheap, firm clean power and DR-grade pellets",
+   "prefer": "hydrogen-shaft-dri",
+   "why": "The most advanced near-zero route; plan for hydrogen storage and low-carbon DRI in the EAF, and for a large funding buffer."
+  },
+  {
+   "if": "Your ore is blast-furnace grade and you own a BOF shop",
+   "prefer": "dri-electric-smelting",
+   "why": "Keeps lower-grade ore usable; wait for pilot results before committing at scale."
+  },
+  {
+   "if": "Your ore supply is fines and you want to skip pelletising",
+   "prefer": "fluid-bed-fines-reduction",
+   "why": "One commercial precedent; run long continuous tests for sticking before you trust it."
+  },
+  {
+   "if": "You want an option on electrification without hydrogen",
+   "prefer": "molten-oxide-electrolysis",
+   "why": "Watch anode life at the 2026 demonstration before planning on it."
+  },
+  {
+   "if": "You have high-impurity ore and variable renewable power",
+   "prefer": "low-temperature-electrowinning",
+   "why": "Pilot stage; check the impurity and acid balance on your ore first."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Hydrogen DRI with smelting on Pilbara-type hematite at production scale",
+   "why_thin": "The first pilot of this combination is now planned for 2029.",
+   "source": "neosmelt-delay-2026"
+  },
+  {
+   "idea": "Hydrogen fluidised-bed reduction run continuously at industrial scale since Circored",
+   "why_thin": "The only commercial plant was idled after a short run; HYFOR is still at test-run scale.",
+   "source": "hyfor-2021"
+  },
+  {
+   "idea": "Long-run EAF practice with carbon-free DRI at high charge rates",
+   "why_thin": "The review flags the carbon gap but cites no long operating record.",
+   "source": "berkeley-h2-dri-2025"
+  },
+  {
+   "idea": "Inert anode life in molten oxide cells at demonstration size",
+   "why_thin": "Only a ton-scale cell has run, and anode durability is still the open question.",
+   "source": "techreview-moe-2025"
+  }
+ ],
+ "source_list": {
+  "midrex-dri-2024": {
+   "title": "140.8 Mt of DRI Produced Globally in 2024",
+   "publisher": "Midrex Technologies (vendor)",
+   "year": 2025,
+   "url": "https://www.midrex.com/company-news/140-8-mt-of-dri-produced-globally-in-2024"
+  },
+  "hybrit-2024": {
+   "title": "HYBRIT: Six years of research paves the way for fossil-free iron and steel production on an industrial scale",
+   "publisher": "LKAB",
+   "year": 2024,
+   "url": "https://lkab.com/en/press/hybrit-six-years-of-research-paves-the-way-for-fossil-free-iron-and-steel-production-on-an-industrial-scale/"
+  },
+  "berkeley-h2-dri-2025": {
+   "title": "Feasibility of Green Hydrogen Use in Natural Gas DRI Furnaces: A Technical and Economic Review (working paper)",
+   "publisher": "N. Abhyankar, J. Dominguez and A. Phadke, India Energy & Climate Center, UC Berkeley",
+   "year": 2025,
+   "url": "https://live-iecc-gspp.pantheon.berkeley.edu/resources/reports/feasibility-of-green-hydrogen/"
+  },
+  "ieefa-ore-2022": {
+   "title": "Iron ore quality a potential headwind to green steelmaking",
+   "publisher": "S. Nicholas and S. Basirat, IEEFA",
+   "year": 2022,
+   "url": "https://ieefa.org/resources/iron-ore-quality-potential-headwind-green-steelmaking-technology-and-mining-options-are"
+  },
+  "circored-trinidad-2022": {
+   "title": "Circored fine ore direct reduction: a proven process to decarbonize steelmaking (Experiences from the Circored plant in Trinidad)",
+   "publisher": "stahl + eisen (vendor authors)",
+   "year": 2022,
+   "url": "https://www.stahleisen.de/2022/09/12/circored-fine-ore-direct-reduction-a-proven-process-to-decarbonize-steelmaking/4"
+  },
+  "hyfor-2021": {
+   "title": "HYFOR pilot plant under operation: the next step for carbon-free hydrogen-based direct reduction is done",
+   "publisher": "Primetals Technologies (vendor)",
+   "year": 2021,
+   "url": "https://www.primetals.com/en/news/hyfor-pilot-plant-under-operation-the-next-step-for-carbon-free-hydrogen-based-direct-reduction-is-done/"
+  },
+  "neosmelt-delay-2026": {
+   "title": "BlueScope delays Australian low-carbon iron pilot plant to 2029",
+   "publisher": "S&P Global",
+   "year": 2026,
+   "url": "https://www.spglobal.com/energy/en/news-research/latest-news/metals/043026-bluescope-delays-australian-low-carbon-iron-pilot-plant-to-2029"
+  },
+  "neosmelt-2024": {
+   "title": "BlueScope, BHP and Rio Tinto select WA for Australia's largest ironmaking electric smelting furnace",
+   "publisher": "BHP",
+   "year": 2024,
+   "url": "https://www.bhp.com/news/media-centre/releases/2024/12/bluescope-bhp-and-rio-tinto-select-wa-for-australias-largest-ironmaking-electric-smelting-furnace"
+  },
+  "boston-metal-2025": {
+   "title": "Boston Metal Commissions Industrial-Scale Cell in Crucial Green Steel Milestone",
+   "publisher": "Boston Metal via GlobeNewswire (vendor)",
+   "year": 2025,
+   "url": "https://www.globenewswire.com/news-release/2025/03/12/3041404/0/en/Boston-Metal-Commissions-Industrial-Scale-Cell-in-Crucial-Green-Steel-Milestone.html"
+  },
+  "techreview-moe-2025": {
+   "title": "This startup just hit a big milestone for green steel production",
+   "publisher": "MIT Technology Review",
+   "year": 2025,
+   "url": "https://www.technologyreview.com/2025/03/12/1113130/green-steel-boston-metal"
+  },
+  "aist-electra-2024": {
+   "title": "Iron Startup Electra Commissions Colorado Pilot Plant",
+   "publisher": "AIST",
+   "year": 2024,
+   "url": "https://aist.org/iron-startup-electra-commissions-colorado-pilot-plant"
+  },
+  "canary-electra-2025": {
+   "title": "Electra announces deals with Meta, Nucor to scale its clean iron tech",
+   "publisher": "Canary Media",
+   "year": 2025,
+   "url": "https://www.canarymedia.com/articles/green-steel/electra-meta-nucor-clean-iron-production"
+  },
+  "aist-hisarna-2013": {
+   "title": "Latest test campaign to develop HIsarna technology completed",
+   "publisher": "AIST",
+   "year": 2013,
+   "url": "https://aist.org/latest-test-campaign-to-develop-hisarna-technology-completed"
+  },
+  "uspto-electra-2025": {
+   "title": "US 12,435,437 B2, Impurity removal in an iron conversion system (Official Gazette entry)",
+   "publisher": "USPTO",
+   "year": 2025,
+   "url": "https://patentsgazette.uspto.gov/week40/OG/html/1539-1/US12435437-20251007.html"
+  },
+  "cipo-hybrit-2022": {
+   "title": "CA 3205171, Bleed-off gas recovery in a direct reduction process",
+   "publisher": "Canadian Intellectual Property Office",
+   "year": 2022,
+   "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/3205171/summary.html"
+  },
+  "canary-stegra-2026": {
+   "title": "Stegra lands funding to complete world's first major green-steel mill",
+   "publisher": "Canary Media",
+   "year": 2026,
+   "url": "https://www.canarymedia.com/articles/green-steel/stegra-funding-complete-mill"
+  },
+  "esgtoday-stegra-2026": {
+   "title": "Stegra Seeks More Capital (Again) for Green Steel Megaplant on \"Significantly Higher than Assumed\" Costs",
+   "publisher": "ESG Today",
+   "year": 2026,
+   "url": "https://www.esgtoday.com/stegra-seeks-more-capital-to-build-green-steel-megaplant-on-significantly-higher-than-assumed-costs/"
+  }
+ }
+}
