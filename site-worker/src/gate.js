@@ -46,6 +46,21 @@ async function valid(env, token) {
 const setCookie = (v, age) => `${COOKIE}=${v}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
 const json = (o, status, extra) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', ...(extra || {}) } });
 
+// Usage counts for the beta: one row per page a signed-in reader opens, with the part of the site and the
+// path. No query strings and nothing typed. Disclosed on the privacy page; the service deletes rows after 12 months.
+export async function logView(env, request, path) {
+  try {
+    if (!env.APP || request.method !== 'GET') return;
+    const dest = request.headers.get('Sec-Fetch-Dest');
+    if (dest && dest !== 'document') return;
+    const t = cookieOf(request);
+    if (!TOKEN.test(t)) return;
+    const area = (path.split('/')[1] || 'home').slice(0, 30);
+    await env.APP.prepare("INSERT INTO events (ts, day, acct, kind, area, path) SELECT ?1, ?2, user_id, 'view', ?3, ?4 FROM sessions WHERE hash = ?5 AND expires >= datetime('now')")
+      .bind(Date.now(), new Date().toISOString().slice(0, 10), area, path.slice(0, 160), await sha(t)).run();
+  } catch (e) { console.log('view log failed:', e && e.message); }
+}
+
 export const gateOn = (env) => env.GATE === 'on' && !!env.APP;
 
 // Returns a Response when the gate answers the request itself, or null to serve the file as usual.
@@ -146,7 +161,7 @@ sessionStorage.setItem('ft-gate-try','1');fetch('/auth/session',{method:'POST',h
 // and after the main menu on wide screens, so the menu itself stays as it is. The cookie sets the first paint;
 // the script then checks this browser's session, so a page kept from before signing in still shows the right state.
 const ACCT_API = 'https://case-matcher.teshiele-devprasad.workers.dev';
-const ACCT_CSS = '<style>.hd .acw{order:9;margin-left:14px;position:relative}.hd .acct{display:inline-block;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;background:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}.hd .acct:hover,.hd .acct[aria-expanded=true]{border-color:#2EE9FF;color:#2EE9FF}.hd .acm{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;max-width:86vw;background:#0B1017;border:1px solid #1C2532;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:20;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}.hd .acm.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}.hd .acm p{margin:0 0 4px;font-size:14px;color:#EEF2F7;overflow-wrap:anywhere}.hd .acm .acp{color:#9AA4AD;font-size:13px;margin-bottom:12px}.hd.acopen{z-index:60}.hd .acm a,.hd .acm button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;color:#EEF2F7;background:none;border:0;border-top:1px solid #1C2532;padding:11px 0;text-decoration:none;cursor:pointer;transition:color .15s}.hd .acm a:hover,.hd .acm button:hover{color:#2EE9FF}@media (max-width:900px){.hd .acw{order:0;margin-left:auto;margin-right:10px}.hd .acct{padding:10px 12px}.nav.open{animation:ftdrop .26s cubic-bezier(.2,.8,.2,1)}}@keyframes ftdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.hd .acm,.hd .acm.on{transition:none}.nav.open{animation:none}}</style>';
+const ACCT_CSS = '<style>.hd .acw{order:9;margin-left:14px;position:relative}.hd .acct{display:inline-block;font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#EEF2F7;text-decoration:none;background:none;border:1px solid #1C2532;border-radius:999px;padding:11px 14px;white-space:nowrap;cursor:pointer;transition:border-color .2s,color .2s}.hd .acct:hover,.hd .acct[aria-expanded=true]{border-color:#2EE9FF;color:#2EE9FF}.hd .acm{position:absolute;right:0;top:calc(100% + 10px);min-width:250px;max-width:86vw;background:#0B1017;border:1px solid #1C2532;border-radius:14px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:20;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s}.hd .acm.on{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .22s ease,transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}.hd .acm p{margin:0 0 4px;font-size:14px;color:#EEF2F7;overflow-wrap:anywhere}.hd .acm .acp{color:#9AA4AD;font-size:13px;margin-bottom:12px}.hd.acopen{z-index:60}.hd .acm a,.hd .acm button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;font-weight:500;line-height:1.3;color:#EEF2F7;background:none;border:0;border-top:1px solid #1C2532;padding:11px 0;text-decoration:none;cursor:pointer;transition:color .15s}.hd .acm a:hover,.hd .acm button:hover{color:#2EE9FF}@media (max-width:900px){.hd .acw{order:0;margin-left:auto;margin-right:10px}.hd .acct{padding:10px 12px}.nav.open{animation:ftdrop .26s cubic-bezier(.2,.8,.2,1)}}@keyframes ftdrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}#ftfbp{position:fixed;left:50%;bottom:86px;z-index:70;width:min(92vw,420px);background:#0B1017;border:1px solid #1C2532;border-radius:16px;padding:18px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.6);opacity:0;transform:translate(-50%,16px);transition:opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}#ftfbp.on{opacity:1;transform:translate(-50%,0)}#ftfbp p{margin:0 0 10px;color:#EEF2F7;font-size:15px;line-height:1.45}#ftfbp .fk{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#2EE9FF;margin-bottom:6px}#ftfbp textarea{width:100%;box-sizing:border-box;min-height:74px;background:#07090D;color:#EEF2F7;border:1px solid #1C2532;border-radius:10px;padding:10px;font:inherit;font-size:15px;resize:vertical}#ftfbp textarea:focus{outline:none;border-color:#2EE9FF}#ftfbp .fr{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px}#ftfbp button{font:inherit;font-size:14px;font-weight:500;border-radius:999px;padding:9px 16px;cursor:pointer;border:1px solid #1C2532;background:none;color:#9AA4AD}#ftfbp button.go{background:#2EE9FF;border-color:#2EE9FF;color:#07090D}#ftfbp .fs{font-size:12px;color:#9AA4AD;margin:8px 0 0}@media (prefers-reduced-motion:reduce){.hd .acm,.hd .acm.on,#ftfbp{transition:none}.nav.open{animation:none}}</style>';
 const ACCT_JS = `<script>(function(){var w=document.getElementById('ftacw');if(!w)return;
 var b=w.querySelector('.acct'),m=w.querySelector('.acm'),hd=w.closest('.hd');
 var st=function(k){try{return localStorage.getItem(k)||''}catch(x){return ''}};
@@ -167,7 +182,23 @@ if(isOpen()&&!st('ft-email'))fetch('${ACCT_API}/me',{method:'POST',headers:{'Con
 document.addEventListener('click',function(ev){if(!w.contains(ev.target))open(false)});
 document.addEventListener('keydown',function(ev){if(ev.key==='Escape')open(false)});
 window.addEventListener('storage',paint);window.addEventListener('pageshow',function(){open(false);paint()});window.addEventListener('hashchange',function(){open(false)});
-window.ftAcct=paint;paint()})();</script>`;
+window.ftAcct=paint;paint();
+/* Phase 4: one short question for signed-in readers once they have come back on three different days.
+   Asked at most twice (Not now waits a week), never on the account page, and the answer is kept without a name. */
+(function(){if(!st('ft-sess')||location.pathname.indexOf('/me/')===0)return;
+var today=new Date().toISOString().slice(0,10),days=[];try{days=JSON.parse(localStorage.getItem('ft-days')||'[]')}catch(x){}
+if(days.indexOf(today)<0){days.push(today);days=days.slice(-10);try{localStorage.setItem('ft-days',JSON.stringify(days))}catch(x){}}
+var fb=st('ft-fbp');if(days.length<3||fb==='done'||(fb&&fb.split('|')[0]>today)||(+(fb.split('|')[1]||0))>=2)return;
+setTimeout(function(){if(document.getElementById('ftfbp')||document.body.classList.contains('ftp-on')||document.body.classList.contains('ftp-dock'))return;
+var c=document.createElement('div');c.id='ftfbp';c.setAttribute('role','dialog');c.setAttribute('aria-label','A quick question');
+c.innerHTML='<p class="fk">Beta · one question</p><p>What would bring you back to First Tonne next week?</p><textarea maxlength="1000" aria-label="Your answer" placeholder="A tool, a page, an alert, something you needed and could not find…"></textarea><div class="fr"><button type="button" class="no">Not now</button><button type="button" class="go">Send</button></div><p class="fs">Kept without your name or email. Thank you.</p>';
+document.body.appendChild(c);requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('on')})});
+var shut=function(v){try{localStorage.setItem('ft-fbp',v)}catch(x){}c.classList.remove('on');setTimeout(function(){c.remove()},400)};
+c.querySelector('.no').addEventListener('click',function(){var n=+(fb.split('|')[1]||0)+1;shut(new Date(Date.now()+7*864e5).toISOString().slice(0,10)+'|'+n)});
+c.querySelector('.go').addEventListener('click',function(){var t=c.querySelector('textarea').value.trim();if(t.length<2){c.querySelector('textarea').focus();return}
+this.disabled=true;fetch('${ACCT_API}/note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'prompt',page:location.pathname,note:t})}).catch(function(){});
+c.innerHTML='<p class="fk">Beta</p><p>Thank you. It is read, and it shapes what gets built next.</p>';setTimeout(function(){shut('done')},2200)})},12000)})();
+})();</script>`;
 export function withAccountLink(html, request) {
   if (!html.includes('<button class="menu"')) return html;
   const signedIn = !!cookieOf(request);

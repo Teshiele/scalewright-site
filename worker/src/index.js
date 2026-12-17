@@ -1,6 +1,6 @@
 // Case matcher Worker: writes the "full readout" for firsttonne.com/cases/match/.
 // Grounded only in the case library (src/library.json, written by source/cases.py and copied from site/cases/data.json
-// at deploy). The visitor's text is sent to the model and not stored here.
+// at deploy). The visitor's question is sent to the model and kept as the privacy page describes (signals.js).
 import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
 import * as ASK from './ask.js';
@@ -9,6 +9,7 @@ import * as REVIEW from './review.js';
 import * as ACC from './account.js';
 import * as METER from './meter.js';
 import * as SIGNAL from './signals.js';
+import * as INS from './insights.js';
 
 // waitUntil where the runtime gives us a context, otherwise just let the promise run.
 const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
@@ -147,7 +148,7 @@ const SIGN_IN = 'Please sign in to use this. It is free during the beta: firstto
 const reader = (env, request) => (ACC.on(env) ? ACC.user(env, request).catch(() => null) : Promise.resolve(null));
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env))); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => INS.purge(env))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -177,6 +178,12 @@ export default {
       return reply({ month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
         month_cap_usd: Number(env.MONTH_CAP_USD || 0), account_cap_usd: Number(env.ACCOUNT_MONTH_CAP_USD || 0),
         days: rows.map((r) => ({ ...r, cost_usd: Math.round((r.cost / 1e6) * 1000) / 1000, per_run_usd: Math.round((r.cost / r.runs / 1e6) * 1000) / 1000 })) }, 200, origin || '*');
+    }
+    // Private: what the signed-in beta is used for (phase 4). Needs ADMIN_TOKEN; read on /me/#insights.
+    if (request.method === 'GET' && path === '/insights') {
+      const t = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
+      if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN || !env.APP) return fail('Not found.', 404, origin);
+      return reply(await INS.report(env, url.searchParams.get('days')), 200, origin || '*');
     }
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
@@ -210,7 +217,7 @@ export default {
       if (!ok.ok) return fail('Thank you, that is enough notes from here today.', 429, origin);
       // kind says which box it came from: 'missing' (what they could not find) or 'wish'
       // (what they would want this to do). Anything else is recorded as a plain site note.
-      const kind = ['missing', 'wish'].includes(body.kind) ? body.kind : 'site';
+      const kind = ['missing', 'wish', 'prompt'].includes(body.kind) ? body.kind : 'site';
       const saved = await SIGNAL.note(env, { kind, rid: null, vote: null, page: body.page, note: body.note });
       return saved ? reply({ ok: true }, 200, origin) : fail('That note could not be saved.', 400, origin);
     }
@@ -245,6 +252,7 @@ export default {
         if (!u) return fail('Please sign in again.', 401, origin);
         const r = path === '/me' ? await ACC.me(env, u) : path === '/project/save' ? await ACC.save(env, u, body)
           : path === '/project/delete' ? await ACC.removeProject(env, u, body) : path === '/me/digest' ? await ACC.setDigest(env, u, body) : path === '/me/watch' ? await ACC.saveWatch(env, u, body) : await ACC.deleteAccount(env, u);
+        if (!r.error && (path === '/project/save' || path === '/me/watch')) void wu(ctx, INS.event(env, u.id, path === '/me/watch' ? 'watch' : 'project'));
         return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
       } catch (e) {
         console.log('account failed:', path, e && e.message);
@@ -288,6 +296,7 @@ export default {
         void wu(ctx, SIGNAL.record(env, { kind: 'review', v: { job: v.kind, role: v.role, facts: null, q: '' },
           out: { seat: v.role, sources: out.sources || [], cases: out.cases || [], working: out.working || [], verdict: null },
           plan: null, src, usage, rounds: working.length, cost: METER.costMicros(usage, params.model), keep: false }));
+        if (u) void wu(ctx, INS.event(env, u.id, 'review', v.kind));
         console.log('review ok', JSON.stringify({ kind: v.kind, role: v.role, chars: v.doc.length, calcs: working.map((w) => w.title), usage }));
         return reply(out, 200, origin);
       } catch (e) {
@@ -361,6 +370,7 @@ export default {
         // thumbs up or down lands on the same row.
         const rid = await SIGNAL.record(env, { kind: 'ask', v, out, plan, src, usage, rounds: working.length,
           cost: METER.costMicros(usage, params.model), keep: body.keep === true }).catch(() => null);
+        if (u) { void wu(ctx, INS.link(env, rid, u.id)); void wu(ctx, INS.event(env, u.id, 'ask', v.job)); }
         console.log('ask ok', JSON.stringify({ job: v.job, role: v.role, calcs: working.map((w) => w.title), web: plan ? (plan.blocked ? 'held' : plan.mode) : 'none', web_used: out.web_used || 0, usage }));
         return reply({ ...out, sig, qsig, ...(rid ? { rid } : {}) }, 200, origin);
       } catch (e) {
@@ -394,6 +404,7 @@ export default {
       const t = res.content.find((b) => b.type === 'text');
       const out = clean(JSON.parse(t ? t.text : '{}'));
       if (!out.matches.length) throw new Error('no valid matches');
+      if (u) void wu(ctx, INS.event(env, u.id, 'match'));
       void wu(ctx, METER.record(env, { kind: 'match', model: res.model || env.MODEL || 'claude-opus-5-5', usage: res.usage, acct: u ? u.id : '', rounds: 0 }));
       return reply(out, 200, origin);
     } catch (e) {

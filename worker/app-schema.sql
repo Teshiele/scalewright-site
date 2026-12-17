@@ -35,3 +35,13 @@ CREATE INDEX IF NOT EXISTS notes_day ON notes (day);
 CREATE TABLE IF NOT EXISTS watch_prefs (user_id TEXT PRIMARY KEY, body TEXT NOT NULL, weekly INTEGER NOT NULL DEFAULT 0, last_weekly TEXT);
 -- Access plans: every account gets the default plan (the free beta) when it is made. Limits live in PLANS in wrangler.toml.
 CREATE TABLE IF NOT EXISTS plans (user_id TEXT PRIMARY KEY, plan TEXT NOT NULL, since TEXT NOT NULL);
+-- Signed-in beta (phase 4). Which account asked each briefing, kept beside signals so that table is untouched;
+-- the question text itself stays in signals.q. Deleted with the account, and after 12 months.
+CREATE TABLE IF NOT EXISTS signal_acct (sig_id INTEGER PRIMARY KEY, acct TEXT NOT NULL, ts INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS signal_acct_a ON signal_acct (acct);
+-- Usage counts: pages a signed-in reader opens (written by the site Worker) and what they do with the tools
+-- (written here). kind 'view' has area = first path segment; other kinds name the action. 12 months, then deleted.
+CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER NOT NULL, day TEXT NOT NULL,
+  acct TEXT NOT NULL, kind TEXT NOT NULL, area TEXT, path TEXT);
+CREATE INDEX IF NOT EXISTS events_day ON events (day);
+CREATE INDEX IF NOT EXISTS events_acct ON events (acct);

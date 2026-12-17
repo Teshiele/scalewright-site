@@ -1,6 +1,6 @@
 // The scale-up assistant: answers a visitor's question from the knowledge base only (src/kb.json, built by
 // source/ask.py from the published books, cases, evidence, gates and toolkit). Search runs here, so the browser
-// never chooses what the model reads. The visitor's text is sent to the model and not stored.
+// never chooses what the model reads. The question is kept as the privacy page describes (signals.js, insights.js).
 import KB from './kb.json';
 import LIB from './library.json';
 import * as CALC from '../../source/calc.js';
