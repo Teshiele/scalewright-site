@@ -151,6 +151,7 @@
   /* view styles go in the head once, so re-drawing a view never drops them */
   function addCss(id, css) { if (!document.getElementById(id)) document.head.insertAdjacentHTML('beforeend', css.replace('<style', '<style id="' + id + '"').replace(/<style id="\w+" id=/, '<style id=')); }
   var HEROES = { acct: ['Your account', 'Account <em>settings</em>', 'How you sign in, your plan and the emails we send you.', 'Account settings'],
+    adm: ['Private · Owner only', 'Owner <em>admin</em>', 'Held briefs, claims to approve, matches to invite and outreach progress.', 'Owner admin'],
     ins: ['Private · Owner only', 'Beta <em>insights</em>', 'What signed-in readers use, ask and tell us, so the beta decides what gets built next.', 'Beta insights'] };
   function hero(acct) {
     var h = $('.hero'); if (!h) return;
@@ -191,7 +192,7 @@
       var maxA = Math.max.apply(null, [1].concat((d.areas || []).map(function (r) { return r.accounts; })));
       var tbl = function (head, rows) { return rows.length ? '<table><tr>' + head.map(function (h, i) { return '<th' + (i ? ' class="n"' : '') + '>' + h + '</th>'; }).join('') + '</tr>' + rows.join('') + '</table>' : '<p class="small mute">Nothing yet.</p>'; };
       var q = function (r) { return '<li><span class="small mute">' + esc(r.day) + (r.seat ? ' · ' + esc(r.seat) : '') + (r.sector ? ' · ' + esc(r.sector) : '') + (r.vote ? ' · ' + (r.vote === 'up' ? '👍' : '👎') : '') + '</span><br>' + esc(r.q) + '</li>'; };
-      M.innerHTML = css + '<div class="mins"><p class="small days">Last ' + d.days + ' days. <a href="#insights=7">7 days</a><a href="#insights=30">30 days</a><a href="#insights=90">90 days</a></p>' +
+      addCss('madmcss', ADM_CSS); M.innerHTML = css + '<div class="mins"><p class="small mtabs"><b>Beta insights</b><a href="#admin">Admin</a></p><p class="small days">Last ' + d.days + ' days. <a href="#insights=7">7 days</a><a href="#insights=30">30 days</a><a href="#insights=90">90 days</a></p>' +
         '<div class="kpis">' + kpi(a.total, 'Accounts') + kpi(a.new, 'New') + kpi(a.active, 'Active') + kpi(a.active_7d, 'Active last 7 days') + '</div>' +
         '<h2>Where they go</h2>' + tbl(['Part of the site', 'Accounts', 'Views'], (d.areas || []).map(function (r) { return '<tr><td>' + esc(AREA[r.area] || r.area) + '<div class="bar" style="width:' + Math.round(100 * r.accounts / maxA) + '%"></div></td><td class="n">' + r.accounts + '</td><td class="n">' + r.views + '</td></tr>'; })) +
         '<h2>What they use</h2>' + tbl(['Tool', 'Accounts', 'Uses'], (d.tools || []).map(function (r) { return '<tr><td>' + esc(TOOL[r.kind] || r.kind) + '</td><td class="n">' + r.accounts + '</td><td class="n">' + r.uses + '</td></tr>'; })) +
@@ -203,6 +204,78 @@
         '<h2>What people told us</h2>' + ((d.notes || []).length ? '<ul class="ql">' + d.notes.map(function (r) { return '<li><span class="small mute">' + esc(r.day) + ' · ' + esc({ prompt: 'Return question', site: 'Footer box', wish: 'Wish', missing: 'Missing', answer: 'On an answer' }[r.kind] || r.kind) + (r.page ? ' · ' + esc(r.page) : '') + '</span><br>' + esc(r.note) + '</li>'; }).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
         '<p class="small mute" style="margin-top:28px"><a href="#" id="mikout">Forget the key on this device</a></p></div>';
       $('#mikout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} insights(); });
+    }).catch(function (e) { msg(esc(e.message)); });
+  }
+  /* Owner admin (/me/#admin): the jobs only the owner can do, on one page, with the same admin key as insights.
+     Held briefs (release or reject), firms asking to claim a profile (find the profile, approve or drop),
+     good matches that have not claimed yet (to invite by hand), and outreach progress (read only while it is on hold). */
+  var ADM_CSS = '<style id="madmcss">.madm .row{border-top:1px solid #1F2733;padding:14px 0}.madm .row p{margin:0 0 6px}' +
+    '.madm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.madm .acts input{flex:1 1 180px;min-width:0}.madm .found button{display:block;width:100%;height:auto;min-height:0;white-space:normal;line-height:1.35;padding:14px 24px !important;border-radius:26px;margin:8px 0 0;text-align:center}.madm .tag{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AD}' +
+    '.madm .hold{border:1px solid #1F2733;border-radius:12px;padding:12px 14px;margin:0 0 14px;color:#C9D1D9}.mtabs a,.mtabs b{margin-right:18px}</style>';
+  function admin() {
+    hero('adm');
+    var key = ''; try { key = localStorage.getItem('ft-admin') || ''; } catch (e) {}
+    addCss('minscss', INS_CSS); addCss('madmcss', ADM_CSS);
+    if (!key) { location.hash = '#insights'; return; }
+    var get = function (p) { return fetch(BASE + p, { headers: { Authorization: 'Bearer ' + key } }).then(function (r) { if (r.status === 404) { try { localStorage.removeItem('ft-admin'); } catch (e) {} throw new Error('That key did not work. Reload to try another.'); } return r.json(); }); };
+    var post = function (p, b) { return fetch(BASE + p, { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'That did not work.'); return j; }); }); };
+    msg('<span class="spin"></span> Reading the queue…');
+    Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; })]).then(function (r) {
+      var q = r[0], o = r[1], f = q.funnel || {};
+      var kpi = function (n, l) { return '<div class="kpi"><b>' + (n || 0) + '</b><span>' + l + '</span></div>'; };
+      var none = '<p class="small mute">Nothing waiting.</p>';
+      var held = (q.held || []).map(function (x) {
+        var b = x.brief || {}, s = x.screen || {};
+        return '<div class="row" data-id="' + esc(x.id) + '"><p><b>' + esc(b.title || b.product || x.id) + '</b> <span class="tag">' + esc(x.id) + '</span></p>' +
+          '<p class="small mute">' + esc(String(x.created).slice(0, 10)) + ' · ' + esc(x.email) + '</p>' +
+          (s.reason ? '<p class="small">Held because: ' + esc(s.reason) + '</p>' : '') +
+          '<div class="acts"><a class="btn sm ghost" href="/makers/#b=' + esc(x.id) + '">Read it</a><button class="btn sm" data-k="release">Release to manufacturers</button><button class="btn sm ghost" data-k="reject">Reject</button></div></div>';
+      }).join('');
+      var claims = (q.claims || []).map(function (x) {
+        return '<div class="row" data-u="' + esc(x.user_id) + '" data-w="' + esc(x.website) + '"><p><b>' + esc(x.website) + '</b></p><p class="small mute">' + esc(String(x.since).slice(0, 10)) + ' · signed in as ' + esc(x.email) + '</p>' +
+          '<div class="acts"><input class="cq" aria-label="Search the list" placeholder="Name or website" value="' + esc(String(x.website).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '"><button class="btn sm ghost" data-k="find">Find profile</button><button class="btn sm ghost" data-k="drop-claim">Drop</button></div><div class="found small"></div></div>';
+      }).join('');
+      var byBrief = {}; (q.unclaimed || []).forEach(function (x) { (byBrief[x.brief_id] = byBrief[x.brief_id] || []).push(x); });
+      var unc = Object.keys(byBrief).map(function (id) {
+        return '<div class="row"><p><b>Brief ' + esc(id) + '</b> <a class="small" href="/makers/#b=' + esc(id) + '">open</a></p><ul class="small">' + byBrief[id].slice(0, 8).map(function (x) {
+          var c = x.contact || {};
+          return '<li>' + esc(x.ref) + ' · <a href="' + esc(x.website) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' + (c.email ? ' · ' + esc(c.email) : '') + (c.form ? ' · <a href="' + esc(c.form) + '" target="_blank" rel="noopener">form</a>' : '') + '</li>';
+        }).join('') + '</ul></div>';
+      }).join('');
+      var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; });
+      var CH = { email: 'By email', form: 'By contact form', none: 'No contact route' };
+      var out = Object.keys(CH).filter(function (k) { return st[k]; }).map(function (k) {
+        var t = st[k], n = Object.keys(t).reduce(function (a, s) { return a + t[s]; }, 0);
+        return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0)) + '</td></tr>';
+      }).join('');
+      M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
+        '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
+        kpi(f.sent, 'Sent to manufacturers') + kpi(f.interested, 'Interested') + kpi(f.introduced, 'Introduced') + kpi(f.matches, 'Matches') + '</div>' +
+        '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
+        '<h2>Firms asking to claim a profile</h2><p class="small mute">Their sign-in email did not match the firm&rsquo;s website, so check before approving.</p><div id="ac">' + (claims || none) + '</div>' +
+        '<h2>Good matches not yet claimed</h2><p class="small mute">Briefs only go to claimed profiles. These could be invited by hand.</p>' + (unc || none) +
+        '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p>' +
+        (out ? '<table><tr><th>Route</th><th class="n">Firms</th><th class="n">Not contacted</th><th class="n">Contacted</th></tr>' + out + '</table>' : none) +
+        '<p class="small mute" style="margin-top:28px"><a href="#" id="madout">Forget the key on this device</a></p></div>';
+      $('#madout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} location.hash = '#insights'; });
+      $$('#ah .row').forEach(function (row) { $$('button', row).forEach(function (b) { b.addEventListener('click', function () {
+        if (b.dataset.k === 'reject' && !window.confirm('Reject this brief?')) return;
+        b.disabled = true; post('/admin/act', { kind: b.dataset.k, id: row.dataset.id }).then(function () { row.innerHTML = '<p class="small">' + (b.dataset.k === 'release' ? 'Released and sent to matching manufacturers.' : 'Rejected.') + '</p>'; }, function (e) { b.disabled = false; window.alert(e.message); });
+      }); }); });
+      $$('#ac .row').forEach(function (row) {
+        var u = row.dataset.u, w = row.dataset.w, box = $('.found', row);
+        $('[data-k="drop-claim"]', row).addEventListener('click', function () { post('/admin/act', { kind: 'drop-claim', user_id: u, website: w }).then(function () { row.innerHTML = '<p class="small">Dropped.</p>'; }, function (e) { box.textContent = e.message; }); });
+        $('[data-k="find"]', row).addEventListener('click', function () {
+          box.textContent = 'Searching…';
+          post('/admin/act', { kind: 'find', q: $('.cq', row).value }).then(function (r) {
+            if (!(r.firms || []).length) { box.textContent = 'No profile matches. Try another word.'; return; }
+            box.innerHTML = r.firms.map(function (x) { return '<button class="btn sm ghost" data-ref="' + esc(x.ref) + '">Approve as ' + esc(x.name) + ' (' + esc(x.ref) + (x.country ? ', ' + esc(x.country) : '') + ')</button>'; }).join('');
+            $$('button', box).forEach(function (b) { b.addEventListener('click', function () {
+              post('/admin/act', { kind: 'approve-claim', user_id: u, website: w, ref: b.dataset.ref }).then(function () { row.innerHTML = '<p class="small">Approved: ' + esc(b.dataset.ref) + ' is now claimed.</p>'; }, function (e) { box.textContent = e.message; });
+            }); });
+          }, function (e) { box.textContent = e.message; });
+        });
+      });
     }).catch(function (e) { msg(esc(e.message)); });
   }
   var SET_CSS = '<style id="msetcss">.mset-v{max-width:640px}.mset-v .mrow2{display:grid;grid-template-columns:150px 1fr;gap:6px 24px;padding:20px 0;border-top:1px solid #1F2733}' +
@@ -311,7 +384,7 @@
       if (p) edit(p, d); else if (location.hash === '#settings') settings(me); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
   }
-  function start() { if (/^#insights/.test(location.hash)) return insights(); features().then(function (f) {
+  function start() { if (/^#insights/.test(location.hash)) return insights(); if (location.hash === '#admin') return admin(); features().then(function (f) {
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
     var q = new URLSearchParams(location.search), stop = q.get('stop'), nx = nextOf(q.get('next'));
     if (nx) { try { localStorage.setItem(NEXT, nx); } catch (e) {} history.replaceState(null, '', '/me/' + location.hash);
@@ -328,5 +401,5 @@
     load();
   }); }
   start();
-  window.addEventListener('hashchange', function () { if (/^#insights/.test(location.hash)) insights(); else if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
+  window.addEventListener('hashchange', function () { if (/^#insights/.test(location.hash)) insights(); else if (location.hash === '#admin') admin(); else if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
 })();

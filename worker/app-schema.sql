@@ -65,3 +65,6 @@ CREATE TABLE IF NOT EXISTS brief_firms (brief_id TEXT NOT NULL, ref TEXT NOT NUL
   asked14 TEXT, asked60 TEXT, PRIMARY KEY (brief_id, ref));
 CREATE INDEX IF NOT EXISTS brief_firms_ref ON brief_firms (ref);
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
+-- First contact with listed firms (claim-your-profile outreach) and the opt-out list. suppress.k is a domain or a ref.
+CREATE TABLE IF NOT EXISTS outreach (ref TEXT PRIMARY KEY, channel TEXT, status TEXT NOT NULL, updated TEXT NOT NULL, note TEXT);
+CREATE TABLE IF NOT EXISTS suppress (k TEXT PRIMARY KEY, since TEXT NOT NULL, reason TEXT);

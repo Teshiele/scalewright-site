@@ -35,8 +35,8 @@ export const shell = (title, body, foot) => `<!doctype html><html><body style="m
 <tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:${BRAND.card};border:1px solid ${BRAND.line};border-radius:14px">
 <tr><td style="padding:26px 28px 0 28px">
-<div style="font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;letter-spacing:-0.5px;color:${BRAND.text}">first t<span style="color:${BRAND.cyan}">o</span>nne</div>
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:${BRAND.mute};padding-top:6px">Lab to plant &middot; Every step, every seat</div>
+<a href="https://firsttonne.com" style="text-decoration:none"><img src="https://firsttonne.com/assets/img/email-wordmark.png" width="195" height="26" alt="First Tonne" style="display:block;border:0;width:195px;height:26px"></a>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:${BRAND.mute};padding-top:10px">From the lab to the first tonne</div>
 <div style="height:1px;background:${BRAND.line};margin:20px 0 0 0"></div>
 </td></tr>
 <tr><td style="padding:22px 28px 26px 28px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${BRAND.text}">
@@ -45,7 +45,7 @@ ${dress(body)}
 </td></tr>
 <tr><td style="padding:0 28px 26px 28px">
 <div style="height:1px;background:${BRAND.line};margin:0 0 16px 0"></div>
-<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${BRAND.mute}">${foot || 'First Tonne, the open reference for taking new technology from the lab to its first full-scale plant.'}<br><a href="https://firsttonne.com" style="color:${BRAND.cyan};text-decoration:none">firsttonne.com</a></div>
+<div style="font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:1.6;color:${BRAND.mute}">${dress(foot || 'First Tonne, the open reference for taking new technology from the lab to its first full-scale plant.')}<br><a href="https://firsttonne.com" style="color:${BRAND.cyan};text-decoration:none">firsttonne.com</a></div>
 </td></tr>
 </table>
 </td></tr></table></body></html>`;
