@@ -129,13 +129,15 @@
   }
   function list(me, d) {
     var L = d.labels;
-    M.innerHTML = '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
+    var pl = me.plan;
+    M.innerHTML = '<p class="small mtop">Signed in as <b>' + esc(me.email) + '</b>' + (pl ? ' &middot; <b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') : '') + ' &middot; <a href="#macct">Your account</a></p>' +
+      '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
       (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
         var f = p.facts || {}; return '<a class="mcard" href="#p=' + esc(p.id) + '"><b>' + esc(p.name) + '</b><span class="small mute">' + esc([L.sector[f.sector], L.stage[f.stage]].filter(Boolean).join(' · ') || 'No facts yet') + '</span>' + gateMini(p) +
           '<span class="small mute">' + (p.briefings || []).length + ' saved · updated ' + esc(String(p.updated).slice(0, 10)) + '</span></a>'; }).join('') + '</div>'
         : '<div class="ai"><p class="mb0">No projects yet. Start one, then save briefings and reviews to it from <a href="/ask/">Ask</a> and <a href="/review/">Review</a>.</p></div>') +
       watchBox(me) +
-      '<div class="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' + planBox(me.plan) +
+      '<div class="macct" id="macct"><h2 class="side-h">Your account</h2><p class="small">Signed in as <b>' + esc(me.email) + '</b>.</p>' + planBox(me.plan) +
       '<label class="small mcheck"><input type="checkbox" id="mdig"' + (me.digest ? ' checked' : '') + '> Send me a short check-in once a month: new cases in my projects&rsquo; sectors and my next open gate.</label>' +
       '<div class="aact"><button type="button" class="btn sm ghost" id="mout">Sign out</button><button type="button" class="btn sm ghost" id="mdel">Delete my account</button></div></div>';
     $('#mnew').addEventListener('click', function () { edit({ name: '', summary: '', facts: {}, gates: {}, briefings: [] }, d); });
