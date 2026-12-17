@@ -144,3 +144,12 @@ dl.fbd-at{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 4px;bor
 .hero .mksub + .kick{margin-top:4px}
 #mkb button[type=submit]{margin-top:18px}#mkb button[type=submit] + p{margin-top:12px}
 .mkfrom{margin-top:10px}
+/* Capability directory search and filters */
+.mkfind{margin:0 0 8px}
+.mkfind input[type=search]{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:12px;border:1px solid #243041;background:#0C1118;color:#EEF2F7;font:400 16px/1.3 Geist,sans-serif}
+.mkfind input[type=search]:focus{outline:none;border-color:rgba(46,233,255,.6);box-shadow:0 0 0 3px rgba(46,233,255,.15)}
+.mkfind-f{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mkfind-f select{width:100%;padding:12px 12px;border-radius:12px;border:1px solid #243041;background:#0C1118;color:#EEF2F7;font:400 15px Geist,sans-serif}
+#mkcn{margin:10px 0 0;min-height:1em}
+.mkcap-list li.mkc-zero a{opacity:.55}
+.mknone{padding:16px;border:1px dashed #243041;border-radius:12px}

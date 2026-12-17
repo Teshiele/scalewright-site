@@ -94,7 +94,8 @@
     "fermentation-scale-up",
     "cultivated-and-fermented-food",
     "algae-and-photobioreactors"
-   ]
+   ],
+   "also": "bacteria yeast fungi e coli bioreactor fermenter precision fermentation"
   },
   "fermentation-mammalian": {
    "name": "Mammalian and insect cell culture",
@@ -108,7 +109,8 @@
    "routes": [
     "cell-culture-biologics",
     "cell-and-gene-therapy"
-   ]
+   ],
+   "also": "cho hek cell culture bioreactor perfusion antibody biologics insect"
   },
   "protein-expression": {
    "name": "Protein expression",
@@ -122,7 +124,8 @@
    "routes": [
     "fermentation-scale-up",
     "cell-culture-biologics"
-   ]
+   ],
+   "also": "recombinant protein expression host"
   },
   "cell-line-development": {
    "name": "Cell line development",
@@ -135,7 +138,8 @@
    ],
    "routes": [
     "cell-culture-biologics"
-   ]
+   ],
+   "also": "cell line cho clone cell bank"
   },
   "dsp": {
    "name": "Downstream processing",
@@ -149,7 +153,8 @@
    "routes": [
     "downstream-bioprocessing",
     "membrane-separation"
-   ]
+   ],
+   "also": "purification chromatography ultrafiltration diafiltration centrifugation lysis downstream recovery"
   },
   "sterile-filtration": {
    "name": "Sterile filtration",
@@ -161,7 +166,8 @@
    ],
    "routes": [
     "membrane-separation"
-   ]
+   ],
+   "also": "filtration filter sterile"
   },
   "viral-vector": {
    "name": "Viral vector manufacturing",
@@ -174,7 +180,8 @@
    ],
    "routes": [
     "cell-and-gene-therapy"
-   ]
+   ],
+   "also": "aav lentivirus lentiviral gene therapy vector"
   },
   "plasmid-dna": {
    "name": "Plasmid DNA",
@@ -187,7 +194,8 @@
    "routes": [
     "cell-and-gene-therapy",
     "fermentation-scale-up"
-   ]
+   ],
+   "also": "plasmid dna mrna template"
   },
   "gene-synthesis": {
    "name": "Gene synthesis",
@@ -197,7 +205,8 @@
     "Delivery format",
     "Turnaround you need"
    ],
-   "routes": []
+   "routes": [],
+   "also": "dna synthesis genes"
   },
   "bioconjugation": {
    "name": "Bioconjugation",
@@ -209,7 +218,8 @@
    ],
    "routes": [
     "cell-culture-biologics"
-   ]
+   ],
+   "also": "adc antibody drug conjugate conjugation linker"
   },
   "api-synthesis": {
    "name": "API synthesis",
@@ -224,7 +234,8 @@
     "continuous-pharma",
     "crystallisation-solids",
     "catalytic-hydrogenation"
-   ]
+   ],
+   "also": "api active pharmaceutical ingredient small molecule intermediates gmp chemistry"
   },
   "custom-synthesis": {
    "name": "Custom synthesis",
@@ -238,7 +249,8 @@
    "routes": [
     "exothermic-liquid-reactions",
     "distillation-intensification"
-   ]
+   ],
+   "also": "custom chemistry fine chemicals intermediates agrochemicals"
   },
   "peptide-synthesis": {
    "name": "Peptide synthesis",
@@ -248,7 +260,8 @@
     "Quantity and purity",
     "Grade needed"
    ],
-   "routes": []
+   "routes": [],
+   "also": "peptides spps"
   },
   "oligonucleotide-synthesis": {
    "name": "Oligonucleotide synthesis",
@@ -258,7 +271,8 @@
     "Scale per batch",
     "Grade needed"
    ],
-   "routes": []
+   "routes": [],
+   "also": "oligos oligonucleotides sirna antisense rna dna"
   },
   "hydrogenation": {
    "name": "Catalytic hydrogenation",
@@ -271,7 +285,8 @@
    ],
    "routes": [
     "catalytic-hydrogenation"
-   ]
+   ],
+   "also": "hydrogen catalyst reduction"
   },
   "high-pressure": {
    "name": "High-pressure reactions",
@@ -286,7 +301,8 @@
     "ammonia-hydrogen-carriers",
     "syngas-to-fuels",
     "gas-solid-catalysis"
-   ]
+   ],
+   "also": "autoclave pressure gas carbonylation supercritical"
   },
   "hazardous-chemistry": {
    "name": "Hazardous chemistry",
@@ -299,7 +315,8 @@
    ],
    "routes": [
     "exothermic-liquid-reactions"
-   ]
+   ],
+   "also": "nitration azide phosgene organometallic grignard exothermic energetic"
   },
   "high-potency": {
    "name": "High-potency handling",
@@ -309,7 +326,8 @@
     "Steps that need containment",
     "Quantity and dosage form"
    ],
-   "routes": []
+   "routes": [],
+   "also": "hpapi potent cytotoxic containment oeb"
   },
   "cryogenic": {
    "name": "Low-temperature chemistry",
@@ -321,7 +339,8 @@
    ],
    "routes": [
     "exothermic-liquid-reactions"
-   ]
+   ],
+   "also": "low temperature lithiation cryo"
   },
   "continuous-flow": {
    "name": "Continuous flow and processing",
@@ -334,7 +353,8 @@
    "routes": [
     "continuous-pharma",
     "exothermic-liquid-reactions"
-   ]
+   ],
+   "also": "flow chemistry continuous processing microreactor"
   },
   "electrochemistry": {
    "name": "Electrochemical processes",
@@ -346,7 +366,8 @@
    ],
    "routes": [
     "water-electrolysis"
-   ]
+   ],
+   "also": "electrolysis electrosynthesis electrolyser electrodes"
   },
   "polymerisation": {
    "name": "Polymerisation",
@@ -358,7 +379,8 @@
    ],
    "routes": [
     "polymerisation-recycling"
-   ]
+   ],
+   "also": "polymer resin monomer polymerization"
   },
   "crystallisation": {
    "name": "Crystallisation and particle engineering",
@@ -373,7 +395,8 @@
     "crystallisation-solids",
     "battery-cathode-synthesis",
     "hydrometallurgy-leaching"
-   ]
+   ],
+   "also": "crystallization precipitation particle polymorph"
   },
   "milling-micronisation": {
    "name": "Milling and micronisation",
@@ -386,7 +409,8 @@
    "routes": [
     "crystallisation-solids",
     "cement-clinker-alternatives"
-   ]
+   ],
+   "also": "milling grinding jet mill micronization particle size"
   },
   "distillation": {
    "name": "Distillation and fractionation",
@@ -399,7 +423,8 @@
    "routes": [
     "distillation-intensification",
     "carbon-capture-solvents"
-   ]
+   ],
+   "also": "fractionation column solvent recovery"
   },
   "extraction": {
    "name": "Solvent and supercritical extraction",
@@ -413,7 +438,8 @@
     "solvent-extraction-ion-exchange",
     "hydrometallurgy-leaching",
     "battery-recycling"
-   ]
+   ],
+   "also": "solvent extraction supercritical co2 leaching"
   },
   "spray-drying": {
    "name": "Spray drying",
@@ -426,7 +452,8 @@
    ],
    "routes": [
     "cultivated-and-fermented-food"
-   ]
+   ],
+   "also": "spray dryer powder drying"
   },
   "freeze-drying": {
    "name": "Freeze drying",
@@ -438,7 +465,8 @@
    ],
    "routes": [
     "downstream-bioprocessing"
-   ]
+   ],
+   "also": "lyophilisation lyophilization lyo freeze dried"
   },
   "calcination-kilns": {
    "name": "Calcination, kilns and furnaces",
@@ -452,7 +480,8 @@
     "high-temperature-kilns-furnaces",
     "battery-cathode-synthesis",
     "cement-clinker-alternatives"
-   ]
+   ],
+   "also": "kiln furnace calcination sintering roasting high temperature cathode"
   },
   "formulation-development": {
    "name": "Formulation development",
@@ -462,7 +491,8 @@
     "Stability and performance targets",
     "Timeline to first batch"
    ],
-   "routes": []
+   "routes": [],
+   "also": "formulation recipe stability"
   },
   "solid-dosage": {
    "name": "Solid dosage forms",
@@ -474,7 +504,8 @@
    ],
    "routes": [
     "continuous-pharma"
-   ]
+   ],
+   "also": "tablets capsules granulation compression oral solid"
   },
   "sterile-fill-finish": {
    "name": "Sterile fill-finish",
@@ -486,7 +517,8 @@
    ],
    "routes": [
     "cell-culture-biologics"
-   ]
+   ],
+   "also": "fill finish vials syringes aseptic injectables"
   },
   "blow-fill-seal": {
    "name": "Blow-fill-seal",
@@ -496,7 +528,8 @@
     "Units per year",
     "Product sensitivity"
    ],
-   "routes": []
+   "routes": [],
+   "also": "bfs eye drops single dose"
   },
   "packaging-labelling": {
    "name": "Packaging and labelling",
@@ -506,7 +539,8 @@
     "Markets and serialisation rules",
     "Cold chain needs"
    ],
-   "routes": []
+   "routes": [],
+   "also": "packaging labeling serialisation clinical supplies"
   },
   "sterilisation": {
    "name": "Sterilisation services",
@@ -516,7 +550,8 @@
     "Method preferred",
     "Volume"
    ],
-   "routes": []
+   "routes": [],
+   "also": "sterilization ethylene oxide gamma ebeam autoclave"
   },
   "compounding-extrusion": {
    "name": "Compounding and extrusion",
@@ -528,7 +563,8 @@
    ],
    "routes": [
     "polymerisation-recycling"
-   ]
+   ],
+   "also": "compounding extruder masterbatch pellets film"
   },
   "injection-moulding": {
    "name": "Injection moulding",
@@ -538,7 +574,8 @@
     "Annual quantity",
     "Tooling you own or need"
    ],
-   "routes": []
+   "routes": [],
+   "also": "injection molding plastic parts"
   },
   "extrusion-tubing": {
    "name": "Extruded tubing",
@@ -548,7 +585,8 @@
     "Length and volume",
     "Cleanroom class"
    ],
-   "routes": []
+   "routes": [],
+   "also": "tubing catheter extrusion"
   },
   "metal-forming": {
    "name": "Metal forming and machining",
@@ -558,7 +596,8 @@
     "Quantity",
     "Finishing needed"
    ],
-   "routes": []
+   "routes": [],
+   "also": "machining stamping cnc laser metal parts"
   },
   "coating-deposition": {
    "name": "Coating and deposition",
@@ -571,7 +610,8 @@
    "routes": [
     "thin-film-deposition",
     "water-electrolysis"
-   ]
+   ],
+   "also": "cvd pvd ald sputtering thin film coating"
   },
   "electrode-coating": {
    "name": "Battery electrode coating",
@@ -583,7 +623,8 @@
    ],
    "routes": [
     "electrode-manufacturing"
-   ]
+   ],
+   "also": "battery electrode slurry calendering coating cathode anode"
   },
   "cell-assembly": {
    "name": "Cell and stack assembly",
@@ -596,7 +637,8 @@
    "routes": [
     "electrode-manufacturing",
     "water-electrolysis"
-   ]
+   ],
+   "also": "battery cells pouch cylindrical fuel cell stack electrolyser stack"
   },
   "device-assembly": {
    "name": "Device assembly",
@@ -606,7 +648,8 @@
     "Units per year",
     "Quality system required"
    ],
-   "routes": []
+   "routes": [],
+   "also": "medical device electronics assembly"
   },
   "process-development": {
    "name": "Process development",
@@ -620,7 +663,8 @@
     "fermentation-scale-up",
     "continuous-pharma",
     "crystallisation-solids"
-   ]
+   ],
+   "also": "scale-up tech transfer route scouting pilot"
   },
   "analytical-qc": {
    "name": "Analytical and quality control",
@@ -630,7 +674,8 @@
     "Whether methods exist or need developing",
     "Release or stability testing"
    ],
-   "routes": []
+   "routes": [],
+   "also": "analytical testing qc release stability methods"
   },
   "gmp": {
    "name": "GMP manufacturing",
@@ -640,7 +685,8 @@
     "Clinical phase or commercial",
     "Inspections the site must have passed"
    ],
-   "routes": []
+   "routes": [],
+   "also": "good manufacturing practice clinical commercial"
   },
   "food-grade": {
    "name": "Food-grade manufacturing",
@@ -652,7 +698,8 @@
    ],
    "routes": [
     "cultivated-and-fermented-food"
-   ]
+   ],
+   "also": "food ingredients haccp fssc novel food"
   },
   "cleanroom": {
    "name": "Cleanroom production",
@@ -662,7 +709,8 @@
     "Process steps inside it",
     "Volume"
    ],
-   "routes": []
+   "routes": [],
+   "also": "clean room iso class"
   }
  }
 }

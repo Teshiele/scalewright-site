@@ -23,19 +23,23 @@ def build(gen, V, head, tail=''):
     urls = ['/makers/capabilities/']
     groups = ''
     for g, keys in C['groups']:
-        cards = ''.join(f'<li><a href="/makers/capabilities/{k}/"><b>{esc(C["items"][k]["name"])}</b><span class="mkc-n"><!--mkc:n:{k}--></span></a></li>' for k in keys)
-        groups += f'<h2>{esc(g)}</h2><ul class="mkcap-list">{cards}</ul>'
+        cards = ''.join(f'<li data-k="{k}" data-s="{esc((C["items"][k]["name"] + " " + C["items"][k].get("also", "")).lower())}"><a href="/makers/capabilities/{k}/"><b>{esc(C["items"][k]["name"])}</b><span class="mkc-n"><!--mkc:n:{k}--></span></a></li>' for k in keys)
+        groups += f'<div class="mkgrp"><h2>{esc(g)}</h2><ul class="mkcap-list">{cards}</ul></div>'
     body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/capabilities/')}
 <p class="kick">Capability directory</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,68px)">Who can <em>make</em> it</h1>
 <p class="lede w">Contract manufacturers, tollers and open pilot plants by process step: what each step involves, what to put in a brief, and how many firms on First Tonne list it today.</p>
-<p class="mkc-total"><!--mkc:total--></p></div></section>
-<section class="tight"><div class="wrap prose mkcap">{groups}
+<p class="mkc-total"><!--mkc:total--></p><div class="mkfind" id="mkfind"><input type="search" id="mkq" placeholder="Search, e.g. chromatography" aria-label="Search process steps" autocomplete="off">
+<div class="mkfind-f" id="mkff" hidden><select id="mksc" aria-label="Scale"><option value="">Any scale</option><option value="lab">Lab and kilo</option><option value="pilot">Pilot and demo</option><option value="commercial">Commercial</option></select><select id="mkrg" aria-label="Region"><option value="">Anywhere</option></select></div>
+<p class="small mute" id="mkcn" aria-live="polite"></p></div></div></section>
+<section class="tight"><div class="wrap prose mkcap">{groups}<p class="mknone" id="mknone" hidden>No process step matches that. Try another word, or <a href="/makers/#new">send a brief</a> and describe it in your own words.</p>
 <p class="rnote">Counts are of anonymous capability profiles, built from each firm&rsquo;s own public website and checked by hand. A firm&rsquo;s name is shared only when it says yes to a buyer&rsquo;s brief. Firms are never ranked by payment.</p>
 <div class="mkbtns"><a class="btn" href="/makers/#new">Send a brief</a></div></div></section>'''
+    api = json.load(open(os.path.join(HERE, 'cases_config.json'))).get('matcher_api', '')
     gen.page('/makers/capabilities/', 'Contract manufacturers by process step: capability directory',
              'Find contract manufacturers, CDMOs, tollers and open pilot plants by process step, from fermentation and crystallisation to electrode coating and fill-finish.',
-             body, cur='/makers/', head=head, tail=tail)
+             body, cur='/makers/', head=head, tail=tail + f'\n<script src="/assets/js/capdir.js?v={V}" data-api="{esc(api)}" defer></script>')
+    import shutil; shutil.copy(os.path.join(HERE, 'capdir.js'), os.path.join(gen.OUT, 'assets/js/capdir.js'))
     for k, it in C['items'].items():
         routes = ''.join(f'<li><a href="/routes/{r}/">{esc(fam.get(r, r))}</a></li>' for r in it['routes'] if r in fam)
         brief = ''.join(f'<li>{esc(b)}</li>' for b in it['brief'])

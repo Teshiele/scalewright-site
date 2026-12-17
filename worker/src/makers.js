@@ -82,15 +82,15 @@ export async function counts(env) {
   if (CNT && Date.now() - CNT.t < 600000) return CNT.v;
   const tax = (await kv(env, 'taxonomy')) || {};
   const rows = (await env.APP.prepare('SELECT sectors, region, scale, capabilities FROM firms').all()).results || [];
-  const cap = {}, capScale = {}, capRegion = {}, sector = {};
+  const cap = {}, capScale = {}, capRegion = {}, capBoth = {}, sector = {};
   const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
   rows.forEach((r) => {
     const caps = J(r.capabilities, []), scales = J(r.scale, []);
     J(r.sectors, []).forEach((s) => inc(sector, s));
-    caps.forEach((c) => { inc(cap, c); scales.forEach((sc) => inc(capScale, c + '|' + sc)); if (r.region) inc(capRegion, c + '|' + r.region); });
+    caps.forEach((c) => { inc(cap, c); scales.forEach((sc) => { inc(capScale, c + '|' + sc); if (r.region) inc(capBoth, c + '|' + sc + '|' + r.region); }); if (r.region) inc(capRegion, c + '|' + r.region); });
   });
   const floor = (o) => { const out = {}; for (const k in o) out[k] = o[k] >= 3 ? o[k] : 0; return out; };
-  const v = { profiles: rows.length, capability: floor(cap), capability_scale: floor(capScale), capability_region: floor(capRegion), sector: floor(sector),
+  const v = { profiles: rows.length, capability: floor(cap), capability_scale: floor(capScale), capability_region: floor(capRegion), capability_scale_region: floor(capBoth), regions: [...new Set(rows.map((r) => r.region).filter(Boolean))].sort(), sector: floor(sector),
     labels: { capabilities: tax.capabilities || {}, sectors: tax.sectors || {}, scale: tax.scale || {} }, updated: new Date().toISOString().slice(0, 10) };
   CNT = { t: Date.now(), v }; return v;
 }
