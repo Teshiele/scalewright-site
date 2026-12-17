@@ -1,543 +1,543 @@
 {
-  "about": "The full scope of the process route library: every process family an engineer scaling deep tech is likely to face, across industries. Each family gets its own file (source/routes/<id>.json) when it is researched. status: deep = researched and live; queued = planned, in priority order (lower wave first).",
-  "groups": {
-    "reaction": "Reactions and reactor choice",
-    "particles": "Particles, crystals and solids",
-    "separation": "Separation and purification",
-    "thermal": "High-temperature and thermal processing",
-    "bio": "Biomanufacturing",
-    "electro": "Electrochemical processes",
-    "forming": "Materials forming, coating and devices",
-    "gas": "Gases, capture and conversion",
-    "minerals": "Minerals, metals and recycling"
+ "about": "The full scope of the process route library: every process family an engineer scaling deep tech is likely to face, across industries. Each family gets its own file (source/routes/<id>.json) when it is researched. status: deep = researched and live; queued = planned, in priority order (lower wave first).",
+ "groups": {
+  "reaction": "Reactions and reactor choice",
+  "particles": "Particles, crystals and solids",
+  "separation": "Separation and purification",
+  "thermal": "High-temperature and thermal processing",
+  "bio": "Biomanufacturing",
+  "electro": "Electrochemical processes",
+  "forming": "Materials forming, coating and devices",
+  "gas": "Gases, capture and conversion",
+  "minerals": "Minerals, metals and recycling"
+ },
+ "families": [
+  {
+   "id": "crystallisation-solids",
+   "group": "particles",
+   "wave": 1,
+   "status": "deep",
+   "title": "Crystallisation, filtration and drying",
+   "challenge": "Make a solid product with the right purity, crystal form and particle size, then separate, wash and dry it without losing those properties.",
+   "sectors": [
+    "pharma",
+    "chemicals",
+    "batteries",
+    "food-ag",
+    "materials",
+    "water-minerals"
+   ]
   },
-  "families": [
-    {
-      "id": "crystallisation-solids",
-      "group": "particles",
-      "wave": 1,
-      "status": "deep",
-      "title": "Crystallisation, filtration and drying",
-      "challenge": "Make a solid product with the right purity, crystal form and particle size, then separate, wash and dry it without losing those properties.",
-      "sectors": [
-        "pharma",
-        "chemicals",
-        "batteries",
-        "food-ag",
-        "materials",
-        "water-minerals"
-      ]
-    },
-    {
-      "id": "catalytic-hydrogenation",
-      "group": "reaction",
-      "wave": 1,
-      "status": "deep",
-      "title": "Catalytic hydrogenation",
-      "challenge": "Add hydrogen across a bond selectively and safely, at a rate the plant can cool, with a catalyst you can recover.",
-      "sectors": [
-        "pharma",
-        "chemicals",
-        "fuels",
-        "food-ag"
-      ]
-    },
-    {
-      "id": "battery-cathode-synthesis",
-      "group": "particles",
-      "wave": 1,
-      "status": "deep",
-      "title": "Battery cathode materials: precipitation and calcination",
-      "challenge": "Make cathode powder with tight composition, particle size, tap density and low impurities, at tonnes a day, with reproducible electrochemistry.",
-      "sectors": [
-        "batteries",
-        "materials",
-        "water-minerals"
-      ]
-    },
-    {
-      "id": "exothermic-liquid-reactions",
-      "group": "reaction",
-      "wave": 2,
-      "status": "deep",
-      "title": "Fast or strongly exothermic liquid-phase reactions (nitration, oxidation, organometallics, polymerisation)",
-      "challenge": "Run a fast, hot reaction at scale without a runaway, with the selectivity seen in the lab.",
-      "sectors": [
-        "chemicals",
-        "pharma",
-        "materials"
-      ]
-    },
-    {
-      "id": "gas-solid-catalysis",
-      "group": "reaction",
-      "wave": 2,
-      "status": "deep",
-      "title": "Heterogeneous gas-phase catalysis (fixed, fluidised and moving beds)",
-      "challenge": "Choose a reactor that removes heat, manages catalyst deactivation and regeneration, and scales from a tube to a plant.",
-      "sectors": [
-        "chemicals",
-        "fuels",
-        "hydrogen",
-        "carbon"
-      ]
-    },
-    {
-      "id": "fermentation-scale-up",
-      "group": "bio",
-      "wave": 2,
-      "status": "deep",
-      "title": "Microbial fermentation scale-up (aerobic and anaerobic)",
-      "challenge": "Keep titre, rate and yield from the flask to 100 m3 tanks: oxygen transfer, mixing, heat removal, contamination and strain stability.",
-      "sectors": [
-        "synbio",
-        "food-ag",
-        "chemicals",
-        "pharma",
-        "fuels"
-      ]
-    },
-    {
-      "id": "downstream-bioprocessing",
-      "group": "bio",
-      "wave": 2,
-      "status": "deep",
-      "title": "Downstream bioprocessing (cell removal, product recovery and purification)",
-      "challenge": "Recover a dilute product from broth at a cost the market will bear; usually most of the cost of a bio-based product.",
-      "sectors": [
-        "synbio",
-        "food-ag",
-        "pharma",
-        "chemicals"
-      ]
-    },
-    {
-      "id": "water-electrolysis",
-      "group": "electro",
-      "wave": 2,
-      "status": "deep",
-      "title": "Water electrolysis (alkaline, PEM, solid oxide, AEM)",
-      "challenge": "Choose a stack technology and balance of plant for cost, durability, dynamic operation and materials supply.",
-      "sectors": [
-        "hydrogen",
-        "carbon",
-        "fuels"
-      ]
-    },
-    {
-      "id": "electrode-manufacturing",
-      "group": "forming",
-      "wave": 2,
-      "status": "deep",
-      "title": "Battery electrode and cell manufacturing (wet coating, dry electrode, formation)",
-      "challenge": "Hit yield and throughput on coating, calendering, assembly and formation; scrap rates decide the economics.",
-      "sectors": [
-        "batteries",
-        "mobility"
-      ]
-    },
-    {
-      "id": "carbon-capture-solvents",
-      "group": "gas",
-      "wave": 2,
-      "status": "deep",
-      "title": "Carbon capture from flue gas and air (solvents, sorbents, membranes, DAC)",
-      "challenge": "Capture CO2 at a cost per tonne that holds with real flue gas, impurities and solvent or sorbent loss.",
-      "sectors": [
-        "carbon",
-        "heavy-industry",
-        "fuels"
-      ]
-    },
-    {
-      "id": "distillation-intensification",
-      "group": "separation",
-      "wave": 3,
-      "status": "deep",
-      "title": "Distillation and its alternatives (dividing wall, reactive distillation, membranes, extraction)",
-      "challenge": "Separate close boilers or azeotropes with less energy and fewer columns, with data good enough to design from.",
-      "sectors": [
-        "chemicals",
-        "fuels",
-        "pharma"
-      ]
-    },
-    {
-      "id": "membrane-separation",
-      "group": "separation",
-      "wave": 3,
-      "status": "deep",
-      "title": "Membrane separations (gas, liquid, desalination, nanofiltration)",
-      "challenge": "Turn a coupon result into modules that keep flux and selectivity with real feeds, fouling and ageing.",
-      "sectors": [
-        "water-minerals",
-        "carbon",
-        "hydrogen",
-        "chemicals",
-        "food-ag"
-      ]
-    },
-    {
-      "id": "solvent-extraction-ion-exchange",
-      "group": "separation",
-      "wave": 3,
-      "status": "deep",
-      "title": "Solvent extraction and ion exchange (metals and chemicals)",
-      "challenge": "Separate and purify metals or organics through many stages without crud, entrainment and reagent loss.",
-      "sectors": [
-        "water-minerals",
-        "batteries",
-        "nuclear",
-        "chemicals"
-      ]
-    },
-    {
-      "id": "hydrometallurgy-leaching",
-      "group": "minerals",
-      "wave": 3,
-      "status": "deep",
-      "title": "Leaching and hydrometallurgy (ores, concentrates, black mass)",
-      "challenge": "Dissolve the value metals selectively, handle residues and water, and close the reagent loop.",
-      "sectors": [
-        "water-minerals",
-        "batteries",
-        "heavy-industry"
-      ]
-    },
-    {
-      "id": "battery-recycling",
-      "group": "minerals",
-      "wave": 3,
-      "status": "deep",
-      "title": "Battery recycling (pyro, hydro and direct)",
-      "challenge": "Recover metals or cathode from mixed, variable scrap at a margin that survives metal price swings.",
-      "sectors": [
-        "batteries",
-        "water-minerals"
-      ]
-    },
-    {
-      "id": "high-temperature-kilns-furnaces",
-      "group": "thermal",
-      "wave": 3,
-      "status": "deep",
-      "title": "Kilns, calciners and furnaces (including electrified heat)",
-      "challenge": "Deliver high-temperature heat uniformly at scale, with refractory life, atmosphere control and, increasingly, without fuel.",
-      "sectors": [
-        "heavy-industry",
-        "batteries",
-        "materials",
-        "water-minerals"
-      ]
-    },
-    {
-      "id": "low-carbon-iron-steel",
-      "group": "thermal",
-      "wave": 3,
-      "status": "deep",
-      "title": "Low-carbon iron and steel (hydrogen DRI, electrolysis, molten oxide)",
-      "challenge": "Reduce iron ore without coke at a cost and ore grade the market supports.",
-      "sectors": [
-        "heavy-industry",
-        "hydrogen"
-      ]
-    },
-    {
-      "id": "cement-clinker-alternatives",
-      "group": "thermal",
-      "wave": 3,
-      "status": "deep",
-      "title": "Cement and clinker alternatives and kiln capture",
-      "challenge": "Cut process and fuel CO2 while meeting building codes and customer acceptance.",
-      "sectors": [
-        "heavy-industry",
-        "carbon"
-      ]
-    },
-    {
-      "id": "thermochemical-conversion",
-      "group": "thermal",
-      "wave": 3,
-      "status": "deep",
-      "title": "Gasification and pyrolysis of biomass and waste",
-      "challenge": "Turn variable, wet, dirty feed into clean syngas or oil; feed handling and tar have sunk many plants.",
-      "sectors": [
-        "fuels",
-        "carbon",
-        "chemicals"
-      ]
-    },
-    {
-      "id": "syngas-to-fuels",
-      "group": "gas",
-      "wave": 3,
-      "status": "deep",
-      "title": "Syngas and CO2 to fuels and chemicals (Fischer-Tropsch, methanol, e-fuels)",
-      "challenge": "Integrate gas cleaning, conversion and upgrading at a size where the economics close.",
-      "sectors": [
-        "fuels",
-        "hydrogen",
-        "carbon",
-        "mobility"
-      ]
-    },
-    {
-      "id": "ammonia-hydrogen-carriers",
-      "group": "gas",
-      "wave": 3,
-      "status": "deep",
-      "title": "Ammonia and hydrogen carriers (synthesis, cracking, LOHC)",
-      "challenge": "Make, store and release hydrogen economically with variable renewable power.",
-      "sectors": [
-        "hydrogen",
-        "fuels",
-        "chemicals"
-      ]
-    },
-    {
-      "id": "polymerisation-recycling",
-      "group": "reaction",
-      "wave": 3,
-      "status": "deep",
-      "title": "Polymerisation and polymer recycling (mechanical, solvent-based, depolymerisation)",
-      "challenge": "Control molecular weight and heat at scale, or turn mixed waste into resin buyers accept.",
-      "sectors": [
-        "chemicals",
-        "materials"
-      ]
-    },
-    {
-      "id": "cell-culture-biologics",
-      "group": "bio",
-      "wave": 4,
-      "status": "deep",
-      "title": "Mammalian cell culture and biologics (fed-batch, perfusion, single-use)",
-      "challenge": "Scale titre and product quality with comparability across sites and scales.",
-      "sectors": [
-        "pharma",
-        "food-ag"
-      ]
-    },
-    {
-      "id": "cell-and-gene-therapy",
-      "group": "bio",
-      "wave": 4,
-      "status": "deep",
-      "title": "Cell and gene therapy manufacturing (viral vectors, autologous and allogeneic)",
-      "challenge": "Move from manual, open steps to closed, automated processes with a cost of goods payers accept.",
-      "sectors": [
-        "pharma"
-      ]
-    },
-    {
-      "id": "cultivated-and-fermented-food",
-      "group": "bio",
-      "wave": 4,
-      "status": "deep",
-      "title": "Cultivated meat and precision-fermented food ingredients",
-      "challenge": "Reach food-grade cost: media cost, cell density, sterility at food volumes, texture.",
-      "sectors": [
-        "food-ag",
-        "synbio"
-      ]
-    },
-    {
-      "id": "algae-and-photobioreactors",
-      "group": "bio",
-      "wave": 4,
-      "status": "deep",
-      "title": "Algae and photobioreactors",
-      "challenge": "Hold productivity outdoors against contamination, light limits and harvesting cost.",
-      "sectors": [
-        "food-ag",
-        "fuels",
-        "synbio"
-      ]
-    },
-    {
-      "id": "continuous-pharma",
-      "group": "reaction",
-      "wave": 4,
-      "status": "deep",
-      "title": "Continuous pharmaceutical manufacturing (flow chemistry, continuous drug product)",
-      "challenge": "Replace batch steps with continuous ones the regulator accepts, with control strategy and traceability.",
-      "sectors": [
-        "pharma"
-      ]
-    },
-    {
-      "id": "thin-film-deposition",
-      "group": "forming",
-      "wave": 4,
-      "status": "deep",
-      "title": "Thin-film deposition and coating (CVD, ALD, PVD, slot-die, roll-to-roll)",
-      "challenge": "Hold film uniformity and defect density over larger areas and higher speeds.",
-      "sectors": [
-        "semis",
-        "solar-wind",
-        "batteries",
-        "materials"
-      ]
-    },
-    {
-      "id": "perovskite-solar",
-      "group": "forming",
-      "wave": 4,
-      "status": "deep",
-      "title": "Perovskite and tandem solar manufacturing",
-      "challenge": "Turn record lab cells into modules that keep efficiency and pass durability tests.",
-      "sectors": [
-        "solar-wind",
-        "semis"
-      ]
-    },
-    {
-      "id": "semiconductor-fab",
-      "group": "forming",
-      "wave": 4,
-      "status": "deep",
-      "title": "Semiconductor, compound semiconductor and photonics fabrication",
-      "challenge": "Reach yield on larger wafers and new materials (SiC, GaN, photonics) at fab cost.",
-      "sectors": [
-        "semis"
-      ]
-    },
-    {
-      "id": "nanomaterials-carbon",
-      "group": "particles",
-      "wave": 4,
-      "status": "deep",
-      "title": "Nanomaterials and advanced carbons (graphene, CNT, silicon anode, aerogels)",
-      "challenge": "Make consistent material at tonnes, with dispersion, dust safety and a spec customers can qualify.",
-      "sectors": [
-        "materials",
-        "batteries"
-      ]
-    },
-    {
-      "id": "powder-processing",
-      "group": "particles",
-      "wave": 4,
-      "status": "deep",
-      "title": "Powder handling, milling, blending and granulation",
-      "challenge": "Keep powders flowing, blended and safe: the slow ramp-up risk RAND flagged in solids plants.",
-      "sectors": [
-        "pharma",
-        "chemicals",
-        "batteries",
-        "food-ag",
-        "materials"
-      ]
-    },
-    {
-      "id": "additive-manufacturing",
-      "group": "forming",
-      "wave": 4,
-      "status": "deep",
-      "title": "Additive manufacturing and advanced metal forming",
-      "challenge": "Get qualified, repeatable parts at a cost per part that beats conventional routes.",
-      "sectors": [
-        "materials",
-        "mobility",
-        "medtech"
-      ]
-    },
-    {
-      "id": "composites-ceramics",
-      "group": "forming",
-      "wave": 4,
-      "status": "deep",
-      "title": "Composites, ceramics and solid electrolytes",
-      "challenge": "Sinter or cure large, defect-free parts and films with tight dimensions.",
-      "sectors": [
-        "materials",
-        "batteries",
-        "mobility"
-      ]
-    },
-    {
-      "id": "nuclear-fuel-materials",
-      "group": "minerals",
-      "wave": 5,
-      "status": "deep",
-      "title": "Advanced nuclear fuel and materials (HALEU, TRISO, molten salt)",
-      "challenge": "Qualify fuel and materials under regulation, with a supply chain that barely exists.",
-      "sectors": [
-        "nuclear"
-      ]
-    },
-    {
-      "id": "direct-lithium-extraction",
-      "group": "minerals",
-      "wave": 5,
-      "status": "deep",
-      "title": "Direct lithium extraction and brine processing",
-      "challenge": "Turn a column result into a plant that keeps sorbent life and recovery with real brines.",
-      "sectors": [
-        "water-minerals",
-        "batteries"
-      ]
-    },
-    {
-      "id": "medical-device-manufacturing",
-      "group": "forming",
-      "wave": 5,
-      "status": "deep",
-      "title": "Medical device and diagnostics manufacturing",
-      "challenge": "Move from prototypes to validated, high-yield production under quality-system rules.",
-      "sectors": [
-        "medtech"
-      ]
-    },
-    {
-      "id": "fuel-cells-electrolyser-components",
-      "group": "electro",
-      "wave": 5,
-      "status": "deep",
-      "title": "Fuel cell and electrolyser components (MEA, catalyst coating, stacks)",
-      "challenge": "Coat and assemble membranes and catalysts with low defects and low platinum-group metal use.",
-      "sectors": [
-        "hydrogen",
-        "mobility"
-      ]
-    },
-    {
-      "id": "electrosynthesis-co2",
-      "group": "electro",
-      "wave": 5,
-      "status": "queued",
-      "title": "Electrosynthesis and CO2 electroreduction",
-      "challenge": "Keep current density, selectivity and electrode life at industrial area.",
-      "sectors": [
-        "chemicals",
-        "carbon",
-        "fuels"
-      ]
-    },
-    {
-      "id": "wastewater-and-zld",
-      "group": "separation",
-      "wave": 5,
-      "status": "queued",
-      "title": "Process wastewater, brine and zero liquid discharge",
-      "challenge": "Treat or reuse the water a new process makes, which is often left out of early TEAs.",
-      "sectors": [
-        "water-minerals",
-        "chemicals",
-        "batteries",
-        "pharma"
-      ]
-    },
-    {
-      "id": "space-and-extreme-manufacturing",
-      "group": "forming",
-      "wave": 5,
-      "status": "queued",
-      "title": "Manufacturing for space and extreme environments",
-      "challenge": "Qualify processes and parts where testing at scale is scarce and failure is costly.",
-      "sectors": [
-        "mobility"
-      ]
-    }
-  ]
+  {
+   "id": "catalytic-hydrogenation",
+   "group": "reaction",
+   "wave": 1,
+   "status": "deep",
+   "title": "Catalytic hydrogenation",
+   "challenge": "Add hydrogen across a bond selectively and safely, at a rate the plant can cool, with a catalyst you can recover.",
+   "sectors": [
+    "pharma",
+    "chemicals",
+    "fuels",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "battery-cathode-synthesis",
+   "group": "particles",
+   "wave": 1,
+   "status": "deep",
+   "title": "Battery cathode materials: precipitation and calcination",
+   "challenge": "Make cathode powder with tight composition, particle size, tap density and low impurities, at tonnes a day, with reproducible electrochemistry.",
+   "sectors": [
+    "batteries",
+    "materials",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "exothermic-liquid-reactions",
+   "group": "reaction",
+   "wave": 2,
+   "status": "deep",
+   "title": "Fast or strongly exothermic liquid-phase reactions (nitration, oxidation, organometallics, polymerisation)",
+   "challenge": "Run a fast, hot reaction at scale without a runaway, with the selectivity seen in the lab.",
+   "sectors": [
+    "chemicals",
+    "pharma",
+    "materials"
+   ]
+  },
+  {
+   "id": "gas-solid-catalysis",
+   "group": "reaction",
+   "wave": 2,
+   "status": "deep",
+   "title": "Heterogeneous gas-phase catalysis (fixed, fluidised and moving beds)",
+   "challenge": "Choose a reactor that removes heat, manages catalyst deactivation and regeneration, and scales from a tube to a plant.",
+   "sectors": [
+    "chemicals",
+    "fuels",
+    "hydrogen",
+    "carbon"
+   ]
+  },
+  {
+   "id": "fermentation-scale-up",
+   "group": "bio",
+   "wave": 2,
+   "status": "deep",
+   "title": "Microbial fermentation scale-up (aerobic and anaerobic)",
+   "challenge": "Keep titre, rate and yield from the flask to 100 m3 tanks: oxygen transfer, mixing, heat removal, contamination and strain stability.",
+   "sectors": [
+    "synbio",
+    "food-ag",
+    "chemicals",
+    "pharma",
+    "fuels"
+   ]
+  },
+  {
+   "id": "downstream-bioprocessing",
+   "group": "bio",
+   "wave": 2,
+   "status": "deep",
+   "title": "Downstream bioprocessing (cell removal, product recovery and purification)",
+   "challenge": "Recover a dilute product from broth at a cost the market will bear; usually most of the cost of a bio-based product.",
+   "sectors": [
+    "synbio",
+    "food-ag",
+    "pharma",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "water-electrolysis",
+   "group": "electro",
+   "wave": 2,
+   "status": "deep",
+   "title": "Water electrolysis (alkaline, PEM, solid oxide, AEM)",
+   "challenge": "Choose a stack technology and balance of plant for cost, durability, dynamic operation and materials supply.",
+   "sectors": [
+    "hydrogen",
+    "carbon",
+    "fuels"
+   ]
+  },
+  {
+   "id": "electrode-manufacturing",
+   "group": "forming",
+   "wave": 2,
+   "status": "deep",
+   "title": "Battery electrode and cell manufacturing (wet coating, dry electrode, formation)",
+   "challenge": "Hit yield and throughput on coating, calendering, assembly and formation; scrap rates decide the economics.",
+   "sectors": [
+    "batteries",
+    "mobility"
+   ]
+  },
+  {
+   "id": "carbon-capture-solvents",
+   "group": "gas",
+   "wave": 2,
+   "status": "deep",
+   "title": "Carbon capture from flue gas and air (solvents, sorbents, membranes, DAC)",
+   "challenge": "Capture CO2 at a cost per tonne that holds with real flue gas, impurities and solvent or sorbent loss.",
+   "sectors": [
+    "carbon",
+    "heavy-industry",
+    "fuels"
+   ]
+  },
+  {
+   "id": "distillation-intensification",
+   "group": "separation",
+   "wave": 3,
+   "status": "deep",
+   "title": "Distillation and its alternatives (dividing wall, reactive distillation, membranes, extraction)",
+   "challenge": "Separate close boilers or azeotropes with less energy and fewer columns, with data good enough to design from.",
+   "sectors": [
+    "chemicals",
+    "fuels",
+    "pharma"
+   ]
+  },
+  {
+   "id": "membrane-separation",
+   "group": "separation",
+   "wave": 3,
+   "status": "deep",
+   "title": "Membrane separations (gas, liquid, desalination, nanofiltration)",
+   "challenge": "Turn a coupon result into modules that keep flux and selectivity with real feeds, fouling and ageing.",
+   "sectors": [
+    "water-minerals",
+    "carbon",
+    "hydrogen",
+    "chemicals",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "solvent-extraction-ion-exchange",
+   "group": "separation",
+   "wave": 3,
+   "status": "deep",
+   "title": "Solvent extraction and ion exchange (metals and chemicals)",
+   "challenge": "Separate and purify metals or organics through many stages without crud, entrainment and reagent loss.",
+   "sectors": [
+    "water-minerals",
+    "batteries",
+    "nuclear",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "hydrometallurgy-leaching",
+   "group": "minerals",
+   "wave": 3,
+   "status": "deep",
+   "title": "Leaching and hydrometallurgy (ores, concentrates, black mass)",
+   "challenge": "Dissolve the value metals selectively, handle residues and water, and close the reagent loop.",
+   "sectors": [
+    "water-minerals",
+    "batteries",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "battery-recycling",
+   "group": "minerals",
+   "wave": 3,
+   "status": "deep",
+   "title": "Battery recycling (pyro, hydro and direct)",
+   "challenge": "Recover metals or cathode from mixed, variable scrap at a margin that survives metal price swings.",
+   "sectors": [
+    "batteries",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "high-temperature-kilns-furnaces",
+   "group": "thermal",
+   "wave": 3,
+   "status": "deep",
+   "title": "Kilns, calciners and furnaces (including electrified heat)",
+   "challenge": "Deliver high-temperature heat uniformly at scale, with refractory life, atmosphere control and, increasingly, without fuel.",
+   "sectors": [
+    "heavy-industry",
+    "batteries",
+    "materials",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "low-carbon-iron-steel",
+   "group": "thermal",
+   "wave": 3,
+   "status": "deep",
+   "title": "Low-carbon iron and steel (hydrogen DRI, electrolysis, molten oxide)",
+   "challenge": "Reduce iron ore without coke at a cost and ore grade the market supports.",
+   "sectors": [
+    "heavy-industry",
+    "hydrogen"
+   ]
+  },
+  {
+   "id": "cement-clinker-alternatives",
+   "group": "thermal",
+   "wave": 3,
+   "status": "deep",
+   "title": "Cement and clinker alternatives and kiln capture",
+   "challenge": "Cut process and fuel CO2 while meeting building codes and customer acceptance.",
+   "sectors": [
+    "heavy-industry",
+    "carbon"
+   ]
+  },
+  {
+   "id": "thermochemical-conversion",
+   "group": "thermal",
+   "wave": 3,
+   "status": "deep",
+   "title": "Gasification and pyrolysis of biomass and waste",
+   "challenge": "Turn variable, wet, dirty feed into clean syngas or oil; feed handling and tar have sunk many plants.",
+   "sectors": [
+    "fuels",
+    "carbon",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "syngas-to-fuels",
+   "group": "gas",
+   "wave": 3,
+   "status": "deep",
+   "title": "Syngas and CO2 to fuels and chemicals (Fischer-Tropsch, methanol, e-fuels)",
+   "challenge": "Integrate gas cleaning, conversion and upgrading at a size where the economics close.",
+   "sectors": [
+    "fuels",
+    "hydrogen",
+    "carbon",
+    "mobility"
+   ]
+  },
+  {
+   "id": "ammonia-hydrogen-carriers",
+   "group": "gas",
+   "wave": 3,
+   "status": "deep",
+   "title": "Ammonia and hydrogen carriers (synthesis, cracking, LOHC)",
+   "challenge": "Make, store and release hydrogen economically with variable renewable power.",
+   "sectors": [
+    "hydrogen",
+    "fuels",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "polymerisation-recycling",
+   "group": "reaction",
+   "wave": 3,
+   "status": "deep",
+   "title": "Polymerisation and polymer recycling (mechanical, solvent-based, depolymerisation)",
+   "challenge": "Control molecular weight and heat at scale, or turn mixed waste into resin buyers accept.",
+   "sectors": [
+    "chemicals",
+    "materials"
+   ]
+  },
+  {
+   "id": "cell-culture-biologics",
+   "group": "bio",
+   "wave": 4,
+   "status": "deep",
+   "title": "Mammalian cell culture and biologics (fed-batch, perfusion, single-use)",
+   "challenge": "Scale titre and product quality with comparability across sites and scales.",
+   "sectors": [
+    "pharma",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "cell-and-gene-therapy",
+   "group": "bio",
+   "wave": 4,
+   "status": "deep",
+   "title": "Cell and gene therapy manufacturing (viral vectors, autologous and allogeneic)",
+   "challenge": "Move from manual, open steps to closed, automated processes with a cost of goods payers accept.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "cultivated-and-fermented-food",
+   "group": "bio",
+   "wave": 4,
+   "status": "deep",
+   "title": "Cultivated meat and precision-fermented food ingredients",
+   "challenge": "Reach food-grade cost: media cost, cell density, sterility at food volumes, texture.",
+   "sectors": [
+    "food-ag",
+    "synbio"
+   ]
+  },
+  {
+   "id": "algae-and-photobioreactors",
+   "group": "bio",
+   "wave": 4,
+   "status": "deep",
+   "title": "Algae and photobioreactors",
+   "challenge": "Hold productivity outdoors against contamination, light limits and harvesting cost.",
+   "sectors": [
+    "food-ag",
+    "fuels",
+    "synbio"
+   ]
+  },
+  {
+   "id": "continuous-pharma",
+   "group": "reaction",
+   "wave": 4,
+   "status": "deep",
+   "title": "Continuous pharmaceutical manufacturing (flow chemistry, continuous drug product)",
+   "challenge": "Replace batch steps with continuous ones the regulator accepts, with control strategy and traceability.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "thin-film-deposition",
+   "group": "forming",
+   "wave": 4,
+   "status": "deep",
+   "title": "Thin-film deposition and coating (CVD, ALD, PVD, slot-die, roll-to-roll)",
+   "challenge": "Hold film uniformity and defect density over larger areas and higher speeds.",
+   "sectors": [
+    "semis",
+    "solar-wind",
+    "batteries",
+    "materials"
+   ]
+  },
+  {
+   "id": "perovskite-solar",
+   "group": "forming",
+   "wave": 4,
+   "status": "deep",
+   "title": "Perovskite and tandem solar manufacturing",
+   "challenge": "Turn record lab cells into modules that keep efficiency and pass durability tests.",
+   "sectors": [
+    "solar-wind",
+    "semis"
+   ]
+  },
+  {
+   "id": "semiconductor-fab",
+   "group": "forming",
+   "wave": 4,
+   "status": "deep",
+   "title": "Semiconductor, compound semiconductor and photonics fabrication",
+   "challenge": "Reach yield on larger wafers and new materials (SiC, GaN, photonics) at fab cost.",
+   "sectors": [
+    "semis"
+   ]
+  },
+  {
+   "id": "nanomaterials-carbon",
+   "group": "particles",
+   "wave": 4,
+   "status": "deep",
+   "title": "Nanomaterials and advanced carbons (graphene, CNT, silicon anode, aerogels)",
+   "challenge": "Make consistent material at tonnes, with dispersion, dust safety and a spec customers can qualify.",
+   "sectors": [
+    "materials",
+    "batteries"
+   ]
+  },
+  {
+   "id": "powder-processing",
+   "group": "particles",
+   "wave": 4,
+   "status": "deep",
+   "title": "Powder handling, milling, blending and granulation",
+   "challenge": "Keep powders flowing, blended and safe: the slow ramp-up risk RAND flagged in solids plants.",
+   "sectors": [
+    "pharma",
+    "chemicals",
+    "batteries",
+    "food-ag",
+    "materials"
+   ]
+  },
+  {
+   "id": "additive-manufacturing",
+   "group": "forming",
+   "wave": 4,
+   "status": "deep",
+   "title": "Additive manufacturing and advanced metal forming",
+   "challenge": "Get qualified, repeatable parts at a cost per part that beats conventional routes.",
+   "sectors": [
+    "materials",
+    "mobility",
+    "medtech"
+   ]
+  },
+  {
+   "id": "composites-ceramics",
+   "group": "forming",
+   "wave": 4,
+   "status": "deep",
+   "title": "Composites, ceramics and solid electrolytes",
+   "challenge": "Sinter or cure large, defect-free parts and films with tight dimensions.",
+   "sectors": [
+    "materials",
+    "batteries",
+    "mobility"
+   ]
+  },
+  {
+   "id": "nuclear-fuel-materials",
+   "group": "minerals",
+   "wave": 5,
+   "status": "deep",
+   "title": "Advanced nuclear fuel and materials (HALEU, TRISO, molten salt)",
+   "challenge": "Qualify fuel and materials under regulation, with a supply chain that barely exists.",
+   "sectors": [
+    "nuclear"
+   ]
+  },
+  {
+   "id": "direct-lithium-extraction",
+   "group": "minerals",
+   "wave": 5,
+   "status": "deep",
+   "title": "Direct lithium extraction and brine processing",
+   "challenge": "Turn a column result into a plant that keeps sorbent life and recovery with real brines.",
+   "sectors": [
+    "water-minerals",
+    "batteries"
+   ]
+  },
+  {
+   "id": "medical-device-manufacturing",
+   "group": "forming",
+   "wave": 5,
+   "status": "deep",
+   "title": "Medical device and diagnostics manufacturing",
+   "challenge": "Move from prototypes to validated, high-yield production under quality-system rules.",
+   "sectors": [
+    "medtech"
+   ]
+  },
+  {
+   "id": "fuel-cells-electrolyser-components",
+   "group": "electro",
+   "wave": 5,
+   "status": "deep",
+   "title": "Fuel cell and electrolyser components (MEA, catalyst coating, stacks)",
+   "challenge": "Coat and assemble membranes and catalysts with low defects and low platinum-group metal use.",
+   "sectors": [
+    "hydrogen",
+    "mobility"
+   ]
+  },
+  {
+   "id": "electrosynthesis-co2",
+   "group": "electro",
+   "wave": 5,
+   "status": "deep",
+   "title": "Electrosynthesis and CO2 electroreduction",
+   "challenge": "Keep current density, selectivity and electrode life at industrial area.",
+   "sectors": [
+    "chemicals",
+    "carbon",
+    "fuels"
+   ]
+  },
+  {
+   "id": "wastewater-and-zld",
+   "group": "separation",
+   "wave": 5,
+   "status": "queued",
+   "title": "Process wastewater, brine and zero liquid discharge",
+   "challenge": "Treat or reuse the water a new process makes, which is often left out of early TEAs.",
+   "sectors": [
+    "water-minerals",
+    "chemicals",
+    "batteries",
+    "pharma"
+   ]
+  },
+  {
+   "id": "space-and-extreme-manufacturing",
+   "group": "forming",
+   "wave": 5,
+   "status": "queued",
+   "title": "Manufacturing for space and extreme environments",
+   "challenge": "Qualify processes and parts where testing at scale is scarce and failure is costly.",
+   "sectors": [
+    "mobility"
+   ]
+  }
+ ]
 }
