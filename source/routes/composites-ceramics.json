@@ -1,0 +1,555 @@
+{
+ "family": "composites-ceramics",
+ "title": "Composites, ceramics and solid electrolytes",
+ "challenge": "Sinter or cure large, defect-free parts and films with tight dimensions, when the defects that matter are geometric and only appear at full size.",
+ "industries": [
+  "aerospace structures",
+  "wind energy",
+  "automotive and rail",
+  "electronic ceramics and packaging",
+  "solid-state batteries",
+  "solid oxide fuel cells"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "Every route in this family handles solids, and RAND's study of 44 pioneer process plants found that plants processing solids performed markedly worse than those handling only liquids and gases. The specific trap here is that the defects are geometric rather than chemical: a laminate or a fired stack that passes every coupon test can still fail at full size, because gaps, camber, race tracking and hot spots all scale with the part and not with the recipe. Published numbers make the size of that gap concrete. Automated fibre placement loses 15% to 20% of compression strength to gaps or overlaps of a hundredth of an inch; vacuum-bag-only prepreg goes from over 5% voids to void-free on impregnation level alone; constrained co-firing leaves a layer at 0.63 relative density where free firing reaches 0.89; and field-assisted sintering has a hot-spot size of one to two millimetres, which is the whole scale-up argument in one number.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "autoclave-prepreg",
+   "name": "Autoclave cure of prepreg laminates",
+   "summary": "Hand or machine lay-up of resin-preimpregnated fabric or tape, bagged and cured in a pressurised autoclave so that gas pressure above atmospheric collapses voids while the resin gels.",
+   "unit_ops": [
+    "prepreg lay-up",
+    "vacuum bagging",
+    "autoclave cure",
+    "post-cure",
+    "NDT inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The qualified default for primary aerospace structure. Ekuase et al. (2022) describe autoclave cure as the baseline that out-of-autoclave routes are measured against, and the reason the industry has been slow to leave it.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "No new unit operations where the shop already owns an autoclave. The risk sits in part size and tooling, not in the chemistry: cure kinetics and resin rheology are well characterised, but thermal lag in thick sections and large tools is rarely proven at full scale."
+   },
+   "strengths": [
+    "Pressure above atmospheric suppresses voids, so laminate quality is the benchmark the other routes are judged against",
+    "Decades of allowables, qualification data and certification precedent",
+    "Tolerant of imperfect bagging because the applied pressure is far above the leak-driven pressure differential"
+   ],
+   "watch_outs": [
+    "Capital and cycle time: the autoclave is a shared batch asset, so part flow is set by the vessel, not the lay-up rate",
+    "Ekuase et al. report bismaleimide systems needing 8 h at 181 C plus an 8 h post-cure at 211 C, which is a two-shift cycle for one load",
+    "Faster ramps shorten the cycle but change the cure: Ekuase et al. report 5 C/min saving about 35% of cure time against 1.5 C/min, with the exotherm and residual stress to check",
+    "Part size is capped by the vessel, and a bigger vessel is a capital decision, not a process one"
+   ],
+   "failure_modes": [
+    "Porosity from entrapped air and volatiles where debulking was skipped",
+    "Spring-in and warpage from through-thickness thermal gradients in thick or heavily tooled parts",
+    "Tool-part interaction marking or locking the laminate as the tool expands differently from the composite"
+   ],
+   "control": "Vacuum integrity and leak rate before the cycle, autoclave pressure and ramp rate, lagging thermocouples in the thickest section rather than the air, and dielectric or ultrasonic cure monitoring where fitted. Debulk schedule between ply groups.",
+   "safety": "A pressure vessel at temperature: the hazard is stored energy and the door interlock, not the chemistry. Prepreg handling needs freezer control and out-time tracking; uncured resin and amine hardeners are skin sensitisers.",
+   "patents": {
+    "note": "The autoclave itself is long out of patent. Live filings cover resin systems, prepreg architecture and inspection, not the cure route. Treat the prepreg supplier's own patents as the thing to clear.",
+    "examples": []
+   },
+   "first_tests": [
+    "Cure a thick-section coupon with thermocouples in the laminate, not the air, and measure the peak exotherm and the gradient",
+    "Leak-rate test the bag at process temperature, not cold",
+    "Spring-in measurement on a representative corner radius against the tool",
+    "Ultrasonic C-scan on the first full-size part to set the porosity baseline"
+   ],
+   "sources": [
+    "ekuase-2022",
+    "rand-pioneer-cost"
+   ]
+  },
+  {
+   "id": "vbo-prepreg",
+   "name": "Vacuum-bag-only (out-of-autoclave) prepreg cure",
+   "summary": "Cure of a specially engineered partially impregnated prepreg in an oven under vacuum alone, with dry fibre pathways designed to let air escape in-plane before the resin flows together.",
+   "unit_ops": [
+    "partially impregnated prepreg lay-up",
+    "vacuum bagging",
+    "room-temperature vacuum hold",
+    "oven cure",
+    "post-cure"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "In production for secondary structure, tooling and large single-piece parts where no autoclave is big enough. Ekuase et al. (2022) review it as the leading cost-reduction route, with qualification, not physics, as the brake.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Counts as one new step against an autoclave shop: the resin system, the bagging scheme and the room-temperature hold are all different, and the allowables usually have to be rebuilt. Proven balances are the weak point, because void content at full part size rarely matches the coupon."
+   },
+   "strengths": [
+    "No autoclave, so part size is limited by the oven and the tool, not by a pressure vessel",
+    "Much lower capital and energy per part, and parts can cure in parallel rather than queue for one vessel",
+    "Ekuase et al. report that variants raise the available pressure usefully: a Quickstep fluid-heated process adds about 10 kPa and cuts processing time by 23% to 50%"
+   ],
+   "watch_outs": [
+    "The driving pressure is only about 0.1 MPa, which Ekuase et al. are explicit does not on its own prevent voids",
+    "Prepreg impregnation level is the control variable, not a supplier detail: Ekuase et al. report fully impregnated VBO prepregs giving over 5% voids where 60% impregnation gave void-free laminates, because the dry pathway is what lets air leave",
+    "Double bagging buys a real but small margin: Ekuase et al. report 0.04% against 0.1% surface porosity and 0.5% against 0.7% through-thickness, so it is a refinement, not a rescue",
+    "Any bag leak now matters, because there is no pressure margin to hide it"
+   ],
+   "failure_modes": [
+    "Void content that passes on flat coupons and fails on the first curved or thick region of the real part",
+    "Moisture in the prepreg becoming steam voids during the ramp, where the room-temperature vacuum hold was cut short",
+    "Qualification stall: the laminate is acceptable but has no allowables, so the programme reverts to autoclave late and expensively"
+   ],
+   "control": "Prepreg impregnation level and out-time, the length of the ambient vacuum hold, bag leak rate at temperature, and gas-path continuity through the lay-up. Measure void content by acid digestion or micrograph, not by ultrasound alone.",
+   "safety": "Oven cure removes the pressure-vessel hazard. Volatiles from the resin now vent to the oven, so check extraction and the oven's lower explosive limit margin for the solvent content of the prepreg.",
+   "patents": {
+    "note": "The double-bag approach is patented and the foundational filing is public-sector. Check the prepreg's own impregnation-architecture patents, which is where the suppliers compete.",
+    "examples": [
+     {
+      "number": "US7186367B2",
+      "title": "Double vacuum bag process for resin matrix composite manufacturing",
+      "assignee": "National Aeronautics and Space Administration",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7186367B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Void content by acid digestion on a thick curved coupon, not a flat panel",
+    "Vary the ambient vacuum hold from zero to the supplier's figure and plot void content against it",
+    "Bag leak rate measured at cure temperature",
+    "Side-by-side single and double bag on the same lay-up before committing to the extra consumable"
+   ],
+   "sources": [
+    "ekuase-2022"
+   ]
+  },
+  {
+   "id": "liquid-moulding",
+   "name": "Liquid moulding: RTM and vacuum infusion of dry preforms",
+   "summary": "A dry fibre preform is placed in a closed tool or under a bag and resin is drawn or injected through it, so fibre and resin are bought and stored separately and only meet in the tool.",
+   "unit_ops": [
+    "preforming",
+    "resin injection or infusion",
+    "in-mould cure",
+    "demould",
+    "trim"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for wind blades, marine hulls, rail and automotive structures, and increasingly for aerospace brackets and frames. Ekuase et al. (2022) treat RTM and VARTM as the mature liquid-moulding family.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 65,
+    "waste_typical": 2,
+    "note": "Adds a preforming step and a flow step that did not exist in a prepreg shop. Balances are the honest weakness: flow front behaviour in a full-size preform is the hardest thing to prove at small scale, because the defects are geometric rather than chemical."
+   },
+   "strengths": [
+    "No refrigerated prepreg, so materials cost and out-time management both fall",
+    "Closed tooling gives two good surfaces and tight thickness control in RTM",
+    "Scales to very large single parts in the infusion variant, where the only pressure needed is atmospheric"
+   ],
+   "watch_outs": [
+    "Void content is strongly process-dependent: Ekuase et al. report VARTM at 24% voids falling to 1.4% with external pressure and 0.86% with resin flushing, so a process that is not fully specified can give almost any answer",
+    "Fibre misalignment has a steep penalty: Ekuase et al. report about 9% stiffness and 22% strength loss at 5 degrees of misalignment, which a flow front can easily cause",
+    "Tooling for RTM is a capital item with its own lead time, and a tool change is not a recipe change",
+    "Resin viscosity and pot life set the part size, so a bigger part is a different resin, not just a longer injection"
+   ],
+   "failure_modes": [
+    "Race tracking: resin runs round the preform edge, leaving a dry core (named by Ekuase et al. among the main RTM defects)",
+    "Fibre wash, where the flow front moves the fabric and leaves the laminate out of alignment",
+    "Macro voids from an incomplete fill, usually in the last region to wet out"
+   ],
+   "control": "Injection pressure and flow rate, vent sequence, preform compaction and permeability, resin temperature and degassing. Flow sensors or dielectric sensors in the tool to see the front, and a fill simulation validated against a clear-tool trial.",
+   "safety": "Styrene and other reactive diluents in open infusion are the main exposure, so extraction and monitoring matter more than in prepreg work. Exotherm in thick sections can run away; check the peak on a thick coupon.",
+   "patents": {
+    "note": "Both routes are decades old and broadly free. Current filings cover specific infusion schemes and tooling. Check the double-bag infusion family if that variant is used.",
+    "examples": []
+   },
+   "first_tests": [
+    "Permeability measurement on the actual preform, in both in-plane directions",
+    "Clear-tool or clear-bag fill trial to see the real flow front and find race-tracking paths",
+    "Void content and fibre angle measurement on the last region to fill, not the first",
+    "Exotherm on a thick-section coupon at production resin temperature"
+   ],
+   "sources": [
+    "ekuase-2022"
+   ]
+  },
+  {
+   "id": "afp-atl",
+   "name": "Automated fibre placement and tape laying",
+   "summary": "A robot head lays narrow prepreg tows or wide tape onto a tool under heat and compaction, steering the fibres along the load paths, so the lay-up is a programmed machine operation rather than a manual one.",
+   "unit_ops": [
+    "tow or tape placement",
+    "in-process compaction",
+    "in-process inspection",
+    "cure (autoclave or VBO)",
+    "NDT"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "In production for large aerospace shells, fuselage barrels and wing skins. Sun et al. (2020) review AFP as an established production method whose limit is defect detection, not placement.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 1,
+    "note": "One new step against hand lay-up, and a capital-heavy one. Material balances are good because scrap falls, but the process balance that matters is defect rate per metre placed, which is only proven on the real geometry."
+   },
+   "strengths": [
+    "Repeatable fibre placement and steered plies, so the laminate can follow the load path instead of a fabric weave",
+    "Much less scrap than cutting broadgoods, and no deskilling risk from manual lay-up variation",
+    "Narrower, more numerous tows reduce defects: Sun et al. report 32 tows of 3.175 mm giving about two thirds fewer defects than 8 tows of 12.7 mm over the same course width"
+   ],
+   "watch_outs": [
+    "Defects are small, numerous and structurally real: Sun et al. report 15% to 20% compression strength loss for gaps or overlaps of 0.03 to 0.12 in",
+    "Gaps and overlaps are not equivalent: Sun et al. report buckling loss of 20% for gaps against 78% for overlaps, so the two need separate limits",
+    "Defects compound: Sun et al. report 7.4% tension and 14.7% compression loss where defects combine",
+    "Tow drops cost strength and staggering only partly recovers it: Sun et al. report unnotched tension falling from 389.2 MPa to 303.1 MPa, and 355.8 MPa when staggered",
+    "Inspection is the real bottleneck: Sun et al. note that thermal imaging and machine vision see surface defects only, so subsurface defects still need post-cure NDT"
+   ],
+   "failure_modes": [
+    "Gaps, overlaps and twisted tows accumulating below the inspection threshold until a coupon fails",
+    "Tow drop clusters at ply boundaries acting as a planned stress raiser",
+    "Voids where compaction pressure or nip temperature drifted on a curved region, found only after cure"
+   ],
+   "control": "Nip point temperature, compaction force and placement speed, tow tension and cut-add accuracy, and in-process vision or thermography logged per course so a defect can be traced to a position. Define separate acceptance limits for gaps and for overlaps.",
+   "safety": "Robot cell safety and laser or IR heating are the live hazards; the composite handling matches prepreg. Lasers used for heating need an enclosure and interlocks.",
+   "patents": {
+    "note": "Placement hardware is well covered by the machine builders. The contested area now is in-process inspection, where the early filings are specific about comparing the placed surface against the intended ply.",
+    "examples": [
+     {
+      "number": "EP1810816B1",
+      "title": "Visual fiber placement inspection",
+      "assignee": "Ingersoll Machine Tools Inc",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/EP1810816B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Place a representative curved region and section it: count gaps, overlaps and twists per metre",
+    "Coupon test the defect types separately, not as one allowance, because gaps and overlaps differ by a factor of three or more",
+    "Nip temperature map across the real tool curvature at production speed",
+    "Prove the in-process inspection catches a deliberately seeded defect before relying on it"
+   ],
+   "sources": [
+    "sun-2020"
+   ]
+  },
+  {
+   "id": "pultrusion",
+   "name": "Pultrusion of constant-section profiles",
+   "summary": "Continuous fibre and resin are pulled through a heated die that shapes and cures the profile in one pass, giving a constant cross-section product at a line speed rather than a cycle time.",
+   "unit_ops": [
+    "creel and guidance",
+    "resin bath or injection",
+    "heated curing die",
+    "pullers",
+    "cut-off"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Mature for structural profiles, gratings, rebar, ladder rail and cable cores. Barkanov et al. (2022) study productivity improvement against an industrial baseline rather than feasibility.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "A continuous process with a short residence time, so it is one of the few composite routes where the plant reaches rate quickly. The uncertainty is in the thermal control of a new profile shape, not in whether the route works."
+   },
+   "strengths": [
+    "Continuous output, so cost per metre falls with run length instead of with cycle time",
+    "Low scrap and low labour per unit; the operator sets the line and watches it",
+    "Headroom in the standard process is real: Barkanov et al. report optimised pull speeds of about 22 to 49 cm/min against a 20 cm/min baseline, a 2.0 to 2.3 times gain, with heater control temperatures of 115 to 149 C"
+   ],
+   "watch_outs": [
+    "Only constant cross-sections, so the design must be drawn for the process",
+    "Degree of cure at the die exit is the quality gate: Barkanov et al. hold cure at or above 0.95 in the part and at or above 0.7 at die exit, and a faster line erodes the second figure first",
+    "Microwave assistance is a large but separate step change: Barkanov et al. report 100 cm/min against 18, a 5.6 times gain, and 14.2 W/m against 24.8 W/m energy, but that is new equipment, not a setting",
+    "Pull force rises with cure shrinkage and die friction, so a faster line can jam rather than simply run hot"
+   ],
+   "failure_modes": [
+    "Undercure at the die exit that only appears as creep or delamination in service",
+    "Surface cracking and sloughing when the exotherm peaks inside the die rather than after it",
+    "Fibre breakage and jamming from poor guidance at the die entry, which stops the line rather than degrading the product"
+   ],
+   "control": "Heater zone temperatures and their positions, pull speed, pull force, and resin pot life or injection pressure. Model the cure profile along the die and verify with embedded thermocouples; Barkanov et al. report energy use of 16 to 77 W/m, which is a useful proxy for whether the thermal design is sane.",
+   "safety": "Styrene emissions in open-bath lines, and a continuously moving heated die with high pull forces. Guarding and emergency stop reach are the main engineering controls; dust from cut-off needs extraction.",
+   "patents": {
+    "note": "Conventional pultrusion is unencumbered. Microwave-assisted pultrusion, the route with the largest reported speed gain, was patented in the 1990s and the foundational filing has expired, which is part of why it is now worth revisiting.",
+    "examples": [
+     {
+      "number": "US5470423A",
+      "title": "Microwave pultrusion apparatus and method of use",
+      "assignee": "Michigan State University",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5470423A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure degree of cure at the die exit, not only on the finished profile",
+    "Log pull force against pull speed to find where the line jams rather than where it undercures",
+    "Embedded thermocouple run through the die to check the modelled cure profile",
+    "Energy per metre as a sanity check on the heater layout before optimising speed"
+   ],
+   "sources": [
+    "barkanov-2022"
+   ]
+  },
+  {
+   "id": "tape-cast-cofire",
+   "name": "Ceramic tape casting and co-firing",
+   "summary": "A ceramic slurry is doctor-bladed into a thin green tape, dried, cut, printed, stacked and laminated, then the whole stack is debound and fired once so that every layer densifies together.",
+   "unit_ops": [
+    "slurry milling",
+    "tape casting",
+    "drying",
+    "blanking and via filling",
+    "screen printing",
+    "thermocompression lamination",
+    "binder burnout",
+    "co-firing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for multilayer capacitors, LTCC substrates and packages, solid oxide fuel cell layers and ceramic sensors. Lebrun et al. (2022) work with commercial LTCC green tape of 100 to 130 um.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Many steps, all solids, and a single irreversible firing at the end: the classic shape of a plant that reaches rate slowly. RAND's pioneer-plant finding that solids-handling plants underperform applies directly, and the mismatch risk between layers is not visible until the firing."
+   },
+   "strengths": [
+    "Thin, flat, dimensionally controlled layers at high volume and low unit cost",
+    "Conductors, resistors and vias are printed before firing, so a whole package is made in one thermal cycle",
+    "Lamination is gentle: Lebrun et al. report thermocompression at 343 K under 21 MPa, well inside standard press capability"
+   ],
+   "watch_outs": [
+    "Co-firing couples every layer's shrinkage: Lebrun et al. measured 28% thickness shrinkage under constraint against 21% free, with in-plane shrinkage strongly suppressed, so a layer that fires differently fights the stack",
+    "Distortion starts well below peak temperature: Lebrun et al. saw it begin near 916 K with camber peaking around 100 per metre at 1095 K, a 2.75 mm end deflection, before the 1123 K soak",
+    "Constraint leaves porosity behind: Lebrun et al. report relative density of about 0.63 constrained against 0.89 free at 1123 K",
+    "Binder burnout is a separate process with its own failure mode; Lebrun et al. calcine in air at 723 K for 3600 s before firing at all",
+    "Everything is decided before the kiln: once the stack is laminated, only the firing profile is left to adjust"
+   ],
+   "failure_modes": [
+    "Camber and warpage from differential shrinkage between printed and unprinted layers",
+    "Microcracking of the denser layer where the camber plateaus, which Lebrun et al. observed optically at mid-length",
+    "Delamination or blistering when binder burnout is too fast for the stack thickness"
+   ],
+   "control": "Slurry rheology and solids loading, blade gap and casting speed, dried tape thickness and green density (Lebrun et al. report 2020 kg per cubic metre green against 2240 sintered), lamination temperature and pressure, binder burnout ramp, and a slow firing ramp. Lebrun et al. used 0.083 K per second, which is 5 K per minute. Measure shrinkage per tape lot and match layers to it rather than to a specification.",
+   "safety": "Solvent-based casting lines are a flammable-vapour and extraction problem, and binder burnout releases organics that must be oxidised rather than vented. Fine ceramic powders bring respirable dust exposure, which for silica-bearing compositions is an occupational exposure limit, not just housekeeping.",
+   "patents": {
+    "note": "Tape casting itself is long out of patent. The live filings are compositional and in the furniture around the firing: setter and carrier materials chosen to stop the active species leaving the part during sintering are an active area, and the solid-electrolyte makers have filed there.",
+    "examples": [
+     {
+      "number": "US10746468B2",
+      "title": "Lithium stuffed garnet setter plates for solid electrolyte fabrication",
+      "assignee": "Quantumscape Battery Inc",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10746468B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Free and constrained shrinkage on every tape lot, in-plane and through-thickness separately",
+    "Camber measurement on a representative printed stack through the whole ramp, not only at the end",
+    "Binder burnout mass loss against ramp rate on the full stack thickness",
+    "Section the first fired stack and look for microcracking in the denser layer, which a flatness check will not find"
+   ],
+   "sources": [
+    "lebrun-2022",
+    "rand-pioneer-cost",
+    "rand-startup"
+   ]
+  },
+  {
+   "id": "field-assisted-sintering",
+   "name": "Field-assisted sintering: hot pressing, spark plasma and flash",
+   "summary": "Current or an electric field is passed through the powder or die during sintering, so densification happens in minutes at lower furnace temperatures than a conventional kiln needs, and grain growth is limited.",
+   "unit_ops": [
+    "powder preparation",
+    "die loading",
+    "field-assisted sintering (HP, SPS or flash)",
+    "post-anneal",
+    "machining"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Spark plasma sintering is a production route for small high-value parts (sputtering targets, cutting tools, some optical ceramics). Flash sintering is still research scale: Biesuz and Sglavo (2019) describe dog-bone research geometries as of limited technological use.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 2,
+    "note": "Two genuinely new steps against a kiln route, and the lowest proven-balance score in this family: the heating is electrical and non-uniform, and Biesuz and Sglavo report a critical hot-spot size of about 0.8 to 1.6 mm for YSZ, so the scale-up argument has to be made geometry by geometry. Expect a low second-half-year output figure and plan for it."
+   },
+   "strengths": [
+    "Dense parts in minutes rather than hours, at lower furnace temperature: Biesuz and Sglavo report 3YSZ densifying in under 5 s above an onset field of about 60 V/cm, and near-full density at about 850 C at 120 V/cm",
+    "Fine grain size retained because there is no long soak: about 150 nm grains reported for 3YSZ in the pioneering work",
+    "It reaches compositions a kiln cannot: the LLZO comparison (2025) reports SPS at 98.2% relative density at 1050 C against hot pressing needing 1100 C for 97.9%, with room-temperature ionic conductivity of 0.45 mS/cm"
+   ],
+   "watch_outs": [
+    "Thermal runaway is the mechanism, not a fault: Biesuz and Sglavo report heating rates approaching 10,000 C per minute in the flash event, and capacitor discharge briefly pushing current past its set limit",
+    "Temperature is not what the controller says: the LLZO study's simulations put the pellet about 200 C below the nominal die-surface setpoint",
+    "Current concentrates: Biesuz and Sglavo report core-to-surface differences of about 100 C above 1000 mW per cubic centimetre and local melting along preferential paths, which is why cross-sections above a few millimetres are hard to make uniform",
+    "Graphite dies contaminate: the LLZO study found carbon in the pellets, removed only by an 850 C, 4 h air anneal, which is an extra step the cycle-time argument usually forgets",
+    "DC flash reduces the oxide at the cathode, which Biesuz and Sglavo call electrochemical blackening, giving asymmetric grain growth; electrode choice decides whether the route works at all (Pt blocked beta-alumina where silver did not)"
+   ],
+   "failure_modes": [
+    "Cracking from residual stress after fast heating: the LLZO study reports SPS pellets cracking above 1050 C where hot pressing in the same range did not",
+    "Secondary phases and lithium loss at the top of the window: the LLZO study found an amorphous or poorly crystalline LaAlO3 halo in the SPS sample at 1150 C",
+    "A part that densifies as a 10 mm disc and will not densify uniformly at 30 mm, because the hot-spot physics does not scale"
+   ],
+   "control": "Current density limit rather than field, since densification tracks the current limit more than the field. Dwell time, atmosphere (Biesuz and Sglavo report Ar or Ar-H2 cutting the ZnO onset by hundreds of degrees against air), electrode material and contact quality, and a measured rather than assumed part temperature. Plan the post-anneal as part of the route, not a rework.",
+   "safety": "High current at temperature with an operator-loaded die: electrical isolation, interlocks and arc risk are the main hazards. Reducing atmospheres and graphite tooling bring hydrogen and CO exposure. Fine and nanoscale powders need containment on the grounds of respirability, not just yield.",
+   "patents": {
+    "note": "SPS equipment patents are largely held by the Japanese machine builders and much of the early art has expired. Flash sintering filings are recent and mostly academic. The commercially contested ground is the furniture and atmosphere that stop the volatile species leaving, as in the lithium-garnet setter plate family.",
+    "examples": [
+     {
+      "number": "US10746468B2",
+      "title": "Lithium stuffed garnet setter plates for solid electrolyte fabrication",
+      "assignee": "Quantumscape Battery Inc",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10746468B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the real part temperature, not the die surface, before trusting any published window",
+    "Densify the same composition at two part diameters and compare uniformity, because this is the scale-up question",
+    "Check for carbon pickup and decide whether the post-anneal is acceptable before costing the cycle time",
+    "Section for cracks and run XRD for secondary phases at the top of the temperature window, where both appear first"
+   ],
+   "sources": [
+    "biesuz-2019",
+    "llzo-2025",
+    "rand-pioneer-cost"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Primary aerospace structure, allowables and certification matter more than unit cost",
+   "prefer": "autoclave-prepreg",
+   "why": "It is the benchmark the other routes are measured against, and the only one with a full certification precedent. Pay the cycle time."
+  },
+  {
+   "if": "The part is larger than any autoclave you can justify, and the structure is secondary",
+   "prefer": "vbo-prepreg",
+   "why": "Oven cure removes the size cap. Treat prepreg impregnation level as the critical control, not a supplier detail, and budget for rebuilding allowables."
+  },
+  {
+   "if": "High volume, constant cross-section, cost per metre is the metric",
+   "prefer": "pultrusion",
+   "why": "Continuous output and the fastest route to rate in this family. There is 2x headroom in pull speed before new equipment is needed."
+  },
+  {
+   "if": "Large structures in volume, two good surfaces or no refrigerated material handling",
+   "prefer": "liquid-moulding",
+   "why": "Mature and scalable, but the void result spans 24% to 0.86% depending on how fully the process is specified, so specify it fully."
+  },
+  {
+   "if": "Large aerospace shells where fibre must follow the load path and manual variation is unacceptable",
+   "prefer": "afp-atl",
+   "why": "Repeatability and steered plies are worth the capital. Set separate acceptance limits for gaps and overlaps, and do not rely on in-process inspection for subsurface defects."
+  },
+  {
+   "if": "Thin flat layers with printed conductors, at electronics volumes",
+   "prefer": "tape-cast-cofire",
+   "why": "Nothing else makes a whole multilayer package in one thermal cycle. Match layers to measured lot shrinkage, not to a specification."
+  },
+  {
+   "if": "A composition a kiln cannot densify, and the part is small",
+   "prefer": "field-assisted-sintering",
+   "why": "It reaches densities and grain sizes conventional sintering cannot. Prove uniformity at two part diameters before assuming it scales, and count the de-carbon anneal in the cycle."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Vacuum-bag-only cure of thick, highly curved primary structure",
+   "why_thin": "Ekuase et al. (2022) are explicit that the roughly 0.1 MPa available does not by itself prevent voids, and the published void results are dominated by flat coupons.",
+   "source": "ekuase-2022"
+  },
+  {
+   "idea": "In-process detection of subsurface AFP defects",
+   "why_thin": "Sun et al. (2020) note that thermal imaging and machine vision see surface defects only, so the defects that cost the most strength are still found after cure.",
+   "source": "sun-2020"
+  },
+  {
+   "idea": "Microwave-assisted pultrusion at production scale",
+   "why_thin": "Barkanov et al. (2022) report 100 cm/min against 18 and 14.2 W/m against 24.8 W/m, a 5.6 times speed gain at lower energy, yet the route is not in volume production and the foundational patent has expired.",
+   "source": "barkanov-2022"
+  },
+  {
+   "idea": "Predicting co-fired camber from measured tape properties",
+   "why_thin": "Lebrun et al. (2022) found their model and measurement diverging above about 1095 K, exactly where the camber plateaus and the microcracking appears.",
+   "source": "lebrun-2022"
+  },
+  {
+   "idea": "Field-assisted sintering of cross-sections above a few millimetres",
+   "why_thin": "Biesuz and Sglavo (2019) give a critical hot-spot size of about 0.8 to 1.6 mm for YSZ and report local melting along preferential current paths; travelling electrodes are suggested but not demonstrated at scale.",
+   "source": "biesuz-2019"
+  },
+  {
+   "idea": "Lithium loss during garnet electrolyte sintering, measured rather than inferred",
+   "why_thin": "The 2025 LLZO comparison discusses lithium loss as a high-temperature risk but reports no measured value, while attributing a secondary phase at 1150 C partly to it.",
+   "source": "llzo-2025"
+  }
+ ],
+ "source_list": {
+  "ekuase-2022": {
+   "title": "A Review on the Out-of-Autoclave Process for Composite Manufacturing",
+   "publisher": "Journal of Composites Science 6(6) 172 (Ekuase et al.)",
+   "year": 2022,
+   "url": "https://doi.org/10.3390/jcs6060172"
+  },
+  "sun-2020": {
+   "title": "Defect Characteristics and Online Detection Techniques During Manufacturing of FRPs Using Automated Fiber Placement: A Review",
+   "publisher": "Polymers 12(6) 1337 (Sun et al.)",
+   "year": 2020,
+   "url": "https://doi.org/10.3390/polym12061337"
+  },
+  "barkanov-2022": {
+   "title": "Effectiveness and Productivity Improvement of Conventional Pultrusion Processes",
+   "publisher": "Polymers 14(4) 841 (Barkanov et al.)",
+   "year": 2022,
+   "url": "https://doi.org/10.3390/polym14040841"
+  },
+  "lebrun-2022": {
+   "title": "Distortion of an LTCC Bilayer during Constrained Sintering: Comparison between Ombroscopic Imaging and Modeling",
+   "publisher": "Materials 15(18) 6405",
+   "year": 2022,
+   "url": "https://doi.org/10.3390/ma15186405"
+  },
+  "llzo-2025": {
+   "title": "High-Temperature Sintering of Garnet Solid Electrolyte Li7La3Zr2O12: A Comparative Study of Induction Hot Pressing and Spark Plasma Sintering",
+   "publisher": "Small 21(41) e06257",
+   "year": 2025,
+   "url": "https://doi.org/10.1002/smll.202506257"
+  },
+  "biesuz-2019": {
+   "title": "Flash sintering of ceramics",
+   "publisher": "Journal of the European Ceramic Society 39(2-3) 115-143 (Biesuz and Sglavo)",
+   "year": 2019,
+   "url": "https://doi.org/10.1016/j.jeurceramsoc.2018.08.048"
+  },
+  "rand-pioneer-cost": {
+   "title": "Understanding Cost Growth and Performance Shortfalls in Pioneer Process Plants",
+   "publisher": "RAND Corporation, R-2569-DOE",
+   "year": 1981,
+   "url": "https://www.rand.org/pubs/reports/R2569.html"
+  },
+  "rand-startup": {
+   "title": "A Review of Cost Estimation in New Technologies: Implications for Energy Process Plants",
+   "publisher": "RAND Corporation, R-2481-DOE",
+   "year": 1979,
+   "url": "https://www.rand.org/pubs/reports/R2481.html"
+  }
+ }
+}
