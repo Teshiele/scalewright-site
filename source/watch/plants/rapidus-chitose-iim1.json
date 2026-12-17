@@ -1,0 +1,67 @@
+{
+ "slug": "rapidus-chitose-iim1",
+ "name": "Rapidus IIM-1 2nm fab",
+ "org": "Rapidus Corporation, with IBM and imec technology partnerships",
+ "tech": "2nm-class gate-all-around logic on 300mm wafers, with single-wafer processing and High-NA EUV lithography",
+ "sector": "semis",
+ "country": "Japan",
+ "place": "Chitose, Hokkaido",
+ "lat": 42.82,
+ "lon": 141.65,
+ "status": "building",
+ "gate": "D",
+ "capacity": "6,000 wafers a month at start, rising to about 25,000 a month within the first year of production",
+ "target": "Mass production in the second half of fiscal year 2027, full-scale production in 2028, then 1.4nm and 1nm",
+ "watch": [
+  "financing",
+  "timing",
+  "quality",
+  "ramp-up",
+  "scale-physics"
+ ],
+ "why": "A country rebuilding leading-edge logic manufacturing from nothing, two nodes ahead of anything it last made. The hard part is not the pilot line, which already made working transistors, but yield: more than 200 tools have to be installed and calibrated before yield work can even begin.",
+ "updates": [
+  {
+   "date": "2026-02-13",
+   "status": "building",
+   "text": "A business plan submitted to Japan's Ministry of Economy, Trade and Industry put production at the Chitose facility in the second half of fiscal year 2027, with full-scale production in 2028: 6,000 wafers a month at start, rising to about 25,000 within the first year. A pilot back-end line mounting chips onto substrates was planned for the spring. Kyodo News is cited that yield improvement through advanced process control is the hardest hurdle, with more than 200 tools to install and calibrate before yield stabilisation can begin.",
+   "src": [
+    "th-feb13"
+   ]
+  },
+  {
+   "date": "2026-02-27",
+   "status": "building",
+   "text": "Rapidus closed a ¥250 billion (about USD 1.6 billion) funding round from the Japanese government and 32 private companies, including Sony, Toyota, SoftBank, Canon, Fujitsu, Denso, Kioxia and Seiko Epson. Mass production needs about ¥4 trillion in all, of which roughly ¥1.7 trillion is committed. The government holds about 10 per cent of voting shares plus golden shares. The pilot line opened in April 2025 and working 2nm gate-all-around transistors were demonstrated that July; ASML supplies High-NA EUV tools and IBM has around 10 engineers on site.",
+   "src": [
+    "th-feb27"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "th-feb13",
+   "title": "Rapidus targets 2nm mass production in 2027 with a four times capacity ramp",
+   "publisher": "Tom's Hardware",
+   "date": "2026-02-13",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/rapidus-targets-2nm-mass-production-in-2027-with-a-four-times-capacity-ramp"
+  },
+  {
+   "id": "th-feb27",
+   "title": "Rapidus secures $1.7 billion from Japan's government and private investors",
+   "publisher": "Tom's Hardware",
+   "date": "2026-02-27",
+   "url": "https://www.tomshardware.com/tech-industry/semiconductors/rapidus-secures-1-7-billion-from-japans-government-and-private-investors"
+  }
+ ],
+ "vendor": "Capacity and dates come from the company's plan filed with the ministry; the ¥250 billion round and the ¥4 trillion total are as reported. No yield figure is published.",
+ "seats": {
+  "investor": "¥4 trillion needed, roughly ¥1.7 trillion committed, revenue from the second half of fiscal 2027 at the earliest. The gap, not the technology, is the position.",
+  "board": "Pilot line April 2025, working transistors July 2025, production targeted late fiscal 2027. The two years in between are tool install and yield, where schedules slip.",
+  "cto-founder": "Licensed process from IBM, tools from ASML, customers courted in parallel: more than 60 in discussion. Buying the process bought years, not yield.",
+  "engineer": "Single-wafer processing instead of batch, and over 200 tools to install and calibrate before yield work starts. Cycle time and tool matching are the ramp.",
+  "scientist": "Gate-all-around transistors have been demonstrated; defect density at 6,000 wafers a month is the unanswered question, and no yield data is public.",
+  "policy": "Government money plus golden shares, rebuilding a national capability two nodes ahead of the last one. It is the clearest live test of industrial policy in semiconductors."
+ },
+ "checked": "2026-12-17"
+}
