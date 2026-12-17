@@ -72,6 +72,12 @@
  ],
  "sources": [
   {
+   "title": "Rivian Automotive, Inc. Form 10-K for the fiscal year ended December 31, 2021",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2022-03-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1874178/000187417822000008/rivn-20211231.htm"
+  },
+  {
    "title": "Rivian falls short of EV production goals amid supply chain stall",
    "publisher": "Supply Chain Dive",
    "date": "2023-01-10",
@@ -91,5 +97,9 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first plant ramped three products into a parts shortage."
+ "gate_note": "The first plant ramped three products into a parts shortage.",
+ "metrics": {
+  "nameplate": "partly",
+  "note": "Rivian produced 1,015 vehicles and delivered 920 in the whole of 2021, against a Normal, Illinois plant the company described as equipped to produce up to 150,000 vehicles a year at full rate on multiple shifts, about 65,000 on the R1 platform and 85,000 on the RCV platform. Net losses were $0.4bn in 2019, $1.0bn in 2020 and $4.7bn in 2021. The filing states the company has no experience as an organisation in high volume manufacturing and that the production ramp is taking longer than originally expected (Form 10-K, fiscal 2021)."
+ }
 }

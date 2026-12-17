@@ -76,6 +76,12 @@
  ],
  "sources": [
   {
+   "title": "Genzyme Corporation Form 10-K for the fiscal year ended December 31, 2010",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2011-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000732485/000095012311020797/b83552e10vk.htm"
+  },
+  {
    "title": "Genzyme signs consent decree relating to violations at Allston plant",
    "publisher": "Pharmaceutical Technology",
    "date": "2010",
@@ -95,5 +101,9 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "Running at scale, the risk sat in single-site supply and unresolved quality findings."
+ "gate_note": "Running at scale, the risk sat in single-site supply and unresolved quality findings.",
+ "metrics": {
+  "nameplate": "partly",
+  "note": "Genzyme entered a consent decree with the FDA over the Allston plant in May 2010 and paid $175.0m to the FDA in November 2010 as disgorgement of past profits, with exposure to 18.5% of revenue from any product fill-finished at Allston after the deadlines and $15,000 a day per affected drug for missed milestones, plus five years of auditor monitoring after compliance. Supply limits show in the product lines: Fabrazyme sales fell from $429.7m in 2009 to $188.2m in 2010 and Cerezyme from $793.0m to $719.6m, which the filing attributes to limited supply and shipments from Allston. The remediation plan was expected to take three to four years; no remediation cost is given (Form 10-K, fiscal 2010)."
+ }
 }
