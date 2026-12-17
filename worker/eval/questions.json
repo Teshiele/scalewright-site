@@ -1948,6 +1948,24 @@
    ]
   },
   {
+   "id": "route-7",
+   "role": "engineer",
+   "q": "Which routes can cut the process CO2 from our cement kiln, and how mature is each?",
+   "must": [
+    [
+     "capture",
+     "calcin"
+    ],
+    [
+     "clinker",
+     "kiln"
+    ]
+   ],
+   "expect": [
+    "/routes/cement-clinker-alternatives/"
+   ]
+  },
+  {
    "id": "gen-5",
    "q": "What is the second valley and where does it start?",
    "must": [

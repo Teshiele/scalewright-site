@@ -1,0 +1,563 @@
+{
+ "family": "cement-clinker-alternatives",
+ "title": "Cement and clinker alternatives and kiln capture",
+ "challenge": "Cut process and fuel CO2 while meeting building codes and customer acceptance.",
+ "industries": [
+  "cement",
+  "concrete",
+  "construction",
+  "carbon capture"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "About half of cement's CO2 comes from the limestone itself, so cleaner fuel alone cannot fix it. The cheapest cuts come from using less clinker, which is held back by standards, supply of slag and fly ash, and buyers' caution. The rest needs capture or new chemistry: one plant now captures at commercial scale, oxyfuel and indirect calcination are at research and demonstration scale, and limestone-free routes have hit funding walls at their first plant.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "related_cases": [
+  "carboncure"
+ ],
+ "routes": [
+  {
+   "id": "scm-blended-cement",
+   "name": "Blended cement with slag, fly ash or natural pozzolans",
+   "summary": "Replace part of the clinker with supplementary cementitious materials (SCMs) such as ground blast furnace slag, fly ash or natural pozzolans. The cheapest and most used way to cut clinker today.",
+   "unit_ops": [
+    "SCM sourcing and storage",
+    "drying where needed",
+    "intergrinding or separate grinding",
+    "blending and quality control",
+    "standard cement dispatch"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard practice worldwide; the limit is how much slag and fly ash exist near the plant (RMI, 2024).",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 0,
+    "note": "Proven. The risk is supply of the SCM, not the process."
+   },
+   "strengths": [
+    "No new process steps at the cement plant",
+    "Covered by existing cement standards",
+    "Often cheaper than clinker"
+   ],
+   "watch_outs": [
+    "Slag and fly ash supply falls as coal plants and blast furnaces close",
+    "LC3 is most competitive where GGBS and fly ash are scarce, so check local supply first (RMI, 2026)",
+    "Higher replacement can lower early strength"
+   ],
+   "failure_modes": [
+    "SCM supply contract lost when the source plant closes",
+    "Variable SCM quality that moves strength and setting",
+    "Prescriptive standards that cap the replacement level (RMI, 2024)"
+   ],
+   "control": "SCM chemistry and fineness, blend ratio, strength at early and late ages, and setting time.",
+   "safety": "Dust from fine powders and handling of hot or reactive materials, as in any cement mill.",
+   "patents": {
+    "note": "Mature practice; no current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Map SCM supply within transport distance for the next 15 years",
+    "Strength and durability of your blend at the replacement levels your standard allows",
+    "Customer trials on the applications that matter most"
+   ],
+   "sources": [
+    "rmi-lc3-2024",
+    "rmi-lc3-india-2026"
+   ]
+  },
+  {
+   "id": "lc3-calcined-clay",
+   "name": "Limestone calcined clay cement (LC3)",
+   "summary": "Calcine common clay at 700 to 800 °C and blend it with limestone, clinker and gypsum, cutting clinker to as little as 50 per cent.",
+   "unit_ops": [
+    "clay quarrying and drying",
+    "flash or rotary calciner at 700 to 800 °C",
+    "limestone grinding",
+    "intergrinding or blending with clinker and gypsum",
+    "colour control where the clay is iron-rich"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Produced by Argos in Colombia (the most extensive use), Holcim in Mexico and France, Vicat in Brazil and France; commercial production has begun in parts of India (RMI, 2024; RMI, 2026).",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 0,
+    "note": "One new step (the clay calciner); the rest is standard cement practice."
+   },
+   "strengths": [
+    "Lower CO2: RMI cites 30 to 40 per cent below ordinary portland cement (RMI, 2024)",
+    "Operating cost up to about a third lower than benchmark blends in RMI's plant cases (RMI, 2024)",
+    "Clay and low-grade limestone are widely available"
+   ],
+   "watch_outs": [
+    "Prescriptive standards such as EN 197-5 and ASTM C618 limit it; performance standards like ASTM C1157 and IS 18189 help (RMI, 2024)",
+    "May need more water and admixtures; early strength can be lower; iron-rich clay can turn it reddish (RMI, 2024)",
+    "Capex from USD 5 million to 110 million, with paybacks from months to about ten years (RMI, 2024)"
+   ],
+   "failure_modes": [
+    "Rapid slump loss in ready-mix: Indian trials lost workability within 60 minutes until special admixtures were used (RMI, 2026)",
+    "No steady demand for a dedicated LC3 line, so supply stays unreliable (RMI, 2026)",
+    "Clay quality that varies across the quarry"
+   ],
+   "control": "Clay kaolinite content and calcination degree, calciner temperature, blend ratio, fineness, colour and strength.",
+   "safety": "Calciner fuel and hot solids, dust, and the usual cement mill hazards.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Kaolinite content and variability across your clay deposit",
+    "Calcine your clay and test strength in the blend your standard allows",
+    "Ready-mix trials with your admixtures, including workability over time",
+    "Line up a first buyer for the non-structural and pavement uses first"
+   ],
+   "sources": [
+    "rmi-lc3-2024",
+    "rmi-lc3-india-2026"
+   ]
+  },
+  {
+   "id": "amine-post-combustion",
+   "name": "Amine post-combustion capture on the kiln",
+   "summary": "Scrub CO2 from the kiln flue gas with an amine solvent, regenerate the solvent with heat, then compress and ship the CO2 to storage.",
+   "unit_ops": [
+    "flue gas cleaning",
+    "absorber with amine solvent",
+    "stripper and solvent regeneration",
+    "heat recovery from the kiln and compressor",
+    "CO2 compression and liquefaction",
+    "shipping or pipeline to storage"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Brevik, Norway: the first commercial-scale capture on a cement plant, started in June 2025, about 400,000 t CO2 a year, half the plant's emissions, using SLB Capturi's amine system (Heidelberg Materials, 2025; Global CCS Institute, 2026).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Amine capture is proven in gas processing and power, but each cement plant has its own flue gas and heat balance."
+   },
+   "strengths": [
+    "Retrofits an operating plant without changing the kiln",
+    "Proven at commercial scale on one cement plant",
+    "Brevik's capex was about EUR 421 million, at about EUR 100 per tonne abated (Global CCS Institute, 2026)"
+   ],
+   "watch_outs": [
+    "Capture size was set by the waste heat available, which capped Brevik at about half the plant's emissions (Global CCS Institute, 2026)",
+    "Needs transport and storage, which at Brevik came from the state-backed Northern Lights project (Heidelberg Materials, 2025)",
+    "Solvent degradation from flue gas impurities"
+   ],
+   "failure_modes": [
+    "No storage site or shipping route ready when capture is",
+    "Not enough low-cost heat for solvent regeneration",
+    "Funding that only works with large state support"
+   ],
+   "control": "Solvent circulation and loading, stripper heat duty, flue gas pre-treatment, CO2 purity and compression.",
+   "safety": "Amine and degradation products, high-pressure and liquefied CO2, and large rotating equipment.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure your flue gas composition and impurities over months",
+    "Map the waste heat you can use for regeneration",
+    "Confirm a storage route and price before engineering"
+   ],
+   "sources": [
+    "hm-brevik-2025",
+    "gccsi-brevik-2026"
+   ]
+  },
+  {
+   "id": "oxyfuel-kiln",
+   "name": "Oxyfuel kiln",
+   "summary": "Burn the kiln fuel with pure oxygen instead of air, so the off-gas is mostly CO2 and easier to capture.",
+   "unit_ops": [
+    "air separation or oxygen supply",
+    "oxyfuel burner and kiln",
+    "flue gas recirculation",
+    "CO2 purification unit",
+    "compression"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "catch4climate, Mergelstetten, Germany: a 450 t a day clinker research plant using a thyssenkrupp Polysius pure oxyfuel design, first clinker in May 2026, run by Buzzi/Dyckerhoff, Heidelberg Materials, SCHWENK and Vicat without public money (Heidelberg Materials, 2026).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 1,
+    "note": "The kiln itself changes, and air leaks and clinker quality under oxyfuel are still being learned."
+   },
+   "strengths": [
+    "Concentrated CO2 stream with no solvent",
+    "Could capture most of the kiln's CO2, not only a share limited by waste heat",
+    "Four cement makers share the learning"
+   ],
+   "watch_outs": [
+    "Needs a large oxygen supply and its power",
+    "Air leaking into the kiln dilutes the CO2",
+    "Only one research-scale plant so far; no capture capacity figure published (Heidelberg Materials, 2026)"
+   ],
+   "failure_modes": [
+    "Air ingress that drops CO2 purity",
+    "Clinker quality or kiln stability changes under oxyfuel",
+    "Oxygen and purification costs higher than planned"
+   ],
+   "control": "Oxygen ratio and flue gas recirculation, kiln seal leakage, CO2 purity, clinker chemistry.",
+   "safety": "Oxygen-enriched combustion, high-concentration CO2 (asphyxiation risk), and pressure equipment.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure air ingress on your kiln today",
+    "Oxygen supply cost and power source",
+    "Follow catch4climate's published campaign results before planning a retrofit"
+   ],
+   "sources": [
+    "hm-catch4climate-2026"
+   ]
+  },
+  {
+   "id": "direct-separation-calciner",
+   "name": "Indirectly heated calciner (direct separation, Leilac)",
+   "summary": "Heat the limestone through the walls of a steel tube so the CO2 released from the rock leaves pure and separate from the combustion gas.",
+   "unit_ops": [
+    "raw meal preheating",
+    "externally heated calciner tubes",
+    "pure process CO2 off-take",
+    "heat source (fuel or electric)",
+    "kiln integration",
+    "CO2 compression"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "LEILAC-2, about 100,000 t CO2 a year, moved from Hanover to Heidelberg Materials' Ennigerloh plant in 2024 after Hanover stopped clinker production; no start date given (Heidelberg Materials, 2024; CORDIS). Calix targets a 2027 decision on a commercial-scale demonstration at Ambuja's Sanghi works in India (CemNet, 2026).",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 1,
+    "note": "A new reactor for the hottest, dustiest part of the process."
+   },
+   "strengths": [
+    "Captures process CO2 (from the limestone) with no solvent",
+    "Could later be heated with renewable power",
+    "Fits as a module beside an existing kiln"
+   ],
+   "watch_outs": [
+    "Covers process CO2 only; fuel CO2 still needs a solution",
+    "LEILAC-2 has moved site once and has no published start date (Heidelberg Materials, 2024)",
+    "Tube materials at calcination temperatures for years"
+   ],
+   "failure_modes": [
+    "Tube wear, fouling or blockage at high temperature",
+    "Heat transfer through the walls lower than designed",
+    "Host plant changes that move or stop the project, as at Hanover"
+   ],
+   "control": "Tube wall temperature, solids flow, degree of calcination, CO2 purity.",
+   "safety": "High-temperature metal surfaces, hot solids, pure CO2 streams.",
+   "patents": {
+    "note": "Patents held by Calix and seen at the Canadian patent office; status as the office lists it. Research only, not freedom-to-operate advice.",
+    "examples": [
+     {
+      "number": "CA 2966539",
+      "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/2966539/summary.html",
+      "title": "Process and apparatus for manufacture of calcined compounds for the production of calcined products",
+      "assignee": "Calix Ltd",
+      "year": 2023,
+      "note": "Granted 2023; a multi-segment flash calcination process."
+     },
+     {
+      "number": "CA 3203027",
+      "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/3203027/summary.html",
+      "title": "Processes and methods for the calcination of materials",
+      "assignee": "Calix Ltd",
+      "year": 2021,
+      "note": "Application (PCT filed 2021): a multi-tube vertical reactor heated through its walls."
+     }
+    ]
+   },
+   "first_tests": [
+    "Calcine your raw meal in the tube at pilot scale and watch fouling",
+    "Heat balance against your current precalciner",
+    "Decide how the fuel CO2 will be handled"
+   ],
+   "sources": [
+    "cordis-leilac2",
+    "hm-leilac2-2024",
+    "cemnet-sanghi-2026",
+    "cipo-calix-2023",
+    "cipo-calix-3203027"
+   ]
+  },
+  {
+   "id": "limestone-free-calcium",
+   "name": "Limestone-free cement from calcium silicate rock",
+   "summary": "Make the calcium for cement from calcium silicate rock instead of limestone, by electrochemistry at ambient temperature (Sublime) or a thermal process (Brimstone), so no CO2 comes from the rock.",
+   "unit_ops": [
+    "calcium silicate rock supply",
+    "electrochemical or thermal extraction of reactive calcium",
+    "drying",
+    "blending to a portland-equivalent or blended cement"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Sublime poured 3 tons in a Boston building in 2024 and planned a 30,000 t a year plant at Holyoke (MIT News, 2024), paused in December 2025 after losing a federal grant (WBUR, 2025). Brimstone's cement met ASTM C150 in 2023, with a plant planned in Reno (Engadget, 2023).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 3,
+    "note": "New chemistry, new solids handling, and by-products that need a market."
+   },
+   "strengths": [
+    "Removes process CO2 from limestone, about half of cement's emissions",
+    "Sublime's process runs at ambient temperature (MIT News, 2024)",
+    "Brimstone's product met the portland cement standard ASTM C150 (Engadget, 2023)"
+   ],
+   "watch_outs": [
+    "Electricity cost and electrolyser life at tonnage",
+    "By-products from the rock that need a buyer",
+    "First plants depend on grants: Holyoke paused when one was cancelled (WBUR, 2025)"
+   ],
+   "failure_modes": [
+    "Loss of public funding before the first plant is built",
+    "Power cost that breaks the economics",
+    "Customer acceptance of a new cement even when it meets the standard"
+   ],
+   "control": "Electrolyser current and voltage, extraction yield, product chemistry and strength.",
+   "safety": "Electrolyte and acid or base handling, hydrogen or oxygen from electrolysis, large electrical systems.",
+   "patents": {
+    "note": "Granted US patents assigned to Sublime Systems, seen on Justia's listing. Research only, not freedom-to-operate advice.",
+    "examples": [
+     {
+      "number": "US 12,187,647",
+      "url": "https://patents.justia.com/assignee/sublime-systems-inc",
+      "title": "Electrochemical materials production and processing",
+      "assignee": "Sublime Systems, Inc.",
+      "year": 2025,
+      "note": "Granted January 2025."
+     },
+     {
+      "number": "US 12,065,379",
+      "url": "https://patents.justia.com/assignee/sublime-systems-inc",
+      "title": "Decarbonized cement blends",
+      "assignee": "Sublime Systems, Inc.",
+      "year": 2024,
+      "note": "Granted August 2024; a second patent with the same title was granted in April 2026 (US 12,600,672)."
+     }
+    ]
+   },
+   "first_tests": [
+    "Extraction yield and power per tonne on your rock",
+    "Strength and durability in concrete, not only mortar",
+    "A buyer for every by-product",
+    "A funding plan that survives losing any one grant"
+   ],
+   "sources": [
+    "mit-sublime-2024",
+    "wbur-sublime-2025",
+    "justia-sublime",
+    "engadget-brimstone-2023"
+   ]
+  },
+  {
+   "id": "electric-kiln-heating",
+   "name": "Electric heating of the kiln or calciner",
+   "summary": "Replace fuel with electric heat (resistive, plasma or rotodynamic heaters) for calcination or clinkering, ideally with capture of the pure process CO2.",
+   "unit_ops": [
+    "electric heater (plasma, resistive or rotodynamic)",
+    "calciner or kiln redesign",
+    "heat recovery",
+    "process CO2 off-take"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Early days as of 2022: Coolbrook's rotodynamic heater pilot at Geleen, VTT's 25 kg an hour container kiln, and Cementa and Vattenfall's CemZero studies at Slite; no pilot at a cement plant had been completed (Global Cement, 2022).",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 1,
+    "note": "New heating hardware in the hottest part of the plant; little operating data."
+   },
+   "strengths": [
+    "Removes fuel CO2",
+    "Leaves a near-pure process CO2 stream for capture",
+    "Can use clean power"
+   ],
+   "watch_outs": [
+    "Clinkering at about 1,450 °C is hard to electrify efficiently",
+    "Very large, firm power demand",
+    "Pilot data is scarce and old; check for newer results before relying on it (Global Cement, 2022)"
+   ],
+   "failure_modes": [
+    "Heater life at kiln temperatures",
+    "Power price and grid connection that break the economics",
+    "Heat transfer to solids lower than designed"
+   ],
+   "control": "Heater power and temperature, solids residence time, degree of calcination, clinker quality.",
+   "safety": "High-voltage equipment, plasma or very hot surfaces, and hot solids.",
+   "patents": {
+    "note": "No current patent was verified for this entry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Firm power price and grid capacity at your site",
+    "Electrify the calciner first, where temperatures are lower",
+    "Look for the latest pilot results before committing"
+   ],
+   "sources": [
+    "gc-electric-kilns-2022"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need cuts this year at no new process risk",
+   "prefer": "scm-blended-cement",
+   "why": "Proven and covered by standards; check SCM supply for the life of the plant."
+  },
+  {
+   "if": "Slag and fly ash are scarce near you but clay is not",
+   "prefer": "lc3-calcined-clay",
+   "why": "Commercial in several countries; the work is standards, workability and steady demand."
+  },
+  {
+   "if": "You must cut most emissions from an existing kiln and have a storage route",
+   "prefer": "amine-post-combustion",
+   "why": "The only route proven at commercial scale on cement; size it to the waste heat you have."
+  },
+  {
+   "if": "You are planning a new kiln line or a major rebuild",
+   "prefer": "oxyfuel-kiln",
+   "why": "Could capture more than amine scrubbing; follow catch4climate's results first."
+  },
+  {
+   "if": "You want pure process CO2 without solvents",
+   "prefer": "direct-separation-calciner",
+   "why": "Demonstration stage; plan separately for fuel CO2."
+  },
+  {
+   "if": "You are a new entrant without a limestone kiln",
+   "prefer": "limestone-free-calcium",
+   "why": "Removes process CO2 at the source, but first plants have stalled on funding."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Amine capture sized beyond the plant's own waste heat",
+   "why_thin": "Brevik's capture was capped by waste heat at about half the plant's emissions.",
+   "source": "gccsi-brevik-2026"
+  },
+  {
+   "idea": "Oxyfuel at full commercial kiln scale",
+   "why_thin": "Only a 450 t a day research plant has run, from May 2026.",
+   "source": "hm-catch4climate-2026"
+  },
+  {
+   "idea": "Standard LC3 concrete mix designs for structural use",
+   "why_thin": "Indian standards exist for the cement, but structural mix designs are still being developed.",
+   "source": "rmi-lc3-india-2026"
+  },
+  {
+   "idea": "Electrified clinkering at a working cement plant",
+   "why_thin": "No pilot at a cement plant had been completed by the last review found.",
+   "source": "gc-electric-kilns-2022"
+  }
+ ],
+ "source_list": {
+  "hm-brevik-2025": {
+   "title": "World premiere at Heidelberg Materials: Opening of CCS facility in Norway marks new era of sustainable construction",
+   "publisher": "Heidelberg Materials",
+   "year": 2025,
+   "url": "https://www.heidelbergmaterials.com/en/pr-2025-06-18"
+  },
+  "gccsi-brevik-2026": {
+   "title": "CCS Facility Profile: Brevik CCS, Heidelberg Materials",
+   "publisher": "Global CCS Institute",
+   "year": 2026,
+   "url": "https://www.globalccsinstitute.com/wp-content/uploads/2026/05/Brevik-CCS-Facility-Profile.pdf"
+  },
+  "hm-catch4climate-2026": {
+   "title": "CO2 research project \"catch4climate\" officially inaugurated with 200 guests from politics and industry",
+   "publisher": "Heidelberg Materials",
+   "year": 2026,
+   "url": "https://www.heidelbergmaterials.com/en/pr-2026-07-08"
+  },
+  "cordis-leilac2": {
+   "title": "LOW EMISSIONS INTENSITY LIME AND CEMENT 2: DEMONSTRATION SCALE (LEILAC2), grant agreement 884170, reporting",
+   "publisher": "CORDIS, European Commission",
+   "year": 2023,
+   "url": "https://cordis.europa.eu/project/id/884170/reporting"
+  },
+  "hm-leilac2-2024": {
+   "title": "Heidelberg Materials plans LEILAC-2 carbon capture project at its Ennigerloh site in Germany",
+   "publisher": "Heidelberg Materials",
+   "year": 2024,
+   "url": "https://www.heidelbergmaterials.com/en/pr-2024-03-06"
+  },
+  "cemnet-sanghi-2026": {
+   "title": "Calix targets 2027 decision on Sanghi carbon capture project",
+   "publisher": "CemNet",
+   "year": 2026,
+   "url": "https://www.cemnet.com/News/story/182503/calix-targets-2027-decision-on-sanghi-carbon-capture-project.html"
+  },
+  "cipo-calix-2023": {
+   "title": "CA 2966539, Process and apparatus for manufacture of calcined compounds for the production of calcined products",
+   "publisher": "Canadian Intellectual Property Office",
+   "year": 2023,
+   "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/2966539/summary.html"
+  },
+  "cipo-calix-3203027": {
+   "title": "CA 3203027, Processes and methods for the calcination of materials (application)",
+   "publisher": "Canadian Intellectual Property Office",
+   "year": 2021,
+   "url": "https://brevets-patents.ic.gc.ca/opic-cipo/cpd/eng/patent/3203027/summary.html"
+  },
+  "rmi-lc3-2024": {
+   "title": "The Business Case for LC3: A Global Solution for Low-Carbon, Low-Cost Cement",
+   "publisher": "C. Randol, S. Shantha Raju, B. Skinner and J. Sun, RMI",
+   "year": 2024,
+   "url": "https://rmi.org/wp-content/uploads/dlm_uploads/2024/12/the_business_case_for_LC3_report.pdf"
+  },
+  "rmi-lc3-india-2026": {
+   "title": "From Pilot to Practice: Lessons from LC3 Deployment in India",
+   "publisher": "S. Paciorek (RMI) and A. Abdullah (Lodha Foundation), RMI",
+   "year": 2026,
+   "url": "https://rmi.org/resources/from-pilot-to-practice-lessons-from-lc3-deployment-in-india/"
+  },
+  "mit-sublime-2024": {
+   "title": "With sustainable cement, startup aims to eliminate gigatons of CO2",
+   "publisher": "Z. Winn, MIT News (via MIT Technology Licensing Office)",
+   "year": 2024,
+   "url": "https://tlo.mit.edu/news/sustainable-cement-startup-aims-eliminate-gigatons-co2"
+  },
+  "wbur-sublime-2025": {
+   "title": "Massachusetts low-carbon cement maker pauses Holyoke plant",
+   "publisher": "WBUR",
+   "year": 2025,
+   "url": "https://www.wbur.org/news/2025/12/08/massachusetts-low-carbon-cement"
+  },
+  "justia-sublime": {
+   "title": "Patents assigned to Sublime Systems, Inc.",
+   "publisher": "Justia Patents",
+   "year": 2026,
+   "url": "https://patents.justia.com/assignee/sublime-systems-inc"
+  },
+  "engadget-brimstone-2023": {
+   "title": "Brimstone's decarbonized cement passes crucial third-party strength test",
+   "publisher": "L. Bonk, Engadget",
+   "year": 2023,
+   "url": "https://www.engadget.com/brimstones-decarbonized-cement-passes-crucial-third-party-strength-test-175616919.html?src=rss"
+  },
+  "gc-electric-kilns-2022": {
+   "title": "Update on electric cement kilns",
+   "publisher": "D. Perilli, Global Cement",
+   "year": 2022,
+   "url": "https://globalcement.com/news/analysis/14916-update-on-electric-cement-kilns"
+  }
+ }
+}
