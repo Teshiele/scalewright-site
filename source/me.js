@@ -100,9 +100,13 @@
       } catch (e) { stop(e); }
     });
   }
-  function signin() {
-    M.innerHTML = '<form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
+  function signin(note) {
+    M.innerHTML = (note ? '<p class="small" role="alert">' + note + '</p>' : '') + '<div id="mgoo"></div><form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
       '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
+    features().then(function (f) {
+      var box = $('#mgoo'); if (!f.google || !box) return;
+      box.innerHTML = '<a class="btn ghost mgoo" href="/auth/google/start">Continue with Google</a><p class="small mute mor">or use your email</p>';
+    });
     $('#mlogin').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
       token($('#mtsw')).then(function (t) { return call('/login', { email: $('#memail').value.trim(), token: t }); })
@@ -188,6 +192,8 @@
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
     var q = new URLSearchParams(location.search), stop = q.get('stop');
     if (stop) { history.replaceState(null, '', '/me/'); return call('/stop', { stop: stop }).then(function () { msg('Done: you will get no more check-in emails. Your project files are kept; <a href="/me/">open them</a> any time.'); }, function (e) { msg(esc(e.message)); }); }
+    if (/^#e=/.test(location.hash)) { var why = location.hash; history.replaceState(null, '', '/me/');
+      return signin(why === '#e=google' ? 'Google sign-in did not complete. Please try again, or use your email below.' : 'Google sign-in is not switched on yet. Please use your email below.'); }
     var t = location.hash.match(/^#t=([\w-]{20,64})$/);
     if (t) {
       history.replaceState(null, '', '/me/'); msg('<span class="spin"></span> Signing you in…');

@@ -145,7 +145,7 @@ export default {
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
-    const path = new URL(request.url).pathname.replace(/\/+$/, '');
+    const url = new URL(request.url), path = url.pathname.replace(/\/+$/, '');
     // Public, anonymous totals of answer feedback (no text, no visitor data).
     if (request.method === 'GET' && path === '/stats') {
       const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
@@ -172,7 +172,13 @@ export default {
         month_cap_usd: Number(env.MONTH_CAP_USD || 0), account_cap_usd: Number(env.ACCOUNT_MONTH_CAP_USD || 0),
         days: rows.map((r) => ({ ...r, cost_usd: Math.round((r.cost / 1e6) * 1000) / 1000, per_run_usd: Math.round((r.cost / r.runs / 1e6) * 1000) / 1000 })) }, 200, origin || '*');
     }
-    if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), review: true }, 200, origin || '*');
+    if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true }, 200, origin || '*');
+    // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
+    if (request.method === 'GET' && path === '/auth/google/start') return ACC.googleStart(env, url);
+    if (request.method === 'GET' && path === '/auth/google/callback') {
+      if (!env.APP) return fail('Not found.', 404, origin);
+      try { return await ACC.googleCallback(env, request, url); } catch (e) { console.log('google sign-in failed:', e && e.message); return new Response(null, { status: 302, headers: { Location: (env.SITE_URL || 'https://firsttonne.com') + '/me/#e=google' } }); }
+    }
     if (request.method !== 'POST') return fail('Not found.', 404, origin);
     if (!origin) return fail('This service only answers the case matcher on FirstTonne.com.', 403, '');
 

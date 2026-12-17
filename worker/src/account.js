@@ -247,3 +247,53 @@ export async function weekly(env) {
     try { await send(env, u.email, 'This week on Plant watch', html, text); } catch (e) { console.log('weekly email failed', e && e.message); }
   }
 }
+
+// ---------- Google sign-in ----------
+// The site Worker forwards /auth/google/start and /auth/google/callback on firsttonne.com (or the preview copy) here,
+// so the redirect URI Google sees is always on the site's own address. The state lives in a short-lived cookie on
+// this Worker's address; on success we issue the same one-time token an emailed link carries and send the reader to
+// <site>/me/#t=<token>, where the page signs them in exactly as for an email link. We ask Google only for the email.
+export const googleOn = (env) => on(env) && !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+const siteOrigins = (env) => String(env.SITE_ORIGINS || env.SITE_URL || 'https://firsttonne.com').split(',').map((s) => s.trim()).filter(Boolean);
+const b64u = (s) => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = (s) => atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4));
+const COOKIE = 'ft_gs';
+const go = (to, cookie) => new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store', ...(cookie ? { 'Set-Cookie': cookie } : {}) } });
+
+export function googleStart(env, url) {
+  const list = siteOrigins(env);
+  const from = list.includes(url.searchParams.get('from')) ? url.searchParams.get('from') : list[0];
+  if (!googleOn(env)) return go(from + '/me/#e=off');
+  const state = rid(24);
+  const q = new URLSearchParams({ client_id: env.GOOGLE_CLIENT_ID, redirect_uri: from + '/auth/google/callback', response_type: 'code',
+    scope: 'openid email', state, prompt: 'select_account' });
+  return go('https://accounts.google.com/o/oauth2/v2/auth?' + q,
+    `${COOKIE}=${state}.${b64u(from)}; Path=/auth/google; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
+}
+
+export async function googleCallback(env, request, url) {
+  const list = siteOrigins(env);
+  const m = (request.headers.get('Cookie') || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{20,64})\\.([\\w-]{4,200})`));
+  let from = list[0];
+  try { if (m && list.includes(unb64u(m[2]))) from = unb64u(m[2]); } catch { /* keep the default */ }
+  const clear = `${COOKIE}=; Path=/auth/google; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
+  const bad = (why) => { console.log('google sign-in failed:', why); return go(from + '/me/#e=google', clear); };
+  if (!googleOn(env)) return go(from + '/me/#e=off', clear);
+  const state = url.searchParams.get('state') || '', code = url.searchParams.get('code') || '';
+  if (url.searchParams.get('error')) return go(from + '/me/', clear); // the reader cancelled at Google
+  if (!m || state !== m[1] || !code) return bad('state');
+  const r = await fetch(env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: from + '/auth/google/callback', grant_type: 'authorization_code' }) });
+  if (!r.ok) return bad('token ' + r.status);
+  const tok = await r.json();
+  // The ID token comes straight from Google's token endpoint over TLS, so its claims can be read without a
+  // signature check (Google's guidance); we still check who it was issued to and that the email is verified.
+  let c;
+  try { c = JSON.parse(unb64u(String(tok.id_token || '').split('.')[1] || '')); } catch { return bad('id_token'); }
+  if (c.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com', 'https://accounts.google.com'].includes(c.iss) || !(c.exp * 1000 > Date.now())) return bad('claims');
+  const email = String(c.email || '').toLowerCase();
+  if (c.email_verified !== true || !EMAIL.test(email)) return bad('email');
+  const t = rid(24);
+  await env.APP.prepare("INSERT INTO login_tokens (hash, email, expires) VALUES (?1, ?2, datetime('now', '+5 minutes'))").bind(await sha(t), email).run();
+  return go(`${from}/me/#t=${t}`, clear);
+}

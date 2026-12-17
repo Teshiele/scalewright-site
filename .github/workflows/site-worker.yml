@@ -1,7 +1,8 @@
 # Deploys the website to Cloudflare Workers (static assets + site-worker/).
 # Pushes to main deploy "first-tonne-site" (firsttonne.com once the domain moves).
 # Pushes to other branches deploy "first-tonne-preview", a preview copy at
-# first-tonne-preview.<subdomain>.workers.dev that never touches the live site.
+# first-tonne-preview.<subdomain>.workers.dev that never touches the live site. The preview
+# copy talks to case-matcher-preview (see case-matcher.yml), so testing sign-in never touches real accounts.
 # Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets already used
 # by the case matcher. It skips itself until they exist.
 name: Deploy website to Cloudflare
@@ -40,7 +41,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: site-worker
           wranglerVersion: '4.173.1'
-          command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview' }}
+          command: deploy ${{ github.ref == 'refs/heads/main' && ' ' || '--name first-tonne-preview --var API_ORIGIN:https://case-matcher-preview.teshiele-devprasad.workers.dev' }}
       - name: Skipped
         if: env.HAS_TOKEN != 'true'
         run: echo "CLOUDFLARE_API_TOKEN is not set yet, so the website was not deployed to Cloudflare."

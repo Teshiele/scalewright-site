@@ -31,6 +31,11 @@ const PATH_REDIRECTS = {
 
 const JS = 'text/javascript; charset=utf-8';
 
+// The AI and account service. The preview copy of the site talks to a preview copy of the service
+// (set by the deploy workflow), so testing never touches real accounts.
+const LIVE_API = 'https://case-matcher.teshiele-devprasad.workers.dev';
+const apiOf = (env) => (env.API_ORIGIN || LIVE_API).replace(/\/$/, '');
+
 function withHeaders(res, path, host) {
   const out = new Response(res.body, res);
   const h = out.headers;
@@ -55,6 +60,11 @@ export default {
     }
 
     const path = url.pathname;
+
+    // Google sign-in: Google returns to this site's own address, and the service does the rest.
+    if (path === '/auth/google/start') return Response.redirect(`${apiOf(env)}/auth/google/start?from=${encodeURIComponent(url.origin)}`, 302);
+    if (path === '/auth/google/callback') return Response.redirect(`${apiOf(env)}/auth/google/callback${url.search}`, 302);
+
     const to = PATH_REDIRECTS[path];
     if (to) return Response.redirect(new URL(to + url.search, url).toString(), 301);
 
@@ -68,6 +78,14 @@ export default {
     }
 
     const res = await env.ASSETS.fetch(request);
+    // On the preview copy, point pages and scripts at the preview service.
+    const api = apiOf(env), type = res.headers.get('Content-Type') || '';
+    if (api !== LIVE_API && res.status === 200 && /text\/html|javascript/.test(type)) {
+      const body = (await res.text()).split(LIVE_API).join(api);
+      const out = withHeaders(new Response(body, res), path, url.hostname);
+      out.headers.delete('Content-Length'); out.headers.delete('ETag');
+      return out;
+    }
     return withHeaders(res, path, url.hostname);
   },
 };

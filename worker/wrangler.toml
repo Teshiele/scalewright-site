@@ -1,6 +1,8 @@
 # Case matcher: the AI readout behind firsttonne.com/cases/match/.
 # Deployed by .github/workflows/case-matcher.yml. Secrets (set by the workflow
-# from GitHub Actions secrets): ANTHROPIC_API_KEY, TURNSTILE_SECRET.
+# from GitHub Actions secrets): ANTHROPIC_API_KEY, TURNSTILE_SECRET, and once saved RESEND_API_KEY,
+# GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and ADMIN_TOKEN. Branch pushes deploy a separate copy,
+# "case-matcher-preview", with its own account store, for the preview site.
 name = "case-matcher"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
@@ -44,6 +46,8 @@ REVIEW_PER_IP = "2"
 # Email sign-in sends from this address (the domain must be verified in Resend). Secret: RESEND_API_KEY.
 MAIL_FROM = "First Tonne <hello@firsttonne.com>"
 SITE_URL = "https://firsttonne.com"
+# Site addresses Google sign-in may return to (each needs its /auth/google/callback registered with Google).
+SITE_ORIGINS = "https://firsttonne.com"
 # Replies to sign-in and check-in emails go to the published contact mailbox.
 MAIL_REPLY_TO = "hello@teshiele.com"
 
