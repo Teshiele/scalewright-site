@@ -133,6 +133,7 @@
     var pl = me.plan;
     /* the header's Account menu reads these, so it can say who is signed in on every page */
     try { localStorage.setItem('ft-email', me.email || ''); if (pl) localStorage.setItem('ft-plan', pl.label + ' plan'); } catch (e) {}
+    if (window.ftAcct) window.ftAcct();
     M.innerHTML = (pl ? '<p class="small mtop"><b>' + esc(pl.label) + ' plan</b>' + (pl.key === 'beta' ? ', free during the beta' : '') + '. Today: ' + ((pl.used || {}).ask || 0) + ' of ' + pl.ask_day + ' AI answers, ' + ((pl.used || {}).review || 0) + ' of ' + pl.review_day + ' reviews.</p>' : '') +
       '<div class="mhead"><h2>Your projects</h2><button type="button" class="btn sm" id="mnew">New project</button></div>' +
       (me.projects.length ? '<div class="mlist">' + me.projects.map(function (p) {
@@ -222,7 +223,7 @@
     var t = location.hash.match(/^#t=([\w-]{20,64})$/);
     if (t) {
       history.replaceState(null, '', '/me/'); msg('<span class="spin"></span> Signing you in…');
-      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); return cookie(); }).then(function () { if (!goNext()) load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
+      return call('/verify', { t: t[1] }).then(function (r) { localStorage.setItem('ft-sess', r.session); if (window.ftAcct) window.ftAcct(); return cookie(); }).then(function () { if (!goNext()) load(); }).catch(function (e) { msg(esc(e.message) + ' <a href="/me/">Ask for a new link</a>.'); });
     }
     load();
   }); }
