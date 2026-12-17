@@ -71,6 +71,12 @@
  ],
  "sources": [
   {
+   "title": "Problems Reported with Recalled Philips Ventilators, BiPAP Machines, and CPAP Machines",
+   "publisher": "US Food and Drug Administration, Center for Devices and Radiological Health",
+   "date": "2024-01-31",
+   "url": "https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/problems-reported-recalled-philips-ventilators-bipap-machines-and-cpap-machines"
+  },
+  {
    "title": "Federal court enters consent decree against Philips Respironics following recall of certain sleep and respiratory devices",
    "publisher": "US Food and Drug Administration",
    "date": "2024",
@@ -90,5 +96,8 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The weakness was in material qualification for long-term use, found only after years in the field."
+ "gate_note": "The weakness was in material qualification for long-term use, found only after years in the field.",
+ "metrics": {
+  "note": "By the FDA's update of 31 January 2024, the agency had received more than 116,000 medical device reports since April 2021 reportedly associated with the PE-PUR foam breakdown, including 561 reported deaths. No fatalities figure is coded from those reports: the FDA states that \"the incidence, prevalence, or cause of an event cannot typically be determined from this reporting system alone\", and names under-reporting, unverified causation and missing usage data as limits. The public record does not give a total cost for the recall and remediation, so no cost is coded."
+ }
 }

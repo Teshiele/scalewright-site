@@ -90,5 +90,12 @@
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "The first line is shipping; durability and cost at scale are still to be proven."
+ "gate_note": "The first line is shipping; durability and cost at scale are still to be proven.",
+ "metrics": {
+  "years_to_first_plant": 10,
+  "approx": [
+   "years_to_first_plant"
+  ],
+  "note": "Measured from 2014, the year Oxford PV's own announcement says it has been \"developing and working to commercialise this technology since\", to the first commercial shipment to a US customer announced on 5 September 2024, so it is an approximation. The site at Brandenburg an der Havel is described in that announcement as a \"megawatt-scale pilot line\", with gigawatt scale planned at a future high-volume site and no date given, so no nameplate is coded. First market panels are quoted at 24.5% module efficiency against a record of 26.9%. No cost figure is coded: the announcement gives no investment figure and the public record gives no plant cost."
+ }
 }
