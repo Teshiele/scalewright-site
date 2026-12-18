@@ -1,0 +1,538 @@
+{
+ "family": "wafer-test-and-dicing",
+ "title": "Wafer test, thinning and dicing",
+ "challenge": "Thin, probe and cut wafers without cracking or contaminating the die you have already paid for.",
+ "industries": [
+  "Semiconductors and microelectronics",
+  "Power electronics",
+  "MEMS and sensors",
+  "Photonics",
+  "Medical and implantable electronics"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "By the time a wafer reaches this family every peso of process cost is already in it, so each route here is judged on what it destroys rather than on what it makes. That reframes the whole family around one number almost nobody measures early: how much of the wafer the street budget costs you. The incumbent blade is about 15 micrometres thick and in practice needs 300 to 500 micrometres of spacing between die, and on very small die that kerf can consume more than 20 per cent of the usable area. A team with 500 by 500 micrometre die is therefore choosing between dicing routes long before it thinks it is, because the choice is fixed in the mask layout. The second thing worth saying at the start is that THE WEAKEST PART OF EVERY MODERN ROUTE IS AN ADHESIVE, not the silicon: plasma dicing is designed around a tape that loses adhesion above about 100 degrees C, stealth dicing separates die by stretching that tape, and the dicing-before-grinding routes all depend on a tape transfer. And the third is that die strength is a DISTRIBUTION, not a mean. Every non-blade route on this page is sold on chip strength, and assembly fails on the tail.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "blade-dicing",
+   "name": "Blade dicing: a resin-bonded diamond saw cutting each street in turn",
+   "summary": "The wafer is mounted face up on tape in a frame and a thin diamond blade spinning in a water jet cuts along every street, one street at a time. It is the incumbent, and almost every other route on this page is priced against it.",
+   "unit_ops": [
+    "Mount on dicing tape in a frame",
+    "Align to the street pattern",
+    "Saw each street with cooling water",
+    "Rinse and dry",
+    "Expand the tape and pick"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for thick silicon and for devices whose die are large enough that kerf loss does not matter. Both of the plasma-dicing patents on this page describe it as the method they are displacing, which is the cleanest published statement of its costs: US8845854 gives the blade as about 15 micrometres thick and says 300 to 500 micrometres of spacing is often needed between die, and US8796154 says saw kerf can consume over 100 micrometres of usable area, which on very small die can mean a loss above 20 per cent.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "No process novelty at all for a team adopting it: the machines, blades and recipes are bought. The novelty in a scale-up project using this route is in the die design that has to tolerate the chipping, not in the cut.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Bought as a service or a tool with a known recipe, so it carries no development risk",
+    "Works on almost any material thickness, including thick silicon and compound substrates",
+    "Cheapest route when the die are large and the street budget is not scarce",
+    "Blade wear and cut quality are visible and measurable in production"
+   ],
+   "watch_outs": [
+    "Kerf consumes wafer area, which matters most exactly where it is hardest to see, on very small die",
+    "Cooling water and debris recontaminate the surface, so a cleaning step is attached to the route",
+    "Chipping and gouging along die edges can propagate cracks into working circuits",
+    "Cut time rises with the number of streets, because each street is cut separately",
+    "Straight lines only, so die must be rectangular"
+   ],
+   "failure_modes": [
+    "Edge chipping that grows into a crack and disables circuits, worse as the wafer gets thinner",
+    "Blade loading or glazing, which changes the cut without stopping the machine",
+    "Tape adhesion failure, so die move during the cut",
+    "Water or debris ingress into released structures on MEMS and sensor wafers"
+   ],
+   "control": "Spindle speed, feed rate, blade exposure and dress state, water flow and the depth of cut into the tape. The instrument that matters is a measured kerf check and chip size distribution per blade life, not a single pass or fail at the start of the lot.",
+   "safety": "A conventional machine-guarding and water-handling problem rather than a process-chemistry one: rotating tooling, high-pressure water, and slurry containing the ground substrate, which for compound semiconductors means arsenic- or gallium-bearing waste that has to be routed as such.",
+   "patents": {
+    "note": "The route itself is long out of patent. What is read for scale-up purposes is the BACKGROUND of its challengers, which states the incumbent's costs plainly and is quotable.",
+    "examples": [
+     {
+      "number": "US8845854B2",
+      "title": "Laser, plasma etch, and backside grind process for wafer dicing",
+      "assignee": "Applied Materials, Inc.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8845854"
+     },
+     {
+      "number": "US8796154B2",
+      "title": "Method and apparatus for plasma dicing a semi-conductor wafer",
+      "assignee": "Plasma-Therm LLC",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8796154"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure kerf and chip size on your own die at your target thickness, not on a monitor wafer",
+    "Count the wafer area the street budget actually costs you at your die size, and compare it with the die yield you would gain",
+    "Pull die shear and bending strength on sawn die before committing, because that number is what the laser and plasma routes are sold against"
+   ],
+   "sources": [
+    "ap-us8845854",
+    "pt-us8796154"
+   ]
+  },
+  {
+   "id": "laser-grooving-then-blade",
+   "name": "Laser grooving followed by a blade cut (hybrid dicing)",
+   "summary": "A laser removes the metal, low-k dielectric and test structures in the street first, then a blade cuts the silicon underneath. The laser deals with the layers a blade tears, and the blade deals with the bulk the laser is slow at.",
+   "unit_ops": [
+    "Apply a protective coating against debris",
+    "Laser groove the street through the upper layers",
+    "Saw the remaining silicon",
+    "Strip the coating, clean and dry"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard answer where a blade alone delaminates the stack: advanced-node die with low-k dielectric and copper in the street. US8845854 records laser-first and blade-first trenching as the existing dicing-before-grinding practice its own method extends, so by 2014 the hybrid was the thing to beat rather than the novelty.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "One step added to an existing line, and the hard part is the protective coating rather than the laser: the debris the laser throws has to be caught and then removed without attacking the die.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "Cuts metal and dielectric cleanly where a blade tears them",
+    "Keeps the blade for the bulk silicon, where it is fast and cheap",
+    "Both machines are commercially available with supported recipes",
+    "Narrower effective street than a blade alone, because the groove sets the width through the layers"
+   ],
+   "watch_outs": [
+    "A heat-affected zone along the groove wall, which is the specific thing stealth dicing is sold against",
+    "Debris requires a coating step, and the coating requires its own strip and clean",
+    "Two tools and two alignments, so throughput and overlay are both compromises",
+    "Still cuts street by street, so the time penalty of many streets remains"
+   ],
+   "failure_modes": [
+    "Delamination at the low-k interface despite the groove, if the groove depth is wrong for the stack",
+    "Residue left by an incompletely stripped protective coating",
+    "Micro-cracks seeded in the heat-affected zone that only appear in reliability test",
+    "Groove-to-saw misalignment, which leaves a step and concentrates stress"
+   ],
+   "control": "Groove depth and width, pulse energy and overlap, coating thickness, and the registration between the laser pass and the saw pass. US8845854's own laser window for street patterning gives the order of magnitude a project should expect to work in: pulse widths of 10 to 500 femtoseconds (preferred 100 to 400), repetition rates from 80 kilohertz to 1 megahertz, pulse energies of 0.5 to 100 microjoules (preferred 1 to 5), a 3 to 15 micrometre focal spot, scan speeds of 500 millimetres to 5 metres a second, and scribe depths of 5 to 50 micrometres in one or two passes.",
+   "safety": "Class 4 laser containment and fume extraction for the ablated metal and dielectric. The extracted material is the device stack, so the filter waste carries whatever was in the street.",
+   "patents": {
+    "note": "The hybrid is described as prior practice in the plasma patents rather than claimed by them, so freedom to operate questions here sit with the tool vendors' own process patents, which are not examined on this page.",
+    "examples": [
+     {
+      "number": "US8845854B2",
+      "title": "Laser, plasma etch, and backside grind process for wafer dicing",
+      "assignee": "Applied Materials, Inc.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8845854"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cross-section the groove and measure the heat-affected zone, then pull strength on die from the same wafer",
+    "Run the coating strip on a device wafer, not a blank, and look for residue in the released structures",
+    "Check overlay between the two tools across the whole wafer, not only at the centre"
+   ],
+   "sources": [
+    "ap-us8845854"
+   ]
+  },
+  {
+   "id": "laser-mask-plasma-backgrind",
+   "name": "Laser-patterned mask, partial plasma trench, then back-grind to singulate",
+   "summary": "A mask is laid over the die and bumps, a laser opens it only over the streets, a plasma etch cuts a trench part way through, the front mask comes off, and back-grinding from the other side reaches the trench and releases the die. No cut ever passes fully through a supported wafer.",
+   "unit_ops": [
+    "Coat a mask over devices and bumps",
+    "Laser-pattern the mask to expose the streets",
+    "Plasma etch a partial trench",
+    "Remove the front-side mask",
+    "Apply grind tape and back-grind to the trench"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US8845854 (Applied Materials, 2014) claims this sequence for 300 millimetre and larger wafers, and its background gives the reason it exists: plasma dicing alone is limited by the cost of the lithography step and by the difficulty of etching metals such as copper, and the laser mask-patterning step removes the lithography from the loop.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "The heaviest process novelty on this page for a team that does not already run plasma: a mask step, an etch step and a changed grind step, each of which has to be qualified against the die, not against a monitor wafer.",
+    "waste_typical": 10
+   },
+   "strengths": [
+    "No singulated die is ever handled on an unsupported wafer, because singulation happens at the grinder",
+    "Avoids the lithography cost that makes plasma dicing alone expensive",
+    "Kerf is set by the etch, not by a blade, so the street budget drops sharply",
+    "Plasma cuts all streets at once rather than one at a time"
+   ],
+   "watch_outs": [
+    "Mask integrity over bumps is the whole route: US8845854 covers bumps of 10 to 20 micrometres with the mask, and a mask that fails there exposes the die to the etch",
+    "Trench depth must be matched to the final grind target, or the grind either misses the trench or grinds into the die",
+    "Three new steps, each with its own metrology",
+    "Published etch-rate figures in this patent are inconsistent, so take none of them as a design number"
+   ],
+   "failure_modes": [
+    "Trench shallower than the grind target, leaving die joined and tearing at the grinder",
+    "Mask breach over a bump, etching the device",
+    "Front-side mask residue after removal",
+    "Grind-induced damage reaching the active layer on very thin targets"
+   ],
+   "control": "Trench depth against final thickness, mask coverage over the tallest bump, laser parameters for mask patterning and the grind end point. The patent's stated windows: wafers 300 to 800 micrometres thick before grinding (preferred 300 to 600), front-surface kerf of 50 to 200 micrometres (preferred 50 to 100), laser kerf of 2 to 15 micrometres and 6 to 10 in silicon, and a silicon etch rate given in one embodiment as greater than 25 micrometres a minute.",
+   "safety": "Fluorine chemistry handling and abatement for the etch, plus laser containment for the mask step. The grind slurry now carries mask material as well as silicon.",
+   "patents": {
+    "note": "This is a claimed route and the patent is live in the usual term sense, so a project intending to run exactly this sequence at 300 millimetres should expect to have the conversation with the tool vendor rather than design around it. No freedom-to-operate view is offered here.",
+    "examples": [
+     {
+      "number": "US8845854B2",
+      "title": "Laser, plasma etch, and backside grind process for wafer dicing",
+      "assignee": "Applied Materials, Inc.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8845854"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure mask thickness over your tallest bump and etch a wafer that carries real bumps, not planar test structures",
+    "Map trench depth across the wafer and compare the spread with your grind uniformity, because the two tolerances add",
+    "Grind one lot to target and section die at the wafer edge, where both tolerances are worst"
+   ],
+   "sources": [
+    "ap-us8845854"
+   ]
+  },
+  {
+   "id": "plasma-dicing",
+   "name": "Plasma dicing a taped wafer in a frame, all streets at once",
+   "summary": "The thinned wafer is mounted on tape in a rigid frame and etched in a plasma chamber so every street is cut simultaneously. Die shape is set by the mask, not by a saw path, so non-rectangular die become possible.",
+   "unit_ops": [
+    "Thin the wafer and mount on support film in a frame",
+    "Pattern a mask over the die",
+    "Plasma etch through to the support film",
+    "Reduce undercut with a second, slower etch",
+    "Strip residues"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US8796154 (Plasma-Therm, 2014) describes the apparatus and the staged process, and its background states the economics without hedging: saw kerf can consume over 100 micrometres of usable area, which on very small die can be a loss above 20 per cent, and sawing cuts one street at a time so dicing time grows with street count. It names 500 by 500 micrometre devices as the kind of die where this matters.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "note": "Masking and etching are both new to a line that has only ever sawn, and the thermal budget is the constraint that catches teams out: the tape, not the silicon, sets the ceiling.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "Cuts every street at once, so dicing time stops scaling with street count",
+    "Arbitrary die shape, because the mask defines the cut",
+    "Negligible kerf compared with a blade, which is the whole argument on small die",
+    "No chipping or mechanical edge damage, so die strength holds as wafers thin"
+   ],
+   "watch_outs": [
+    "THE TAPE IS THE THERMAL LIMIT: the patent states tape can lose adhesion above about 100 degrees C and keeps its cover ring below about 80, so the process is designed around an adhesive, not around silicon",
+    "Mask cost is the route's economic weakness and is what the laser-mask variants exist to remove",
+    "Metals in the street, copper in particular, are named in the other patent as hard to etch",
+    "Undercut at the film interface needs a second, slower etch to control"
+   ],
+   "failure_modes": [
+    "Tape adhesion loss during etch, releasing die into the chamber",
+    "Undercut at the substrate and film interface that weakens the die edge",
+    "Residue left when the hydrogen-based clean-up step is short",
+    "Clamping or placement error: the patent allows wafer placement to vary by up to 2 millimetres, and the cover ring geometry has to absorb that"
+   ],
+   "control": "Etch chemistry and staging, chuck clamping and temperature, cover ring gap and temperature, and the frame geometry. The patent's stated windows: substrates from 2 inches to 450 millimetres, thinned substrates from a few hundred micrometres down to about 30, a frame-to-substrate gap of about 20 to 30 millimetres, a cover ring to frame gap of roughly 0.5 to 5 millimetres with an optimum of 1.5, a cover ring inner diameter about 5 millimetres larger than the substrate, clamping voltage up to about 10 kilovolts, and selectivity above 200 to 1 for the C4F8 and SF6 time-division-multiplexed process.",
+   "safety": "Fluorinated and chlorinated etch gases, their abatement, and a high-voltage electrostatic chuck. Indium-containing substrates are noted as needing about 180 degrees C, which is above the tape limit and so implies a different carrier scheme entirely.",
+   "patents": {
+    "note": "Apparatus claims on the chamber, the cover ring and the frame handling are the live area here, not the idea of etching a wafer. A team buying a tool buys the licence with it; a team building its own chamber does not.",
+    "examples": [
+     {
+      "number": "US8796154B2",
+      "title": "Method and apparatus for plasma dicing a semi-conductor wafer",
+      "assignee": "Plasma-Therm LLC",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8796154"
+     },
+     {
+      "number": "US7923351B2",
+      "title": "Manufacturing method of semiconductor devices",
+      "assignee": "Panasonic Corporation",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7923351"
+     }
+    ]
+   },
+   "first_tests": [
+    "Instrument the tape, not the wafer: measure adhesion after a full-length etch at your worst-case duty",
+    "Etch a wafer with real street metal, because the published difficulty is with copper and not with silicon",
+    "Measure undercut at the film interface and pull die strength against sawn controls from the same lot"
+   ],
+   "sources": [
+    "pt-us8796154",
+    "pana-us7923351"
+   ]
+  },
+  {
+   "id": "plasma-dice-then-grind-mask-off",
+   "name": "Plasma dice first, then remove the mask by grinding rather than ashing",
+   "summary": "The wafer is thinned, masked and plasma-diced, and then the mask is taken off mechanically by grinding instead of being ashed in the chamber. The change is small and the reason is contamination of the wafers that come after.",
+   "unit_ops": [
+    "Paste protective tape and back-grind",
+    "Form the mask",
+    "Plasma dice through the wafer",
+    "Grind the mask off",
+    "Remove the damaged layer",
+    "Release the tape"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US7923351 (Panasonic, 2011) claims this sequence and its background names the problem precisely: removing the masks by plasma ashing in the same chamber scatters reaction products as particles, which build up and contaminate later wafers. The worked figures are a wafer about 750 micrometres thick thinned to about 60, a resist mask about 5 to 20 micrometres, and chips about 55 micrometres after the mask-removal grind.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "One substituted step rather than a new route, which is why it is worth knowing: the cheapest fix in this family is a change of mask-removal method, not a change of cutting method.",
+    "waste_typical": 7
+   },
+   "strengths": [
+    "Takes a known chamber-contamination mechanism out of the process entirely",
+    "Keeps the plasma advantages on kerf, die shape and edge quality",
+    "Grinding equipment is already present on any thinning line",
+    "Figures are published end to end, which is rare in this family"
+   ],
+   "watch_outs": [
+    "Grinding a mask off means grinding the die face, so the margin between mask thickness and die damage is the whole tolerance",
+    "Adds a grind pass and its own handling of a diced, tape-held wafer",
+    "A damaged-layer removal step is still needed after it",
+    "Only worth doing where ashing contamination is actually the limiting defect"
+   ],
+   "failure_modes": [
+    "Grinding into the device when mask thickness varies across the wafer",
+    "Die loss during handling of an already-singulated wafer",
+    "Residual damaged layer if the removal etch is trimmed for cycle time",
+    "Tape transfer failure between the protective tape and the dicing sheet"
+   ],
+   "control": "Mask thickness uniformity, grind end point against mask thickness, and the depth of the damaged-layer removal. The patent's own sequence gives the margins to work in: 5 to 20 micrometre resist over die that end at about 55 micrometres, with a further thinning of about 50 micrometres attributed to the damaged-layer etch.",
+   "safety": "Grinding a resist-coated device face produces a slurry carrying resist and silicon together, so the waste stream is not the same as a plain thinning slurry and should not be routed as one.",
+   "patents": {
+    "note": "The claim here is the ORDER of steps, which is the kind of claim that is easy to infringe accidentally while thinking you have only changed a cleaning method.",
+    "examples": [
+     {
+      "number": "US7923351B2",
+      "title": "Manufacturing method of semiconductor devices",
+      "assignee": "Panasonic Corporation",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7923351"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map mask thickness across the wafer before trusting any single grind end point",
+    "Count particles on the wafers that follow, which is the defect this route exists to remove, and compare with an ashed control",
+    "Section die after damaged-layer removal to confirm the depth you think you removed"
+   ],
+   "sources": [
+    "pana-us7923351"
+   ]
+  },
+  {
+   "id": "stealth-dicing",
+   "name": "Stealth dicing: a modified layer formed inside the wafer, then separated by tape expansion",
+   "summary": "A laser at a wavelength the material passes is focused inside the wafer to form an internal modified layer. Cracks grow from it toward both surfaces, and the die are separated afterwards by stretching the tape. Nothing is removed, so there is no kerf and no debris.",
+   "unit_ops": [
+    "Mount on expandable tape",
+    "Scan the focused beam to form one or more internal modified layers",
+    "Stack layers through the thickness on thick wafers",
+    "Expand the tape to propagate the cracks and separate"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Hamamatsu Photonics sells the process and the lasers for it and describes four modified-layer modes, ST, HC, BHC and FC, chosen by wafer thickness, chip shape and whether a metal film is present, with a stealth-dicing-before-grinding variant cited for ultra-thin chips below 50 micrometres. EVERY ONE OF THOSE FIGURES AND CLAIMS IS THE VENDOR'S OWN; the page cites no independent testing.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "note": "Process novelty is concentrated in one recipe rather than spread over several steps, which makes it the easiest of the non-blade routes to try, and the hardest to characterise, because the thing you are setting is a crack inside a solid you cannot see into.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Dry process with no cooling water and no debris, which is the argument for released MEMS and sensor structures",
+    "No material removed, so no kerf loss at all",
+    "No heat-affected zone, which is the specific claim made against laser ablation",
+    "No protective coating step to apply and strip"
+   ],
+   "watch_outs": [
+    "All the published performance here is vendor marketing, so none of it should be carried into a design review as data",
+    "The separation happens at tape expansion, so the tape and the expansion step are part of the process window, not accessories",
+    "Metal films on the street change which modified-layer mode works, by the vendor's own account",
+    "Crack propagation is set by the material, so it is a different problem on a compound substrate than on silicon"
+   ],
+   "failure_modes": [
+    "Cracks that do not reach both surfaces, leaving die joined after expansion",
+    "Cracks that wander off the street, taking out the die edge",
+    "Mode chosen for the wrong thickness or metal condition, giving inconsistent separation across one wafer",
+    "Die strength that looks good on an average and poor in the tail, which is what matters in assembly"
+   ],
+   "control": "Focus depth, the number and spacing of stacked modified layers, scan speed, and the expansion rate and temperature of the tape. The honest position for a scale-up team is that the vendor does not publish a wavelength, pulse figure, speed or strength number on this page, so every one of those has to be established in your own trial.",
+   "safety": "Laser containment, and the handling question that follows a dry process: nothing is washed away, so whatever is generated at the surface stays on the wafer until the next step.",
+   "patents": {
+    "note": "Hamamatsu maintains a published patent-information page for this technology, which is the right starting point for a team considering it. Because the route's specifics on this page come from a vendor rather than from a granted claim this run examined, no patent example is listed, and that silence is deliberate.",
+    "examples": []
+   },
+   "first_tests": [
+    "Pull die bending strength in distribution, not as a mean, against a sawn control from the same wafer lot",
+    "Run the mode the vendor recommends on a wafer that carries your real street metal",
+    "Vary tape expansion rate and temperature deliberately, because separation, not the laser pass, is where this route fails"
+   ],
+   "sources": [
+    "hama-sd"
+   ]
+  },
+  {
+   "id": "wafer-probe-test",
+   "name": "Wafer-level probe test before singulation",
+   "summary": "Every die is contacted electrically while still in the wafer, so bad die are identified before anyone pays to package them. It is not a cutting route, and it belongs on this page because the order of test and cut decides what the later steps cost.",
+   "unit_ops": [
+    "Load the wafer onto the prober chuck",
+    "Align and plant the probe card on the pads",
+    "Apply overdrive to wipe through pad oxide",
+    "Run the test program and map the result",
+    "Ink or map the failing die"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US5811982 (IBM, 1998, now also assigned to Tokyo Electron) sets out why probe-card design is the hard part, and its background is a catalogue of the compromises still being made: wire-cantilever cards are expensive and easily damaged with fragile wires each aligned to a contact, suit only perimeter-contact devices, are much larger than the chip and test one device at a time; flexible film bump probes do not wipe the contact, so resistance can be high; silicon-etched cantilevers are limited because the space between contacts must also carry fan-out wiring; and a wire probe in compliant polymer is limited at temperature by the polymer's glass transition and by thermal expansion mismatch.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "note": "For a new device the novelty is not the prober but the test program and the pad layout it needs, and that is usually underestimated: a pad that cannot be probed makes the whole wafer untestable without changing the mask.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Stops bad die before packaging, which is where the cost sits",
+    "Gives a wafer map, so process problems are located spatially rather than inferred",
+    "Allows known-good-die sorting, which stacked and multi-die products depend on",
+    "Can be done at temperature, which catches a class of failures assembly test never sees"
+   ],
+   "watch_outs": [
+    "Probing damages the pad: overdrive is what cuts through oxide, and it is also what leaves a scrub mark the assembly step then has to bond through",
+    "Card cost and lead time are set by pin count and pitch, and both are decided by a mask layout you fix early",
+    "The 1998 patent prints NO probe pitch, contact force, overdrive, probe count, temperature range or planarity tolerance, which is the usual pattern in this literature: the mechanism is published and the window is not",
+    "Testing one device at a time is a throughput limit that parallel cards exist to break"
+   ],
+   "failure_modes": [
+    "Pad damage that passes probe and fails wire bond or bump attach later",
+    "Probe planarity drift, so one corner of the card under-contacts and reads as a cluster of bad die",
+    "High contact resistance where the probe does not wipe, giving false failures",
+    "Thermal expansion mismatch between card and wafer at temperature, pulling probes off pad"
+   ],
+   "control": "Overdrive, planarity, contact resistance monitoring, and cleaning interval for the probe tips. Because the published literature gives no window, the practical control is a correlation study against final test on the same die, repeated as the card wears.",
+   "safety": "A low-hazard step. The real exposure is commercial rather than physical: a miscalibrated card quietly scraps good wafers, and the loss is recognised long after the lot has moved on.",
+   "patents": {
+    "note": "Probe-card patents are dense, actively litigated, and mostly about the mechanical form of the contact. A device team does not design around them; it buys a card. The reason to read one is that its background is the clearest public statement of what any card trades away.",
+    "examples": [
+     {
+      "number": "US5811982A",
+      "title": "High density cantilevered probe for electronic devices",
+      "assignee": "International Business Machines Corporation",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5811982"
+     }
+    ]
+   },
+   "first_tests": [
+    "Correlate probe results against final test on the same die before you trust the map",
+    "Bond or bump through a probed pad and pull it, because the pad damage shows up in assembly, not in test",
+    "Re-measure planarity and contact resistance after a realistic number of touchdowns, not when the card is new"
+   ],
+   "sources": [
+    "ibm-us5811982"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Large die, thick silicon, no scarcity of street area, and a line that already saws",
+   "prefer": "blade-dicing",
+   "why": "There is no development risk and no case to answer. The other routes earn their cost from kerf, die strength or street count, and none of those binds here."
+  },
+  {
+   "if": "Advanced-node die with copper and low-k dielectric in the street",
+   "prefer": "laser-grooving-then-blade",
+   "why": "A blade alone delaminates the stack and plasma struggles with street metal, so removing the upper layers with a laser and the bulk with a blade is the route both other families' patents treat as the practice to beat."
+  },
+  {
+   "if": "Very small die, many streets, and area loss that is material to the business case",
+   "prefer": "plasma-dicing",
+   "why": "Kerf becomes negligible and dicing time stops scaling with street count, which is exactly the pair of costs the saw imposes on small die."
+  },
+  {
+   "if": "Released MEMS or sensor structures that cannot tolerate water, debris or a heat-affected zone",
+   "prefer": "stealth-dicing",
+   "why": "It is the only route on this page that removes no material and uses no cooling water. Treat its published performance as vendor claims and establish the window yourself."
+  },
+  {
+   "if": "Target die thickness below about 60 micrometres",
+   "prefer": "laser-mask-plasma-backgrind",
+   "why": "Nothing is singulated until the grinder reaches the trench, so an already-fragile wafer is never handled with free die on it."
+  },
+  {
+   "if": "Chamber particle counts are the limiting defect after plasma dicing",
+   "prefer": "plasma-dice-then-grind-mask-off",
+   "why": "It changes only the mask-removal method, and that is the published mechanism behind the particle build-up. The cheapest fix in this family is usually not a new cutting route."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published die-strength distribution comparing blade, laser hybrid, plasma and stealth dicing on the same wafer lot",
+   "why_thin": "Every route on this page is sold on chip strength and not one source consulted prints a strength value, let alone a distribution; Hamamatsu claims high bending strength with no number and no independent test, and the Applied Materials and Plasma-Therm patents argue from edge-chipping mechanisms rather than from measured strength.",
+   "source": "hama-sd"
+  },
+  {
+   "idea": "Dicing routes designed around a carrier that tolerates process temperature, instead of around tape that does not",
+   "why_thin": "Plasma dicing's whole thermal budget is set by an adhesive losing grip above about 100 degrees C, and the same patent notes indium-containing substrates may need about 180 degrees C, a condition its own carrier cannot meet. The gap is stated in the patent and left open by it.",
+   "source": "pt-us8796154"
+  },
+  {
+   "idea": "A probe-card process window published as numbers rather than as mechanisms",
+   "why_thin": "The clearest public account of probe-card design trade-offs prints no probe pitch, contact force, overdrive, probe count, temperature range or planarity tolerance at all, so every device team re-derives the same window privately.",
+   "source": "ibm-us5811982"
+  },
+  {
+   "idea": "Non-rectangular die exploited as a design freedom rather than treated as a dicing curiosity",
+   "why_thin": "Mask-defined cutting removes the straight-line constraint and the plasma patent states it plainly, but the sources consulted describe arbitrary die shape as a capability of the tool and give no example of a product laid out to use it.",
+   "source": "pt-us8796154"
+  }
+ ],
+ "source_list": {
+  "ap-us8845854": {
+   "title": "Laser, plasma etch, and backside grind process for wafer dicing (US 8,845,854 B2)",
+   "publisher": "Applied Materials, Inc., via Google Patents",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8845854"
+  },
+  "pt-us8796154": {
+   "title": "Method and apparatus for plasma dicing a semi-conductor wafer (US 8,796,154 B2)",
+   "publisher": "Plasma-Therm LLC, via Google Patents",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8796154"
+  },
+  "pana-us7923351": {
+   "title": "Manufacturing method of semiconductor devices (US 7,923,351 B2)",
+   "publisher": "Panasonic Corporation (originally Matsushita Electric Industrial), via Google Patents",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7923351"
+  },
+  "ibm-us5811982": {
+   "title": "High density cantilevered probe for electronic devices (US 5,811,982 A)",
+   "publisher": "International Business Machines Corporation, via Google Patents",
+   "year": 1998,
+   "url": "https://patents.google.com/patent/US5811982"
+  },
+  "hama-sd": {
+   "title": "Stealth Dicing technology",
+   "publisher": "Hamamatsu Photonics (vendor page)",
+   "year": 2026,
+   "url": "https://www.hamamatsu.com/us/en/product/lasers/laser-related-products/stealth-dicing-technology.html"
+  }
+ }
+}
