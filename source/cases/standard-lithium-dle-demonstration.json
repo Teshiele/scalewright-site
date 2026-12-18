@@ -1,0 +1,113 @@
+{
+ "slug": "standard-lithium-dle-demonstration",
+ "title": "Standard Lithium's demonstration plant: four years of running, and the process changed underneath it",
+ "org": "Standard Lithium Ltd., at LANXESS's South Plant",
+ "tech": "Direct lithium extraction from post-bromine tail brine, producing high-purity lithium chloride",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2020–2026",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "timing",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "ip",
+  "customers"
+ ],
+ "summary": "Direct lithium extraction promises to pull lithium out of brine in hours instead of the eighteen months an evaporation pond takes, and the cheapest way to test it is on somebody else's brine. Standard Lithium commissioned an industrial-scale demonstration plant in May 2020 at LANXESS's South Plant in El Dorado, Arkansas, extracting lithium from the tail brine left after bromine production and making high-purity lithium chloride. By its own 2024 annual filing the plant had operated for over four years, and two things in that filing are what make this a gate B case rather than a success story. THE PROCESS CHANGED UNDERNEATH THE PLANT: the company shifted from the LiSTR process the plant was built to demonstrate to Lithium Selective Sorption. And the demonstration itself was still the thing being funded, at a cost the filing states plainly, USD 9.924 million of demonstration plant operating costs in financial year 2024 and USD 13.974 million the year before. The filing's own words are that extensive testing has LARGELY supported the commercial viability of DLE and that the next phase aims to VALIDATE that viability, which is a careful way of saying the gate has not been passed. A lawsuit alleging misstatements about the plant's lithium recovery percentage was outstanding, with no provision recorded; that allegation is unproven and is recorded here as an allegation, not as a finding.",
+ "timeline": [
+  [
+   "May 2020",
+   "The industrial-scale DLE demonstration plant is commissioned at LANXESS's South Plant, El Dorado, Arkansas."
+  ],
+  [
+   "FY2023",
+   "Demonstration plant operating costs of USD 13.974 million for the year."
+  ],
+  [
+   "FY2024",
+   "Demonstration plant operating costs of USD 9.924 million; the plant has operated for over four years."
+  ],
+  [
+   "FY2024",
+   "The company shifts from the LiSTR process to Lithium Selective Sorption, and demonstration plant staff become company employees."
+  ],
+  [
+   "FY2024",
+   "Equinor pays an initial USD 30 million in cash; the company holds USD 52.893 million at 30 June 2024."
+  ],
+  [
+   "As at 30 June 2024",
+   "A lawsuit alleging misstatements about the plant's lithium recovery percentage is outstanding, with no provision recorded."
+  ]
+ ],
+ "lessons": [
+  "A DEMONSTRATION PLANT IS NOT A FREE OPTION: this one cost USD 13.974 million to operate in one year and USD 9.924 million in the next, and that is operating cost, not capital. Four years of demonstrating is four years of that.",
+  "When the process changes while the demonstration plant is running, the hours already logged do not all carry forward. Ask which of them were run on the process you now intend to build.",
+  "Read a filing's qualifiers as the finding: largely supported, and a next phase intended to validate, is a company telling its own investors the gate is still open.",
+  "Testing on a host's by-product stream is the cheapest brine you will ever get, and it is also a feedstock you do not control. The next plant's brine is a different brine.",
+  "Where a recovery figure is disputed in litigation, the honest record states the allegation, states that no provision was taken, and codes nothing from it."
+ ],
+ "questions": [
+  "What has our demonstration plant cost to OPERATE each year, and for how many more years are we willing to pay that?",
+  "How many of our logged operating hours were run on the process we now intend to commercialise?",
+  "Is the feedstock our pilot runs on the feedstock the commercial plant will have, and who owns it?",
+  "Which recovery or yield figure have we published, on what basis, and would it survive being read back to us line by line?"
+ ],
+ "lesson": "Four years of demonstration, then the process changed: ask how many of the logged hours were run on the process you now intend to build.",
+ "chapters": [
+  6,
+  7,
+  12
+ ],
+ "keywords": [
+  "lithium",
+  "direct lithium extraction",
+  "DLE",
+  "brine",
+  "LANXESS",
+  "El Dorado Arkansas",
+  "LiSTR",
+  "demonstration plant",
+  "Standard Lithium",
+  "Equinor"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "no",
+  "capital_raised_usd_m": 30,
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Figures are taken from Standard Lithium's own Management's Discussion and Analysis for the financial year ended 30 June 2024, filed with the SEC. Demonstration plant OPERATING costs were USD 9.924 million in FY2024 and USD 13.974 million in FY2023; those are operating costs, not plant capital, so no cost_final is coded, and the filing states no capital cost for the plant at all. capital_raised_usd_m is coded as a lower bound of 30 on the initial cash payment from Equinor alone; the same year also brought USD 21.309 million gross from an at-the-market programme (USD 1.663 million of transaction costs) and USD 1.463 million from option exercises, with USD 52.893 million of cash at 30 June 2024, and South West Arkansas exploration and evaluation costs of USD 40.249 million for the year, which belong to a different project. The filing states NO throughput, NO capacity, NO cumulative operating hours and NO quantity of lithium produced for the demonstration plant, which is why nameplate is partly: four years of operation is stated and a rate is not."
+ },
+ "sources": [
+  {
+   "title": "Management's Discussion and Analysis for the year ended June 30, 2024 (Exhibit 99.2 to Form 40-F)",
+   "publisher": "Standard Lithium Ltd. (U.S. Securities and Exchange Commission)",
+   "date": "2024-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1537137/000141057824001622/sli-20240630xex99d2.htm"
+  },
+  {
+   "title": "Management's Discussion and Analysis for the year ended June 30, 2023 (Exhibit 99.2 to Form 40-F)",
+   "publisher": "Standard Lithium Ltd. (U.S. Securities and Exchange Commission)",
+   "date": "2023-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/1537137/000110465923103034/sli-20230630xex99d2.htm"
+  }
+ ],
+ "checked": "2026-12-18"
+}

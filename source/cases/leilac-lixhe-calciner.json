@@ -1,0 +1,62 @@
+{
+ "slug": "leilac-lixhe-calciner",
+ "title": "LEILAC at Lixhe: the pilot that was never pushed to its limit",
+ "org": "LEILAC (Calix and HeidelbergCement, with EU funding)",
+ "tech": "Indirect calcination: limestone heated through a steel wall so the process CO2 leaves separately from the furnace exhaust",
+ "sector": "heavy-industry",
+ "country": "Belgium",
+ "years": "2016\u20132026",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": ["C"],
+ "outcome": "setbacks",
+ "failures": ["what-went-right", "unit-economics", "market"],
+ "roles": ["engineer", "policy", "board", "investor"],
+ "topics": ["money", "customers"],
+ "summary": "About 60 per cent of a cement plant's carbon dioxide comes out of the limestone itself rather than the fuel, so LEILAC redesigned the pre-calciner to heat the limestone indirectly: the furnace gases stay on one side of a steel wall and the process CO2 comes off the other side already fairly pure, with no solvent and no absorber. The pilot was built into HeidelbergCement's working plant at Lixhe in Belgium, sized at about 5 per cent of a typical plant's throughput, and finished on schedule and under budget. It separated CO2, it did not hurt the host plant's clinker production, it ran safely, and it retired the main technical risks on feed materials, corrosion, scale and reactor materials. What the final EU report also records is that the pilot was never pushed to its maximum capacity, which is exactly the evidence a gate B review is supposed to demand. The answer to that gap is LEILAC2 at Hannover, about four times the scale and roughly 100 kilotonnes of CO2 a year, which took its final investment decision in March 2022 after a value-engineering round cut the design cost.",
+ "timeline": [
+  ["1 January 2016", "LEILAC starts, with EUR 11.93m of EU money against a total cost of EUR 20.97m."],
+  ["2019\u20132021", "Final reporting period: CO2 separated, host plant unaffected, no safety incidents, main technical risks retired."],
+  ["1 April 2020", "LEILAC2 starts, aimed at demonstration scale at Hannover."],
+  ["March 2021", "LEILAC2's basis of design assessed and approved."],
+  ["30 June 2021", "LEILAC ends; the pilot has not been run to maximum capacity."],
+  ["March 2022", "LEILAC2 reaches its final investment decision."],
+  ["September 2022", "A value-engineering round cuts the cost and the revised design is approved."],
+  ["30 November 2026", "LEILAC2's scheduled end."]
+ ],
+ "lessons": [
+  "A pilot that proves the chemistry has not proved the plant: the EU's own final report records that this one was never run to its maximum capacity, and that is a gate B finding, not a footnote.",
+  "Retiring named technical risks one by one, feed materials, corrosion, scale and reactor materials, is what a pilot is for, and is worth more to the next decision than a headline capture rate.",
+  "Building the pilot inside a customer's working plant answers the question a standalone rig never can, whether the host's own product is affected.",
+  "A cost per tonne is a design output: the value-engineering round between the basis of design and the investment decision cut the number that the decision was taken on."
+ ],
+ "questions": [
+  "Has our pilot ever been run at its own maximum rate, or only at the rate that produced the data we wanted?",
+  "Which named technical risks has the pilot actually retired, and which are still open at the next scale?",
+  "Has a customer run our material or our equipment inside their own process, and did their product change?",
+  "What is our cost per tonne after value engineering, and is that the number the investment decision will use?"
+ ],
+ "lesson": "A pilot that proves the chemistry has not proved the plant: this one was never run to its maximum capacity, and the EU's own report says so.",
+ "chapters": [7, 10, 22],
+ "keywords": ["cement", "calcination", "LEILAC", "Calix", "HeidelbergCement", "Lixhe", "Hannover", "carbon capture", "pilot plant", "Horizon 2020"],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "The EU's reporting page for grant 654465 gives a total cost of EUR 20,970,635 and an EU contribution of EUR 11,932,231 for the Lixhe pilot, and the page for grant 884170 gives about EUR 34.7 million and about EUR 16.0 million for LEILAC2 at Hannover; no source converts either to US dollars, so no cost field is coded. The pilot was sized at about 5 per cent of a typical cement plant's throughput and LEILAC2 at roughly 100 kilotonnes of CO2 a year, about 20 per cent of a typical plant's emissions. Nameplate is recorded as partly for the plain reason the final report gives: the pilot was not pushed to its maximum capacity, so no source states a run at the design rate. No CO2 purity figure, capture rate or operating-hours count is published on either page. LEILAC2's reporting puts operating cost at about EUR 10 a tonne of CO2 and a first-of-a-kind total of about EUR 20 to 25 a tonne once compression and depreciation are counted, which are estimates rather than measured costs."
+ },
+ "sources": [
+  {
+   "title": "Periodic reporting for period 4 \u2014 LEILAC (Low Emissions Intensity Lime and Cement), grant 654465",
+   "publisher": "European Commission, CORDIS",
+   "date": "2021-06-30",
+   "url": "https://cordis.europa.eu/project/id/654465/reporting"
+  },
+  {
+   "title": "Periodic reporting for period 3 \u2014 LEILAC2 (Low Emissions Intensity Lime And Cement 2: Demonstration Scale), grant 884170",
+   "publisher": "European Commission, CORDIS",
+   "date": "2023-09-30",
+   "url": "https://cordis.europa.eu/project/id/884170/reporting"
+  }
+ ],
+ "checked": "2026-12-18"
+}
