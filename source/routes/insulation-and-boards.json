@@ -1,0 +1,724 @@
+{
+  "family": "insulation-and-boards",
+  "title": "Insulation, boards and panels",
+  "challenge": "Foam, press or spin a board to thermal and fire performance, at a price per square metre.",
+  "industries": [
+    "construction materials",
+    "heavy industry",
+    "chemicals",
+    "appliances and cold chain",
+    "oil and gas",
+    "building retrofit"
+  ],
+  "updated": "2026-12-18",
+  "why_it_matters": "Insulation is sold by the square metre and specified by three numbers: thermal conductivity, fire class and compressive strength. No route gives all three cheaply, and that is the whole shape of this family. A mineral route gets the fire class for nothing and pays in density and freight. A foam route gets the thermal number and spends the next forty years arguing about its blowing agent. A vacuum panel beats every foam by a factor of five and cannot be cut. An aerogel blanket goes where nothing else fits and costs accordingly. Two things are worth reading on every route here. The first is where the performance is actually set: in the melt temperature, the blowing agent, the isocyanate index or the gas pressure inside a sealed bag, and each of those is a different kind of engineering problem. The second is what the route throws away, because in this family the by-product fraction is unusually large and unusually visible, from mineral wool shot that can be half the raw mass to a laminator's edge trim.",
+  "evidence_ids": [
+    "rand-pioneer-cost",
+    "csb-dust-2006",
+    "iea-manufacturing-2023"
+  ],
+  "routes": [
+    {
+      "id": "stone-wool-cupola",
+      "name": "Stone wool: cupola melt and rotor fiberisation",
+      "summary": "Charge rock and slag with coke into a cupola, tap the melt onto spinning rotors, catch the fibre in a blow chamber, spray binder and cure it in an oven. The oldest board route still running and the one that sets the fire-performance benchmark.",
+      "unit_ops": [
+        "raw material storage and charging in layers",
+        "cupola melting",
+        "rotor fiberisation (Powell) or concave rotor with air or steam attenuation (Downey)",
+        "blow chamber collection and shot separation",
+        "binder and oil spray",
+        "compression and curing oven",
+        "cooling section",
+        "longitudinal and transverse cutting, optional vapour barrier"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The standard mineral wool route. EPA AP-42 section 11.18 describes a cupola charged in alternating layers at about 5 to 6 parts mineral to 1 part coke, melting at 1300 to 1650 degrees C (2400 to 3000 degrees F), with the binder baked by hot air at 150 to 320 degrees C (300 to 600 degrees F).",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 90,
+        "waste_typical": 15,
+        "note": "Solids in, solids out, with a large and unavoidable non-fibre fraction. AP-42 says shot, the non-fiberised globules, can be as much as half the mass of raw wool, so the yield question is settled before any process improvement."
+      },
+      "strengths": [
+        "Feedstock can be slag, rock or both, so the raw material cost is low and regionally flexible",
+        "The product is mineral, so fire performance needs no additive",
+        "Fibre diameter and density are set by rotor speed and conveyor speed, both adjustable without stopping",
+        "A cupola runs continuously for long campaigns, which is what makes the cost per square metre work"
+      ],
+      "watch_outs": [
+        "Shot. Up to half the raw wool mass is non-fibre and must be separated by gravity, which sizes the blow chamber and the handling plant",
+        "Cupola emissions are the plant's licence condition, not a detail: AP-42 gives uncontrolled filterable particulate at 8.2 kg/Mg of product from the cupola, falling to 0.051 kg/Mg with a fabric filter",
+        "Phenol-formaldehyde binder brings a formaldehyde question to the curing oven that will not go away",
+        "An oil is applied in almost all cases to suppress dust, which has to be compatible with everything downstream"
+      ],
+      "failure_modes": [
+        "Coke ratio drift, which moves the melt temperature and with it the fibre diameter",
+        "Rotor wear, which coarsens the fibre and raises shot",
+        "Binder undercure at the mat centre, seen as delamination weeks later in the customer's hands",
+        "A blow chamber filter blinding, which backs up into the fiberising hall"
+      ],
+      "control": [
+        "Melt temperature at the tap, continuously",
+        "Fibre diameter and shot content on samples from the blow chamber",
+        "Curing oven air temperature and mat residence time",
+        "Loss on ignition of the cured board, the standard proxy for binder content"
+      ],
+      "safety": [
+        "Molten mineral at up to 1650 degrees C with a water-cooled cupola: the classic hazard is water reaching the melt",
+        "Cupola gas carries carbon monoxide at 125 kg/Mg of total feed charged by AP-42's table, and hydrogen sulphide at 1.5",
+        "Respirable fibre and dust across the whole hall",
+        "Formaldehyde at the curing oven"
+      ],
+      "first_tests": [
+        "Measure shot on your actual feedstock before sizing anything, because it decides the mass balance",
+        "Run the binder through a full cure trial at mat centre, not at the surface",
+        "Check the particulate figures against the permit you expect to hold, with and without a filter",
+        "Trial the slag you can actually buy, not a reference rock"
+      ],
+      "patents": {
+        "note": "Filings in stone wool are about rotor geometry, binder chemistry and emission control rather than the route; the melt and spin arrangement has been public for a century.",
+        "examples": []
+      },
+      "sources": [
+        "epa-ap42-mineralwool"
+      ]
+    },
+    {
+      "id": "glass-wool-rotary",
+      "name": "Glass wool: rotary spin from a glass melt",
+      "summary": "Melt batch or cullet in a furnace, flow it through small holes in a rapidly rotating cylinder, break the fibres with an air stream, spray a thermosetting binder as they form and cure the mat in an oven. The dominant insulation route by volume.",
+      "unit_ops": [
+        "batch and cullet handling",
+        "electric, recuperative, regenerative or unit melter furnace",
+        "forehearth and bushing",
+        "rotary spinner fiberisation with air attenuation",
+        "binder spray onto forming fibre",
+        "mat collection on a conveyor",
+        "curing oven",
+        "cutting, facing and roll or batt packaging"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "AP-42 section 11.13 calls rotary spin the newer of the two processes and says it dominates the industry, with melting at 1500 to 1700 degrees C (2700 to 3100 degrees F) and electric furnaces used only for wool glass fibre. Its table gives finished product densities of 8.2 to 9.3 kg/m3 for R-19 batt, 9.1 to 12.3 for R-11, 54.5 to 65.7 for ductboard and 118.5 kg/m3 (7.4 lb/ft3) for heavy density board.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": false,
+        "balances_pct_typical": 92,
+        "waste_typical": 10,
+        "note": "A glass furnace with a forming line on the end. The furnace is the capital and the campaign life of its refractory is the plant's real schedule."
+      },
+      "strengths": [
+        "Very low product density, which is what makes the thermal performance per kilogram and the freight cost work",
+        "Cullet can be a large part of the batch, so the feed is cheap and partly recycled",
+        "The same line makes batt, roll and board by changing density and facing",
+        "Electric melting is available and AP-42 puts its furnace particulate at 0.25 kg/Mg against 11 to 15 for gas-fired, which matters for a permit"
+      ],
+      "watch_outs": [
+        "Furnace choice is the whole project: AP-42's four furnace types differ by more than an order of magnitude in particulate",
+        "The binder is a formulation, not an ingredient - AP-42 names phenol-formaldehyde resin, water, urea, lignin, silane and ammonia - and every component has a downstream consequence",
+        "Forming particulate is high: the table gives 17.81 kg/Mg for R-19 and 27.72 for ductboard at the rotary spin step",
+        "The page gives no curing temperature for glass wool, so the oven has to be established by trial rather than copied"
+      ],
+      "failure_modes": [
+        "Spinner hole wear or blockage, which puts coarse fibre or unfiberised glass into the mat",
+        "Binder cure drift with line speed, showing up as recovery loss when the roll is opened",
+        "Refractory wear ending a campaign early, which is a capital event, not a maintenance one",
+        "Density variation across the mat width, which fails the thermal declaration rather than the strength test"
+      ],
+      "control": [
+        "Melt temperature and furnace bottom temperature",
+        "Fibre diameter on samples from forming",
+        "Mat weight per square metre, continuously, across the width",
+        "Loss on ignition for binder content, and recovery thickness after compression"
+      ],
+      "safety": [
+        "Molten glass and a hot forming hood",
+        "Respirable fibre during forming, cutting and packing",
+        "Formaldehyde and ammonia around the binder system and the oven",
+        "Compressed air at the attenuation ring with the noise exposure that goes with it"
+      ],
+      "first_tests": [
+        "Choose the furnace against the permit, not against the capital cost, and get the particulate figures in front of the regulator early",
+        "Establish the cure window yourself, since the public record does not give one",
+        "Measure recovery after compression on the real packaging, because that is what the customer sees",
+        "Trial the cullet stream you can actually secure for ten years"
+      ],
+      "patents": {
+        "note": "The patent traffic in glass wool is in spinner design, binder chemistry and bio-soluble fibre composition; the rotary spin route itself is long public.",
+        "examples": []
+      },
+      "sources": [
+        "epa-ap42-glassfiber"
+      ]
+    },
+    {
+      "id": "eps-block-moulding",
+      "name": "Expanded polystyrene: pre-expansion, ageing and block moulding",
+      "summary": "Steam expandable beads to the density you want, let them age so the pentane and air balance, fill a block mould and fuse them with steam, then hot-wire the block into boards. The cheapest board per unit of thermal resistance and the one most constrained by its own logistics.",
+      "unit_ops": [
+        "bead storage",
+        "pre-expander with steam",
+        "fluid bed drying",
+        "ageing silos or bags",
+        "block mould filling",
+        "steam fusion and demould",
+        "block conditioning",
+        "hot-wire cutting to board"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The standard EPS board route. US7358280B2 gives pre-expansion as steam at 100 to 120 degrees C, 50 to 200 kPa, for 5 to 120 seconds, taking bead density to about 193 down to 8 kg/m3; its own examples pre-expanded at 70 kPa for 20 seconds to 34 and 19 kg/m3, then moulded in a 300 x 300 x 50 mm cavity with set pressure 100 kPa and 8 seconds of steam, giving moulded densities of 19.5 to 37 kg/m3 and cross-breaking strengths of 176 to 330 N by CEN 12089.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 95,
+        "waste_typical": 8,
+        "note": "Almost all the waste is cutting offcut, which is reground and fed back. The process risk is not yield, it is the ageing step's effect on scheduling."
+      },
+      "strengths": [
+        "Lowest cost per unit of thermal resistance of any board here",
+        "Density is a dial: the same bead makes 8 to 193 kg/m3 depending only on pre-expansion",
+        "Offcut is recyclable into the same product, which few other boards manage",
+        "Equipment is standard and available second-hand, so entry capital is low"
+      ],
+      "watch_outs": [
+        "Ageing is the hidden constraint. US7358280B2's background says pre-expanded beads must be aged at least about an hour and generally 8 to 24 hours, need large vented bags and considerable storage space, and must then be used within 2 to 24 hours",
+        "Pentane. The same background notes the released vapour is an environmental and safety hazard needing ventilation to avoid explosive mixtures",
+        "Dimensional stability after moulding: the block has to condition before cutting or the board shrinks in service",
+        "Steam demand is lumpy, which sizes the boiler on the peak rather than the average"
+      ],
+      "failure_modes": [
+        "Beads used too early or too late in the ageing window, giving poor fusion or collapse",
+        "Incomplete fusion at the block centre, invisible until the board is cut and tested",
+        "Pentane accumulation in a silo or a poorly ventilated store",
+        "Hot-wire cutting dimensional drift as the block continues to shrink"
+      ],
+      "control": [
+        "Pre-expanded bead density, every batch",
+        "Ageing time, logged per lot, which is also the production schedule",
+        "Fusion by fracture surface examination on cut boards",
+        "Block dimensions over time after moulding, before cutting"
+      ],
+      "safety": [
+        "Pentane is flammable and is released at every step from pre-expansion to ageing to moulding: area classification and ventilation are the design, not an addition",
+        "Steam at the moulder",
+        "Styrene and decomposition products from hot-wire cutting",
+        "Large quantities of a combustible product in store, which is a fire load the insurer will price"
+      ],
+      "first_tests": [
+        "Measure the real ageing window for your bead grade, because the whole plant layout follows from it",
+        "Prove fusion at the block centre at the fastest cycle you intend to run",
+        "Map pentane concentration in every enclosed space during a normal shift",
+        "Hold cut boards for weeks and measure dimensional change before quoting a tolerance"
+      ],
+      "patents": {
+        "note": "The interesting filings here are not about the route but about removing its constraints, above all the ageing step.",
+        "examples": [
+          {
+            "number": "US7358280B2",
+            "title": "Process for processing expandable polymer particles and foam article thereof",
+            "assignee": "Nova Chemicals International SA",
+            "year": 2008,
+            "url": "https://patents.google.com/patent/US7358280"
+          }
+        ]
+      },
+      "sources": [
+        "us7358280"
+      ]
+    },
+    {
+      "id": "xps-extrusion",
+      "name": "Extruded polystyrene: direct gas injection and board extrusion",
+      "summary": "Melt polystyrene, inject the blowing agent into the melt under pressure, and extrude a continuous plank that foams as it leaves the die. One step instead of three, a closed-cell board with higher compressive strength, and a forty-year argument about the blowing agent.",
+      "unit_ops": [
+        "resin and additive feeding",
+        "primary extruder melting",
+        "blowing agent injection into the melt",
+        "cooling extruder or melt cooler",
+        "slot die and forming plates",
+        "haul-off and edge trim",
+        "surface planing or skin treatment",
+        "cut to length and packaging"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The standard XPS route. US8092727B2 describes horizontally extruded plank, with its main example blown with carbon dioxide and a minor amount, 0.35 pph, of isobutane; it gives board densities generally as 16 to 100 kg/m3, 41 kg/m3 in its comparison row, and example boards 100 to 110 mm thick.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": false,
+        "balances_pct_typical": 88,
+        "waste_typical": 12,
+        "note": "Continuous, fluid and single-step, which is the attraction. The uncertainty sits entirely in the blowing agent: changing it changes the cell structure, the ageing behaviour and the declared thermal value together."
+      },
+      "strengths": [
+        "One continuous step against EPS's pre-expansion, ageing and moulding: US8092727B2's background calls the bead route a complex method involving multiple heating and cooling steps and costly moulds",
+        "Closed-cell structure gives higher compressive strength and low water uptake, which is why it goes under slabs and in inverted roofs",
+        "Smooth extruded skin needs no facer",
+        "Density is tunable from 16 to 100 kg/m3 on the same line"
+      ],
+      "watch_outs": [
+        "Blowing agent regulation has rewritten this route twice, from CFCs to HCFCs to hydrocarbons and CO2, and each change cost thermal performance that had to be won back",
+        "Carbon dioxide diffuses out fast, so the declared lambda depends on an ageing protocol rather than a fresh measurement",
+        "The background notes prior foams used chlorofluoro hydrocarbons whose slow diffusion left cells above one atmosphere, which is precisely the effect a CO2 board does not get",
+        "Thick boards are hard: the heat has to leave through the skin, and the published die-face pressing temperatures of about 50 to 200 degrees C are a narrow window"
+      ],
+      "failure_modes": [
+        "Cell collapse or corrugation at the die when melt temperature and pressure drift apart",
+        "Blowing agent loss during storage taking the board below its declared thermal value",
+        "Skin tearing at high line speed, which shows as water uptake in service",
+        "Flammable blowing agent accumulating in the extrusion hall"
+      ],
+      "control": [
+        "Melt pressure and temperature before the die, continuously",
+        "Board density and thickness on-line",
+        "Cell size by microscopy on samples, because it is the real predictor of lambda",
+        "Thermal conductivity on aged samples, to the ageing protocol you declare"
+      ],
+      "safety": [
+        "Flammable hydrocarbon blowing agent injected at pressure into a hot melt",
+        "High-pressure polymer melt at a wide slot die",
+        "Large combustible product inventory",
+        "Decomposition products if the line stalls with melt in the barrel"
+      ],
+      "first_tests": [
+        "Fix the blowing agent first: everything else, including the declared lambda, follows from it",
+        "Run the ageing protocol to its end before quoting a thermal value",
+        "Prove the thickest board you intend to sell, because thin board tells you nothing about it",
+        "Classify the hall for the agent you will actually use, not the one in the trial"
+      ],
+      "patents": {
+        "note": "Nearly all the filings are about blowing agent systems and the cell structure they give, which is the same thing as the product specification in this route.",
+        "examples": [
+          {
+            "number": "US8092727B2",
+            "title": "Method of forming extruded polystyrene foams and the products made therefrom",
+            "assignee": "Dow Global Technologies LLC",
+            "year": 2012,
+            "url": "https://patents.google.com/patent/US8092727"
+          }
+        ]
+      },
+      "sources": [
+        "us8092727"
+      ]
+    },
+    {
+      "id": "pir-laminator",
+      "name": "Polyisocyanurate board on a continuous laminator",
+      "summary": "Meter polyol and isocyanate through a high-pressure mixhead onto a moving facer, let it rise under restraint to the gap you set, cure it in the laminator and post-cure the board in an oven. The highest thermal performance per millimetre among the mass-market boards.",
+      "unit_ops": [
+        "polyol blend and isocyanate day tanks, temperature controlled",
+        "high-pressure metering pumps and impingement mixhead",
+        "distribution across the facer width",
+        "restrained-rise laminator at a set gap",
+        "cut to length by travelling saw",
+        "post-cure oven",
+        "trim, stack and film wrap"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The standard roof and sheathing board route. US6355701B1 gives metering pumps at 2000 to 2500 psi into a high-pressure impingement mixhead, chemical temperatures preferably about 60 to 75 degrees F, an isocyanate index greater than about 200 and particularly 225 to 325, laminator temperature typically about 110 degrees F for 4 inch board to about 160 degrees F for half-inch board, a post-cure oven at about 200 to 250 degrees F, and target bulk density between 1.5 and 2.5 pcf. Its example made 1.0 inch sheathing at a gap of 0.029 inches and about 120 fpm, with core density 1.74 pcf and compressive strength 34 psi against 18 to 20 psi for the standard product.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": false,
+        "balances_pct_typical": 85,
+        "waste_typical": 15,
+        "note": "Two reactive liquids metered to a few per cent, meeting once, on a line that cannot be stopped without scrapping what is in it. The chemistry is proven; the control is the project."
+      },
+      "strengths": [
+        "Best lambda per millimetre of the mass-market boards, so the thinnest build-up for a given requirement",
+        "Fully continuous with the facer bonded in the same pass, so no separate lamination step",
+        "Line speed is the economics and it is improvable: the patent gives up to about 2.5 fpm per foot of laminator, or 3.0 to 3.5 with a post-cure oven, against about 1.5 for the prior restrained-rise practice",
+        "Isocyanate index is a real formulation lever: raising it above 200 is what turns polyurethane into polyisocyanurate and buys the fire performance"
+      ],
+      "watch_outs": [
+        "Restrained rise locks up if the line runs too fast: the background names lock-up and excessive densification at the foam-facer interface as the failure",
+        "Free rise is not the alternative it looks like: the same background gives plus or minus 0.25 inches on a 4 inch product and excessive waste through edge trim",
+        "Isocyanate handling is the plant's defining safety issue, from unloading to the mixhead",
+        "Facer supply is a single point of failure: no facer, no board"
+      ],
+      "failure_modes": [
+        "Mixhead ratio drift, which is invisible until the board fails a compressive test hours later",
+        "Lock-up at the laminator, scrapping everything in the machine",
+        "Facer-foam adhesion loss from a cold facer or a wet one",
+        "Post-cure skipped or short, giving dimensional change in the stack"
+      ],
+      "control": [
+        "Metering pump pressures and the ratio, continuously, with an alarm that stops the line",
+        "Laminator gap and temperature profile along its length",
+        "Core density and compressive strength on cut samples every shift",
+        "Post-cure oven temperature and dwell"
+      ],
+      "safety": [
+        "Isocyanate: respiratory sensitiser, and the exposure risk is at the mixhead, the cleaning station and any spill",
+        "Exotherm in the rising foam, which can scorch or ignite in a thick section",
+        "Flammable blowing agent in most formulations",
+        "Trapped-limb hazard at a laminator that cannot be stopped quickly"
+      ],
+      "first_tests": [
+        "Prove ratio control and its alarm before running any product: everything else depends on it",
+        "Find the lock-up speed for each thickness deliberately, on purpose, rather than discovering it in production",
+        "Test facer adhesion at the coldest facer temperature your store will see in winter",
+        "Measure dimensional change in the stack with and without post-cure"
+      ],
+      "patents": {
+        "note": "Filings concentrate on catalyst packages, index and the laminator's gap and speed regime, because that is where the line speed and the board's fire rating are won.",
+        "examples": [
+          {
+            "number": "US6355701B1",
+            "title": "Process for manufacturing rigid polyisocyanurate foam products",
+            "assignee": "Johns Manville International Inc",
+            "year": 2002,
+            "url": "https://patents.google.com/patent/US6355701B1/en"
+          }
+        ]
+      },
+      "sources": [
+        "us6355701"
+      ]
+    },
+    {
+      "id": "wood-fibre-board",
+      "name": "Wood fibre insulation board by the dry process",
+      "summary": "Blend wood fibres with thermally activated binder fibres or resin granules, lay a three-dimensional mat on a belt, pass it through a hot-air oven to melt the binder and calibrate the thickness with rolls. The bio-based board route that escaped the wet process's drying cost.",
+      "unit_ops": [
+        "wood fibre preparation to controlled moisture",
+        "optional flame retardant or water repellent pre-treatment and drying",
+        "blending with binder fibres or scattering resin granules",
+        "first belt fleece forming, defibring and remixing",
+        "second belt mat laying, speed setting the thickness",
+        "hot air heating and cooling oven",
+        "calibration rolls",
+        "cooling, cutting and packing"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The dry route for wood fibre boards. US8273201B2 gives wood fibre at 7 to 16 per cent moisture, ideally 12 to 14; binder fibres at roughly 5 to 20 per cent, preferably about 10; thermally activatable resin granules, often recycled plastic, scattered at 5 to 45 per cent and commonly 10 to 40; a heating and cooling oven at 130 to 200 degrees C, typically 160 to 185; bulk density 20 to 300 kg/m3; and thickness from 3 to 350 mm, with 4 to 250 mm preferred. Hemp, flax or sisal may replace up to 30 per cent of the wood fibre.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 90,
+        "waste_typical": 12,
+        "note": "Fibre, air and heat, with no water to remove. The variability is in the feedstock, which is the thing a wood-based plant can least control."
+      },
+      "strengths": [
+        "No water to evaporate: the background attributes the wet process's thin boards and high cost mainly to drying",
+        "Thickness is set by belt speed, so the line makes 3 to 350 mm without retooling",
+        "Feedstock can be mixed, including up to 30 per cent hemp, flax or sisal, which hedges the wood price",
+        "Binder can be recycled plastic granules, which is both a cost and a story the market wants"
+      ],
+      "watch_outs": [
+        "Moisture window is narrow: 7 to 16 per cent, ideally 12 to 14, and wood arriving outside it has to be dried before anything else",
+        "Single-layer dry-formed boards had poor transverse tensile strength and could separate, which is exactly what this patent's two-belt remixing step exists to fix",
+        "The flame retardant is a pre-treatment at 8 to 30 per cent, so fire performance is a feedstock cost, not a surface treatment",
+        "Calibration rolls set the final thickness after the oven, so any oven variation shows as density variation, not thickness variation"
+      ],
+      "failure_modes": [
+        "Feedstock moisture drift taking the binder activation out of window",
+        "Delamination between layers, the classic dry-process failure",
+        "Binder granules segregating in the scattering step, leaving weak patches",
+        "Fire in the oven or the fibre handling, which is a dust and a fuel in the same building"
+      ],
+      "control": [
+        "Fibre moisture, continuously, before blending",
+        "Mat weight per square metre across the width",
+        "Oven air temperature profile and belt speed",
+        "Transverse tensile strength on cut samples, because that is the property this route historically failed"
+      ],
+      "safety": [
+        "Wood dust: combustible, explosible and a recognised carcinogen",
+        "Hot oven with a combustible mat passing through it",
+        "Flame retardant and binder handling",
+        "Large stacks of a combustible product"
+      ],
+      "first_tests": [
+        "Test the worst feedstock you expect, not the best, and measure the drying duty it implies",
+        "Measure transverse tensile strength first, before any thermal claim",
+        "Trial the flame retardant loading against the fire class you must declare",
+        "Do a dust hazard assessment of the whole fibre handling route before commissioning"
+      ],
+      "patents": {
+        "note": "Filings here are about mat forming and binder activation, which is where the dry process's historic weakness in transverse strength is addressed.",
+        "examples": [
+          {
+            "number": "US8273201B2",
+            "title": "Process for the production of a wood fiber insulating material board or mat and wood fiber insulating material boards or mats produced by this process",
+            "assignee": "Kronotec AG, now Swiss Krono Tec AG",
+            "year": 2012,
+            "url": "https://patents.google.com/patent/US8273201"
+          }
+        ]
+      },
+      "sources": [
+        "us8273201"
+      ]
+    },
+    {
+      "id": "vacuum-insulation-panel",
+      "name": "Vacuum insulation panel: powder fill, evacuation and film seal",
+      "summary": "Fill a barrier-film bag with a microporous powder, press it to shape inside a vacuum chamber, pump down to well under a millibar and weld the opening shut. Five to ten times the thermal performance per millimetre of any foam, and a panel that cannot be cut.",
+      "unit_ops": [
+        "core powder handling",
+        "bag making from aluminium composite or metallised barrier film",
+        "dust-tight filter fitting at the opening",
+        "powder filling",
+        "pressing and shaping inside the vacuum chamber",
+        "evacuation",
+        "welding the opening closed",
+        "final gas pressure check and edge trim"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "A real but narrow industrial product. US8281558B2's example pours 900 g of fine perlite, grain size less than 0.05 mm, into a 450 x 470 mm bag of two aluminium composite films, presses it to a 400 x 400 x 30 mm panel at no more than 1 bar, evacuates to an initial gas pressure of 0.1 mbar and checks the final pressure below 0.1 down to 0.05 mbar, giving 0.006 to 0.007 W/mK at about 200 kg/m3, rising to 0.010 W/mK at 2 mbar, which the patent calls the maximum permissible pressure at end of life.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 75,
+        "waste_typical": 25,
+        "note": "Powder handling, a vacuum chamber and a heat seal that has to hold for decades. Two steps away from ordinary board making, and the failure that matters happens years after the product leaves."
+      },
+      "strengths": [
+        "Thermal conductivity of 0.006 to 0.007 W/mK, which no foam approaches",
+        "Thickness of 30 mm doing the work of 200 mm of foam, which is the whole business case in a floor or a retrofit",
+        "Core can be cheap perlite rather than expensive microporous silica: this patent's point is that pouring loose powder avoids the cost of pressed silica sheets",
+        "Filling loose powder in the bag means thickness is not fixed by raw sheet thickness, which the background names as a limit of the pressed route"
+      ],
+      "watch_outs": [
+        "The panel cannot be cut or drilled, ever, so every size must be made to order and the building design has to accommodate that",
+        "Service life is a gas-pressure question: 0.05 mbar at the factory against 2 mbar as the stated end-of-life limit is the whole margin",
+        "Dust is the enemy of the seal: the background says core dust can enter the chamber and contaminate the sealing seams, which is why a filter and a dust-tight opening exist",
+        "Barrier film is the cost and the risk, and a metallised film thermally bridges less but leaks more than aluminium composite"
+      ],
+      "failure_modes": [
+        "Seal contamination by core dust, giving a slow leak that passes the factory test",
+        "Film puncture on site, which takes the panel from 0.007 to about 0.035 W/mK in an instant",
+        "Getter exhaustion or outgassing from the core raising internal pressure over years",
+        "Over-compression during shaping, above the stated 1 bar maximum, changing the core structure"
+      ],
+      "control": [
+        "Final gas pressure on every panel, not on a sample",
+        "Core moisture and outgassing before filling",
+        "Seal integrity testing, and a documented sampling plan for destructive checks",
+        "Panel thermal conductivity on samples at intervals through the panel's warranty period"
+      ],
+      "safety": [
+        "Fine powder handling with the inhalation and dust-explosion questions that brings",
+        "Vacuum chamber implosion energy, which is small but not nil at panel size",
+        "Heat sealing jaws",
+        "No chemical hazard to speak of, which makes this one of the safer routes here"
+      ],
+      "first_tests": [
+        "Measure gas pressure rise over months on panels made your way, because that, not the initial value, is the product",
+        "Make the seal with real dusty powder, not clean powder, and then test it",
+        "Puncture a panel deliberately and measure the result, so the site risk is quantified",
+        "Establish what the pressing pressure does to conductivity across the range up to 1 bar"
+      ],
+      "patents": {
+        "note": "Filings concentrate on core material, the filter and sealing arrangement, and the getter, because the route's entire difficulty is holding a vacuum for decades.",
+        "examples": [
+          {
+            "number": "US8281558B2",
+            "title": "Method for the production of a vacuum insulation element wrapped in a film, filled with powder",
+            "assignee": "va-Q-tec AG",
+            "year": 2012,
+            "url": "https://patents.google.com/patent/US8281558B2/en"
+          }
+        ]
+      },
+      "sources": [
+        "us8281558"
+      ]
+    },
+    {
+      "id": "aerogel-blanket",
+      "name": "Aerogel blanket: sol cast into fibre batting and supercritically dried",
+      "summary": "Soak a low-density fibre batting in a silica sol, let it gel around every fibre, then dry it above the solvent's critical point so the pore structure survives. The thinnest insulation that can be wrapped round a pipe, and the most expensive per square metre here.",
+      "unit_ops": [
+        "fibre batting preparation",
+        "sol preparation from TEOS, water and ethanol at controlled pH",
+        "soaking the batting so the liquid surrounds each fibre",
+        "gelation and ageing",
+        "solvent exchange",
+        "supercritical drying in an autoclave",
+        "controlled depressurisation",
+        "hydrophobic treatment, cutting and packaging"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "A commercial but specialised product. US6068882A gives fibre batting at a density less than about 0.15 and preferably less than about 0.07 g/cc, TEOS to water at about 0.2 to 0.5 to 1 and TEOS to ethanol at about 0.02 to 0.5 to 1 at pH about 2 to 9, supercritical drying above the solvent's critical point, for example 260 degrees C and more than 1,000 psi for ethanol with one example reaching about 3,000 psig at a maximum of 300 degrees C, and depressurisation generally at about 5 to 50 psi per minute.",
+      "rand": {
+        "new_steps_typical": 3,
+        "solids": true,
+        "balances_pct_typical": 60,
+        "waste_typical": 45,
+        "note": "A sol-gel step, a solvent exchange and a supercritical autoclave in series. Solvent inventory and autoclave cycle time dominate both the cost and the hazard, and neither improves with scale as fast as the business plan usually assumes."
+      },
+      "strengths": [
+        "Flexible where monolithic aerogel is not: the background says the monolithic materials have been rigid and fragile and extremely difficult to handle",
+        "Wraps complex shapes, which is why it exists at all",
+        "Very high thermal resistance per millimetre, quoted in that patent as R greater than about 300 per inch and preferably greater than 500",
+        "Works at temperatures where organic foams cannot"
+      ],
+      "watch_outs": [
+        "Supercritical drying at 260 to 300 degrees C and 1,000 to 3,000 psig with ethanol inside: this is the single most demanding vessel in this whole family",
+        "Depressurisation rate of 5 to 50 psi per minute sets the cycle time, and cycle time sets the plant's output more than anything else",
+        "Solvent inventory and recovery is the operating cost and the environmental permit",
+        "Dust from the finished blanket is a known handling complaint and shapes the converting area"
+      ],
+      "failure_modes": [
+        "Pore collapse from depressurising too fast, which destroys the only property the product has",
+        "Incomplete solvent exchange leaving water in the gel, which collapses the structure on drying",
+        "Autoclave cycle time overrunning the plan, turning a capacity calculation into a capital request",
+        "Loss of hydrophobicity in service, after which the blanket absorbs water and stops insulating"
+      ],
+      "control": [
+        "Autoclave temperature, pressure and depressurisation rate, recorded per batch",
+        "Gel time and pH of the sol",
+        "Thermal conductivity and density on every batch",
+        "Hydrophobicity by water uptake testing"
+      ],
+      "safety": [
+        "Ethanol above its critical point in a pressure vessel: the hazard is the energy, and it is large",
+        "Solvent inventory across the plant",
+        "Fine silica dust at cutting and converting",
+        "TEOS handling"
+      ],
+      "first_tests": [
+        "Cost the autoclave cycle before anything else, because it is the plant",
+        "Establish the depressurisation rate that holds the pore structure, and then treat it as fixed",
+        "Prove solvent recovery at the rate the plant will actually consume it",
+        "Measure dust generation at cutting, since it decides whether the converting area needs containment"
+      ],
+      "patents": {
+        "note": "Filings are about the batting, the sol and the drying route, including attempts to replace supercritical drying with ambient-pressure drying, which is the route's central economic problem.",
+        "examples": [
+          {
+            "number": "US6068882A",
+            "title": "Flexible aerogel superinsulation and its manufacture",
+            "assignee": "Aspen Systems Inc",
+            "year": 2000,
+            "url": "https://patents.google.com/patent/US6068882A/en"
+          }
+        ]
+      },
+      "sources": [
+        "us6068882"
+      ]
+    }
+  ],
+  "decision_guide": [
+    {
+      "if": "A fire-rated board for a facade or a technical application",
+      "prefer": "stone-wool-cupola",
+      "why": "The product is mineral, so the fire performance needs no additive and no declaration beyond the material itself."
+    },
+    {
+      "if": "High volume at the lowest cost per unit of thermal resistance",
+      "prefer": "glass-wool-rotary",
+      "why": "Lowest product density of any route here, which is what makes both the thermal performance per kilogram and the freight cost work."
+    },
+    {
+      "if": "A low-capital entry into board making with a local market",
+      "prefer": "eps-block-moulding",
+      "why": "Standard equipment, available second-hand, and offcut goes back into the product. Plan the plant around the ageing window, not around the moulder."
+    },
+    {
+      "if": "Board that will sit under a slab or in an inverted roof",
+      "prefer": "xps-extrusion",
+      "why": "Closed cells and an extruded skin give the compressive strength and the low water uptake those positions need."
+    },
+    {
+      "if": "The thinnest mass-market board for a given thermal requirement",
+      "prefer": "pir-laminator",
+      "why": "Best lambda per millimetre of the volume routes. The project is ratio control and the lock-up speed, not the chemistry."
+    },
+    {
+      "if": "A bio-based board with a credible fire class",
+      "prefer": "wood-fibre-board",
+      "why": "The dry process escapes the wet route's drying cost, and flame retardant goes in as a fibre pre-treatment rather than a coating. Budget for feedstock moisture control."
+    },
+    {
+      "if": "A retrofit where every millimetre of floor or wall depth is contested",
+      "prefer": "vacuum-insulation-panel",
+      "why": "Thirty millimetres doing the work of two hundred. Accept that panels are made to size and can never be cut."
+    },
+    {
+      "if": "Insulating a hot pipe or a complex shape at high temperature",
+      "prefer": "aerogel-blanket",
+      "why": "It is the only route here that is flexible and works above organic foam's limit. Cost the autoclave cycle before committing."
+    }
+  ],
+  "unexplored": [
+    {
+      "idea": "Ambient-pressure drying for aerogel blankets at board scale",
+      "why_thin": "Every published blanket route still dries above the solvent's critical point, at 260 to 300 degrees C and 1,000 to 3,000 psig, and depressurisation at 5 to 50 psi per minute sets the plant's output. Ambient-pressure drying is demonstrated in the laboratory and almost nothing is published on holding the pore structure at blanket width and thickness.",
+      "source": "us6068882"
+    },
+    {
+      "idea": "A vacuum panel that tolerates being cut on site",
+      "why_thin": "The whole trade accepts made-to-size panels because cutting destroys the vacuum. Nobody has published a credible segmented or self-sealing core, and this single limitation, more than cost, is why the panels stay out of ordinary construction.",
+      "source": "us8281558"
+    },
+    {
+      "idea": "Removing the EPS ageing step in general production",
+      "why_thin": "One patent shows pre-expanded beads going straight from drying to moulding, against a background that calls for 8 to 24 hours of ageing in vented bags. If that holds generally it removes the largest constraint on an EPS plant's layout and scheduling, and there is almost no independent published work on whether it does.",
+      "source": "us7358280"
+    },
+    {
+      "idea": "Published lock-up limits for PIR laminators",
+      "why_thin": "Line speed is the economics of a laminator, and the only public figures are one patent's: about 1.5 fpm per foot for prior restrained-rise practice against up to 2.5, or 3.0 to 3.5 with a post-cure oven. Every producer discovers its own limit in production, and a published map of gap, index and speed would save the industry a great deal of scrap.",
+      "source": "us6355701"
+    },
+    {
+      "idea": "Doing something useful with mineral wool shot",
+      "why_thin": "AP-42 states that shot can be as much as half the mass of raw wool. That is one of the largest routine by-product fractions in any process on this site, it is separated by gravity and it is clean mineral material, and there is strikingly little published on using it rather than landfilling or recharging it.",
+      "source": "epa-ap42-mineralwool"
+    }
+  ],
+  "source_list": {
+    "epa-ap42-mineralwool": {
+      "title": "11.18 Mineral Wool Manufacturing",
+      "publisher": "AP-42 emission factor section, US Environmental Protection Agency; the page is marked 7/93 (Reformatted 1/95)",
+      "year": 1995,
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s18.pdf"
+    },
+    "epa-ap42-glassfiber": {
+      "title": "11.13 Glass Fiber Manufacturing",
+      "publisher": "AP-42 emission factor section, US Environmental Protection Agency; the page is marked 9/85 (Reformatted 1/95)",
+      "year": 1995,
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s13.pdf"
+    },
+    "us8092727": {
+      "title": "Method of forming extruded polystyrene foams and the products made therefrom (US8092727B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Dow Global Technologies LLC; read on Google Patents",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8092727"
+    },
+    "us6355701": {
+      "title": "Process for manufacturing rigid polyisocyanurate foam products (US6355701B1)",
+      "publisher": "United States Patent and Trademark Office, assignee Johns Manville International Inc; read on Google Patents",
+      "year": 2002,
+      "url": "https://patents.google.com/patent/US6355701B1/en"
+    },
+    "us8281558": {
+      "title": "Method for the production of a vacuum insulation element wrapped in a film, filled with powder (US8281558B2)",
+      "publisher": "United States Patent and Trademark Office, assignee va-Q-tec AG; read on Google Patents",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8281558B2/en"
+    },
+    "us6068882": {
+      "title": "Flexible aerogel superinsulation and its manufacture (US6068882A)",
+      "publisher": "United States Patent and Trademark Office, original assignee Aspen Systems Inc; read on Google Patents",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6068882A/en"
+    },
+    "us7358280": {
+      "title": "Process for processing expandable polymer particles and foam article thereof (US7358280B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Nova Chemicals International SA; read on Google Patents",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7358280"
+    },
+    "us8273201": {
+      "title": "Process for the production of a wood fiber insulating material board or mat and wood fiber insulating material boards or mats produced by this process (US8273201B2)",
+      "publisher": "United States Patent and Trademark Office, original assignee Kronotec AG, current assignee Swiss Krono Tec AG; read on Google Patents",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8273201"
+    }
+  }
+}

@@ -1,0 +1,609 @@
+{
+ "family": "gypsum-and-plasterboard",
+ "title": "Gypsum and plasterboard",
+ "challenge": "Calcine, slurry and set a board on a continuous line that is forgiving of nothing.",
+ "industries": [
+  "construction materials",
+  "heavy industry",
+  "mining and minerals",
+  "power generation by-products"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Gypsum is the rare process trade where the chemistry is trivial and everything else is not. EPA AP-42 section 11.16 puts the whole reaction in one line: heat calcium sulphate dihydrate to roughly 120 to 150 degrees C, drive off about three quarters of the bound water, and you have the hemihydrate the trade calls stucco, at about 0.77 tonnes per tonne of rock. There is no catalyst, no selectivity problem and no exotic metallurgy. What there is instead is a continuous line that sets its own product as it travels, a dryer that burns money for every point of water you put in, and a feedstock question that has already changed the industry once: USGS reports that synthetic gypsum, mostly from flue-gas desulphurisation, made up about 39 per cent of US domestic supply in 2025, and US6083465 exists because a plant optimised for natural rock chokes on the wet fine solid a scrubber produces. So the route choices here are about feed, facing and form, not about reaction: which gypsum you take, what you face the board with, and whether you want the ordinary crystal or the dense one.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "iea-manufacturing-2023",
+  "csb-dust-2006"
+ ],
+ "routes": [
+  {
+   "id": "kettle-calcination",
+   "name": "Kettle calcination of landplaster to stucco",
+   "summary": "Grind the rock to landplaster, then drive off three quarters of the bound water in a vessel heated indirectly through internal flues. The oldest route and still the one that gives the most uniform stucco, because the heat arrives through a wall rather than in a gas stream.",
+   "unit_ops": [
+    "quarrying and primary crushing",
+    "drying of ore above about 0.5 per cent moisture",
+    "roller milling to landplaster",
+    "indirectly fired kettle, batch or continuous",
+    "hot pit and cooling",
+    "secondary grinding and bagging for plasters"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard plaster and board route. EPA AP-42 section 11.16 (7/93, reformatted 1/95) describes the kettle as heated indirectly by hot combustion gas passing through flues in the kettle, with the stucco discharged into a hot pit, and says kettles run in either batch or continuous mode. It gives one calcination range for the trade, approximately 120 to 150 degrees C (250 to 300 degrees F), and the yield: 0.908 Mg of gypsum gives about 0.77 Mg of stucco.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Solids throughout and nothing novel anywhere: the plant is a quarry, a mill and a fired vessel. The only real material loss is dust, and AP-42 says fabric filters take flash calciner particulate from 19 kg/Mg to 0.020 kg/Mg."
+   },
+   "strengths": [
+    "Indirect heating keeps the combustion gas out of the product, so fuel sulphur and ash never reach the stucco",
+    "Batch operation gives a settable dwell, which is how the trade hits a consistent hemihydrate without online instruments",
+    "The kit is ordinary: a fired vessel, a mill and a baghouse, all buildable from known materials"
+   ],
+   "watch_outs": [
+    "Calcination is a narrow window: too little and uncalcined dihydrate survives into the board, too much and you make soluble anhydrite that sets wrong",
+    "Ore above about 0.5 weight per cent moisture has to be dried first, which is a second fired plant before the one you planned",
+    "Indirect heat transfer through flues is slow, so capacity comes from vessel count rather than from pushing one harder"
+   ],
+   "failure_modes": [
+    "Over-calcination to soluble anhydrite, which changes the water demand and the set of every batch downstream",
+    "Flue fouling or burn-through, which both loses efficiency and risks putting combustion gas into the product",
+    "Dust emission from the mill and the calciner, which AP-42 names with the ore dryer and the board end saw as the dominant particulate sources",
+    "Feed moisture swinging with the weather, so the same fire gives a different stucco"
+   ],
+   "control": "Kettle temperature, dwell and feed rate. The measured variable the trade actually trusts is the free water left in the stucco against the theoretical 6.2 per cent for pure hemihydrate, because that is what tells you whether you stopped in the right place.",
+   "safety": "A fired vessel full of hot powder: the hazards are dust, hot surfaces and combustion, not reaction. AP-42 lists the ore dryers, grinding mills, calciners and board end sawing as the main particulate sources, most of them controlled with fabric filters and some with electrostatic precipitators, which is also the list of places a dust cloud can form.",
+   "patents": {
+    "note": "The chemistry and the kettle are long public. What is still claimed is instrumentation and control, and the handling of difficult feeds.",
+    "examples": []
+   },
+   "first_tests": [
+    "Calcine your own rock at three dwells and measure residual dihydrate and soluble anhydrite on each, before choosing a vessel size",
+    "Measure the ore moisture across a year of weather, because the drying duty is set by the wettest month, not the average",
+    "Run the set time and water demand of the resulting stucco in the actual board or plaster formulation, since stucco quality only shows up there",
+    "Size the baghouse against the AP-42 uncontrolled factors for your own mill and calciner rather than against the plant you are copying"
+   ],
+   "sources": [
+    "epa-ap42-gypsum"
+   ]
+  },
+  {
+   "id": "flash-impact-calcination",
+   "name": "Flash calcining and impact-mill calcining",
+   "summary": "Contact the gypsum directly with hot gas, or dry, grind and calcine it all at once in a heated impact mill. Residence time falls from hours to seconds, which makes the feed rate, not the fire, the thing that decides product quality.",
+   "unit_ops": [
+    "crushing to about 50 mm",
+    "surge silo and weigh-belt feed control",
+    "heated impact mill or flash calciner",
+    "product collection and cooling",
+    "baghouse on the vent"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "AP-42 11.16 describes flash calciners, where gypsum is directly contacted with hot gases and stucco collected at the bottom, and heated impact mills where drying, grinding and calcining happen together. US6083465 (National Gypsum Properties, filed 1999, granted 2000; now assigned to Gold Bond Building Products and Proform Finishing Products) describes a plant of typically four impact mills each with its own 10 to 15 ton feed bin off a 300 ton surge silo, each mill targeted at about 24 to 30 tons an hour and preferably 26 to 28, with a gypsum residence time in the mill of a few seconds, a vent target of about 149 to 168 degrees C and preferably 154 to 160, and a product of about 8 to 30 microns at 0.5 to 1 per cent below the theoretical 6.2 per cent free water.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "No novelty in the chemistry, but the control loop is tighter than most mineral plants: US6083465 asks for feed within 0.5 per cent of target and load cells accurate to 0.5 per cent, which is a specification, not a nicety."
+   },
+   "strengths": [
+    "Drying, grinding and calcining in one machine, so three unit operations collapse into one and the capital falls with them",
+    "Seconds of residence time means the inventory of hot product is tiny and a stop costs almost nothing",
+    "US6083465 exists precisely to take natural and synthetic gypsum through the same mill, which a plant optimised for one feed cannot do"
+   ],
+   "watch_outs": [
+    "Feed consistency is the whole game: US6083465 says inconsistent feed lowers calcined gypsum quality, and builds a weigh belt, a load cell and a preweigh bin discharger just to hold the rate",
+    "Direct gas contact puts combustion products in touch with the stucco, which matters for colour and for any sulphur in the fuel",
+    "Impurities harder than 2.0 on the hardness scale, feldspar and silica among them, increase hammer wear, so an ore change is a maintenance change"
+   ],
+   "failure_modes": [
+    "Screw conveyors clogging with wet synthetic gypsum and level sensors on the weigh-belt chute malfunctioning on the same feed, both named in the US6083465 background as reasons earlier designs failed",
+    "Hammer wear from abrasive impurities, which drifts the grind before it breaks anything, so it shows as a quality fault not a mechanical one",
+    "Vent temperature drifting out of the 154 to 160 degrees C band, which leaves uncalcined gypsum or soluble anhydrite depending on which way it goes",
+    "Surge silo or feed bin bridging, which starves a mill and shifts the whole plant rate onto the others"
+   ],
+   "control": "Feed rate per mill and vent temperature, in that order. US6083465 asks for the actual feed rate within 5 per cent of target and preferably within 0.5, with the chute weight held within 5 per cent and preferably 0.5, and samples the product about every two hours. Vent temperature is the proxy for calcination because nothing in the mill can be measured directly.",
+   "safety": "Hot gas in direct contact with a fine powder in a mill: this is the dust-explosion end of the trade, and the ducting, the baghouse and the vent all need treating as part of one system. Gypsum itself is not combustible, but the fuel, the dryer and any organic additive are.",
+   "patents": {
+    "note": "Crowded on feed control, mill internals and dual-feed handling rather than on the calcination. Expect the board makers and the two or three European plant builders to hold most of it.",
+    "examples": [
+     {
+      "number": "US6083465A",
+      "title": "Method and apparatus for continuously calcining gypsum",
+      "assignee": "National Gypsum Properties LLC (current assignees Gold Bond Building Products LLC and Proform Finishing Products LLC)",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6083465A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run your worst feed, wettest and most abrasive, through a mill for long enough to measure hammer wear, not just product quality",
+    "Prove the weigh-belt control holds the rate to the half per cent the patent asks for before believing any quality figure from the pilot",
+    "Measure residual dihydrate and soluble anhydrite against vent temperature across the whole band, so the operators have a curve rather than a setpoint",
+    "If the plan is to switch between natural and synthetic feed, do the switch on the pilot and time how long the product takes to come back"
+   ],
+   "sources": [
+    "epa-ap42-gypsum",
+    "us6083465"
+   ]
+  },
+  {
+   "id": "synthetic-fgd-feed",
+   "name": "Flue-gas desulphurisation gypsum as the feed",
+   "summary": "Take the gypsum from a power station scrubber instead of a quarry. The chemistry downstream is the same; everything upstream changes, because the feed arrives wet, fine and attached to somebody else’s operating decisions.",
+   "unit_ops": [
+    "mechanical dewatering of the scrubber cake",
+    "storage and reclaim of a sticky fine solid",
+    "feed control into the calciner",
+    "calcination as for natural rock",
+    "board or plaster line unchanged"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "USGS Mineral Commodity Summaries (February 2026) reports 17 million tonnes of synthetic gypsum generated by industrial processes including flue gas desulphurisation, about 39 per cent of total US domestic gypsum supply in 2025, against about 20 million tons of crude mined production. US6083465 gives the handling difference in one line: free water of about 1 to 3 per cent for natural gypsum against about 6 to 12 per cent for synthetic after mechanical dewatering.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "One genuinely new step, which is handling a wet fine solid nobody designed for your plant. The commercial risk is not technical at all: it is that the feed exists only while a coal unit runs."
+   },
+   "strengths": [
+    "A ready-made fine feed with no quarry, no primary crushing and no roller mill, and often a negative or near-zero raw material cost",
+    "Chemically purer than many natural ores, because the scrubber makes it rather than geology",
+    "At 39 per cent of US supply it is not a novelty: the board industry has already proved the route at scale"
+   ],
+   "watch_outs": [
+    "The feed is a by-product of burning coal, so the supply ends when the unit does, and the plant outlives the power station by decades",
+    "Six to twelve per cent free water is the difference between a conveyable powder and a sticky cake, and it is why US6083465 reports screw conveyors clogging and chute level sensors failing",
+    "Scrubber chemistry travels with the gypsum: chloride, residual limestone and fly ash all change the set behaviour downstream"
+   ],
+   "failure_modes": [
+    "Loss of the single supplying unit, which is a commercial failure dressed as a feedstock problem",
+    "Handling plugging in conveyors, chutes and bins, the most common day-to-day fault on a synthetic feed",
+    "Variable free water from a dewatering plant optimised for the power station rather than for you, which moves the calciner duty hour by hour",
+    "Chloride or unreacted sorbent carry-over, which shows up as set and strength variation in the finished board"
+   ],
+   "control": "Free water at the plant gate and the calciner feed rate. The right control point is upstream: a dewatering specification written into the supply agreement does more than any instrument on your side of the fence.",
+   "safety": "The same dust and combustion hazards as any calcining plant, plus a material that can be alkaline and can carry trace metals from the fuel. Treat the supply contract as a safety document too, because it decides what arrives.",
+   "patents": {
+    "note": "The claims here sit on handling and dual-feed capability rather than on using the material at all. US6083465 is the clearest example: its whole point is a feed system that takes natural and synthetic gypsum through the same mill.",
+    "examples": [
+     {
+      "number": "US6083465A",
+      "title": "Method and apparatus for continuously calcining gypsum",
+      "assignee": "National Gypsum Properties LLC (current assignees Gold Bond Building Products LLC and Proform Finishing Products LLC)",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6083465A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Get a year of the supplier’s own free-water and chloride data before designing the handling, not a spot sample",
+    "Run the sticky end of that range through the real conveyor, chute and bin geometry; this is the step that fails, and it fails at full scale",
+    "Make board from the synthetic stucco and test set, strength and paper bond against the natural control",
+    "Write the plant’s life against the power station’s announced closure date and see whether the numbers still work"
+   ],
+   "sources": [
+    "usgs-gypsum-2026",
+    "us6083465"
+   ]
+  },
+  {
+   "id": "phosphogypsum-feed",
+   "name": "Phosphogypsum from phosphoric acid manufacture",
+   "summary": "A second by-product gypsum, made in enormous quantity by the fertiliser industry and stacked rather than used, because it carries radium from the phosphate rock. The technical route is ordinary; the regulation is the route.",
+   "unit_ops": [
+    "reclaim from an engineered stack",
+    "washing and neutralisation",
+    "dewatering",
+    "calcination",
+    "board or plaster line"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "EPA’s phosphogypsum page (published 6 September 2023, last updated 29 September 2026) states that phosphogypsum is typically kept in large engineered stacks held to a radon flux regulatory limit of 20 picocuries, 0.74 becquerel, per square metre per second, and that removal from a stack is allowed only for outdoor agricultural purposes under 40 CFR 61.204 and indoor research and development under 61.205. Any other use needs prior EPA approval on a formal application. A small-scale road-construction pilot was approved for one company in Florida on 23 December 2024, on private land; an earlier 2020 approval for government road projects was withdrawn on 30 June 2021. So in the United States this is not a commercial board feedstock at all.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 2,
+    "note": "Scored demo and heavily penalised not because the calcination is hard but because the permission is: a route whose feed may not legally leave the pile is not a route yet, whatever the pilot plant shows."
+   },
+   "strengths": [
+    "The quantity is vast and stacked in one place, with a disposal liability attached that someone would pay to reduce",
+    "Washing and neutralisation are well understood, and once the gypsum is clean the downstream plant is the standard one",
+    "Outside the United States the regulatory position differs, so the route can be real in another jurisdiction"
+   ],
+   "watch_outs": [
+    "EPA’s own page is the whole commercial case: two allowed uses, everything else by prior approval, and the one road approval granted in 2024 is a small-scale pilot on private land",
+    "Residual phosphoric acid and fluoride have to come out before the material will set properly, which is a wet chemical plant in front of a dry one",
+    "A project built on an expected rule change is a project built on a rule change, and should be presented that way"
+   ],
+   "failure_modes": [
+    "An application for other use that is refused or withdrawn, as the 2020 government-road approval was in June 2021",
+    "Incomplete washing, leaving acid and fluoride that poison the set",
+    "Radium carried through into the product, which ends the route whatever the test data say",
+    "Stack reclaim exposing the operator to the very flux limit the stack was engineered to meet"
+   ],
+   "control": "Residual acidity, fluoride and radium activity in the washed solid. Of the three, only the last decides whether the material can be used at all, so measure it first and stop if it fails.",
+   "safety": "Naturally occurring radioactive material, handled as such: radon flux is the regulated quantity and the stack is engineered to hold it below 20 picocuries per square metre per second. Any process that disturbs a stack has to be designed around that number and the approval that goes with it, not around the dust.",
+   "patents": {
+    "note": "There is real patent activity on phosphogypsum calcination and purification from the European plant builders. Freedom there is not the constraint: the use approval is.",
+    "examples": []
+   },
+   "first_tests": [
+    "Read 40 CFR part 61 subpart R and establish which of the two allowed uses, if either, your product falls under, before any process work",
+    "Measure radium activity in the washed and calcined solid, not only in the raw stack material",
+    "Run the wash on real stack material including its aged crust, which behaves nothing like fresh filter cake",
+    "Ask what the stack owner would pay, because the economics of this route are a disposal saving, not a product sale"
+   ],
+   "sources": [
+    "epa-phosphogypsum"
+   ]
+  },
+  {
+   "id": "alpha-hemihydrate",
+   "name": "Alpha-hemihydrate by autoclave or pressurised post-reactor",
+   "summary": "Make the dense, low-water-demand crystal form instead of the ordinary one. Alpha hemihydrate gives high-strength plasters and floor screeds, and it takes pressure and steam rather than more heat.",
+   "unit_ops": [
+    "beta-hemihydrate production by flash calcining",
+    "pressurised post-reactor or autoclave with injected steam",
+    "discharge and cooling without rehydration",
+    "grinding and classification"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US publication 2011/0168061 A1 (Claudius Peters Projects, priority 11 September 2008, published 14 July 2011, granted as US 9,340,455 B2) feeds predominantly beta-hemihydrate into a post-reactor and converts it directly to alpha-hemihydrate in a hot, humid, over-pressure environment with externally added steam. It gives a post-reactor at at least 95 degrees C, preferably below 150 and proven at 120 to 140, an absolute pressure of at least 1.5 bar, preferably 1.6 to 2 and proven at 1.65 to 1.85, and a dwell of less than 30 minutes, against the prior art it cites of autoclaves at 105 to 165 degrees C and 1 to 6 bar needing several hours.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "Two novel steps for a board maker: a pressure vessel in a trade that has none, and a product whose specification is a surface area rather than a composition."
+   },
+   "strengths": [
+    "Water demand falls sharply, which is the whole point: the patent reports water/plaster below 0.6 and preferably below 0.5, with an example at about 0.4 against a starting value above 1",
+    "Less water in means less water to evaporate later, so the dryer fuel bill falls with it",
+    "The post-reactor route cuts dwell from the several hours a classical autoclave needs to under 30 minutes, which is what makes it a continuous plant rather than a batch one"
+   ],
+   "watch_outs": [
+    "The product specification is BET surface area, at most 4 square metres per gram in the patent’s claim and under 3 in its example from a starting 10, and surface area is not something a mineral plant usually measures",
+    "The feed has to arrive hot, at least at the calcining temperature and in the example still about 150 degrees C, so the two steps are thermally coupled and cannot be run independently",
+    "Pressure plus steam plus hot powder is a different safety case from anything else in a gypsum works"
+   ],
+   "failure_modes": [
+    "Rehydration back to dihydrate on discharge or cooling, which the patent explicitly sets out to avoid and which destroys the product",
+    "Dwell or pressure drifting out of the 1.65 to 1.85 bar proven band, giving a low alpha fraction and a high BET, which is the failure the background attributes to rehydration-based methods",
+    "Feed arriving below the calcining temperature, so the conversion never completes",
+    "Steam condensation in the reactor, wetting the bed and caking it"
+   ],
+   "control": "Post-reactor pressure, temperature and dwell, with feed temperature as the fourth. The release criterion is BET surface area and water/plaster ratio, measured on product, because nothing inside the reactor tells you the alpha fraction.",
+   "safety": "A pressure vessel handling hot solids with injected steam: relief sizing, steam isolation and a discharge that cannot flash are the design items. The patent’s own prior-art list, which includes plants above 250 degrees C at 2 to 6 bar and one above 550 degrees C at 70 bar, is a reminder of how far this trade can be pushed and how different those duties are.",
+   "patents": {
+    "note": "Actively claimed by the European plant builders, on reactor configuration, steam injection and dwell. The granted US counterpart of the application read here is US 9,340,455 B2.",
+    "examples": [
+     {
+      "number": "US20110168061A1",
+      "title": "Method and system for the production of hard plaster",
+      "assignee": "Claudius Peters Projects GmbH",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US20110168061A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure BET and water/plaster ratio on your own product, not conversion, because those two are what a customer buys",
+    "Hold the product through a realistic cooling and storage cycle and check for rehydration, which is the failure that will not show in the reactor",
+    "Map alpha fraction against pressure across the 1.5 to 2 bar band and find where your own feed sits in it",
+    "Cost the dryer fuel saved by the lower water demand against the pressure plant, because that trade is the business case"
+   ],
+   "sources": [
+    "us2011168061"
+   ]
+  },
+  {
+   "id": "paper-faced-board-line",
+   "name": "Paper-faced plasterboard on a continuous line",
+   "summary": "Mix stucco, water, foam and additives, spread the slurry between two paper sheets, let it set while it travels, cut it and dry it. The line never stops, so every property has to be made in seconds at the mixer.",
+   "unit_ops": [
+    "dry mixing of stucco with starch, perlite, fibreglass or vermiculite",
+    "pin mixer with water, soap foam, accelerators and paper fibre",
+    "forming between two scored paper sheets",
+    "setting on the conveying line",
+    "rough cut and multideck kiln drying",
+    "trimming and bundling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "AP-42 11.16 describes the line: stucco dry-mixed with additives, taken into a pin mixer with water, soap foam, accelerators and shredded paper or pulpwood, the slurry spread between two paper sheets whose edges are scored and sometimes chamfered, the hemihydrate combining with water to set gypsum as the board travels, then rough cutting, a multideck kiln dryer heated directly by hot combustion gases or indirectly by steam, and trimming and bundling at the board end sawing area. US8088218 (United States Gypsum, priority 2005, granted 2012) gives the formulation end: a target dry density of 37 plus or minus 1 pound per cubic foot, a slump target of 18 plus or minus 0.5 cm, a stiffening time target of 115 plus or minus 5 seconds, at least 50 per cent set within ten minutes, water to stucco ratios of about 0.1 to 0.9 for wallboard and 0.2 to 0.85 preferred, and soap in the foam water at about 0.75 per cent.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "Nothing novel, and the industry recycles its own scrap: USGS reports about 700,000 tons a year of wallboard manufacturing scrap recycled on site. The risk is entirely in holding a fast continuous line in specification."
+   },
+   "strengths": [
+    "The set is the conveyor: hemihydrate rehydrates as the board travels, so no separate curing step is needed",
+    "Foam carries the weight down, which is the lever the whole trade pulls - US8088218 exists because panels are heavy to handle and costly to ship",
+    "Board making recycles its own offcuts directly back into the mix, so a trim loss is a recycle rather than a waste"
+   ],
+   "watch_outs": [
+    "Void size, not void volume, decides whether the weight comes out safely: US8088218 wants the cumulative volume of voids under 0.25 mm to be less than that of voids over 0.25 mm, with substantially all of it in voids no bigger than about 1.4 mm",
+    "Bubbles too small need too many of them and lower compressive strength; too large and the panel weakens and blisters under the facing paper",
+    "Polycarboxylate dispersants can interfere with the bubble size distribution you were trying to get, so two additives that each work can fail together"
+   ],
+   "failure_modes": [
+    "Blistering under the paper from oversized voids, which only appears after the dryer",
+    "Stiffening time drifting off the 115 second target, so the board is still soft at the cutter or already set in the mixer",
+    "Paper bond failure, the fault that ends with board delaminating on site rather than in the works",
+    "Dryer fuel running away, which USG’s background names directly: water removed by kiln drying adds fuel cost, so every extra point of water is paid for twice"
+   ],
+   "control": "Water to stucco ratio, foam rate and soap concentration, accelerator and retarder dosing, and line speed, all against stiffening time and slump. The practical control is the stiffening-time target, because it is the only one that can be measured fast enough to act on.",
+   "safety": "A long hot line with a gas-fired multideck dryer and a board saw at the end. AP-42 names board end sawing among the dominant particulate sources, alongside the ore dryer, the mills and the calciner. Soap, starch and paper fibre all add combustible dust to a dryer that is already hot.",
+   "patents": {
+    "note": "Dense and active on formulation: foam and void structure, dispersants, accelerators and retarders, and lightweight board. The chemistry is public; the recipes are not.",
+    "examples": [
+     {
+      "number": "US8088218B2",
+      "title": "Foamed slurry and building panel made therefrom",
+      "assignee": "United States Gypsum Co",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8088218"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the void size distribution, not just density, on any lightweight formulation you intend to run",
+    "Run the dispersant and the foam together at plant dosing before believing either one alone",
+    "Hold stiffening time and slump on the real line for a full shift, because the targets are tight and the line is fast",
+    "Account for the dryer fuel per point of water in the mix, which converts a formulation decision into a running cost"
+   ],
+   "sources": [
+    "epa-ap42-gypsum",
+    "us8088218",
+    "usgs-gypsum-2026"
+   ]
+  },
+  {
+   "id": "glass-mat-faced-board",
+   "name": "Glass-mat faced board for wet and exterior use",
+   "summary": "Replace the paper facing with a non-woven mat of chopped glass fibre. The core and the line are much the same; the facing changes what the board can be used for and what it costs.",
+   "unit_ops": [
+    "glass mat forming and binder curing",
+    "slurry forming between two mats",
+    "setting on the line",
+    "cutting and drying",
+    "edge treatment"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US8128767 (Johns Manville, priority 2003, granted 2012) claims forming an aqueous slurry of calcium sulphate hemihydrate, anhydrous calcium sulphate or cement, distributing it on a first facer, applying a second facer, separating the laminate and drying it, where at least one facer is a non-woven mat of chopped continuous glass fibres averaging 9.5 to 12.5 micrometres in diameter bound with a polymeric binder. It gives fibre lengths of 6 to 18 mm in the claims and 6 to 12 mm most preferred, a mat basis weight of 0.6 to 2.2 pounds per 100 square feet, about 29 to 110 grams per square metre, with 1.25 plus or minus 0.2 most preferred, a dried mat binder content of 10 to 35 per cent by weight with 25 plus or minus 3 most preferred, an air permeability of at least about 250 and preferably 300 cubic feet a minute per square foot, and mat drying or curing at about 120 to 330 degrees C for usually no more than one or two minutes and often under 40 seconds.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "One new step, the mat line, which is a wet-laid nonwoven plant rather than a gypsum plant. The core process is unchanged, so the risk is concentrated in the facing and its bond."
+   },
+   "strengths": [
+    "The facing does not degrade when wet, does not feed mould growth and does not burn away quickly, which are exactly the three failures US8128767 attributes to paper",
+    "A smoother surface takes paint with less preparation, which the patent scores at about 8 out of 10 against 4 for its comparative board",
+    "Air permeability of the mat, at least 250 cubic feet a minute per square foot, is specified because the slurry has to key into the facing rather than sit on it"
+   ],
+   "watch_outs": [
+    "Earlier fibreglass mats were costly, irritated workers’ skin when cut or handled and left their texture visible under paint; the patent’s own background says so, and those are the three objections a buyer will raise",
+    "The mat is a second manufacturing process with its own binder chemistry, cure window and quality system",
+    "Fibre diameter is tightly specified, 11 plus or minus 1.5 micrometres preferred with at least 90 to 97 per cent inside the narrow range, which is a glass-plant specification, not a board-plant one"
+   ],
+   "failure_modes": [
+    "Poor facer bond, the single failure that matters, because the board is a laminate and nothing else holds it together",
+    "Slurry bleeding through an over-permeable mat, or sitting on an under-permeable one and never keying in",
+    "Binder undercure in a 40 second window, giving a mat that loses strength when the wet slurry hits it",
+    "Visible mat texture through the paint, which is a customer complaint rather than a test failure"
+   ],
+   "control": "Mat basis weight, binder content and air permeability, then slurry rheology at the forming station. The binder glass transition, about 25 degrees C with a preferred 15 to 45 band, sets how the mat behaves on a cold morning.",
+   "safety": "Glass fibre handling on the mat line and at the cut, which the patent itself flags as a skin irritation problem, plus binder cure ovens at up to 330 degrees C. The gypsum side is unchanged.",
+   "patents": {
+    "note": "Claimed by the glass and board makers together, on mat construction, binder and the lamination. Anyone entering should expect the mat, not the board, to be the crowded part.",
+    "examples": [
+     {
+      "number": "US8128767B2",
+      "title": "Process for manufacturing gypsum board faced with non-woven glass fiber mat",
+      "assignee": "Johns Manville",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8128767B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Test facer bond wet and dry, after a soak and after a freeze-thaw, because the whole value of the product is wet performance",
+    "Measure air permeability on your own mat and correlate it with how far the slurry penetrates, rather than taking the patent’s band on trust",
+    "Paint a finished board and score the surface against a paper-faced control in the same light",
+    "Check what the mat does to the cut edge and to the installers, since the background names handling irritation as a reason earlier mats failed"
+   ],
+   "sources": [
+    "us8128767"
+   ]
+  },
+  {
+   "id": "board-recycling",
+   "name": "Reclaiming gypsum from waste board",
+   "summary": "Crush used or offcut board, tear the paper, and screen the powder out from it. The gypsum is perfectly good; the difficulty is getting the paper away from it cleanly enough for the powder to go back into a board line.",
+   "unit_ops": [
+    "crushing between counter-rotating roller blades",
+    "paddle grinding against stators",
+    "screen-drum separation of powder from paper",
+    "recalcination of the recovered dihydrate",
+    "return to the board or plaster mix"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "USGS Mineral Commodity Summaries (February 2026) reports about 700,000 tons a year of wallboard manufacturing scrap recycled on site, with recycled gypsum going mainly to agriculture and as feedstock for new wallboard. US6164572 (individual inventor, priority 1996, granted 2000, now expired) describes crushing board between counter-rotating interdigitating roller blades that also shred the paper, an auger to a paddle grinder with stators, and an optional hammer assembly inside a perforated screen drum that forces gypsum powder through while paper pieces stay in the drum; it gives a throughput of about 3,000 pounds an hour for the exemplified machine and about 10,000 to 30,000 for a scaled-up version, paper pieces of about four inches down to half an inch, and separator perforations of about one inch to one eighth, preferably three eighths.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Two new steps for a board maker and a poor balance to start, because the yield depends entirely on how clean the separation is and nobody can predict that from a sample. Manufacturing scrap is easy; post-consumer board is the hard case."
+   },
+   "strengths": [
+    "The feed is free or paid-for, and the alternative is a rising landfill fee: the patent’s background names disposal cost and shrinking landfill space as the whole motivation",
+    "On-site scrap recycling is already proven at 700,000 tons a year in the United States, so the manufacturing-waste case is settled",
+    "One operator can run a machine of this kind, and the enclosure keeps the dust in"
+   ],
+   "watch_outs": [
+    "Hammermills tear paper small enough to pass the screens, which is the specific prior-art failure US6164572 sets out to fix: incomplete separation is the normal outcome, not an unlucky one",
+    "Post-consumer board brings paint, fixings, mould and whatever was behind it, none of which the machine was designed for",
+    "The recovered material is dihydrate, so it has to be calcined again before it is stucco: a recycling plant implies a calciner"
+   ],
+   "failure_modes": [
+    "Paper fines passing the screen into the product, which show up as strength and bond faults in the new board",
+    "Screen blinding on damp or painted board, which stops the separation rather than degrading it",
+    "Contamination from fixings and backing material, which damages the grinder and the product at once",
+    "A yield that falls below the point where the disposal saving pays for the plant, which is a commercial failure with no technical symptom"
+   ],
+   "control": "Screen perforation size and the paper-piece size leaving the grinder, with product paper content as the release test. The three-eighths inch perforation in the patent is the balance it struck between powder throughput and paper carry-over.",
+   "safety": "Crushing and grinding machinery with enclosures for dust, which the patent treats as a design feature rather than an add-on. Post-consumer board can carry mould and, in older stock, materials worth testing for before anyone cuts it.",
+   "patents": {
+    "note": "The core machines are old and several key patents, including US6164572, have expired. Activity has moved to sorting foreign matter out of post-consumer board and to handling boards with hydrophobic additives.",
+    "examples": [
+     {
+      "number": "US6164572A",
+      "title": "Apparatus and method for recycling gypsum wallboard",
+      "assignee": "Individual inventor (as printed)",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6164572A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure paper content in the recovered powder, then make board from it and test bond and strength against virgin stucco",
+    "Run painted and damp post-consumer board, not clean factory offcuts, if post-consumer is the intended feed",
+    "Decide where the recalcination happens before sizing the separation, because the two together are the plant",
+    "Put the disposal saving and the gate fee into the case explicitly, since they, not the gypsum, are usually what pays"
+   ],
+   "sources": [
+    "usgs-gypsum-2026",
+    "us6164572"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A new board plant beside a quarry with consistent ore",
+   "prefer": "kettle-calcination",
+   "why": "Indirect heating keeps combustion gas out of the stucco and gives the most uniform product; capacity comes from vessel count, which is a known cost."
+  },
+  {
+   "if": "A plant that must take both mined and scrubber gypsum",
+   "prefer": "flash-impact-calcination",
+   "why": "One machine dries, grinds and calcines, and US6083465 was written for exactly this dual feed; the work is feed control to half a per cent, not chemistry."
+  },
+  {
+   "if": "A site beside a coal unit with a long-dated supply agreement",
+   "prefer": "synthetic-fgd-feed",
+   "why": "A near-free fine feed with no quarry, provided the handling is designed for 6 to 12 per cent free water and the plant life is written against the station’s closure date."
+  },
+  {
+   "if": "High-strength plaster, floor screed or anything where water demand drives the cost",
+   "prefer": "alpha-hemihydrate",
+   "why": "Water/plaster below 0.5 against above 1, which pays twice: less water bought and less water dried off."
+  },
+  {
+   "if": "Ordinary interior board at the lowest weight that will still handle",
+   "prefer": "paper-faced-board-line",
+   "why": "The settled route, and the lever is foam void size rather than density alone, which is where US8088218 puts all its specification."
+  },
+  {
+   "if": "Wet areas, exterior sheathing or anywhere mould and fire matter",
+   "prefer": "glass-mat-faced-board",
+   "why": "The facing fixes the three failures of paper, at the cost of running a nonwoven mat line with a glass-plant specification."
+  },
+  {
+   "if": "A works paying a rising gate fee on its own offcuts",
+   "prefer": "board-recycling",
+   "why": "Manufacturing scrap recycling is already proven at scale and the disposal saving usually pays; post-consumer board is a different and much harder proposition."
+  },
+  {
+   "if": "A fertiliser works with a phosphogypsum stack and a disposal liability",
+   "prefer": "phosphogypsum-feed",
+   "why": "Only once the use approval exists: in the United States 40 CFR 61 subpart R allows outdoor agriculture and indoor research and nothing else without prior EPA approval."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Phosphogypsum as a board feedstock at commercial scale",
+   "why_thin": "EPA’s own page records two allowed uses and one small-scale road pilot approved in December 2024 on private land, with a 2020 government-road approval withdrawn in June 2021. The material exists in enormous quantity and the calcination is ordinary; the gap is entirely regulatory and nobody can engineer their way through it.",
+   "source": "epa-phosphogypsum"
+  },
+  {
+   "idea": "What happens to synthetic gypsum supply as coal units close",
+   "why_thin": "USGS records 17 million tonnes of synthetic gypsum at about 39 per cent of US supply in 2025 and attributes most of the data to the American Coal Ash Association, but the summary says nothing about how that supply changes as the generating fleet does. Anyone building a plant on scrubber gypsum is making an assumption the published statistics do not support either way.",
+   "source": "usgs-gypsum-2026"
+  },
+  {
+   "idea": "Board drying conditions in the open literature",
+   "why_thin": "AP-42 describes the multideck kiln dryer and says it is heated by direct hot combustion gases or indirect steam, and then gives no drying temperature, drying time or setting time at all; US8088218 mentions kiln drying and gives no temperature either. The dryer is the largest energy user on the line and the least documented step in it.",
+   "source": "epa-ap42-gypsum"
+  },
+  {
+   "idea": "Post-consumer board recycling as distinct from factory scrap",
+   "why_thin": "USGS counts about 700,000 tons a year of wallboard manufacturing scrap recycled on site and says recycled gypsum goes mainly to agriculture, which leaves post-consumer board largely unaccounted for. The machines described in US6164572 were designed for odd-sized scrap, and the separation problem it names, paper fines passing the screen, is worse on painted and fixed board.",
+   "source": "us6164572"
+  },
+  {
+   "idea": "Alpha-hemihydrate continuously, at board-plant scale",
+   "why_thin": "US 2011/0168061 A1 reports a post-reactor dwell under 30 minutes against the several hours its cited autoclave prior art needs, and gives proven bands of 120 to 140 degrees C and 1.65 to 1.85 bar, but the published case is a plant builder’s own account with no operating plant named. Treat the dwell claim as the thing to verify first.",
+   "source": "us2011168061"
+  }
+ ],
+ "source_list": {
+  "epa-ap42-gypsum": {
+   "title": "11.16 Gypsum Manufacturing, section 11.16.1 Process Description",
+   "publisher": "AP-42 emission factor section, US Environmental Protection Agency; the page is marked 7/93 (Reformatted 1/95)",
+   "year": 1995,
+   "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s16.pdf"
+  },
+  "usgs-gypsum-2026": {
+   "title": "Gypsum, in Mineral Commodity Summaries",
+   "publisher": "US Geological Survey, February 2026",
+   "year": 2026,
+   "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-gypsum.pdf"
+  },
+  "us6083465": {
+   "title": "Method and apparatus for continuously calcining gypsum",
+   "publisher": "US patent 6,083,465 A (National Gypsum Properties LLC; current assignees Gold Bond Building Products LLC and Proform Finishing Products LLC), Google Patents",
+   "year": 2000,
+   "url": "https://patents.google.com/patent/US6083465A/en"
+  },
+  "us2011168061": {
+   "title": "Method and system for the production of hard plaster",
+   "publisher": "US publication 2011/0168061 A1 (Claudius Peters Projects GmbH), published 14 July 2011, priority 11 September 2008; the page names its granted counterpart as US 9,340,455 B2. Google Patents",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US20110168061A1/en"
+  },
+  "us8088218": {
+   "title": "Foamed slurry and building panel made therefrom",
+   "publisher": "US patent 8,088,218 B2 (United States Gypsum Co), Google Patents",
+   "year": 2012,
+   "url": "https://patents.google.com/patent/US8088218"
+  },
+  "us8128767": {
+   "title": "Process for manufacturing gypsum board faced with non-woven glass fiber mat",
+   "publisher": "US patent 8,128,767 B2 (Johns Manville), Google Patents",
+   "year": 2012,
+   "url": "https://patents.google.com/patent/US8128767B2/en"
+  },
+  "epa-phosphogypsum": {
+   "title": "Phosphogypsum",
+   "publisher": "US Environmental Protection Agency, published 6 September 2023, last updated 29 September 2026",
+   "year": 2026,
+   "url": "https://www.epa.gov/radiation/phosphogypsum"
+  },
+  "us6164572": {
+   "title": "Apparatus and method for recycling gypsum wallboard",
+   "publisher": "US patent 6,164,572 A (individual inventor), Google Patents",
+   "year": 2000,
+   "url": "https://patents.google.com/patent/US6164572A/en"
+  }
+ }
+}

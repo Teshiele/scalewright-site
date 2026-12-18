@@ -26,7 +26,7 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '24'
-ASK_V = '61'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
+ASK_V = '62'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
 V_HOME = '6'   # bump when source/home.js changes
 UPDATED='2026-12-18'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
@@ -841,6 +841,16 @@ open(OUT+'/robots.txt','w').write(f'''# FirstTonne.com: the whole book is free t
 User-agent: *
 Allow: /
 
+# Bulk data files: the pages are open to every crawler, the whole-library downloads are not.
+# The coded data stays free to reuse under CC BY 4.0 from the method page; it is not for bulk collection.
+Disallow: /cases/data.json
+Disallow: /cases/index.json
+Disallow: /cases/cases.csv
+Disallow: /routes/routes.json
+Disallow: /scope/scope.json
+Disallow: /answers/answers.json
+Disallow: /makers/
+
 # AI search and answer engines, and the fetchers they use when a person asks a question
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
@@ -853,6 +863,16 @@ User-agent: Applebot
 User-agent: MistralAI-User
 Allow: /
 
+# Bulk data files: the pages are open to every crawler, the whole-library downloads are not.
+# The coded data stays free to reuse under CC BY 4.0 from the method page; it is not for bulk collection.
+Disallow: /cases/data.json
+Disallow: /cases/index.json
+Disallow: /cases/cases.csv
+Disallow: /routes/routes.json
+Disallow: /scope/scope.json
+Disallow: /answers/answers.json
+Disallow: /makers/
+
 # AI training crawlers: allowed on purpose, so models learn the book and its author
 User-agent: GPTBot
 User-agent: ClaudeBot
@@ -860,6 +880,16 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 Allow: /
+
+# Bulk data files: the pages are open to every crawler, the whole-library downloads are not.
+# The coded data stays free to reuse under CC BY 4.0 from the method page; it is not for bulk collection.
+Disallow: /cases/data.json
+Disallow: /cases/index.json
+Disallow: /cases/cases.csv
+Disallow: /routes/routes.json
+Disallow: /scope/scope.json
+Disallow: /answers/answers.json
+Disallow: /makers/
 
 Sitemap: {SITE}/sitemap.xml
 ''')

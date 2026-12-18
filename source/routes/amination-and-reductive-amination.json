@@ -1,0 +1,720 @@
+{
+  "family": "amination-and-reductive-amination",
+  "title": "Amination and reductive amination",
+  "challenge": "Make an amine at scale with hydrogen, ammonia or a borohydride, and separate the mixture of mono, di and tri products.",
+  "industries": [
+    "pharmaceuticals",
+    "fine chemicals",
+    "bulk chemicals",
+    "agrochemicals",
+    "surfactants and oleochemicals",
+    "electronic materials"
+  ],
+  "updated": "2026-12-18",
+  "why_it_matters": "Nitrogen goes into a molecule in one of about eight ways, and the choice is made once and lived with for the life of the plant. The reason it is hard is always the same: whatever makes the amine also makes the secondary amine, the tertiary amine and the cyclic one, because the product is a better nucleophile than the starting material. Every route on this page is a different answer to that single problem, and the answers cost different things. A commodity route suppresses over-alkylation with excess ammonia and pays for the recycle; a pharmaceutical route suppresses it with a selective hydride reagent and pays in reagent mass and solvent; a biocatalytic route avoids it entirely and pays in water. The second thing to read on each route is the intermediate, because two of these routes accumulate something thermally unstable, and in one of them a published patent records accumulation reaching several tonnes in a slurry batch reactor.",
+  "evidence_ids": [
+    "rand-pioneer-cost",
+    "csb-reactive-2003",
+    "fda-process-validation-2011"
+  ],
+  "routes": [
+    {
+      "id": "alcohol-amination-ammonia",
+      "name": "Amination of an alcohol with ammonia over a fixed-bed metal catalyst",
+      "summary": "Feed the alcohol, ammonia and hydrogen over a reduced nickel-copper catalyst in a fixed bed. The metal dehydrogenates the alcohol to the carbonyl, ammonia condenses with it, and the same metal hydrogenates the imine straight back down. No reagent is consumed except the ammonia, and water is the only by-product.",
+      "unit_ops": [
+        "alcohol feed pumping and vaporisation or trickle feed",
+        "ammonia compression and recycle",
+        "fixed-bed reactor with hydrogen co-feed",
+        "gas-liquid separation and ammonia recovery",
+        "water removal",
+        "distillation train separating primary, secondary and cyclic amines"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The route by which ethyleneamines, ethanolamine derivatives and polyetheramines are made. US7196033B2's examples fed 100 g/hr of diethylene glycol and 100 g/hr of ammonia through a 100 cc fixed-bed reactor, and its claimed window is about 300 to 4000 psig, preferably about 8 to 14 MPa, at about 120 to 300 degrees C, preferably 150 to 250 degrees C. Its best catalyst, about 76.8 per cent Ni, 12.6 per cent Cu, 5.1 per cent ZrO2 and 5.6 per cent SnO with a BET surface area of 42.2, reached about 94.4 per cent conversion of diethylene glycol at 200 degrees C.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": false,
+        "balances_pct_typical": 95,
+        "waste_typical": 5,
+        "note": "Everything is fluid, the catalyst sits in a tube and the plant is a hydrogenation loop with a distillation train on the end. The uncertainty is the separation, not the reaction: the product is a mixture of mono, di and cyclic amines in ratios set by the catalyst."
+      },
+      "strengths": [
+        "Atom-efficient: ammonia in, water out, no salt and no stoichiometric reductant",
+        "Runs continuously for long campaigns on one catalyst charge, so labour per tonne is low",
+        "The catalyst, not the recipe, sets the primary-to-secondary ratio, which means selectivity can be bought with catalyst development rather than with extra unit operations",
+        "Hydrogen is a co-feed, not a consumed reagent, so hydrogen cost scales with losses rather than with production"
+      ],
+      "watch_outs": [
+        "Primary alcohols are harder than secondary ones. US7196033B2's background states plainly that primary alcohols give lower primary-amine selectivity, more secondary amines and more hydrogenolysis by-products, especially at high conversion",
+        "Hot spots: the patent reports hot-spot temperatures from 170 to 230 degrees C in a 100 cc bed, and a hot spot in a full-size tube is a selectivity problem before it is a safety problem",
+        "The amines separate badly. Boiling points cluster and several pairs azeotrope with water, so the distillation train is usually a larger capital item than the reactor",
+        "Ammonia recycle inventory is large, and the plant is an ammonia-handling plant whatever else it is"
+      ],
+      "failure_modes": [
+        "Catalyst reduction done badly at start-up, leaving oxide that never recovers its selectivity",
+        "By-product glycol ethers and their amines, which US7196033B2 tracks at about 0.10 per cent for its best catalyst against about 0.63 per cent for the comparative Ni-Cu-Zr catalyst, carrying through to a product that fails specification on an impurity nobody designed for",
+        "Mass-transfer limitation in a trickle bed at scale, so the pilot's conversion is never reproduced",
+        "Water accumulation in the ammonia recycle slowly shifting the condensation equilibrium"
+      ],
+      "control": [
+        "Bed temperature profile along the tube, not just inlet and outlet, because the hot spot moves as the catalyst ages",
+        "Ammonia-to-alcohol ratio, which is the main selectivity lever once the catalyst is fixed",
+        "On-line gas chromatography of the reactor effluent for the primary, secondary and cyclic split",
+        "Hydrogen partial pressure, which keeps the metal reduced and suppresses nitrile formation"
+      ],
+      "safety": [
+        "Hydrogen and ammonia together at 8 to 14 MPa: the hazard is the inventory and the pressure, not the chemistry",
+        "Amines are corrosive to copper alloys and to skin, and the lighter ones are flammable",
+        "An uncontrolled hot spot can take a bed above its design temperature quickly, because the reaction is exothermic and the gas feed carries little heat capacity"
+      ],
+      "first_tests": [
+        "Run the alcohol over the intended catalyst at three temperatures and measure the full product distribution, not conversion alone",
+        "Measure the primary-to-secondary ratio at the conversion you actually need, because selectivity falls as conversion rises",
+        "Take the distillation cuts on the real reactor effluent, including water, before trusting any separation model",
+        "Age the catalyst for a few hundred hours and repeat, because the first day's selectivity is not the campaign's"
+      ],
+      "sources": [
+        "us7196033"
+      ],
+      "patents": {
+        "note": "Catalyst composition is where the filings sit on this route: the claims are about the metal mix and the by-product levels it gives, not about the reactor.",
+        "examples": [
+          {
+            "number": "US7196033B2",
+            "title": "Advances in amination catalysis",
+            "assignee": "Huntsman Petrochemical LLC",
+            "year": 2007,
+            "url": "https://patents.google.com/patent/US7196033B2/en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nitrile-hydrogenation-primary",
+      "name": "Hydrogenation of a nitrile to the primary amine",
+      "summary": "Reduce a nitrile over Raney nickel or cobalt under hydrogen. The intermediate imine is attacked by the primary amine already in the pot, which is how secondary and tertiary amines appear, so the whole art of the route is suppressing that attack.",
+      "unit_ops": [
+        "nitrile charge and solvent",
+        "catalyst slurry handling under inert cover or wet cake transfer",
+        "pressure hydrogenation, batch or continuous",
+        "catalyst filtration and recovery",
+        "ammonia or base removal",
+        "distillation of the amine"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The standard route to fatty amines and to many diamines. US7214829B2 ran most of its examples at 125 degrees C and 10 bar hydrogen in a 300 ml stainless steel reactor, with examples 40 to 44 in a 10 litre autoclave, and reports dodecylamine selectivity rising from 83.2 per cent on unmodified Raney nickel without ammonia to 97.2 per cent on the same catalyst modified with potassium carbonate, and to 99.4 per cent when ammonia was also added.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 92,
+        "waste_typical": 8,
+        "note": "Pyrophoric catalyst handling is the solids step, and it is the one that most often drives the design of the plant. Everything else is a stirred pressure vessel."
+      },
+      "strengths": [
+        "Nitriles are cheap and available, often from a fatty acid or from an existing nitrile plant",
+        "The reaction is fast and goes essentially to completion: conversions of 99.6 to 99.8 per cent are routine in US7214829B2's tables",
+        "Selectivity can be bought with a catalyst modification rather than a redesign. Ex situ potassium carbonate modification let that patent omit ammonia entirely",
+        "Equipment is ordinary: a stirred autoclave, a filter and a still"
+      ],
+      "watch_outs": [
+        "Without ammonia or a base, secondary and tertiary amines form, and once formed they are hard to separate from the primary amine",
+        "Ammonia at pressure forces a higher design pressure on the whole vessel and a scrubber on the vent",
+        "Raney catalysts are pyrophoric wet cake. The handling procedure, not the chemistry, is usually the project's long pole",
+        "US7214829B2's own background warns that when the base additive is used in an amount comparable to the catalyst, some water is needed, which makes catalyst reuse and product separation harder"
+      ],
+      "failure_modes": [
+        "Catalyst poisoning by sulphur or by the feed's own impurities, seen first as a longer hydrogen uptake and later as lost selectivity",
+        "Base additive leaching off the catalyst over reuse cycles, so selectivity drifts down campaign by campaign; US7214829B2 reports example 26 at only 61.7 per cent conversion and 60.5 per cent selectivity when the modification was pushed to 150 g/l for four hours",
+        "A filtration that works on 300 ml and blinds at 10 litres",
+        "Thermal runaway if the hydrogen is admitted faster than the cooling can take the heat out"
+      ],
+      "control": [
+        "Hydrogen uptake against time, which is the cheapest live measure of catalyst health",
+        "Ammonia partial pressure or base loading, the selectivity lever",
+        "Primary-to-secondary-to-tertiary ratio by gas chromatography at the end of each batch",
+        "Filtration time per batch, logged, because it is the first number that moves when the catalyst is degrading"
+      ],
+      "safety": [
+        "Pyrophoric catalyst: never allowed to dry in air, transferred wet or under inert gas",
+        "Hydrogen at pressure with a flammable amine product",
+        "Ammonia release on venting",
+        "Exothermic reduction with a large adiabatic temperature rise if cooling is lost"
+      ],
+      "first_tests": [
+        "Run the reduction with and without the base modification and measure the amine split, because this single comparison decides the plant's separation train",
+        "Test the catalyst through at least five reuse cycles, measuring selectivity each time",
+        "Measure the heat of reaction and calculate the adiabatic rise before choosing the vessel",
+        "Filter the real slurry, at temperature, on the medium you intend to buy"
+      ],
+      "sources": [
+        "us7214829"
+      ],
+      "patents": {
+        "note": "The filings here claim catalyst modification, because the reaction itself has been public for a century and only the selectivity is ownable.",
+        "examples": [
+          {
+            "number": "US7214829B2",
+            "title": "Method for the production of primary amines by hydrogenating nitriles",
+            "assignee": "Clariant Produkte Deutschland GmbH",
+            "year": 2007,
+            "url": "https://patents.google.com/patent/US7214829B2/en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nitroarene-hydrogenation",
+      "name": "Hydrogenation of an aromatic nitro compound to the aniline",
+      "summary": "Reduce the nitro group over palladium, platinum, nickel or cobalt under hydrogen. The route is six electrons in three stages, and the middle one, the arylhydroxylamine, is both the safety problem and the purity problem.",
+      "unit_ops": [
+        "nitro compound charge, often as a melt or solution",
+        "catalyst slurry and optional promoter addition",
+        "pressure hydrogenation with hydrogen-rate control",
+        "hold until hydroxylamine is consumed",
+        "catalyst filtration",
+        "water separation and distillation or crystallisation"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The route to aniline and to most substituted anilines. US6096924A claims a window of 0 to 300 degrees C, more preferably 20 to 200 degrees C, at 1 x 10^5 to 2 x 10^7 pascal, with examples at 40 to 50, 60, 70 and 120 degrees C and at 1.1, 4 to 5, 10, 12, 18 and 20 bar hydrogen, using 5 per cent Pd on carbon, 1 per cent Pt on carbon and 5 per cent Pt on carbon with 1 to 2000 ppm of a vanadium compound, preferably 5 to 500 ppm.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 93,
+        "waste_typical": 7,
+        "note": "A slurry hydrogenation with a filtration. The novelty in any given project is almost never the chemistry; it is the substituent, which decides whether dehalogenation or ring reduction competes."
+      },
+      "strengths": [
+        "Fast, cheap and essentially quantitative when it is clean: US6096924A's example 1 with vanadium reports 100 per cent amine and 0 per cent hydroxylamine",
+        "The promoter is a trace additive, so the fix for the hydroxylamine problem costs almost nothing per tonne",
+        "Hydrogen dosage alone controls the rate and therefore the heat flow, which the patent's example 5 states outright",
+        "Works on a very wide substrate range with the same plant"
+      ],
+      "watch_outs": [
+        "Arylhydroxylamine accumulation is the central hazard and it is invisible without analysis. US6096924A's comparison 1a reports 16 per cent hydroxylamine in the product and a maximum of 41 per cent during the reaction",
+        "The same patent's background states that hydroxylamine accumulation can reach several tonnes in extreme cases in slurry batch reactors, and cites a 3,4-dichloronitrobenzene incident",
+        "Arylhydroxylamines are described in that background as strong carcinogens, which makes an interrupted or incomplete hydrogenation an occupational exposure problem as well as a process one",
+        "Halogenated substrates dehalogenate. The patent's example 3b reports 66 per cent selectivity for dehalogenation, which is a route-killing number if the halogen is the point of the molecule"
+      ],
+      "failure_modes": [
+        "An interrupted batch left standing with hydroxylamine in it",
+        "Azo and azoxy condensation products from hydroxylamine, which the background names as the reason batch-to-batch quality varies",
+        "A catalyst charge that is too small for the hydrogen rate, so the hydroxylamine builds faster than it is consumed",
+        "Loss of agitation, which in a three-phase hydrogenation stops the reaction and leaves the intermediate sitting in the vessel"
+      ],
+      "control": [
+        "In-process analysis for the hydroxylamine, not just for the product",
+        "Hydrogen uptake rate against the calculated stoichiometric requirement",
+        "Reaction calorimetry before the first scale-up: US6096924A's example 4 reports the energy released below 100 degrees C falling from -127 kJ/kg to 0 kJ/kg with ammonium metavanadate, while the energy above 200 degrees C changed only from -1423 kJ/kg to -1273 kJ/kg",
+        "Agitator power draw, as the proxy for gas dispersion"
+      ],
+      "safety": [
+        "Thermally unstable intermediate that can disproportionate with strong heat release and, in the patent's own words, trigger further decomposition and heavy explosions",
+        "Carcinogenic intermediate, so containment and exposure control apply to the whole handling chain, not only the reactor",
+        "Pyrophoric spent catalyst on the filter",
+        "The promoter changes the low-temperature energy release but barely touches the high-temperature decomposition: read both numbers before concluding that an additive has made the batch safe"
+      ],
+      "first_tests": [
+        "Calorimetry on the real mixture, reporting both the low-temperature release and the decomposition above 200 degrees C",
+        "Measure the maximum hydroxylamine concentration through the batch, not only at the end",
+        "For a halogenated substrate, measure dehalogenation at the conversion you need before anything else",
+        "Establish what happens to a batch held mid-reaction for an hour, because that is the failure the plant will actually see"
+      ],
+      "sources": [
+        "us6096924"
+      ],
+      "patents": {
+        "note": "The useful filings claim trace promoters, and their examples carry the published calorimetry that settles the vessel choice.",
+        "examples": [
+          {
+            "number": "US6096924A",
+            "title": "Process for the catalytic hydrogeneration of aromatic nitro compounds",
+            "assignee": "Novartis AG",
+            "year": 2000,
+            "url": "https://patents.google.com/patent/US6096924A/en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "borohydride-reductive-amination",
+      "name": "Reductive amination with a borohydride reagent",
+      "summary": "Form the imine or iminium from the carbonyl and the amine, then reduce it with sodium triacetoxyborohydride or sodium borohydride in an acid medium. The workhorse of pharmaceutical bond-making, chosen for selectivity and mild conditions rather than for cost.",
+      "unit_ops": [
+        "carbonyl and amine charge in a halogenated or ethereal solvent",
+        "portionwise addition of the borohydride reagent",
+        "ambient or mildly warm hold",
+        "aqueous quench and bicarbonate wash",
+        "solvent swap",
+        "salt formation and crystallisation for purity"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "Used on commercial pharmaceutical processes. US9024046B2's example 1 dissolved 1 g of the amine in 30 ml dichloromethane, added 0.5 g butyraldehyde and 1.8 g triacetoxyborohydride, stirred at 20 degrees C for 12 hours and isolated 1.21 g of crude at 94.5 per cent, then 1.08 g at 89 per cent and 99.7 per cent HPLC purity through an oxalate salt. Its example 2 used 0.26 g sodium borohydride in 12 ml butanoic acid at 55 degrees C for 8 hours for 85.9 per cent, and 99.6 per cent purity after the salt.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 70,
+        "waste_typical": 40,
+        "note": "High solvent and reagent mass per kilogram of product, and a salt-forming purification on the end. This route buys selectivity with waste, and the trade is usually worth it for a high-value molecule and never worth it for a commodity."
+      },
+      "strengths": [
+        "Chemoselective: reduces the iminium and leaves most other reducible groups alone, which is why it survives on complex molecules",
+        "Mild. US9024046B2's window is 10 to 30 degrees C for triacetoxyborohydride, so no pressure equipment and no hydrogen are needed",
+        "Needs only a jacketed stirred vessel, which means almost any contract manufacturer can run it",
+        "The salt-forming purification reliably delivers pharmaceutical purity: 99.6 to 99.7 per cent by HPLC in that patent's examples"
+      ],
+      "watch_outs": [
+        "Reagent cost and reagent mass: 1 to 5 equivalents of borohydride per the patent's general text, with 2 to 4 equivalents of the aldehyde alongside triacetoxyborohydride",
+        "Hydrogen is evolved on quench and on contact with water or acid, so the vent and the quench procedure are part of the design, not an afterthought",
+        "Halogenated solvent, which brings its own regulatory and recovery burden",
+        "Twelve-hour reaction times tie up a vessel, which is the real cost in a campaign plant"
+      ],
+      "failure_modes": [
+        "Over-alkylation to the tertiary amine when excess aldehyde is used to push conversion",
+        "Boron residues carried into the product, which the salt formation is often doing more to remove than anyone admits",
+        "Exotherm on reagent addition if the addition rate outruns the cooling",
+        "Emulsion on the aqueous wash at scale, where a laboratory separation was clean"
+      ],
+      "control": [
+        "Addition rate against jacket temperature",
+        "In-process conversion by HPLC before the quench, because the quench is irreversible",
+        "Hydrogen in the headspace during quench",
+        "Residual boron and residual solvent in the isolated salt"
+      ],
+      "safety": [
+        "Hydrogen evolution from the reagent on contact with water or acid",
+        "Exothermic addition and exothermic quench",
+        "Halogenated solvent exposure",
+        "Fine organic solids on isolation, with the dust hazard that comes with them"
+      ],
+      "first_tests": [
+        "Equivalents study on the aldehyde, because over-alkylation is the commonest failure",
+        "Quench calorimetry and headspace hydrogen measurement at laboratory scale",
+        "Phase separation behaviour of the real wash, at the real concentration",
+        "Boron and solvent residues in the isolated salt, early, because they can force an extra recrystallisation into the route"
+      ],
+      "sources": [
+        "us9024046"
+      ],
+      "patents": {
+        "note": "Process patents on this route claim the reagent, solvent and temperature window for one molecule rather than the transformation, so read the one nearest your own substrate.",
+        "examples": [
+          {
+            "number": "US9024046B2",
+            "title": "Reductive amination process for preparation of dronedarone using amine intermediary compound",
+            "assignee": "Sanofi SA",
+            "year": 2015,
+            "url": "https://patents.google.com/patent/US9024046"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pd-catalysed-cn-coupling",
+      "name": "Palladium-catalysed C-N coupling of an aryl halide with an amine",
+      "summary": "Couple an aryl halide to an amine with a palladium catalyst, a phosphine ligand and a strong alkoxide base. The only practical way to put a nitrogen directly on an unactivated ring, and the reason it is hard at scale is the base, the salt and the exotherm.",
+      "unit_ops": [
+        "inerting and solvent drying",
+        "catalyst and ligand charge, often preformed",
+        "strong base addition",
+        "heated reaction, batch or in a flow reactor",
+        "salt removal by filtration or aqueous wash",
+        "palladium scavenging",
+        "crystallisation"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "Run commercially on fine chemicals and electronic materials. US7563932B2 ran the coupling in a commercial Cytos microreactor from CPC Technologies, a 2 ml reactor plate with up to three 15 ml residence plates giving 47 ml total, using palladium(II) acetate with tri-tert-butylphosphine and one mole equivalent of sodium t-pentoxide in toluene and 1,3-dioxolane, at 70 degrees C with a 23.5 minute residence time, where conversion averaged 92 per cent over 18 minutes.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 75,
+        "waste_typical": 25,
+        "note": "A stoichiometric halide salt is formed and must leave the reactor. In a flow route that salt is the whole engineering problem; in batch it is a filtration."
+      },
+      "strengths": [
+        "Makes a bond no other route makes cleanly on an unactivated aromatic",
+        "Tolerant of functionality, so it can be placed late in a synthesis",
+        "Flow operation cuts the cycle time hard: US7563932B2's background puts the alternative Goldberg route at three steps and a total cycle time of 3 to 5 days in the lab against a 23.5 minute residence time",
+        "Catalyst loadings are low enough that palladium cost is rarely the deciding factor; palladium removal usually is"
+      ],
+      "watch_outs": [
+        "The reaction is, in that patent's own words, highly exothermic, and it forms a solid halogen salt by-product such as sodium bromide, which can clog microreactors",
+        "Strong alkoxide base means strict water control; wet solvent kills the run",
+        "Conversion is ligand-dependent and not transferable: the same patent reports 92 per cent with tri-tert-butylphosphine and about 51 per cent with the phosphaadamantane ligand under otherwise similar conditions",
+        "Residual palladium specifications on a pharmaceutical product force a scavenging step that is often the most expensive part of the route"
+      ],
+      "failure_modes": [
+        "Salt precipitation blocking a flow reactor, which is the single commonest reason this chemistry fails to transfer out of batch",
+        "Catalyst death from adventitious water or oxygen, seen as a run that starts well and stops",
+        "Dehalogenation of the aryl halide, consuming the most expensive input to make a by-product that is hard to separate",
+        "Palladium carried into the product above specification"
+      ],
+      "control": [
+        "Water content of solvent and base, measured, not assumed",
+        "Conversion by in-line or rapid off-line analysis, because residence time is short",
+        "Pressure drop across a flow reactor, which is the live reading on salt build-up",
+        "Residual palladium in the isolated product"
+      ],
+      "safety": [
+        "Highly exothermic coupling with a short adiabatic time to maximum rate in batch",
+        "Pyrophoric or air-sensitive phosphine ligands",
+        "Strong alkoxide base, which reacts violently with water",
+        "Hydrogen and heat on an uncontrolled quench of unreacted base"
+      ],
+      "first_tests": [
+        "Screen two or three ligands at the intended temperature, because the ligand choice can halve or double the conversion",
+        "Run the salt handling before the chemistry: filter or dissolve the stoichiometric halide at the real concentration and see whether a flow route is even possible",
+        "Calorimetry to get the adiabatic rise and the time to maximum rate",
+        "Palladium scavenging study on the real crude, not on a spiked solution"
+      ],
+      "sources": [
+        "us7563932"
+      ],
+      "patents": {
+        "note": "Ligand and reactor filings dominate. Freedom to operate on this route is a real question and is not addressed here.",
+        "examples": [
+          {
+            "number": "US7563932B2",
+            "title": "Microreactor technology to buchwald-hartwig amination",
+            "assignee": "Xerox Corp",
+            "year": 2009,
+            "url": "https://patents.google.com/patent/US7563932B2/en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "biocatalytic-transamination",
+      "name": "Biocatalytic transamination of a ketone to a chiral amine",
+      "summary": "Transfer an amino group from a cheap donor such as alanine or glutamate to a prochiral ketone using a transaminase. The enzyme sets the stereocentre, and the whole process problem is that the reaction sits near equilibrium.",
+      "unit_ops": [
+        "buffered aqueous reaction with cofactor",
+        "enzyme as whole cells or isolated protein",
+        "amine donor charge",
+        "equilibrium displacement by removing the keto acid by-product",
+        "biocatalyst separation",
+        "extraction and crystallisation of the amine"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "Used commercially for chiral amine intermediates. US8076106B2 ran whole-cell and partially purified biocatalysts at 100 mg/ml, pH 7.5, 40 degrees C for amino acids and 37 degrees C for amines, at 250 rpm, with a general substrate range given as typically 50 mM to 2 M. Its displacement step removes the biocatalyst, decarboxylates the keto acid with hydrogen peroxide at 4 degrees C for 30 minutes, then returns the biocatalyst, which took its example 1 from 44 per cent conversion in the control to 60 per cent.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 60,
+        "waste_typical": 60,
+        "note": "Dilute aqueous chemistry with a biological catalyst and a displacement step. The water mass per kilogram of product is the number that decides whether this route is affordable, and it is set by substrate solubility, not by the enzyme."
+      },
+      "strengths": [
+        "Sets the stereocentre directly, with the background citing transaminases achieving greater than 99.9 per cent enantiomeric purity in general terms",
+        "Avoids a chiral resolution, which the same background notes is capped at roughly 50 per cent single-pass yield",
+        "Ambient temperature and pressure, so the plant is a fermenter-like vessel rather than a hydrogenation loop",
+        "The amine donor is cheap: alanine or glutamate rather than a borohydride"
+      ],
+      "watch_outs": [
+        "Equilibrium. The patent's background states the reaction equilibrates near a 1:1 ratio, so the desired amino acid is only about 25 per cent of the final mixture without displacement",
+        "Displacement adds unit operations: this patent's cycle removes the catalyst, treats with peroxide and puts the catalyst back, and can be repeated",
+        "Substrate and product inhibition at the concentrations that would make the economics work",
+        "Most of the patent's own examples 2 to 4 are predicted outcomes with no measured figures, which is the normal state of the published literature here and a reason to measure everything yourself"
+      ],
+      "failure_modes": [
+        "An enzyme that performs at 2 mM and not at 200 mM, which is the gap between a publication and a process",
+        "Peroxide or displacement chemistry damaging the biocatalyst over repeated cycles",
+        "Emulsions on extraction from a whole-cell broth",
+        "Cofactor degradation over a long reaction, slowing the rate without any obvious cause"
+      ],
+      "control": [
+        "Conversion against time, because equilibrium approach looks like deactivation",
+        "pH, which both the enzyme and the equilibrium depend on",
+        "Biocatalyst activity assay between reuse cycles",
+        "Enantiomeric excess on every batch, since a drifting enzyme loses selectivity before it loses activity"
+      ],
+      "safety": [
+        "Hydrogen peroxide handling alongside organic substrates",
+        "Biological material handling and inactivation before disposal",
+        "Low hazard chemistry overall, which is one of the route's real advantages"
+      ],
+      "first_tests": [
+        "Raise the substrate loading step by step and find where conversion collapses, before any engineering",
+        "Measure the equilibrium position without displacement, so the displacement step can be sized against a real number",
+        "Cycle the biocatalyst through the displacement chemistry five times and measure activity each time",
+        "Run the extraction on real broth at full concentration"
+      ],
+      "sources": [
+        "us8076106"
+      ],
+      "patents": {
+        "note": "Filings claim enzyme sequences and equilibrium-displacement tricks; the displacement, not the enzyme, is usually what a process needs to license.",
+        "examples": [
+          {
+            "number": "US8076106B2",
+            "title": "Method to increase the yield and improve purification of products from transaminase reactions",
+            "assignee": "Richmond Chemical Corp",
+            "year": 2011,
+            "url": "https://patents.google.com/patent/US8076106"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-hydrogenation-amination",
+      "name": "Reductive amination by transfer hydrogenation over a supported metal",
+      "summary": "Use ammonium formate or formic acid as both the nitrogen source and the reductant over a supported palladium catalyst, so the route needs no hydrogen gas and no borohydride. Attractive on paper and still largely a laboratory route.",
+      "unit_ops": [
+        "carbonyl and ammonium formate charge in methanol or toluene",
+        "heated stirred reaction",
+        "catalyst recovery by filtration or centrifugation",
+        "carbon dioxide venting",
+        "solvent removal and purification"
+      ],
+      "maturity": "lab",
+      "commercial_examples": "No operating commercial plant was found for this route, so it is scored lab. US10308588B2 reports small-scale batch work in vials and a microwave vial at 80 degrees C, with palladium on amine-functionalised mesocellular foam at 8.25 weight per cent and on controlled-pore glass at 2.05 weight per cent, best yields at 60 to 100 degrees C, and reported figures including 74 per cent yield for one amide product, 51 per cent at a 0.5 g scale, and 36 and 25 per cent overall isolated yield at 97 and 92 per cent enantiomeric excess for two products. The catalyst is recovered by centrifugation, three dichloromethane washes and vacuum drying.",
+      "rand": {
+        "new_steps_typical": 3,
+        "solids": true,
+        "balances_pct_typical": 40,
+        "waste_typical": 70,
+        "note": "A novel catalyst on a novel support, demonstrated at gram scale, with yields in the 25 to 74 per cent band. On the RAND reading this is three new steps away from anything proven and should be costed as such."
+      },
+      "strengths": [
+        "No hydrogen gas and no pressure vessel, so the plant is far simpler than a hydrogenation",
+        "Ammonium formate is cheap, solid and easy to dose",
+        "The by-product is carbon dioxide rather than a salt or a borate",
+        "The patent's background gives the classical Leuckart alternative as requiring 150 to 240 degrees C, with high energy use, N-formyl by-products, low chemoselectivity for primary amines and long reaction times, so a 60 to 100 degrees C route is a real improvement if it holds"
+      ],
+      "watch_outs": [
+        "Yields are the problem: 25 to 74 per cent on the patent's own examples, against the 90 per cent band the borohydride route delivers",
+        "Chemoselectivity is poor at room temperature by the patent's own Table 1 note, and is bought back with temperature",
+        "Palladium on carbon can reduce the carbonyl straight to the methylene compound, which the background names explicitly",
+        "Nothing larger than 0.5 g is described, so every scale-up number would be new"
+      ],
+      "failure_modes": [
+        "Methylene by-product from over-reduction, consuming the substrate irreversibly",
+        "Catalyst leaching from the functionalised support, which turns a heterogeneous route into an expensive homogeneous one",
+        "Carbon dioxide evolution pressurising a closed vessel",
+        "Loss of enantiomeric excess when the route is combined with an enzymatic step, as the patent's lower-yielding examples suggest"
+      ],
+      "control": [
+        "Temperature, which is the chemoselectivity lever",
+        "Palladium in the filtrate, to catch leaching early",
+        "Gas evolution rate as a proxy for reaction progress",
+        "Product versus methylene by-product ratio by chromatography"
+      ],
+      "safety": [
+        "Carbon dioxide evolution in a closed vessel",
+        "Pyrophoric spent palladium catalyst on the filter",
+        "Formate decomposition releasing carbon monoxide under the wrong conditions, which is worth measuring rather than assuming"
+      ],
+      "first_tests": [
+        "Reproduce the published yield at 0.5 g before planning anything, because that is the largest scale described",
+        "Measure palladium in the filtrate on every cycle",
+        "Measure the gas evolution rate and the headspace composition, including carbon monoxide",
+        "Compare directly against the borohydride route on your own substrate: the comparison, not the principle, decides this"
+      ],
+      "sources": [
+        "us10308588"
+      ],
+      "patents": {
+        "note": "A single recent filing carries most of the published data on this route, which is itself a measure of how thin the route is.",
+        "examples": [
+          {
+            "number": "US10308588B2",
+            "title": "Synthesis of amides and amines from aldehydes or ketones by heterogeneous metal catalysis",
+            "assignee": "Organofuel Sweden AB",
+            "year": 2019,
+            "url": "https://patents.google.com/patent/US10308588B2/en"
+          }
+        ]
+      }
+    },
+    {
+      "id": "olefin-hydroamination",
+      "name": "Direct hydroamination of an olefin with ammonia",
+      "summary": "Add ammonia across a carbon-carbon double bond over an acidic zeolite in the vapour phase. The most atom-efficient amine route there is, and the equilibrium and the selectivity have kept it marginal for forty years.",
+      "unit_ops": [
+        "olefin and ammonia compression",
+        "vapour-phase fixed-bed reactor over a zeolite",
+        "product condensation",
+        "heavy recycle of unconverted olefin and ammonia",
+        "distillation of the amine mixture"
+      ],
+      "maturity": "demo",
+      "commercial_examples": "Practised only narrowly, so it is scored demo rather than commercial. US4375002A claims 200 to 500 degrees C, preferably 300 to 400 degrees C, at 300 to 6,000 psig, preferably 600 to 1100 psig, with an ammonia-to-olefin mole ratio of 0.2 to 20 to 1 and a gas hourly space velocity of 500 to 5,000, over lanthanum-exchanged or hydrogen-form aluminosilicates. Its typical conversions are 3 to 20 per cent; example 1 run 1 on ethylene over a lanthanum-exchanged zeolite Y at 386 degrees C and 3000 psig gave 13.2 per cent conversion at a claimed 95 per cent selectivity, though a later distillation analysis in the same example gave about 80 per cent.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": false,
+        "balances_pct_typical": 85,
+        "waste_typical": 10,
+        "note": "The reaction is clean but the recycle is enormous: at 3 to 20 per cent per pass, the plant is mostly compression, separation and recycle, and the capital sits there rather than in the reactor."
+      },
+      "strengths": [
+        "Perfect atom economy in principle: olefin plus ammonia, nothing else in and nothing out",
+        "No hydrogen, no reductant, no salt and no solvent",
+        "Feedstocks are the cheapest available, which is the whole reason the route keeps being revisited",
+        "A solid acid catalyst with no metal to reduce or re-reduce"
+      ],
+      "watch_outs": [
+        "Conversion per pass of 3 to 20 per cent, which means the recycle loop is the plant",
+        "Higher temperature lowers selectivity, the patent's background says so directly, through polymer or nitrile formation",
+        "Pressure below about 600 psig gives poor conversion, while above about 1500 psig conversion rises only slightly, so there is no pressure fix",
+        "The patent's own example shows a selectivity claim of 95 per cent falling to about 80 per cent when the product was actually distilled: believe the distillation, not the gas chromatogram"
+      ],
+      "failure_modes": [
+        "Catalyst acidity destroyed by any transition metal that reduces to the metallic state, which the background notes also promotes dehydrogenation of the amine to a nitrile",
+        "Olefin polymerisation inside the bed, particularly with dienes, fouling the catalyst",
+        "Coking at the top of the temperature window",
+        "An economic failure rather than a technical one: the recycle compression cost exceeding the feedstock saving"
+      ],
+      "control": [
+        "Conversion per pass and the recycle ratio, as one number",
+        "Bed temperature profile, because selectivity is lost at the hot end",
+        "Catalyst acidity, tracked by periodic activity test rather than by analysis",
+        "Nitrile and oligomer content of the product, which is the early warning on catalyst state"
+      ],
+      "safety": [
+        "Ammonia at 600 to 1100 psig with a flammable olefin",
+        "High-temperature high-pressure vapour-phase operation",
+        "Amine products that are flammable gases at the light end"
+      ],
+      "first_tests": [
+        "Measure conversion and selectivity by distillation, not by chromatography alone",
+        "Establish the real equilibrium limit at your temperature before designing any recycle",
+        "Run the catalyst long enough to see coking, because a short run always looks good",
+        "Cost the recycle compression first: if that number fails, the chemistry does not matter"
+      ],
+      "sources": [
+        "us4375002"
+      ],
+      "patents": {
+        "note": "The core filings are forty years old and long expired; the reason nobody runs the route is economics, not patents.",
+        "examples": [
+          {
+            "number": "US4375002A",
+            "title": "Amines via the amination of olefins",
+            "assignee": "Air Products and Chemicals Inc",
+            "year": 1983,
+            "url": "https://patents.google.com/patent/US4375002A/en"
+          }
+        ]
+      }
+    }
+  ],
+  "decision_guide": [
+    {
+      "if": "A commodity amine from an available alcohol, tens of thousands of tonnes a year",
+      "prefer": "alcohol-amination-ammonia",
+      "why": "Ammonia in, water out, continuous operation on one catalyst charge. The cost sits in the distillation train, which is well understood."
+    },
+    {
+      "if": "A fatty or long-chain primary amine from a nitrile you already make",
+      "prefer": "nitrile-hydrogenation-primary",
+      "why": "Conversion is essentially quantitative and selectivity can be bought with a base-modified catalyst rather than a new plant."
+    },
+    {
+      "if": "An aniline or substituted aniline",
+      "prefer": "nitroarene-hydrogenation",
+      "why": "It is the established route, and the hydroxylamine problem has a trace-promoter answer. Check dehalogenation first if the ring carries a halogen you need to keep."
+    },
+    {
+      "if": "A complex pharmaceutical molecule where other reducible groups must survive",
+      "prefer": "borohydride-reductive-amination",
+      "why": "Chemoselective at 10 to 30 degrees C in ordinary glass-lined equipment, and the salt-forming purification reliably reaches pharmaceutical purity."
+    },
+    {
+      "if": "A nitrogen that has to go directly onto an unactivated aromatic ring",
+      "prefer": "pd-catalysed-cn-coupling",
+      "why": "No other route does it cleanly. Budget for palladium removal and for handling a stoichiometric halide salt."
+    },
+    {
+      "if": "A single enantiomer amine where a resolution would throw half the material away",
+      "prefer": "biocatalytic-transamination",
+      "why": "The enzyme sets the centre directly. The design problem is displacing an equilibrium that otherwise leaves the product at about a quarter of the mixture."
+    },
+    {
+      "if": "A pilot or campaign plant with no hydrogen supply and no pressure equipment",
+      "prefer": "transfer-hydrogenation-amination",
+      "why": "Ammonium formate carries both the nitrogen and the hydride at 60 to 100 degrees C. Accept the yield penalty and prove it on your own substrate at gram scale first."
+    },
+    {
+      "if": "A light amine where the olefin is far cheaper than the alcohol",
+      "prefer": "olefin-hydroamination",
+      "why": "Perfect atom economy, but only worth examining if the recycle compression cost clears before any chemistry is run."
+    }
+  ],
+  "unexplored": [
+    {
+      "idea": "Continuous reductive amination replacing the borohydride batch in pharmaceutical manufacture",
+      "why_thin": "The pharmaceutical route is a 12-hour ambient batch with 1 to 5 equivalents of borohydride, the solvent and the quench all designed around it, and the regulatory cost of changing a filed process is high. The flow equipment exists; what is missing is a published side-by-side comparison on a real commercial molecule, with the impurity profiles of both routes.",
+      "source": "us9024046"
+    },
+    {
+      "idea": "Salt-tolerant flow reactors for C-N coupling",
+      "why_thin": "The clearest statement of the blocker is in a patent that chose a microreactor and then recorded that the stoichiometric halide salt can clog it. Every flow demonstration since has worked around the salt rather than through it, usually by dilution, which gives back the productivity the flow route was for.",
+      "source": "us7563932"
+    },
+    {
+      "idea": "Promoters for hydroxylamine suppression beyond vanadium",
+      "why_thin": "A 1 to 2000 ppm vanadium addition takes the measured low-temperature energy release from -127 kJ/kg to zero, which is a remarkable return on a trace additive. Almost nothing comparable has been published for other metals or for other unstable intermediates, and the same idea should transfer.",
+      "source": "us6096924"
+    },
+    {
+      "idea": "High-concentration transaminase processes above about 1 M substrate",
+      "why_thin": "The patent literature states a 50 mM to 2 M range but its measured examples sit at 2 to 100 mM, and water mass per kilogram of product is what keeps biocatalytic amination out of commodity chemistry. The missing work is inhibition and solubility engineering at the top of that range, not better enzymes.",
+      "source": "us8076106"
+    },
+    {
+      "idea": "Olefin hydroamination catalysts that break the conversion-selectivity trade",
+      "why_thin": "Forty years after the Air Products work the published window is still 3 to 20 per cent conversion, with selectivity falling as temperature rises and no pressure fix above about 1500 psig. The prize is the most atom-efficient amine route there is, and the field has mostly moved to homogeneous catalysis on activated substrates instead.",
+      "source": "us4375002"
+    }
+  ],
+  "source_list": {
+    "us7196033": {
+      "title": "Advances in amination catalysis (US7196033B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Huntsman Petrochemical LLC; read on Google Patents",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7196033B2/en"
+    },
+    "us7214829": {
+      "title": "Method for the production of primary amines by hydrogenating nitriles (US7214829B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Clariant Produkte Deutschland GmbH; read on Google Patents",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7214829B2/en"
+    },
+    "us6096924": {
+      "title": "Process for the catalytic hydrogeneration of aromatic nitro compounds (US6096924A; the title is misspelled on the patent itself)",
+      "publisher": "United States Patent and Trademark Office, assignee Novartis AG; read on Google Patents",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6096924A/en"
+    },
+    "us4375002": {
+      "title": "Amines via the amination of olefins (US4375002A)",
+      "publisher": "United States Patent and Trademark Office, assignee Air Products and Chemicals Inc; read on Google Patents",
+      "year": 1983,
+      "url": "https://patents.google.com/patent/US4375002A/en"
+    },
+    "us9024046": {
+      "title": "Reductive amination process for preparation of dronedarone using amine intermediary compound (US9024046B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Sanofi SA; read on Google Patents",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9024046"
+    },
+    "us7563932": {
+      "title": "Microreactor technology to buchwald-hartwig amination (US7563932B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Xerox Corp; read on Google Patents",
+      "year": 2009,
+      "url": "https://patents.google.com/patent/US7563932B2/en"
+    },
+    "us8076106": {
+      "title": "Method to increase the yield and improve purification of products from transaminase reactions (US8076106B2)",
+      "publisher": "United States Patent and Trademark Office, assignee Richmond Chemical Corp; read on Google Patents",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US8076106"
+    },
+    "us10308588": {
+      "title": "Synthesis of amides and amines from aldehydes or ketones by heterogeneous metal catalysis (US10308588B2)",
+      "publisher": "United States Patent and Trademark Office, original assignee Organofuel Sweden AB, current assignee listed as Xp Chemistries AB; read on Google Patents",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/US10308588B2/en"
+    }
+  }
+}

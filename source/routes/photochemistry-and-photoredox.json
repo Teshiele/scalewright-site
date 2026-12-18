@@ -1,0 +1,759 @@
+{
+ "family": "photochemistry-and-photoredox",
+ "title": "Photochemistry and photoredox",
+ "challenge": "Get light into a reacting mixture at the same intensity everywhere as the vessel grows, and manage the lamps, heat and fouling.",
+ "industries": [
+  "pharmaceuticals",
+  "chemicals",
+  "fine chemicals",
+  "nutrition and vitamins",
+  "agrochemicals",
+  "polymers"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Photochemistry is the one reaction family where the reagent cannot be pumped into the vessel. A photon is absorbed where it lands, and the light left after a few millimetres of an absorbing solution is a fraction of what entered, so the middle of a big vessel is dark. Every route on this page is therefore an answer to the same question: how do you keep every molecule the same short distance from the light while making more of the product? Zondag, Mazzarella and Noel put it plainly in their 2023 review, that enlarging the dimensions of a batch vessel is not effective for photochemistry, and the published numbers bear it out: the same chemistry goes from grams a day in a stirred pot to 600 g in a 1.6 mm capillary, to tens of kilograms a day in a plate stack or a brightly illuminated stirred tank. The second thing the routes answer is which light. Roche's previtamin D3 patent states that only about 1 per cent of a medium-pressure mercury lamp's radiation falls in the wanted range, which is why the old process had to be stopped at 10 to 20 per cent conversion and recycled; switch to a quasi-monochromatic emitter and over 93 per cent of the mixture is the wanted isomer at half conversion. BASF makes the same move from a mercury lamp to 365 nm LEDs and reports much lower by-product formation. So a photochemical scale-up has two independent decisions in it, the geometry that sets the optical path and the source that sets the wavelength, and a team that only solves the first will pay for it in impurities. The third thing, and the one most often left out of the business case, is that the light is the dominant cost: the review calls the light source the largest energy contributor and the most expensive aspect of scale-up, and the one published cost comparison on the same chemistry differs by half, 60.14 euros a kilogram against 39.59, between two designs of the same reactor.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "csb-reactive-2003"
+ ],
+ "routes": [
+  {
+   "id": "immersion-well-batch",
+   "name": "Immersion-well batch reactor: the lamp inside the pot",
+   "summary": "A lamp in a cooled quartz or borosilicate well, dropped into a stirred vessel. It is where almost every photochemical process is discovered, and it is the one architecture that does not survive being made bigger.",
+   "unit_ops": [
+    "stirred vessel, jacketed",
+    "quartz or Vycor immersion well",
+    "medium-pressure mercury lamp or LED array in the well",
+    "well cooling circuit",
+    "inert gas purge",
+    "off-gas and solvent condenser",
+    "batch work-up"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Universal at laboratory and kilo-lab scale, and still in service for low-volume products. Zondag, Mazzarella and Noel state plainly that dimension enlargement of batch vessels is not effective for photochemistry, because photons do not scale with volume. The bridge case on the same page is the Booker-Milburn design, which keeps the immersion well but wraps 210 mL of 2.7 mm bore tubing around it: a 400 W medium-pressure mercury lamp, a 26 minute residence time and a projected 685 g in 24 hours.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 10,
+    "note": "No new unit operations and no new chemistry: the risk is entirely that the demonstrated vessel cannot be made ten times larger, so the scale-up step is a change of architecture rather than a change of size."
+   },
+   "strengths": [
+    "Every chemistry can be tried in it, and most published photochemistry was measured in one",
+    "Simple to charge, sample and clean, with no pumps, no back pressure and no two-phase flow",
+    "The lamp sits in the middle of the mixture, so the shortest optical path is zero",
+    "Cheap: a well, a lamp and a vessel you already own"
+   ],
+   "watch_outs": [
+    "Light reaching the far wall falls away exponentially with the path, so a bigger vessel is mostly dark and the average rate falls with every litre added",
+    "Over-irradiation of product near the well while the bulk is still unconverted, which is what caps conversion in sequential photochemistry",
+    "Deposits on the well are a hard stop, not a nuisance: BASF's background on US3544438 says by-products are deposited on the lamp and it is necessary to change the lamp frequently",
+    "Mercury lamps dump most of their input as heat into the cooling circuit, so the duty is set by the lamp and not by the reaction"
+   ],
+   "failure_modes": [
+    "The pilot vessel gives half the lab conversion at the same lamp power, and the team adds lamp power rather than changing geometry",
+    "A product that is itself a chromophore degrades at the well face, so purity falls as conversion rises",
+    "Well cracks or fouls mid-batch and the batch is part converted, with a mixture nobody has a purification route for"
+   ],
+   "control": [
+    "Measure conversion against irradiation time at two vessel diameters before scaling anything: the gap between the curves is the scale-up penalty",
+    "Actinometry on the assembled vessel, not a figure from the lamp data sheet",
+    "Keep a fixed well-cleaning and lamp-change interval and record the conversion either side of it"
+   ],
+   "safety": [
+    "Mercury lamps are a mercury inventory and a UV-C exposure risk; enclose and interlock",
+    "Quartz well failure puts a hot lamp into a solvent charge",
+    "Solvent peroxide formation under UV in ethers and alkenes",
+    "CSB's review of 167 serious reactive chemical incidents is the reminder that a vessel whose heat input is an electrical device is only as safe as its interlocks"
+   ],
+   "first_tests": [
+    "Same chemistry, two well diameters, conversion against time",
+    "Lamp emission band against the substrate's absorption spectrum",
+    "Deposit rate on the well over ten batches",
+    "Heat balance on the well cooling water at full lamp power"
+   ],
+   "patents": {
+    "note": "Immersion-well photochemistry is prior art everywhere; what is patented is the way around it. BASF's lactam patent is quoted here only for what its background states about lamp fouling in the older process.",
+    "examples": [
+     {
+      "number": "US10618873B2",
+      "title": "Method for producing C4-C15 lactams",
+      "assignee": "BASF SE",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10618873"
+     }
+    ]
+   },
+   "sources": [
+    "zondag-2023",
+    "us10618873"
+   ]
+  },
+  {
+   "id": "capillary-flow-numbering-up",
+   "name": "Capillary flow reactor: a narrow bore wrapped round the light",
+   "summary": "Push the mixture through fluoropolymer or quartz tubing of about one millimetre bore, coiled around or inside a lamp, so no part of the stream is more than half a millimetre from the light. The default answer in pharma, and the one whose arithmetic turns against you at tonnage.",
+   "unit_ops": [
+    "feed pumps",
+    "static mixer or T-piece",
+    "coiled fluoropolymer or quartz capillary",
+    "LED array or mercury lamp, with forced air or liquid cooling",
+    "back-pressure regulator",
+    "in-line analysis",
+    "collection or telescoped quench"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The pharmaceutical workhorse. Zondag and colleagues record Stephenson's 150 mL PFA reactor at 1.6 mm bore under blue LEDs giving 600 g a day at a 30 minute residence time; Merck's elbasvir step illuminating a 150 mL PFA capillary of 3.1 mm bore from outside, about 500 g in 24 hours at 0.1 mol per cent iridium photocatalyst and 99.8 per cent ee; and a Noel and Signify capillary of 0.7 mm bore and 11 mL volume, fed by six UV-A LEDs at 144 W optical output, reaching 2.15 kg a day. Hermens and colleagues report a modular 400 W unit, run at 200 W, making 29 g a day of a hydroxybutenolide, which is more than 200 g a week from a bench box.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 5,
+    "note": "Adds pumping, pressure control and in-line analysis to a process that had none. Against that it removes the scale-up unknown, because the irradiated geometry does not change between gram and kilogram."
+   },
+   "strengths": [
+    "The optical path is fixed by the tube, so conversion per pass is the same at every output",
+    "Residence time is set by flow rate and is reproducible to the second",
+    "Small inventory under irradiation at any instant, which is the real safety argument for hazardous intermediates",
+    "Productivity is raised by running longer, by adding tubes or by raising optical power, and the first of those costs nothing"
+   ],
+   "watch_outs": [
+    "Solids end the route: a crystallising product or a heterogeneous catalyst blocks a one millimetre bore and the reactor has to be dismantled",
+    "Numbering up is linear in cost and in failure points, and a spinning disc at 1.1 kg a day was calculated by Zondag and colleagues to replace 71 parallel capillary microreactors",
+    "Fluoropolymer choice is a process variable: Hermens and colleagues used Teflon AF-2400 for a tube-in-tube oxygen feed because its oxygen permeability is more than 300 times that of PFA and PTFE",
+    "Light that misses the tube is paid for twice, in electricity and in cooling"
+   ],
+   "failure_modes": [
+    "Fouling at the inlet where the two feeds first see light, which moves conversion down over a campaign while every set point looks right",
+    "A leak at a fitting under UV, with solvent spraying onto a hot lamp",
+    "Pump pulsation turning a steady residence time into a distribution, and over-irradiating the slow half"
+   ],
+   "control": [
+    "Measure productivity per watt of optical output, not per watt of electrical input, and publish both",
+    "Pressure drop trended as the fouling alarm",
+    "In-line UV or IR at the outlet, with the flow rate as the correcting handle",
+    "Hold a reference actinometry run to re-qualify the lamps as they age"
+   ],
+   "safety": [
+    "Fluoropolymer tubing has a modest pressure and temperature limit and fails open",
+    "UV enclosure interlocks on a unit that technicians open often",
+    "Oxygen or chlorine in a hydrocarbon stream inside a plastic tube: size the inventory so the worst case is tolerable"
+   ],
+   "first_tests": [
+    "Conversion against residence time at three optical powers",
+    "Pressure drop over a 24 hour campaign",
+    "Solids screen: run the most concentrated feed the route will ever see",
+    "Cost per kilogram at the electricity price in the plant's country, as Hermens and colleagues did at 60.14 euros per kilogram against 39.59 for the earlier design"
+   ],
+   "patents": {
+    "note": "Capillary photoreactors are broadly published rather than owned; the patents that matter in this route are on the chemistries run inside them and on the lamp assemblies.",
+    "examples": [
+     {
+      "number": "US9150535B2",
+      "title": "Method and device for the synthesis of artemisinin",
+      "assignee": "Max-Planck-Gesellschaft zur Foerderung der Wissenschaften eV",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9150535"
+     }
+    ]
+   },
+   "sources": [
+    "zondag-2023",
+    "hermens-2022"
+   ]
+  },
+  {
+   "id": "plate-and-module-flow",
+   "name": "Plate and module flow reactor: a short path in a wide channel",
+   "summary": "Trade the capillary's half-millimetre path for a flat irradiated channel in a glass or silicon carbide plate, then add modules. It is how a flow photochemistry step gets from kilograms to tens of kilograms a day without 70 tubes.",
+   "unit_ops": [
+    "metering pumps",
+    "plate module stack with integrated heat exchange",
+    "external LED panels on both faces",
+    "back-pressure regulation",
+    "module manifolding",
+    "in-line analysis"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Zondag and colleagues give a series for Corning plate reactors: a G1 module set at 8.2 mL per module making 5.6 g an hour, a G1 Low Flow reactor of 2.5 mL internal volume at about 6 kg a day, and a G3 reactor of about 50 mL at about 96 kg a day. Those figures are a reactor supplier's published performance and should be read as vendor claims until a plant repeats them on its own chemistry.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 5,
+    "note": "A bought unit operation with a known interface, which is why it carries less schedule risk than a bespoke reactor. The engineering that remains is the light source, the manifolding and the heat."
+   },
+   "strengths": [
+    "Two orders of magnitude of throughput available by adding modules of the same geometry",
+    "Heat exchange is integral, so a strongly exothermic photoreaction keeps its temperature at full power",
+    "Wider channels tolerate more fouling and a little more solid than a capillary",
+    "The vendor has already answered the mechanical, sealing and pressure questions"
+   ],
+   "watch_outs": [
+    "Treat the published kilograms a day as the vendor's chemistry, not yours: productivity scales with the absorbed photons your substrate actually takes",
+    "A wider channel is a longer optical path, so the far face is darker; concentration becomes a reactor design variable",
+    "Module count drives capital in a straight line, and the lamp panels usually cost more than the glass",
+    "Replacing a module mid-campaign changes the irradiated volume and so the residence time"
+   ],
+   "failure_modes": [
+    "Photocatalyst plating out on the window, so the plant loses light slowly and blames the lamps",
+    "Maldistribution across a manifold of modules, giving a blended product of over- and under-converted streams",
+    "A gasket that passes a hydrotest but not a UV-aged solvent service"
+   ],
+   "control": [
+    "Measure each module's outlet separately before manifolding them permanently",
+    "Window transmission measured on a schedule, as a plant would measure a heat exchanger's fouling factor",
+    "Concentration and optical power varied together, since they trade against each other"
+   ],
+   "safety": [
+    "Pressure in a glass module, behind a guard",
+    "Lamp panel heat and UV exposure during module changes",
+    "Solvent and oxidant inventory across a stack is larger than in a capillary, so the hazard analysis changes with module count"
+   ],
+   "first_tests": [
+    "One module: conversion, selectivity and window fouling at target concentration",
+    "Two modules in series against one at half the flow, to separate residence time from photon dose",
+    "A full energy balance, including the lamp panel's cooling"
+   ],
+   "patents": {
+    "note": "Plate photoreactors are supplied as equipment and the relevant filings sit with the equipment makers. Nothing was verified here beyond the published performance figures, so no patent numbers are claimed for this route.",
+    "examples": []
+   },
+   "sources": [
+    "zondag-2023"
+   ]
+  },
+  {
+   "id": "photo-cstr-high-power",
+   "name": "Photo-CSTR: a stirred tank with a very bright window",
+   "summary": "Go back to a stirred vessel but illuminate it through a window with a laser or a high-power LED, and run it continuously so every element of fluid gets the same average dose. The route that lets a photochemical step keep solids and still make tens of kilograms a day.",
+   "unit_ops": [
+    "continuous stirred vessel, jacketed",
+    "optical window or immersed light guide",
+    "laser or high-power LED source",
+    "feed and product pumps, level control",
+    "cascade of two or three vessels for narrower residence distribution",
+    "in-line analysis"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Zondag and colleagues record an AbbVie laser-illuminated CSTR delivering 1.2 kg a day from a 25 W laser on a 100 mL vessel, a 1 L reactor with 300 mL irradiated volume supporting a process at 50 kg a day, and two CSTRs in series projected at 3.9 kg a day; also a Merck pilot reactor of 830 mL internal volume and 7.1 mm bore at 800 W LED input, which converted 50 kg in 32 hours at a 1.5 minute residence time, about 38 kg a day. Jensen's mini-CSTR cascade of 5.3 mL total under three 40 W blue sources isolated one gram over 13 hours.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 8,
+    "note": "The only photochemical architecture on this page that tolerates a slurry, which is why it appears when the capillary route has already failed on solids. Residence time distribution is the price."
+   },
+   "strengths": [
+    "Solids are allowed: a suspended catalyst, a crystallising product or a slurry feed does not block anything",
+    "Mixing is a handle again, so mass transfer and photon transfer can be tuned separately",
+    "Stirred vessels are what a plant already knows how to operate, clean and inspect",
+    "A short bright path near the window plus good mixing beats a long dim path everywhere"
+   ],
+   "watch_outs": [
+    "A single CSTR gives a broad residence time distribution, so some molecules see far more photons than others; two or three in series is the usual fix and it multiplies the equipment",
+    "Everything depends on the window staying clean, and it is the one surface the reaction most wants to foul",
+    "High optical power in a small spot is a local heat source as well as a photon source",
+    "A laser is a capital item with its own qualification, service and safety regime"
+   ],
+   "failure_modes": [
+    "Window coating builds up and the plant compensates with power until the glass fails",
+    "Over-irradiation of the recycle, giving a slow drift in impurity profile that only shows up in the final product spec",
+    "Loss of agitation turns a bright window into a local decomposition zone in seconds"
+   ],
+   "control": [
+    "Window transmission measured every batch or shift, treated as a critical process parameter",
+    "Two vessels in series as the default, not the upgrade",
+    "Interlock the light source to agitation, flow and temperature",
+    "Residence time distribution measured with a tracer before the chemistry is trusted"
+   ],
+   "safety": [
+    "Class 4 laser controls where a laser is used, including interlocked enclosure and eye protection",
+    "A bright window into a flammable solvent vapour space: inert the headspace",
+    "Stirred-tank photochemistry concentrates heat where it concentrates light, so the CSB reactive-incident lesson about loss of cooling applies with an electrical heat source as well"
+   ],
+   "first_tests": [
+    "Tracer residence time distribution, one vessel against two in series",
+    "Window fouling rate at target solids loading",
+    "Conversion against stirrer speed at constant optical power, to see whether the step is mixing limited or photon limited"
+   ],
+   "patents": {
+    "note": "The published photo-CSTR work in the review is academic and industrial practice rather than a patent estate; no patent number was verified for this route.",
+    "examples": []
+   },
+   "sources": [
+    "zondag-2023"
+   ]
+  },
+  {
+   "id": "rotating-thin-film",
+   "name": "Rotating or oscillating thin film: make the film, not the tube",
+   "summary": "Spread the liquid into a thin film mechanically, on a spinning disc, in a vortex between rotating cylinders or by oscillating it past baffles, so the short optical path comes from the hydrodynamics instead of from a narrow bore.",
+   "unit_ops": [
+    "feed distributor",
+    "rotor and stator, spinning disc or concentric cylinders",
+    "external or axial light source",
+    "drive and seals",
+    "collection and recycle loop",
+    "heat removal on the stator"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Zondag and colleagues report a photochemical rotor-stator spinning disc reactor with 27 mL irradiated of 64 mL total making 1.1 kg a day at 2,000 rpm, which they calculate would otherwise need 71 capillary microreactors in parallel, with the mechanical energy of rotation about 10 per cent of total input; a vortex reactor whose first generation of 8 mL gave 11 g a day and whose scaled version, 280 mL of annular volume across a 2 mm gap, exceeded 1.6 kg a day with 7.5 kg a day projected for a UV cycloaddition; and an oscillatory HANU reactor at 0.87 g an hour against 0.014 g an hour in batch, with residence time cut from 6 hours to 30 minutes.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 88,
+    "waste_typical": 12,
+    "note": "A rotating machine in the reaction path is a new unit operation and a new maintenance item. The published gains over a capillary are large enough to be worth it only where numbering up has already been costed."
+   },
+   "strengths": [
+    "Thin film and intense mixing at once, which suits a fast photoreaction that is also mass-transfer limited",
+    "Throughput per unit of irradiated volume far above a coiled capillary, on the published figures",
+    "Solids and viscous feeds are tolerated better than in a one millimetre bore",
+    "The film is renewed continuously, so the fouling surface is swept"
+   ],
+   "watch_outs": [
+    "Rotating seals in solvent service, under UV, at temperature",
+    "Mechanical energy is a real cost item, about a tenth of input on the spinning disc figures",
+    "Most of these are single demonstration units, so spares, service and operator familiarity do not exist yet",
+    "Film thickness is set by rotation and flow together, so two controls move one process variable"
+   ],
+   "failure_modes": [
+    "Seal leak that is discovered as a solvent smell rather than as an alarm",
+    "Film break-up at the wrong rotation speed, giving dry spots that coke under the lamp",
+    "Scale-up by diameter changes the film's residence distribution, so the pilot result does not carry"
+   ],
+   "control": [
+    "Map conversion against rotation speed and flow as a surface, not as two curves",
+    "Vibration and seal monitoring treated as process instrumentation",
+    "Hold one geometry and change only the irradiated length when scaling"
+   ],
+   "safety": [
+    "Rotating equipment guarding plus UV enclosure in the same machine",
+    "Loss of rotation under full light is an immediate hot spot: interlock it",
+    "Solvent mist generation in a high-shear machine"
+   ],
+   "first_tests": [
+    "Conversion against rotation speed at fixed flow and power",
+    "Seal life on the actual solvent for a 500 hour run",
+    "Energy accounting: optical, mechanical and cooling, measured separately"
+   ],
+   "patents": {
+    "note": "The rotating and oscillating photoreactors in the review are equipment developments reported in the literature; no patent number was verified for this route.",
+    "examples": []
+   },
+   "sources": [
+    "zondag-2023"
+   ]
+  },
+  {
+   "id": "falling-film-narrow-band",
+   "name": "Falling film with a narrow-band source: choose the wavelength, not just the dose",
+   "summary": "Run the liquid as a thin film down a quartz tube around a quasi-monochromatic emitter, so the light that reaches it is only the light the wanted reaction uses. The answer when the product absorbs as strongly as the substrate.",
+   "unit_ops": [
+    "film distributor at the head",
+    "coaxial quartz downpipe, outer jacket",
+    "excimer or narrow-band emitter on the axis",
+    "inert gas flush",
+    "collection sump and recycle",
+    "product recovery, typically distillation or crystallisation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Vitamin D. US6180805 describes a falling-film reactor with an outer cylindrical jacket, a coaxial quartz downpipe and a central XeBr emitter radiating quasi-monochromatically at about 284 to 292 nm, flushed continuously with nitrogen, taking a 3.5 per cent solution of 7-dehydrocholesterol in methanol and hexane. At 284 nm it reports that over 93 per cent of the reaction mixture was the wanted previtamin D3 at about 50 per cent conversion by HPLC. Its background is the clearest statement in this family of why a broadband lamp is the problem: with a medium-pressure mercury lamp only about 1 per cent of the radiation is in the desired range, so irradiation had to be stopped at about 10 to 20 per cent conversion and the unconverted feed recycled through an expensive work-up.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "waste_typical": 7,
+    "note": "The film itself is old technology; the new element is the emitter. Where the narrow band works, it removes a recycle loop and a purification step, which is where the economics move."
+   },
+   "strengths": [
+    "Selectivity bought with wavelength rather than with conversion: half conversion at 93 per cent selectivity beat the old route's 10 to 20 per cent",
+    "No pumps or pressure in the irradiated zone, so it suits large volumes of thermally delicate material",
+    "Film is continuously renewed against the window, which keeps deposits down",
+    "Conversion and the amount of light are decoupled from the vessel's diameter"
+   ],
+   "watch_outs": [
+    "Only works where the wanted and unwanted reactions actually differ in their absorption, which has to be measured, not assumed",
+    "Excimer and narrow-band sources are less efficient and less available than broadband mercury or white LEDs",
+    "Film distribution is the whole process: a streaked film is a part-irradiated batch",
+    "US6180805 prints no lamp power, path length, temperature or irradiation time, so the published window is incomplete and must be rebuilt experimentally"
+   ],
+   "failure_modes": [
+    "Distributor fouling giving dry stripes down the tube",
+    "Over-irradiation at the sump where the film collects and slows",
+    "Sequential photochemistry: the product isomerises onward with a higher quantum yield than it forms, which US6180805 states for previtamin D3 going to tachysterol"
+   ],
+   "control": [
+    "Absorption spectra of substrate, product and the next product overlaid with the emitter's output, before choosing the source",
+    "Film flow per unit of wetted perimeter held constant when scaling the length",
+    "Outlet analysis for the over-irradiation product as the controlling impurity, not for conversion"
+   ],
+   "safety": [
+    "UV-B and UV-C exposure, which is a skin and eye hazard at the wavelengths that make this route work",
+    "Solvent film in an inerted annulus: keep the nitrogen flush interlocked",
+    "Quartz failure drops an emitter into the sump"
+   ],
+   "first_tests": [
+    "Selectivity against wavelength at fixed dose, using filters or different emitters",
+    "Film uniformity at the design flow, cold and with solvent",
+    "Impurity profile at 25, 50 and 70 per cent conversion"
+   ],
+   "patents": {
+    "note": "Verified on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US6180805B1",
+      "title": "Photochemical process for the production of previtamin D3",
+      "assignee": "Roche Vitamins Inc, now listed to DSM Nutritional Products LLC",
+      "year": 2001,
+      "url": "https://patents.google.com/patent/US6180805"
+     }
+    ]
+   },
+   "sources": [
+    "us6180805"
+   ]
+  },
+  {
+   "id": "external-lamp-tubular-loop",
+   "name": "External lamp on a tubular loop: keep the lamp out of the mixture",
+   "summary": "Put the lamp outside a long tube with a transparent window section and circulate the mixture past it at metres a second, so the lamp never touches the reaction and the heat leaves with the flow. The industrial answer for radical chain halogenation.",
+   "unit_ops": [
+    "circulation pump or gas-lift loop",
+    "long tube, high length to diameter ratio",
+    "transparent window section beside an external lamp",
+    "halogen injection points, staged",
+    "loop cooler",
+    "HCl off-gas take-off and absorption",
+    "product take-off"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Side-chain chlorination of alkyl aromatics. US5514254 runs a tubular reactor with a length to diameter ratio of about 50 to 1 and no stirring, the example being 300 mm long and 14 mm in diameter in nickel with transparent sections beside a 150 W Heraeus TQ 150 lamp about 10 cm from the wall, said to emit from 240 to 579 nm, with a preferred working band of 300 to 400 nm. It gives a linear rate of 0.4 to 4 metres a second, preferably about 0.5 to 2, an inlet temperature of 0 to 150 degrees C with a rise across the reactor of 1 to 35 degrees C, and for p-chlorotoluene 100 per cent conversion at a yield above 99.8 per cent, the product being 99.9 per cent p-chlorobenzotrichloride and 0.1 per cent the benzal chloride, with nucleus-chlorinated products absent. Its three-stage example runs 60 to 65, then 30 to 32, then 120 to 121 degrees C.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 4,
+    "note": "Mature industrial practice with a known materials answer. The scale-up variables are the window area and the loop's heat removal, both of which are ordinary engineering."
+   },
+   "strengths": [
+    "The lamp is outside the process, so lamp changes do not open the reactor and deposits do not form on a lamp well",
+    "Reaction heat leaves with the circulating flow instead of only through a jacket, which US5514254 names as the older method's limit",
+    "Staged halogen injection lets one loop run a sequence of substitutions at different temperatures",
+    "Selectivity in the published example is extraordinary for a radical chain reaction: 99.9 per cent to one product"
+   ],
+   "watch_outs": [
+    "The window is the whole reactor: fouling or etching there is a shutdown",
+    "Materials are not optional, the example reactor being nickel with transparent sections rather than glass throughout",
+    "Film and vessel reactors are the alternatives and both have their own failures, which US5514254's background sets out: film reactors risk explosive gas-phase mixtures, and vessel reactors depend on bubbling chlorine and HCl to stir, which limits how the chlorine can be fed",
+    "Wet HCl off-gas is a corrosion and abatement problem the loop itself does not solve"
+   ],
+   "failure_modes": [
+    "Window coats with tar and the operators raise lamp power, hiding the loss until conversion collapses",
+    "Gas breakthrough into the loop, stripping the liquid film from the window",
+    "Over-chlorination in a dead leg where the residence time is long and the light is not"
+   ],
+   "control": [
+    "Window transmission on a schedule, with a cleaning interval written into the procedure",
+    "Chlorine feed metered against the measured conversion, not fixed against the charge",
+    "Temperature across the window section, since the rise is specified at 1 to 35 degrees C",
+    "Linear velocity kept inside the 0.5 to 2 metres a second band when the tube is lengthened"
+   ],
+   "safety": [
+    "Chlorine and HCl service: full pressure-relief, scrubbing and detection",
+    "Explosive chlorine and organic vapour mixtures above the liquid, which the background specifically attributes to film reactors",
+    "UV exposure at an external lamp that is in the open, by design",
+    "Loss of circulation under full light leaves a static, illuminated, chlorinated organic charge"
+   ],
+   "first_tests": [
+    "Conversion and isomer ratio at three linear velocities",
+    "Window fouling rate over a 100 hour run on the real feed, impurities included",
+    "Staged injection: does the three-temperature sequence hold on your substrate",
+    "Heat balance across the loop at design chlorine rate"
+   ],
+   "patents": {
+    "note": "Verified on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US5514254A",
+      "title": "Procedure for the photochlorination of alkyl-aromatic compounds",
+      "assignee": "Enichem Sintesi SpA, now listed to Tessenderlo Italia SRL",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5514254"
+     }
+    ]
+   },
+   "sources": [
+    "us5514254"
+   ]
+  },
+  {
+   "id": "led-array-replacing-mercury",
+   "name": "LED array in place of a mercury lamp: the same chemistry, a different light",
+   "summary": "Keep the reaction and change the source, from a broadband mercury arc to banks of narrow-band LEDs at the wavelength the chemistry uses. It is the cheapest photochemical improvement available and the one most often mis-specified.",
+   "unit_ops": [
+    "LED array on a heatsink, driven at constant current",
+    "reactor window or tube, unchanged",
+    "array cooling, air or liquid",
+    "optical power monitoring",
+    "the existing reaction and work-up"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "BASF's lactam patent is the clearest side-by-side. US10618873 runs photonitrosation with a Nichia SMD LED UV NVSU233a, described as 1 W of light intensity at 3.7 V and 1 A, on an aluminium heatsink, at 365 nm, with a preferred band of 340 to 390 nm and a claimed range of 300 to 500 nm; its comparative examples use a Normac TQ150 Z2 mercury lamp. It states that LEDs are particularly energy-efficient and economical compared with mercury vapour lamps and do not require any cooling, and that its route forms a much lower level of by-products. Its figures are crude yields on the nitrite: 49.8 per cent cyclohexanone oxime in one table entry, 19 per cent nitrosocyclohexane with 38 per cent oxime in another, 46 per cent nitrocyclododecane, and 61 per cent cyclopentanone oxime.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 94,
+    "waste_typical": 6,
+    "note": "No new unit operation and no new chemistry, so this is the rare change that can be made inside an existing asset. The risk is a wrong wavelength choice, which looks like a chemistry failure."
+   },
+   "strengths": [
+    "Light only where the chemistry absorbs, which cuts both the by-products and the cooling duty",
+    "No mercury inventory, no warm-up, instant on and off, and dimming as a control handle",
+    "Lamp life measured in thousands of hours rather than lamp changes per campaign",
+    "Arrays can be shaped to the reactor instead of the reactor being shaped to the lamp"
+   ],
+   "watch_outs": [
+    "Wavelength has to be matched to the substrate's absorption, and a nearby band is not the same band",
+    "Photon output per device is small, so the array is large and its wiring, driving and mounting is real engineering",
+    "UV-B and UV-C LEDs are still weak and expensive: Zondag and colleagues say they are not yet suitable for scale, which rules the route out for the deep-UV chemistries",
+    "Junction temperature governs both output and life, so array cooling is a process utility even where the patent says cooling is not required"
+   ],
+   "failure_modes": [
+    "A substitution made on nominal wavelength alone, giving half the rate and an unexplained impurity",
+    "Array output falling with age while the plant records only the electrical input",
+    "Hot spots in a dense array, which show up as a slow loss of conversion in one part of the reactor"
+   ],
+   "control": [
+    "Absorption spectrum against emission spectrum, measured and kept with the batch record",
+    "Optical output monitored, not just current and voltage",
+    "Junction or heatsink temperature as a monitored parameter",
+    "Requalify after any array repair, because a replaced device may be a different bin"
+   ],
+   "safety": [
+    "UV-A and UV-B exposure from arrays that are easy to open and look harmless",
+    "Electrical and thermal hazards in a dense array mounted on a solvent-wetted reactor",
+    "A mercury lamp being removed is a mercury disposal step in its own right"
+   ],
+   "first_tests": [
+    "Same reaction, mercury against LED at matched absorbed photons, comparing impurity profiles",
+    "Array output and heatsink temperature over 1,000 hours",
+    "Dose response: conversion against optical power at fixed residence time"
+   ],
+   "patents": {
+    "note": "Verified on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US10618873B2",
+      "title": "Method for producing C4-C15 lactams",
+      "assignee": "BASF SE",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10618873"
+     }
+    ]
+   },
+   "sources": [
+    "us10618873",
+    "zondag-2023"
+   ]
+  },
+  {
+   "id": "sensitised-gas-liquid-photooxygenation",
+   "name": "Sensitised gas-liquid photooxygenation: light plus a gas at the same time",
+   "summary": "Dissolve a dye that hands the light's energy to oxygen, then get the oxygen into the liquid as fast as the photons arrive. Two transport problems at once, which is why it only works in thin films and pressurised flow.",
+   "unit_ops": [
+    "sensitiser make-up and dosing",
+    "gas and liquid mixing, by T-piece or a permeable inner tube",
+    "irradiated capillary or plate under pressure",
+    "chiller for sub-ambient operation",
+    "back-pressure regulator",
+    "gas separation and off-gas handling",
+    "downstream reduction or rearrangement step"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The artemisinin route. US9150535 uses 9,10-dicyanoanthracene at a preferred 0.75 to 2.5 mM, or tetraphenylporphyrin at 0.75 mM, in FEP tubing of 0.03 to 0.12 inch bore and 3 to 30 mL volume wrapped around the source, with mercury lamps preferred and LED assemblies at 60 to 100 W electrical output, 420 and 660 nm named for LEDs, oxygen at about 10 to 12 bar, liquid flow of 1 to 20 mL a minute, photooxidation most preferably at minus 15 to minus 18 degrees C, a residence time of 2 to 5 minutes, the hydroperoxide in at least 75 and preferably 84 per cent yield, and at least 39 per cent artemisinin above 95 per cent purity with a total residence time below 5 minutes, side products reduced to 5 per cent at minus 18 degrees C. Hermens and colleagues show the other way of feeding the gas: 12 m of Teflon AF-2400 inner tube at 1.0 mm bore inside 10 m of FEP, giving 50 square centimetres of interface per metre of tubing, 8.1 mL internal volume against 49.5 for their earlier segmented design, about 16 minutes residence at 1 bar oxygen falling to about 90 seconds at 7 bar, and 29 g a day.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 10,
+    "note": "Oxygen under pressure in an organic solvent, at low temperature, under light. Three of those are each a plant change, and the sensitiser is a consumable nobody budgeted for."
+   },
+   "strengths": [
+    "Singlet oxygen does chemistry no thermal oxidant will do, at room temperature or below",
+    "Flow keeps the oxygen and solvent inventory small, which is the whole safety case for running oxygen in an organic stream",
+    "Pressure is a direct handle on rate: Hermens and colleagues cut residence time from about 16 minutes to about 90 seconds between 1 and 7 bar",
+    "A permeable inner tube removes the slug flow entirely, so the light sees a single phase"
+   ],
+   "watch_outs": [
+    "The flammability envelope of oxygen in a solvent vapour is the governing constraint and it is set by pressure and temperature, which are both being pushed",
+    "Sub-ambient operation at minus 15 to minus 18 degrees C adds a refrigeration duty to a reactor that is also being heated by a lamp",
+    "Sensitiser is bleached by the reaction it enables, so its concentration is a process variable with a lifetime",
+    "US9150535's background names the two reasons batch fails here: the low rate of oxygen mass transfer, and that light penetration is limited by absorption so bigger vessels greatly diminish conversion and yield"
+   ],
+   "failure_modes": [
+    "Sensitiser bleaching mid-campaign, read as a lamp or a feed problem",
+    "Slug flow collapsing to stratified flow, so part of the liquid never meets oxygen and part is over-oxidised",
+    "Peroxide intermediate accumulating in a hold-up or a work-up that was never designed to see it"
+   ],
+   "control": [
+    "Sensitiser concentration measured at the outlet, not assumed from the charge",
+    "Oxygen in the off-gas monitored continuously as the flammability guard",
+    "Peroxide assay at every hold point, with a limit that stops the process",
+    "Temperature control proved at full optical power, since the lamp fights the chiller"
+   ],
+   "safety": [
+    "Oxygen under 10 bar in an organic solvent is the dominant hazard on this page; size the inventory so an ignition is survivable",
+    "Organic peroxides and hydroperoxides as isolated or accumulated intermediates",
+    "Low-temperature embrittlement and condensation on the irradiated tubing",
+    "CSB's data on 167 serious reactive chemical incidents is the right reading before a peroxide is held anywhere in this flowsheet"
+   ],
+   "first_tests": [
+    "Oxygen pressure against residence time at constant conversion, to find the operating pressure honestly",
+    "Sensitiser lifetime in moles of product per mole of sensitiser",
+    "Flow regime observed, not inferred, in the real tubing at the real gas ratio",
+    "Peroxide accumulation in every hold-up volume in the flowsheet"
+   ],
+   "patents": {
+    "note": "Verified on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US9150535B2",
+      "title": "Method and device for the synthesis of artemisinin",
+      "assignee": "Max-Planck-Gesellschaft zur Foerderung der Wissenschaften eV",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9150535"
+     }
+    ]
+   },
+   "sources": [
+    "us9150535",
+    "hermens-2022"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The chemistry works in a lab immersion well and you need the first kilogram",
+   "prefer": "capillary-flow-numbering-up",
+   "why": "Enlarging a batch vessel does not work for photochemistry, and the published bench capillaries reach 600 g to 2.15 kg a day on the same chemistry."
+  },
+  {
+   "if": "Tens of kilograms a day of a clean, single-phase stream",
+   "prefer": "plate-and-module-flow",
+   "why": "Published plate performance runs from about 6 kg a day on a 2.5 mL low-flow unit to about 96 kg a day on a larger module, and a Merck pilot of 830 mL converted 50 kg in 32 hours."
+  },
+  {
+   "if": "The product crystallises, or the photocatalyst is a solid",
+   "prefer": "photo-cstr-high-power",
+   "why": "It is the only architecture here that tolerates a slurry: the published laser-illuminated work reaches 1.2 kg a day from 100 mL and supports a process at 50 kg a day from a 1 L vessel."
+  },
+  {
+   "if": "Numbering up has been costed and the capillary count is absurd",
+   "prefer": "rotating-thin-film",
+   "why": "A photochemical spinning disc making 1.1 kg a day was calculated to replace 71 parallel capillary microreactors, at a mechanical energy cost of about a tenth of total input."
+  },
+  {
+   "if": "The product absorbs as strongly as the substrate, so conversion has to be capped",
+   "prefer": "falling-film-narrow-band",
+   "why": "A quasi-monochromatic emitter gave over 93 per cent of the wanted isomer at about 50 per cent conversion where the broadband route had to stop at 10 to 20 per cent, because only about 1 per cent of a mercury lamp's radiation was in the wanted range."
+  },
+  {
+   "if": "A halogen or another corrosive gas is one of the reactants",
+   "prefer": "external-lamp-tubular-loop",
+   "why": "Keeping the lamp outside the tube removes lamp fouling and lets the circulating flow carry the heat, and the published example reports 100 per cent conversion at a yield above 99.8 per cent with staged injection at three temperatures."
+  },
+  {
+   "if": "An existing mercury-lamp process needs a cheap improvement",
+   "prefer": "led-array-replacing-mercury",
+   "why": "BASF reports much lower by-product formation on moving the same reaction to 365 nm LEDs, with no new unit operation; check the wavelength first, because UV-B and UV-C LEDs are stated to be not yet suitable for scale."
+  },
+  {
+   "if": "Oxygen or another gas is a reactant as well as the light",
+   "prefer": "sensitised-gas-liquid-photooxygenation",
+   "why": "Batch fails here for two stated reasons, slow oxygen mass transfer and limited light penetration, and raising oxygen pressure from 1 to 7 bar in a permeable-tube reactor cut residence time from about 16 minutes to about 90 seconds."
+  },
+  {
+   "if": "The economics are being questioned and nobody has priced the light",
+   "prefer": "immersion-well-batch",
+   "why": "Stay in the pot and cost photons per kilogram before choosing a reactor at all: the light source is the largest energy contributor and the most expensive aspect of scale-up, and two designs of one chemistry differ by half on cost per kilogram."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published wall-plug efficiency comparison between mercury lamps and LEDs for a production photoreactor",
+   "why_thin": "The review names the light source as the largest energy contributor and the most expensive aspect of scale-up, and says the cost of photons remains high, but prints no efficiency percentages and no mercury against LED comparison. Every business case for an LED retrofit is therefore being built on a vendor's number.",
+   "source": "zondag-2023"
+  },
+  {
+   "idea": "Deep-UV chemistry at production scale",
+   "why_thin": "UV-B and UV-C LEDs are stated to be not yet suitable for scale-up, which leaves the chemistries needing those wavelengths tied to mercury or excimer sources. An excimer emitter on a falling film is the only published industrial answer found here and the patent describing it is twenty-five years old.",
+   "source": "zondag-2023"
+  },
+  {
+   "idea": "Wavelength as a selectivity variable outside vitamin D",
+   "why_thin": "The previtamin D3 patent shows selectivity bought with a narrow band rather than with conversion, over 93 per cent at about half conversion where the broadband route stopped at 10 to 20 per cent. Nothing equivalent was found for photoredox pharmaceutical chemistry, where the source is usually chosen for availability rather than measured against the product's own absorption.",
+   "source": "us6180805"
+  },
+  {
+   "idea": "A standard test for window and lamp fouling",
+   "why_thin": "Deposits on a lamp or a window are named as the limiting problem in three of the sources here, and BASF's background records a prior process needing frequent lamp changes, but nobody publishes a fouling rate per unit of absorbed energy, which is what a plant needs to budget cleaning and lamp replacement.",
+   "source": "us10618873"
+  },
+  {
+   "idea": "Sensitiser consumption per mole of product",
+   "why_thin": "The artemisinin patent prints sensitiser concentration ranges, 0.025 to 10 mM with 0.75 to 2.5 preferred, but not sensitiser lifetime, so the operating cost of the dye in a continuous process is not in the public record.",
+   "source": "us9150535"
+  },
+  {
+   "idea": "Photon dose distribution in a photo-CSTR",
+   "why_thin": "The published work gives productivity figures for laser and high-power LED stirred tanks but no residence time distribution measured under illumination, so the over-irradiated fraction in a single vessel, which is the reason two in series are used, is unquantified.",
+   "source": "zondag-2023"
+  },
+  {
+   "idea": "Cost per kilogram reported alongside reactor performance",
+   "why_thin": "One paper prints 60.14 euros a kilogram against 39.59 for an earlier design of the same chemistry at an electricity price of 0.33 euros a kilowatt hour. That is the only cost figure found in this family, which makes any claim that a photochemical route is economic hard to test.",
+   "source": "hermens-2022"
+  }
+ ],
+ "source_list": {
+  "zondag-2023": {
+   "title": "Scale-Up of Photochemical Reactions: Transitioning from Lab Scale to Industrial Production (Annual Review of Chemical and Biomolecular Engineering 14, 283-300)",
+   "publisher": "Zondag, Mazzarella and Noel; copy read on the University of Amsterdam repository",
+   "year": 2023,
+   "url": "https://pure.uva.nl/ws/files/168309765/annurev-chembioeng-101121-074313.pdf"
+  },
+  "hermens-2022": {
+   "title": "Development of a modular photoreactor for the upscaling of continuous flow photochemistry (Reaction Chemistry & Engineering 7, 2280-2284)",
+   "publisher": "Hermens, Lepage, Kloekhorst, Keller, Bloem, Meijer and Feringa; Royal Society of Chemistry",
+   "year": 2022,
+   "url": "https://pubs.rsc.org/en/content/articlepdf/2022/re/d2re00310d"
+  },
+  "us5514254": {
+   "title": "Procedure for the photochlorination of alkyl-aromatic compounds (US5514254A)",
+   "publisher": "United States Patent and Trademark Office, assignee Enichem Sintesi SpA, now listed to Tessenderlo Italia SRL; read on Google Patents",
+   "year": 1996,
+   "url": "https://patents.google.com/patent/US5514254"
+  },
+  "us10618873": {
+   "title": "Method for producing C4-C15 lactams (US10618873B2)",
+   "publisher": "United States Patent and Trademark Office, assignee BASF SE; read on Google Patents",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US10618873"
+  },
+  "us9150535": {
+   "title": "Method and device for the synthesis of artemisinin (US9150535B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Max-Planck-Gesellschaft zur Foerderung der Wissenschaften eV; read on Google Patents",
+   "year": 2015,
+   "url": "https://patents.google.com/patent/US9150535"
+  },
+  "us6180805": {
+   "title": "Photochemical process for the production of previtamin D3 (US6180805B1)",
+   "publisher": "United States Patent and Trademark Office, assignee Roche Vitamins Inc, now listed to DSM Nutritional Products LLC; read on Google Patents",
+   "year": 2001,
+   "url": "https://patents.google.com/patent/US6180805"
+  }
+ }
+}
