@@ -67,7 +67,8 @@ export function claimEmail(env, firm, tax, unsubUrl, waiting) {
     `<tr><td style="padding:10px 14px;${i ? 'border-top:1px solid #1E2630;' : ''}font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#9AA4B2;width:38%;vertical-align:top">${esc(k)}</td><td style="padding:10px 14px;${i ? 'border-top:1px solid #1E2630;' : ''}font-size:14px;color:#F2F2EE">${Array.isArray(v) ? v.map(esc).join('<br>') : esc(v)}</td></tr>`).join('')}</table>`;
   const hook = tz ? `<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:6px 0 18px 0;border-left:3px solid #3DDC97;background:#0F1A16;border-radius:0 10px 10px 0"><tr><td style="padding:14px 16px;font-size:15px;color:#F2F2EE">
 A buyer has sent <b>${esc(tz.what)}</b> that fits your profile${tz.bits.length ? ': ' + esc(tz.bits.join(', ')) : ''}.${tz.more > 0 ? ` ${tz.more} more ${tz.more === 1 ? 'brief matches' : 'briefs match'} you too.` : ''}<br><span style="font-size:13px;color:#9AA4B2">Claim your verified profile to read the whole brief and decide whether to reply. The buyer does not see your name unless you say you are interested.</span></td></tr></table>` : '';
-  const perks = [`check and correct your ${W.fix}`, `receive ${W.work}`, 'decide which buyers you want to meet', 'share your own brief link: briefs sent through it come to you first, and are always free to you', W.perk].filter(Boolean);
+  const perks = [`check and correct your ${W.fix}`, `receive ${W.work}`, 'decide which buyers you want to meet', 'share your own brief link: briefs sent through it come to you first, and are always free to you', W.perk,
+    'post process engineering, scale-up and manufacturing roles on the scale-up jobs board, free during the beta and with no commission'].filter(Boolean);
   const body = `<p>Hello ${esc(firm.name)} team,</p>
 ${hook}<p>First Tonne helps start-ups and scale-ups in deep tech, life sciences and consumer goods de-risk and accelerate their scale-up, from the lab to their first full-scale production. ${esc(W.pitch)}</p>
 <p>We have listed ${esc(firm.name)} as ${esc(W.a)}, from the information on your public website. Buyers see your profile under a reference code, never your name:</p>
@@ -173,7 +174,7 @@ A buyer's brief on First Tonne matches your profile: ${tz.what}${tz.bits.length 
 ` : ''}
 First Tonne helps start-ups and scale-ups de-risk and accelerate their scale-up. ${W.pitch} We have listed ${firm.name} as ${W.a}, from your public website. Buyers see your profile only as ${s.ref}${s.caps.length ? ` (${s.caps.slice(0, 4).join('; ')})` : ''}, never your name.
 
-You can claim your verified profile free to correct it, receive matching briefs, choose which buyers to meet, and get your own brief link (briefs through it come to you first, always free): ${site}/makers/?claim=${encodeURIComponent(firm.ref)}#firm
+You can claim your verified profile free to correct it, receive matching briefs, choose which buyers to meet, get your own brief link (briefs through it come to you first, always free), and post roles on the scale-up jobs board (free in the beta, no commission): ${site}/makers/?claim=${encodeURIComponent(firm.ref)}#firm
 How it works for ${W.pl}: ${site}/makers/for-manufacturers/
 
 If anything is wrong, or you would rather not be listed, email hello@firsttonne.com and we will put it right.
