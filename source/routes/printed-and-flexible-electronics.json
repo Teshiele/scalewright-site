@@ -1,0 +1,417 @@
+{
+ "family": "printed-and-flexible-electronics",
+ "title": "Printed and flexible electronics",
+ "challenge": "Print conductive and functional layers on film at speed, with yield and adhesion as the whole problem.",
+ "industries": [
+  "Semiconductors and electronics",
+  "Medical technology",
+  "Solar and wind"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Every route on this page answers two questions at once, and most teams only plan for the first. The first is how to get a defined pattern of functional material onto a film: a mesh, an engraved cylinder, a mist, a drop, or a pattern moulded into the substrate before any ink arrives. The second is how to turn that wet, organic-rich deposit into a conductor without destroying the film underneath, which is a thermal problem rather than a printing one, because the inks sinter around 250 C and the films fail well below it. A plan that chooses a printing method and leaves sintering to the ink supplier has chosen half a process. The two decisions are also coupled: a thick screen print needs more energy to cure through than a flash can deliver without blistering, a gravure ink's solvent boiling point is set by the press reservoir rather than by the dryer, and a conductor that sinters perfectly on free film will not sinter at all on the same film mounted to metal. Adhesion is the third thing, and it is the one that passes every electrical test and fails in service. The published record is unusually honest about all three, because the patents in this family report the comparative examples that failed.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "flatbed-and-rotary-screen",
+   "name": "Screen printing a thick film",
+   "summary": "Push a paste through a patterned mesh onto the film, then dry or cure it. The oldest route and still the one that puts down the most material per pass, which is why it carries almost every printed heater, electrode, membrane switch and printed antenna in production.",
+   "unit_ops": "Screen making, paste mixing, print, level, dry or UV cure, optional second pass for a dielectric crossover, test.",
+   "maturity": "commercial-many",
+   "commercial_examples": "Membrane switches, printed heaters, biosensor electrodes, automotive interior panels and the conductive layers of in-mould parts are screen printed at volume.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "One deposition step, a solids-laden paste, and little material lost beyond screen washing."
+   },
+   "strengths": "Deposits far more material than any other printing route: Sun Chemical's thermoformable ink patent works with printed conductive layers of about 6 to 29 microns, where a gravure or aerosol route lays down one to a few microns. A thick, highly loaded film gives the lowest resistance per square and the best tolerance of a rough substrate, and the tooling is a mesh rather than an engraved cylinder, so a design change costs a screen.",
+   "watch_outs": "Thickness is the whole trade. The same patent records that heavy screen-printed layers of 5 to 30 microns may not cure all the way through, so a print thick enough to conduct well can leave uncured binder under a cured skin, which is invisible until the part is stretched, overmoulded or washed. Line resolution is coarse against every other route here.",
+   "failure_modes": "Through-cure failure in a thick layer; mesh marking and incomplete fill on fine lines; paste drying in the screen between prints; pinholes in a dielectric crossover printed in one pass.",
+   "control": "Print a resistance test pattern every sheet or every web metre, because a 600-square printed resistor is the cheapest in-line read of both thickness and cure. Sun Chemical's patent gives a target of about 15 to 270 ohms for a 600-square resistor at 8 to 20 microns, which is a useful shape for a control chart even where the ink differs.",
+   "safety": "Solvent paste handling and oven solvent load; UV curing lamps need interlocks and ozone extraction.",
+   "patents": {
+    "note": "The patent read for this route is about the ink rather than the press, which is the usual shape in screen printing: the press is old and the formulation is where the invention is.",
+    "examples": [
+     {
+      "number": "US 10,544,317 B2",
+      "title": "Thermoformable conductive inks and coatings and a process for fabrication of a thermoformed device",
+      "assignee": "Sun Chemical Corp",
+      "year": "2020",
+      "url": "https://patents.google.com/patent/US10544317B2"
+     }
+    ]
+   },
+   "first_tests": "Print one ink at three thicknesses across the range you intend, cure each at the supplier's schedule, and then solvent-wipe or tape-test the underside of the thickest. If the thick one fails and the thin one passes, you have a through-cure limit rather than an ink problem, and the fix is two thinner passes.",
+   "sources": [
+    "sun-us10544317"
+   ]
+  },
+  {
+   "id": "gravure-roll-to-roll",
+   "name": "Gravure on a moving web",
+   "summary": "Meter ink out of engraved cells in a cylinder onto a continuously moving film. The fastest way to print a conductive pattern, and the route whose economics only work above a run length that most first products never reach.",
+   "unit_ops": "Cylinder engraving, ink conditioning, print, dry in line, optional sinter, inspect, rewind.",
+   "maturity": "commercial-few",
+   "commercial_examples": "Printed antennas, electrodes and conductive grids are gravure printed on web presses; Xerox's own patent records printed source and drain electrodes in working transistors.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 2,
+    "note": "One deposition step on a continuous line; waste is start-up web and ink left in the reservoir."
+   },
+   "strengths": "Speed, and a thickness that repeats. Xerox's gravure patent works at about 0.75 to 1.5 metres a second on a 150 mm diameter cylinder, giving conductor thickness of about 0.1 to 20 microns, usually 0.25 to 5, and printed lines around 110 microns. Because the cell volume sets the dose, the layer repeats web metre after web metre in a way a hand-set screen does not.",
+   "watch_outs": "THE INK HAS TO DRY AT EXACTLY THE RIGHT RATE AND THAT WINDOW IS NARROW. The same patent sets ink viscosity at about 15 to 100 cP at 25 C and the solvent boiling point at about 200 to 250 C for an open reservoir against 80 to 190 C for a closed one, and it reports both failures in its own examples: one ink dried too fast on an open press and left residue in the cells, which degraded every later print, while a commercial slow-drying ink dried too slowly and dragged out of the cells. An ink that is fine on a bench proof can be wrong for the press you have.",
+   "failure_modes": "Cell residue building up and starving later prints; drag-out and tailing from an ink that will not release; haze between lines that needs an etch; cylinder wear changing the dose over a long run.",
+   "control": "Measure the ink's drying curve on the press you will use, not on a proofer. Xerox's patent splits fast from slow on a drying curve slope of under 1.5 against over 2, which is a real and cheap acceptance test for an incoming ink lot.",
+   "safety": "Solvent-laden web dryers are the main hazard: lower explosive limit monitoring, nitrogen inerting where the loading is high, and static control on a fast-moving insulating web.",
+   "patents": {
+    "note": "Read the examples, not the claims: this patent's value is that it reports the two inks that failed on its own press.",
+    "examples": [
+     {
+      "number": "US 9,486,996 B2",
+      "title": "Gravure printing process using silver nanoparticle inks for high quality conductive features",
+      "assignee": "Xerox Corporation",
+      "year": "2016",
+      "url": "https://patents.google.com/patent/US9486996B2/en"
+     }
+    ]
+   },
+   "first_tests": "Before engraving a cylinder, run your ink on a borrowed press at two speeds at the ends of your intended range and look into the cells afterwards with a loupe. Residue in the cells after a hundred metres is a reformulation, not a setting.",
+   "sources": [
+    "xerox-us9486996"
+   ]
+  },
+  {
+   "id": "aerosol-jet-direct-write",
+   "name": "Aerosol jet direct write",
+   "summary": "Atomise the ink and carry the mist to the substrate in a gas sheath, so the nozzle never touches the part and can stand millimetres away. No tooling at all, which makes it the route for the first hundred parts and for printing onto something that is already three-dimensional.",
+   "unit_ops": "Atomise, focus in a sheath gas, write the pattern, dry, anneal, test.",
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for interconnect repair, antennas on formed housings, sensor leads and the interlayer and conductor stack in Xerox's own published process.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 3,
+    "note": "Atomisation wastes ink that never reaches the part, and a second pass is usually needed for adhesion."
+   },
+   "strengths": "No screen, no cylinder, no mask, and a standoff that tolerates a curved or stepped surface: Xerox's interlayer patent writes with a 250 to 300 micron nozzle at 3 mm standoff. Pattern changes are a file edit. It is also the only route here that will put a defined line onto a part after it has been formed.",
+   "watch_outs": "Speed. The same patent writes at 5 to 25 mm a second, which is three orders of magnitude slower in area terms than the gravure route above, so aerosol jet is a prototyping and low-volume route that very rarely survives the move to production unchanged. Adhesion is the other trap: the patent exists because silver ink adheres badly, and a bare silver line scored 0 to 3 of 5 on a tape test depending on substrate against 5 with a 0.5 micron printed interlayer under it.",
+   "failure_modes": "Overspray and satellite droplets widening the line; nozzle clogging; pinholes in a single-pass interlayer, which is why the patent uses two passes; a line that passes electrically and lifts off in service.",
+   "control": "Tape-test every substrate you intend to use before you design the circuit, and record the gas flows with the result. Xerox's example runs nitrogen at 500 to 800 SCCM atomisation, 500 to 775 exhaust and 50 to 150 sheath, and the sheath flow is what sets line width.",
+   "safety": "Fine metal aerosol in the work area: extract at the nozzle, and treat nanoparticle inks as a respiratory exposure rather than a solvent one.",
+   "patents": {
+    "note": "This patent is unusually useful because it prints its full machine settings alongside the chemistry.",
+    "examples": [
+     {
+      "number": "US 10,899,940 B2",
+      "title": "Interlayer printing process",
+      "assignee": "Xerox Corporation",
+      "year": "2021",
+      "url": "https://patents.google.com/patent/US10899940B2/en"
+     }
+    ]
+   },
+   "first_tests": "Print the same line on every candidate substrate, cure it, and tape-test it before measuring resistance. Resistance tells you the ink sintered; only the tape test tells you the part will survive handling.",
+   "sources": [
+    "xerox-us10899940"
+   ]
+  },
+  {
+   "id": "inkjet-into-a-prepatterned-substrate",
+   "name": "Inkjet into a pre-patterned substrate",
+   "summary": "Drop ink onto a film whose surface has already been grooved or treated so the liquid goes where the topography sends it, rather than where it wants to spread. The answer to inkjet's oldest problem, which is that a printed drop decides its own edge.",
+   "unit_ops": "Mould, emboss or treat the substrate; jet the ink; let it find the feature; dry; anneal.",
+   "maturity": "demo",
+   "commercial_examples": "Nokia's patent describes grooves moulded in during injection moulding or hot-embossed, with printed organic transistors adequate for low-frequency work such as keyboard input and key illumination.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "A substrate-forming step is added ahead of a digital deposition that wastes almost no ink."
+   },
+   "strengths": "Resolution comes from the substrate rather than from the printhead, so a modest printer can make a fine feature. Nokia's grooves are about 0.5 microns high on a 2.5 micron period with a fill factor of 0.2 to 0.5, giving channel lengths of about 5 to 50 microns and widths of 50 to 500. Where the substrate is injection moulded anyway, the pattern is free.",
+   "watch_outs": "Two processes now have to hold tolerance together, and the patent is plain that without the pre-pattern inkjet droplets spread unpredictably. The earlier fixes it displaces, lithographic resist barriers and chemical surface treatment, each add a step and a cost, so the question is whether your part is already being moulded or embossed.",
+   "failure_modes": "Ink bridging between grooves; a groove that fills unevenly along its length; the moulded feature relaxing when the substrate is later heated for sintering or forming.",
+   "control": "Inspect filled grooves optically before any electrical test and count bridges per unit length, since a bridge is a short that a resistance measurement on a single line will not see.",
+   "safety": "Ordinary solvent and moulding hazards; no new ones.",
+   "patents": {
+    "note": "A 2002 filing, and worth reading for the problem statement rather than the embodiment: it names surface-energy prepatterning as the alternative to resist barriers twenty years before the comparison became routine.",
+    "examples": [
+     {
+      "number": "US 6,946,677 B2",
+      "title": "Pre-patterned substrate for organic thin film transistor structures and circuits and related method for making same",
+      "assignee": "Nokia Inc",
+      "year": "2005",
+      "url": "https://patents.google.com/patent/US6946677"
+     }
+    ]
+   },
+   "first_tests": "Emboss a coupon with three groove depths, jet one ink, and measure how far the ink travels along and across the grooves. If the across-groove spread is the same at every depth, the topography is not doing the work and the fix is surface energy, not geometry.",
+   "sources": [
+    "nokia-us6946677"
+   ]
+  },
+  {
+   "id": "thermoformed-in-mould-electronics",
+   "name": "Print flat, then form and overmould",
+   "summary": "Print the circuit on flat film, heat the film and draw it into shape, then injection mould plastic behind it. The circuit and the part become one piece, and the printed ink has to survive being stretched and then hit with hot polymer.",
+   "unit_ops": "Print conductor and dielectric, cure, thermoform, trim, place components, overmould, test.",
+   "maturity": "commercial-few",
+   "commercial_examples": "Automotive interior panels, appliance control surfaces and capacitive switch assemblies are made this way; Sun Chemical's patent names polybutylene terephthalate, polycarbonate, copolyester and PC/ABS as the overmoulding plastics it tested against washout.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Printing, forming and overmoulding are three steps that each have to hold, and the trim skeleton is the waste."
+   },
+   "strengths": "One part replaces a printed board, a connector, a wiring harness and a decorative fascia, so the assembly cost that disappears is far larger than the printing cost that appears. The patent's polyester-based inks show no cracking at 23 or even 50 per cent elongation, against vinyl-polyurethane inks cracking at about 22, so the draw depth available is a formulation choice rather than a fixed limit.",
+   "watch_outs": "TWO FAILURES HAPPEN AT DIFFERENT STEPS AND PULL AGAINST EACH OTHER. Cracking happens during forming and is fixed by a softer, more elastic binder; washout happens when hot polymer hits the ink during overmoulding and is fixed by a harder, more crosslinked binder. The patent's own comparison shows the trade exactly: replacing about 75 per cent of the vinyl-polyurethane binder with energy-curable resin gave only fair washout resistance, while a 25 per cent replacement kept about 25 per cent elongation without cracking and still resisted washout. There is a window, and it is narrow.",
+   "failure_modes": "Micro-cracking at the deepest draw; ink washed off the film by the melt front; a resistance that doubles in the corners of the part and passes a flat test; delamination between ink layers after thermal cycling.",
+   "control": "Measure resistance before and after forming on the same part, at the corner rather than the middle, because the flat area tells you nothing. Sun Chemical's inks are specified for high elongation at about 20 per cent or more, so 20 per cent is the right strain to qualify at.",
+   "safety": "Hot film handling and injection moulding hazards; UV cure where the hybrid formulations are used, at about 1500 mJ/cm2 over two passes in the patent's example.",
+   "patents": {
+    "note": "The clearest published statement in this family of a formulation trade that the process itself imposes.",
+    "examples": [
+     {
+      "number": "US 10,544,317 B2",
+      "title": "Thermoformable conductive inks and coatings and a process for fabrication of a thermoformed device",
+      "assignee": "Sun Chemical Corp",
+      "year": "2020",
+      "url": "https://patents.google.com/patent/US10544317B2"
+     }
+    ]
+   },
+   "first_tests": "Form one printed coupon to the deepest draw your part needs and overmould a second with your actual resin at your actual melt temperature. Do both before you choose an ink: either one alone will pass with the wrong binder.",
+   "sources": [
+    "sun-us10544317"
+   ]
+  },
+  {
+   "id": "multilayer-roll-to-roll-device-line",
+   "name": "A full device built in one web pass",
+   "summary": "Print insulator, conductor and cover in sequence on one line, with drying between each, so a finished device comes off the rewind rather than a printed layer. The point at which printed electronics stops being a printing job and becomes a plant.",
+   "unit_ops": "Base insulating layer, dry, conductive layer, dry, insulating cover, dry, adhesive, functional deposition, dry, clean, finish.",
+   "maturity": "pilot",
+   "commercial_examples": "Nanowear's patent describes exactly this sequence for a wireless nanosensor, with silver dried in nitrogen above 60 C and then annealed above 100 C, and base layers cured at 100 to 160 C depending on the ink.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 3,
+    "note": "Four or more deposition and drying steps in series, each multiplying into the line yield."
+   },
+   "strengths": "Everything happens once, on one web, with no handling between layers, which is the only way a printed device gets cheap. Each layer is also dried before the next is laid down, so the solvent of layer three never reaches layer one.",
+   "watch_outs": "YIELD MULTIPLIES AND THE PATENT DOES NOT PUBLISH IT. Nanowear's specification gives curing temperatures, fibre lengths of about 500 microns to 1.5 mm, deposition fields of about 2 to 10 kV/cm and filament counts up to about 1,500 a bundle, and states NO web speed, NO registration tolerance and NO yield. That silence is the finding: the hard numbers in a multilayer line are the ones about how often the layers line up, and nobody publishes them. Four layers at 95 per cent each is 81 per cent before any device test.",
+   "failure_modes": "Registration drift between layers as the web stretches; a pinhole in the base insulator shorting the conductor to whatever is behind it; solvent from a later layer attacking an earlier one; a dryer that is too short at the speed the economics need.",
+   "control": "Print registration marks on every layer and measure layer-to-layer offset continuously, not at the end of the roll, and hold a running first-pass yield by layer rather than a single line yield. Treat web speed as set by your longest dryer, not by your press.",
+   "safety": "Solvent dryers in series on a continuous web, each a confined solvent-air volume; high-voltage electrostatic deposition stations need interlocked enclosures.",
+   "patents": {
+    "note": "Read for the sequence and for what it omits.",
+    "examples": [
+     {
+      "number": "US 10,231,623 B2",
+      "title": "Roll-to-roll printing process for manufacturing a wireless nanosensor",
+      "assignee": "Nanowear Inc",
+      "year": "2019",
+      "url": "https://patents.google.com/patent/US10231623B2/en"
+     }
+    ]
+   },
+   "first_tests": "Build the layer stack on a sheet-fed press first and measure first-pass yield layer by layer. Only move to a web once you know which layer loses the parts, because a web line will lose them faster and tell you less.",
+   "sources": [
+    "nanowear-us10231623"
+   ]
+  },
+  {
+   "id": "photonic-flash-sintering",
+   "name": "Photonic flash sintering",
+   "summary": "Fire a xenon flash at the printed metal so the ink reaches sintering temperature in milliseconds while the film underneath stays cool. The route that lets a conductor be sintered properly on a substrate that would melt in an oven.",
+   "unit_ops": "Print, dry, flash, test; often with a thermal buffer layer printed or laminated underneath.",
+   "maturity": "commercial-few",
+   "commercial_examples": "Flash sintering of silver and copper inks is in commercial use on polymer film; Xerox's gravure patent notes xenon flash sintering taking seconds to minutes against 5 to 30 minutes in an oven.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "One added step with no added material and almost no waste."
+   },
+   "strengths": "Speed and substrate protection together. Applied Nanotech's buffer-layer patent reaches about 1.1 times ten to the minus five ohm-cm with a flash and about 3.6 times ten to the minus six with a laser, against a conventional thermal route needing about 250 C or more, which most flexible film will not take.",
+   "watch_outs": "WHAT THE FILM IS SITTING ON MATTERS MORE THAN THE FLASH SETTINGS. The same patent shows that on bare silicon the printed film stayed above 20 megohms and did not sinter at all, because heat drained into the substrate faster than the pulse delivered it, and that resistivity only levels off once the polyimide buffer under the ink reaches about 10 microns for flash and about 5 for laser. Without a buffer the flash route gave about 30 ohm-cm, six orders of magnitude worse than with one. A process qualified on film will not transfer to a part with metal behind it.",
+   "failure_modes": "No sintering at all on a thermally conductive substrate; blow-off damage where the energy is raised to compensate, which the patent records at the thinnest buffer and highest energy; line widening, measured in the patent as roughly 70 microns with no buffer rising to about 180 at 20 microns of polyimide; substrate blistering under the conductor.",
+   "control": "Qualify on the real stack, including whatever sits behind the film, and sweep energy at fixed buffer thickness rather than the reverse. The patent's own sweep is three levels at 850 V with a second voltage of 1050, 1150 or 1250 V, pulses of 1000 to 2000 microseconds and three to five shots, which is the right shape of experiment.",
+   "safety": "High-intensity flash lamps and capacitor banks: optical enclosure, stored-energy interlocks, and ozone extraction.",
+   "patents": {
+    "note": "The buffer layer is the finding, and the patent quantifies the penalty for leaving it out.",
+    "examples": [
+     {
+      "number": "US 8,647,979 B2",
+      "title": "Buffer layer to enhance photo and/or laser sintering",
+      "assignee": "Applied Nanotech Holdings Inc",
+      "year": "2014",
+      "url": "https://patents.google.com/patent/US8647979"
+     }
+    ]
+   },
+   "first_tests": "Flash the same printed line on your film alone and on your film mounted to the real backing. If the two resistivities differ by orders of magnitude, you have a heat-sink problem and no amount of energy will fix it safely.",
+   "sources": [
+    "ant-us8647979",
+    "xerox-us9486996"
+   ]
+  },
+  {
+   "id": "atmospheric-plasma-sintering",
+   "name": "Atmospheric plasma sintering",
+   "summary": "Pass a cold atmospheric plasma over the printed metal and let the plasma chemistry, not heat, remove the organics and join the particles. No vacuum, and a gas temperature low enough that a 120 C film is not at risk.",
+   "unit_ops": "Print, dry, plasma pass or passes at a set standoff and speed, test.",
+   "maturity": "pilot",
+   "commercial_examples": "The Dutch Polymer Institute's published application reports three commercial silver inks sintered on PEN and polyimide; no commercial production line is named in it, so this is scored pilot.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "One added step, argon consumption of a few litres a minute, no vacuum and no added material."
+   },
+   "strengths": "It works at atmospheric pressure, which removes the pump-down the low-pressure alternative needs, and the plasma itself is stated to stay below 60 C. For Cabot ink the application reports about two minutes of atmospheric plasma giving roughly five times lower resistivity than sixty minutes of low-pressure plasma, so it is both faster and gentler than the vacuum route it replaces.",
+   "watch_outs": "STANDOFF IS THE WHOLE PROCESS AND THE WINDOW IS A FEW MILLIMETRES WIDE. The application prefers 2 to 10 mm with about 4 mm best, and records that at 6 mm the resistivity was roughly five orders of magnitude worse and the silver turned black. It is also slow in area terms: 20 mm a second writing speed, with conductivity appearing in the first five passes and the best results at about 150 passes, which is still under two minutes but is a line-rate problem on a wide web.",
+   "failure_modes": "Oxidised black silver from too great a standoff; non-uniform sintering across a web where the head-to-substrate gap varies; resistivity that plateaus well short of bulk, since the application describes values above 5 per cent of bulk silver as typical and its best was about 18 per cent.",
+   "control": "Control the gap mechanically and measure it, not the power, because the patent's own failure is a gap error and not an electrical one. Argon at 4.5 litres a minute and a discharge at 2 to 6 kV and 1.1 MHz are the published settings to start from.",
+   "safety": "Atmospheric plasma generates ozone and ultraviolet light and runs at kilovolts: extraction, shielding and interlocks. Argon is an asphyxiant in an enclosed space.",
+   "patents": {
+    "note": "A published application rather than a grant, and the figures are reported with inconsistent units, so they are treated as approximate here.",
+    "examples": [
+     {
+      "number": "WO 2014/046536 A1",
+      "title": "Atmospheric plasma sintering",
+      "assignee": "Dutch Polymer Institute",
+      "year": "2014",
+      "url": "https://patents.google.com/patent/WO2014046536A1/en"
+     }
+    ]
+   },
+   "first_tests": "Sinter a line at four standoffs across the 2 to 10 mm range on your own ink before anything else. If the resistivity is flat across that range you have a different ink from the ones tested; if it falls off a cliff, you have found your control variable.",
+   "sources": [
+    "dpi-wo2014046536"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need the lowest resistance per square and the part is flat or gently curved",
+   "prefer": "flatbed-and-rotary-screen",
+   "why": "Nothing else deposits 6 to 29 microns of conductor in one pass, and resistance per square falls with thickness."
+  },
+  {
+   "if": "You are making the first hundred parts, or printing onto something already formed",
+   "prefer": "aerosol-jet-direct-write",
+   "why": "No tooling and a 3 mm standoff, at the price of writing at 5 to 25 mm a second."
+  },
+  {
+   "if": "Your run length justifies an engraved cylinder and the design is frozen",
+   "prefer": "gravure-roll-to-roll",
+   "why": "At 0.75 to 1.5 metres a second the dose repeats web metre after web metre, which no hand-set screen will do."
+  },
+  {
+   "if": "The circuit has to end up inside a moulded three-dimensional part",
+   "prefer": "thermoformed-in-mould-electronics",
+   "why": "It removes a board, a connector and a harness, and the cracking-against-washout window is a known formulation trade rather than an unknown."
+  },
+  {
+   "if": "Your substrate cannot survive an oven at 250 C and sits on free film",
+   "prefer": "photonic-flash-sintering",
+   "why": "Milliseconds of energy into the ink instead of minutes into the whole part, provided nothing thermally conductive sits behind it."
+  },
+  {
+   "if": "Your substrate cannot survive an oven and a flash lamp is ruled out by the stack behind it",
+   "prefer": "atmospheric-plasma-sintering",
+   "why": "The plasma stays below 60 C and needs no vacuum, if you can hold the standoff to about 4 mm."
+  },
+  {
+   "if": "You need fine features from a modest printer and the substrate is moulded anyway",
+   "prefer": "inkjet-into-a-prepatterned-substrate",
+   "why": "Resolution comes from the groove rather than the drop, and the groove is free when the part is already being moulded."
+  },
+  {
+   "if": "You are costing a product rather than a print",
+   "prefer": "multilayer-roll-to-roll-device-line",
+   "why": "It is the only route that produces a finished device, and its yield multiplies across four or more layers, which is the number nobody publishes."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Printing the thermal buffer as part of the stack rather than laminating it, and treating its thickness as a sintering process variable",
+   "why_thin": "The buffer-layer patent shows resistivity levelling off near 10 microns of polyimide for flash and 5 for laser, and it also shows line width rising from about 70 to 180 microns as the buffer thickens, so buffer thickness trades conductivity against resolution. Nobody has published that trade as a design curve.",
+   "source": "ant-us8647979"
+  },
+  {
+   "idea": "An in-line drying-curve test on incoming ink lots for gravure",
+   "why_thin": "The Xerox patent splits fast from slow on a drying curve slope of under 1.5 against over 2 and reports two inks failing on its own press for exactly that reason, but the test appears nowhere as an incoming acceptance specification.",
+   "source": "xerox-us9486996"
+  },
+  {
+   "idea": "Publishing layer-to-layer registration tolerance and per-layer yield for a multilayer web line",
+   "why_thin": "The one patent read here that describes a full device line states every curing temperature and no web speed, no registration tolerance and no yield at all. The economics of printed electronics turn on those three numbers and the literature does not hold them.",
+   "source": "nanowear-us10231623"
+  },
+  {
+   "idea": "A standard stretched-and-overmoulded coupon for qualifying a conductive ink",
+   "why_thin": "The in-mould patent shows that cracking and washout pull against each other and that a 25 per cent binder substitution sits in the window while 75 per cent does not, yet there is no published coupon or strain level at which both are tested together.",
+   "source": "sun-us10544317"
+  },
+  {
+   "idea": "Plasma sintering with closed-loop standoff control on a moving web",
+   "why_thin": "A gap error of 2 mm costs five orders of magnitude of resistivity and turns the silver black, and the application controls the gap by setting it rather than by measuring it. On a web that flutters, that is the first thing to instrument.",
+   "source": "dpi-wo2014046536"
+  }
+ ],
+ "source_list": {
+  "xerox-us9486996": {
+   "title": "Gravure printing process using silver nanoparticle inks for high quality conductive features",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2016",
+   "url": "https://patents.google.com/patent/US9486996B2/en"
+  },
+  "xerox-us10899940": {
+   "title": "Interlayer printing process",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2021",
+   "url": "https://patents.google.com/patent/US10899940B2/en"
+  },
+  "sun-us10544317": {
+   "title": "Thermoformable conductive inks and coatings and a process for fabrication of a thermoformed device",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2020",
+   "url": "https://patents.google.com/patent/US10544317B2"
+  },
+  "nanowear-us10231623": {
+   "title": "Roll-to-roll printing process for manufacturing a wireless nanosensor",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2019",
+   "url": "https://patents.google.com/patent/US10231623B2/en"
+  },
+  "ant-us8647979": {
+   "title": "Buffer layer to enhance photo and/or laser sintering",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2014",
+   "url": "https://patents.google.com/patent/US8647979"
+  },
+  "dpi-wo2014046536": {
+   "title": "Atmospheric plasma sintering",
+   "publisher": "World Intellectual Property Organization, via Google Patents",
+   "date": "2014",
+   "url": "https://patents.google.com/patent/WO2014046536A1/en"
+  },
+  "nokia-us6946677": {
+   "title": "Pre-patterned substrate for organic thin film transistor structures and circuits and related method for making same",
+   "publisher": "US Patent and Trademark Office, via Google Patents",
+   "date": "2005",
+   "url": "https://patents.google.com/patent/US6946677"
+  }
+ }
+}
