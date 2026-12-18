@@ -222,7 +222,7 @@
     msg('<span class="spin"></span> Reading the queue…');
     Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; }), get('/spend').catch(function () { return null; })]).then(function (r) {
       var q = r[0], o = r[1], f = q.funnel || {}, sp = r[2];
-      var KN = { ask: 'Briefings', ask_saved: 'Briefings reused (free)', review: 'Document reviews', match: 'Case matches', brief: 'Brief drafts', shortlist: 'Shortlists' };
+      var KN = { ask: 'Briefings', ask_failed: 'Briefings that failed (still charged)', ask_saved: 'Briefings reused (free)', review: 'Document reviews', match: 'Case matches', brief: 'Brief drafts', shortlist: 'Shortlists' };
       var spend = '';
       if (sp) {
         var agg = {}, cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
@@ -231,7 +231,23 @@
           return '<tr><td>' + esc(KN[k] || k) + '</td><td class="n">' + a.runs + '</td><td class="n">$' + a.usd.toFixed(2) + '</td><td class="n">$' + (a.runs ? (a.usd / a.runs).toFixed(2) : '0.00') + '</td></tr>'; }).join('');
         var pct = sp.month_cap_usd ? Math.round(100 * sp.month_usd / sp.month_cap_usd) : 0;
         spend = '<h2>AI spend</h2><p class="small mute">This month $' + sp.month_usd.toFixed(2) + ' of the $' + sp.month_cap_usd + ' site cap (' + pct + '%). Today $' + sp.today_usd.toFixed(2) + '. Each account is capped at $' + sp.account_cap_usd + ' a month.</p>' +
-          (rows ? '<table><tr><th>Last 30 days</th><th class="n">Runs</th><th class="n">Cost</th><th class="n">Per run</th></tr>' + rows + '</table>' : '<p class="small mute">No AI runs yet.</p>');
+          (rows ? '<table><tr><th>Last 30 days, calculated</th><th class="n">Runs</th><th class="n">Cost</th><th class="n">Per run</th></tr>' + rows + '</table>' : '<p class="small mute">No AI runs yet.</p>');
+        var calc = 0; Object.keys(agg).forEach(function (k) { calc += agg[k].usd; });
+        var B = sp.billed;
+        if (B && B.days) {
+          var site = 0, other = 0, byKey = {};
+          Object.keys(B.days).filter(function (d) { return d >= cut; }).forEach(function (d) { var o = B.days[d]; Object.keys(o).forEach(function (k) {
+            byKey[k] = (byKey[k] || 0) + o[k]; if (sp.site_key_id && k === sp.site_key_id) site += o[k]; else other += o[k]; }); });
+          var krows = Object.keys(byKey).sort(function (a, b) { return byKey[b] - byKey[a]; }).map(function (k) {
+            return '<tr><td>' + (k === sp.site_key_id ? 'Site key' : esc(k === 'other' ? 'Console, other' : k)) + '</td><td class="n">$' + byKey[k].toFixed(2) + '</td></tr>'; }).join('');
+          var gap = sp.site_key_id ? site - calc : null;
+          spend += '<h2>Billed by Anthropic</h2><p class="small mute">From Anthropic&rsquo;s cost report, last 30 days, by API key. Data lands 4 to 24 hours late, so the newest day can still grow' +
+            (B.refreshed ? '; complete up to ' + esc(String(B.refreshed).slice(0, 16).replace('T', ' ')) + ' UTC' : '') + '.' +
+            (gap != null ? ' Site key billed $' + site.toFixed(2) + ' against $' + calc.toFixed(2) + ' calculated (' + (gap >= 0 ? '+' : '') + '$' + gap.toFixed(2) + ').' : ' Save the site key&rsquo;s ID as ANTHROPIC_KEY_ID to compare it with the calculated figure.') + '</p>' +
+            (krows ? '<table><tr><th>API key</th><th class="n">Billed</th></tr>' + krows + '</table>' : '<p class="small mute">Nothing billed in this range yet.</p>');
+        } else {
+          spend += '<p class="small mute">Billed figures from Anthropic appear here once an admin key is saved (see the setup steps).</p>';
+        }
       }
       var kpi = function (n, l) { return '<div class="kpi"><b>' + (n || 0) + '</b><span>' + l + '</span></div>'; };
       var none = '<p class="small mute">Nothing waiting.</p>';

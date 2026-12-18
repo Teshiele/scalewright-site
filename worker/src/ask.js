@@ -689,12 +689,13 @@ export function openedUrls(content, into = new Set()) {
   return into;
 }
 
-export async function answer(client, params, budgetMs = RESEARCH_MS) {
+export async function answer(client, params, budgetMs = RESEARCH_MS, meter = {}) {
   const messages = [...params.messages];
   const working = [];
   const opened = new Set();
   const t0 = Date.now(), left = () => budgetMs - (Date.now() - t0);
   let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, web_searches: 0 };
+  meter.usage = usage;
   // One call. `fin` closes the turn: no more tool calls, so the model must write the answer
   // from what it already has. Retries are off because a retry spends the budget twice.
   const call = (fin, timeout) => client.beta.messages.create(

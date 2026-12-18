@@ -150,7 +150,7 @@ const SIGN_IN = 'Please sign in to use this. It is free during the beta: firstto
 const reader = (env, request) => (ACC.on(env) ? ACC.user(env, request).catch(() => null) : Promise.resolve(null));
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env))); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).catch((e) => console.log('cron:', e && e.message))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -177,7 +177,9 @@ export default {
                 SUM(cache_read) AS cache_read FROM usage_log GROUP BY day, kind ORDER BY day DESC LIMIT 120`,
       ).all().then((r) => r.results || []).catch(() => []) : [];
       const month_usd = (await METER.spentThisMonth(env)) / 1e6, today_usd = (await METER.spentToday(env)) / 1e6;
-      return reply({ month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
+      if (new URL(request.url).searchParams.get('refresh') === 'billed') await METER.billed(env).catch(() => null);
+      const billed = await env.APP.prepare("SELECT v FROM kv WHERE k = 'billed'").first().then((r) => (r ? JSON.parse(r.v) : null)).catch(() => null);
+      return reply({ billed, site_key_id: env.ANTHROPIC_KEY_ID || '', month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
         month_cap_usd: Number(env.MONTH_CAP_USD || 0), account_cap_usd: Number(env.ACCOUNT_MONTH_CAP_USD || 0),
         days: rows.map((r) => ({ ...r, cost_usd: Math.round((r.cost / 1e6) * 1000) / 1000, per_run_usd: Math.round((r.cost / r.runs / 1e6) * 1000) / 1000 })) }, 200, origin || '*');
     }
@@ -404,10 +406,12 @@ export default {
     const giveBack = () => lim.fetch('https://limiter/give', { method: 'POST', body: JSON.stringify({ who, day, hour }) });
 
     if (isAsk) {
+      // Filled as the run goes, so a briefing that fails or times out part-way is still costed.
+      const meter = {}; let acct = '', mdl = env.MODEL || 'claude-opus-5-5';
       try {
         // Cost caps are checked on money spent, not on questions counted, so a heavy
         // month cannot arrive as a surprise bill.
-        const acct = u ? u.id : '';
+        acct = u ? u.id : '';
         if (await METER.overMonthCap(env)) { await giveBack(); return fail('The assistant has reached this month\'s budget. It comes back next month; the cases, calculators and scope library are unaffected.', 429, origin); }
         // A saved briefing for exactly this question, facts, seat and page costs nothing and does not use
         // the reader's allowance. "Today" questions are never saved, since they ask for the latest position.
@@ -431,8 +435,8 @@ export default {
         const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
         const webCfg = { mode: env.WEB_RESEARCH || 'trusted-first', max_searches: Number(env.WEB_MAX_SEARCHES || 5) };
         const { src, params, plan } = ASK.buildRequest(v, model, effort, reports, webCfg);
-        const { res, working, usage, opened } = await ASK.answer(client, params);
-        if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
+        const { res, working, usage, opened } = await ASK.answer(client, params, undefined, meter);
+        if (res.stop_reason === 'refusal') { meter.done = true; void wu(ctx, METER.record(env, { kind: 'ask_failed', model: params.model, usage, acct, rounds: working.length })); await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
         // The LAST text block: with server tools the model can write text before it searches.
         const texts = res.content.filter((b) => b.type === 'text');
@@ -443,6 +447,7 @@ export default {
         if (!out.blocks.length) throw new Error('empty answer');
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
+        meter.done = true;
         void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
         if (ck && !(plan && plan.fresh)) void wu(ctx, env.APP.prepare('INSERT OR REPLACE INTO answer_cache (k, ts, hits, body) VALUES (?, ?, 0, ?)')
           .bind(ck, Date.now(), JSON.stringify(out)).run().catch(() => null));
@@ -455,6 +460,9 @@ export default {
         return reply({ ...out, sig, qsig, ...(rid ? { rid } : {}) }, 200, origin);
       } catch (e) {
         await giveBack();
+        // Tokens Anthropic already returned are charged even though the reader got nothing: record them.
+        // A call cut off before it returned can't be measured here; the billed reconciliation catches it.
+        if (!meter.done && meter.usage && (meter.usage.input_tokens || meter.usage.output_tokens)) void wu(ctx, METER.record(env, { kind: 'ask_failed', model: mdl, usage: meter.usage, acct, rounds: 0 }));
         console.log('ask failed:', e && (e.status || ''), e && e.message);
         // A clock problem and a broken engine are different things, and a reader who waited
         // deserves to be told which one they hit.

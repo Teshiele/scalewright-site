@@ -51,7 +51,7 @@ const sum = async (env, sql, ...args) => {
 export const spentThisMonth = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ?', month());
 export const spentToday = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE day = ?', today());
 export const accountSpentThisMonth = (env, acct) =>
-  (acct ? sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ?', month(), acct) : Promise.resolve(0));
+  (acct ? sum(env, "SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ? AND kind != 'ask_failed'", month(), acct) : Promise.resolve(0));
 
 // A heavy single account should not be able to eat the month's budget on its own.
 export async function overAccountCap(env, acct, planCap) {
@@ -65,4 +65,35 @@ export async function overMonthCap(env) {
   const cap = Number(env.MONTH_CAP_USD || 0);
   if (!cap) return false;
   return (await spentThisMonth(env)) > cap * 1e6;
+}
+
+// What Anthropic actually billed, by day and API key, from the Usage and Cost Analytics API (beta).
+// Runs in the daily cron only when ANTHROPIC_ADMIN_KEY is saved. Data lands 4 to 24 hours late, so the
+// last 31 days are fetched each time and the newest day may still grow. Amounts come back in cents.
+export async function billed(env) {
+  if (!env.ANTHROPIC_ADMIN_KEY || !env.APP) return null;
+  const end = new Date(); end.setUTCHours(0, 0, 0, 0); end.setUTCDate(end.getUTCDate() + 1);
+  const start = new Date(end.getTime() - 31 * 864e5);
+  const days = {}; let page = '', refreshed = null;
+  for (let i = 0; i < 10; i++) {
+    const q = new URLSearchParams({ starting_at: start.toISOString().slice(0, 19) + 'Z', ending_at: end.toISOString().slice(0, 19) + 'Z',
+      time_bucket_width: '1d', order_by: 'time', limit: '1000' });
+    q.append('group_by[]', 'api_key_id');
+    if (page) q.set('page', page);
+    const r = await fetch('https://api.anthropic.com/v1/organizations/analytics/cost?' + q.toString(), { headers: {
+      'x-api-key': env.ANTHROPIC_ADMIN_KEY, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'analytics-usage-cost-2026-08-24' } });
+    if (!r.ok) { console.log('billed: HTTP', r.status, (await r.text()).slice(0, 300)); return null; }
+    const j = await r.json();
+    refreshed = j.data_refreshed_at || refreshed;
+    for (const row of j.data || []) {
+      const d = String(row.starting_at).slice(0, 10), k = (row.group && row.group.api_key_id) || 'other';
+      const usd = Number((row.cost || {}).amount || 0) / 100;
+      days[d] = days[d] || {}; days[d][k] = Math.round(((days[d][k] || 0) + usd) * 1e4) / 1e4;
+    }
+    if (!j.has_more || !j.next_page) break;
+    page = j.next_page;
+  }
+  const v = { fetched: new Date().toISOString(), refreshed, days };
+  await env.APP.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind('billed', JSON.stringify(v)).run();
+  return v;
 }
