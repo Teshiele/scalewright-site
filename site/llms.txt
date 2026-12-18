@@ -60,12 +60,12 @@ When citing, please link to the chapter page and name the book and author.
 <!-- cases:start -->
 ## Deep tech case library
 
-142 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: https://firsttonne.com/cases/index.json
+142 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources.
 
 - [Case library](https://firsttonne.com/cases/): all cases, with filters
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
 - [Method and codebook](https://firsttonne.com/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library
-- [Data as CSV](https://firsttonne.com/cases/cases.csv): every case with its coded fields (CC BY 4.0)
+- [Method and licence](https://firsttonne.com/cases/method/#cite): the data is free to reuse under CC BY 4.0 with a credit; the whole-library download is on that page and is not for bulk collection
 - [What public funding bought](https://firsttonne.com/cases/public-funding/): the 50 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
 
 - [A123 Systems: a celebrated cell maker undone by one bad batch and one customer](https://firsttonne.com/cases/a123-systems/): A plant built for a few young customers carries their risk as well as yours. (Batteries and energy storage; 2001–2013; Gate D; Acquired or absorbed)
@@ -426,12 +426,8 @@ Patent landscapes by process route family: patents checked one by one on Google 
 
 ### Machine-readable data
 
-Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.
+The coded data is free to reuse under CC BY 4.0, with a credit and a link back, and every record carries the public source behind it. The whole-library downloads are for people, not for bulk collection: they are listed on the method page and excluded in robots.txt, so cite the pages instead.
 
-- [https://firsttonne.com/cases/index.json](https://firsttonne.com/cases/index.json): the coded case library (also as CSV at https://firsttonne.com/cases/cases.csv)
-- [https://firsttonne.com/routes/routes.json](https://firsttonne.com/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources
-- [https://firsttonne.com/scope/scope.json](https://firsttonne.com/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it
-- [https://firsttonne.com/answers/answers.json](https://firsttonne.com/answers/answers.json): every answer with its figure and its sources
 - [https://firsttonne.com/funding/calls.json](https://firsttonne.com/funding/calls.json): open funding calls with deadlines
 
 Plant watch (https://firsttonne.com/watch/) is not openly licensed: quote it with a link to the plant page.
