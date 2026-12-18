@@ -1,0 +1,552 @@
+{
+ "family": "wastewater-and-zld",
+ "title": "Process wastewater, brine and zero liquid discharge",
+ "challenge": "Get the water back, shrink the brine and have somewhere for the salt to go, without spending more energy than the product is worth.",
+ "industries": [
+  "water and desalination",
+  "chemicals",
+  "mining and minerals",
+  "power",
+  "oil and gas",
+  "pharma and fine chemicals",
+  "food and drink"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "This is the family where the answer is almost never a technology and almost always a sequence, and where the energy numbers settle the argument before anything else does. The published comparisons are stark: reverse osmosis runs at 2 to 6 kWh/m3 but stops at a feed salinity of about 70 g/L and a recovery around 50 per cent; electrodialysis reversal is credited with 7 to 15 kWh/m3 in the literature, and the Irwin plant in California actually measured 3.5 kWh/m3 at 92 per cent water recovery; osmotically assisted reverse osmosis reaches 140 g/L at 6 to 19 kWh/m3 but is still lab and pilot scale in a 2025 review; membrane distillation is nearly indifferent to salinity but costs 39 to 67 kWh/m3; and the thermal train that actually delivers zero discharge in practice costs 16 to 26 kWh/m3 in the brine concentrator and 52 to 70 kWh/m3 in the crystalliser. Those last figures are why the cost of ZLD by brine concentrator and crystalliser is quoted across a range of 0.66 to 26.41 USD/m3 against 0.05 to 0.30 for surface discharge, and why most plants that claim zero discharge have in fact bought minimal discharge. Two facts decide most flowsheets before any of this. The first is that the limit is usually not the salt: silica, organics and hardness set the achievable concentration factor, which is why a biological or softening step ahead of the brine train often buys more than a better membrane. The second is that a crystalliser turns a liquid problem into a solid one, and a mixed-salt cake from a real industrial effluent is a waste with a disposal cost, not a product with a price, unless someone has checked.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "thermal-zld-train",
+   "name": "Thermal brine concentrator and forced-circulation crystalliser",
+   "summary": "The incumbent zero liquid discharge train: a falling-film brine concentrator, usually with mechanical vapour recompression, takes the reject up towards saturation, then a forced-circulation crystalliser boils the last water off and the salt is centrifuged, filter-pressed or dried to a handleable cake.",
+   "unit_ops": [
+    "feed softening and silica removal",
+    "pH adjustment and degassing",
+    "falling-film brine concentrator with vapour recompression",
+    "forced-circulation crystalliser",
+    "centrifuge or filter press",
+    "salt drying and bagging or landfill",
+    "distillate polishing and return"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route every ZLD vendor sells and the one most power, refining and mining plants that reach true zero discharge actually run. The published cost range is wide and mostly literature rather than plant data: brine concentrator plus crystalliser at 0.66 to 26.41 USD/m3 in the solar-desalination review's Table 2, against 0.05 to 0.30 USD/m3 for surface discharge, 0.32 to 0.66 for sewer, 0.54 to 2.65 for deep-well injection, 0.74 to 1.95 for landfill and 1.18 to 10.04 for an evaporation pond. The same review quotes crystallisation at about 68.75 USD/m3, which a cited study suggests might fall to about 43.75 USD/m3. El Paso's mineral recovery and ZLD plant is given as a 65 million USD initial investment with a further 100 million USD needed to be operational.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "The equipment is old and the vendors are experienced, so the novelty is rarely in the evaporator. It is in the feed: what the particular wastewater does to heat transfer surfaces, and whether the salt cake that comes out can actually be sold, landfilled or must be managed as a hazardous waste. Solids are produced by design, which is the single heaviest term in the RAND screen and is why this route scores lower than its commercial record suggests."
+   },
+   "strengths": [
+    "It is the only route in this family with a long commercial record at true zero discharge, so the equipment, the vendors and the operating practice all exist",
+    "It is indifferent to feed chemistry in a way membranes are not: no osmotic pressure ceiling, and organics and silica that would foul a membrane can often be carried through",
+    "Water recovery is effectively complete, and the distillate is high quality enough to return to the process"
+   ],
+   "watch_outs": [
+    "Energy is the whole argument against it: brine concentrators are quoted at 16 to 26 kWh/m3 and thermal crystallisers at 52 to 70 kWh/m3, an order of magnitude above the membrane routes",
+    "The cost range spans a factor of forty in the published literature, which means a vendor quote tells you more than any figure you can cite, and that the number depends almost entirely on the feed",
+    "The salt is a product only if someone buys it. Mixed-salt cake from a real industrial effluent usually is not sellable, so the plant trades a discharge problem for a solid waste problem"
+   ],
+   "failure_modes": [
+    "Scaling on the heat transfer surface, named in the review as calcium carbonate, calcium sulfate and silica; silica is the one that most often sets the concentration limit because it gels rather than crystallising cleanly",
+    "Corrosion, which the review mentions only as something pretreatment chemicals help prevent: concentrated chloride at temperature is an alloy selection problem, and the mistake is specifying the alloy for the feed rather than for the concentrate",
+    "Suspended solids and oil in the evaporator concentrate, which is enough of a recurring problem to be the subject of its own recent patent",
+    "Crystalliser slurry handling: the centrifuge or filter press, not the evaporator, is usually where availability is lost"
+   ],
+   "control": "Conductivity or density in the concentrator loop as the proxy for how close the brine is to saturation; heat transfer coefficient trended per effect, because the fall in that number is the scaling alarm long before anything else shows it; silica and calcium in the feed and in the concentrate, as separate measurements rather than one; crystalliser slurry density and particle size, since both the centrifuge and the dryer depend on them; distillate conductivity as the carry-over check.",
+   "safety": "The hazards are mechanical and thermal rather than chemical: large volumes of hot concentrated brine under vacuum or modest pressure, vapour recompressors as large rotating machines, and a dryer handling a fine salt powder. The dust side deserves a dust hazard assessment in its own right where the salt is dried and bagged. Where the effluent carries volatile organics, the distillate and the vent carry them too, which is a frequent and avoidable surprise.",
+   "patents": {
+    "note": "An old and crowded art, so the useful search is not for the evaporator but for the two places where plants actually fail: handling solids and oil in the concentrate, and compact or waste-heat-driven concentrators for smaller flows.",
+    "examples": [
+     {
+      "number": "US 12,252,425 B2",
+      "title": "System and method for treating evaporator blowdown",
+      "assignee": "Veolia Water Technologies, Inc. (Cary, NC); provisional 2019, PCT filed 22 July 2020, published in the Official Gazette of 18 March 2025. Its first claim opens as a process of recovering oil and treating evaporator concentrate containing suspended solids.",
+      "url": "https://patentsgazette.uspto.gov/week11/OG/html/1532-3/US12252425-20250318.html"
+     },
+     {
+      "number": "US 8,741,101 B2",
+      "title": "Liquid concentrator",
+      "assignee": "Heartland Water Technology Inc as current assignee, originally Heartland Technology Partners LLC; priority 2012, granted 2014. Pairs an evaporator with a cyclonic separator.",
+      "url": "https://patents.google.com/patent/US8741101"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the actual effluent, not a synthetic brine, in a bench evaporator to the intended end point and measure the heat transfer coefficient over time rather than just the final concentration; the slope is the number that sizes the plant",
+    "Take the salt cake that comes out and get it classified and priced before the flowsheet is fixed, because whether it is a product, a landfill item or a hazardous waste changes the economics more than any energy figure",
+    "Measure silica and its form in the feed at the range of concentrations the plant will see, since silica is usually what sets the achievable concentration factor",
+    "Analyse the distillate for volatile organics and ammonia at the concentration the plant will run, to find out early whether the condensate can be returned to the process or needs its own treatment"
+   ],
+   "sources": [
+    "fthenakis-2024-progenergy"
+   ]
+  },
+  {
+   "id": "high-recovery-ro",
+   "name": "High-recovery reverse osmosis with interstage softening",
+   "summary": "The minimal liquid discharge front end: standard reverse osmosis pushed to high recovery by taking the first-pass concentrate, removing the hardness and silica that would otherwise scale, and sending it through a second pass, so that only a much smaller and more concentrated stream has to be dealt with.",
+   "unit_ops": [
+    "pretreatment and antiscalant dosing",
+    "first-pass reverse osmosis",
+    "interstage chemical softening or nanofiltration",
+    "second-pass reverse osmosis",
+    "concentrate handling",
+    "clean-in-place"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The most widely installed way of shrinking a brine before any zero liquid discharge step is considered. Published performance envelopes are modest and well established: the membranes review puts reverse osmosis at a maximum feed salinity of 70 g/L, recovery up to 50 per cent and 2 to 6 kWh/m3, and notes about 1.8 kWh/m3 for plain desalination duty. The solar-desalination review reports brackish recovery of up to 80 per cent below 10 g/L salinity, 75 per cent on New Mexico groundwater at 10,000 to 35,000 ppm, and seawater reverse osmosis needing pressures of up to 100 bar.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Almost nothing here is new to the industry; the one genuinely new step on most projects is the interstage softening, whose chemistry depends on the particular feed. This is the highest-scoring route in the family on the RAND screen and should be, because it is the one with the least invention in it."
+   },
+   "strengths": [
+    "The cheapest water in the family by a wide margin, and the only route where the energy figure is single-digit kWh/m3 without qualification",
+    "Shrinking the brine before a thermal step cuts the duty on the expensive equipment, so this route is usually worth doing even when the plant ends in an evaporator",
+    "Entirely conventional: operators, spares, membrane suppliers and service contracts all exist"
+   ],
+   "watch_outs": [
+    "The 70 g/L ceiling is physics, not engineering: osmotic pressure rises with concentration and the pressure the pump can deliver does not keep up, which is why every route beyond this one exists",
+    "Recovery quoted up to 50 per cent means half the feed still leaves as concentrate; calling that minimal liquid discharge is a vendor framing, not a result",
+    "Interstage softening adds a sludge stream, so the plant has quietly acquired a solids handling problem it did not have before"
+   ],
+   "failure_modes": [
+    "Scaling, named in both reviews as calcium carbonate, calcium sulfate and silica, which is precisely what the interstage step exists to prevent and what its failure produces",
+    "Fouling by organics and micro-organisms forming a biofilm, with particulate fouling, concentration polarisation, pore blocking and biological fouling all listed as distinct mechanisms",
+    "Concentration polarisation at the membrane wall, which makes the local concentration higher than the bulk measurement and so causes scaling at conditions the control system believes are safe"
+   ],
+   "control": "Normalised permeate flow and normalised salt passage rather than raw flow and conductivity, because only the normalised figures separate fouling from a change in temperature or feed; differential pressure per stage as the particulate and biofouling alarm; Langelier or a saturation index on the concentrate, not the feed; antiscalant dose verified against the concentrate chemistry at the operating recovery rather than at design.",
+   "safety": "High-pressure water is the hazard, up to 100 bar on seawater duty, so pressure vessel integrity and the discipline around opening a housing matter more than anything chemical. The clean-in-place chemicals, typically acid and caustic, are the other exposure. Where sulphuric acid is dosed for pH control there is an incompatibility to keep in mind against any hypochlorite dosing on the same skid.",
+   "patents": {
+    "note": "The membranes themselves are an old art dominated by a few suppliers, so for most projects the useful search is around interstage and high-recovery configurations rather than the membrane. The same firms that file on osmotically assisted configurations file here.",
+    "examples": [
+     {
+      "number": "US 11,400,416 B2",
+      "title": "Osmotic desalination methods and associated systems",
+      "assignee": "Gradiant Corp; priority 2015, granted 2 August 2022. Uses multiple osmotic membranes in a series of osmosis steps, forward osmosis followed by reverse osmosis, to produce a higher-purity water stream.",
+      "url": "https://patents.google.com/patent/US11400416"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a recovery ladder on the real feed, 50, 65 and 80 per cent, and at each step measure the concentrate chemistry and calculate the saturation index, rather than inferring the limit from the feed analysis",
+    "Jar-test the interstage softening on first-pass concentrate and weigh the sludge, so the solids stream is in the flowsheet from the start",
+    "Measure silica in the concentrate at the target recovery, because silica rather than calcium usually sets the practical ceiling",
+    "Trend normalised flow and salt passage on a pilot for long enough to see the first clean-in-place cycle, since the interval between cleans drives both cost and availability"
+   ],
+   "sources": [
+    "panagopoulos-2025-membranes",
+    "fthenakis-2024-progenergy"
+   ]
+  },
+  {
+   "id": "oaro-lsrro",
+   "name": "Osmotically assisted and low-salt-rejection reverse osmosis",
+   "summary": "Membrane brine concentration past the normal osmotic pressure ceiling, by putting a sweep solution on the permeate side so the pressure difference the pump has to beat is the difference between two concentrated streams rather than between brine and pure water; the low-salt-rejection variant does the same job with deliberately leaky membranes in series.",
+   "unit_ops": [
+    "feed conditioning",
+    "staged osmotically assisted modules with sweep circulation",
+    "interstage pumping and energy recovery",
+    "sweep concentration control",
+    "final concentrate polishing",
+    "permeate collection"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Research and pilot scale only, and both reviews say so plainly. The membranes review puts osmotically assisted reverse osmosis at a maximum feed salinity of 140 g/L, recovery up to 72 per cent and 6 to 19 kWh/m3, with the status given as emerging, lab and pilot scale. The solar-desalination review's oil and gas figures are 5 to 13 kWh/m3 of electricity at R&D scale for feed salinity of 20 to 125 g/L. Integrated trains combining reverse osmosis, high-pressure reverse osmosis, forward osmosis, membrane distillation and osmotically assisted reverse osmosis are costed at about 0.8 to 1.4 USD/m3 at 78 to 89 per cent recovery, which is a modelling result rather than a plant.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Three steps are new to any team attempting it: running a sweep loop whose concentration is itself a controlled variable, staging modules so each sees a workable osmotic difference, and recovering energy across a cascade of high-pressure streams. The material balance is the weak point rather than the membrane, because the sweep circuit couples every stage to every other."
+   },
+   "strengths": [
+    "It reaches twice the salinity of conventional reverse osmosis, 140 g/L against 70 g/L, while staying inside an electricity-only energy budget",
+    "At 6 to 19 kWh/m3 it is cheaper in energy than a thermal crystalliser by roughly a factor of four even at the top of its range",
+    "The hardware is recognisably reverse osmosis, so pumps, housings and membranes come from an existing supply chain"
+   ],
+   "watch_outs": [
+    "Reported as lab and pilot scale in a 2025 review; no commercial plant is cited, so any schedule that assumes a reference plant exists is wrong",
+    "The 72 per cent recovery figure is an upper bound from the literature, not a demonstrated plant number, and the cost figures around it are modelled",
+    "The sweep loop is the part that has no analogue in a normal reverse osmosis plant, and it is where the operating complexity and most of the control difficulty sits"
+   ],
+   "failure_modes": [
+    "Concentration polarisation on both sides of the membrane at once, which is the mechanism that makes a modelled stage count optimistic when it is built",
+    "Scaling when the concentrate approaches saturation in the last stage, where the margin between the operating point and the solubility limit is smallest",
+    "Loss of sweep concentration control, which quietly moves the driving force on every stage and shows up as a fall in recovery rather than as an obvious fault",
+    "Fouling, which the review describes as low for this route relative to reverse osmosis, but the comparison is drawn at lab scale on cleaner feeds than an industrial effluent"
+   ],
+   "control": "Stage-by-stage pressure and concentration rather than train totals, because a cascade hides where the driving force has been lost; sweep loop conductivity as a controlled variable with its own set point; recovery calculated from a closed mass balance around the sweep circuit, not from permeate flow alone; saturation index on the final concentrate.",
+   "safety": "High-pressure operation on both sides of the membrane, so a housing failure vents concentrated brine rather than water, and the staging means more high-pressure joints than a conventional plant. Otherwise the hazards are the conventional reverse osmosis ones.",
+   "patents": {
+    "note": "A live and contested area, with Gradiant the most visible filer on osmotic configurations. The useful search is around sweep and staging configurations and around the deliberately low-rejection membrane, which is the point where a supplier agreement rather than a patent may be the real constraint.",
+    "examples": [
+     {
+      "number": "US 11,400,416 B2",
+      "title": "Osmotic desalination methods and associated systems",
+      "assignee": "Gradiant Corp; priority 2015, granted 2 August 2022",
+      "url": "https://patents.google.com/patent/US11400416"
+     }
+    ]
+   },
+   "first_tests": [
+    "Build a two-stage rig with a real sweep loop before trusting any single-stage flux figure, because the single-stage number is the one that does not scale",
+    "Measure energy per cubic metre at the top of the intended salinity range, not at the average, since the published 6 to 19 kWh/m3 spread is largely a salinity effect",
+    "Close a mass balance around the sweep circuit over a run of days; an unclosed balance here is the standard way an optimistic recovery figure is produced",
+    "Run the real effluent, not sodium chloride solution, long enough to see whether the low fouling claim survives contact with industrial organics"
+   ],
+   "sources": [
+    "panagopoulos-2025-membranes",
+    "fthenakis-2024-progenergy"
+   ]
+  },
+  {
+   "id": "membrane-distillation-crystallisation",
+   "name": "Membrane distillation and membrane crystallisation",
+   "summary": "A hydrophobic membrane separates hot brine from a cooler side, water crosses as vapour driven by the temperature difference rather than by pressure, and because the driving force is thermal the route is almost indifferent to salinity; run to saturation, the same arrangement grows crystals and becomes a membrane crystalliser.",
+   "unit_ops": [
+    "feed heating, often on waste heat",
+    "degassing and pretreatment",
+    "hydrophobic membrane modules in direct contact, air gap or vacuum configuration",
+    "permeate condensation",
+    "crystalliser loop and solids separation",
+    "membrane wetting detection and recovery"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Pilot and demonstration scale. The membranes review gives a maximum salinity of 350 g/L, recovery of 90 per cent and 39 to 67 kWh/m3, the highest energy in its comparison, and says the salinity figure came from experiments near saturation and may not hold in practice. The solar-desalination review's Table 1 gives membrane-distillation crystallisation on seawater at 50 to 300 kWh of thermal energy per m3 plus 1.5 to 2.1 kWh/m3 of electricity, and a batch configuration, pilot only, at 90 to 173 kWh thermal and 0.4 to 0.6 kWh/m3 electrical; vacuum-assisted air-gap operation is projected to bring thermal use below 50 kWh/m3, which that review describes as a projection from pilot work rather than a commercial figure. A train of reverse osmosis, membrane distillation and membrane crystallisation is costed at about 1.1 USD/m3.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 55,
+    "waste_typical": 2,
+    "note": "New steps: running a membrane that must stay unwetted against a surfactant-bearing industrial effluent, managing a thermal driving force across a large module area, and growing crystals in contact with that membrane. Solids are produced in the crystalliser variant, which costs the route heavily on the screen; without the crystalliser step the same arrangement scores markedly better."
+   },
+   "strengths": [
+    "Salinity barely matters, so it reaches where pressure-driven membranes cannot and can in principle run to saturation",
+    "The driving force is heat, so genuinely free waste heat or solar heat changes the economics in a way it cannot for an electrically driven route",
+    "It operates at modest pressure and near atmospheric, so the mechanical duty is light compared with high-pressure membrane routes"
+   ],
+   "watch_outs": [
+    "The energy figure is the worst in the membranes review's comparison, 39 to 67 kWh/m3, and only makes sense where the heat is close to free",
+    "The headline 350 g/L limit is explicitly flagged by the reviewers as possibly not holding in practice, so it should not be designed to",
+    "Thermal efficiency is named as a weakness in its own right, because heat conducted through the membrane does no separation work"
+   ],
+   "failure_modes": [
+    "Wetting of the hydrophobic membrane, named first among this route's weaknesses: once a pore wets, salt passes and the separation is lost, and surfactants or organics in a real effluent are what cause it",
+    "Low flux, which is listed as a distinct weakness and is what makes the required membrane area, and therefore the capital cost, uncomfortable",
+    "Poor thermal efficiency from conduction across the membrane",
+    "Fouling and scaling risk at high salinity, which the review flags specifically for this route at the concentrations where it is most useful"
+   ],
+   "control": "Permeate conductivity as the wetting alarm, read continuously rather than sampled, because wetting is the failure that is invisible in flow and obvious in conductivity; hot and cold side temperatures and the difference between them as the driving force rather than as two readings; flux normalised to the temperature difference, so a fall in flux can be told apart from a fall in heat input; crystalliser supersaturation and particle size where the crystalliser loop is present.",
+   "safety": "Hot brine and hot condensate at modest pressure, so the hazard is thermal rather than mechanical. Where the feed carries volatile organics they cross the membrane with the water vapour by the same mechanism, so the permeate and the vent must be assumed contaminated until measured. Degassing duty on the feed matters because dissolved gases reduce flux and can accumulate.",
+   "patents": {
+    "note": "Module and membrane construction is where the art sits, and the membrane supply chain is narrow enough that a materials agreement is often the real constraint rather than a patent. The crystalliser variant is younger and more thinly filed than the distillation variant.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the real effluent, including whatever surfactant it carries, and watch permeate conductivity for wetting onset; a clean sodium chloride test tells you nothing about this failure",
+    "Measure flux against temperature difference across the whole intended range so that the required area is sized from data rather than from a single reported figure",
+    "Account for the heat honestly: separate what is genuinely waste heat from what the plant would have to buy, because the route's case stands or falls on that distinction",
+    "Where crystallisation is intended, run long enough to see whether crystals grow in the bulk or on the membrane, since the second outcome ends the trial"
+   ],
+   "sources": [
+    "panagopoulos-2025-membranes",
+    "fthenakis-2024-progenergy"
+   ]
+  },
+  {
+   "id": "electrodialysis-edr",
+   "name": "Electrodialysis and electrodialysis reversal",
+   "summary": "An electric field pulls ions through alternating cation and anion exchange membranes, so salt moves out of the water rather than water being pushed through a membrane away from salt; reversing the polarity on a cycle sheds the scale and fouling that would otherwise build on the membrane faces.",
+   "unit_ops": [
+    "pretreatment and filtration",
+    "electrodialysis stacks with alternating ion exchange membranes",
+    "polarity reversal sequencing",
+    "concentrate recirculation",
+    "rectification and current control",
+    "electrode rinse handling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Commercial at full scale, and the one route in this family besides the thermal train with real plant numbers to cite. The membranes review puts electrodialysis and its reversal variant at salinity up to 200 g/L, recovery up to 86 per cent and 7 to 15 kWh/m3, with the status given as commercial, full scale, while noting that the 200 g/L limit is extrapolated from idealised lab conditions. The solar-desalination review reports the Irwin plant in California, an electrodialysis reversal installation, as reported plant data rather than a model: 92 per cent water recovery, concentrate reduced to 0.1 to 2 per cent, 6.0 million gallons a day built for 100.1 million USD, water cost 1.50 USD/m3 and specific energy consumption of 3.5 kWh/m3.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 1,
+    "note": "The stack itself is mature; what is usually new to the project is the reversal sequencing on this particular feed and the handling of an electrode rinse stream. The plant-level figures from Irwin are the strongest evidence in this family that the screen is not telling the whole story for a route with a long operating record."
+   },
+   "strengths": [
+    "A measured plant specific energy of 3.5 kWh/m3 at 92 per cent recovery, which is better than the route's own literature range and far better than any thermal option",
+    "Polarity reversal attacks scaling and fouling mechanically rather than chemically, so antiscalant dependence falls",
+    "It removes ions selectively in a way pressure-driven membranes do not, so non-ionic species such as silica pass through rather than concentrating against the membrane"
+   ],
+   "watch_outs": [
+    "The 200 g/L figure is explicitly an extrapolation from idealised lab conditions; the review says so, and designing to it would be a mistake",
+    "Energy scales with the salt removed rather than with the water produced, so the route gets worse, not better, as feed salinity rises",
+    "It does not remove uncharged species at all, so an effluent whose problem is organics or silica needs another step regardless"
+   ],
+   "failure_modes": [
+    "Organic fouling, which the review names specifically for this route even while calling its fouling and scaling tendency low: charged organics migrate to and foul the membrane faces",
+    "Membrane face scaling when reversal frequency is set for a feed the plant no longer has, which is the usual way a well-running electrodialysis plant degrades",
+    "Current leakage and manifold parasitic currents in large stacks, which show up as an efficiency loss rather than a fault",
+    "Electrode degradation and the handling of the electrode rinse, a small stream that is nonetheless a discharge in its own right"
+   ],
+   "control": "Current per cell pair rather than per stack, and cell voltage as the first sign of a fouled face; conductivity of both dilute and concentrate loops as controlled variables; reversal interval treated as a tuned parameter with a documented basis rather than a vendor default; limiting current density measured on the real feed, because operating above it is what drives water splitting and pH excursions at the membrane.",
+   "safety": "Direct current at stack voltage across a wet assembly, so electrical isolation and lock-out practice carry the hazard. Water splitting at the electrodes produces hydrogen and chlorine or oxygen depending on the chemistry, so electrode compartment venting is not optional and chlorine detection belongs on a chloride-bearing feed.",
+   "patents": {
+    "note": "Stack and membrane construction is an old art with a few established suppliers. The live filing is around selective membranes and around coupling electrodialysis to crystallisation, which is where this route meets the salt-recovery routes below.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the limiting current density on the actual effluent, since every efficiency figure and the reversal design depend on it",
+    "Run with the intended reversal interval long enough to see a scaling cycle, and deliberately run one interval too long to learn what recovery from a fouled face costs",
+    "Characterise the organic fraction of the feed and its charge, because that, not the salt, is what decides whether the route holds up",
+    "Measure the electrode rinse volume and composition and put it in the discharge inventory at the design stage"
+   ],
+   "sources": [
+    "panagopoulos-2025-membranes",
+    "fthenakis-2024-progenergy"
+   ]
+  },
+  {
+   "id": "edbm-acid-base",
+   "name": "Bipolar membrane electrodialysis to acid and base",
+   "summary": "Bipolar membranes split water into protons and hydroxide inside the stack, so a sodium chloride brine can be turned into hydrochloric acid in one channel and sodium hydroxide in another instead of into a salt cake; the brine stops being a waste and becomes the feedstock for the reagents the plant already buys.",
+   "unit_ops": [
+    "brine pre-concentration",
+    "softening and sulphate management",
+    "bipolar membrane electrodialysis stack with anion, cation and bipolar membranes",
+    "acid and base product loops",
+    "rectification and galvanostatic control",
+    "product concentration and storage"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Laboratory scale in the published work used here, and honestly described as such. The Palermo study ran a Fumatech FT-ED-100 stack with five repeating units and an active membrane area of 10 by 10 cm, using commercial fumasep FAB anion, FKB cation and FBM bipolar membranes, 480 micrometre spacers and a flow velocity of 1 cm/s, at 100 and 300 A/m2 and about 20 degrees Celsius. Measured specific energy to reach 1 M sodium hydroxide was 1.34, 1.11 and 1.13 kWh/kg NaOH across three scenarios at 100 A/m2, and 1.79, 1.58 and 1.46 kWh/kg at 300 A/m2, with current efficiency of 59.3 to 71.4 per cent and 72.3 to 82.7 per cent respectively, and sodium hydroxide yield at target of 50.5, 45.8 and 32.1 per cent. Specific productivity is calculated, not measured, at 265 kg/m2/yr at 100 A/m2 and 923 kg/m2/yr at 300 A/m2 on an assumption of 8,000 operating hours a year.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 2,
+    "note": "Four new steps and a half-proven balance is a fair description of a route whose published basis is a 0.01 square metre stack. Nothing about the chemistry is in doubt; everything about area, product concentration and long-run membrane behaviour is."
+   },
+   "strengths": [
+    "It converts a disposal cost into two reagents the plant buys anyway, which is a different economic argument from every other route here",
+    "Product purity was reported above 99 per cent, with sulphate below 1.2 per cent in the acid and 0.15 per cent in the base at the target condition",
+    "Energy per kilogram of base is modest and the membranes are commercially available rather than bespoke"
+   ],
+   "watch_outs": [
+    "The product is dilute: about 4 per cent sodium hydroxide by weight against 10 to 30 per cent from chlor-alkali, so the plant gets a weak reagent unless it concentrates it, and concentrating it costs what was saved",
+    "The authors argue against pushing concentration higher, because higher acid and base concentrations raise the Nernst potential and lower current efficiency; this is a thermodynamic limit, not an engineering gap",
+    "The paper's own abstract quotes 0.9 to 1.1 and 1.3 to 1.6 kWh/kg where the body gives 1.11 to 1.34 and 1.46 to 1.79; cite the body figures and treat the abstract as rounded"
+   ],
+   "failure_modes": [
+    "Current efficiency falling over time, which the authors attribute to diffusion, osmosis and electro-osmosis, with specific energy consumption rising in step; this is the route's characteristic drift rather than a fault",
+    "Sulphate in the feed lowering product purity, though it also lowered energy use by about 19 per cent on average, so the trade is real and has to be chosen rather than discovered",
+    "Parasitic currents through the manifolds, which the authors note their voltage estimates ignore and which matter especially in stacks with many cells, so a scale-up from five repeating units should expect it",
+    "Yield at target falling to 32.1 per cent in the worst scenario, meaning most of the sodium stays in the salt loop"
+   ],
+   "control": "Galvanostatic operation with current density as the set point and cell voltage as the diagnostic; product loop concentration measured by titration rather than inferred from conductivity, because both acid and salt carry current; sulphate in the feed as a specified limit rather than a reported result; current efficiency calculated each run and trended, since its decline is the route's main ageing signal.",
+   "safety": "The plant makes a strong acid and a strong base in adjacent channels, so the hazard is the one chemical plants know well and the mitigation is segregation, bunding and the assumption that a membrane failure mixes them. Direct current across a wet stack adds the electrical hazard. Hydrogen and chlorine evolution at the electrodes must be assumed on a chloride feed until measured otherwise.",
+   "patents": {
+    "note": "Bipolar membrane manufacture is held by a small number of suppliers and that, rather than process patents, is the practical constraint. Searching membrane and ionomer chemistry is more informative than searching stack geometry.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the real brine, with its real sulphate, and measure product purity and energy together, because the paper shows sulphate improves one and damages the other",
+    "Hold a closed-loop run long enough to quantify the fall in current efficiency per hundred hours; that slope, not the initial figure, is what a plant economics case needs",
+    "Price the dilute product honestly against bought reagent at the concentration the stack actually delivers, before assuming a concentration step",
+    "Scale from five repeating units to a stack with tens of cells and measure the parasitic current loss directly, since the published voltage figures exclude it"
+   ],
+   "sources": [
+    "culcasi-2022-jclepro"
+   ]
+  },
+  {
+   "id": "eutectic-freeze-crystallisation",
+   "name": "Eutectic freeze crystallisation for selective salt recovery",
+   "summary": "Cool the brine to its eutectic point instead of boiling it: ice and salt crystallise together but separate by density, so pure water leaves as ice and a single salt leaves as a crystal, which is what makes selective recovery from a mixed brine possible at all.",
+   "unit_ops": [
+    "brine pre-concentration",
+    "refrigeration and scraped-surface crystalliser",
+    "ice and salt separation by density",
+    "ice washing and melting",
+    "salt washing and drying",
+    "mother liquor recycle"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Pilot and research scale. In the Palermo study it is the salt-recovery step placed ahead of bipolar membrane electrodialysis, and the paper is explicit about its basis: the crystalliser effluent is simulated as 2 M sodium chloride plus 0 to 0.5 M sodium sulphate, and the solubility curves behind it come from the Pitzer model rather than from plant data. The same paper cites a salt value of 100 to 300 USD per tonne from another source. Treat any figure for this route as modelled until a plant publishes otherwise.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 2,
+    "note": "The lowest screen score in the family, and deservedly: four genuinely new steps, solids by design, and a material balance resting on a thermodynamic model rather than on an operating plant. That is not an argument against researching it, only against scheduling it."
+   },
+   "strengths": [
+    "It is the only route here that separates salts from each other rather than producing a mixed cake, which is what turns a disposal problem into a saleable product",
+    "The theoretical energy to freeze water is far below the energy to boil it, which is the whole thermodynamic case for the route",
+    "Ice is a clean product: washed and melted it gives high-quality water without a membrane in the path"
+   ],
+   "watch_outs": [
+    "The published basis is modelled, including the solubility curves; nobody should quote a specific energy for this route as though it were measured",
+    "Real industrial brines are mixtures, and a eutectic point exists for a defined system, so the route's selectivity claim weakens exactly where the brine is most complicated",
+    "Separating ice from salt by density needs the crystals to be the right size, which is a crystalliser design problem that has defeated several pilots"
+   ],
+   "failure_modes": [
+    "Ice scaling on the cooled surface, which is why a scraped-surface design is used and why scraper mechanism failure ends a run",
+    "Ice and salt failing to separate cleanly, giving a wet salt contaminated with ice and an ice contaminated with salt, so both products miss specification at once",
+    "Inclusion of mother liquor in the ice, which is the standard reason a freeze process delivers worse water purity than theory promises",
+    "Mother liquor recycle accumulating the species that do not crystallise, which is a mass balance failure rather than an equipment one"
+   ],
+   "control": "Crystalliser temperature held against the calculated eutectic for the actual brine composition, not a textbook value; crystal size distribution for both phases, since separation depends on it; ice purity after washing as a direct measurement; composition of the recycle loop, because what accumulates there decides whether the process closes.",
+   "safety": "A refrigeration plant with its own refrigerant inventory is the main addition, so refrigerant selection and leak detection carry the hazard, alongside the cold surfaces themselves. Brine handling is otherwise unremarkable.",
+   "patents": {
+    "note": "Thin compared with the thermal and membrane routes, with filings spread between crystalliser mechanical design and specific salt systems. Searching by salt system rather than by process name finds more.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the eutectic of the actual brine rather than assuming the binary value, because a third species moves it",
+    "Run a scraped-surface crystalliser long enough to see the scraper duty and the fouling rate, which is what sets availability",
+    "Measure crystal size distribution for ice and salt separately and test the density separation at that size, before any flowsheet depends on it",
+    "Close the mass balance around the mother liquor recycle over repeated cycles to find what accumulates"
+   ],
+   "sources": [
+    "culcasi-2022-jclepro"
+   ]
+  },
+  {
+   "id": "anaerobic-pretreatment",
+   "name": "High-rate anaerobic pretreatment before any brine step",
+   "summary": "Before the salt is the problem, the organic load usually is: a granular-sludge reactor removes most of the chemical oxygen demand at high loading rates in a small volume, recovers methane rather than consuming air, and hands the downstream membrane or evaporator a feed it can actually handle.",
+   "unit_ops": [
+    "equalisation and pH control",
+    "nutrient and trace metal dosing",
+    "up-flow anaerobic sludge blanket or internal circulation reactor",
+    "three-phase separation",
+    "biogas collection and treatment",
+    "effluent polishing before the brine train"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Widely built, and the loading rates are the reason: the UASB review gives conventional up-flow anaerobic sludge blanket reactors at 10 to 15 kg COD per cubic metre per day, internal circulation reactors at 20 to 30 and the ICX variant at up to 20 to 35, and reports that more than 70 full-scale ICX reactors have been built since 2013, sized 85 to 5,000 cubic metres, with stable chemical oxygen demand removal under fluctuating conditions. The review's tabulated studies, mostly lab or pilot, include vinasse at an organic loading rate of 72.1 with 91 to 93 per cent removal at 40 hours hydraulic retention, monosodium glutamate wastewater at 8 with 97 per cent at 24 hours, recycled paper mill effluent at 5.18 with 80.6 per cent at 15.14 hours and 0.89 litres of methane per litre per day, and synthetic slaughterhouse wastewater at 3.94 to 8.15 with 70 per cent at 10 hours. The same review notes that full-scale application is still limited for slowly degradable substrates.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "Nothing in the equipment is new; what is new on each project is whether this particular effluent will granulate. Solids are inherent because the biomass is the catalyst, which costs the route on the screen without reflecting real risk, since the industry has built thousands of these."
+   },
+   "strengths": [
+    "It removes the organic load in a fraction of the volume an aerobic plant would need, and produces methane instead of consuming aeration power",
+    "A commercial record at scale, with more than 70 full-scale reactors of one variant alone built since 2013 across a 60-fold size range",
+    "It protects everything downstream: organics are what foul membranes and what contaminate the distillate from an evaporator"
+   ],
+   "watch_outs": [
+    "Granulation is the whole route, and whether a given effluent will form granules is not reliably predictable from its analysis",
+    "The headline loading rates come with hydraulic retention times measured in hours, which only hold for readily biodegradable substrates; the review says full-scale use is still limited for slowly degradable ones",
+    "It removes organics, not salt, so it is a step in a brine flowsheet and never the answer to one"
+   ],
+   "failure_modes": [
+    "Granule washout: the review notes that an up-flow velocity above 1 metre per hour can disintegrate granules through shear, so a hydraulic surge costs the biomass, not just a day of performance",
+    "Inhibition by ammonia accumulation, by pH shocks or drops that let acid build up, and by sulfide",
+    "Sulphate competition: when the ratio of chemical oxygen demand to sulphate falls below 2, methanogenesis is suppressed by electron competition and sulfide inhibition, which matters in exactly the sulphate-rich effluents that also drive ZLD projects",
+    "Temperature sensitivity, with performance falling at 10 degrees Celsius on domestic wastewater and low methanogenic and sulfidogenic activity at 17.5 to 25 degrees on sulphate-rich methanol wastewater"
+   ],
+   "control": "Volatile fatty acids and alkalinity as a ratio, which turns over before pH does and is the only early warning worth having; up-flow velocity as a controlled variable with a hard ceiling, since the granule bed is the asset; chemical oxygen demand to sulphate ratio on the feed, specified rather than observed; biogas flow and methane fraction as the direct measure of whether the biology is working; sludge bed height and granule size.",
+   "safety": "Methane is the product, so the reactor, the gas collection and the headspace are a flammable gas containment problem with a defined purge and fixed detection. Hydrogen sulfide follows from any sulphate in the feed and is the acute toxic hazard, in the gas and in confined spaces around the plant. Confined space entry around a sludge bed deserves its own procedure.",
+   "patents": {
+    "note": "Reactor internals and three-phase separator design carry most of the filing, held largely by the handful of vendors that supply granular-sludge reactors. For most buyers this is a licensing and reference-plant question rather than a freedom question.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a laboratory reactor on the real effluent for long enough to see whether granules form and hold, because that single question decides the route",
+    "Measure the chemical oxygen demand to sulphate ratio across the full range the plant will see, not at the average, since below 2 the methane disappears",
+    "Test the effluent's inhibitory fraction deliberately, with a biomethane potential assay against a control, rather than inferring it from composition",
+    "Size for the hydraulic surge the plant will really get and check the up-flow velocity against the 1 metre per hour shear limit at that surge, not at design flow"
+   ],
+   "sources": [
+    "mainardis-2020-bioengineering"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The discharge consent can be met by a much smaller stream rather than by no stream at all",
+   "prefer": "high-recovery-ro",
+   "why": "It is the cheapest water in the family at 2 to 6 kWh/m3, it is entirely conventional, and shrinking the brine first reduces the duty on every expensive step that might follow. Most plants described as zero liquid discharge are really this plus a disposal route."
+  },
+  {
+   "if": "Zero discharge is a legal requirement and the plant must be running within a few years",
+   "prefer": "thermal-zld-train",
+   "why": "It is the only route here with a long commercial record at true zero discharge and a vendor base to buy it from, provided the salt cake has been classified and priced first. Accept 52 to 70 kWh/m3 in the crystalliser as the price of certainty."
+  },
+  {
+   "if": "The feed is ionic, the salinity is moderate and silica or hardness is what keeps stopping the membranes",
+   "prefer": "electrodialysis-edr",
+   "why": "It moves ions rather than water, so uncharged species pass through instead of concentrating at a membrane face, and polarity reversal handles scaling mechanically. The Irwin plant's measured 3.5 kWh/m3 at 92 per cent recovery is the strongest plant-scale number in this family."
+  },
+  {
+   "if": "The brine is a single-salt stream and the plant already buys acid and caustic in quantity",
+   "prefer": "edbm-acid-base",
+   "why": "It is the only route that turns the waste into reagents the site already pays for, which is a different economic argument from cheaper disposal. But the published basis is a 0.01 square metre stack making about 4 per cent caustic, so treat it as a research programme with an unusually clear prize, not as a 2027 flowsheet."
+  },
+  {
+   "if": "The effluent's real problem is organic load and the salt question comes second",
+   "prefer": "anaerobic-pretreatment",
+   "why": "Organics are what foul membranes and what contaminate evaporator distillate, so removing them first often decides whether any brine route works. At 10 to 35 kg COD per cubic metre per day it does this in a small volume and returns methane rather than consuming aeration power."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A membrane distillation module that keeps its flux without wetting on a surfactant-bearing industrial effluent, rather than on sodium chloride solution",
+   "why_thin": "The 2025 membranes review names wetting, low flux, poor thermal efficiency and fouling or scaling at high salinity as this route's weaknesses together, and flags its own 350 g/L salinity figure as coming from experiments near saturation that may not hold in practice. The route's whole advantage is indifference to salinity, so the unsolved problem is not the thermodynamics but the surface: a membrane that stays unwetted against what an industrial effluent actually contains.",
+   "source": "panagopoulos-2025-membranes"
+  },
+  {
+   "idea": "Bipolar membrane electrodialysis that delivers caustic at chlor-alkali strength without losing current efficiency",
+   "why_thin": "The measured product was about 4 per cent sodium hydroxide by weight against 10 to 30 per cent from chlor-alkali, and the authors argue against pushing concentration higher because it raises the Nernst potential and lowers current efficiency. That is a thermodynamic wall rather than an engineering gap, so the opening is in membrane and ionomer chemistry, or in accepting dilute product and finding a use for it on site.",
+   "source": "culcasi-2022-jclepro"
+  },
+  {
+   "idea": "A brine concentration route whose published energy figure is measured at plant scale rather than extrapolated from a module",
+   "why_thin": "The routes with plant data are the expensive ones, 16 to 26 and 52 to 70 kWh/m3, and the routes with attractive energy figures are at lab and pilot scale with their salinity limits flagged as extrapolations from idealised conditions. The gap in the literature is not another concept; it is one honest measured energy and availability record from a full-scale plant on a real industrial brine.",
+   "source": "fthenakis-2024-progenergy"
+  },
+  {
+   "idea": "Granular-sludge anaerobic treatment that holds at high loading on slowly degradable industrial effluents",
+   "why_thin": "The review reports more than 70 full-scale ICX reactors built since 2013 at 85 to 5,000 cubic metres with stable removal, but says in the same breath that full-scale application remains limited for slowly degradable substrates, and that the headline loading rates come with retention times of hours that only readily biodegradable feeds support. The unexplored space is the middle: real industrial effluents that are neither sugar water nor inert.",
+   "source": "mainardis-2020-bioengineering"
+  }
+ ],
+ "source_list": {
+  "fthenakis-2024-progenergy": {
+   "title": "Review of solar-enabled desalination and implications for zero-liquid-discharge applications",
+   "publisher": "Progress in Energy 6 (2024) 032004, IOP Publishing (Fthenakis, Xu, Zhang, Sitterley, Lugo, Wang, Kuravi, Kota, Dani, Atia, Kurup and Miara), read as the NREL copy",
+   "year": 2024,
+   "url": "https://nrel.gov/docs/fy24osti/88700.pdf"
+  },
+  "panagopoulos-2025-membranes": {
+   "title": "Membrane Technologies for Sustainable Wastewater Treatment: Advances, Challenges, and Applications in Zero Liquid Discharge (ZLD) and Minimal Liquid Discharge (MLD) Systems",
+   "publisher": "Membranes 15(2), article 64 (Panagopoulos and Michailidis)",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2077-0375/15/2/64/htm"
+  },
+  "culcasi-2022-jclepro": {
+   "title": "Towards sustainable production of minerals and chemicals through seawater brine treatment using eutectic freeze crystallization and electrodialysis with bipolar membranes",
+   "publisher": "Journal of Cleaner Production 368, article 133143 (Culcasi, Ktori, Pellegrino, Rodriguez-Pascual, van Loosdrecht, Tamburini, Cipollina, Xevgenos and Micale), read as the University of Palermo repository copy",
+   "year": 2022,
+   "url": "https://iris.unipa.it/retrieve/4e436590-1a07-4b27-9280-699f152dd076/Culcasi_etAl_JCleanProd_2022.pdf"
+  },
+  "mainardis-2020-bioengineering": {
+   "title": "Up-Flow Anaerobic Sludge Blanket (UASB) Technology for Energy Recovery: A Review on State-of-the-Art and Recent Technological Advances",
+   "publisher": "Bioengineering 7(2), article 43 (Mainardis, Buttazzoni and Goi), read via PubMed Central",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7355771"
+  }
+ }
+}
