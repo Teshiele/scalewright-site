@@ -1,0 +1,109 @@
+{
+ "slug": "white-dog-labs-single-cell-protein",
+ "title": "White Dog Labs: single cell protein from stillage, and the strain that was not the right one",
+ "org": "White Dog Labs, later Superbrewed Food, Inc.",
+ "tech": "Anaerobic gas and organic-acid fermentation of bacterial biomass as a protein ingredient, first for aquaculture feed and later for human food",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "2018-2022",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "what-went-right",
+  "quality",
+  "market",
+  "feedstock"
+ ],
+ "roles": [
+  "scientist",
+  "cto-founder",
+  "investor",
+  "engineer"
+ ],
+ "topics": [
+  "customers",
+  "money"
+ ],
+ "summary": "A US Department of Energy project set out to upgrade the stillage syrup left after corn ethanol into single cell protein for fish feed. The published peer review, ten per cent into the project, shows the gate A questions being answered honestly and unfavourably: the filtrate turned out to carry almost no sugars, only organic acids, so the strains originally proposed were, in the project's own words, not the ideal strains; the biomass that was made assayed at 12.74 per cent crude protein with 23.05 per cent ash, which the slides call a poor single cell protein; and digestibility, the number a feed buyer actually buys on, was not measured at all. Four years later the same company, renamed Superbrewed Food, filed a GRAS notice for a different organism, Clostridium tyrobutyricum, as a protein for human food, made at a pilot plant in Delaware. The platform survived; the feedstock, the organism and the customer all changed.",
+ "timeline": [
+  [
+   "1 January 2018",
+   "DOE project starts under the Integrated Biorefinery Optimization funding opportunity, with the Center for Aquaculture Technologies Canada and AdvanceBio as partners."
+  ],
+  [
+   "6 March 2019",
+   "BETO peer review: the project is 10 per cent complete, the verification go/no-go has been met, and the slides report cell mass yields of 23.1 per cent for the co-culture and 27.2 per cent for the pure strain, with crude protein of 12.74 and 18.25 per cent against ash of 23.05 and 28.14 per cent."
+  ],
+  [
+   "30 September 2020",
+   "Scheduled end of the project period. The 10 L and 1,000 L scale-ups were still future work at the peer review, and no results from them are in the published record read here."
+  ],
+  [
+   "29 November 2022",
+   "Superbrewed Food files GRAS Notice 1129 with the FDA for Clostridium protein, the dried killed cells of C. tyrobutyricum strain ASM#19 grown on a corn-derived sugar feedstock, with named maximum use levels in nine food categories."
+  ]
+ ],
+ "lessons": [
+  "Analyse the actual feedstock before you choose the organism: the filtrate here had no residual C6 sugars, minimal C5 sugars and no glycerol, which invalidated the strains the proposal was built on.",
+  "A protein product is bought on digestibility, and this project reached its first public review without measuring it against an 80 per cent target.",
+  "Ash is the quiet killer in a biomass product: 23 to 28 per cent ash turned a working fermentation into what the team itself called a poor single cell protein.",
+  "A go/no-go that is met tells you less than the criteria it was judged against, which this deck does not publish.",
+  "A platform can survive when the feedstock, the organism, the product and the customer all change, which is what a pivot looks like from the outside."
+ ],
+ "questions": [
+  "Have we assayed the real feedstock, from the real plant, before fixing the organism?",
+  "Which number does our customer actually buy on, and have we measured it yet?",
+  "What is in our product besides the thing we are selling, and what does removing it cost?",
+  "Are our scale-up milestones still ahead of every result we have?"
+ ],
+ "lesson": "Analyse the actual feedstock before you choose the organism.",
+ "chapters": [
+  1,
+  3,
+  6
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "single cell protein",
+  "fermentation",
+  "aquaculture feed",
+  "fish feed",
+  "stillage",
+  "corn ethanol",
+  "protein ingredient",
+  "GRAS",
+  "digestibility",
+  "ash",
+  "Clostridium",
+  "pivot",
+  "DOE",
+  "bioenergy",
+  "strain selection"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "note": "The peer review's quad chart lists DOE-funded totals of $2,132k and project cost share of $1,049k, with a budget table giving BP2 at $1,277,000 and BP3 at $1,752,000; the labels are garbled on the published slide, so which column is which is unclear and no single project cost is stated. No cost per tonne, no price and no techno-economic analysis was published: the TEA and the market-value estimate were still future work. No fermenter volume is given anywhere, and the GRAS notice names a pilot plant in Delaware without a scale.",
+  "nameplate": "not-built"
+ },
+ "sources": [
+  {
+   "title": "Upgrading of Stillage Syrup into Single Cell Protein for Aquaculture Feed, BETO 2019 Project Peer Review",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2019-03-06",
+   "url": "https://www.energy.gov/sites/default/files/2019/04/f61/Upgrading%20of%20Stillage%20Syrup%20into%20Single%20Cell%20Protein%20for%20Aquaculture%20Feed_EE0008251.pdf"
+  },
+  {
+   "title": "GRAS Notice No. 1129, Clostridium protein",
+   "publisher": "US Food and Drug Administration, Office of Food Additive Safety, notifier Superbrewed Food Inc",
+   "date": "2022-11-29",
+   "url": "https://www.fda.gov/media/173621/download"
+  }
+ ],
+ "checked": "2026-12-18"
+}
