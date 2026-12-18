@@ -231,7 +231,7 @@
       (gaps.length ? '<div class="agate-r"><p class="anl">Close these first</p><ol>' + gaps.map(function (g) {
         var n = +g.cases_failed_this_way_at_this_gate || 0;
         return '<li><b>' + esc(g.deliverable) + '</b>' + (g.if_missing ? '<span>' + esc(g.if_missing) + '</span>' : '') +
-          (n ? '<i>' + n + ' case' + (n > 1 ? 's' : '') + ' at this gate failed this way</i>' : '') + '</li>';
+          (n ? '<i>' + n + ' case' + (n > 1 ? 's' : '') + ' at this gate failed this way' + ((g.example_cases || []).length ? ': ' + g.example_cases.map(function (c) { return '<a href="/cases/' + esc(c.slug) + '/">' + esc(c.name) + '</a>'; }).join(', ') + (n > g.example_cases.length ? ' and ' + (n - g.example_cases.length) + ' more' : '') : '') + '</i>' : '') + '</li>';
       }).join('') + '</ol></div>' : '') + '</div>';
   }
   // For each card, find the assumed input that moves the result most across a plausible range, and say so.
@@ -453,7 +453,7 @@
           '<span class="acv">' + esc(String(r.value)) + (c.unit ? '<span class="acu">' + esc(c.unit) + '</span>' : '') + '</span></div>';
       }).join('');
       return '<div class="ablk achart"><p class="kk">' + esc(c.title) + '</p><div class="acw">' + rows + '</div>' +
-        (c.note ? '<p class="small mute">' + esc(c.note) + '</p>' : '') + '</div>';
+        (c.note ? '<p class="small mute">' + esc(String(c.note).replace(/\b([a-z]+(?:_[a-z]+)+)\b/g, function (m) { return m === 'pioneer_performance' ? 'RAND pioneer plant screen' : m.replace(/_/g, ' '); })) + '</p>' : '') + '</div>';
     }).join('');
   }
 

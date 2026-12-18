@@ -9,10 +9,14 @@ def base_rates(OUT):
     """How cases decided at each gate failed, from the coded library: {gate: {fail: count}} plus totals."""
     data = json.load(open(OUT + '/cases/data.json', encoding='utf-8'))
     by, tot = collections.defaultdict(collections.Counter), collections.Counter()
+    cs = collections.defaultdict(lambda: collections.defaultdict(list))
     for c in data['cases']:
         tot[c['gate']] += 1
-        for f in c['failures']: by[c['gate']][f] += 1
-    return {'labels': data['labels']['fail'], 'by_gate': {g: dict(v) for g, v in by.items()}, 'n_gate': dict(tot)}
+        for f in c['failures']:
+            by[c['gate']][f] += 1
+            cs[c['gate']][f].append([c['slug'], c.get('org') or c['title']])
+    return {'labels': data['labels']['fail'], 'by_gate': {g: dict(v) for g, v in by.items()}, 'n_gate': dict(tot),
+            'cases': {g: {f: v[:4] for f, v in d.items()} for g, d in cs.items()}}
 
 FAILS = None
 

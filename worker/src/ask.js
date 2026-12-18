@@ -234,7 +234,7 @@ export const SCHEMA = {
       items: { type: 'object', additionalProperties: false, required: ['kind', 'title', 'unit', 'note', 'series'],
         properties: { kind: { type: 'string', enum: ['bar', 'range'] }, title: { type: 'string', description: 'Under 60 characters.' },
           unit: { type: 'string', description: 'What the numbers are, e.g. "%", "cases", "months"; blank if none.' },
-          note: { type: 'string', description: 'Where the numbers came from, e.g. "pioneer_performance, one run per route".' },
+          note: { type: 'string', description: 'One short plain-English sentence on where the numbers came from, e.g. "RAND pioneer plant screen, one run per route; inputs assumed where you gave none." Never a tool name, never a list of every input.' },
           series: { type: 'array', description: 'Two to eight bars.',
             items: { type: 'object', additionalProperties: false, required: ['label', 'value', 'low', 'high', 'mine'],
               properties: { label: { type: 'string', description: 'Under 40 characters.' }, value: { type: 'number' },
@@ -299,6 +299,14 @@ function libraryBenchmark(p) {
 const SCOPE_REC = (KB.scope || {}).records || {};
 const SCOPE_FAILS = (KB.scope || {}).fails || { labels: {}, by_gate: {}, n_gate: {} };
 const SCOPE_SEAT_KEYS = Object.keys(SCOPE_REC);
+// A chart note in plain words: tool names replaced, cut at a sentence end rather than mid-word.
+const TOOLN = { pioneer_performance: 'RAND pioneer plant screen', pioneer_cost_growth: 'RAND cost growth screen', learning_curve: 'learning curve', unit_economics: 'unit economics', scale_ratios: 'scale ratios', reaction_heat: 'reaction heat screen', library_benchmark: 'case library benchmark', gate_readiness: 'gate readiness check' };
+function noteClip(t) {
+  let x = String(t || '').replace(/\b([a-z]+(?:_[a-z]+)+)\b/g, (m) => TOOLN[m] || m.replace(/_/g, ' ')).trim();
+  if (x.length <= 200) return x;
+  const cut = x.slice(0, 200), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  return end > 40 ? cut.slice(0, end + 1).replace(/;$/, '.') : cut.replace(/\s+\S*$/, '') + '…';
+}
 function gateReadiness(p) {
   const rec = SCOPE_REC[p.seat];
   if (!rec) throw new Error(`No scope written yet for seat "${p.seat}". Seats available: ${SCOPE_SEAT_KEYS.join(', ') || 'none'}.`);
@@ -319,7 +327,8 @@ function gateReadiness(p) {
   }
   const n = SCOPE_FAILS.n_gate[p.gate] || 0;
   const rank = open.map((d) => ({ deliverable: d.name, if_missing: d.if_missing, pays_back: d.pays_back,
-    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0 }))
+    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0,
+    example_cases: (((SCOPE_FAILS.cases || {})[p.gate] || {})[d.maps_to] || []).slice(0, 3).map((x) => ({ slug: x[0], name: x[1] })) }))
     .sort((a, b) => b.cases_failed_this_way_at_this_gate - a.cases_failed_this_way_at_this_gate);
   return { title: `Gate ${p.gate} readiness, ${rec.title.toLowerCase()} seat`, inputs: p,
     results: { gate: p.gate, gate_title: g.title, deliverables_total: g.deliverables.length, in_place: matched.length, open: open.length,
@@ -598,7 +607,7 @@ export function clean(out, src, req, opened = null) {
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
   const num = (x) => (typeof x === 'number' && isFinite(x) ? Math.round(x * 100) / 100 : null);
   const charts = (Array.isArray(out.charts) ? out.charts : []).slice(0, 3).map((c) => ({
-    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: clip(c && c.note, 160),
+    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: noteClip(c && c.note),
     series: (Array.isArray(c && c.series) ? c.series : []).slice(0, 8).map((r) => ({
       label: clip(r && r.label, 60), value: num(r && r.value), low: num(r && r.low), high: num(r && r.high), mine: !!(r && r.mine),
     })).filter((r) => r.label && r.value !== null),
