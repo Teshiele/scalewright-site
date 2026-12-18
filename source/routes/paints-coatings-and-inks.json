@@ -1,0 +1,550 @@
+{
+ "family": "paints-coatings-and-inks",
+ "title": "Paints, coatings and inks",
+ "challenge": "Disperse a pigment to a stable, reproducible shade and rheology, and make the same batch again next month.",
+ "industries": [
+  "coatings and paints",
+  "printing and packaging",
+  "automotive and mobility",
+  "construction materials",
+  "electronics",
+  "consumer goods"
+ ],
+ "updated": "2026-12-18",
+ "evidence_ids": [],
+ "why_it_matters": "Every route in this family answers the same question - how much energy do you put into a pigment, and where - and the answer has a floor and a ceiling that most teams discover late. The floor is that a pigment arrives as agglomerates, and colour strength, gloss, transparency and opacity are all bought by breaking them; the ceiling is that past the useful point the extra energy goes into heat, media wear and dispersant damage rather than into colour. So the routes sort by how the energy is delivered: a blade in a vessel, beads in a bed, a gap between a rotor and a stator, a valve at twenty thousand pounds per square inch, or a nip between rolls. WHAT MAKES THIS FAMILY DIFFERENT FROM THE REST OF THE LIBRARY IS THAT THE PRODUCT CHANGES WHILE YOU PROCESS IT: fineness and viscosity are coupled, so grinding further moves the rheology you also have to hit, and a dispersion stabilised at grind solids can flocculate when it is let down. And the release test is usually the wrong shape for the failure - a grind gauge reads the largest particle, not the tail, and for an inkjet ink the whole specification is a parts-per-million tail of 0.5 to 2 micrometre particles that no average will find. The last two routes are not dispersion at all but where the colour is MADE: an automated metered plant that corrects shade before release, and a counter dispenser that moves the colour decision out of the factory altogether. They are in the same list because for most products the real choice is not which mill but how late the colour is fixed.",
+ "routes": [
+  {
+   "id": "high-speed-disperser-makedown",
+   "name": "High-speed disperser make-down and let-down",
+   "summary": "A saw-tooth blade turning at high tip speed wets out pigment into resin and solvent, holding the mix at grind viscosity long enough to break agglomerates, then the batch is let down with the rest of the binder and solvent. It disperses; it does not grind primary particles apart.",
+   "unit_ops": [
+    "weigh and charge",
+    "wet out pigment",
+    "disperse at grind viscosity",
+    "check fineness of grind",
+    "let down",
+    "adjust viscosity and shade",
+    "filter and fill"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default first step in almost every architectural, industrial and wood coating plant worldwide, and in many ink plants, for pigments that disperse without milling (most titanium dioxide grades, extenders, many iron oxides). Kodak's micromedia patent describes the same high-shear impeller geometry as the conventional starting point it is measuring against, at tip speeds near 20 m/s.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 5,
+    "note": "No process novelty in the equipment. Novelty in a first build sits in the formulation and in the wetting and dispersing additive, so a scale-up usually buys the vessel and develops the recipe."
+   },
+   "strengths": [
+    "Lowest capital cost per litre of any route in this family",
+    "One vessel does make-down, let-down and adjustment, so the batch never leaves the tank",
+    "Tolerates a wide viscosity range, which is what lets one plant make many products",
+    "Shade correction happens in the same vessel, against a drawdown, before anything is filled"
+   ],
+   "watch_outs": [
+    "Fineness of grind by gauge is a maximum-particle test, not a distribution: a gauge that reads clean can hide a long tail",
+    "The grind stage needs high viscosity and the let-down needs low, so the same blade is wrong for one of them",
+    "Heat builds fast at high solids and can gel a resin or flash a solvent",
+    "Colour strength depends on how far the dispersion went, so an under-dispersed batch reads as a formulation error"
+   ],
+   "failure_modes": [
+    "Flocculation after let-down: the dispersion was stabilised at grind solids and falls apart when diluted",
+    "Shade drift between batches because dispersion time, not formula, varied",
+    "Seeding and bits that only appear after storage, from an agglomerate the gauge never saw",
+    "Air entrainment at the vortex, which reads as low density and comes back as pinholes in the film"
+   ],
+   "control": "Tip speed, batch temperature, grind-stage viscosity and time at speed, with fineness of grind (Hegman) and a drawdown colour check as the release tests; density and Krebs or flow-cup viscosity after let-down.",
+   "safety": "Solvent vapour and static in the vessel during high-shear mixing; dust exposure when charging pigment; the vortex is the ignition case that earthing and inerting exist for.",
+   "patents": {
+    "note": "The equipment is long out of patent. What is protected now is the additive chemistry and the colorant, not the mixing.",
+    "examples": [
+     {
+      "number": "US7441717",
+      "title": "Micromedia milling process",
+      "assignee": "Eastman Kodak Co",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7441717B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the grind stage to two different times and compare colour strength on a drawdown, which tells you whether you are dispersing or just stirring",
+    "Dilute a sample to let-down solids and leave it a week, then check for flocculation before you trust the additive package",
+    "Measure batch temperature rise at your real solids, not at the lab scale, because the vessel cools far better than the plant one"
+   ],
+   "sources": [
+    "us7441717"
+   ]
+  },
+  {
+   "id": "media-bead-milling",
+   "name": "Media milling: bead mills and micromedia",
+   "summary": "The mill-base is pumped or stirred through a bed of grinding beads, and the beads carry the energy that breaks agglomerates and, with small enough media, approaches the primary particle. Media size is the process variable that matters most, and it is bounded at the bottom by how you get the beads back out.",
+   "unit_ops": [
+    "pre-mix",
+    "charge media",
+    "mill (recirculation or passes)",
+    "separate media",
+    "check particle size",
+    "let down",
+    "filter"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal for organic pigments, carbon black and high-colour-strength dispersions in inks, automotive coatings and pigment concentrates. Kodak's process runs 50 micrometre polystyrene media against 500 micrometre media on the same pigment and dispersant, which is the clearest published statement of what media size buys.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 8,
+    "note": "One genuinely new step for most teams, and the one that moves: media type, size and loading, and the separation that goes with them. Yield is where the money leaks - the patent reports about 80 per cent recovery on a high-shear impeller run and about 98 per cent on a rotor-stator run with media."
+   },
+   "strengths": [
+    "Reaches particle sizes a disperser cannot, which is what colour strength and transparency are bought with",
+    "Recirculation milling gives a narrow distribution rather than a long tail",
+    "Scales on specific energy, so a laboratory mill predicts a plant mill better than most unit operations",
+    "Media and mill are independent of chemistry, so one mill serves many products"
+   ],
+   "watch_outs": [
+    "Small media cannot be held back by screens: the patent states plainly that screens plug by hydraulic packing, which is why micromedia needs another separation",
+    "Media wear ends up in the product, and for a white or a light tint that is a shade defect",
+    "Media-plus-solids volume fraction has a ceiling: above it the charge stops behaving as a liquid and the patent says the process can fail outright",
+    "Long residence times (20 hours in several of the patent's examples) mean a mill is a bottleneck, not a buffer"
+   ],
+   "failure_modes": [
+    "Mill packs and stalls when solids or media loading is pushed",
+    "Yield loss on media separation, 20 per cent in one published example, which is a cost nobody models at pilot",
+    "Over-milling: more energy past the plateau heats the batch and can degrade the dispersant, not the pigment",
+    "Contamination from a previous colour held in the media bed and the seals"
+   ],
+   "control": "Specific energy (kWh per kilogram of pigment), tip speed, flow rate and passes, media size and loading, and inlet and outlet temperature; particle size by light scattering, not by grind gauge.",
+   "safety": "Solvent handling under pressure; the seal between a high-speed shaft and a solvent-filled chamber is the leak and ignition point; media handling is a manual-handling and dust risk.",
+   "patents": {
+    "note": "Media milling itself is old; recent patents protect how small media are used and recovered.",
+    "examples": [
+     {
+      "number": "US7441717",
+      "title": "Micromedia milling process",
+      "assignee": "Eastman Kodak Co",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7441717B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the same pigment and dispersant at two media sizes and plot colour strength against specific energy, which is the only honest way to pick media",
+    "Weigh what you get back, not what you made: measure recovery across the separation step at pilot scale",
+    "Hold a milled dispersion at 50 degrees for two weeks and re-measure particle size, because stabilisation failures show up as growth"
+   ],
+   "sources": [
+    "us7441717",
+    "us5976232"
+   ]
+  },
+  {
+   "id": "rotor-stator-dispersion",
+   "name": "Rotor-stator and in-line colloid milling, with or without media",
+   "summary": "The dispersion is forced through a narrow gap between a fast rotor and a fixed stator, so the energy is delivered in a defined gap rather than in a vessel. Adding small media to the same machine turns a shear device into a mill with a very short residence time.",
+   "unit_ops": [
+    "pre-mix",
+    "pump through rotor-stator",
+    "recirculate or pass",
+    "separate media if used",
+    "filter"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used in ink and pigment-concentrate plants where batch time matters, and as the in-line step in continuous make-down. Kodak's patent runs a KADY LT2000 at 13,500 rpm with a 0.43 mm rotor-stator gap, reaching in about 7 hours what a high-shear impeller took about 20 hours to do, and an in-line Gaulin colloid mill at about 80 m/s through a 0.1 mm gap in 20 passes of about 10 seconds each.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 6,
+    "note": "Two new things at once for most teams: a gap-controlled machine and, if media are added, a separation downstream. The gap must exceed the media size or nothing flows, and that constraint sets the whole design."
+   },
+   "strengths": [
+    "Residence time is seconds a pass, so heat-sensitive systems see far less thermal history",
+    "Fits in a continuous line, which a stirred mill does not",
+    "With media in the gap it reached the same result roughly three times faster than the impeller route in the published comparison",
+    "Recovery was about 98 per cent in the patent's media-assisted rotor-stator example, against about 80 per cent on the impeller run"
+   ],
+   "watch_outs": [
+    "The gap must exceed the media size, and if it is opened too far the patent says effective milling will not occur: the window is narrow at both ends",
+    "Throughput is set by the pump, so viscosity changes during processing change the duty",
+    "Pass counting is not the same as energy: 20 passes of 10 seconds is 200 seconds of actual shear",
+    "Wear on the rotor and stator changes the gap, and the gap is the process"
+   ],
+   "failure_modes": [
+    "Gap closes on a swollen or agglomerated feed and the machine stalls or wears",
+    "Media hold-up in the loop, which is both a yield loss and a cross-contamination route",
+    "Temperature spike in the gap that the bulk measurement never sees",
+    "Short-circuiting in recirculation, so part of the batch is under-processed"
+   ],
+   "control": "Rotor tip speed, gap, flow rate and pass count, inlet and outlet temperature, and pressure drop across the head as the wear indicator; particle size by light scattering per pass.",
+   "safety": "Pressurised solvent loop; seal failure sprays rather than drips; noise at high tip speed.",
+   "patents": {
+    "note": "The gap-versus-media relation is the protected idea, not the machine.",
+    "examples": [
+     {
+      "number": "US7441717",
+      "title": "Micromedia milling process",
+      "assignee": "Eastman Kodak Co",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7441717B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure pressure drop and particle size together per pass, so you can tell wear from process drift later",
+    "Run the loop at your real viscosity, because pump duty, not shear, usually limits the plant",
+    "If you add media, measure hold-up in the loop before you cost the route"
+   ],
+   "sources": [
+    "us7441717"
+   ]
+  },
+  {
+   "id": "high-pressure-homogenisation",
+   "name": "High-pressure homogenisation for sub-micron inkjet dispersions",
+   "summary": "The dispersion is forced through an acute pressure valve, where shear and cavitation break agglomerates down towards 0.1 micrometre, and the pass is repeated until the size is reached. The product specification is not the mean size but the absence of a small tail of 0.5 to 2 micrometre particles at parts-per-million level, because that tail is what blocks a 50 micrometre nozzle.",
+   "unit_ops": [
+    "pre-disperse",
+    "homogenise at pressure",
+    "cool between passes",
+    "repeat passes",
+    "precision filtration",
+    "fill"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for pigmented inkjet inks. Hewlett-Packard's patent gives the operating window directly: about 10,000 to 30,000 psi, preferably 14,000 to 15,000, with about 2 to 100 passes, preferably 20 to 30, at 0.5 to 20 weight per cent pigment.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 10,
+    "note": "Two new steps: the homogeniser itself and a precision filtration train whose consumption is a running cost, not a one-off. Filter consumption is the number that moves between a laboratory and a plant."
+   },
+   "strengths": [
+    "Reaches about 0.1 micrometre without grinding media, so no media wear and no media separation",
+    "The published data give a direct trade between pressure and passes, which is a real process map",
+    "The filter count needed to pass a fixed volume is a measurable, cheap proxy for printability",
+    "Cooling between passes lets a volatile formulation survive the energy input"
+   ],
+   "watch_outs": [
+    "Pressure and passes are not interchangeable: 10,000 psi at 10 passes needed 11 filters at 5 micrometre where 14,500 psi at 30 passes needed 2",
+    "The problem particles are at parts-per-million level, so no size average will find them",
+    "Filters are stated to be only about 98 per cent efficient, so filtration alone cannot rescue a poor dispersion",
+    "The patent offers no printer test data behind its claim that filter count predicts nozzle clogging, so verify that link on your own hardware"
+   ],
+   "failure_modes": [
+    "Nozzle blockage in service from a tail the release test never measured",
+    "Boiling or flash in the valve if cooling between passes is omitted",
+    "Filter blinding that stops the line, which is a throughput failure rather than a quality one",
+    "Valve and seat erosion changing the energy delivered at a fixed pressure"
+   ],
+   "control": "Pressure, pass count and temperature between passes, with filter count through a fixed rating sequence (5, 1.2 and 0.8 micrometre in the published example) on a fixed volume as the release test alongside particle size.",
+   "safety": "Very high pressure liquid: the hazard is a jet, not a spill, and relief and guarding matter more than ventilation; hot valve bodies.",
+   "patents": {
+    "note": "The protected idea is the pressure and pass window and the use of filter count as the acceptance measure.",
+    "examples": [
+     {
+      "number": "US5976232",
+      "title": "Homogenization process for ink-jet inks containing fine dispersions of pigments",
+      "assignee": "Hewlett-Packard Co",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5976232"
+     }
+    ]
+   },
+   "first_tests": [
+    "Build the pressure-versus-passes map on your own pigment before buying a machine size",
+    "Run the filter-count test on a fixed volume, and keep it as an incoming and outgoing acceptance test",
+    "Print, do not only measure: confirm on your own printhead that filter count tracks clogging, because the patent does not show it"
+   ],
+   "sources": [
+    "us5976232"
+   ]
+  },
+  {
+   "id": "three-roll-milling",
+   "name": "Three-roll milling of high-viscosity pastes and inks",
+   "summary": "A stiff paste is drawn through two nips between three rolls turning at stepwise-increasing speeds, and the shear comes from the speed difference rather than from a stirrer. For pastes too viscous to pump it is often the only route, and the batch is recirculated until the fineness is reached rather than passed a fixed number of times.",
+   "unit_ops": [
+    "pre-mix paste",
+    "feed hopper",
+    "pass through nips",
+    "recirculate in closed circuit",
+    "final pass off the apron",
+    "pack"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Letterpress and offset inks, screen pastes, electronic and solder pastes, artists' colours and other products in the high-viscosity range. Verdier's 1968 patent describes the closed-circuit recirculation method, adjusting temperature, roll speed and roll pressure while the paste circulates until the hopper material reaches the wanted dispersion.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 7,
+    "note": "One new step, and it is an operator skill as much as a machine setting: gap, pressure and temperature are trimmed during the run, so a first production build should budget training, not only the mill."
+   },
+   "strengths": [
+    "Handles viscosities no pumped route can take",
+    "Very high local shear at a controlled gap, which breaks agglomerates in stiff media",
+    "Closed-circuit operation lets the operator stop at the fineness actually required",
+    "No grinding media, so no media wear and no separation step"
+   ],
+   "watch_outs": [
+    "Fineness and viscosity are coupled: the patent states that as fineness increases the viscosity increases with it, so the product moves as you grind it",
+    "An open machine means solvent loss and operator exposure through the whole run",
+    "Too wide a gap and liquid drips off the rolls, which bounds how thin a product can be run",
+    "Temperature must be held below any reaction threshold - the patent names starting polymerisation in certain inks as the limit"
+   ],
+   "failure_modes": [
+    "Output rate drifts run to run - the patent's own background says a constant, regular output was not obtainable with earlier machines",
+    "Thermal runaway into cure or gelation in a reactive ink",
+    "Roll wear opening the nip, which shows up as a fineness failure at fixed settings",
+    "Shade and strength variation between operators on the same formula"
+   ],
+   "control": "Roll speed ratio, nip gap and roll pressure, with roll and paste temperature; fineness of grind by gauge on hopper material during the run, and viscosity after.",
+   "safety": "Open nips are the classic drawing-in hazard and need trip bars and guarding; open-surface solvent evaporation and operator exposure for the whole run.",
+   "patents": {
+    "note": "The recirculating, adjust-as-you-go method is what the patent protects; the machine itself is nineteenth century.",
+    "examples": [
+     {
+      "number": "US3372878",
+      "title": "Grinding of materials in grinders having rolls with stepwise-increasing speeds",
+      "assignee": "Andre Louis Verdier (individual)",
+      "year": 1968,
+      "url": "https://patents.google.com/patent/US3372878A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure viscosity at each fineness step, not only at the end, so the coupling is on your own data",
+    "Fix the settings and run two operators on the same paste to size the human variance before you specify the machine",
+    "Check the paste temperature at the nip, not in the hopper, against your resin's reaction threshold"
+   ],
+   "sources": [
+    "us3372878"
+   ]
+  },
+  {
+   "id": "automated-metered-makeup",
+   "name": "Automated metered make-up with in-line colour and viscosity correction",
+   "summary": "Resins, colorant concentrates, additives and solvent are metered from storage into mixing vessels by a control system that samples the batch and corrects colour, coverage and viscosity before release, with lines cleaned by solvent and dried with nitrogen between products. It replaces a manual sequence whose own failure list is the reason it exists.",
+   "unit_ops": [
+    "meter raw materials",
+    "mix",
+    "automated sample and test",
+    "correct colour, solids and viscosity",
+    "release",
+    "fill",
+    "clean lines and dry"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Automotive refinish and industrial paint plants with many colours and small batches. The Renner Dupont patent claims colour or paint-type changeover in about 3 minutes and automatic cleaning in about 3 minutes, with nitrogen drying also about 3 minutes, against a manual baseline it describes in the same document: about 4 hours of addition work, colour adjustment repeated three to four times over about 4 hours, and a laboratory turnaround of about 4 hours.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "waste_typical": 3,
+    "note": "Three new things at once: metering hardware, in-line or at-line measurement, and the control logic that acts on it. The capital is in instrumentation rather than vessels, and the risk is that a measurement the plant cannot make reliably becomes a release test."
+   },
+   "strengths": [
+    "Changeover measured in minutes rather than hours is what makes small batches of many colours pay",
+    "Correction before release stops the two failures that lose whole lots in the manual route: wrong or excess colorant, and excess solvent",
+    "Line cleaning and nitrogen drying are part of the cycle, so cross-contamination is designed out rather than procedural",
+    "The same plant handles a plurality of paints, which is the point: it is a flexibility machine, not a volume one"
+   ],
+   "watch_outs": [
+    "Dosing pumps wear, and the patent's own answer is an alert when flow drops below a set value - with no threshold given, so you must set it",
+    "The patent states no flow rates, mixing times, residence times, dosing tolerances or viscosity targets, so the published record cannot size your plant",
+    "Solvent and nitrogen consumption per changeover is a running cost that only appears at high colour counts",
+    "An automated colour decision is only as good as the instrument's correlation with the drawdown the customer judges"
+   ],
+   "failure_modes": [
+    "Silent dosing drift as pumps wear, which looks like a formulation problem",
+    "Carryover between colours when a cleaning cycle is shortened to save time",
+    "Control system corrects on a bad measurement and chases the batch out of specification",
+    "A small-volume additive at the bottom of a metering range, where accuracy is worst"
+   ],
+   "control": "Metered mass or volume per component with pump flow trending as the wear indicator, automated sampling with colour, solids and viscosity measurement, and solvent and nitrogen cycle verification between products.",
+   "safety": "Solvent storage and transfer in a plant with many automatic valves; nitrogen purging is an asphyxiation hazard in enclosed spaces; automatic start-up of agitators is a lock-out case.",
+   "patents": {
+    "note": "The protected idea is the control cell that samples and corrects before release, together with the clean-and-dry changeover.",
+    "examples": [
+     {
+      "number": "US6494608",
+      "title": "System for the continuous and automatic production of automotive and other paints capable of handling a plurality of different paints",
+      "assignee": "Renner Dupont Tintas Automotivas e Industrias SA",
+      "year": 2002,
+      "url": "https://patents.google.com/patent/US6494608"
+     }
+    ]
+   },
+   "first_tests": [
+    "Calibrate your at-line colour instrument against a drawdown read by the people who sign off shade, before it is given authority to release",
+    "Measure dosing accuracy at the bottom of each pump's range, which is where small additives live",
+    "Run a worst-case colour sequence (dark to white) through the real cleaning cycle and measure carryover"
+   ],
+   "sources": [
+    "us6494608"
+   ]
+  },
+  {
+   "id": "point-of-sale-tinting",
+   "name": "Point-of-sale tinting from bases and a colorant array",
+   "summary": "The factory makes a few bases and a set of colorants, and the colour is made where it is sold by dispensing colorant into a base. The process question moves from the mixer to the dispenser: the smallest shot it can throw, the strength of the colorant, and the headspace left in the can.",
+   "unit_ops": [
+    "make bases",
+    "make colorants",
+    "dispense colorant into base",
+    "shake or mix",
+    "verify shade"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard architectural paint and stain model worldwide. Valspar's patent gives the hardware in numbers: dispensers at 1/384 fluid ounce (0.077 cubic centimetres), 1/1024 fluid ounce (0.029) and 1/192 fluid ounce (0.153) against a manual prior-art station at 1/48 or 1/96 fluid ounce, with typically 2 to 4 bases, 12 colorants in a conventional US manual station and 16 or 24 elsewhere.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "For the manufacturer the novelty is in the colorant, not the plant: colorant strength has to be matched to the dispenser's minimum shot, and the patent says it should be neither too dilute nor too concentrated for that reason."
+   },
+   "strengths": [
+    "A handful of stock keeping units at the factory becomes thousands of colours at the counter",
+    "No finished-colour inventory and no obsolete shade to write off",
+    "A finer dispenser increment buys colour accuracy directly: batch-to-batch variation of 0.5 dE or less is the stated reliability target",
+    "Headspace is published and designed around - a one gallon clear base is filled to about 116 ounces leaving about 12 ounces, about 9 per cent, for colorant"
+   ],
+   "watch_outs": [
+    "Strong colours and small dispenser increments fight each other: the patent says very small minimum quantities take longer fill times for strong colours in large containers",
+    "Colorant strength must be matched to the dispenser: a higher minimum shot needs the low end of the pigment range",
+    "Colorant added at 12 ounces per gallon can drop a HEUR-thickened base by up to about 20 Krebs units, so rheology is part of the colour decision",
+    "Low-VOC colorants are bounded below about 10 weight per cent, and more preferably 4, which constrains the whole formulation"
+   ],
+   "failure_modes": [
+    "Shade miss at the counter because the dispenser cannot throw a small enough shot for a deep colour",
+    "Overflow or poor mixing when colorant volume exceeds the headspace designed into the fill",
+    "Viscosity collapse in the can after heavy tinting, which looks like a bad base",
+    "Dispenser calibration drift across hundreds of stores, which is a quality system problem rather than a process one"
+   ],
+   "control": "Dispenser minimum increment and calibration, colorant pigment loading by weight per cent, fill weight and headspace per base, colour strength on a 4 mil (0.1 mm) drawdown under D65 with the CIE 1964 ten degree observer, and viscosity change on tinting in Krebs units.",
+   "safety": "Low-hazard at the counter by design; the factory hazards sit in the colorant plant, which is the dispersion route above.",
+   "patents": {
+    "note": "Active patenting is on the colorant array and its strengths, not on dispensing hardware.",
+    "examples": [
+     {
+      "number": "US8141599",
+      "title": "Expanded color space architectural paint and stain tinting system",
+      "assignee": "Valspar Sourcing Inc",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8141599"
+     }
+    ]
+   },
+   "first_tests": [
+    "Dispense your deepest colour on the lowest-increment machine you intend to support and time it",
+    "Measure the Krebs drop on your own thickened base at the maximum colorant dose you will allow",
+    "Check fill weight against headspace for the heaviest tint in your largest container before releasing the base"
+   ],
+   "sources": [
+    "us8141599"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Titanium dioxide, extenders and easily dispersed inorganics at any volume",
+   "prefer": "high-speed-disperser-makedown",
+   "why": "They need wetting and agglomerate break-up, not grinding, and one vessel then does make-down, let-down and shade correction."
+  },
+  {
+   "if": "Organic pigments or carbon black where colour strength and transparency are the specification",
+   "prefer": "media-bead-milling",
+   "why": "Only media approach the primary particle, and the published comparison shows media size, not time, is what buys the result."
+  },
+  {
+   "if": "A heat-sensitive system, or a dispersion step that has to sit in a continuous line",
+   "prefer": "rotor-stator-dispersion",
+   "why": "Residence time is seconds a pass rather than hours in a vessel, and with media in the gap it reached the same end point about three times faster in the one published head-to-head."
+  },
+  {
+   "if": "An inkjet or other jetted ink where a blocked nozzle is the failure",
+   "prefer": "high-pressure-homogenisation",
+   "why": "It reaches about 0.1 micrometre without media, and the filter-count test that goes with it measures the parts-per-million tail that actually blocks nozzles."
+  },
+  {
+   "if": "A paste too viscous to pump - offset or screen inks, solder and electronic pastes",
+   "prefer": "three-roll-milling",
+   "why": "Nothing else takes that viscosity, and closed-circuit recirculation lets the operator stop at the fineness required rather than at a fixed pass count."
+  },
+  {
+   "if": "Many colours in small batches, with changeover rather than throughput as the constraint",
+   "prefer": "automated-metered-makeup",
+   "why": "Three-minute colour changeover against a four-hour manual sequence is the whole economics, and correction before release stops the two failures that lose whole lots."
+  },
+  {
+   "if": "A consumer or trade colour range too large to stock as finished goods",
+   "prefer": "point-of-sale-tinting",
+   "why": "A few bases and a colorant array become thousands of colours with no finished-colour inventory; the engineering moves to colorant strength against dispenser increment and can headspace."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published specific-energy figure for a plant bead mill on a named pigment",
+   "why_thin": "The micromedia patent gives media size, loading, tip speed and hours, and never a kWh per kilogram, so the one number that scales a mill between sizes has to be measured rather than read. Every route in this family is sold on energy and none of the sources prices it.",
+   "source": "us7441717"
+  },
+  {
+   "idea": "Evidence that filter count predicts nozzle clogging",
+   "why_thin": "Hewlett-Packard's patent calls filter count an accurate predictor of clogging and publishes no printer test behind it. The test is cheap, the claim is central to how pigmented inkjet inks are released, and the public record does not support it.",
+   "source": "us5976232"
+  },
+  {
+   "idea": "Throughput and roll-wear life for three-roll milling",
+   "why_thin": "The 1968 patent is explicit that earlier machines could not give a constant and regular output, and then gives no output figure of its own, no roll life and no energy. The oldest route in the family is also the least quantified.",
+   "source": "us3372878"
+  },
+  {
+   "idea": "Dosing tolerance and changeover losses for automated paint make-up",
+   "why_thin": "The Renner Dupont patent gives changeover and cleaning times to the minute and states no flow rate, mixing time, dosing tolerance or solvent consumption per changeover, so the running cost of flexibility cannot be estimated from it.",
+   "source": "us6494608"
+  },
+  {
+   "idea": "A measured colour-gamut gain per added colorant",
+   "why_thin": "The tinting patent's own text says it gives no numeric colour-gamut coverage and that its colour space figures are schematic, although the whole argument is that more colorants expand the space. How much a twelfth or sixteenth colorant is worth is not in the public record.",
+   "source": "us8141599"
+  }
+ ],
+ "source_list": {
+  "us7441717": {
+   "title": "Micromedia milling process (US 7,441,717 B1)",
+   "publisher": "Eastman Kodak Co",
+   "year": 2008,
+   "url": "https://patents.google.com/patent/US7441717B1/en"
+  },
+  "us5976232": {
+   "title": "Homogenization process for ink-jet inks containing fine dispersions of pigments (US 5,976,232 A)",
+   "publisher": "Hewlett-Packard Co",
+   "year": 1999,
+   "url": "https://patents.google.com/patent/US5976232"
+  },
+  "us3372878": {
+   "title": "Grinding of materials in grinders having rolls with stepwise-increasing speeds (US 3,372,878 A)",
+   "publisher": "Andre Louis Verdier",
+   "year": 1968,
+   "url": "https://patents.google.com/patent/US3372878A/en"
+  },
+  "us6494608": {
+   "title": "System for the continuous and automatic production of automotive and other paints capable of handling a plurality of different paints (US 6,494,608 B1)",
+   "publisher": "Renner Dupont Tintas Automotivas e Industrias SA",
+   "year": 2002,
+   "url": "https://patents.google.com/patent/US6494608"
+  },
+  "us8141599": {
+   "title": "Expanded color space architectural paint and stain tinting system (US 8,141,599 B2)",
+   "publisher": "Valspar Sourcing Inc",
+   "year": 2012,
+   "url": "https://patents.google.com/patent/US8141599"
+  }
+ }
+}

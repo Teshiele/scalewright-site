@@ -1,0 +1,104 @@
+{
+ "slug": "doe-sodium-borohydride-no-go",
+ "title": "Sodium borohydride: a hydrogen store the US Department of Energy stopped funding",
+ "org": "US Department of Energy Hydrogen Program and its independent review panel, with Millennium Cell as the lead developer",
+ "tech": "Hydrolysis of sodium borohydride solution to release hydrogen on board a vehicle, with off-board regeneration of the spent borate",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2006-2007",
+ "stage": "pilot-decision",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "policy"
+ ],
+ "roles": [
+  "policy",
+  "scientist",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Sodium borohydride solution was one of the most promising ways to carry hydrogen on a vehicle: it is stable, it releases hydrogen on contact with a catalyst, and Millennium Cell had already run a demonstration car, the Natrium, on it. In December 2006 the Department of Energy published a Federal Register notice saying it would decide the future of its applied research on the route by the end of September 2007, and invited anyone with data to send a position paper. An independent panel spent four months on the evidence and reported on 30 November 2007. Its recommendation was a unanimous no-go. The route had met the 2007 capacity targets only in optimistic estimates; the one measured system fell more than a factor of two short; regeneration of the spent borate needed more energy than the grid could supply within the efficiency goal; and the hydrogen came out at around nine or ten dollars a gallon-of-gasoline-equivalent against a 2010 target of two to three. The panel also found that most of the remaining improvement ideas were already close to their practical limits.",
+ "timeline": [
+  [
+   "12 December 2006",
+   "DOE issues a Federal Register notice of a go/no-go decision on sodium borohydride hydrolysis; published 20 December 2006."
+  ],
+  [
+   "30 April 2007",
+   "Deadline for position papers and technical data from anyone in the field."
+  ],
+  [
+   "May to September 2007",
+   "The independent review panel evaluates the evidence; contractor review at Argonne National Laboratory on 10-11 September."
+  ],
+  [
+   "30 November 2007",
+   "The panel's report recommends no-go, unanimously, and DOE stops funding applied research on the route."
+  ]
+ ],
+ "lessons": [
+  "Publish the targets first and decide against them: DOE named the capacity, cost and efficiency numbers in advance, asked the field for its best data, and then had nothing to argue about.",
+  "A demonstration vehicle is not evidence that the targets can be met; the Natrium car ran while the measured system was more than a factor of two below the capacity target.",
+  "Count the energy to put the spent material back, not only the energy to get the product out: regeneration decided this case.",
+  "When the remaining ideas are near their practical limits, more money buys a smaller improvement each year."
+ ],
+ "questions": [
+  "What are the numbers our technology has to hit, and who agreed them before we started?",
+  "Is the headline capacity a measured system figure or an optimistic estimate of one?",
+  "What does it cost in energy and money to regenerate or dispose of what we are left with?",
+  "How much headroom is left in our best ideas, and what would it take to prove there is more?"
+ ],
+ "lesson": "Publish the targets, ask the field for its best data, and decide against the numbers rather than the story.",
+ "chapters": [
+  1,
+  6,
+  14
+ ],
+ "tools": [
+  "decision-paper",
+  "scorecard"
+ ],
+ "keywords": [
+  "hydrogen storage",
+  "sodium borohydride",
+  "go/no-go decision",
+  "kill criteria",
+  "Millennium Cell",
+  "Natrium",
+  "regeneration",
+  "Department of Energy",
+  "fuel cell vehicle",
+  "independent review panel",
+  "technical targets"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "From the panel's report of 30 November 2007. Against 2007 targets of 1.5 kWh/kg and 1.2 kWh/L and a 2010 target of 2 kWh/kg and 1.5 kWh/L: Millennium Cell's 30 wt% system was estimated at 1.5 kWh/kg, 1.22 kWh/L and $6.7/kWh, Argonne's 24 wt% case at 1.17 kWh/kg and 0.92 kWh/L, and TIAX's 24 wt% case at 1.1 kWh/kg and 0.87 kWh/L; the Natrium demonstration vehicle was more than a factor of two below the 2007 capacity targets. Regeneration efficiency was about 15 to 23 per cent for the Millennium Cell route, about 40 per cent for metal reduction and about 50 per cent for carbothermal reduction, against a goal above 60 per cent, which Argonne said is impossible above 18 kWh per kg of hydrogen on the projected 2015 US grid; the Millennium Cell process needed more than 23. Regenerated hydrogen cost about $9 to $10 per gallon-of-gasoline-equivalent, down from about $200, against a 2010 target of $2 to $3. No cost of the programme is published in these sources, so none is coded."
+ },
+ "sources": [
+  {
+   "title": "Go/No-Go Recommendation for Sodium Borohydride for On-Board Vehicular Hydrogen Storage (NREL/MP-150-42220)",
+   "publisher": "Independent Review Panel for the US Department of Energy Hydrogen Program, National Renewable Energy Laboratory",
+   "date": "2007-11-30",
+   "url": "https://www.hydrogen.energy.gov/pdfs/42220.pdf"
+  },
+  {
+   "title": "Hydrolysis of Sodium Borohydride for On-Board Hydrogen Storage Go/No-Go Decision (Federal Register, Vol. 71, No. 244, p. 76307)",
+   "publisher": "US Department of Energy, Office of Energy Efficiency and Renewable Energy",
+   "date": "2006-12-20",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2006-12-20/pdf/E6-21753.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A published go/no-go decision at gate A: the chemistry worked and still could not reach the targets the programme had set for it."
+}

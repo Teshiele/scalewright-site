@@ -88,8 +88,18 @@
    "publisher": "AnandTech",
    "date": "2018-08-27",
    "url": "https://www.anandtech.com/show/13277"
+  },
+  {
+   "title": "GlobalFoundries Inc. Form F-1 registration statement",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2021-10-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1709048/000119312521290644/d192411df1.htm"
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "Before committing to volume, it judged that too few customers would pay for the next node."
+ "gate_note": "Before committing to volume, it judged that too few customers would pay for the next node.",
+ "metrics": {
+  "nameplate": "not-built",
+  "note": "GlobalFoundries' own Form F-1 of 4 October 2021 reports restructuring charges of USD 112m and impairment charges of USD 582m in 2018, with impairments of USD 64m in 2019 and USD 23m in 2020; revenue of USD 6,196m in 2018 against USD 4,851m in 2020; and net losses of USD 2,774m in 2018 and USD 1,351m in 2020. The filing calls the 2018 decision a Strategic Repositioning and a pivot away from CPU and GPU technologies towards pervasive foundry markets rather than transistor density and processing speed; the text as read does not say that 7 nm development was stopped. No plant cost is coded: the charges are company-wide and the node was never put into production."
+ }
 }

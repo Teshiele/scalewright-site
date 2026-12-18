@@ -74,13 +74,13 @@ Free for the people building. Manufacturers choose to hear from buyers, and nobo
 <!-- cases:start -->
 ## Deep tech case library
 
-153 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources.
+155 sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources.
 
 - [Case library](https://firsttonne.com/cases/): all cases, with filters
 - [Case matcher](https://firsttonne.com/cases/match/): describe a project and find the closest cases
 - [Method and codebook](https://firsttonne.com/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library
 - [Method and licence](https://firsttonne.com/cases/method/#cite): the data is free to reuse under CC BY 4.0 with a credit; the whole-library download is on that page and is not for bulk collection
-- [What public funding bought](https://firsttonne.com/cases/public-funding/): the 59 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
+- [What public funding bought](https://firsttonne.com/cases/public-funding/): the 62 cases where public money is recorded, what was promised, what was spent and at which gate it stopped
 
 - [A123 Systems: a celebrated cell maker undone by one bad batch and one customer](https://firsttonne.com/cases/a123-systems/): A plant built for a few young customers carries their risk as well as yours. (Batteries and energy storage; 2001–2013; Gate D; Acquired or absorbed)
 - [Ambri: a grid battery that could not fund its factory](https://firsttonne.com/cases/ambri-liquid-metal/): The jump from pilot to factory needs a funding plan, not hope. (Batteries and energy storage; 2010–2024; Gate C; Shut down)
@@ -108,6 +108,7 @@ Free for the people building. Manufacturers choose to hear from buyers, and nobo
 - [Nel Herøya: an automated electrolyser factory built ahead of the orders](https://firsttonne.com/cases/nel-heroya/): Manufacturing capacity is only an asset when there are orders to fill it. (Hydrogen and electrolysers; 2021–2025; Gate C; Too early to call)
 - [Plug Power: selling hydrogen before making it cheaply](https://firsttonne.com/cases/plug-power/): Selling a product whose key input you do not control is a margin bet. (Hydrogen and electrolysers; 2019–2025; Gate D; Scaled after setbacks)
 - [REFHYNE at Rhineland: the stacks were replaced because of everything around them](https://firsttonne.com/cases/refhyne-rhineland-electrolyser/): Balance-of-plant problems led to the electrolyser stacks being replaced: when the centrepiece is swapped because of what surrounds it, the risk was never where everyone was looking. (Hydrogen and electrolysers; 2018–2024; Gate B; Scaled after setbacks)
+- [Sodium borohydride: a hydrogen store the US Department of Energy stopped funding](https://firsttonne.com/cases/doe-sodium-borohydride-no-go/): Publish the targets, ask the field for its best data, and decide against the numbers rather than the story. (Hydrogen and electrolysers; 2006-2007; Gate A; Shut down)
 - [Commonwealth Fusion: retiring the biggest risk first with one magnet](https://firsttonne.com/cases/cfs-sparc-magnet/): Find the single biggest technical risk and retire it at full scale, early. (Nuclear fission and fusion; 2015–2021; Gate B; Too early to call)
 - [Flamanville 3: France’s first EPR, 12 years late](https://firsttonne.com/cases/flamanville-3/): After a long gap, the supply chain and skills must be rebuilt. (Nuclear fission and fusion; 2007–2024; Gate D; Scaled after setbacks)
 - [Hinkley Point C: Britain’s new reactors, later and dearer again](https://firsttonne.com/cases/hinkley-point-c/): A design built elsewhere still needs adapting to each regulator. (Nuclear fission and fusion; 2016–present; Gate D; Too early to call)
@@ -235,6 +236,7 @@ Free for the people building. Manufacturers choose to hear from buyers, and nobo
 - [Sorek: very large seawater desalination made cheaper](https://firsttonne.com/cases/sorek-desalination/): Redesign the parts that cost most, then scale a well-understood process. (Water, mining and critical minerals; 2011–2013; Gate E; Scaled)
 - [Standard Lithium's demonstration plant: four years of running, and the process changed underneath it](https://firsttonne.com/cases/standard-lithium-dle-demonstration/): Four years of demonstration, then the process changed: ask how many of the logged hours were run on the process you now intend to build. (Water, mining and critical minerals; 2020–2026; Gate B; Pivoted)
 - [Thacker Pass: a lithium clay mine financed by a carmaker and the state](https://firsttonne.com/cases/thacker-pass-lithium/): A carmaker that needs the material can be investor and customer at once. (Water, mining and critical minerals; 2017–present; Gate D; Too early to call)
+- [Uranium from seawater: a hundred and forty grams in the beaker, five in the sea](https://firsttonne.com/cases/seawater-uranium-adsorbents/): A capacity measured in a concentrated surrogate is not a capacity: test in the real feed before anyone sizes a plant. (Water, mining and critical minerals; 2011-2016; Gate A; Too early to call)
 <!-- cases:end -->
 
 <!-- work:start -->
@@ -251,7 +253,7 @@ The calculators and the estimate scorer run in the reader’s own browser; nothi
 
 Evidence-backed process routes, one page per process (a process is the thing being made; a route is one way of making it): what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored. The index is searchable by product, unit operation, industry and how proven a route is, and ?q= opens it already searched.
 
-- [Process routes](https://firsttonne.com/routes/): 57 processes written up so far and 166 more being researched, searchable (for example https://firsttonne.com/routes/?q=spray+drying)
+- [Process routes](https://firsttonne.com/routes/): 58 processes written up so far and 165 more being researched, searchable (for example https://firsttonne.com/routes/?q=spray+drying)
 - [Crystallisation, filtration and drying](https://firsttonne.com/routes/crystallisation-solids/): Make a solid product with the right purity, crystal form and particle size, then separate, wash and dry it without losing those properties.
 - [Catalytic hydrogenation](https://firsttonne.com/routes/catalytic-hydrogenation/): Add hydrogen across a bond selectively and safely, at a rate the plant can cool, with a catalyst you can recover.
 - [Battery cathode materials: precipitation and calcination](https://firsttonne.com/routes/battery-cathode-synthesis/): Make cathode powder with tight composition, particle size, tap density and low impurities, at tonnes a day, with reproducible electrochemistry.
@@ -300,6 +302,7 @@ Evidence-backed process routes, one page per process (a process is the thing bei
 - [Photochemistry and photoredox](https://firsttonne.com/routes/photochemistry-and-photoredox/): Get light into a reacting mixture at the same intensity everywhere as the vessel grows, and manage the lamps, heat and fouling.
 - [Polyurethane systems and isocyanates](https://firsttonne.com/routes/polyurethanes-and-isocyanates/): Mix two fast-reacting streams at the right ratio and temperature, with isocyanate exposure and exotherm control around it.
 - [Silicones and organometallic chemistry](https://firsttonne.com/routes/silicones-and-organometallics/): Run pyrophoric and moisture-sensitive chemistry at tonnes, with hydrolysis, distillation and the solids it throws.
+- [Paints, coatings and inks](https://firsttonne.com/routes/paints-coatings-and-inks/): Disperse a pigment to a stable, reproducible shade and rheology, and make the same batch again at ten times the size.
 - [Technical sewing and assembly](https://firsttonne.com/routes/garment-and-technical-sewing/): Cut, sew and bond soft goods to a specification, where labour, not equipment, sets the rate.
 - [Printed and flexible electronics](https://firsttonne.com/routes/printed-and-flexible-electronics/): Print conductive and functional layers on film at speed, with yield and adhesion as the whole problem.
 - [Wafer test, thinning and dicing](https://firsttonne.com/routes/wafer-test-and-dicing/): Thin, probe and cut wafers without cracking or contaminating the die you have already paid for.
@@ -357,7 +360,7 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 
 A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.
 
-- [Plant watch](https://firsttonne.com/watch/): 86 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
+- [Plant watch](https://firsttonne.com/watch/): 87 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
 - [Funding calls](https://firsttonne.com/funding/): 8 open grants, loans and auctions with deadlines
 - [ATLab Indianapolis, lead-212 radiopharmaceutical plant](https://firsttonne.com/watch/orano-med-atlab-indianapolis/): Orano Med, part of the Orano group, United States; status commissioning
 - [ATLab Valenciennes](https://firsttonne.com/watch/orano-med-atlab-valenciennes/): Orano Med, France; status operating
@@ -432,6 +435,7 @@ A live tracker of first-of-a-kind plants being built now, each with its status, 
 - [SPARC fusion demonstration machine](https://firsttonne.com/watch/cfs-sparc/): Commonwealth Fusion Systems, United States; status building
 - [STRATOS direct air capture plant](https://firsttonne.com/watch/stratos-dac/): 1PointFive (Occidental), United States; status commissioning
 - [Samsara Eco Jerrabomberra enzymatic recycling plant](https://firsttonne.com/watch/samsara-eco-jerrabomberra/): Samsara Eco, Australia; status operating
+- [Solesis biomaterials plant, Greenpark Free Zone](https://firsttonne.com/watch/solesis-greenpark-biomaterials/): Solesis, Costa Rica; status operating
 - [Stegra green steel mill](https://firsttonne.com/watch/stegra-boden/): Stegra (formerly H2 Green Steel), Sweden; status building
 - [Sterling Biotech precision fermentation dairy protein plant](https://firsttonne.com/watch/sterling-biotech-bharuch/): Sterling Biotech, a joint venture of Perfect Day and Zydus Lifesciences, India; status building
 - [Tarfaya green ammonia plant](https://firsttonne.com/watch/ocp-tarfaya-ammonia/): OCP Group, Morocco; status planned
