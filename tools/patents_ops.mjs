@@ -26,11 +26,22 @@ async function auth() {
 }
 async function search(cql, from = 1, to = 100) {
   for (let attempt = 0; attempt < 4; attempt++) {
-    await sleep(1500);
+    await sleep(to - from > 1 ? 6000 : 1500);  // a 100-document page costs far more than a count
     const r = await fetch(`${OPS}/rest-services/published-data/search/biblio?q=${encodeURIComponent(cql)}&Range=${from}-${to}`,
       { headers: { Authorization: 'Bearer ' + (await auth()), Accept: 'application/json', 'X-OPS-Range': `${from}-${to}` } });
     if (r.status === 404) return { total: 0, docs: [] };        // OPS answers 404 when nothing matches
-    if (r.status === 403 || r.status === 429 || r.status >= 500) { await sleep(10000 * (attempt + 1)); continue; }
+    if (r.status === 403 || r.status === 429 || r.status >= 500) {
+      // OPS states why it refused in X-Rejection-Reason (IndividualQuotaPerHour, RegisteredQuotaPerWeek,
+      // AnonymousQuotaPerDay) and how long to wait in X-Throttling-Control or Retry-After. Without printing
+      // them a quota refusal looks like an outage, so say which one it was before backing off.
+      const why = r.headers.get('x-rejection-reason') || '';
+      const thr = r.headers.get('x-throttling-control') || '';
+      const ra = +(r.headers.get('retry-after') || 0);
+      console.log(`OPS refused: ${r.status}${why ? ' ' + why : ''}${thr ? ' | throttling: ' + thr : ''}${ra ? ' | retry-after ' + ra + 's' : ''}`);
+      if (/QuotaPer(Week|Day)/i.test(why)) throw new Error(`OPS quota exhausted (${why}): try again after it resets`);
+      await sleep(Math.max(ra * 1000, 30000 * (attempt + 1)));
+      continue;
+    }
     if (!r.ok) throw new Error(`OPS search failed: ${r.status} ${(await r.text()).slice(0, 300)}`);
     const j = await r.json();
     const bs = j['ops:world-patent-data']['ops:biblio-search'];
@@ -62,7 +73,7 @@ const academic = (n) => /UNIV|INSTITUT|INST |ACAD|COLLEGE|SCHOOL|CNRS|FRAUNHOFER
 const cpcQ = (cpc) => '(' + cpc.map((c) => `cpc=${c}`).join(' or ') + ')';
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 
-async function harvest(base, from, to, cap = 1000) {
+async function harvest(base, from, to, cap = 500) {
   const out = []; let total = 0;
   for (let i = 1; i <= cap; i += 100) {
     const { total: t, docs } = await search(`${base} and pd within "${from} ${to}"`, i, i + 99);
@@ -116,7 +127,7 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && !x.ends
     route: (coded[d.number] || {}).route || null, covers: (coded[d.number] || {}).covers || null }));
   const out = { family: fam.family, built: now.toISOString().slice(0, 10), source: 'EPO Open Patent Services (published documents worldwide)', cpc: fam.scope.cpc,
     years, sample: { recent: recent.docs.length, recent_total: recent.total, prior: prior.docs.length, prior_total: prior.total },
-    note: 'Counts are published documents, not inventions: one invention filed in several countries counts several times. New filers are those in the last 12 months not seen in the sampled three years before; samples are capped at 1,000 documents.',
+    note: 'Counts are published documents, not inventions: one invention filed in several countries counts several times. New filers are those in the last 12 months not seen in the sampled three years before; samples are capped at 500 documents.',
     top, new: nw };
   fs.writeFileSync(path.join(DIR, fam.family + '.trend.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(' years', years.map((y) => `${y.year}:${y.n}`).join(' '), '| top', top.slice(0, 3).map((t) => t.name).join(', '), '| new', nw.length);
