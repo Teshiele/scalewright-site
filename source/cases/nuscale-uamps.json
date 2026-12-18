@@ -81,6 +81,18 @@
  ],
  "sources": [
   {
+   "title": "Opportunities Exist to Improve the Department of Energy's Oversight of Demonstration and Deployment Projects (DOE-OIG-26-25)",
+   "publisher": "U.S. Department of Energy, Office of Inspector General",
+   "date": "2026-03-24",
+   "url": "https://www.energy.gov/sites/default/files/2026-03/DOE-OIG-26-25.pdf"
+  },
+  {
+   "title": "NRC Issues NuScale Standard Design Approval",
+   "publisher": "U.S. Nuclear Regulatory Commission",
+   "date": "2025-05-29",
+   "url": "https://www.nrc.gov/node/2151866"
+  },
+  {
    "title": "First US small nuke project canceled after costs surge 53%",
    "publisher": "Bloomberg",
    "date": "2023-11-08",
@@ -105,6 +117,6 @@
   "cost_growth_pct": 53,
   "nameplate": "not-built",
   "public_money": "yes",
-  "note": "Growth in the estimated cost before construction, not an overrun on a built plant."
+  "note": "The primary record is DOE's own Inspector General audit DOE-OIG-26-25 of 24 March 2026, which audits the Carbon Free Power Project directly and prints figures no trade-press account carries. A sole-source cost-share award of about USD 1.36bn was made in October 2020 against a total estimated project cost of about USD 8.03bn; about USD 183m had been disbursed by January 2025; and because the government's share was front-loaded, the audit finds about USD 143.5m may be owed back to rebalance the cost share after the project was terminated by mutual agreement in November 2023. Estimated total project costs excluding termination were about USD 230.8m, of which the Office of Nuclear Energy's 16.9 per cent share was about USD 39.0m against the recipient's 83.1 per cent, about USD 191.8m. Prior NuScale-related awards came to about USD 586m in obligations. The schedule it records is construction starting October 2026, a first module running by 2029 and full operations in 2030, with the Full Notice to Proceed due October 2026, about six years into the award. The audit's finding is an oversight one rather than a technical one: the merit review did not properly evaluate subscription risk although subscription was central to the funding, the award carried no subscription milestone, performance metric or reporting requirement, only one of five required semiannual reviews was held and it was not documented, and subscription capacity was cut from 720 MWe to 462 MWe by award modification. Management concurred with four of five recommendations. No cost_final is coded, because a project terminated before construction has no plant cost; capital_raised is not coded either, because a cost-share award is not equity. Separately, the NRC issued a standard design approval for the later NuScale US460 design on 29 May 2025, which permits the design to be referenced in construction permit, operating licence and combined licence applications; no plant referencing it had been built when this case was written."
  }
 }
