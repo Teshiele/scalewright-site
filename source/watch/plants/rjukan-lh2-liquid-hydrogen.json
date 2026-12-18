@@ -1,0 +1,67 @@
+{
+ "slug": "rjukan-lh2-liquid-hydrogen",
+ "name": "RjukanLH2 liquid hydrogen plant",
+ "org": "Norwegian Hydrogen AS",
+ "tech": "Pressurised alkaline electrolysis with a hydrogen liquefaction unit, making liquid hydrogen for delivery",
+ "sector": "hydrogen",
+ "country": "Norway",
+ "place": "Rjukan, Telemark",
+ "lat": 59.88,
+ "lon": 8.59,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "10 tonnes of liquid hydrogen a day, on a project the contractor gives as 25 MW. The EU hydrogen auction record for the same project gives 18.75 MWe of electrolysis and a ten-year volume of about 29,000 tonnes of hydrogen, which is about 2,900 tonnes a year.",
+ "target": "Front-end engineering and design awarded, with an exclusive option on engineering, procurement and construction; the EPC phase was estimated to start in the second half of 2026 and hydrogen deliveries to begin in 2028. The auction bid is EUR 0.45 a kilogramme.",
+ "case": "",
+ "watch": [
+  "financing",
+  "ramp-up",
+  "market",
+  "partner"
+ ],
+ "why": "Claimed as the first liquid hydrogen production facility in the Nordic region. Liquefaction, not electrolysis, is the first-of-a-kind step here, and it is the step that decides whether hydrogen can be delivered to a customer that has no pipeline.",
+ "updates": [
+  {
+   "date": "2026-01-20",
+   "status": "planned",
+   "text": "Norwegian Hydrogen AS signed a grant agreement as one of six winners of the 2024 Innovation Fund renewable hydrogen auction, as RjukanH2: 18.75 MWe of electrolysis at a bid of EUR 0.45 a kilogramme, with a ten-year hydrogen volume of about 29,000 tonnes. The six grants together come to EUR 270.6 million and the release does not assign an amount to any one project.",
+   "src": [
+    "cinea-auction-2026"
+   ]
+  },
+  {
+   "date": "2026-04-09",
+   "status": "planned",
+   "text": "Worley Rosenberg announced a front-end engineering and design award from Norwegian Hydrogen for RjukanLH2 at Rjukan, with an exclusive option for engineering, procurement and construction and an EPC execution plan to be developed alongside the FEED. The scope covers pre-selected next-generation pressurised alkaline electrolyser stacks, a hydrogen liquefaction unit, power supply, water connection and hydrogen delivery infrastructure. The project is given as 25 MW producing 10 tonnes of liquid hydrogen a day, would be the first liquid hydrogen production facility in the Nordic region, and the EPC phase was estimated to start in the second half of 2026 with deliveries from 2028. No cost figure was stated.",
+   "src": [
+    "worley-2026-04"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cinea-auction-2026",
+   "title": "Six winners of the 2024 Innovation Fund Hydrogen Auction sign grant agreements, advancing renewable hydrogen",
+   "publisher": "European Climate, Infrastructure and Environment Executive Agency (CINEA), European Commission",
+   "date": "2026-01-20",
+   "url": "https://cinea.ec.europa.eu/news-events/news/six-winners-2024-innovation-fund-hydrogen-auction-sign-grant-agreements-advancing-renewable-hydrogen-2026-01-20_en"
+  },
+  {
+   "id": "worley-2026-04",
+   "title": "Worley Rosenberg's RjukanLH2 FEED award for Nordic region's first liquid hydrogen production facility",
+   "publisher": "Worley",
+   "date": "2026-04-09",
+   "url": "https://prod-cm.worley.com/en/insights/our-news/low-carbon-energy/2026/worley-rosenberg-feed-award-rjukanlh2-hydrogen-project"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "No cost figure has been published for this project at all, by the developer, the contractor or the Commission. A FEED award with an EPC option is a pre-investment stage, and the auction grant is a share of EUR 270.6 million that is not broken down.",
+  "board": "The two public records give different capacities for the same plant, 18.75 MWe in the auction and 25 MW from the contractor. Establish which number the financing is built on before anything else.",
+  "cto-founder": "The liquefaction unit is the first of its kind in the region and the electrolyser is not. Put the schedule risk where the novelty is, not where the megawatts are.",
+  "engineer": "Ten tonnes of liquid hydrogen a day from 25 MW is the only throughput published, and the liquefier's own energy demand is not given. Liquefaction is typically the largest parasitic load in a chain like this and the record is silent on it.",
+  "scientist": "Next-generation pressurised alkaline stacks are named as pre-selected and nothing about their performance is published. A pre-selected technology in a FEED is a commercial decision, not a measured result.",
+  "policy": "A subsidy of EUR 0.45 a kilogramme against a product that has to be liquefied before anyone can take delivery. The auction prices the hydrogen and not the liquefaction that makes it usable."
+ }
+}
