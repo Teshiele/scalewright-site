@@ -597,11 +597,11 @@ ll_path = OUT + '/llms.txt'
 ll = open(ll_path, encoding='utf-8').read() if os.path.exists(ll_path) else ''
 ll = re.sub(r'\n?<!-- cases:start -->.*?<!-- cases:end -->\n?', '\n', ll, flags=re.S).rstrip('\n')
 L = ['', '<!-- cases:start -->', '## Deep tech case library', '',
-     f'{len(CASES)} sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources. Machine-readable list: {SITE}/cases/index.json', '',
+     f'{len(CASES)} sourced public cases of deep tech scale-up, each classified by sector, the gate where it was decided (Tesh’s Five Gates, A to E), failure type and outcome, with lessons and dated sources.', '',
      f'- [Case library]({SITE}/cases/): all cases, with filters',
      f'- [Case matcher]({SITE}/cases/match/): describe a project and find the closest cases',
      f'- [Method and codebook]({SITE}/cases/method/): how cases are chosen, sourced, classified and coded; how to cite the library',
-     f'- [Data as CSV]({SITE}/cases/cases.csv): every case with its coded fields (CC BY 4.0)'] + (
+     f'- [Method and licence]({SITE}/cases/method/#cite): the data is free to reuse under CC BY 4.0 with a credit; the whole-library download is on that page and is not for bulk collection'] + (
      [f'- [What public funding bought]({SITE}/cases/public-funding/): the {len(PUB)} cases where public money is recorded, what was promised, what was spent and at which gate it stopped'] if PUB else []) + ['']
 for c in ordered:
     L.append(f'- [{c["title"]}]({SITE}/cases/{c["slug"]}/): {c["lesson"]} ({SECTORS[c["sector"]][0]}; {c["years"]}; Gate {c["gate"]}; {OUTCOMES[c["outcome"]]})')

@@ -93,11 +93,29 @@
    "publisher": "Fortune",
    "date": "2020-11-19",
    "url": "https://fortune.com/2020/11/19/moderna-vaccine-distribution-lonza-swiss/"
+  },
+  {
+   "title": "Moderna announces expansion of BARDA agreement to support larger Phase 3 program for vaccine (mRNA-1273) against COVID-19",
+   "publisher": "Moderna, Inc.",
+   "date": "2020-07-26",
+   "url": "https://www.businesswire.com/news/home/20200726005025/en"
+  },
+  {
+   "title": "Operation Warp Speed: accelerated COVID-19 vaccine development status and efforts to address manufacturing challenges (GAO-21-319)",
+   "publisher": "US Government Accountability Office",
+   "date": "2021-02-11",
+   "url": "https://www.gao.gov/assets/gao-21-319.pdf"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "gate_note": "The decision to commit to commercial-scale capacity was taken before efficacy was known, with risk shared by a partner and public funding.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "capital_raised_usd_m": 1300,
+  "public_money": "yes",
+  "min": [
+   "capital_raised_usd_m"
+  ],
+  "note": "Public money: Moderna's release of 26 July 2020 puts the BARDA agreement for mRNA-1273 at up to $483m, expanded by up to a further $472m, about $955m in all, and names about 500 million doses a year from 2021, possibly up to a billion. Capital raised is a lower bound and counts only the $1.3bn public equity offering of May 2020 named in that release. GAO-21-319 (11 February 2021) records about $13bn obligated by the Department of Defense and the Department of Health and Human Services for COVID-19 vaccine development, manufacturing and distribution to 31 December 2020, and does not split it by company. No plant cost, schedule slip or ramp figure is in the public record."
  }
 }

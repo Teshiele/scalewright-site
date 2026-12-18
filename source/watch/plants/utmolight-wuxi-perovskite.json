@@ -1,0 +1,68 @@
+{
+ "slug": "utmolight-wuxi-perovskite",
+ "name": "UtmoLight gigawatt perovskite module plant, Wuxi",
+ "org": "UtmoLight",
+ "tech": "Single-junction perovskite photovoltaic modules at ultra-large module size",
+ "sector": "solar-wind",
+ "country": "China",
+ "place": "Wuxi, Jiangsu province",
+ "lat": 31.57,
+ "lon": 120.3,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "Company figure: 1 GW a year, about 1.8 million ultra-large modules, each 2.8 square metres at 450 W and 16.1 per cent full-area efficiency as first produced. The company's earlier pilot line at 150 MW began in December 2022.",
+ "target": "A stated target of 20 per cent mass-production efficiency during 2025",
+ "watch": [
+  "scale-physics",
+  "quality",
+  "ramp-up",
+  "unit-economics",
+  "market",
+  "timing"
+ ],
+ "why": "Reported as the world's first gigawatt-scale perovskite module production line, which makes it the step from pilot to volume for a technology whose main unresolved problem is durability rather than efficiency. The figures that matter are the ones not published: the line's yield, its throughput against the 1 GW nameplate, and any field data on degradation. The module itself is the largest and least efficient thing in the family, 2.8 square metres at 16.1 per cent against the laboratory records in the twenties.",
+ "updates": [
+  {
+   "date": "2025-02-07",
+   "status": "ramping",
+   "text": "TaiyangNews reported the gigawatt-scale line at Wuxi online, with the first 2.8 square metre, 450 W module off the line at 16.1 per cent full-area efficiency, nameplate 1 GW or about 1.8 million ultra-large modules a year, and a company target of 20 per cent mass-production efficiency during 2025. No start date for the line and no investment figure were given. The company's 150 MW pilot line began in December 2022.",
+   "src": [
+    "taiyang-2025"
+   ]
+  },
+  {
+   "date": "2025-02-11",
+   "status": "ramping",
+   "text": "PV Tech reported the same line in operation, giving about 1.8 million modules a year at full capacity and naming ultra-large perovskite modules and large building-integrated products. It named no city or site, gave no investment figure, and cited the 2.8 square metre, 450 W, 16.1 per cent module as announced in November 2024 rather than as the line's measured output.",
+   "src": [
+    "pvtech-2025"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "taiyang-2025",
+   "title": "World's '1st' GW-Scale Perovskite Solar Module Fab Online In China",
+   "publisher": "TaiyangNews",
+   "date": "2025-02-07",
+   "url": "https://taiyangnews.info/technology/utmolight-1-gw-perovskite-solar-module-production-line-online"
+  },
+  {
+   "id": "pvtech-2025",
+   "title": "CHINA ROUND-UP: UtmoLight begins GW-scale perovskite production, updates from Mingyang and Leapting",
+   "publisher": "PV Tech",
+   "date": "2025-02-11",
+   "url": "https://www.pv-tech.org/china-round-up-utmolight-gw-scale-perovskite-production-updates-mingyang-leapting/"
+  }
+ ],
+ "vendor": "The 1 GW nameplate, the 1.8 million modules a year, the 450 W and 16.1 per cent module figures, the global record claim and the 20 per cent efficiency target are all the company's own, reported by the trade press. No yield, no output to date, no investment and no field degradation data have been published.",
+ "seats": {
+  "investor": "A 1 GW nameplate with no published yield or output. For a thin-film technology the gap between nameplate and saleable modules is the whole investment case.",
+  "board": "The pilot line was 150 MW in December 2022 and the gigawatt line was reported online in February 2025. Ask what the line actually shipped before treating 1 GW as capacity.",
+  "cto-founder": "Perovskite's unresolved problem is durability, not efficiency, and nothing in the public record for this plant speaks to it.",
+  "engineer": "2.8 square metres at 16.1 per cent full area means uniformity over a very large coated area is the binding constraint, not champion cell performance.",
+  "scientist": "The gap between laboratory perovskite efficiencies in the twenties and 16.1 per cent on 2.8 square metres is the scale-up problem stated as a number.",
+  "policy": "The first gigawatt-scale line for this technology is in China, which sets where the learning curve is being paid for."
+ },
+ "checked": "2026-12-18"
+}

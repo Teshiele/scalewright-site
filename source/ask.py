@@ -516,11 +516,7 @@ if os.path.exists(ll_path):
     for _d in PFAMS:
         W.append(f'- [{_d["title"]}]({SITE}/patents/{_d["family"]}/): {len(_d["patents"])} patents, {len(_d["insights"])} insights')
     W += ['', '### Machine-readable data', '',
-          'Free to reuse under CC BY 4.0, with a credit and a link back. Every record carries the public source behind it.', '',
-          f'- [{SITE}/cases/index.json]({SITE}/cases/index.json): the coded case library (also as CSV at {SITE}/cases/cases.csv)',
-          f'- [{SITE}/routes/routes.json]({SITE}/routes/routes.json): every process route, with maturity, failure modes, patents, first tests and sources',
-          f'- [{SITE}/scope/scope.json]({SITE}/scope/scope.json): every seat, gate and deliverable, with what counts as done and the source behind it',
-          f'- [{SITE}/answers/answers.json]({SITE}/answers/answers.json): every answer with its figure and its sources',
+          'The coded data is free to reuse under CC BY 4.0, with a credit and a link back, and every record carries the public source behind it. The whole-library downloads are for people, not for bulk collection: they are listed on the method page and excluded in robots.txt, so cite the pages instead.', '',
           f'- [{SITE}/funding/calls.json]({SITE}/funding/calls.json): open funding calls with deadlines',
           '', f'Plant watch ({SITE}/watch/) is not openly licensed: quote it with a link to the plant page.',
           '<!-- work:end -->', '']
@@ -538,3 +534,10 @@ if os.path.exists(OUT + '/llms.txt'):
     _L += [f'- [{it["name"]}]({SITE}/makers/capabilities/{k}/): {it["what"]}' for k, it in _C['items'].items()]
     _L += ['<!-- caps:end -->', '']
     open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_ll + '\n' + '\n'.join(_L))
+
+# One tidy-up at the end: three appenders write llms.txt in turn and the joins leave the odd run of
+# blank lines, which reads as a gap in an AI-search file. Collapse any run of three or more newlines.
+if os.path.exists(OUT + '/llms.txt'):
+    _t = open(OUT + '/llms.txt', encoding='utf-8').read()
+    _n = re.sub(r'\n{3,}', '\n\n', _t)
+    if _n != _t: open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_n)

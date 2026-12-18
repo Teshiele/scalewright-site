@@ -100,6 +100,12 @@
    "publisher": "NRG Energy via OSTI (US DOE)",
    "date": "",
    "url": "https://www.osti.gov/biblio/1608572"
+  },
+  {
+   "title": "Petra Nova Parish Holdings project fact sheet, project number FE0003311",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2019-05",
+   "url": "https://www.netl.doe.gov/sites/default/files/netl-file/Petra_Nova.pdf"
   }
  ],
  "checked": "2026-12-15",
@@ -109,8 +115,10 @@
   "public_money": "yes",
   "nameplate": "partly",
   "approx": [
-   "cost_final_usd_m"
+   "cost_final_usd_m",
+   "years_to_first_plant"
   ],
-  "note": "About 3.5 million tonnes of CO2 captured over the 2017–2019 demonstration period (final technical report); part-funded by a DOE Clean Coal Power Initiative grant."
+  "note": "NETL's project fact sheet gives a total project value of $1,000,000,000, which it says includes costs outside the DOE-funded scope, with a DOE share of $190,132,425; the capture plant was designed for up to 1.4 million tonnes of CO2 a year, capturing 90 per cent of the CO2 in a 240 MWe-equivalent slipstream of flue gas, and commercial operation began on 10 January 2017. The DOE award ran from 1 June 2010 to 31 December 2019, so years to first plant is about seven, measured from the award rather than from the company. About 3.5 million tonnes of CO2 were captured over the 2017-2019 demonstration period (final technical report).",
+  "years_to_first_plant": 7
  }
 }

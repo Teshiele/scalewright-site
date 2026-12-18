@@ -1,0 +1,688 @@
+{
+ "family": "asphalt-and-bitumen",
+ "title": "Asphalt, bitumen and road materials",
+ "challenge": "Coat stone with a binder that is only workable hot, using a feed whose moisture and gradation change daily and a product that is judged years later on a road.",
+ "industries": [
+  "construction materials",
+  "infrastructure",
+  "recycling",
+  "chemicals"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Asphalt is made in the thousands of tonnes a day from equipment nobody calls novel, which is exactly why the scale-up failures here are quiet ones. The plant is a drier, a mixer and a dust collector, so a new binder, a higher recycled fraction or a lower production temperature arrives as a recipe change rather than as a project, and nothing in the plant tells you it has gone wrong: the mix leaves at temperature, the ticket prints, and the pavement cracks three winters later. The decisions that matter are whether the recipe is weighed or inferred, where the binder meets the flame, how much of the feed is material you did not buy, and whether the product can come apart in a storage tank. Every route below is commercial, so the question is never whether it works, but which measurement you are relying on and whether anyone is taking it.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "batch-pug-mill",
+   "name": "Batch plant: dry the aggregate, weigh it, mix a batch in a pug mill",
+   "summary": "A rotary drier heats and dries the aggregate, which is screened into hot bins and weighed, then dropped into a pug mill where the binder is added and mixed. Each batch is made and discharged on its own, so the recipe can change from one batch to the next.",
+   "unit_ops": [
+    "rotary aggregate drier",
+    "hot screens and weigh hoppers",
+    "pug mill mixer",
+    "binder tank and metering",
+    "primary dust collector plus baghouse or venturi scrubber"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The long-standing plant type for mixed and frequently changing work. EPA's AP-42 section 11.1 (December 2000) describes total mixing in the pug mill as under about 60 seconds, reclaimed material going either to a separate heated bin at newer plants or straight into the pug mill at older ones, and the drier as the largest ducted emission source, with hot-side equipment vented to a scavenger system.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "Nothing here is novel: the drier, screens and mixer are catalogue equipment with a century of practice behind them. Novelty in this family arrives through what is fed in, not through the plant.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Each batch is weighed, so the recipe is verifiable rather than inferred from feeder rates",
+    "Recipe changes between batches, which suits many small jobs in a day",
+    "Binder meets aggregate away from the burner flame, so organic emissions are lower than in a parallel-flow drum"
+   ],
+   "watch_outs": [
+    "Hot screens and bins are the bottleneck and the first thing to blind when the gradation drifts",
+    "Scavenger ductwork collects dust and organic aerosol and needs its own cleaning regime",
+    "Throughput is set by the batch cycle, so a long mix time for a modified binder cuts tonnes per hour directly"
+   ],
+   "failure_modes": [
+    "Drier burner tuned for dry aggregate cannot hold temperature when stockpile moisture rises, so the mix leaves cold",
+    "Hot-bin carryover between sizes shifts gradation without the weigh system showing it",
+    "Baghouse fines returned without control move the mix off its design binder film thickness"
+   ],
+   "control": [
+    "Weigh each batch and keep the records, since this is the one plant type where the recipe is directly measured",
+    "Meter stockpile moisture and set drier fuel from it rather than from the discharge temperature alone",
+    "Treat returned baghouse fines as an ingredient with a flow rate, not as housekeeping"
+   ],
+   "safety": [
+    "Rotary drier with an open flame and combustible dust in the same enclosure",
+    "Hot binder above 150 degrees C, with burn and fume exposure at the pug mill and tanker connections",
+    "AP-42 names cyclones, skimmers and settling chambers ahead of a fabric filter or venturi scrubber, so a filter failure puts both dust and organic aerosol to atmosphere"
+   ],
+   "patents": {
+    "note": "The patent record in plant design sits with the continuous drum designs rather than with the batch plant, which predates them.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the real stockpiles at their wettest and see whether the drier holds discharge temperature at full rate",
+    "Check hot-bin carryover by sampling each bin against the cold-feed gradation",
+    "Prove the mix cycle time with the stiffest binder you intend to sell, not with neat binder"
+   ],
+   "sources": [
+    "ap42-11-1"
+   ]
+  },
+  {
+   "id": "counterflow-drum",
+   "name": "Counterflow drum: dry with the gas going the other way, mix away from the flame",
+   "summary": "One rotating drum does the drying and the mixing, but the aggregate travels against the exhaust gas, and the binder, aggregate and reclaimed material are combined in a zone shielded from the burner. Production is continuous, set by feeder rates rather than by batches.",
+   "unit_ops": [
+    "counterflow rotary drum drier-mixer",
+    "cold feed bins and belt scales",
+    "shielded mixing zone or annular mixing chamber",
+    "binder metering",
+    "baghouse"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The dominant modern continuous design. AP-42 (December 2000) states that in counterflow plants material moves opposite to the exhaust and binder, aggregate and reclaimed material mix away from the hot gases, that organic emissions are likely lower than in a parallel-flow drum although the data do not confirm it, and that reclaimed content up to about 50 per cent has little observed effect. US5470146A (Standard Havens, granted 1995, priority 1986) claims an inclined drum with hot gas flowing against the aggregate and binder and recycle mixed in a separate annular zone around a central air tube, shielded from the flame.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "Continuous operation moves the risk from mixing to measurement: with no weighed batch, the recipe is only as good as the belt scales and the binder meter.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Highest tonnes per hour per dollar of plant for repeat work",
+    "Mixing zone is out of the flame path, so less binder is burnt and condensible emissions are lower than parallel flow",
+    "Takes high reclaimed content without the separate heated bin a batch plant needs"
+   ],
+   "watch_outs": [
+    "There is no weighed batch, so a drifting belt scale is an unmeasured recipe error",
+    "Recipe changes mid-run waste the material in the drum",
+    "The shielded zone only works while the flights and the shield are in shape; both wear"
+   ],
+   "failure_modes": [
+    "Belt scale or binder meter drift moves binder content without any alarm",
+    "Worn flights put aggregate into the gas path and overheat it, hardening the binder before it leaves the plant",
+    "Reclaimed material entering too near the flame burns and smokes, which is the parallel-flow problem reappearing in a counterflow plant"
+   ],
+   "control": [
+    "Calibrate the belt scales and binder meter against a weighed truck, and do it on a schedule, not after a complaint",
+    "Interlock binder flow to aggregate flow so a feeder stall cannot make a binder-rich slug",
+    "Inspect the flights and the shield on a wear schedule, because the emissions advantage is mechanical"
+   ],
+   "safety": [
+    "Burner and combustible dust inside one rotating enclosure",
+    "Condensible organics that pass the baghouse appear as visible plume after the stack",
+    "Hot binder lines and recirculation pumps around the mixing zone"
+   ],
+   "patents": {
+    "note": "Plant geometry is patented, and the shielded mixing zone is the claimed feature rather than the chemistry.",
+    "examples": [
+     {
+      "number": "US5470146A",
+      "title": "Countercurrent drum mixer asphalt plant",
+      "assignee": "Standard Havens Inc (current assignee Terex USA LLC)",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5470146A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Weigh a loaded truck against the plant's own ticket at full rate, then at half rate",
+    "Run your highest intended reclaimed percentage and sample the recovered binder for hardening",
+    "Watch the stack on a cold morning: condensibles show as plume where a datasheet shows nothing"
+   ],
+   "sources": [
+    "ap42-11-1",
+    "us5470146"
+   ]
+  },
+  {
+   "id": "parallel-flow-drum",
+   "name": "Parallel-flow drum: aggregate and gas travel together, mixing in the gas stream",
+   "summary": "The older continuous design, where aggregate moves in the same direction as the exhaust gas and the binder and reclaimed material enter midway down the drum, so mixing happens in the hot gas stream.",
+   "unit_ops": [
+    "parallel-flow rotary drum drier-mixer",
+    "cold feed bins and belt scales",
+    "mid-drum binder and recycle entry",
+    "baghouse or venturi scrubber",
+    "flame shields"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Still in service and still described by AP-42 (December 2000), which states that in parallel-flow plants the aggregate moves with the exhaust gases, binder and reclaimed material enter midway down the drum, organic emissions may be higher because mixing occurs in the hot gas stream, and organics that condense after the stack form what the industry calls blue smoke. It names flame shields and changes to the flights or to binder injection as the usual mitigations.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "A worked-out design whose weakness is understood: the plant is cheap and the emissions problem is structural rather than a fault to be tuned out.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Simple and cheap, with the drier and mixer in one shell",
+    "Well understood by crews and by regulators, with a long operating record",
+    "Where a plant already exists, modifications are known and documented"
+   ],
+   "watch_outs": [
+    "Binder meets the hot gas stream by design, so condensible organics are inherent, not a fault",
+    "Blue smoke is a permitting and neighbour problem before it is an engineering one",
+    "Hot gas contact ages the binder, which shows up later as cracking rather than as a plant alarm"
+   ],
+   "failure_modes": [
+    "Visible plume at the stack brings a permit limit into play with no process change having occurred",
+    "Binder injection too far up the drum burns binder and costs yield",
+    "Fines carried into the gas path overload the collector"
+   ],
+   "control": [
+    "Fit and maintain the flame shields AP-42 names, and treat injection point as a controlled setting",
+    "Monitor condensibles, not just particulate, because the collector catches dust and not vapour",
+    "Recover and test the binder from the mix, since hot gas ageing does not show in a temperature reading"
+   ],
+   "safety": [
+    "Highest organic emission of the three plant types in AP-42's description",
+    "Flame and binder in the same gas path",
+    "Visible emissions can mask a genuine upset, because the plume is normal here"
+   ],
+   "patents": {
+    "note": "The design predates the current patent generation; the newer patents in this family describe counterflow and warm-mix arrangements that work around its weakness.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure condensible as well as filterable emissions at full rate before committing to a permit",
+    "Recover binder from the finished mix and compare its stiffness with the tank sample",
+    "Test the blue smoke mitigations on the plant you actually have, not on the vendor's reference plant"
+   ],
+   "sources": [
+    "ap42-11-1"
+   ]
+  },
+  {
+   "id": "wma-foaming",
+   "name": "Warm mix by foaming: inject water into the hot binder and let it expand",
+   "summary": "A small, measured flow of water meets the hot binder, flashes and foams it, so the binder coats the aggregate at a lower temperature. The plant does the work; the binder specification need not change.",
+   "unit_ops": [
+    "water metering and injection",
+    "foaming expansion chamber or nozzle",
+    "modified binder injection into the drum or pug mill",
+    "drier at reduced discharge temperature"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The most widely retrofitted warm-mix route. The FHWA international scan chapter records water-based foaming systems running at about 90 to 100 degrees C with 0.1 to 1.0 per cent of a binder additive or hygroscopic filler depending on the system, one named system batch plants only and needing an extra burner, and one plant-side system using about one pound of water per ton of mix at 135 degrees C and retrofittable to some existing plants. US8201986B2 (Terex USA, granted 2012, priority 2008) claims a counter-flow drum plant with an expander that has no moving internal parts, where heated binder meets a flowing water ring and the foam is mixed by expansion flow diverters before distribution.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "One genuinely new step, and it is a water-injection step on a plant whose other equipment is unchanged. The novelty is small but it sits upstream of everything.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No change to the binder purchased, so no new supply chain",
+    "Retrofittable to some existing plants, which is why it spread",
+    "The Texas Transportation Institute review (December 2008) reports measured energy savings of 20 to 75 per cent on jobs where energy use was measured"
+   ],
+   "watch_outs": [
+    "Water in the mix is water in the mix: too much and it stays there",
+    "Lower drying temperature leaves more aggregate moisture, which is the real coating risk",
+    "Vendor energy and emissions claims are vendor claims; the 2008 review records a 30 per cent plant fuel and carbon dioxide reduction reported by one supplier and 55 per cent energy and 45 per cent carbon dioxide and sulphur dioxide reported by another"
+   ],
+   "failure_modes": [
+    "Foaming nozzle fouls or the water meter drifts, so coating quality changes with nothing visible in the mix",
+    "Residual aggregate moisture strips the binder from the stone months later",
+    "Cold mornings push the operator back to hot-mix temperatures, quietly ending the saving"
+   ],
+   "control": [
+    "Meter the water as a process variable with its own alarm, not as a utility",
+    "Measure aggregate moisture at the drier exit, not only at the stockpile",
+    "Record actual discharge temperature by load, because the saving only exists at the lower temperature"
+   ],
+   "safety": [
+    "Water meeting binder above 150 degrees C is a controlled foaming event at the nozzle and a violent one in a tank",
+    "Never let the injection line drain back into binder storage",
+    "The 2008 review notes a concern that moisture-based products could blind baghouses, and reports that it found no cases; treat it as an open item to watch rather than as settled"
+   ],
+   "patents": {
+    "note": "The foaming hardware is patented in detail, which is why the commercial systems are named products rather than generic practice.",
+    "examples": [
+     {
+      "number": "US8201986B2",
+      "title": "Warm mix asphalt production system and method",
+      "assignee": "Terex USA LLC (current assignee CMI Roadbuilding Ltd)",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8201986B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the plant at the warm-mix temperature with the wettest realistic stockpile and check coating and stripping",
+    "Verify the water rate independently of the control system's own reading",
+    "Compare measured fuel per tonne with the supplier's claim on your own plant before quoting it to anyone"
+   ],
+   "sources": [
+    "fhwa-wma-scan",
+    "tti-wma-2008",
+    "us8201986"
+   ]
+  },
+  {
+   "id": "wma-additive",
+   "name": "Warm mix by additive: wax, chemical or zeolite in the binder or the mix",
+   "summary": "Instead of foaming, an additive lowers binder viscosity or releases water inside the mix, so the same coating is achieved cooler. The plant barely changes; the recipe does.",
+   "unit_ops": [
+    "additive dosing into binder or into the mixer",
+    "binder tank with additive blending",
+    "drier at reduced discharge temperature"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The FHWA scan chapter records organic wax additives dosed at 2.5 per cent of binder in Germany and 1.0 to 1.5 per cent in the United States, with production 20 to 30 degrees below hot mix and 30 to 40 degrees for one product; a chemical additive system running at 85 to 115 degrees C; and water-bearing zeolites at about 0.25 to 0.3 per cent by mix weight, each giving 20 to 30 degrees of reduction. The 2008 Texas Transportation Institute review records that one chemical system needs no plant modifications while others need significant ones or a specially built distributor.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "A dosing step rather than a unit operation, but it changes the product specification, so the approval route is the slow part rather than the plant work.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Little or no plant modification for some products, which keeps the capital at nearly nothing",
+    "Dosage is small and measurable, so quality control is a weighing problem",
+    "Works on batch and continuous plants alike"
+   ],
+   "watch_outs": [
+    "The additive is a per-tonne cost for ever, where foaming hardware is paid once",
+    "A wax that lowers viscosity hot can stiffen the binder cold",
+    "Zeolites release water inside the mix, so the same residual moisture question as foaming applies"
+   ],
+   "failure_modes": [
+    "Dosing pump drift changes the binder specification with no visible effect at the plant",
+    "Additive separates in storage, so the first and last tonnes of a tank differ",
+    "Low-temperature cracking appears a winter later, long after the job is accepted"
+   ],
+   "control": [
+    "Dose by mass against tonnage and reconcile the drum count against production",
+    "Sample binder from the tank at the start and end of a campaign, not only on delivery",
+    "Keep the binder grade check on the dosed binder, since that is what is being sold"
+   ],
+   "safety": [
+    "Hot binder handling is unchanged; additive handling adds dust or molten pastille exposure",
+    "Zeolite addition releases water inside a hot mixer, so confirm venting",
+    "Supplier datasheet claims on temperature reduction are vendor claims until measured on your plant"
+   ],
+   "patents": {
+    "note": "The named additive products are proprietary formulations; their patents are chemistry patents rather than plant patents, so plant design is usually free and the additive is bought.",
+    "examples": []
+   },
+   "first_tests": [
+    "Dose at the supplier's rate and run the full binder grading on the result, including the low-temperature grade",
+    "Hold a dosed tank for its realistic standing time and resample for separation",
+    "Compare coating at the lowest temperature you intend to produce at, not at the mid-range"
+   ],
+   "sources": [
+    "fhwa-wma-scan",
+    "tti-wma-2008"
+   ]
+  },
+  {
+   "id": "high-rap",
+   "name": "High reclaimed content: feed milled pavement back as both stone and binder",
+   "summary": "Milled pavement is screened or crushed, sometimes separated into size fractions, and fed back into the plant, where its aged binder counts towards the binder in the new mix. The higher the fraction, the more the recipe is set by material you did not buy.",
+   "unit_ops": [
+    "reclaimed material crushing and screening",
+    "fractionation into coarse and fine stockpiles",
+    "separate heated bin or mid-drum entry",
+    "softer virgin binder or recycling agent dosing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Ordinary practice at modest percentages and established at high ones. The FHWA technical brief of July 2021 records an average reclaimed content of 21.1 per cent by weight reported by the national association, several state agencies reporting good performance at 35 to 50 per cent, and one state allowing up to 55 per cent in surface mixes and 65 per cent in base and shoulder mixes. It records that fractionation increases allowable content by 10 per cent in one state's judgement, that one state specifies softer binders as reclaimed content rises, and that two others allow recycling agents.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The feed is a variable raw material with its own gradation, moisture and aged binder content, so the balance that is hardest to close is the binder balance, not the mass balance.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Replaces both purchased stone and purchased binder, so it pays twice",
+    "The FHWA brief records one state finding 30 to 50 per cent mixes performing better than mixes without reclaimed material",
+    "No new unit operation at modest percentages: screens and a bin"
+   ],
+   "watch_outs": [
+    "Aged binder is stiffer, and the brief states plainly that recycled content can increase cracking susceptibility",
+    "Reclaimed stockpiles carry moisture that must be driven off with heat you are trying to save",
+    "Another state found no statistical difference above 20 per cent, so the performance case is not uniform across agencies"
+   ],
+   "failure_modes": [
+    "Unfractionated stockpile sends the gradation and the binder content in opposite directions",
+    "Overheating the reclaimed material to dry it ages the recovered binder further",
+    "A warm-mix temperature and a high reclaimed fraction together leave the aged binder unmobilised, so the mix is stone glued by new binder alone"
+   ],
+   "control": [
+    "Fractionate before assuming a percentage: the brief's 10 per cent allowance increase is an agency's judgement on exactly this point",
+    "Test the recovered binder blend, not the virgin binder, when choosing grade or a recycling agent",
+    "Hold reclaimed stockpiles under cover, because moisture is the hidden fuel cost"
+   ],
+   "safety": [
+    "Reclaimed stockpiles can contain coal tar from old pavements and must be characterised before use",
+    "Drier and dust handling unchanged, but with a wetter and more variable feed",
+    "Temperature caps exist for a reason: the brief records one state capping warm-mix production at 305 degrees Fahrenheit for polymer-modified and 285 for neat binder"
+   ],
+   "patents": {
+    "note": "Reclaimed handling patents are old and largely expired; the commercial constraint here is the agency specification, not freedom to operate.",
+    "examples": []
+   },
+   "first_tests": [
+    "Fractionate a stockpile and measure gradation and binder content of each fraction before designing the mix",
+    "Recover and grade the blended binder at your intended percentage",
+    "Produce at your lowest intended temperature and highest reclaimed percentage together, which is the combination that fails"
+   ],
+   "sources": [
+    "fhwa-rap-2021",
+    "ap42-11-1"
+   ]
+  },
+  {
+   "id": "cold-recycling",
+   "name": "Cold recycling: treat milled pavement with emulsion or foamed bitumen, no drier at all",
+   "summary": "Milled material is mixed cold with a bituminous recycling agent, either on the road behind the milling machine or at a central plant, and laid as a base. Nothing is dried or heated, so the water has to leave by curing rather than by burner.",
+   "unit_ops": [
+    "milling, crushing and screening",
+    "emulsion or foamed bitumen mixing unit",
+    "cold central plant or train-mounted mixer",
+    "placing and compaction",
+    "curing before cover"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Established agency practice in several forms. The FHWA technical brief of July 2023 describes cold in-place recycling to a depth of about four inches, treated with asphalt cement, emulsion or foamed asphalt and replaced as base, with agencies allowing traffic after about two hours and requiring cover within fourteen days in one case and after at least three days in others, and moisture limits of 2.5 to 3.0 per cent or half of optimum moisture content. It describes cold central plant recycling as the same treatment with the milled material taken to a central plant, with matching curing criteria, and notes that one state agency limits its use.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "Curing is the step that carries the risk, and it is the one step that cannot be instrumented the way a drier can. The brief states plainly that weather can significantly affect production and curing.",
+    "waste_typical": 0
+   },
+   "strengths": [
+    "No drying fuel at all, which is the largest single energy item in the hot routes",
+    "Material stays on or near the site, so haulage falls with it",
+    "Central plant version separates the mixing from the weather on the road, which is why agencies specify both"
+   ],
+   "watch_outs": [
+    "Strength arrives with curing, not with compaction, so early trafficking is a judgement call",
+    "Moisture limits are tight and are stated as percentages, so the stockpile controls the job",
+    "The brief gives no production rates for either the in-place or the central plant version, so plan from your own trial"
+   ],
+   "failure_modes": [
+    "Cover placed before curing traps water and the base never reaches strength",
+    "A wet spell during curing turns a passing trial into a failing job with no process change",
+    "Variable milled feed gives variable binder demand, and the emulsion rate does not follow it"
+   ],
+   "control": [
+    "Treat curing time as a specification with a measurement, not as a wait",
+    "Control feed moisture to the stated limit before adjusting the agent rate",
+    "Use the central plant version where the schedule cannot absorb weather risk"
+   ],
+   "safety": [
+    "Cold process, so no hot binder exposure on the road, but emulsion and foamed bitumen handling at the plant still is hot work",
+    "Traffic management during the curing window is the main hazard, because the surface carries traffic before full strength",
+    "Full-depth reclamation with cement is a different hazard set again: the brief notes excess portland cement causes cracking"
+   ],
+   "patents": {
+    "note": "Train and mixer designs are proprietary, but the recycling agents and the method are ordinary agency practice.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a trial section through a realistic weather window and measure strength gain against time, not against passes",
+    "Check feed moisture against the agency limit on the actual milled material",
+    "Compare the in-place and central plant versions on the same material before choosing"
+   ],
+   "sources": [
+    "fhwa-recycling-2023"
+   ]
+  },
+  {
+   "id": "rubber-modified-binder",
+   "name": "Rubber-modified binder: field blend, terminal blend, or rubber as aggregate",
+   "summary": "Ground tyre rubber is either reacted into the binder, on site or at a supplier terminal, or added at the mixer in place of fine aggregate. Which one you choose decides whether you are making a binder or making a mix.",
+   "unit_ops": [
+    "crumb rubber storage and metering",
+    "blending and digestion tank with agitation",
+    "recirculation pumps",
+    "binder storage with continuous agitation",
+    "or dry addition at the mix plant"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "All three are in agency use. The FHWA technical brief of September 2014 records field blending of coarser rubber, 10 to 14 mesh, at 175 to 200 degrees C for 45 to 60 minutes at typically 15 to 22 per cent rubber by weight of the blend, with viscosity rising as the rubber swells then falling slightly with longer digestion; terminal blending of finer rubber, minus 30 mesh, at typically 5 to 10 per cent of total binder, which can be graded as a performance-grade binder and used in dense-graded mixes; and the dry process, 4 to 18 mesh, added at the mix plant like reclaimed material and needing gap-graded mixes. US7446139B2 (Innophos, granted 2008, priority 2005) claims heating neat asphalt to about 120 to 200 degrees C and adding acid, synthetic polymer or crumb rubber in sequence with high or low shear mixing, with crumb rubber at about 0.5 to 25 per cent by weight.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "Field blending adds a reaction step with a time constant, run on a site rather than in a plant. Terminal blending moves that step to someone whose business is binder, which is the whole argument for it.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Uses a waste stream at a scale that matters, and the field-blend dosage is high",
+    "Terminal blend arrives as a graded binder, so the mix design problem shrinks to an ordinary one",
+    "Dry process needs no binder plant at all"
+   ],
+   "watch_outs": [
+    "Rubber settles: the 2014 brief states that storage needs agitation, with continuous paddles and recirculation pumps, and that tanks should be cleaned",
+    "Field-blend quality control is described in the brief as significant, which is a warning about the site, not the chemistry",
+    "Field blends and dry process both need gap- or open-graded aggregate to make room for the rubber"
+   ],
+   "failure_modes": [
+    "Digestion held too long or too hot moves viscosity away from specification with no recipe change",
+    "Settled rubber gives a binder-rich first draw and a lean last draw from the same tank",
+    "Dry-process rubber that does not react behaves as an elastic aggregate and the mat ravels"
+   ],
+   "control": [
+    "Treat digestion time and temperature as controlled variables with records, since the brief's 45 to 60 minutes is a process window",
+    "Keep agitation running and prove it, because a stopped agitator is invisible from outside the tank",
+    "For terminal blend, buy to a performance grade and test on receipt like any other binder"
+   ],
+   "safety": [
+    "The brief states that higher temperatures can cause odours and smoke and that worker safety must be considered",
+    "Hot binder with a swelling solid in it, so tank level and foaming behaviour differ from neat binder",
+    "The brief notes that patented processes may need special consideration on federal-aid projects, which is a procurement rather than a safety point"
+   ],
+   "patents": {
+    "note": "This is the one route in the family where the method itself is claimed, so check freedom to operate before specifying a named process.",
+    "examples": [
+     {
+      "number": "US7446139B2",
+      "title": "Modified asphalt binder material using crumb rubber and methods of manufacturing a modified asphalt binder",
+      "assignee": "Innophos, Inc.",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7446139B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Blend at your intended dosage and track viscosity through the whole digestion window, past the peak",
+    "Stop the agitator deliberately in a trial tank and measure the first and last draw",
+    "Compare a terminal-blend binder and a field blend in the same mix before choosing the route"
+   ],
+   "sources": [
+    "fhwa-rubber-2014",
+    "us7446139"
+   ]
+  },
+  {
+   "id": "polymer-modified-binder",
+   "name": "Polymer-modified binder: high-shear milling of elastomer into bitumen",
+   "summary": "An elastomer, usually a styrene block copolymer, is milled into hot bitumen at high shear until it swells and forms a continuous network. The product is a different material from its ingredients, and it can come apart again in storage.",
+   "unit_ops": [
+    "polymer feeding into hot bitumen",
+    "high-shear mill",
+    "digestion and swelling tank with agitation",
+    "optional sulphur crosslinking",
+    "storage-stability testing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard supply for heavily trafficked and extreme-climate pavements. The 2023 Frontiers in Materials review records typical dosages of 4.5 to 9 per cent for styrene-butadiene-styrene and single-figure percentages for other polymers, high-shear mixing at 170 to 180 degrees C and 500 to 5000 revolutions per minute for 30 to 90 minutes, storage stability assessed by the aluminium tube test at 163 degrees C for 48 hours then 10 degrees C for four hours, with a softening-point difference under 2.2 degrees C taken as compatible, and small sulphur additions of about 0.03 to 0.15 per cent reported to improve compatibility by forming chemical links.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "note": "Two new steps, milling and digestion, and a product whose specification can drift in a tank. The balance closes; the specification is what moves.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Transforms the binder's performance range rather than nudging it",
+    "Well-characterised test methods exist for both the product and its stability",
+    "Supplied as a graded binder, so the mix plant does not change"
+   ],
+   "watch_outs": [
+    "The review states that polymer tends to float, which is the storage failure in one line",
+    "Stiffening can hurt low-temperature performance, so the high-temperature gain is not free",
+    "Ageing degrades the polymer, and the review reports one study finding sulphur-crosslinked binder more vulnerable to ageing"
+   ],
+   "failure_modes": [
+    "Insufficient shear or digestion leaves undispersed polymer that the softening-point test may not catch at the tube's top",
+    "Hot storage without agitation separates the blend, so the tank does what the stability test was meant to predict",
+    "Over-crosslinking gels the binder in the tank"
+   ],
+   "control": [
+    "Run the storage-stability test on the real standing time, not only the standard 48 hours",
+    "Keep the mill's shear rate and the digestion time as recorded process variables within the review's reported windows",
+    "The review's authors propose measuring the centrepiece of the stability tube as well as the ends; treat the standard test as a floor"
+   ],
+   "safety": [
+    "Hot bitumen at 170 to 180 degrees C with a high-shear machine running in it",
+    "Sulphur addition to hot bitumen releases hydrogen sulphide and must be designed for, not improvised",
+    "Polymer dust and pastille handling at the feed point"
+   ],
+   "patents": {
+    "note": "Formulation and crosslinking patents are dense in this area, and named products are proprietary; the milling equipment itself is generic.",
+    "examples": []
+   },
+   "first_tests": [
+    "Mill at the low end of the reported shear and time windows, then the high end, and compare dispersion",
+    "Hold the product for your real storage time and test top, middle and bottom",
+    "Grade the blend at both ends of the temperature range, because the low-temperature grade is where the cost of stiffening shows"
+   ],
+   "sources": [
+    "alnadish-2023"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Many small jobs a day, changing recipes, modest reclaimed content",
+   "prefer": "batch-pug-mill",
+   "why": "Each batch is weighed, so the recipe is measured rather than inferred, and the recipe can change between batches at no cost."
+  },
+  {
+   "if": "Steady high tonnage of a few mixes, with high reclaimed content",
+   "prefer": "counterflow-drum with high-rap",
+   "why": "Continuous production is cheaper per tonne, mixing sits away from the flame, and AP-42 records reclaimed content to about 50 per cent having little observed effect in this design."
+  },
+  {
+   "if": "Fuel and emissions are the binding constraint and the plant already exists",
+   "prefer": "wma-foaming, else wma-additive",
+   "why": "Foaming is retrofittable to some plants with no change to the binder bought; additives cost per tonne for ever but need little or no plant work."
+  },
+  {
+   "if": "The pavement is being rebuilt and haulage dominates the cost",
+   "prefer": "cold-recycling",
+   "why": "No drying fuel at all and the material stays on site, at the price of a curing window that the weather controls."
+  },
+  {
+   "if": "A performance binder is needed and there is no blending plant",
+   "prefer": "polymer-modified-binder or the terminal-blend form of rubber-modified-binder, bought in",
+   "why": "Both arrive as a graded binder, so the modification risk sits with a supplier whose business is binder rather than with a mix plant."
+  },
+  {
+   "if": "Tyre rubber must be used at a high dosage",
+   "prefer": "rubber-modified-binder by field blend",
+   "why": "Field blending carries 15 to 22 per cent rubber by weight of blend against 5 to 10 per cent of total binder for terminal blend, but it puts a reaction step on a site."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A measured comparison of condensible organic emissions between counterflow and parallel-flow drum plants",
+   "why_thin": "AP-42 states that organic emissions from counterflow plants are likely lower than from parallel-flow plants, but that the data do not confirm it.",
+   "source": "ap42-11-1"
+  },
+  {
+   "idea": "Whether moisture-based warm-mix products blind baghouses in long service",
+   "why_thin": "The 2008 Texas Transportation Institute review records the concern among engineers and states that it found no reports of it happening, which leaves the question open rather than answered.",
+   "source": "tti-wma-2008"
+  },
+  {
+   "idea": "Production rates for cold in-place and cold central plant recycling",
+   "why_thin": "The 2023 FHWA technical brief gives curing criteria, depths and moisture limits but states no production rates for either, so planning rests on local trials.",
+   "source": "fhwa-recycling-2023"
+  },
+  {
+   "idea": "Why agencies disagree about high reclaimed content",
+   "why_thin": "The 2021 FHWA brief records one state finding 30 to 50 per cent mixes performing better than mixes without reclaimed material and another finding no statistical difference above 20 per cent, with no explanation of the difference.",
+   "source": "fhwa-rap-2021"
+  },
+  {
+   "idea": "How the mixing protocol interacts with nanomaterial modifiers in bitumen",
+   "why_thin": "The 2023 Frontiers in Materials review names a lack of data on how the mixing protocol affects nanomaterial addition.",
+   "source": "alnadish-2023"
+  }
+ ],
+ "source_list": {
+  "ap42-11-1": {
+   "title": "AP-42, Section 11.1: Hot Mix Asphalt Plants",
+   "publisher": "United States Environmental Protection Agency",
+   "year": 2000,
+   "url": "https://gaftp.epa.gov/ap42/ch11/s01/final/c11s01_dec2000.pdf"
+  },
+  "tti-wma-2008": {
+   "title": "A Review of Warm Mix Asphalt (SWUTC/08/473700-00080-1)",
+   "publisher": "Texas Transportation Institute, Texas A&M University System",
+   "year": 2008,
+   "url": "https://rosap.ntl.bts.gov/view/dot/16887/dot_16887_DS1.pdf"
+  },
+  "fhwa-wma-scan": {
+   "title": "Warm Mix Asphalt technologies (scan report chapter, PL-08-007)",
+   "publisher": "Federal Highway Administration, Office of International Programs",
+   "year": 2014,
+   "url": "https://international.fhwa.dot.gov/pubs/pl08007/wma_08_03.cfm"
+  },
+  "fhwa-rap-2021": {
+   "title": "Responsible Use of Reclaimed Asphalt Pavement in Asphalt Mixtures (FHWA-HIF-22-003)",
+   "publisher": "Federal Highway Administration",
+   "year": 2021,
+   "url": "https://www.fhwa.dot.gov/pavement/asphalt/pubs/hif22003.pdf"
+  },
+  "fhwa-recycling-2023": {
+   "title": "Asphalt Pavement Recycling Technologies (FHWA-HIF-23-036)",
+   "publisher": "Federal Highway Administration",
+   "year": 2023,
+   "url": "https://www.fhwa.dot.gov/pavement/recycling/apiprt/HIF_Asphalt_Pavement_Recycling_Technologies_Tech_Brief.pdf"
+  },
+  "fhwa-rubber-2014": {
+   "title": "The Use of Recycled Tire Rubber to Modify Asphalt Binder and Mixtures (FHWA-HIF-14-015)",
+   "publisher": "Federal Highway Administration",
+   "year": 2014,
+   "url": "https://www.fhwa.dot.gov/pavement/pubs/hif14015.pdf"
+  },
+  "alnadish-2023": {
+   "title": "A bibliometric analysis and review on the performance of polymer-modified bitumen",
+   "publisher": "Frontiers in Materials 10, 1225830 (Alnadish, Katman, Ibrahim, Gamil and Mashaan)",
+   "year": 2023,
+   "url": "https://www.frontiersin.org/journals/materials/articles/10.3389/fmats.2023.1225830/pdf"
+  },
+  "us8201986": {
+   "title": "US8201986B2, Warm mix asphalt production system and method (Terex USA; now CMI Roadbuilding)",
+   "publisher": "Google Patents",
+   "year": 2012,
+   "url": "https://patents.google.com/patent/US8201986B2/en"
+  },
+  "us5470146": {
+   "title": "US5470146A, Countercurrent drum mixer asphalt plant (Standard Havens; now Terex USA)",
+   "publisher": "Google Patents",
+   "year": 1995,
+   "url": "https://patents.google.com/patent/US5470146A/en"
+  },
+  "us7446139": {
+   "title": "US7446139B2, Modified asphalt binder material using crumb rubber and methods of manufacturing a modified asphalt binder (Innophos)",
+   "publisher": "Google Patents",
+   "year": 2008,
+   "url": "https://patents.google.com/patent/US7446139B2/en"
+  }
+ }
+}

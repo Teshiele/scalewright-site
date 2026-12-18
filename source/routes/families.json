@@ -543,7 +543,7 @@
    "id": "selective-oxidation",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Selective oxidation with air, oxygen or peroxide",
    "challenge": "Take a hydrocarbon or alcohol part-way to the product you want without burning it, with a flammable mixture and a runaway to design against.",
    "sectors": [
@@ -555,7 +555,7 @@
    "id": "halogenation-and-fluorination",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Halogenation and fluorination",
    "challenge": "Put a halogen where you want it, handle hydrogen fluoride, chlorine and their waste streams, and keep selectivity at scale.",
    "sectors": [
@@ -568,7 +568,7 @@
    "id": "amination-and-reductive-amination",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Amination and reductive amination",
    "challenge": "Make an amine at scale with hydrogen, ammonia or a borohydride, and separate the mixture of mono, di and tri products.",
    "sectors": [
@@ -580,7 +580,7 @@
    "id": "esterification-and-transesterification",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Esterification and transesterification",
    "challenge": "Drive an equilibrium reaction to completion, pull off the water or alcohol, and purify an ester a customer will accept.",
    "sectors": [
@@ -593,7 +593,7 @@
    "id": "photochemistry-and-photoredox",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Photochemistry and photoredox",
    "challenge": "Get light into a reacting mixture at the same intensity everywhere as the vessel grows, and manage the lamps, heat and fouling.",
    "sectors": [
@@ -2725,7 +2725,7 @@
    "id": "precast-and-concrete-products",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Precast concrete and concrete products",
    "challenge": "Cast, cure and handle heavy units to strength and dimension, where curing conditions are the process.",
    "sectors": [
@@ -2737,7 +2737,7 @@
    "id": "bricks-and-ceramic-building",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Bricks, tiles and heavy clay",
    "challenge": "Fire clay products continuously, where drying cracks and kiln schedules decide the yield.",
    "sectors": [
@@ -2749,7 +2749,7 @@
    "id": "insulation-and-boards",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Insulation, boards and panels",
    "challenge": "Foam, press or spin a board to thermal and fire performance, at a price per square metre.",
    "sectors": [
@@ -2761,7 +2761,7 @@
    "id": "gypsum-and-plasterboard",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Gypsum and plasterboard",
    "challenge": "Calcine, slurry and set a board on a continuous line that is forgiving of nothing.",
    "sectors": [
@@ -2773,7 +2773,7 @@
    "id": "asphalt-and-bitumen",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Asphalt, bitumen and road materials",
    "challenge": "Blend and modify binders to a performance grade, with temperature and emissions governing the plant.",
    "sectors": [

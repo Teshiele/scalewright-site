@@ -1,0 +1,68 @@
+{
+ "slug": "aircapture-aizawa-fukushima-dac",
+ "name": "Direct air capture unit at AIZAWA Concrete's Fukushima RDM Center",
+ "org": "Aircapture, with AIZAWA Concrete Corporation and NGK Insulators",
+ "tech": "Containerised solid-sorbent direct air capture, with the captured carbon dioxide mineralised into concrete; the 2026 phase replaces pellet sorbents with honeycomb ceramic substrates",
+ "sector": "carbon",
+ "country": "Japan",
+ "place": "AIZAWA Concrete's Fukushima RDM Center, Fukushima Prefecture; the town is not published",
+ "lat": 37.75,
+ "lon": 140.47,
+ "status": "ramping",
+ "gate": "C",
+ "capacity": "No capture capacity has been published for this unit by any party. The site is described as a research, development and manufacturing centre that already runs carbon dioxide mineralisation experiments.",
+ "target": "Testing of capture performance, operating characteristics and durability under real conditions with the ceramic sorbent",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "ramp-up",
+  "quality",
+  "market",
+  "partner"
+ ],
+ "why": "A direct air capture unit whose entire output goes into the concrete made beside it is the cleanest test there is of whether capture pays: there is no transport, no storage contract and no credit market in between. It is also a test of a supply problem rather than a climate one, since Japanese concrete makers need high-purity carbon dioxide and report difficulty buying it. Watch for the first published tonnage, which after more than a year still does not exist.",
+ "updates": [
+  {
+   "date": "2025-09-24",
+   "status": "building",
+   "text": "Aircapture and AIZAWA were reported as installing a containerised direct air capture system at AIZAWA's Fukushima research and development hub, with installation slated for completion by the end of 2025. The captured carbon dioxide is injected into manufacturing wastewater to form calcium carbonate, which AIZAWA reuses as a raw material for new concrete. The report also framed the project against a carbon dioxide supply shortage affecting Japanese concrete makers. No capture capacity was given.",
+   "src": [
+    "carbonherald-2025"
+   ]
+  },
+  {
+   "date": "2026-08-25",
+   "status": "ramping",
+   "text": "NGK Insulators announced that a joint demonstration had begun at AIZAWA Concrete's Fukushima RDM Center, with Aircapture having designed, supplied and commissioned a system that uses NGK's honeycomb-structured ceramic substrates in place of pellet-based sorbents. The system is being tested under real operating conditions for capture performance, operating characteristics and durability, and the captured carbon dioxide is being evaluated for use in concrete manufacturing and for permanent storage in building materials. No project start date and still no capture capacity were given.",
+   "src": [
+    "ngk-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "carbonherald-2025",
+   "title": "Aircapture launches first commercial DAC system in Japan",
+   "publisher": "Carbon Herald",
+   "date": "2025-09-24",
+   "url": "https://carbonherald.com/aircapture-launches-first-commercial-dac-system-in-japan/"
+  },
+  {
+   "id": "ngk-2026",
+   "title": "Aircapture and NGK begin joint DAC demonstration project at AIZAWA Concrete",
+   "publisher": "NGK Insulators, via Mynewsdesk",
+   "date": "2026-08-25",
+   "url": "https://www.mynewsdesk.com/ngk/pressreleases/aircapture-and-ngk-begin-joint-dac-demonstration-project-at-aizawa-concrete-3462012"
+  }
+ ],
+ "vendor": "Everything published about this unit comes from the three companies involved or from trade coverage of their announcements. The description of the first phase as commercial is the headline of a trade article whose own text does not confirm the unit was operating. The exact location within Fukushima Prefecture is not published, so the coordinates are the prefecture's, not the site's.",
+ "seats": {
+  "investor": "Two announcements a year apart and no tonnage in either. A capture project with no published capacity cannot be modelled, whatever its partners are worth.",
+  "board": "The first phase was called commercial in a headline and a demonstration in the follow-up. Ask which it is before repeating either word.",
+  "cto-founder": "Changing the sorbent form from pellets to a ceramic honeycomb mid-project is a redesign, not a tweak. It suggests the first form had a pressure drop or durability problem worth asking about.",
+  "engineer": "Capture at ambient concentration feeding straight into wastewater mineralisation: the interface between the two is where the real operating window will be found.",
+  "scientist": "A honeycomb substrate changes the mass transfer and the thermal mass of the sorbent bed together. Durability under real humidity swings is the question being tested.",
+  "policy": "Japan's concrete makers report a shortage of high-purity carbon dioxide, so capture here substitutes for an industrial gas supply rather than for an emission."
+ },
+ "checked": "2026-12-18"
+}

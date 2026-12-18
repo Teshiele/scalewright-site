@@ -1,0 +1,68 @@
+{
+ "slug": "orano-med-atlab-indianapolis",
+ "name": "ATLab Indianapolis, lead-212 radiopharmaceutical plant",
+ "org": "Orano Med, part of the Orano group",
+ "tech": "Industrial-scale production of lead-212 based radioligand therapies (targeted alpha therapy)",
+ "sector": "pharma",
+ "country": "United States",
+ "place": "Brownsburg, near Indianapolis, Indiana",
+ "lat": 39.84,
+ "lon": -86.4,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Company figures: over 30,000 square feet, about 2,800 square metres, and 25 direct jobs. Orano Med stated an expectation of 10,000 doses a year worldwide from 2025 across this plant and its Valenciennes plant together, with an ambition of ten times that by the end of the decade. No capacity has been published for Indianapolis on its own.",
+ "target": "Supply of lead-212 radioligand therapies for distribution in North America",
+ "watch": [
+  "scale-physics",
+  "ramp-up",
+  "quality",
+  "policy",
+  "market",
+  "partner"
+ ],
+ "why": "Orano Med calls this the world's first industrial-scale manufacturing facility for lead-212 radiopharmaceuticals, so it is a first of its kind rather than a regional first. The scale-up problem is unusual: lead-212 has a half-life measured in hours, so the plant cannot hold stock, and capacity is set by how fast doses can be made and delivered rather than by how much can be stored. The public record also disagrees with itself on status, which is why this plant is coded as commissioning.",
+ "updates": [
+  {
+   "date": "2024-06-06",
+   "status": "commissioning",
+   "text": "Orano inaugurated ATLab Indianapolis at Brownsburg, Indiana, describing it as the world's first industrial-scale lead-212 radiopharmaceuticals manufacturing facility, for therapies distributed in North America. The release gives a $20 million investment, over 30,000 square feet and 25 direct jobs, and states that with the Valenciennes plant in France, under construction since 2023, Orano Med expected to make 10,000 doses a year worldwide from 2025 and aimed for ten times that by the end of the decade. No separate capacity figure was given for Indianapolis, and no clean room or line count was published.",
+   "src": [
+    "orano-2024"
+   ]
+  },
+  {
+   "date": "2026-10-05",
+   "status": "commissioning",
+   "text": "Reporting on the inauguration of the sister plant at Valenciennes, World Nuclear News stated that a similar production facility is also being commissioned in Indianapolis. More than two years after its own inauguration the Indianapolis plant is therefore still described in the public record as being commissioned, and no production volume for it has been published, so it is held at commissioning here rather than moved to operating.",
+   "src": [
+    "wnn-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "orano-2024",
+   "title": "Orano Med inaugurates world's first industrial-scale lead-212 radiopharmaceuticals manufacturing facility",
+   "publisher": "Orano Group",
+   "date": "2024-06-06",
+   "url": "https://orano.group/en/news/news-group/2024/june/orano-med-inaugurates-world-s-first-industrial-scale-lead-212-radiopharmaceuticals-manufacturing-facility"
+  },
+  {
+   "id": "wnn-2026",
+   "title": "Orano inaugurates lead-212 production facility",
+   "publisher": "World Nuclear News",
+   "date": "2026-10-05",
+   "url": "https://world-nuclear-news.org/articles/orano-inaugurates-lead-212-production-facility"
+  }
+ ],
+ "vendor": "The $20 million investment, the floor area, the 25 jobs, the 10,000 doses a year from 2025 and the ten-fold ambition are all the company's own figures, and the dose figure covers two plants together. The claim to be the world's first industrial-scale lead-212 facility is the company's own.",
+ "seats": {
+  "investor": "$20 million and 25 jobs is a small plant for a world first. The only capacity figure published covers two plants together, so a per-plant model has to be built from nothing.",
+  "board": "The company inaugurated the plant in June 2024 and the public record still called it being commissioned in October 2026. Ask what has to be true before it is producing at rate.",
+  "cto-founder": "Lead-212 cannot be stockpiled, so the plant's capacity is really a logistics figure. Capacity questions here are delivery questions.",
+  "engineer": "Radiopharmaceutical production in hot cells with a short half-life product: batch time, release testing and transport all sit inside the shelf life.",
+  "scientist": "A targeted alpha therapy supply chain at industrial scale decides which lead-212 programmes can run clinical trials at all.",
+  "policy": "A first-of-a-kind radiopharmaceutical plant in Indiana, with its sister plant in France. Watch whether published dose volumes ever appear."
+ },
+ "checked": "2026-12-18"
+}

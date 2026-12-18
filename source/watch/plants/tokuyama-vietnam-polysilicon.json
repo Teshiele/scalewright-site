@@ -1,0 +1,68 @@
+{
+ "slug": "tokuyama-vietnam-polysilicon",
+ "name": "Tokuyama Vietnam polysilicon plant, Phu My 3",
+ "org": "Tokuyama Vietnam, a subsidiary of Tokuyama Corporation",
+ "tech": "Final-stage processing of high-purity polysilicon for semiconductor wafers: grinding, cleaning and analysis of polysilicon rods",
+ "sector": "semis",
+ "country": "Vietnam",
+ "place": "Phu My 3 Specialised Industrial Park, Phu My, in the area of Ba Ria-Vung Tau now administered as part of Ho Chi Minh City",
+ "lat": 10.57,
+ "lon": 107.05,
+ "status": "commissioning",
+ "gate": "D",
+ "capacity": "Company and press figures: a site of 50,000 square metres with a maximum capacity of 4,955 tonnes of polysilicon a year, built for more than US$60 million. A separate report of the same inauguration puts the eventual rate at about 4,000 tonnes a year and says commercial production is scheduled to begin in 2027 after a trial period; that report prints no date on its page, so the lower figure is recorded as reported and not reconciled.",
+ "target": "Commercial production after the trial period, reported as scheduled for 2027",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "timing",
+  "market",
+  "unit-economics"
+ ],
+ "why": "Polysilicon for semiconductors is one of the few materials where the last step, breaking rods into pieces without touching metal, decides whether the product meets specification at all, and it is still done largely by hand. The plant is also a test of whether a Japanese producer can move that step out of Japan: the project was first announced in 2023 at about half the eventual cost, and the capacity now published is roughly fifty times the area's own prior output of nothing. Watch the gap between inauguration and commercial production, which the company itself puts at more than a year.",
+ "updates": [
+  {
+   "date": "2023-08-18",
+   "status": "planned",
+   "text": "Tokuyama was reported as planning a US$30 million polysilicon plant on a five-hectare site in Phu My 3 Industrial Park in Ba Ria-Vung Tau province, using metallic silicon to make polycrystalline silicon for semiconductors and solar cells, after signing a memorandum of understanding the previous month on leasing the land. No capacity and no construction timeline were given.",
+   "src": [
+    "investor-2023"
+   ]
+  },
+  {
+   "date": "2026-08-14",
+   "status": "commissioning",
+   "text": "Tokuyama Vietnam held an inauguration ceremony on 13 August 2026 for the plant in Phu My 3 Specialised Industrial Park, reported at more than US$60 million, 50,000 square metres and a maximum 4,955 tonnes a year of high-purity polysilicon, with the subsidiary handling the final stage of production and sales in Vietnam. The investment is therefore about double the 2023 announcement. Whether full production has started is not stated, and a second report of the same event says commercial production follows a trial period and is scheduled for 2027, so the plant is held at commissioning here.",
+   "src": [
+    "vir-2026",
+    "investor-2023"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "investor-2023",
+   "title": "Japanese firm eyes $30 mln polysilicon plant in southern Vietnam",
+   "publisher": "The Investor (Vietnam)",
+   "date": "2023-08-18",
+   "url": "https://theinvestor.vn/japanese-firm-eyes-30-mln-polysilicon-plant-in-southern-vietnam-d6272.html"
+  },
+  {
+   "id": "vir-2026",
+   "title": "Japanese firm inaugurates polysilicon facility in Ho Chi Minh City",
+   "publisher": "Vietnam Investment Review",
+   "date": "2026-08-14",
+   "url": "https://vir.com.vn/japanese-firm-inaugurates-polysilicon-facility-in-ho-chi-minh-city-159271.html"
+  }
+ ],
+ "vendor": "The investment, area, 4,955 tonne maximum capacity and the description of the plant as semiconductor grade are the company's figures as carried in the trade press. The 4,000 tonne figure and the 2027 commercial production date come from a separate report of the same ceremony whose page prints no date.",
+ "seats": {
+  "investor": "Announced at US$30 million in 2023 and inaugurated at more than US$60 million in 2026, with commercial production reported as a year away. A doubling between announcement and ribbon is the number to carry into any similar case.",
+  "board": "The ceremony is not the start-up. The company's own account puts commercial production after a trial period in 2027, so ask what the plant earns in the meantime.",
+  "cto-founder": "This is the finishing end of polysilicon, where contamination is introduced rather than removed. Moving it offshore tests whether the handling discipline travels with the equipment.",
+  "engineer": "Rods are broken into pieces with as little metal contact as possible, then cleaned and analysed. The control problem is particle and metal pickup, not throughput.",
+  "scientist": "Semiconductor-grade material is specified in parts per billion. Watch which impurity specification the Vietnamese output is actually released against.",
+  "policy": "Japan subsidised the move of a critical chip material step into Southeast Asia. The plant is a datapoint on whether that policy produces operating capacity."
+ },
+ "checked": "2026-12-18"
+}

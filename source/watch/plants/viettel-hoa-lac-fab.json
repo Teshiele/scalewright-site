@@ -1,0 +1,61 @@
+{
+ "slug": "viettel-hoa-lac-fab",
+ "name": "Viettel semiconductor chip fabrication plant, Hoa Lac",
+ "org": "Viettel Group, a state and military owned telecommunications group",
+ "tech": "Semiconductor front-end wafer fabrication; 32 nanometre chips as reported",
+ "sector": "semis",
+ "country": "Vietnam",
+ "place": "Hoa Lac High-Tech Park, Hanoi",
+ "lat": 21.01,
+ "lon": 105.52,
+ "status": "building",
+ "gate": "D",
+ "capacity": "No capacity has been published. The site is 27 hectares and VnExpress reported 32 nanometre chips; neither wafer size nor wafers a month has been stated by the developer or by the government.",
+ "target": "Trial production targeted by the end of 2027, with process optimisation planned for 2028 to 2030",
+ "watch": [
+  "timing",
+  "ramp-up",
+  "quality",
+  "financing",
+  "policy",
+  "partner"
+ ],
+ "why": "Vietnam's first domestic front-end chip fabrication plant, and a regional first rather than a new technology: 32 nanometre is a mature node elsewhere. The country already has back-end test and packaging, so this is the step upstream into wafer making, which is where the capital and the yield risk both jump. The public record is notably thin for a project of this size: the government announcement gives a site area and a date and no investment, wafer size or capacity at all.",
+ "updates": [
+  {
+   "date": "2026-01-16",
+   "status": "building",
+   "text": "Groundbreaking at Hoa Lac High-Tech Park, Hanoi, on a 27-hectare site, with the Ministry of National Defense involved. Trial production was targeted by the end of 2027 and process optimisation planned for 2028 to 2030. The government release described the plant as national infrastructure for semiconductor research, design, testing and production, and named no separate operator. VnExpress reported the same day that the plant is for 32 nanometre chips, and gave national workforce targets of 50,000 chip design engineers by 2030 and more than 100,000 across the industry by 2040. Neither source gave an investment figure, a wafer size or a capacity.",
+   "src": [
+    "gov-start",
+    "vne-start"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "gov-start",
+   "title": "Viet Nam starts construction of first domestic chip plant",
+   "publisher": "Viet Nam Government News",
+   "date": "2026-01-16",
+   "url": "https://en.baochinhphu.vn/viet-nam-starts-construction-of-first-domestic-chip-plant-111260116145225385.htm"
+  },
+  {
+   "id": "vne-start",
+   "title": "Vietnam breaks ground on first chip manufacturing plant",
+   "publisher": "VnExpress International",
+   "date": "2026-01-16",
+   "url": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-breaks-ground-on-first-chip-manufacturing-plant-5006574.html"
+  }
+ ],
+ "vendor": "The 32 nanometre node is as reported by VnExpress, and the trial production date and the 2028 to 2030 optimisation window are the developer's and the government's own schedule. No investment, wafer size, capacity or yield target has been published by anyone.",
+ "seats": {
+  "investor": "A 27-hectare site with a published node and no published investment, wafer size or capacity. Any model of this plant is being built from a schedule rather than from a scope.",
+  "board": "Trial production is 23 months after groundbreaking, with optimisation planned for the two years after that. Ask what trial production is defined as before treating 2027 as a milestone.",
+  "cto-founder": "Vietnam already had back-end test and packaging; this is the step upstream into wafer making, which is where capital intensity and yield risk both rise sharply.",
+  "engineer": "32 nanometre is mature elsewhere, so the process risk is in building and staffing the line, not in the node. Watch cleanroom qualification and tool install, not device design.",
+  "scientist": "A domestic front-end line decides which devices can be fabricated locally rather than designed locally and made abroad.",
+  "policy": "A state and military owned developer with the defence ministry involved, framed as national infrastructure. The measurable test is trial production at the end of 2027, not the groundbreaking."
+ },
+ "checked": "2026-12-18"
+}

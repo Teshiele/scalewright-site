@@ -90,12 +90,22 @@
    "publisher": "Computing",
    "date": "2018",
    "url": "https://computing.co.uk/news/3031260/yield-issues-delays-intels-shift-to-10nm-for-at-least-the-third-time"
+  },
+  {
+   "title": "Intel reports first-quarter 2018 financial results (Exhibit 99.1)",
+   "publisher": "Intel Corporation, filed with the US Securities and Exchange Commission",
+   "date": "2018-04-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086318000012/q1-2018_earningsrelease.htm"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "gate_note": "The step to production combined too many changes to debug quickly.",
  "metrics": {
   "delay_years": 3,
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "approx": [
+   "delay_years"
+  ],
+  "note": "Intel's first-quarter 2018 earnings release of 26 April 2018, filed with the SEC, states that Intel was shipping low-volume 10 nm product and then expected 10 nm volume production to shift to 2019. Schedule slip is coded as about three years against the around-2016 date Intel had given earlier, and is marked approximate because that earlier date was given in presentations rather than in a filing. No cost is coded: the public record gives no separate development or capital cost for the 10 nm node."
  }
 }

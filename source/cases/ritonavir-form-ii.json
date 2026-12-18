@@ -1,93 +1,110 @@
 {
- "slug": "ritonavir-form-ii",
- "title": "Ritonavir: the crystal form that appeared two years late",
- "org": "Abbott Laboratories",
- "tech": "HIV protease inhibitor, oral capsule",
- "sector": "pharma",
- "country": "United States",
- "years": "1996–1999",
- "stage": "plant-two",
- "gate": "E",
- "gates_at_risk": [
-  "B"
- ],
- "outcome": "setbacks",
- "failures": [
-  "scale-physics",
-  "quality"
- ],
- "roles": [
-  "scientist",
-  "engineer",
-  "cto-founder"
- ],
- "topics": [
-  "customers"
- ],
- "summary": "Two years after launch, a new and much less soluble crystal form of the HIV drug ritonavir appeared in manufacturing and could not be made to go away. The capsules failed their dissolution test, had to be withdrawn and were reformulated, while patients still needed the drug.",
- "timeline": [
-  [
-   "1996",
-   "Ritonavir capsules launched, made with the only crystal form then known (Form I)."
+  "slug": "ritonavir-form-ii",
+  "title": "Ritonavir: the crystal form that appeared two years late",
+  "org": "Abbott Laboratories",
+  "tech": "HIV protease inhibitor, oral capsule",
+  "sector": "pharma",
+  "country": "United States",
+  "years": "1996–1999",
+  "stage": "plant-two",
+  "gate": "E",
+  "gates_at_risk": [
+    "B"
   ],
-  [
-   "1998",
-   "A more stable, less soluble form (Form II) appears in production; capsules begin failing dissolution specifications."
+  "outcome": "setbacks",
+  "failures": [
+    "scale-physics",
+    "quality"
   ],
-  [
-   "1998–1999",
-   "Capsules are taken off the market and the product is reformulated around the new form."
+  "roles": [
+    "scientist",
+    "engineer",
+    "cto-founder"
   ],
-  [
-   "2003",
-   "A systematic study shows how many forms of ritonavir can exist, many found only after deliberate searching."
-  ]
- ],
- "lessons": [
-  "Some properties appear only at scale and over time; search for them deliberately before they find you.",
-  "A solid form chosen because it was the only one seen is not a solid form known to be stable.",
-  "Once a more stable form exists anywhere in a plant, it can be impossible to get rid of."
- ],
- "questions": [
-  "Have we searched systematically for other crystal forms, impurities or phases, or just used the first one we saw?",
-  "Which product properties could drift as we make more, for longer, in bigger equipment?",
-  "What is our plan if a critical property changes after launch?"
- ],
- "lesson": "Some properties only show up at scale and over time.",
- "chapters": [
-  5,
-  19,
-  11
- ],
- "tools": [
-  "checklists"
- ],
- "keywords": [
-  "polymorph",
-  "crystal form",
-  "crystallisation",
-  "drug",
-  "API",
-  "solubility",
-  "dissolution",
-  "formulation",
-  "capsule",
-  "solid form"
- ],
- "sources": [
-  {
-   "title": "Elucidation of crystal form diversity of the HIV protease inhibitor ritonavir by high-throughput crystallization (Morissette et al.)",
-   "publisher": "PNAS",
-   "date": "2003",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC151315/"
+  "topics": [
+    "customers"
+  ],
+  "summary": "Two years after launch, a new and much less soluble crystal form of the HIV drug ritonavir appeared in manufacturing and could not be made to go away. The capsules failed their dissolution test, had to be withdrawn and were reformulated, while patients still needed the drug.",
+  "timeline": [
+    [
+      "1996",
+      "Ritonavir capsules launched, made with the only crystal form then known (Form I)."
+    ],
+    [
+      "1998",
+      "A more stable, less soluble form (Form II) appears in production; capsules begin failing dissolution specifications."
+    ],
+    [
+      "1998–1999",
+      "Capsules are taken off the market and the product is reformulated around the new form."
+    ],
+    [
+      "2003",
+      "A systematic study shows how many forms of ritonavir can exist, many found only after deliberate searching."
+    ]
+  ],
+  "lessons": [
+    "Some properties appear only at scale and over time; search for them deliberately before they find you.",
+    "A solid form chosen because it was the only one seen is not a solid form known to be stable.",
+    "Once a more stable form exists anywhere in a plant, it can be impossible to get rid of."
+  ],
+  "questions": [
+    "Have we searched systematically for other crystal forms, impurities or phases, or just used the first one we saw?",
+    "Which product properties could drift as we make more, for longer, in bigger equipment?",
+    "What is our plan if a critical property changes after launch?"
+  ],
+  "lesson": "Some properties only show up at scale and over time.",
+  "chapters": [
+    5,
+    19,
+    11
+  ],
+  "tools": [
+    "checklists"
+  ],
+  "keywords": [
+    "polymorph",
+    "crystal form",
+    "crystallisation",
+    "drug",
+    "API",
+    "solubility",
+    "dissolution",
+    "formulation",
+    "capsule",
+    "solid form"
+  ],
+  "metrics": {
+    "nameplate": "never",
+    "public_money": "no",
+    "note": "The hard capsule never ran again. The European Medicines Agency's public statement of 28 July 1998 records that Abbott notified it on 23 July 1998 that several recent capsule batches had failed the approved dissolution test and were not released, that the investigation had found a new crystalline form of ritonavir, that the company could not resolve the problem at that time, and that hard capsules could be unavailable on prescription in the European Union by mid-August 1998. Retained samples of batches already marketed were tested and the unwanted form was not found in them. The product returned as a different dosage form: the US Food and Drug Administration's approval package for application 020945 records Norvir soft gelatin capsules approved on 29 June 1999, about eleven months after the capsule came off the market. No capital cost is published by either regulator, so none is coded."
   },
-  {
-   "title": "Molecular, solid-state and surface structures of the conformational polymorphic forms of ritonavir",
-   "publisher": "Pharmaceutical Research",
-   "date": "2021",
-   "url": "https://link.springer.com/article/10.1007/s11095-021-03048-2"
-  }
- ],
- "checked": "2026-12-15",
- "gate_note": "The product had passed every gate; the failure surfaced in routine production, after years at scale."
+  "sources": [
+    {
+      "title": "Elucidation of crystal form diversity of the HIV protease inhibitor ritonavir by high-throughput crystallization (Morissette et al.)",
+      "publisher": "PNAS",
+      "date": "2003",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC151315/"
+    },
+    {
+      "title": "Molecular, solid-state and surface structures of the conformational polymorphic forms of ritonavir",
+      "publisher": "Pharmaceutical Research",
+      "date": "2021",
+      "url": "https://link.springer.com/article/10.1007/s11095-021-03048-2"
+    },
+    {
+      "title": "Public statement on supply of Norvir hard capsules",
+      "publisher": "European Medicines Agency",
+      "date": "1998-07-28",
+      "url": "https://www.ema.europa.eu/en/news/public-statement-supply-norvir-hard-capsules"
+    },
+    {
+      "title": "Drug approval package, Norvir (ritonavir) soft gelatin capsules, application 020945",
+      "publisher": "US Food and Drug Administration",
+      "date": "1999-06-29",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20-945_Ritonovir.cfm"
+    }
+  ],
+  "checked": "2026-12-15",
+  "gate_note": "The product had passed every gate; the failure surfaced in routine production, after years at scale."
 }

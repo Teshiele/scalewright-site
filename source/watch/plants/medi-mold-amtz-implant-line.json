@@ -1,0 +1,74 @@
+{
+ "slug": "medi-mold-amtz-implant-line",
+ "name": "Additively manufactured orthopaedic implant line at AMTZ",
+ "org": "Medi-Mold, with OIC International and AddUp",
+ "tech": "Metal laser powder bed fusion of orthopaedic implants for trauma, spine and hip, combined with precision machining and finishing",
+ "sector": "medtech",
+ "country": "India",
+ "place": "Andhra Pradesh MedTech Zone, Visakhapatnam",
+ "lat": 17.75,
+ "lon": 83.23,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "No capacity has been published. The investment is stated as more than Rs 100 crore, which the reports say covers OIC International's setup, its entry into India, manufacturing and expansion together rather than the line alone. The machine is described as a metal laser powder bed fusion system from AddUp's FormUp range, with no number of machines given.",
+ "target": "Setting up the line inside AMTZ and localising production of implants now imported",
+ "watch": [
+  "quality",
+  "timing",
+  "financing",
+  "market",
+  "partner"
+ ],
+ "why": "Orthopaedic implants are the clearest case where additive manufacturing is not a prototyping tool but the production route, because a porous lattice that bone can grow into cannot be machined. The project is also a test of the shared-infrastructure model: the line is to sit inside a medical device park and use its testing laboratories, machining centres and regulatory infrastructure instead of building its own. Watch whether the regulatory route for an implant made in India on transferred US technology is as quick as the technology transfer.",
+ "updates": [
+  {
+   "date": "2025-08-12",
+   "status": "planned",
+   "text": "OIC International of the United States, Medi Mold of India and AddUp of France were reported as partnering to establish a facility at the Andhra Pradesh MedTech Zone in Visakhapatnam, using a metal laser powder bed fusion system from AddUp's FormUp range, with Medi Mold running it and a stated aim of low-cost implants for public sector procurement as well as the private market. No investment figure, no dates and no capacity were given, and the partners were described as planning to launch the line.",
+   "src": [
+    "metalam-2025"
+   ]
+  },
+  {
+   "date": "2025-12-09",
+   "status": "planned",
+   "text": "Medi-Mold announced an investment of more than Rs 100 crore under a memorandum of understanding signed in New Delhi, covering OIC International's setup, India entry, manufacturing and expansion, with OIC contributing implant technology cleared by the US Food and Drug Administration along with patents and manufacturing procedures, and the line to use AMTZ's testing laboratories, machining centres and regulatory infrastructure. The facility is still described as one that will be set up, with no construction or commissioning dates and no capacity, so it stays coded as planned.",
+   "src": [
+    "biospectrum-2025"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "metalam-2025",
+   "title": "OIC, Medi Mold and AddUp partner to launch orthopaedic implant facility in India",
+   "publisher": "Metal AM",
+   "date": "2025-08-12",
+   "url": "https://www.metal-am.com/oic-medi-mold-addup-partner-to-launch-orthopaedic-implant-facility-in-india/"
+  },
+  {
+   "id": "biospectrum-2025",
+   "title": "Medi Mold announces Rs 100+ Cr investment to set up India's first 3D-printed ortho implant facility",
+   "publisher": "BioSpectrum India",
+   "date": "2025-12-09",
+   "url": "https://biospectrumindia.com/news/90/27043/medi-mold-announces-rs-100-cr-investment-to-set-up-indias-first-3d-printed-ortho-implant-facility.html"
+  },
+  {
+   "id": "biospectrum-first",
+   "title": "India's first advanced 3D printing hub for orthopaedic implants to open in AMTZ",
+   "publisher": "BioSpectrum India",
+   "date": "2025-12-09",
+   "url": "https://biospectrumindia.com/news/90/26493/indias-first-advanced-3d-printing-hub-for-orthopaedic-implants-to-open-in-amtz.html"
+  }
+ ],
+ "vendor": "The investment figure, the claim of being India's first such facility, the FDA clearance of the transferred technology and the intended product range are all the partners' own statements, carried in the trade press. Neither report gives a capacity, a machine count or a date.",
+ "seats": {
+  "investor": "More than Rs 100 crore is stated for setup, India entry, manufacturing and expansion together, not for the line. Insist on the split before treating it as plant capital.",
+  "board": "Two announcements four months apart and still no commissioning date. The memorandum of understanding is not a build decision.",
+  "cto-founder": "The implant technology, patents and manufacturing procedures are transferred, so the risk sits in qualification and in the operators, not in the design.",
+  "engineer": "Powder bed fusion of implants means powder handling, build plate removal, hot isostatic pressing, machining of the interfaces and surface finishing. The additive machine is a fraction of the line.",
+  "scientist": "A porous lattice that bone grows into cannot be machined, which is why this product is additive at all. Watch which lattice is actually cleared.",
+  "policy": "India imports most of its orthopaedic implants. A line inside a public medical device park is a direct test of whether shared infrastructure shortens the route to local manufacture."
+ },
+ "checked": "2026-12-18"
+}
