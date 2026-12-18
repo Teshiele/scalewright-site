@@ -73,6 +73,12 @@
  ],
  "sources": [
   {
+   "title": "Failure to replicate the STAP cell phenomenon",
+   "publisher": "De Los Angeles et al., Nature 525, E6-E9",
+   "date": "2015-09-24",
+   "url": "https://www.nature.com/articles/nature15513.pdf"
+  },
+  {
    "title": "Report on STAP Cell Research Paper Investigation",
    "publisher": "RIKEN",
    "date": "2014-04-01",
@@ -91,6 +97,9 @@
    "url": "https://www.japantimes.co.jp/news/2014/12/19/national/riken-says-obokata-failed-to-replicate-method-for-creating-stem-cells/"
   }
  ],
- "checked": "2026-12-16",
- "gate_note": "The claim died at the bench: an institutional verification programme could not reproduce it."
+ "checked": "2026-12-18",
+ "gate_note": "The claim died at the bench: an institutional verification programme could not reproduce it.",
+ "metrics": {
+  "note": "The primary record of the replication attempt is the Nature paper of 24 September 2015 by De Los Angeles and co-authors, seven laboratories across Boston, Cambridge, Guangzhou, Rotterdam, Rehovot, Stanford, Beijing and Massachusetts General. Neonatal lung cells on the Brigham and Women's protocol, spleen cells on the RIKEN protocol and mouse embryonic fibroblasts at pH 5.4 and 5.6 were put through low-pH treatment with trituration and suspension culture, in mice carrying the GOF18-Oct4-delta-PE-GFP reporter. None reached embryonic-stem-cell levels of Oct4, Sox2 or Nanog messenger RNA; the GFP signal was autofluorescence and the antibody staining non-specific; no teratomas formed across eight injection sessions and 21 injection sites; spheres did not incorporate into host inner cell masses in 20 attempts; and of 17 implanted embryos only two were recovered, both abnormal, with no donor-cell chimaerism. Re-analysis of the original sequencing data found the sex and genetic background of donor and converted cells did not match, one reported STAP line was a mixture that included trophoblast stem cells, and the FI-SC lines were about 10 per cent trophoblast stem cell material. The paper states no total count of attempts, no duration and no cost."
+ }
 }
