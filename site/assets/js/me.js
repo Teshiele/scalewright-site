@@ -107,15 +107,40 @@
       } catch (e) { stop(e); }
     });
   }
+  /* Google pop-up sign-in (Google Identity Services): One Tap where the browser allows it, and Google's own button,
+     which opens a pop-up instead of leaving the page. The ID token goes to the service, which checks it with Google and
+     hands back the same one-time token an email link carries. If Google's script cannot load, the plain button below
+     (a full-page redirect) stays in place. */
+  function popup(cid, box) {
+    var go = function () {
+      var g = window.google && window.google.accounts && window.google.accounts.id; if (!g || !document.body.contains(box)) return;
+      g.initialize({ client_id: cid, ux_mode: 'popup', auto_select: false, cancel_on_tap_outside: true, itp_support: true, context: 'signin',
+        callback: function (r) {
+          var out = $('#mlout'); if (out) out.textContent = 'Signing you in…';
+          fetch(BASE + '/auth/google/token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ credential: r.credential }) })
+            .then(function (x) { return x.json().then(function (j) { if (!x.ok) throw new Error(j.message || 'Google sign-in did not complete.'); return j; }); })
+            .then(function (j) { location.hash = 't=' + j.t; })
+            .catch(function (e) { if (out) out.textContent = e.message + ' You can also use your email.'; });
+        } });
+      var slot = document.createElement('div'); slot.className = 'mgsi-pop';
+      box.insertBefore(slot, box.firstChild);
+      g.renderButton(slot, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', logo_alignment: 'center', width: Math.min(320, box.clientWidth || 320) });
+      var a = $('.mgsi', box); if (a) a.style.display = 'none';
+      try { g.prompt(); } catch (e) {}
+    };
+    if (window.google && window.google.accounts) return go();
+    var sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true; sc.onload = go; document.head.appendChild(sc);
+  }
   function signin(note) {
     var back = ''; try { back = nextOf(localStorage.getItem(NEXT)); } catch (e) {}
     if (!note && back) note = 'Sign in free to open that page. You will come straight back to it.';
     M.innerHTML = (note ? '<p class="small" role="alert">' + note + '</p>' : '') + '<div id="mgoo"></div><form class="aform" id="mlogin"><label for="memail" class="ail">Your email</label><div class="mrow"><input id="memail" type="email" autocomplete="email" required placeholder="you@company.com"><button class="btn" type="submit">Email me a sign-in link</button></div>' +
-      '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p></form>';
+      '<div id="mtsw" class="tsw"></div><p class="small mute mb0" id="mlout" aria-live="polite">No password: we email you a link that works once. We use your email only to sign you in and, if you keep a project, for one short check-in a month that you can stop with one click.</p><p class="small mute mb0 mterms">By signing in you agree to the <a href="/terms/">terms of use</a> and the <a href="/privacy/">privacy notice</a>.</p></form>';
     features().then(function (f) {
       var box = $('#mgoo'); if (!f.google || !box) return;
       /* Google's own button style (white, the four-colour G), so it reads as the sign-in people know */
       box.innerHTML = '<a class="mgsi" href="/auth/google/start" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;min-height:44px;padding:0 16px;background:#fff;color:#1F1F1F;border:1px solid #747775;border-radius:24px;font:500 16px/1 Roboto,Arial,sans-serif;letter-spacing:.25px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a><p class="small mute mor">or use your email</p>';
+      if (f.google_client_id) popup(f.google_client_id, box);
     });
     $('#mlogin').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
@@ -204,7 +229,7 @@
         ((d.sectors || []).length ? ' Sectors: ' + d.sectors.slice(0, 8).map(function (r) { return esc(r.sector) + ' ' + r.n; }).join(', ') + '.' : '') + '</p>' +
         '<h2>What the library could not answer</h2>' + ((d.gaps || []).length ? '<ul class="ql">' + d.gaps.map(q).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
         '<h2>Latest questions</h2>' + ((d.questions || []).length ? '<ul class="ql">' + d.questions.map(q).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
-        '<h2>What people told us</h2>' + ((d.notes || []).length ? '<ul class="ql">' + d.notes.map(function (r) { return '<li><span class="small mute">' + esc(r.day) + ' · ' + esc({ prompt: 'Return question', site: 'Footer box', wish: 'Wish', missing: 'Missing', answer: 'On an answer' }[r.kind] || r.kind) + (r.page ? ' · ' + esc(r.page) : '') + '</span><br>' + esc(r.note) + '</li>'; }).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
+        '<h2>What people told us</h2>' + ((d.notes || []).length ? '<ul class="ql">' + d.notes.map(function (r) { return '<li><span class="small mute">' + esc(r.day) + ' · ' + esc({ prompt: 'Return question', site: 'Footer box', page: 'Feedback button', wish: 'Wish', missing: 'Missing', answer: 'On an answer' }[r.kind] || r.kind) + (r.vote ? ' · ' + (r.vote === 'up' ? '👍' : '👎') : '') + (r.page ? ' · ' + esc(r.page) : '') + '</span><br>' + esc(r.note) + '</li>'; }).join('') + '</ul>' : '<p class="small mute">Nothing yet.</p>') +
         '<p class="small mute" style="margin-top:28px"><a href="#" id="mikout">Forget the key on this device</a></p></div>';
       $('#mikout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} insights(); });
     }).catch(function (e) { msg(esc(e.message)); });

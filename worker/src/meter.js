@@ -85,6 +85,28 @@ export async function overMonthCap(env) {
   return (await spentThisMonth(env)) > cap * 1e6;
 }
 
+// Budget alerts: one email at each of 50%, 80% and 100% of the month cap, once per threshold a month.
+// Run from the daily cron and after each paid answer, so a fast month is caught the same day.
+export async function budgetAlert(env) {
+  const cap = Number(env.MONTH_CAP_USD || 0), to = env.ALERT_TO;
+  if (!cap || !to || !env.APP || !env.RESEND_API_KEY) return;
+  try {
+    const spent = (await spentThisMonth(env)) / 1e6, pct = 100 * spent / cap, mon = month();
+    const hit = [100, 80, 50].find((t) => pct >= t);
+    if (!hit) return;
+    const key = 'budget-alert:' + mon, prev = await env.APP.prepare('SELECT v FROM kv WHERE k = ?1').bind(key).first();
+    if (prev && Number(prev.v) >= hit) return;
+    await env.APP.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind(key, String(hit)).run();
+    const today = (await spentToday(env)) / 1e6;
+    const subject = `First Tonne AI spend at ${hit}% of this month's cap`;
+    const line = `AI spend this month is $${spent.toFixed(2)} of the $${cap} cap (${Math.round(pct)}%). Today so far: $${today.toFixed(2)}.` +
+      (hit >= 100 ? ' The assistant, reviews and shortlists are now paused until the 1st or until the cap is raised (MONTH_CAP_USD in worker/wrangler.toml). Briefs still go out.' : ' Nothing is paused yet.');
+    const site = env.SITE_URL || 'https://firsttonne.com';
+    const { send } = await import('./account.js');
+    await send(env, to, subject, `<p>${line}</p><p><a href="${site}/me/#admin">Open the admin spend panel</a></p>`, line + `\n\n${site}/me/#admin\n`);
+  } catch (e) { console.log('budget alert failed:', e && e.message); }
+}
+
 // What Anthropic actually billed, by day and API key, from the Usage and Cost Analytics API (beta).
 // Runs in the daily cron only when ANTHROPIC_ADMIN_KEY is saved. Data lands 4 to 24 hours late, so the
 // last 31 days are fetched each time and the newest day may still grow. Amounts come back in cents.

@@ -32,10 +32,14 @@ WEB_MAX_SEARCHES = "3"
 # What is recorded about a question. "no": derived signals only. "optin": the wording only when the
 # reader ticks the box. "yes": the wording of every question, which the privacy page must say.
 KEEP_QUESTIONS = "yes"
-DAILY_CAP = "22"
+DAILY_CAP = "60"
 # Cost ceilings in US dollars. The month cap is the whole service; the account cap is one signed-in
 # user, so a single heavy user cannot eat the month. 0 means no cap.
-MONTH_CAP_USD = "100"
+MONTH_CAP_USD = "300"
+# Budget alerts: an email to ALERT_TO at 50%, 80% and 100% of MONTH_CAP_USD, once each a month (needs RESEND_API_KEY).
+ALERT_TO = "hello@firsttonne.com"
+# Manufacturer search: searches a signed-in account may run a day (each returns at most 60 profiles, no paging).
+SEARCHES_A_DAY = "40"
 ACCOUNT_MONTH_CAP_USD = "0.75"
 PER_IP_HOUR = "3"
 PER_IP_DAY = "6"
