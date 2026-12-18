@@ -1,6 +1,7 @@
 // Learning from the signed-in beta (phase 4): which account asked what, which parts of the site and which
 // tools each account uses, and a private readout of it all for the owner. Every write is best effort: a
 // failure here must never break an answer. What is kept, and for how long, is set out on /privacy/.
+import * as FP from './firmplan.js';
 const DAY = 86400000;
 const keepDays = (env) => Math.max(30, Number(env.KEEP_DAYS || 365));
 
@@ -66,5 +67,6 @@ export async function report(env, days) {
       ORDER BY m.mon DESC LIMIT 12`),
   ]);
   return { days: n, accounts: { total: (acc && acc.total) || 0, new: (acc && acc.new) || 0, active: (act && act.n) || 0, active_7d: (act7 && act7.n) || 0 },
-    areas, tools, seats, sectors, votes: votes || {}, daily, questions, gaps, notes, caps, bmon };
+    areas, tools, seats, sectors, votes: votes || {}, daily, questions, gaps, notes, caps, bmon,
+    firmplan: await FP.admin(env).catch(() => null) };
 }

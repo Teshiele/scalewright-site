@@ -9,6 +9,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { send, shell, button, planOf } from './account.js';
 import * as DOC from './briefdoc.js';
 import * as METER from './meter.js';
+import * as FP from './firmplan.js';
 import { kindOf, words, partnerFit, PARTNER_WORK } from './firmkind.js';
 
 const DAY = 86400000;
@@ -555,7 +556,11 @@ export async function briefDecide(env, u, body, ctx) {
   if (n && n.n >= CAP_UNLOCK) return { error: `Each brief can be introduced to ${CAP_UNLOCK} firms.`, status: 400 };
   await env.APP.prepare("UPDATE brief_firms SET status = 'accepted', introduced = ?3 WHERE brief_id = ?1 AND ref = ?2").bind(id, ref, now()).run();
   const firm = await env.APP.prepare('SELECT name, contact FROM firms WHERE ref = ?1').bind(ref).first();
-  const b = J(x.body, {}), p = intro(env, u, firm, ref, id, b);
+  const b = J(x.body, {});
+  // Every introduction is logged with the fee it carries under firm pricing; nothing is charged while pricing is off.
+  const dib = await env.APP.prepare('SELECT 1 AS d FROM brief_dibs WHERE brief_id = ?1 AND ref = ?2').bind(id, ref).first();
+  await FP.recordIntro(env, ref, id, b, f.reason === 'direct' || !!dib);
+  const p = intro(env, u, firm, ref, id, b);
   if (ctx && ctx.waitUntil) ctx.waitUntil(p); else await p;
   return { ok: true };
 }
@@ -644,7 +649,17 @@ export async function firmMe(env, u) {
     inbox.forEach((x) => { x.qs = qs.filter((q) => q.brief_id === x.id && (q.ref === x.ref || (q.shared && q.a))).map((q) => ({ id: q.id, mine: q.ref === x.ref, q: q.q, a: q.a, answered: q.answered, created: q.created })); });
   }
   const stats = active.length ? await env.APP.prepare(`SELECT COUNT(*) AS matched, SUM(CASE WHEN sent IS NOT NULL THEN 1 ELSE 0 END) AS sent, SUM(CASE WHEN status = 'accepted' THEN 1 ELSE 0 END) AS introduced FROM brief_firms WHERE ref IN (${active.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...active).first() : null;
-  return { email: u.email, firms, capacity, pending: links.filter((l) => l.status === 'pending').map((l) => ({ website: l.website, since: l.since })), inbox, stats: stats || {}, free_mail: FREE_MAIL.test(u.email) };
+  // Firm pricing (firmplan.js): absent while it is switched off, so the portal shows nothing about fees.
+  const plan = await FP.planCard(env, active);
+  if (plan) for (const x of inbox) if (x.open && ['sent', 'opened', 'interested'].includes(x.status)) x.fee = await FP.feeFor(env, x.ref, x.brief, x.direct);
+  const full = !FP.on(env) || (plan && active.some((r) => ['active', 'reserved'].includes(plan.subs[r].status)));
+  const demand = active.length ? await FP.demand(env, firms, full) : null;
+  return { email: u.email, firms, plan, demand, capacity, pending: links.filter((l) => l.status === 'pending').map((l) => ({ website: l.website, since: l.since })), inbox, stats: stats || {}, free_mail: FREE_MAIL.test(u.email) };
+}
+export async function firmPlan(env, u, body) {
+  const ref = clip(body.ref, 12);
+  if (!(await mine(env, u, ref))) return { error: 'You do not manage that profile.', status: 403 };
+  return FP.setPlan(env, ref, body);
 }
 export async function firmClaim(env, u, body) {
   const site = clip(body.website, 200).toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
@@ -754,7 +769,7 @@ export async function briefAnswer(env, u, body, ctx) {
 
 // ---------- the owner's queue ----------
 // ---------- open capacity ----------
-const SLOTS_PER_FIRM = 5, SLOT_DAYS = 60;
+const SLOT_DAYS = 60; // open slots per firm come from firmplan.js (5, or more with a plan once pricing is on)
 const isDay = (v) => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(Date.parse(v));
 const addDays = (d, n) => new Date(Date.parse(d) + n * DAY).toISOString().slice(0, 10);
 function slotOut(x) {
@@ -795,7 +810,8 @@ export async function capacitySave(env, u, body) {
     return { ok: true, id, expires };
   }
   const n = await env.APP.prepare("SELECT COUNT(*) AS n FROM capacity WHERE ref = ?1 AND status = 'open' AND expires >= ?2").bind(ref, today).first();
-  if (n && n.n >= SLOTS_PER_FIRM) return { error: `You can show ${SLOTS_PER_FIRM} open slots at once. Remove or update one first.`, status: 429 };
+  const most = await FP.slotsFor(env, ref);
+  if (n && n.n >= most) return { error: `You can show ${most} open slots at once. Remove or update one first.`, status: 429 };
   const nid = 'C-' + [...crypto.getRandomValues(new Uint8Array(6))].map((x) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x % 32]).join('');
   await env.APP.prepare('INSERT INTO capacity (id, ref, user_id, created, updated, from_date, to_date, expires, scale, capabilities, equipment, note, status) VALUES (?1,?2,?3,?4,?4,?5,?6,?7,?8,?9,?10,?11,\'open\')')
     .bind(nid, ref, u.id, t, from, to || null, expires, scale, JSON.stringify(caps), equipment, note).run();

@@ -50,6 +50,11 @@ DEFAULT_PLAN = "beta"
 PLANS = '{"beta":{"label":"Beta","ask_day":10,"ask_hour":5,"review_day":3,"month_usd":0.75}}'
 # "yes": the assistant, the red-team review and the AI readout answer signed-in readers only.
 SIGNIN_FOR_AI = "yes"
+# Firm pricing (worker/src/firmplan.js, Tesh 18 Dec 2026). OFF: firms see nothing about plans or fees, every
+# introduction stays free and is only logged with the fee it would have carried. "1" shows plans and fees in the
+# portal; money moves only once a payment provider is set up (worker/FIRM-PAYMENTS.md).
+FIRM_PRICING_ON = "0"
+FIRM_PRICING = '{"month":49,"year":490,"founding":29,"founding_year":290,"founding_slots":100,"accept":800,"accept_lab":200,"slots_free":5,"slots_plan":15}'
 # Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.
 REVIEW_CAP = "5"
 REVIEW_PER_IP = "2"

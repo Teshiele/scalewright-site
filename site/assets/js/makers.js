@@ -469,7 +469,7 @@
           return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mktag mktag-' + esc(tone) + '">' + esc(st) + '</span></p>' +
             '<p class="small mute mb0">' + esc(x.id) + ' &middot; ' + esc(x.brief.scale || 'any') + ' scale &middot; ' + esc(x.brief.volume) + (x.open && (x.status === 'sent' || x.status === 'opened') ? ' &middot; reply by ' + esc(x.deadline) : '') + '</p></div>';
         }).join('') : '<p class="small mute">No briefs yet. They arrive here and by email when a buyer&rsquo;s brief fits your profile.</p>') +
-        linkHtml(f) + capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
+        planHtml(f) + demandHtml(f) + linkHtml(f) + capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
         '<h2 class="side-h">Your profile, as buyers see it</h2>' + f.firms.map(function (p) {
           return card(p) + '<details class="mkedit" data-ref="' + esc(p.ref) + '"><summary class="small">Update this profile</summary><form class="aform">' +
             '<p class="ail">Scale</p><div class="aroles mkz">' + ['lab', 'pilot', 'commercial'].map(function (z) { return '<button type="button" class="arole" data-k="' + z + '" aria-pressed="' + ((p.scale || []).indexOf(z) >= 0) + '">' + z + '</button>'; }).join('') + '</div>' +
@@ -487,9 +487,51 @@
             .then(function () { $('.mkso', d).textContent = 'Saved. Buyers see it now.'; setTimeout(firm, 900); }).catch(function (err) { $('.mkso', d).textContent = err.message; });
         });
       });
-      wireCap(f); funding(f); wireLink();
+      wireCap(f); funding(f); wireLink(); wirePlan();
     }).catch(oops);
   }
+  /* ---------- firm: plan and fees (Tesh, 18 Dec 2026). Absent while pricing is switched off on the server. ---------- */
+  var usd = function (n) { return 'USD ' + Number(n).toLocaleString('en-US'); };
+  function feeLine(x) {
+    var fe = x.fee; if (!fe) return '';
+    var t = { 'own-link': 'This brief came through your own link, so an introduction is free to you.', plan: 'Introductions are included in your plan.',
+      'first-free': 'Your first introduction is free. If the buyer chooses to meet you, there is nothing to pay.' }[fe.why] ||
+      ('If the buyer chooses to meet you, the introduction fee is ' + usd(fe.usd) + '. With a plan, every introduction is included. Saying yes is free, and nothing is charged unless the buyer chooses you.');
+    return '<p class="small mkfee">' + t + '</p>';
+  }
+  function planHtml(f) {
+    var P = f.plan; if (!P) return '';
+    var p = P.prices;
+    return '<h2 class="side-h">Your plan</h2>' + f.firms.map(function (fm) {
+      var s = P.subs[fm.ref] || { status: 'none' }, has = s.status === 'active' || s.status === 'reserved';
+      var head = has ? (s.status === 'active' ? 'Subscribed' : 'Plan reserved') + ': ' + usd(s.price) + (s.period === 'year' ? ' a year' : ' a month') + (s.founding ? ', founding price, kept while your plan stays on' : '')
+        : 'No plan: pay only per introduction';
+      return '<div class="mkplan" data-ref="' + esc(fm.ref) + '"><p class="mkto-k">' + esc(fm.ref) + '</p><p class="mkplan-h">' + esc(head) + '</p>' +
+        (has ? '<p class="small">Every introduction is included, with demand insights for your field and up to ' + p.slots_plan + ' open capacity slots.' + (s.status === 'reserved' && !P.payments ? ' Card payment is not open yet: we will email you before anything is charged, and you can cancel at any time before then.' : '') + '</p><button type="button" class="btn sm ghost mkplan-x">Cancel the plan</button>'
+          : '<ul class="small mkplan-l"><li><b>With a plan, ' + usd(p.month) + ' a month</b> or ' + usd(p.year) + ' a year: every introduction included, demand insights for your field, up to ' + p.slots_plan + ' open capacity slots.' +
+            (P.founding_left ? ' <b>Founding price ' + usd(p.founding) + ' a month</b> (' + usd(p.founding_year) + ' a year) for the first 100 firms, kept while you stay subscribed: ' + P.founding_left + ' left.' : '') + '</li>' +
+            '<li><b>Without a plan:</b> ' + usd(p.accept) + ' per introduction on a manufacturing, development or pilot brief, ' + usd(p.accept_lab) + ' on a lab test. Your first introduction is free.</li>' +
+            '<li>Always free: your profile, the Verified tag, reading briefs, asking questions, saying yes, and every brief through your own link.</li></ul>' +
+            '<div class="mrow"><button type="button" class="btn sm mkplan-go" data-p="month">' + (P.payments ? 'Subscribe' : 'Reserve') + ' monthly</button><button type="button" class="btn sm ghost mkplan-go" data-p="year">' + (P.payments ? 'Subscribe' : 'Reserve') + ' yearly</button></div>' +
+            (P.payments ? '' : '<p class="small mute">Card payment is not open yet. Reserving keeps your price and starts your plan now; we email you before anything is charged.</p>')) +
+        '<p class="small mkplan-o" aria-live="polite"></p></div>';
+    }).join('') + '<p class="small mute">Payment never changes which briefs reach you or how buyers see you.</p>';
+  }
+  function wirePlan() {
+    $$('.mkplan').forEach(function (d) {
+      var go = function (body) { call('/firm/plan', Object.assign({ ref: d.dataset.ref }, body)).then(function () { firm(); }).catch(function (err) { $('.mkplan-o', d).textContent = err.message; }); };
+      $$('.mkplan-go', d).forEach(function (b) { b.addEventListener('click', function () { b.disabled = true; go({ period: b.dataset.p }); }); });
+      var x = $('.mkplan-x', d); if (x) x.addEventListener('click', function () { if (x.dataset.sure) return go({ action: 'cancel' }); x.dataset.sure = '1'; x.textContent = 'Tap again to cancel. A founding price is not kept after cancelling.'; });
+    });
+  }
+  function demandHtml(f) {
+    var d = f.demand; if (!d) return '';
+    var rows = function (t, list, grp) { return list && list.length ? '<p class="ail">' + t + '</p><p class="small">' + list.map(function (r) { return esc(grp ? lab(grp, r[0]) : r[0]) + ' <b>' + r[1] + '</b>'; }).join(' &middot; ') + '</p>' : ''; };
+    return '<h2 class="side-h">Demand in your field</h2><p class="small">' + (d.briefs ? '<b>' + d.briefs + '</b> brief' + (d.briefs === 1 ? '' : 's') : 'No briefs yet') + ' in the last ' + d.days + ' days asked for a step or sector you offer, whether or not it was sent to you.</p>' +
+      (d.by_step ? rows('By process step', d.by_step, 'capabilities') + rows('By scale', d.by_scale) + rows('By region', d.by_region) + rows('By month', d.by_month)
+        : (f.plan && d.briefs ? '<p class="small mute">A plan shows the breakdown by process step, scale, region and month.</p>' : ''));
+  }
+
   /* ---------- firm: its own brief link and Verified badge (Tesh, 18 Dec 2026) ---------- */
   function linkHtml(f) {
     return '<h2 class="side-h">Your brief link</h2><p class="small mute">Put this link on your website, in email signatures and in replies to enquiries. A brief sent through it comes to you first and only, and it is always free to you: no other firm sees it for about one working day, or longer if you say yes. Buyers get a clear, structured brief instead of a vague enquiry.</p>' +
@@ -599,7 +641,7 @@
           '<div class="mk2"><label class="aig"><span class="ail">Earliest start</span><input id="mkd" type="date"></label><label class="aig"><span class="ail">' + esc(W.lead) + '</span><input id="mkl" maxlength="60" placeholder="' + esc(W.leadPh) + '"></label></div>' +
           '<p class="ail">Proposed next step</p>' + chipset('mknx', NEXTS, true) +
           '<label class="ail" for="mkn">A note for the buyer</label><textarea id="mkn" rows="3" maxlength="600" placeholder="Why you fit, similar work you have done, what you would need from them"></textarea>' +
-          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p><div class="mrow"><button class="btn btn-brief mkyes-go" type="submit">Yes, we are interested</button></div>' +
+          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p>' + feeLine(x) + '<div class="mrow"><button class="btn btn-brief mkyes-go" type="submit">Yes, we are interested</button></div>' +
           '<p class="small mute">The buyer then sees your name, website and this reply, and chooses whether to be introduced.</p></form>' +
           '<div class="mkno" id="mkno"><p class="mkno-k">Not for us</p><p class="small">Pick the reason and the brief closes for you. The buyer only sees a count of declines, never your name.</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div></div>'
           : '<p class="mknext">' + ({ interested: 'You said yes. The buyer is deciding.', accepted: 'You have been introduced by email.', declined: 'You declined this brief.', lapsed: 'This brief expired.', rejected: 'The buyer went another way.' }[x.status] || 'This brief is closed.') + '</p>');

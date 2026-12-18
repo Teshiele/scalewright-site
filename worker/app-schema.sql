@@ -92,3 +92,10 @@ CREATE TABLE IF NOT EXISTS answer_cache (k TEXT PRIMARY KEY, ts INTEGER NOT NULL
 CREATE TABLE IF NOT EXISTS brief_dibs (brief_id TEXT PRIMARY KEY, ref TEXT NOT NULL, until TEXT NOT NULL, extended INTEGER NOT NULL DEFAULT 0,
   widen INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS brief_dibs_ref ON brief_dibs (ref);
+-- Firm plans and introduction fees (firmplan.js). Switched off until FIRM_PRICING_ON = "1"; nothing is charged
+-- until a payment provider is set up. status: reserved (asked before payments exist), active, cancelled.
+CREATE TABLE IF NOT EXISTS firm_subs (ref TEXT PRIMARY KEY, status TEXT NOT NULL, founding INTEGER NOT NULL DEFAULT 0, period TEXT NOT NULL,
+  price_usd INTEGER NOT NULL, since TEXT NOT NULL, updated TEXT NOT NULL, provider_id TEXT);
+-- One row per introduction: why = own-link | plan | first-free | fee; status = free | waived (pricing or payments off) | due | paid.
+CREATE TABLE IF NOT EXISTS firm_charges (ref TEXT NOT NULL, brief_id TEXT NOT NULL, created TEXT NOT NULL, why TEXT NOT NULL, usd INTEGER NOT NULL,
+  status TEXT NOT NULL, PRIMARY KEY (ref, brief_id));

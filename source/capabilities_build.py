@@ -78,6 +78,19 @@ def build(gen, V, head, tail=''):
         ('A short check later', 'A couple of weeks and a couple of months after an introduction, we ask both sides one or two questions, so briefs keep getting better matched.'),
     ]
     ol = ''.join(f'<li><b>{t}.</b> {d}</li>' for t, d in steps)
+    # Firm pricing (Tesh, 18 Dec 2026) is built but switched off: this page keeps the beta wording until
+    # gen.FIRM_PRICING_PUBLIC is True, which goes with FIRM_PRICING_ON = "1" in worker/wrangler.toml.
+    if getattr(gen, 'FIRM_PRICING_PUBLIC', False):
+        costs = """<h2>What it costs</h2>
+<p>Claiming your profile, the Verified tag, receiving briefs, reading them, asking questions and saying you are interested are free, and always will be. So is every brief that comes through your own link.</p>
+<p>You pay only when a buyer chooses to meet you through a brief we matched. Choose how:</p>
+<ul><li><b>With a plan: USD 49 a month, or USD 490 a year.</b> Every introduction is included, with demand insights for your field and more open capacity slots. The first 100 firms keep a founding price of USD 29 a month (USD 290 a year) for as long as they stay subscribed.</li>
+<li><b>Without a plan:</b> USD 800 per introduction on a manufacturing, development or pilot brief, USD 200 on a lab test. Your first introduction is free.</li></ul>
+<p>Nothing is charged unless a buyer chooses you, and the portal shows the cost before you say yes. You can pay by card, or by invoice and purchase order, and cancel a plan at any time. Payment never changes which briefs reach you or how buyers see you.</p>"""
+    else:
+        costs = """<h2>What it costs</h2>
+<p>Claiming your profile, receiving briefs, reading them, asking questions and saying you are interested are free, and always will be.</p>
+<p>During the beta, introductions are free too. After the beta, a modest fee will apply only when a buyer chooses to meet you through a brief we matched, and you receive their contact details. Briefs through your own link stay free. Prices will be published here well in advance, you can pay by card or by invoice and purchase order, and nothing is ever charged without your agreement first.</p>"""
     body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/for-manufacturers/')}
 <p class="kick">For manufacturers, R&amp;D houses, labs and pilot plants</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,64px)">Real projects, <em>sent to you</em></h1>
@@ -89,9 +102,7 @@ def build(gen, V, head, tail=''):
 <h2>Your own brief link, always free</h2>
 <p>Every claimed profile gets its own brief link and a Verified badge for your website, email signature and replies to enquiries. A brief sent through your link comes to you first and only. Nobody else sees it for about one working day, or for as long as you are talking, once you say you are interested. You can ask once for one more day, and passing releases it straight away. If you pass or let the time run out, the buyer may send it to other firms that fit. Briefs through your own link are free to you, during the beta and after it.</p>
 <p>Why it helps you: the buyer&rsquo;s vague enquiry becomes a usable brief, with quantities, steps, materials, hazards and timing, before it reaches your inbox. Questions and answers stay structured on the brief, and you can see how many enquiries your link brings.</p>
-<h2>What it costs</h2>
-<p>Claiming your profile, receiving briefs, reading them, asking questions and saying you are interested are free, and always will be.</p>
-<p>During the beta, introductions are free too. After the beta, a modest fee will apply only when a buyer chooses to meet you through a brief we matched, and you receive their contact details. Briefs through your own link stay free. Prices will be published here well in advance, you can pay by card or by invoice and purchase order, and nothing is ever charged without your agreement first.</p>
+{costs}
 <h2>What makes a brief worth reading</h2>
 <ul><li>Every brief states what is needed, the quantity with its unit, the scale, the timing and the region before it can be sent.</li>
 <li>Our editor turns the buyer&rsquo;s facts into a clear, plain brief, and the buyer approves every word. Numbers come only from the buyer.</li>
