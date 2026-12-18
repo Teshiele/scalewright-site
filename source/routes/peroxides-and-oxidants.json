@@ -1,0 +1,730 @@
+{
+ "family": "peroxides-and-oxidants",
+ "title": "Hydrogen peroxide and other oxidants",
+ "challenge": "Every oxidant in this family is a store of energy that wants to come apart, so the question is never only how to make it but how much of it you dare to have in one place. That single fact splits the family in two: routes that ship a concentrated product and carry an inventory hazard, and routes that make a dilute oxidant where it is used and carry an efficiency penalty instead. A first plant usually chooses between those two before it chooses a chemistry.",
+ "industries": [
+  "pulp and paper",
+  "water treatment",
+  "detergents and cleaning",
+  "semiconductors",
+  "textiles",
+  "food and beverage hygiene",
+  "chemical intermediates",
+  "mining",
+  "disinfection"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Oxidant plants fail in a way that is particular to them: the product attacks the plant that made it. A metal surface, a catalyst fine, a trace of moisture or a few degrees of temperature will destroy the thing you have just paid to make, and the loss shows up as a yield number with no obvious cause. That is why the published record for this family is dense on temperature programmes, stabiliser doses and container ratings, and almost silent on throughput. It is also why the usual scale-up instinct, to concentrate the product and ship it, is the decision most worth challenging: three of the nine routes here exist because somebody decided not to.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "anthraquinone-autoxidation",
+   "name": "Anthraquinone auto-oxidation with a circulating working solution",
+   "summary": "An alkylanthraquinone dissolved in a mixed solvent is hydrogenated over palladium to the hydroquinone, then oxidised back with air so that the oxygen it picks up leaves as hydrogen peroxide, which is washed out with water. The quinone is a carrier that is never consumed in theory, so the plant is a loop and almost all of its problems are loop problems.",
+   "unit_ops": [
+    "catalytic hydrogenation of the working solution",
+    "catalyst filtration or settling",
+    "air oxidation column",
+    "water extraction",
+    "working solution drying and purification",
+    "regeneration of degraded quinone",
+    "crude peroxide concentration by distillation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The dominant industrial route. Solvay's own patent describes a small-plant variant and states a large-scale autoxidation productivity of 7 to 15 g of hydrogen peroxide per kg of working solution, against 5 g/kg for the small process it claims, and names plant sizes up to 20 kt/y with preferred ranges of 2 to 15, 2 to 10 and 2 to 5 kt/y.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 3,
+    "note": "No new chemistry, but a new plant is a new working solution and a new catalyst, and both age. The published figures are a hydrogenation of 20 to 100 C (45 to 75 preferred) at 0.1 to 1 MPa absolute (0.2 to 0.5 preferred), oxidation at 30 to 70 C, 30 to 80 per cent conversion of the working compound to the hydroquinone and over 90 per cent (particularly over 95) back to the quinone, with 2 to 40 wt% anthraquinone in solvent. Waste is mostly degraded quinone and spent catalyst rather than product loss."
+   },
+   "strengths": [
+    "The carrier is recycled, so the raw materials bought are hydrogen, air and water and nothing else",
+    "Every step runs below 100 C and below 10 bar, so the equipment is ordinary",
+    "Scale is proven over three orders of magnitude, so the engineering questions are known ones",
+    "The crude product is already 10 to 15 per cent peroxide in the Solvay small-plant case, which many users can take without concentration"
+   ],
+   "watch_outs": [
+    "The working solution is the plant's largest single inventory and its condition, not the reactor, sets output",
+    "Solvay states a working solution life of at least 3 months with 6, 9 or 12 months preferred before reversion or replacement, so a first plant must budget for solution turnover from the start",
+    "The solvent is an aromatic cut with distillation ranges of 165 to 181, 182 to 207 and 232 to 295 C, so solvent selection is a plant-level commitment, not a formulation detail",
+    "Catalyst carrier particles of 0.2 to 10 mm (1 to 5 preferred) with metal below 10 per cent of catalyst weight means attrition and fines carry-over are design problems in their own right"
+   ],
+   "failure_modes": [
+    "Hydrogenating past the stated 30 to 80 per cent conversion window, which attacks the quinone ring and starts irreversible degradation",
+    "Catalyst carry-over into the oxidiser, where any palladium in contact with peroxide decomposes it",
+    "Water carry-over in the returning working solution, which drops the next pass's productivity before anything else shows",
+    "Loss of oxidation conversion, leaving hydroquinone in the loop so that the next hydrogenation over-reduces"
+   ],
+   "control": [
+    "Working solution assay every shift: quinone, hydroquinone, degradation products and water, because the loop is the process variable",
+    "Hydrogenation conversion held inside the published window rather than maximised",
+    "Dissolved palladium and suspended solids at the oxidiser inlet",
+    "Productivity in g peroxide per kg working solution as the plant's headline number, not reactor conversion"
+   ],
+   "safety": [
+    "Hydrogen in a solvent-wetted reactor is the clearest hazard and needs the usual inerting and leak detection",
+    "Hot aromatic solvent in air service in the oxidation column is a flammability question that the published patents do not quantify",
+    "Concentrated peroxide downstream of extraction decomposes on contact with almost any metal; passivation and stabilisation are part of the process, not housekeeping"
+   ],
+   "patents": {
+    "note": "The live patenting in this route is about the loop, not the reaction: working solution composition, catalyst form and solution life. Nothing here claims the chemistry, which is long out of protection.",
+    "examples": [
+     {
+      "number": "US 9,617,153 B2",
+      "title": "Process for producing hydrogen peroxide",
+      "assignee": "Solvay SA",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9617153B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the loop for long enough to measure degradation, not conversion: a campaign of weeks, because the stated solution life is months",
+    "Measure productivity in g/kg of working solution and compare it with the 7 to 15 g/kg the patent attributes to large-scale practice",
+    "Characterise the degradation products before choosing a regeneration step, because the regenerator is sized by them"
+   ],
+   "sources": [
+    "solvay-mini-ao"
+   ]
+  },
+  {
+   "id": "direct-synthesis-h2-o2",
+   "name": "Direct synthesis from hydrogen and oxygen over a supported noble metal",
+   "summary": "Hydrogen and oxygen are fed to a liquid over a palladium catalyst and combine to peroxide directly, with no carrier and no loop. The whole engineering problem is that the same catalyst makes water, and that the feed mixture is flammable over most of the useful composition range.",
+   "unit_ops": [
+    "gas feed blending and staged hydrogen injection",
+    "fixed bed or slurry reactor with the liquid phase present",
+    "catalyst containment and recovery",
+    "product solution take-off and stabilisation",
+    "unreacted gas separation and recycle or vent"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Headwaters' patent is written as a plant-scale design and its worked examples are plant-scale: 1,655 to 1,667 kg of 0.75 per cent palladium on carbon in a fixed bed, about 111,000 kg/hr of methanol feed and about 12,400 to 12,500 kg/hr of hydrogen peroxide at 10 wt%. Those are design examples in a patent, not a reported operating plant.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 88,
+    "waste_typical": 10,
+    "note": "The published selectivity is 90 per cent in all three worked examples, with hydrogen conversion 90 per cent and a yield on hydrogen of 81 per cent; yield on oxygen is 69, 58 and 48 per cent across the examples, so the oxygen side is where the losses sit. Waste is the water made by the competing reaction."
+   },
+   "strengths": [
+    "No carrier, no working solution and no solvent loop, so the plant is small enough to sit next to the user",
+    "Staged addition is the patent's whole idea: up to six injection points, with worked examples using four zones and falling hydrogen feeds of 250, 114, 59, 32 and 211, 116, 77, 50 and 190, 118, 85, 61 kgmol/hr",
+    "Running at an inlet oxygen-to-hydrogen ratio of 1.5 to 10 (2 to 4 preferred) with oxygen at least 50 per cent (preferably 70) of the feed keeps hydrogen the limiting reagent at every point",
+    "Avoids shipping concentrated peroxide, which is most of the cost and most of the risk in the incumbent supply chain"
+   ],
+   "watch_outs": [
+    "The patent states that the process may be run inside or outside the explosive limits and gives no numeric flammability limits at all, which is the single most important missing number in this route",
+    "The liquid is methanol with 1 per cent sulfuric acid and 5 ppm sodium bromide in the examples, so the product solution is acidic, halide-bearing and not water",
+    "Product concentration is 10 wt% in every example, which is below the 30 to 50 per cent an incumbent plant ships",
+    "Staging solves the ratio problem by adding five more places for a mixing or distribution fault"
+   ],
+   "failure_modes": [
+    "Hydrogen breakthrough at a late injection point, which pushes a zone towards the flammable region",
+    "Loss of the halide or acid promoter, after which the catalyst makes water instead of peroxide with no change in temperature or pressure to warn you",
+    "Catalyst fines carry-over into a product stream the catalyst then decomposes",
+    "Hot spots in a fixed bed where the exotherm of the water-forming reaction is not removed"
+   ],
+   "control": [
+    "Hydrogen concentration measured in each zone rather than inferred from feed rates",
+    "Selectivity and yield on both hydrogen and oxygen, because the examples differ by 21 points on oxygen and not at all on hydrogen",
+    "Promoter concentration in the circulating liquid",
+    "Catalyst inventory and attrition over a campaign"
+   ],
+   "safety": [
+    "A hydrogen and oxygen mixture over a precious metal catalyst in a flammable solvent is the hazard; the published examples run at 27.5 bar and about 45 C, broad ranges 1 to 100 bar and 0 to 150 C",
+    "The patent's own silence on flammability limits means a first plant has to establish them itself, with its own liquid and its own geometry",
+    "A methanolic acidic peroxide product is its own hazard class downstream"
+   ],
+   "patents": {
+    "note": "The claims are about how and where the hydrogen is introduced rather than about the catalyst, which is a reactor-engineering claim in chemical clothing.",
+    "examples": [
+     {
+      "number": "US 7,067,103 B2",
+      "title": "Direct hydrogen peroxide production using staged hydrogen addition",
+      "assignee": "Headwaters NanoKinetix Inc.",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US7067103B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Establish the flammability envelope for your own liquid, pressure and geometry before any scale step, because no public source gives it",
+    "Run long enough to see whether 90 per cent selectivity survives catalyst ageing, since every published figure is a single campaign number",
+    "Test whether the downstream user can take 10 wt% in methanol with acid and bromide, or whether a separation has to be added"
+   ],
+   "sources": [
+    "headwaters-staged-h2"
+   ]
+  },
+  {
+   "id": "electrochemical-peroxide",
+   "name": "Electrochemical generation on a gas-fed cathode",
+   "summary": "Oxygen is reduced by two electrons at a cathode to give peroxide directly from air or oxygen, water and electricity. It makes dilute peroxide at the point of use with no hydrogen and no shipping, and its limit is that most of the current goes somewhere else.",
+   "unit_ops": [
+    "membrane electrode assembly fabrication and pressing",
+    "oxygen or air supply to the cathode",
+    "deionised water feed to the anode",
+    "cell stack with back pressure control",
+    "product collection"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Lynntech's patent reports cells of 25 cm2 active area built from 5 by 5 cm carbon cloth, run for over 1,000 hours and, on air feed with on-off cycling, over 1,200 hours. Those are laboratory cells reported over long durations, not a commercial installation.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 35,
+    "waste_typical": 2,
+    "note": "Current efficiency is the honest number and it is low: an average of 30 to 38 per cent in the summary, 33.4, 30.4 and 37.5 per cent for the three reported cells, and a Table 1 range from 8.1 to 34.7 per cent. At 200 mA/cm2 and 1.6 to 1.8 V, two thirds of the electricity makes something other than peroxide."
+   },
+   "strengths": [
+    "No hydrogen anywhere in the plant, which removes the hazard that dominates both the anthraquinone and the direct routes",
+    "Product concentrations are usable: preferred 8 to 14 wt%, with cell averages of 11.3, 10.5 and 13.1 wt% and a peak of 14.8",
+    "Runs at near ambient temperature, 16 to 22 C in the cell, so there is no thermal management problem",
+    "Durability is actually measured, which is rare: over 1,000 hours stable, and over 1,200 hours with on-off cycling on air"
+   ],
+   "watch_outs": [
+    "Current efficiency below 40 per cent means the electricity bill, not the capital, decides whether this route works",
+    "The catalyst layer is a four-component recipe (20 to 80 per cent electrocatalyst, 5 to 40 per cent quaternary ammonium compound, 5 to 45 per cent fluorocarbon binder, 5 to 35 per cent perfluorinated sulphonic acid polymer) and its reproducibility at scale is unproven in the public record",
+    "Production rate per cell is small: 9.0 to 9.6 mL/hr of product in the reported cells, against oxygen feeds of 20 to 150 mL/hr",
+    "The patent's claim 5 recites 0.2 to 10.0 wt% cobalt where the description prefers 0.2 to 3.0, so the useful loading window is narrower than the claim suggests"
+   ],
+   "failure_modes": [
+    "Cathode flooding, which cuts off the gas and collapses efficiency with no change in voltage at first",
+    "Peroxide decomposition on the catalyst itself, which is why efficiency falls as concentration rises",
+    "Membrane or binder degradation over a long campaign",
+    "Loss of back pressure, reported as 25 psi in the examples, which changes the gas supply to the catalyst layer"
+   ],
+   "control": [
+    "Current efficiency per cell, computed from product assay rather than assumed",
+    "Product concentration against current density, since the two trade off directly",
+    "Cell voltage drift as a proxy for assembly degradation",
+    "Nafion loading at 1.2 to 3.0 mg/cm2 and cobalt loading in the 0.2 to 3.0 wt% window as the two fabrication specifications that matter"
+   ],
+   "safety": [
+    "The least hazardous route in this family at the generation step: no hydrogen, ambient temperature, dilute product",
+    "Electrical and oxygen-enriched atmosphere hazards replace the chemical ones",
+    "Fabrication uses pyrolysis at 850 to 900 C and pressing at 160 C and 9,000 lbs for 90 s, which are the hazards of making the electrode rather than running it"
+   ],
+   "patents": {
+    "note": "The claim is to the composition of the cathode catalyst layer, so the protectable asset is a formulation and a fabrication route, not a process condition.",
+    "examples": [
+     {
+      "number": "US 7,892,408 B2",
+      "title": "Cathodic electrocatalyst layer for electrochemical generation of hydrogen peroxide",
+      "assignee": "Lynntech Inc.",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7892408B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure current efficiency at your own target concentration, because the published spread is 8 to 38 per cent and the high numbers are not the typical ones",
+    "Cost the electricity at your own tariff before any other work, since efficiency sets the whole economics",
+    "Scale one cell to a short stack and see whether the catalyst layer recipe reproduces, because nothing public addresses this"
+   ],
+   "sources": [
+    "lynntech-cathode"
+   ]
+  },
+  {
+   "id": "peracetic-acid-equilibrium",
+   "name": "Equilibrium peracetic acid from acetic acid and hydrogen peroxide",
+   "summary": "Acetic acid and hydrogen peroxide are mixed with a strong acid catalyst and left to approach equilibrium. Nothing is distilled and nothing is purified; the product is deliberately a mixture of peracid, peroxide, acid and water, and the whole art is in which acid catalyst you use and how long you wait.",
+   "unit_ops": [
+    "acid and peroxide blending",
+    "catalysed equilibration in a holding vessel",
+    "stabiliser addition",
+    "assay and release",
+    "packaging in a container qualified for the self-accelerating decomposition temperature"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Evonik's patent reports products at 15.2 and 14.6 wt% peroxyacetic acid against comparators at 5.0 and 4.7, with a self-accelerating decomposition temperature of 50 C quoted for a 17.5 m3 stainless steel tank and at least 60 C for a 50 kg container and 70 C for a 1 m3 high-density polyethylene intermediate bulk container.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "A mixing and waiting process with no separation, so material losses are small and the risk is in stability rather than yield. Acetic acid to peroxide molar ratio 0.5 to 10 (0.5 to 5 preferred), peroxide solution 10 to 85 wt% (25 to 60 preferred), product 2 to 24 wt% peracid with 4 to 15 the narrower range."
+   },
+   "strengths": [
+    "No separation step at all, so the plant is tanks, dosing and assay",
+    "The catalyst choice is a measurable lever: at 20 C the time to reach 88 per cent of equilibrium is 38 h at 0.5 wt% methanesulphonic acid, 20 h at 1.0 and 14 h at 1.5, against 18 h for 1.0 wt% sulfuric acid and 16 h for 2.0 wt% polyphosphoric acid",
+    "The corrosion case for methanesulphonic acid is quantified, which is unusual: erosion below 0.01 mm/a and 350 ppm peracid after 72 h in contact with steel, against 2.7 mm/a and 80 ppm after 48 h for the comparator, and 0.4 and 8 mm/a for the sulfuric acid comparators",
+    "Long-term stability is measured over 86 weeks at room temperature: 14.6 falling to 13.6 wt% peracid, and 4.7 to 4.3"
+   ],
+   "watch_outs": [
+    "The product is classified as an organic peroxide type F and its self-accelerating decomposition temperature depends on the container, so packaging is part of the process specification",
+    "Residual hydrogen peroxide is high and deliberate: 14.3, 23.7, 21.6 and 23.9 wt% across the reported examples, so the user is buying two oxidants",
+    "The patent gives no production temperature or temperature range for the claimed method, only 20 C for the kinetics tests and unspecified room temperature elsewhere",
+    "The pseudo-first-order method the patent uses underestimates equilibration time by about a factor of 1.3, by its own statement, so a kinetic estimate is optimistic"
+   ],
+   "failure_modes": [
+    "Releasing before equilibrium, so the assay drifts upward in the customer's tank",
+    "Stabiliser dosing error, with 1-hydroxyethane-1,1-diphosphonic acid at 0.04 wt% and pyridine-2,6-dicarboxylic acid at 0.01 wt% in the reported example",
+    "Metal contamination from a vessel or a pump, which both decomposes the product and dissolves the plant",
+    "Choosing a container whose self-accelerating decomposition temperature is below the shipping lane's ambient"
+   ],
+   "control": [
+    "Peracid and residual peroxide both assayed, because the specification is a pair",
+    "Time to 88 per cent of equilibrium as the process clock, with the reaction run to more than 90 and preferably more than 95 per cent of the equilibrium content",
+    "Acid catalyst concentration, kept in the 0.1 to 2.0 wt% low-corrosion band rather than the 5 to 30 wt% alternative",
+    "Metal ion content of the finished product"
+   ],
+   "safety": [
+    "The product is itself a hazard class and the container decides the rating: 50 C in a large steel tank against 70 C in a one cubic metre plastic intermediate bulk container",
+    "Peracetic acid vapour is acutely irritant well below any flammability concern",
+    "Mixing concentrated peroxide with concentrated acetic acid is exothermic and the order of addition matters"
+   ],
+   "patents": {
+    "note": "The claim is to the choice of acid catalyst and the resulting corrosion and stability behaviour, since the reaction itself is a textbook equilibrium.",
+    "examples": [
+     {
+      "number": "US 9,573,893 B2",
+      "title": "Method for producing equilibrium peracetic acid and equilibrium peracetic acid obtainable by the method",
+      "assignee": "Evonik Degussa GmbH",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9573893B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure your own time to equilibrium at your own temperature rather than scaling the 20 C kinetics, given the patent's own 1.3 factor caveat",
+    "Run the self-accelerating decomposition test in the container you intend to ship in, not a laboratory bottle",
+    "Hold a sample for a year and assay it, because the only stability data that matters is at your own concentration and stabiliser level"
+   ],
+   "sources": [
+    "evonik-equilibrium-paa"
+   ]
+  },
+  {
+   "id": "percarbonate-granulation",
+   "name": "Sodium percarbonate by fluid bed spray granulation and coating",
+   "summary": "Soda solution and hydrogen peroxide are sprayed into a fluidised bed so that percarbonate crystallises onto growing granules, which are then dried and coated. It is the only route in this family whose product is a solid, and its whole difficulty is that the solid slowly destroys itself in the box.",
+   "unit_ops": [
+    "spray granulation in a fluidised bed",
+    "intermediate drying above the granulation temperature",
+    "coating with a salt layer",
+    "post-coating drying",
+    "classification and recycle of fines"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Degussa's patent gives a worked example at a sodium carbonate to hydrogen peroxide molar ratio of 1:1.58 from a 43.5 wt% peroxide solution and a 30 wt% soda solution, granulating for about 3 hours with fluidising air heated to about 200 C at about 160 Nm3/h to a mean particle diameter of 500 micrometres.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 8,
+    "note": "A solids process, so fines, recycle and attrition are real losses rather than bookkeeping. The temperature programme is the recipe: granulation 45 to 75 C (55 to 75 preferred), drying above 75 to 95 C and at least 10 to 30 C above the granulation temperature, coating 35 to 100 C (40 to 70 preferred), post-coating drying at least 20 C above granulation for 2 to 10 minutes."
+   },
+   "strengths": [
+    "Ships as a solid, so the hazard and the freight of a concentrated peroxide solution both disappear",
+    "Stability is measurable in a single number: active oxygen of about 12.5 to 13.6 per cent and a thermal activity monitor reading of 2.9 to 11.3 microwatts per gram at 40 C over 48 hours, against a target below 8 and preferably below 5",
+    "The coating is light, 5 wt% sodium sulfate with the total coating under 10 wt%, so most of the granule is product",
+    "Magnesium at 100 to 1000 ppm in the coated product is a stated, dosable stabiliser rather than a formulation secret"
+   ],
+   "watch_outs": [
+    "The drying step between granulation and coating is the whole invention: at least 10 to 30 C above the granulation temperature, 15 to 45 minutes preferred, about 30 in the example, and skipping it is what produces an unstable granule",
+    "The patent gives no spray rates, no air velocities, no abrasion figure, no bulk density and no dissolution time, so four of the properties a detergent customer specifies are absent from the public record",
+    "Granulation takes about 3 hours in the example, which sets the batch rhythm and the recycle inventory",
+    "A two-step granulation at about 70 plus or minus 5 C then about 90 plus or minus 5 C is described, so the single temperature a scale-up might assume is not the practice"
+   ],
+   "failure_modes": [
+    "Residual moisture inside the granule, which continues to attack the percarbonate after the box is sealed and shows up only as a thermal activity reading weeks later",
+    "Coating applied over a wet core, which seals the moisture in",
+    "Attrition in handling, which exposes uncoated surface and undoes the coating",
+    "Loss of the magnesium stabiliser dose, with no immediate effect on assay"
+   ],
+   "control": [
+    "Thermal activity monitor reading at 40 C over 48 hours as the release test, not active oxygen alone",
+    "Bed temperature against the programme at each of the four stages",
+    "Particle size distribution and fines rate, since the mean of 500 micrometres is a target and not an outcome",
+    "Magnesium in the coated product"
+   ],
+   "safety": [
+    "Sodium percarbonate is an oxidiser in a dust-handling plant, which is the combination this family otherwise avoids",
+    "Spraying 43.5 wt% peroxide into hot fluidising air at about 200 C is the step that needs the most careful review",
+    "Thermal runaway inside a silo of marginally stable granules is the failure the thermal activity test exists to prevent"
+   ],
+   "patents": {
+    "note": "The claim is a temperature programme across granulation, drying, coating and post-drying, which is as close as this library comes to a patented recipe of temperatures alone.",
+    "examples": [
+     {
+      "number": "US 7,241,433 B2",
+      "title": "Process for the preparation of coated granular sodium percarbonate, and product obtainable by the process",
+      "assignee": "Degussa GmbH",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7241433B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the thermal activity test on granules made at your own temperature programme before optimising anything else",
+    "Measure attrition and bulk density yourself, because they are not in the public record and a detergent customer will specify both",
+    "Hold coated granules at warehouse temperature and humidity for months, since the internal moisture failure is slow"
+   ],
+   "sources": [
+    "degussa-percarbonate"
+   ]
+  },
+  {
+   "id": "persulfate-electrolysis",
+   "name": "Persulfate by anodic oxidation of a sulfate electrolyte",
+   "summary": "Sulfate is oxidised at a platinum anode to peroxydisulfate, and the persulfate salt is then crystallised out. It is the only route here that is primarily an electrochemical plant with a crystalliser attached, and its economics are set by current efficiency and anode life.",
+   "unit_ops": [
+    "divided electrolysis cell with an alumina diaphragm or ion-exchange membrane",
+    "anolyte and catholyte circulation",
+    "reaction crystallisation of the sodium salt",
+    "cooling crystallisation to remove sodium sulfate",
+    "centrifugation and drying"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Mitsubishi Gas Chemical's patent reports a worked example at 72 A/dm2 with an average cell voltage of 6.6 V and 82.0 per cent current efficiency, producing 8.7 kg/hr on a dry basis at 99.8 per cent purity with 0.002 per cent nitrogen, against comparative methods at about 80 and 81 per cent efficiency, 7.5 and 6.2 V, and 98.0 per cent purity with 0.2 per cent nitrogen.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 82,
+    "waste_typical": 9,
+    "note": "Current efficiency is the balance: 82.0 per cent in the best reported run against about 80 and 81 for the comparators, so roughly a fifth of the electricity is lost whichever variant is chosen. Anode current density 40 to 120 A/dm2 (60 to 80 preferred), electrolysis at 10 to 40 C (25 to 35 preferred)."
+   },
+   "strengths": [
+    "The product is a stable solid oxidant that ships and stores without refrigeration",
+    "The nitrogen specification is the commercial point and it is quantified: 0.002 per cent against 0.2 for the comparative route, a hundredfold difference that decides whether the salt can be used where ammonium is unwanted",
+    "Operating temperatures are low throughout: electrolysis 10 to 40 C, reaction crystallisation 15 to 60 C (20 to 50 preferred, 30 in the example), sodium sulfate cooling crystallisation 5 to 30 C (15 to 25 preferred, 18 in the example)",
+    "The polariser dose is small and specified: about 0.03 per cent ammonium thiocyanate in the anolyte, within a general range of 0.01 to 0.1 per cent"
+   ],
+   "watch_outs": [
+    "A platinum anode is the plant's largest capital item and the public record gives no anode life, no replacement interval and no platinum loss rate",
+    "The anolyte is a three-salt composition that must be held inside a window: 5 to 18 per cent sodium sulfate, 21 to 38 per cent ammonium sulfate, 0.1 to 2 per cent sodium persulfate, with a sodium to ammonium sulfate ratio of 0.1 to 0.9, and a 20 to 80 per cent sulfuric acid catholyte",
+    "No conversion percentage and no general current efficiency range are stated anywhere, only example values, so a design has to be built on one data point",
+    "The cathode is zirconium or lead in the preferred cases and lead in the example, which is a materials decision with its own disposal consequences"
+   ],
+   "failure_modes": [
+    "Loss of the thiocyanate polariser, after which current efficiency falls with no other symptom",
+    "Diaphragm or membrane failure, which lets the persulfate reach the cathode and be reduced back",
+    "Temperature excursion above the 40 C ceiling, where persulfate hydrolyses in the cell it was just made in",
+    "Carry-over of ammonium into the crystal, which is exactly the specification the route exists to meet"
+   ],
+   "control": [
+    "Current efficiency computed from product mass, every campaign",
+    "Anolyte composition against the three-salt window and the sodium to ammonium ratio",
+    "Nitrogen in the finished crystal as the release test",
+    "Cell voltage as the early indicator of anode or diaphragm condition"
+   ],
+   "safety": [
+    "Persulfate is a strong oxidiser and a respiratory sensitiser in the dry handling area",
+    "Hot concentrated sulfuric acid in the catholyte loop at 20 to 80 per cent is the ordinary hazard of the plant",
+    "Hydrogen is evolved at the cathode and must be vented, which brings back the hazard the electrochemical peroxide route avoids"
+   ],
+   "patents": {
+    "note": "The claim is the electrolyte composition and the crystallisation sequence that follows it, aimed at a nitrogen specification rather than at efficiency.",
+    "examples": [
+     {
+      "number": "US 6,491,807 B2",
+      "title": "Process for producing sodium persulfate",
+      "assignee": "Mitsubishi Gas Chemical Co. Inc.",
+      "year": 2002,
+      "url": "https://patents.google.com/patent/US6491807B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a single cell long enough to see anode behaviour, because the one number the public record withholds is the one that sets capital recovery",
+    "Measure nitrogen in the crystal at your own crystalliser temperature, since the whole commercial case is the 0.002 against 0.2 per cent comparison",
+    "Establish current efficiency at your own current density rather than taking 82 per cent at 72 A/dm2 as transferable"
+   ],
+   "sources": [
+    "mgc-persulfate"
+   ]
+  },
+  {
+   "id": "ozone-corona-discharge",
+   "name": "Ozone by corona or dielectric barrier discharge",
+   "summary": "Dry air or oxygen is passed through a high-voltage discharge across a dielectric and a few per cent of it leaves as ozone. Nothing is stored and nothing is shipped: the generator is the plant, and the oxidant exists only while the power is on.",
+   "unit_ops": [
+    "feed gas drying to a low dew point",
+    "high-voltage supply at elevated frequency",
+    "discharge cell with a dielectric barrier",
+    "heat removal from the discharge",
+    "ozone contacting and destruction of the off-gas"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The Clearwater patent describes small units: up to 6.5 g of ozone an hour from 8 L/min of air at standard conditions, and over 5 g/hour for a 203-winding unit, from a 240 V 50 Hz supply through a transformer giving 15,000 V at 60 mA.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 20,
+    "waste_typical": 1,
+    "note": "Conversion is intentionally low, 5 to 40 per cent of the oxygen by the patent's own statement, and the balance is simply unconverted feed gas that is recovered or vented, so waste is small even though conversion is poor. Energy, not material, is the loss: 5.0 to 12.0 kWh per kg of ozone depending on air quality."
+   },
+   "strengths": [
+    "Nothing is stored, so the inventory hazard of every other route in this family disappears",
+    "Energy per unit of product is stated and auditable: 5.0 to 12.0 kWh/kg, with air at 10 to 100 kPa gauge",
+    "Frequency is the cheapest lever: the patent reports efficiency at up to 700 Hz as threefold that at 50 Hz, within a normal range of 50 to 700 Hz",
+    "Cooling may not be needed at small scale; the patent reports a discharge air temperature rise of only 2 to 3 C"
+   ],
+   "watch_outs": [
+    "Feed gas dryness is the specification that decides everything: a dew point of minus 40 to minus 60 C, because moisture turns the discharge into a nitric acid generator",
+    "The geometry tolerance is tight for a mechanical assembly: a 4.6 mm air gap with 1.2 mm borosilicate dielectric layers and an electrode spacing tolerance of 0.1 mm",
+    "The patent states a most preferred voltage of 7,000 to 20,000 V in one place and a range of 7,000 to 60,000 V in the method section, so the two statements conflict and only testing settles it",
+    "No ozone concentration is given anywhere, only production rate, so the figure a user actually specifies is absent"
+   ],
+   "failure_modes": [
+    "Wet feed gas, which makes nitric acid, corrodes the cell and destroys the dielectric",
+    "Dielectric puncture from a spacing error or a particle, which ends the cell",
+    "Thermal build-up at larger scale, where the 2 to 3 C rise reported for a small unit no longer holds",
+    "Loss of frequency on the supply, which cuts efficiency roughly threefold with no visible fault"
+   ],
+   "control": [
+    "Feed gas dew point, continuously",
+    "Ozone concentration at the outlet, measured rather than inferred from rate",
+    "Specific energy in kWh/kg as the headline efficiency number",
+    "Cell gap and dielectric integrity at every maintenance interval"
+   ],
+   "safety": [
+    "Ozone is acutely toxic at concentrations far below any process concentration, so ambient monitoring and off-gas destruction are mandatory",
+    "High voltage in an oxygen-enriched atmosphere is the electrical hazard",
+    "Nitrogen oxides from wet feed gas are both a corrosion and a toxicity problem"
+   ],
+   "patents": {
+    "note": "The claims are mechanical and electrical, covering gap, dielectric and frequency, with no chemistry claimed at all.",
+    "examples": [
+     {
+      "number": "US 5,516,493 A",
+      "title": "Method and apparatus for producing ozone by corona discharge",
+      "assignee": "Clearwater Engineering Pty Ltd",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5516493A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure concentration, not just rate, because every downstream mass transfer calculation needs it and the patent does not give it",
+    "Run on your own feed gas at your own dew point, since the dryer is usually the larger capital item",
+    "Scale the thermal question deliberately: confirm whether the small-unit temperature rise survives your power density"
+   ],
+   "sources": [
+    "clearwater-corona-ozone"
+   ]
+  },
+  {
+   "id": "chlorine-dioxide-peroxide-reduction",
+   "name": "Chlorine dioxide from chlorate reduced by hydrogen peroxide",
+   "summary": "Sodium chlorate in strong acid is reduced to chlorine dioxide, with hydrogen peroxide as the reducing agent in place of methanol or chloride. The reason to choose peroxide is that the product stream comes out essentially free of chlorine, which is what a bleaching mill is paying for.",
+   "unit_ops": [
+    "acidified chlorate liquor circulation",
+    "subatmospheric reactor and crystalliser",
+    "hydrogen peroxide dosing",
+    "chlorine dioxide stripping and absorption",
+    "by-product sulfate salt cake removal"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Sterling Canada's patent reports four runs at about 70 C producing 3.6, 2.3, 2.9 and 2.54 g/min of chlorine dioxide, all at above 98 per cent yield on chlorate, with hydrogen peroxide consumption of 0.252, 0.26, 0.28 and 0.31 tonnes per tonne of chlorine dioxide.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 4,
+    "note": "Yield on chlorate is above 98 per cent in every reported example, so the material question is the peroxide consumption of 0.252 to 0.31 t/t rather than chlorate loss. Waste is the sodium sulfate salt cake, neutral at lower acidity and sodium sesquisulfate at higher acidity."
+   },
+   "strengths": [
+    "Above 98 per cent yield on chlorate in all four reported runs, which is as good as this family gets",
+    "By-product chlorine is described as virtually undetectable in the product solution and the stream as essentially chlorine-free, which is the whole commercial case",
+    "The operating window is wide and documented: total acid normality 0.1 to 11 N with 2 to 5 or 5 to 11 N preferred, chlorate about 2 M to saturation at lower acidity (3 to 4 M preferred) and down to about 0.2 M above 5 N, temperature 50 to 90 C with 65 to 80 preferred",
+    "Running under vacuum at 50 to 400 mmHg (100 to 300 preferred, 120 to 200 most preferred) keeps the gas phase dilute, which is the primary safety control"
+   ],
+   "watch_outs": [
+    "Peroxide consumption of a quarter to a third of a tonne per tonne of product is the dominant variable cost and it moved by 23 per cent across four runs",
+    "One of the four reported runs was stopped at 15 minutes because of foaming, with undiluted 30 wt% peroxide fed, so dilution below about 15 wt% (or about 10 per cent with catalysts) is a process requirement and not a preference",
+    "The salt cake changes identity with acidity, from neutral sodium sulfate to sodium sesquisulfate, so the downstream handling depends on where in the acid window you run",
+    "No measured salt cake composition or purity is given, nor exact peroxide feed rates, so the by-product stream has to be characterised locally"
+   ],
+   "failure_modes": [
+    "Foaming on concentrated peroxide addition, which is documented as having ended a run",
+    "Chloride entering the liquor and producing the chlorine the route exists to avoid",
+    "Loss of vacuum, which raises the chlorine dioxide partial pressure towards the decomposition region",
+    "Over-reduction when peroxide dosing outruns chlorate availability"
+   ],
+   "control": [
+    "Chlorine dioxide yield on chlorate and peroxide consumption per tonne, both per campaign",
+    "Total acid normality and chlorate molarity as a pair, because the usable chlorate concentration depends on the acidity",
+    "Chlorine in the product solution as the quality release test",
+    "Reactor absolute pressure, held in the 120 to 200 mmHg band"
+   ],
+   "safety": [
+    "Chlorine dioxide decomposes explosively above a partial pressure limit, which is why the whole reactor runs under vacuum; this is the hazard that defines the plant",
+    "Hydrogen peroxide addition to a hot strongly acidic chlorate liquor is exothermic and the foaming incident in the patent is the mild version of what can go wrong",
+    "Strong acid at 2 to 11 N at 70 C is an ordinary but serious materials and personnel hazard"
+   ],
+   "patents": {
+    "note": "The claim is the use of hydrogen peroxide as the reducing agent within a stated acidity and chlorate window, so the protectable step is a reagent substitution.",
+    "examples": [
+     {
+      "number": "US 5,366,714 A",
+      "title": "Hydrogen peroxide-based chlorine dioxide process",
+      "assignee": "Sterling Canada Inc.",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/US5366714A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure peroxide consumption per tonne on your own liquor, since it is the cost that decides against the methanol route",
+    "Test the foaming limit deliberately at your own peroxide concentration and addition point",
+    "Characterise the salt cake, because the public record gives its identity but not its composition"
+   ],
+   "sources": [
+    "sterling-clo2-peroxide"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need tens of thousands of tonnes a year of concentrated peroxide and have a site that can carry the inventory",
+   "prefer": "anthraquinone-autoxidation",
+   "why": "It is the only route with proven engineering across three orders of magnitude, and Solvay's own patent names plant sizes up to 20 kt/y while quoting large-scale productivity of 7 to 15 g per kg of working solution. Everything else in this family is either smaller or newer."
+  },
+  {
+   "if": "You need peroxide at one site, at modest scale, and shipping it in dominates your cost",
+   "prefer": "direct-synthesis-h2-o2",
+   "why": "It removes the carrier, the solvent loop and the freight in one step, and the published design reaches 10 wt% product at 90 per cent selectivity. The price is that you must establish your own flammability envelope, because the patent explicitly declines to give one."
+  },
+  {
+   "if": "Hydrogen cannot be brought onto the site at all",
+   "prefer": "electrochemical-peroxide",
+   "why": "It is the only route in this family that needs no hydrogen anywhere, and it reaches 8 to 14 wt% at ambient temperature. Current efficiency of 30 to 38 per cent means you are paying for that with electricity, so cost the tariff first."
+  },
+  {
+   "if": "The user wants a ready-to-use disinfectant rather than a chemical feedstock",
+   "prefer": "peracetic-acid-equilibrium",
+   "why": "It is a blending and waiting process with no separation, and its stability, corrosion and storage behaviour are quantified over 86 weeks. Accept that the product carries 14 to 24 wt% residual peroxide by design."
+  },
+  {
+   "if": "The oxidant has to travel in a box with a powder",
+   "prefer": "percarbonate-granulation",
+   "why": "It is the only solid peroxygen route here, and its stability has a single release number, the thermal activity monitor reading at 40 C over 48 hours against a target below 8 and preferably below 5 microwatts per gram. Expect to measure attrition, bulk density and dissolution yourself, because the public record omits all three."
+  },
+  {
+   "if": "You need a solid oxidant with very low nitrogen",
+   "prefer": "persulfate-electrolysis",
+   "why": "The commercial case is explicit in the numbers: 0.002 per cent nitrogen against 0.2 for the ammonium-routed comparator. The unpublished risk is platinum anode life, which no public source gives."
+  },
+  {
+   "if": "The oxidant is needed continuously and in small quantity, and storing it is unacceptable",
+   "prefer": "ozone-corona-discharge",
+   "why": "Nothing is stored at all, and the energy cost is auditable at 5.0 to 12.0 kWh per kg. The dryer, not the generator, is usually the engineering problem: the stated feed dew point is minus 40 to minus 60 C."
+  },
+  {
+   "if": "You are bleaching pulp and chlorine in the product stream is unacceptable",
+   "prefer": "chlorine-dioxide-peroxide-reduction",
+   "why": "Above 98 per cent yield on chlorate with chlorine virtually undetectable in the product, which is the reason to pay 0.25 to 0.31 tonnes of peroxide per tonne of chlorine dioxide rather than use methanol."
+  },
+  {
+   "if": "Your customer is a semiconductor fab",
+   "prefer": "anthraquinone-autoxidation",
+   "why": "Fab grade is a purification problem, not a synthesis problem: the Santoku patent treats a 60.1 wt% feed through ion exchange at a space velocity of 5 to 40 per hour, cooled to 5 C or below before the anion resin, and dilutes to 31 wt% at the end. Choose a bulk route first and bolt the purification train on behind it."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "The flammability envelope for direct synthesis",
+   "why_thin": "The staged-addition patent states that the process may be run inside or outside the explosive limits and gives no numeric limit anywhere, although the whole design exists to manage exactly that boundary. Every other number in it is reported to three figures.",
+   "source": "headwaters-staged-h2"
+  },
+  {
+   "idea": "Platinum anode life and metal loss in persulfate electrolysis",
+   "why_thin": "The patent gives current density, voltage, efficiency, temperatures and crystal purity, and says nothing about how long the anode lasts or how much platinum is lost per tonne, which is the figure that decides capital recovery for the route.",
+   "source": "mgc-persulfate"
+  },
+  {
+   "idea": "Attrition, bulk density and dissolution rate of coated percarbonate",
+   "why_thin": "Three of the four properties a detergent customer specifies are absent from a patent that gives the temperature programme to five degrees and the stability to a tenth of a microwatt per gram. Spray rates and air velocities are missing too, so the granulator cannot be sized from the public record.",
+   "source": "degussa-percarbonate"
+  },
+  {
+   "idea": "Ozone concentration, as against production rate",
+   "why_thin": "The corona patent gives grams an hour, kilowatt-hours a kilogram, gap, frequency, voltage and dew point, and never a concentration. Concentration is what every mass transfer calculation downstream needs, so the one number a user specifies is the one not published.",
+   "source": "clearwater-corona-ozone"
+  },
+  {
+   "idea": "Working solution degradation rate in the anthraquinone loop",
+   "why_thin": "Solvay gives a solution life in months and a productivity in grams per kilogram, and no degradation rate, no by-product spectrum and no regeneration duty. The loop is the plant and its ageing is described qualitatively only.",
+   "source": "solvay-mini-ao"
+  },
+  {
+   "idea": "Specific energy per tonne for any route in this family",
+   "why_thin": "The electrochemical and ozone routes quote electrical efficiency, and no source for the anthraquinone, direct, percarbonate, peracid or chlorine dioxide routes gives energy per tonne. The fourth family in this library with that same hole, after detergents, lubricants and glass containers, so the comparison every plant makes rests on numbers not in the public record.",
+   "source": "lynntech-cathode"
+  },
+  {
+   "idea": "Impurity levels achieved in ultra-pure peroxide purification",
+   "why_thin": "The Santoku patent specifies resins, regenerants, space velocity, filter pore size and cooling to below 5 C, and the visible record stops before the results, giving only a general claim of parts per trillion and no before-and-after table, no total organic carbon and no product loss.",
+   "source": "santoku-ultrapure"
+  },
+  {
+   "idea": "Catalyst layer reproducibility at stack scale for electrochemical peroxide",
+   "why_thin": "The cathode recipe is a four-component formulation with wide ranges and the durability data is for single 25 cm2 cells. Nothing public addresses whether the layer reproduces across a stack, which is the step between a 1,200-hour laboratory cell and a plant.",
+   "source": "lynntech-cathode"
+  }
+ ],
+ "source_list": {
+  "solvay-mini-ao": {
+   "title": "Process for producing hydrogen peroxide (US 9,617,153 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Solvay SA",
+   "year": 2017,
+   "url": "https://patents.google.com/patent/US9617153B2/en"
+  },
+  "headwaters-staged-h2": {
+   "title": "Direct hydrogen peroxide production using staged hydrogen addition (US 7,067,103 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Headwaters NanoKinetix Inc.",
+   "year": 2006,
+   "url": "https://patents.google.com/patent/US7067103B2/en"
+  },
+  "lynntech-cathode": {
+   "title": "Cathodic electrocatalyst layer for electrochemical generation of hydrogen peroxide (US 7,892,408 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Lynntech Inc.",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7892408B2/en"
+  },
+  "evonik-equilibrium-paa": {
+   "title": "Method for producing equilibrium peracetic acid and equilibrium peracetic acid obtainable by the method (US 9,573,893 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Evonik Degussa GmbH",
+   "year": 2017,
+   "url": "https://patents.google.com/patent/US9573893B2/en"
+  },
+  "degussa-percarbonate": {
+   "title": "Process for the preparation of coated granular sodium percarbonate, and product obtainable by the process (US 7,241,433 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Degussa GmbH",
+   "year": 2007,
+   "url": "https://patents.google.com/patent/US7241433B2/en"
+  },
+  "mgc-persulfate": {
+   "title": "Process for producing sodium persulfate (US 6,491,807 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Mitsubishi Gas Chemical Co. Inc.",
+   "year": 2002,
+   "url": "https://patents.google.com/patent/US6491807B2/en"
+  },
+  "clearwater-corona-ozone": {
+   "title": "Method and apparatus for producing ozone by corona discharge (US 5,516,493 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Clearwater Engineering Pty Ltd",
+   "year": 1996,
+   "url": "https://patents.google.com/patent/US5516493A/en"
+  },
+  "sterling-clo2-peroxide": {
+   "title": "Hydrogen peroxide-based chlorine dioxide process (US 5,366,714 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Sterling Canada Inc.",
+   "year": 1994,
+   "url": "https://patents.google.com/patent/US5366714A/en"
+  },
+  "santoku-ultrapure": {
+   "title": "Process for producing purified aqueous hydrogen peroxide solution (US 6,783,748 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Santoku Chemical Industries Co. Ltd.",
+   "year": 2004,
+   "url": "https://patents.google.com/patent/US6783748B2/en"
+  }
+ }
+}
