@@ -572,7 +572,7 @@
           '<p class="anx-a">' + inline(x.action, j.sources) + '</p>' +
           (x.derisks ? '<p class="anx-r"><b>De-risks:</b> ' + inline(x.derisks, j.sources) + '</p>' : '') +
           (x.speeds ? '<p class="anx-r"><b>Speeds up:</b> ' + inline(x.speeds, j.sources) + '</p>' : '') +
-          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">Draft a brief for this</button>') + '</li>';
+          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">Draft a brief for this step</button>') + '</li>';
       }).join('') + '</ol></div>';
   }
   function nextWire(j) {
