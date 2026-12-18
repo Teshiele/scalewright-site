@@ -21,7 +21,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '49'
+V = '50'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -535,3 +535,10 @@ if os.path.exists(OUT + '/llms.txt'):
     _L += [f'- [{it["name"]}]({SITE}/makers/capabilities/{k}/): {it["what"]}' for k, it in _C['items'].items()]
     _L += ['<!-- caps:end -->', '']
     open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_ll + '\n' + '\n'.join(_L))
+
+# One tidy-up at the end: three appenders write llms.txt in turn and the joins leave the odd run of
+# blank lines, which reads as a gap in an AI-search file. Collapse any run of three or more newlines.
+if os.path.exists(OUT + '/llms.txt'):
+    _t = open(OUT + '/llms.txt', encoding='utf-8').read()
+    _n = re.sub(r'\n{3,}', '\n\n', _t)
+    if _n != _t: open(OUT + '/llms.txt', 'w', encoding='utf-8').write(_n)
