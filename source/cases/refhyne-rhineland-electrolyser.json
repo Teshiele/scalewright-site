@@ -1,0 +1,113 @@
+{
+ "slug": "refhyne-rhineland-electrolyser",
+ "title": "REFHYNE at Rhineland: the stacks were replaced because of everything around them",
+ "org": "REFHYNE consortium (coordinated by SINTEF, hosted by Shell at the Rhineland refinery, with EU funding)",
+ "tech": "A 10 MW PEM electrolyser feeding hydrogen into a working refinery's hydrogen pipeline system",
+ "sector": "hydrogen",
+ "country": "Germany",
+ "years": "2018–2024",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "what-went-right",
+  "timing",
+  "partner"
+ ],
+ "roles": [
+  "engineer",
+  "policy",
+  "board",
+  "investor"
+ ],
+ "topics": [
+  "money",
+  "customers",
+  "team"
+ ],
+ "summary": "Refineries already consume hydrogen by the tonne, so putting an electrolyser inside one removes the hardest question an electrolysis project normally faces, which is who will buy the hydrogen: the pipeline is already there and the customer is the host. REFHYNE installed 10 MW of PEM electrolysis at Shell's Rhineland refinery, assembled it between 2020 and mid-2021 and inaugurated it on 2 July 2021, and the EU's own reporting records what happened next. Early testing logged over 1,200 operating hours and 21 tonnes of hydrogen; by the end of the project more than 300 tonnes had been produced and Shell was running the plant daily. The finding a gate B review should take from it is not about the electrolyser at all: BALANCE-OF-PLANT PROBLEMS LED TO THE STACKS BEING REPLACED with a more efficient design. The thing at the centre of the project was changed out because of the equipment around it. The project also carried a design study for a 100 MW unit, which was studied and not built, and the reporting says most of the project's objectives were met, not all of them.",
+ "timeline": [
+  [
+   "1 January 2018",
+   "REFHYNE starts under Horizon 2020, with EUR 9,998,043.50 of EU money against a total cost of EUR 19,758,743.71."
+  ],
+  [
+   "2020 to mid-2021",
+   "Assembly, through Covid-19 and then the European energy crisis, both of which the reporting says affected the build."
+  ],
+  [
+   "2 July 2021",
+   "The 10 MW electrolyser is inaugurated at the Rhineland refinery."
+  ],
+  [
+   "Early operation",
+   "Over 1,200 operating hours and 21 tonnes of hydrogen logged in testing."
+  ],
+  [
+   "During the project",
+   "Balance-of-plant problems lead to the electrolyser stacks being replaced with a more efficient design."
+  ],
+  [
+   "By project end",
+   "More than 300 tonnes of hydrogen produced, with the host running the plant daily."
+  ],
+  [
+   "30 June 2024",
+   "REFHYNE ends. A 100 MW design study was completed; no 100 MW unit was built."
+  ]
+ ],
+ "lessons": [
+  "THE STACKS WERE REPLACED BECAUSE OF THE BALANCE OF PLANT. When the centrepiece is swapped out because of the equipment around it, the project's risk was never in the technology everyone was watching.",
+  "Siting a first unit inside a customer's existing plant removes the offtake question entirely, and replaces it with a host-relationship question: the pipeline, the utilities and the permit to interrupt are all theirs.",
+  "Operating hours are the gate B currency, not tonnes. Over 1,200 hours and 21 tonnes says more about readiness than a nameplate does.",
+  "A design study for the next scale is not progress at the next scale: the 100 MW study was delivered and the 100 MW unit was not built, and a review should score those separately.",
+  "A public funder will write down that most objectives were met and not all. Read that sentence before the press release, because nobody else will say it."
+ ],
+ "questions": [
+  "If our stacks, cells or reactors had to be replaced tomorrow, would the reason be in them or in the plant around them?",
+  "How many operating hours has our unit actually run, and how many of those were at the rate we intend to sell?",
+  "Who owns the utilities, the pipeline and the permit at our first site, and what happens to us when their plant needs to shut down?",
+  "Have we counted a completed design study for the next scale as evidence for the next scale?"
+ ],
+ "lesson": "Balance-of-plant problems led to the electrolyser stacks being replaced: when the centrepiece is swapped because of what surrounds it, the risk was never where everyone was looking.",
+ "chapters": [
+  7,
+  10,
+  12
+ ],
+ "keywords": [
+  "hydrogen",
+  "electrolyser",
+  "PEM",
+  "REFHYNE",
+  "Shell Rhineland",
+  "refinery",
+  "balance of plant",
+  "Horizon 2020",
+  "SINTEF",
+  "demonstration plant"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "The EU's reporting page for grant 779579 gives a total cost of EUR 19,758,743.71 and an EU contribution of EUR 9,998,043.50, and no source converts either to US dollars, so no cost field is coded, as with Flamanville and LEILAC. Capacity is 10 MW of PEM electrolysis. Production figures are cumulative rather than rates: over 1,200 operating hours and 21 tonnes of hydrogen in early testing, and more than 300 tonnes by project end. The reporting gives NO efficiency and NO availability figure at all, which is why nameplate is coded as partly rather than reached: daily operation by the host is stated, a sustained rate is not. years_to_first_plant is left out because the 100 MW unit the project designed was never built, so there is no commercial plant to measure to."
+ },
+ "sources": [
+  {
+   "title": "Periodic reporting — REFHYNE (Clean Refinery Hydrogen for Europe), grant 779579",
+   "publisher": "European Commission, CORDIS",
+   "date": "2024-06-30",
+   "url": "https://cordis.europa.eu/project/id/779579/reporting"
+  },
+  {
+   "title": "REFHYNE: Clean Refinery Hydrogen for Europe — project factsheet",
+   "publisher": "European Commission, CORDIS",
+   "date": "2024-06-30",
+   "url": "https://cordis.europa.eu/project/id/779579"
+  }
+ ],
+ "checked": "2026-12-18"
+}
