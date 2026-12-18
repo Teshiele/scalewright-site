@@ -5,7 +5,7 @@
  "tech": "Factory-calibrated continuous glucose monitoring sensor",
  "sector": "medtech",
  "country": "United Kingdom, Ireland and United States",
- "years": "2010s–2019",
+ "years": "2010s\u20132019",
  "stage": "plant-two",
  "gate": "E",
  "gates_at_risk": [],
@@ -22,7 +22,7 @@
  "topics": [
   "customers"
  ],
- "summary": "Abbott’s FreeStyle Libre replaced finger-prick glucose testing with a small sensor worn on the arm and read by scanning. Abbott designed it to be factory-calibrated and cheap enough to sell widely, which meant building highly automated, high-volume sensor lines. Demand after the 2014 European launch outran supply, and Abbott expanded production and plants; Libre became one of its largest products.",
+ "summary": "Abbott\u2019s FreeStyle Libre replaced finger-prick glucose testing with a small sensor worn on the arm and read by scanning. Abbott designed it to be factory-calibrated and cheap enough to sell widely, which meant building highly automated, high-volume sensor lines. Demand after the 2014 European launch outran supply, and Abbott expanded production and plants; Libre became one of its largest products.",
  "timeline": [
   [
    "Early 2010s",
@@ -37,7 +37,7 @@
    "US approval."
   ],
   [
-   "2018–2019",
+   "2018\u20132019",
    "Abbott expands manufacturing capacity to meet demand."
   ]
  ],
@@ -73,6 +73,12 @@
  ],
  "sources": [
   {
+   "title": "Summary of Safety and Effectiveness Data, PMA P160030, FreeStyle Libre Flash Glucose Monitoring System",
+   "publisher": "United States Food and Drug Administration, Center for Devices and Radiological Health",
+   "date": "2017-09-27",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/P160030b.pdf"
+  },
+  {
    "title": "FreeStyle Libre: how a diabetes breakthrough was born",
    "publisher": "Abbott",
    "date": "",
@@ -94,6 +100,7 @@
  "checked": "2026-12-15",
  "gate_note": "The device was designed for volume manufacturing, so scaling after launch was a capacity problem, not a redesign.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "FDA's Summary of Safety and Effectiveness Data for PMA P160030, approved 27 September 2017 without an advisory panel, carries the numbers no company account gives. Sensor worn up to 10 days after a 12-hour warm-up. Pivotal study 50 adults enrolled and 48 evaluable at four US sites, single-arm, after an earlier 125-subject US study and two non-US studies totalling 126 subjects. Accuracy: mean absolute relative difference 9.7 per cent against 12.5 per cent in the earlier US study, 82.1 per cent of readings within 15 per cent or 15 mg/dL, 91.0 per cent within 20 per cent, 97.8 per cent within 30 per cent, two-sensor precision about 6 per cent CV, and 99.5 per cent of scans returning a reading. THE MANUFACTURING NUMBER IS THE EARLY SENSOR FAILURE RATE: 22 of 97 sensors, 22.7 per cent, failed early and 11, 11.3 per cent, failed by day five. Low-glucose detection 85.4 per cent with a 39.9 per cent false notification rate; high-glucose detection 95.1 per cent with 22.1 per cent. 17 adverse events, mostly mild insertion-site bruising or redness, none serious or unanticipated. Conditions: no passive alerts, removal before MRI, CT or diathermy, labelled interference from vitamin C and salicylic acid, no data in pregnancy, critical illness, dialysis, hypoglycaemia unawareness or children, and a required post-approval study of at least 900 CGM-naive patients over 12 months. The applicant's facilities were inspected and found compliant with 21 CFR 820."
  }
 }
