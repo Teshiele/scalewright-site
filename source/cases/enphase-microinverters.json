@@ -86,8 +86,17 @@
    "publisher": "Enphase",
    "date": "2019-08-01",
    "url": "https://enphase.com/en-au/blog/20-million-microinverters-and-counting"
+  },
+  {
+   "title": "Enphase Energy, Inc. Form 10-K for the fiscal year ended 31 December 2023",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2024-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/1463101/000146310124000051/a202310-k.pdf"
   }
  ],
  "checked": "2026-12-15",
- "gate_note": "At volume, reliability by design let a previously failed category scale."
+ "gate_note": "At volume, reliability by design let a previously failed category scale.",
+ "metrics": {
+  "note": "Enphase's own Form 10-K for fiscal 2023 gives one production figure and no capacity figure at all: \"We have shipped more than 73.0 million microinverters\" since inception, with no annual shipment count and no megawatt or gigawatt equivalent. It names Flex, Salcomp and Sunwoda as the contract manufacturers that assemble and test its microinverters, IQ Battery systems and IQ Gateway products, without naming their plants, says that in fiscal 2023 it began shipping microinverters from contract manufacturers in the United States, and states that \"the facilities in which the vast majority of our products are manufactured are located outside of the United States\". Under its 2023 restructuring plan, sites in Romania and Wisconsin were to close. That is the shape of a fabless hardware company: no plant cost to grow and no nameplate to miss, which is why no cost, delay or nameplate value is coded here."
+ }
 }
