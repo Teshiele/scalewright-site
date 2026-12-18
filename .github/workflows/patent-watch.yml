@@ -2,6 +2,9 @@
 # Open Patent Services, coded to routes by Claude. Opens a pull request with source/patents/*.trend.json;
 # nothing goes live until it is merged and the site is rebuilt. Skips quietly until the EPO key is saved.
 name: Patent watch
+concurrency:
+  group: patent-watch
+  cancel-in-progress: false
 on:
   schedule:
     - cron: '23 5 3 * *'
@@ -12,15 +15,18 @@ permissions:
 jobs:
   trend:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install the Anthropic SDK
         run: cd worker && npm install --no-audit --no-fund
       - name: Fetch counts and new filers
+        timeout-minutes: 22
         env:
           EPO_OPS_KEY: ${{ secrets.EPO_OPS_KEY }}
           EPO_OPS_SECRET: ${{ secrets.EPO_OPS_SECRET }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PATENT_WATCH_MINUTES: '18'
         run: node tools/patents_ops.mjs
       - name: Open a pull request if anything changed
         env:
