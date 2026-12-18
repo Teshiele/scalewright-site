@@ -259,8 +259,8 @@ def build(g, L):
 
     import home_build
     home = home_build.build(g, CS, page, None, g.ASK and HAS, CASES_CSS)
-    page('/', f'{g.BRAND} | Find who can make it at scale, and learn what it takes',
-         f'Where new technologies find who can make them at scale, and learn what it takes: contract manufacturer, toller and pilot plant profiles by process step, {ncs}process routes compared, Plant watch and funding calls. Free for the people building; manufacturers choose to hear from you.',
+    page('/', f'{g.BRAND} | De-risk and accelerate your scale-up',
+         f'De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes: contract manufacturer, toller and pilot plant profiles by process step, {ncs}process routes compared, Plant watch and funding calls. Free for the people building; manufacturers choose to hear from you.',
          home, tail=f'<script src="/assets/js/home.js?v={g.V_HOME}" defer></script>', bodycls='lib fh',
          # the home page IS the assistant, so its stylesheet is part of the page; ask.js still waits
          # for the first interaction. ask.css carries the same version as gen.V_DOCK.

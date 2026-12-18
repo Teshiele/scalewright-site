@@ -1819,3 +1819,17 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 /* /ask/ heading matches the home page */
 .ask-h{font:650 clamp(30px,3.2vw,42px)/1.12 Geist,system-ui,sans-serif!important;letter-spacing:-.025em}
 .ask-h em{font-family:SS4,Georgia,serif!important;font-style:italic;font-weight:400;color:var(--o)}
+
+/* Briefing: "De-risk and accelerate your scale-up" next steps */
+.anext{margin:4px 0 26px;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(46,233,255,.07),rgba(46,233,255,.015));border:1px solid rgba(46,233,255,.28)}
+.anext .kk{color:#2EE9FF}
+.anext h3.anext-h{font-family:Geist,system-ui,sans-serif!important;letter-spacing:-.01em;font-size:22px;line-height:1.25;margin:2px 0 6px;font-weight:600;color:#fff}
+.anext h3.anext-h em{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:500;color:#2EE9FF;font-feature-settings:"ss04"}
+.anxl{list-style:none;counter-reset:anx;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.anxl li{counter-increment:anx;position:relative;padding:14px 16px 14px 50px;border-radius:12px;background:#0A0E14;border:1px solid #1F2733}
+.anxl li:before{content:counter(anx);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(46,233,255,.5);color:#2EE9FF;font:600 12px/22px Geist,system-ui,sans-serif;text-align:center}
+.anx-p{margin:0 0 6px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.anx-t{font-weight:600;color:#fff}.anx-w{color:#8E8E94;font-size:13px}.anx-c{margin-left:auto;font-size:12px;color:#2EE9FF}
+.anx-a{margin:0 0 6px;line-height:1.55}.anx-r{margin:0 0 4px;font-size:14px;color:#C9CDD3;line-height:1.5}.anx-r b{color:#E6E8EB;font-weight:600}
+.anext .btn.anx-go{margin-top:8px;width:auto;min-width:0;height:auto;min-height:38px;padding:8px 18px;font-size:14px}
+@media(max-width:640px){.anext{padding:16px}.anxl li{padding:12px 12px 12px 44px}.anx-c{margin-left:0;width:100%}.anx-go{width:100%}}

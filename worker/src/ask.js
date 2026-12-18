@@ -167,6 +167,7 @@ The answer is a briefing for a busy, senior reader who will scan it in ten secon
 - Compare like with like: prefer cases of a similar size, stage and sector. If you add a contrasting success from a much larger or older company, say in a few words how it differs.
 - Assumptions: when an option's run changes an input (for example a focused pilot raising the share of proven balances), say in the verdict summary what you assumed and that it is an assumption, in one short clause.
 - red_flags: two to four short warning signs to watch for in what they are told, specific to this situation.
+- next_steps: one to three practical moves that bring in an outside partner to de-risk or speed up this scale-up, each tied to a specific risk, test, scale-sensitive variable or pre-mortem check in this answer. Partner kinds: contract-manufacturer (trial or toll runs on real equipment), process-development (an R&D or process development house to develop or prove a step), analytical-lab (methods, impurity profiles, characterisation, stability), pilot-plant (an open pilot or scale-up facility to run a unit operation). Say what to ask the partner to do, what risk it retires, and how it saves time or rework, in plain words. Write it as advice a senior engineer would give, never as promotion, and never name a company or this website. Never state a trial size or volume, and never invent a figure. Return none when the question is not about a project or product, or when no outside partner would genuinely help.
 - cases: name the closest cases first (up to three), and give cases_pattern: one sentence on what separates the failures from the successes among them.
 - premortem: imagine it is a few years from now and the reader's project has failed. Tell the most likely story in three to five steps, in time order, with relative times only ("Year 1, during the build", "Month 4 of start-up"; never calendar dates unless the reader gave them). Each step says what happens in plain words, names the closest case where the same thing happened (its slug, only if a source covers it; otherwise empty), the gate that should have caught it (A to E), and the one check that would have caught it in time. Ground every step in the sources and the calculator results; never invent facts about the reader. If the question is not about a specific project or decision, return no steps. premortem_title is one line, like "How this plant most likely fails".
 - blocks: the full reasoning for readers who want it, 150 to 400 words, in short headed sections. Do not repeat the verdict word for word.
@@ -189,7 +190,7 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 export const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts', 'web'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'next_steps', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts', 'web'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
     verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
@@ -245,6 +246,12 @@ export const SCHEMA = {
           url: { type: 'string', description: 'The exact url you opened.' },
           publisher: { type: 'string', description: 'Who published it, in a few words.' },
           date: { type: 'string', description: 'The date shown on the page, as YYYY-MM-DD or YYYY; blank if the page shows none.' } } } },
+    next_steps: { type: 'array', description: 'Nought to three ways an outside partner could de-risk or speed up this scale-up, each tied to a risk or test in this answer.',
+      items: { type: 'object', additionalProperties: false, required: ['partner', 'action', 'derisks', 'speeds'],
+        properties: { partner: { type: 'string', enum: ['contract-manufacturer', 'process-development', 'analytical-lab', 'pilot-plant'] },
+          action: { type: 'string', description: 'What to ask the partner to do, one sentence, under 160 characters, no sizes or volumes.' },
+          derisks: { type: 'string', description: 'The risk it retires, one sentence, cited where a source backs it.' },
+          speeds: { type: 'string', description: 'How it saves time or rework, one short clause; no invented figures.' } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -601,6 +608,9 @@ export function clean(out, src, req, opened = null) {
   return {
     title: clip(out.title, 160),
     premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
+    next_steps: (Array.isArray(out.next_steps) ? out.next_steps : []).slice(0, 3).map((x) => ({
+      partner: ['contract-manufacturer', 'process-development', 'analytical-lab', 'pilot-plant'].includes(x && x.partner) ? x.partner : '',
+      action: fix(x && x.action, 260), derisks: fix(x && x.derisks, 400), speeds: fix(x && x.speeds, 200) })).filter((x) => x.partner && x.action),
     seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
     scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
     route_table: (Array.isArray(out.route_table) ? out.route_table : []).slice(0, 5).map((r) => ({ route: clip(r.route, 90), maturity: clip(r.maturity, 60), screen: fix(r.screen, 80),

@@ -452,14 +452,14 @@
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
-      cards(j, d) +
+      cards(j, d) + nextCard(j) +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (sh ? '' : '<div id="amk"></div>') + (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
     if (!sh && window.FTACC) { var sv = document.createElement('div'); $('.aact').parentNode.insertBefore(sv, $('.aact').nextSibling);
       window.FTACC.offer(sv, function () { return { title: j.title, headline: (j.verdict || {}).headline || '', kind: 'briefing', q: state.q || '', link: state.share ? '/b/' + state.share.id : '', facts: j.facts || state.facts || null }; }); }
-    if (!sh) mkWire(j);
+    if (!sh) { mkWire(j); nextWire(j); }
     if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -544,6 +544,7 @@
     var NS = near(j, DATA); if (NS) t += '\nWHERE YOUR PROJECT SITS\n' + nearSummary(NS, DATA).text + '\n';
     if ((j.premortem || []).length) t += '\nPRE-MORTEM: ' + (j.premortem_title || '').toUpperCase() + '\n' + j.premortem.map(function (p, i) { return (i + 1) + '. ' + p.when + ': ' + p.what + (p.check ? ' Caught by: ' + p.check : '') + (p.gate ? ' (Gate ' + p.gate + ')' : ''); }).join('\n') + '\n';
     if (j.questions.length) t += '\n' + j.questions_title.toUpperCase() + '\n' + j.questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') + '\n';
+    if ((j.next_steps || []).length) t += '\nDE-RISK AND ACCELERATE: NEXT STEPS\n' + j.next_steps.map(function (x) { return '- ' + ((NXK[x.partner] || {}).n || '') + ': ' + x.action + (x.derisks ? ' De-risks: ' + x.derisks : ''); }).join('\n') + '\n';
     if (j.red_flags.length) t += '\nRED FLAGS\n' + j.red_flags.map(function (q) { return '- ' + q; }).join('\n') + '\n';
     t += '\nTHE FULL REASONING\n';
     j.blocks.forEach(function (b) { t += (b.kind === 'heading' ? '\n' + b.text.toUpperCase() : b.kind === 'para' ? b.text : '- ' + b.text) + '\n'; });
@@ -556,8 +557,37 @@
   }
   // "Draft a brief for this step": when the briefing is about making something, offer to turn it into a
   // manufacturing brief, with the count of contract manufacturer profiles that can do the work.
+  // "De-risk and accelerate your scale-up": the engine's partner moves, each tied to a risk in the briefing,
+  // each with a brief prefilled for that kind of partner. Advice first; the brief is the means, not the pitch.
+  var NXK = { 'contract-manufacturer': { n: 'Contract manufacturer', w: 'trial runs on real equipment', scope: ['production'], trial: true },
+    'process-development': { n: 'Process development house', w: 'develop and prove the step', scope: ['process-development'], caps: ['process-development'] },
+    'analytical-lab': { n: 'Analytical lab', w: 'methods, impurities, characterisation', scope: ['analytical-testing'], caps: ['analytical-qc'] },
+    'pilot-plant': { n: 'Pilot or scale-up facility', w: 'run the unit operation at scale', scope: ['process-development'], trial: true } };
+  function nextCard(j) {
+    var N = (j.next_steps || []).filter(function (x) { return NXK[x.partner]; }); if (!N.length) return '';
+    return '<div class="ablk anext"><p class="kk">Recommended next steps</p><h3 class="anext-h">De-risk and <em>accelerate</em> your scale-up</h3>' +
+      '<p class="small mute">Moves that bring in the right outside partner for the risks above. Each one can become a short brief that matching partners read without your name; you choose whom to meet.</p><ol class="anxl">' +
+      N.map(function (x, i) { var k = NXK[x.partner];
+        return '<li><p class="anx-p"><span class="anx-t">' + k.n + '</span><span class="anx-w">' + k.w + '</span><span class="anx-c" data-i="' + i + '"></span></p>' +
+          '<p class="anx-a">' + inline(x.action, j.sources) + '</p>' +
+          (x.derisks ? '<p class="anx-r"><b>De-risks:</b> ' + inline(x.derisks, j.sources) + '</p>' : '') +
+          (x.speeds ? '<p class="anx-r"><b>Speeds up:</b> ' + inline(x.speeds, j.sources) + '</p>' : '') +
+          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">Draft a brief for this</button>') + '</li>';
+      }).join('') + '</ol></div>';
+  }
+  function nextWire(j) {
+    var B = window.FTBRIEF, N = (j.next_steps || []).filter(function (x) { return NXK[x.partner]; }); if (!B || !N.length) return;
+    var f = j.facts || state.facts || {}, sector = B.sector(f.sector || ''), scale = B.scale(f.stage || ''), base = B.caps((state.q || '') + ' ' + j.title);
+    var capsOf = function (x) { var k = NXK[x.partner], c = (k.caps || []).slice(); B.caps(x.action + ' ' + (state.q || '') + ' ' + j.title).concat(base).forEach(function (y) { if (c.length < 3 && c.indexOf(y) < 0) c.push(y); }); return c; };
+    $$('.anx-go').forEach(function (b) { b.addEventListener('click', function () { var x = N[+b.dataset.i], k = NXK[x.partner];
+      B.go({ product: state.q || j.title, notes: 'From a First Tonne briefing (' + (j.verdict || {}).headline + '). Next step: ' + plainText(x.action) + (x.derisks ? ' This de-risks: ' + plainText(x.derisks) : ''),
+        steps: capsOf(x), sector: sector, scale: scale, title: j.title, from: 'briefing', scope: k.scope, trial: !!k.trial }); }); });
+    B.counts(function (v) { if (!v) return; $$('.anx-c').forEach(function (el) { var n = B.best(v, capsOf(N[+el.dataset.i]));
+      if (n >= 3) el.textContent = n + ' profiles on First Tonne'; }); });
+  }
+  function plainText(t) { return String(t || '').replace(/\s*\[\d+\]/g, '').replace(/\*\*/g, ''); }
   function mkWire(j) {
-    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B) return;
+    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B || (j.next_steps || []).length) return;
     var f = j.facts || state.facts || {}, text = (state.q || '') + ' ' + j.title, caps = B.caps(text);
     var sector = B.sector(f.sector || ''), scale = B.scale(f.stage || '');
     if (!caps.length) return;

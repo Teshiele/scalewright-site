@@ -185,7 +185,7 @@ def build(g, cases, page, head, has_ask, cases_css):
     door = ('<!--FT-ASK-FORM-->' if has_ask else
             '<p class="mute">The assistant is switched off on this copy of the site.</p>')
     body = f'''<section class="fh-top"><div class="wrap fh-w">
-<h1 class="fh-h1">Scale up new technology <em>on evidence,</em> and find who can make it.</h1>
+<h1 class="fh-h1">De-risk and <em>accelerate</em> your scale-up.</h1>
 <p class="fh-sub">Find who can make it, check what changes at scale, and decide on evidence. Free for the people building.</p>
 <div class="fh-tg">
 <div class="fh-door">
