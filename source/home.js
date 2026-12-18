@@ -36,7 +36,7 @@
   });
   /* The ticked jobs travel with the question as one plain line, so the answer leans that way. */
   var signedIn = function () { try { return !!localStorage.getItem('ft-sess'); } catch (e) { return false; } };
-  if (!signedIn()) { var h = $('.fh-hint'); if (h) h.textContent = 'Tick any that apply; the answer leans that way. Answers need a free sign-in during the beta.'; }
+  if (!signedIn()) { var h = $('.fh-hint'); if (h) h.textContent = 'Tick any that apply. Free sign-in during the beta.'; }
   window.addEventListener('submit', function (e) {
     if (!F || e.target !== F) return;
     var ta = $('#aq', F); if (!ta || !ta.value.trim()) return;
@@ -67,7 +67,7 @@
       var q0 = sessionStorage.getItem('ft-ask') || '';
       sessionStorage.removeItem('ft-ask-go'); sessionStorage.removeItem('ft-ask');
       var ta0 = $('#aq', F);
-      if (ta0 && q0) { ta0.value = q0; pending = ''; pressRole(D.seats[k] && D.seats[k].role); setTimeout(function () { F.requestSubmit(); }, 300); }
+      if (ta0 && q0) { ta0.value = q0; pending = ''; pressRole(D.seats[k] && D.seats[k].role); setTimeout(function () { F.dataset.auto = '1'; F.requestSubmit(); }, 300); }
     }
   } catch (e) {}
 })();

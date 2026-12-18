@@ -259,6 +259,8 @@ if os.path.exists(HOME):
     h = open(HOME, encoding='utf-8').read()
     if '<!--FT-ASK-FORM-->' in h:
         h = h.replace('<!--FT-ASK-FORM-->', ask_form(rows=3, note='home', ctx_attr=' data-lazy="1"'))
+        # The briefing on the home page offers "Draft a brief" and "Save to project" like /ask/ does, so it needs the same helpers.
+        if 'briefmap.js' not in h: h = h.replace('</body>', ACC + '\n</body>', 1)
         open(HOME, 'w', encoding='utf-8').write(h)
         print('home: assistant placed inline')
     else:

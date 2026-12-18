@@ -196,6 +196,7 @@ def build(g, cases, page, head, has_ask, cases_css):
 </div>
 <div class="fh-out"><div class="fh-lbl"><span>A path to start from</span><span id="fh-pathfor">Example</span></div><ol class="fh-path" id="fh-path"></ol></div>
 </div>
+<!--FH-TICK-->
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
 <section class="fh-dwrap"><div class="wrap fh-w">{depth_html(depth(cases))}</div></section>

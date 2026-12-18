@@ -56,10 +56,10 @@
       if (!KEY) return resolve('');
       if (!window.turnstile) return reject(new Error('blocked'));
       var late = setTimeout(function () { reject(new Error('check')); }, 25000);
-      var pass = function (t) { clearTimeout(late); resolve(t); };
+      var pass = function (t) { clearTimeout(late); resolve(t); var w = $('#atsw'); if (w) setTimeout(function () { w.classList.add('tsw-done'); }, 900); };
       var stop = function (e) { clearTimeout(late); reject(e); };
       try {
-        if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
+        if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; } var tw = $('#atsw'); if (tw) tw.classList.remove('tsw-done');
         tsId = window.turnstile.render($('#atsw'), { sitekey: KEY, size: 'flexible', callback: pass, 'error-callback': function () { stop(new Error('check')); }, 'timeout-callback': function () { stop(new Error('check')); }, 'expired-callback': function () { stop(new Error('check')); } });
       } catch (e) { stop(e); }
     });
@@ -386,7 +386,7 @@
     var c = {}; j.sources.forEach(function (s) { c[s.kind] = (c[s.kind] || 0) + 1; });
     var calcs = shown(j).length, bits = KINDS.filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + (c[k[0]] === 1 ? k[1] : k[2]); });
     if (calcs) bits.push(calcs + ' calculation' + (calcs === 1 ? '' : 's'));
-    return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + ' sources</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
+    return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + (j.sources.length === 1 ? ' source' : ' sources') + '</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
   }
   // The model chooses which cards to show and in what order; anything it leaves out, or cannot fill, is dropped.
   function cards(j, d) {
@@ -789,7 +789,9 @@
     warm();
     var q = ta.value.trim();
     if (q.length < 15) { count.textContent = 'Please write a sentence or two.'; ta.focus(); return; }
-    if (IN && !state.facts && !nudged && q.length < 260) { nudged = true; factsDialog('nudge'); return; }
+    // A question carried over from before sign-in runs straight away: they already pressed the button once.
+    if (IN && !state.facts && !nudged && !F.dataset.auto && q.length < 260) { nudged = true; factsDialog('nudge'); return; }
+    delete F.dataset.auto;
     go();
   });
   function go() {
@@ -825,7 +827,7 @@
     if (sessionStorage.getItem('ft-ask-go')) {
       sessionStorage.removeItem('ft-ask-go');
       var goT = $('#aq', F);
-      if (goT && goT.value.trim() && localStorage.getItem('ft-sess')) setTimeout(function () { F.requestSubmit(); }, 300);
+      if (goT && goT.value.trim() && localStorage.getItem('ft-sess')) setTimeout(function () { F.dataset.auto = '1'; F.requestSubmit(); }, 300);
     }
   } catch (e) {}
 })();

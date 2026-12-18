@@ -259,6 +259,8 @@ def build(g, L):
 
     import home_build
     home = home_build.build(g, CS, page, None, g.ASK and HAS, CASES_CSS)
+    if tick:
+        home = home.replace('<!--FH-TICK-->', f'<div class="cc-tick fh-tick" role="region" aria-label="What happened at real scale-ups, from the case library"><p class="fh-tick-l">From the case library</p><div class="cc-tk">{ticker}{ticker}</div></div>', 1)
     page('/', f'{g.BRAND} | De-risk and accelerate your scale-up',
          f'De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes: contract manufacturer, toller and pilot plant profiles by process step, {ncs}process routes compared, Plant watch and funding calls. Free for the people building; manufacturers choose to hear from you.',
          home, tail=f'<script src="/assets/js/home.js?v={g.V_HOME}" defer></script>', bodycls='lib fh',
