@@ -90,7 +90,7 @@ export default {
     if (isHtml || (api !== LIVE_API && res.status === 200 && /javascript/.test(type))) {
       let body = await res.text();
       if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
-      if (isHtml && path.startsWith('/makers/capabilities')) body = await fillCounts(body, env);
+      if (isHtml && (path === '/' || path === '/index.html' || path.startsWith('/makers/capabilities'))) body = await fillCounts(body, env);
       if (isHtml) body = withAccountLink(body, request);
       const out = withHeaders(new Response(body, res), path, url.hostname);
       if (isHtml && ctx) ctx.waitUntil(logView(env, request, path));

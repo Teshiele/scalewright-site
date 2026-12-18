@@ -1,4 +1,4 @@
-import os, json, html
+import os, json, html, glob
 OUT=os.environ.get('SITE_OUT','/home/claude/site')
 SITE='https://firsttonne.com'
 BRAND='First Tonne'
@@ -25,13 +25,18 @@ CFG=dict(
   ),
 )
 AUTHOR='Teshiele Devprasad'
-V_DOCK = '23'
-UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
+V_DOCK = '24'
+ASK_V = '61'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
+V_HOME = '6'   # bump when source/home.js changes
+UPDATED='2026-12-18'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
 # one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
-NAV=[('/','Ask'),('/makers/','Manufacturers'),('/evidence/','Evidence'),('/watch/','Watch'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
+# Four verbs and two doors (Tesh agreed the redesign, 18 Dec 2026): Find, Learn, Watch, Books, then the
+# For manufacturers door and Sign in. The home page is the front door, so it needs no menu item.
+NAV=[('/evidence/','De-risk'),('/makers/capabilities/','Accelerate'),('/watch/','Track')]   # kept for scripts that read it; the header uses MENUS
+NAV_DOORS=[('/makers/for-manufacturers/','List your firm','navd')]   # Sign in / Account is added by the site Worker (gate.js withAccountLink)
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
@@ -122,7 +127,8 @@ def ftw(t,cls=''):
 
 def _nx(kick,h2,text,ctas):
     """One closing band: a kicker, a two-line heading, a sentence and up to two buttons."""
-    btns=''.join(f'<a class="btn{"" if i==0 else " ghost"}" href="{h}">{t}</a>' for i,(h,t) in enumerate(ctas))
+    # A third item 'brief' makes the button the amber "send a brief" style used across the site.
+    btns=''.join(f'<a class="btn{" btn-brief" if (len(c)>2 and c[2]=="brief") else ("" if i==0 else " ghost")}" href="{c[0]}">{c[1]}</a>' for i,c in enumerate(ctas))
     return (f'<section class="nx"><div class="wrap nx-in"><div><p class="kick">{kick}</p><h2>{h2}</h2></div>'
             f'<div><p class="mute">{text}</p><div class="ctas">{btns}</div></div></div></section>\n')
 
@@ -133,6 +139,11 @@ def nextstep(path):
 
     # A case page: the reader has just read one story and wants the pattern behind it.
     if path.startswith('/cases/') and path.count('/')==3 and path not in ('/cases/method/',):
+        slug=path.split('/')[2]
+        if ASK:
+            return _nx('Facing the same step?','Learn from this one.<br><em>De-risk yours.</em>',
+                       'Get a briefing on your own project, read against this case and the others like it. Then brief a manufacturer, R&amp;D house or lab that has run the step before.',
+                       [(f'/ask/?case={slug}','Get a briefing on my project'),('/makers/#new','Brief a partner','brief')])
         return _nx('Where to next','See the pattern,<br><em>not just the story.</em>',
                    'One case is an anecdote. The library codes every case the same way, so you can line this one up against the others at its gate, in its sector and at its stage.',
                    [('/cases/','Browse all the cases'),('/cases/match/','Find cases like mine')])
@@ -145,9 +156,9 @@ def nextstep(path):
 
     # One process in the route library (a process, in plain words; a route is one way of doing it).
     if path.startswith('/routes/') and path!='/routes/':
-        return _nx('Where to next','Compare the routes,<br><em>then check the gate.</em>',
-                   'Every process lists the routes in use, what each one is good and bad at, the branches nobody has published, and the sources behind all of it.',
-                   [('/routes/','All the processes'),('/estimate/','Score your estimate')])
+        return _nx('Picked a route?','Trial it on real equipment<br><em>before you build.</em>',
+                   'A toll manufacturer or pilot facility that already runs this kind of step can prove your route at scale, so the risks above are retired with someone else&rsquo;s equipment and experience.',
+                   [('/makers/#new','Brief a partner for a trial run','brief'),('/routes/','All the processes')])
 
     # A sourced answer.
     if path.startswith('/answers/') and path!='/answers/':
@@ -162,9 +173,9 @@ def nextstep(path):
                    [('/estimate/','Score your estimate'),('/routes/','Compare process routes')])
 
     if ASK:
-        return _nx('Your next step','Ask about your scale-up.<br><em>Get an answer with sources.</em>',
-                   'Describe what you are working on. The assistant answers from the four books, the case library and public evidence, and shows where each point comes from.',
-                   [('/ask/','Ask about your scale-up'),('/cases/match/','Find cases like mine')])
+        return _nx('Your next step','De-risk and <em>accelerate</em><br>your own scale-up.',
+                   'Describe what you are working on and get a sourced briefing: a verdict, the numbers, the closest real cases and the partners who can take on the next step.',
+                   [('/','Get a briefing'),('/makers/#new','Brief a partner','brief')])
     return _nx('Your next step','Describe your project.<br><em>See who&rsquo;s been here before.</em>',
                'Matches your project to real scale-up cases, the decisions most at risk, and the chapters to read first.',
                [('/cases/match/','Find cases like mine'),('/scorecard/','Score your project')])
@@ -175,21 +186,67 @@ NODOCK = ('/', '/ask/', '/review/', '/404.html')   # the home page is the assist
 def dock(path):
     if not ASK: return ''
     # The home page carries the assistant inline, so it needs the loader but no button or panel.
-    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
+    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '&amp;a=' + ASK_V + '" defer></script>'
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
-            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}"'
+            f' data-v="{ASK_V}" data-sitekey="{html.escape(TS_KEY)}"'
             + (' data-pin="1"' if nav_cur(path) in ('/evidence/', '/library/', '/tools/') else '') + '>'
-            '<span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>'
+            '<span class="ftdot" aria-hidden="true"></span><span>Apply <span class="ftd-l">this </span>to my project</span></button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
-            '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
-            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
+            '\n<aside class="ftpanel" id="ftpanel" aria-label="Apply this page to your project" hidden></aside>'
+            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '&amp;a=' + ASK_V + '" defer></script>')
 
-NAV_OF=(('/makers/','/makers/'),('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
-        ('/ask/','/'),('/review/','/'),('/me/','/'),('/b/','/'),
-        ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'),
-        ('/tools/','/tools/'),('/calc/','/tools/'),('/estimate/','/tools/'),('/scorecard/','/tools/'),('/five-gates/','/tools/'),('/field-guide/','/tools/'),
-        ('/about/','/about/'),('/reference/','/about/'),('/privacy/','/about/'))
+NAV_OF=(('/makers/for-manufacturers/','/makers/for-manufacturers/'),('/makers/','accel'),
+        ('/ask/','derisk'),('/evidence/','derisk'),('/cases/','derisk'),('/routes/','derisk'),('/scope/','derisk'),('/answers/','derisk'),
+        ('/tools/','derisk'),('/calc/','derisk'),('/estimate/','derisk'),('/scorecard/','derisk'),('/five-gates/','derisk'),('/field-guide/','derisk'),('/review/','derisk'),
+        ('/watch/','track'),('/funding/','track'),('/me/','track'),
+        ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'))
+_MENU_CACHE={}
+def menus():
+    """The header is built on the mission: De-risk, Accelerate, Track (Tesh, 18 Dec 2026). Each menu opens a
+       panel that shows the depth behind it; every number is counted from the site's own files."""
+    if _MENU_CACHE: return _MENU_CACHE['m']
+    try:
+        import home_build as _hb
+        _cs=[json.load(open(f,encoding='utf-8')) for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'cases','*.json'))]
+        N=_hb.numbers(_cs); srcs=len({x['url'] for c in _cs for x in c.get('sources',[])})
+        H=os.path.dirname(os.path.abspath(__file__))
+        rep=len(json.load(open(os.path.join(H,'reports.json'),encoding='utf-8'))['reports']); ev=len(json.load(open(os.path.join(H,'evidence.json'),encoding='utf-8'))['evidence'])
+        calls=json.load(open(os.path.join(H,'watch','calls.json'),encoding='utf-8')); calls=len(calls['calls'] if isinstance(calls,dict) else calls)
+    except Exception:
+        N=dict(n=0,nroutes=0,written=0,plants=0); srcs=rep=ev=calls=0
+    num=lambda n,t: f'{n} {t}' if n else t
+    m=[('derisk','De-risk','Know what changes at scale <em>before</em> it costs a plant.',
+        'Evidence, calculations and tests from real scale-ups, turned into a verdict on your project.',
+        [('/ask/','Decision engine','Get a briefing','Your project in: a verdict, a pre-mortem and partners for next steps.'),
+         ('/routes/',num(N['nroutes'],'routes'),'Process routes',f"Compared route by route across {N['written']} processes."),
+         ('/cases/',num(N['n'],'scale-ups'),'Case library',f'Coded by gate, outcome and failure, from {srcs} dated sources.'),
+         ('/calc/','Calculators','Scale-up numbers','Start-up odds, ramp-up, cost growth and reaction heat.'),
+         ('/scope/','Gate checks','What to deliver at each gate','By seat: founder, engineer, scientist, investor, board.'),
+         ('/evidence/',num(rep+ev,'reports and studies'),'Evidence',f'{rep} government audit and safety reports, {ev} outside studies.')],
+        ('/ask/','Get a briefing')),
+       ('accel','Accelerate','Bring in the partner who has <em>done it before.</em>',
+        'Manufacturers, tollers, R&amp;D houses and labs, matched by process step and scale. They choose to hear from you; you choose whom to meet.',
+        [('/makers/capabilities/','By process step','Contract manufacturers and tollers','Trial runs and production on real equipment.'),
+         ('/makers/capabilities/process-development/','Develop and prove','R&amp;D and process development houses','Take a step from bench to pilot.'),
+         ('/makers/capabilities/analytical-qc/','Methods and testing','Analytical labs','Impurities, characterisation, stability.'),
+         ('/makers/capabilities/?q=pilot','Scale-up facilities','Pilot plants','Run a unit operation at scale.'),
+         ('/makers/','Open slots','Capacity board','Equipment free in the coming months.'),
+         ('','Coming','Suppliers and services','Equipment, engineering, software, QA.')],
+        ('/makers/#new','Send a brief')),
+       ('track','Track','See what <em>moves</em> in your field.','First-of-a-kind plants and the money behind them, updated every week.',
+        [('/watch/',num(N['plants'],'plants'),'Plant watch','First-of-a-kind plants by status, coded to gates.'),
+         ('/funding/',num(calls,'open calls'),'Funding calls','Grants and competitions by sector and stage.'),
+         ('/me/','Signed in','Your project file','Saved briefings, briefs and the plants you follow.')],None)]
+    _MENU_CACHE['m']=m; return m
+def nav_html(cur):
+    out=[]
+    for k,lab,h,lede,items,cta in menus():
+        grid=''.join((f'<a class="mxc" href="{u}">' if u else '<span class="mxc soon">')+f'<i>{i}</i><b>{b}</b><span>{t}</span>'+('</a>' if u else '</span>') for u,i,b,t in items)
+        c=(f'<a class="mxcta{" mxcta-b" if k=="accel" else ""}" href="{cta[0]}">{cta[1]} <span aria-hidden="true">&rarr;</span></a>' if cta else '')
+        out.append(f'<div class="mxi"><button type="button" class="mxb" aria-expanded="false" aria-controls="mx-{k}"'+(' aria-current="page"' if cur==k else '')+f'>{lab}</button>'
+                   f'<div class="mxp" id="mx-{k}" hidden><div class="mxin"><div class="mxh"><p class="mxh2">{h}</p><p class="mxl">{lede}</p>{c}</div><div class="mxg">{grid}</div></div></div></div>')
+    return ''.join(out)
 def nav_cur(path):
     if path=='/': return '/'
     for pre,item in NAV_OF:
@@ -226,10 +283,13 @@ def contents_rail(body):
 def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     cur=nav_cur(path) or cur
     body=contents_rail(body)
+    # Only case and route pages end in a band: there a briefing and a brief to a partner genuinely fit (Tesh, 18 Dec 2026).
+    if ASK and ((path.startswith('/cases/') and path.count('/')==3 and path not in ('/cases/method/','/cases/match/','/cases/public-funding/')) or (path.startswith('/routes/') and path!='/routes/' and path.count('/')==3)): body+=nextstep(path)
     # Page and section titles read on one line: a <br> inside a heading becomes a space.
     import re as _hre; body=_hre.sub(r'<(h1|h2 class="big[^"]*")([^>]*)>(.*?)</(h1|h2)>',lambda m:m.group(0).replace('<br>',' '),body,flags=_hre.S)
     # Contract manufacturers is the one item marked out in the menu (Tesh, 17 Dec 2026): it is where the site earns.
-    nav=''.join(f'<a href="{h}"'+(' class="navx"' if h=='/makers/' else '')+(' aria-current="page"' if h==cur else '')+'>'+(f'{t}<span class="navnew">New</span>' if h=='/makers/' else t)+'</a>' for h,t in NAV)
+    nav=nav_html(cur)
+    doors=''.join(f'<a class="{c}" href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t,c in NAV_DOORS)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
@@ -248,34 +308,38 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=49">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=60">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="wrap">
 <a class="logo lg" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span><span class="lg-y" aria-hidden="true">your</span><span class="lgw">{ftw("first")} <span class="rot lrot" data-words="tonne|wafer|dose|gigawatt-hour"><b>{ftw("tonne")}</b></span></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
-<nav class="nav" id="nav" aria-label="Main">{nav}</nav>
+<nav class="nav" id="nav" aria-label="Main">{nav}<span class="navdoors">{doors}</span></nav>
+<div class="hdr">{doors}</div>
 </div></header>
 <main id="main">
 {body}
 </main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read.</p></div>
-<div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/evidence/">The evidence</a></li><li><a href="/path/">Find your path</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The Field Guide</a></li></ul></div>
-<div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
-<div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes. Founded by <a href="/about/">Teshiele Devprasad</a>. Free for the people building.</p></div>
+<div><h4>De-risk</h4><ul>{'<li><a href="/ask/">Get a briefing</a></li>' if ASK else ''}<li><a href="/routes/">Process routes</a></li><li><a href="/cases/">Case library</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/scope/">Gate checks</a></li><li><a href="/evidence/">Evidence</a></li></ul></div>
+<div><h4>Accelerate</h4><ul><li><a href="/makers/capabilities/">Find a partner</a></li><li><a href="/makers/#new">Send a brief</a></li><li><a href="/makers/">Capacity board</a></li><li><a href="/makers/for-manufacturers/">List your firm</a></li></ul><h4 class="ft-h2">Track</h4><ul><li><a href="/watch/">Plant watch</a></li><li><a href="/funding/">Funding calls</a></li><li><a href="/me/">Your project file</a></li></ul></div>
+<div><h4>First Tonne</h4><ul><li><a href="/about/">About</a></li><li><a href="/library/">The books</a></li><li><a href="/read/">Read free online</a></li><li><a href="/reference/">Method and sources</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
 </div>
 <div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+var mb=[].slice.call(n.querySelectorAll('.mxb')),shut=function(x){{mb.forEach(function(y){{if(y!==x){{y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true}}}})}};
+mb.forEach(function(x){{x.addEventListener('click',function(e){{e.stopPropagation();var o=x.getAttribute('aria-expanded')!=='true';shut(x);x.setAttribute('aria-expanded',o);document.getElementById(x.getAttribute('aria-controls')).hidden=!o}})}});
+document.addEventListener('click',function(e){{if(!n.contains(e.target))shut(null)}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')shut(null)}});
 var f=document.querySelector('.ftnote');if(f){{
 f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getElementById('ftnote-t');
 if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
 send('site',t.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=8" defer></script>{tail}{dock(path)}
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=9" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
@@ -691,12 +755,12 @@ def _about_counts():
             'chapters': len(_ld.FOAK_CH) + len(_ld.PO_CH) + len(_ld.IW_CH) + len(_ld.SS_CH)}
 _AB = _about_counts()
 _ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span></a>' for u, k, t, d in [
-    ('/', 'Sourced &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
-    ('/cases/', f'{_AB["cases"]} cases &middot; {_AB["sectors"]} sectors', 'The case library', 'Public scale-ups coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
-    ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} processes', 'Process routes', 'For a given product or process, the routes in commercial use, how each one fails at scale and what to test first. Searchable by product, unit operation and how proven a route is.'),
-    ('/library/', f'4 books &middot; {_AB["chapters"]} chapters', 'The four books', 'It Works in the Lab, Pilot Optional, First of a Kind and Scaling Sold Separately, from the bench to the second plant. All free to read online.'),
-    ('/scope/', f'{_AB["deliv"]} deliverables &middot; {_AB["answers"]} answers', 'Scope of work and answers', 'What each seat owes the project at each of the five gates, and short answers to the questions people ask most, each with its source.'),
-    ('/tools/', f'{_AB["reports"]} government reports, full text', 'Tools and sources', 'Calculators, the Five Gates scorecard, an estimate checker and a red-team review of your deck or plan, backed by public audit reports.')])
+    ('/ask/', 'De-risk &middot; about a minute', 'The decision engine', 'Describe your project and get a sourced briefing: a verdict, the numbers run by published calculators, the closest real cases, a pre-mortem and the partners who can take on the next step.'),
+    ('/makers/capabilities/', 'Accelerate &middot; by process step', 'Partners who can make it', 'Contract manufacturers, tollers, R&amp;D houses, analytical labs and pilot plants, by process step and scale. Send one brief without your name; they choose to reply and you choose whom to meet.'),
+    ('/routes/', f'De-risk &middot; {_AB["routes"]} routes', 'Process routes', f'For {_AB["fams"]} products and processes, the routes in commercial use, how each one fails at scale and what to test first.'),
+    ('/cases/', f'De-risk &middot; {_AB["cases"]} cases', 'The case library', f'Public scale-ups in {_AB["sectors"]} sectors, coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
+    ('/watch/', 'Track &middot; every week', 'Plant watch and funding calls', 'First-of-a-kind plants by status, coded to gates, and the open grants and competitions by sector and stage.'),
+    ('/library/', f'Context &middot; 4 books, {_AB["chapters"]} chapters', 'The books behind it', 'Four books that follow a technology from the bench to the second plant. They give the engine its method, and they are free to read online.')])
 _ab_seats = ''.join(f'<a class="rcard ab-seat" href="/for/{r}/"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span><span class="ab-go">{g} &rarr;</span></a>' for r, k, t, d, g in [
     ('investor', 'For investors', 'Test the claim before the term sheet.', 'Check a scale-up story against public cases that went the same way, run the cost-growth and ramp-up numbers, and get the questions to put to management.', 'Start as an investor'),
     ('board', 'For boards and executives', 'Know if the number in the paper is believable.', 'Score a cost estimate against government audit practice, see how plants at the same stage really ran, and take a one-page board paper into the meeting.', 'Start as a board member'),
@@ -709,17 +773,13 @@ _ab_trust = ''.join(f'<div class="ab-tr"><span class="rc-k">{k}</span><b>{t}</b>
     ('Comparable', 'Like compared with like', 'Every case is coded the same way, by stage, gate, failure type and outcome, so a first plant is never benchmarked against a pilot. The codebook is open.'),
     ('Practitioner-built', 'Written from the plant floor', 'Built by a chemical engineer who has taken new technologies from the lab to commercial scale, and who has sat in the room when the numbers did not hold.')])
 page('/about/',f'About First Tonne and {AUTHOR}',
- f'First Tonne helps get new technology to its first plant: ask a question, check the evidence, read the books and run the numbers. Founded by Teshiele Devprasad, a Chemical Engineer (MIChemE) with nearly 20 years in R&D and manufacturing of new technology, the founder of First Tonne and the author of four books on scaling deep tech.',
+ f'First Tonne helps teams de-risk and accelerate the scale-up of new technology: sourced briefings on your project, the evidence from real scale-ups, and the partners who can take on the next step. Founded by Teshiele Devprasad, a Chemical Engineer (MIChemE) with nearly 20 years taking new technology from the lab to commercial scale.',
 f'''<section class="hero ab-site"><div class="wrap">
-<p class="kick">About First Tonne</p><h1 class="ab-sh">Get new technology <em>to its first plant.</em></h1>
-<p class="ab-sl">One place for everyone who decides whether a new technology gets built: the evidence, the method, and a sourced answer to your own question.</p>
+<p class="kick">About First Tonne</p><h1 class="ab-sh">De-risk and <em>accelerate</em> your scale-up.</h1>
+<p class="ab-sl">Know what changes at scale before it costs a plant, bring in the partner who has done it before, and keep track of what moves in your field. Free for the people building.</p>
 </div></section>
 <section class="tight ab-sec"><div class="wrap">
-<p class="kick">What it does for you</p><h2 class="sec-h">Six seats at the table, <em>one shared picture.</em></h2>
-<div class="rcards ab-cards">{_ab_seats}</div>
-</div></section>
-<section class="tight ab-sec"><div class="wrap">
-<p class="kick">What&rsquo;s inside</p><h2 class="sec-h">The library behind <em>every answer.</em></h2>
+<p class="kick">What&rsquo;s inside</p><h2 class="sec-h">The depth behind <em>every answer.</em></h2>
 <div class="rcards ab-cards">{_ab_cards}</div>
 </div></section>
 <section class="tight ab-sec"><div class="wrap">
@@ -731,12 +791,15 @@ f'''<section class="hero ab-site"><div class="wrap">
 <div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
 <div><h2 class="ab-h">Teshiele <em>Devprasad</em></h2>
 <p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
-<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>First-of-a-kind plants</span><span>Manufacturing</span></div>
-<div class="ctas ab-ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Ask about your scale-up</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div></div>
-<div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods. I&rsquo;ve held senior roles at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
-<p>The work has always followed one arc: novel technologies taken from the lab to commercial scale. The bench chemistry and the pilot plant, the first-of-a-kind plant and its commissioning, and the teams that design, build and run them.</p></div></div>
-<div class="ab-row"><p class="ab-k">Why First Tonne</p><div><p>Three industries with almost nothing in common chemically, and the same handful of problems turned up in every one. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. And usually, four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
-<p>So I wrote them down, in four books that follow a technology from the bench to the second plant, and built First Tonne around them: the evidence, the method and the tools in one place. The books are built on published, cited cases and labelled composite field notes.</p></div></div>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>Contract manufacturing</span><span>First-of-a-kind plants</span></div>
+<div class="ctas ab-ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Get a briefing on your project</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div></div>
+<div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods, at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
+<p>I&rsquo;ve sat in most of the seats this site serves: as a scientist, as an engineer, and in senior technical and leadership roles. Throughout, I&rsquo;ve worked with contract manufacturers, tollers, R&amp;D houses, analytical labs and the wider chain of suppliers that every scale-up depends on. The work has always followed one arc: novel technologies taken from the lab to commercial scale, as fast and as safely as the evidence allows.</p></div></div>
+<div class="ab-row"><p class="ab-k">Why First Tonne</p><div><p>In every role, the same challenges came back. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. The right partner for a trial run, hard to find and harder to brief. And four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
+<p>First Tonne is those challenges, consolidated and designed into one place with the technology available today: the evidence from real scale-ups, a decision engine that turns it into a verdict on your own project, and a way to reach the partners who can take on the next step. Two words have driven my work in every industry I&rsquo;ve worked in: de-risk and accelerate. Everything here is a means to those two ends.</p></div></div>
+<div class="ab-row"><p class="ab-k">Help shape it</p><div><p>Scaling technology fast has always depended on feedback, early and often. It has been the hallmark of every fast scale-up I&rsquo;ve been part of, and it is how First Tonne will keep improving.</p>
+<p>If First Tonne helps you, please share it with anyone it could help. And tell me how it&rsquo;s helping, what more it could do for you, and which needs in this field it doesn&rsquo;t serve yet, or doesn&rsquo;t serve as well as you&rsquo;d like.</p>
+<div class="ctas ab-ctas"><a class="btn ghost" href="#feedback">Share your feedback</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}?subject=First%20Tonne%20feedback">Email me</a>' if CFG['contact_email'] else ''}</div></div></div>
 </div>
 <p class="small mute ab-ai">I used an AI assistant to help with research, drafting, editing and layout. The scope, structure, arguments and judgement are mine, and I reviewed and stand behind every page.</p>
 </div></section>
@@ -804,6 +867,7 @@ import sys as _sys; _sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)
 import library as _library
 LIB_URLS=_library.build(_sys.modules[__name__]) or []
 import shutil as _sh; _sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'motion.js'),os.path.join(OUT,'assets','js','motion.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
+_sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.js'),os.path.join(OUT,'assets','js','home.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
 urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']+LIB_URLS  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder

@@ -257,43 +257,13 @@ def build(g, L):
         f'<a class="ctk" href="/cases/{sl}/"><b>{esc(t)}</b><span>Gate {g}</span><span>{esc(o)}</span><em>{esc(f)}</em></a>'
         for sl, t, g, o, f in tick)
 
-    home = f'''<section class="lib-hero chero"><div class="wrap chero-t">
-<h1 class="chero-h">Make better deep tech scale-up decisions, <em>before they cost a plant</em>{ast()}</h1>
-</div>
-<div class="wrap cwrap">
-{(f"""<div class="ccard ccon">
-<div class="cc-bar"><span class="cc-dot" aria-hidden="true"></span><span class="cc-t">Scale-up decision engine</span><span class="beta">Beta</span>
-<span class="cc-live">Coded cases, government reports and published calculators &mdash; and the live web when your question is newer than the library</span></div>
-<div class="cc-body">
-<aside class="cc-rail" aria-label="What the assistant reads">
-<p class="cc-rl">The library</p>
-<div class="crr"><b>{S["n"]}</b><span>scale-ups, read and coded</span></div>
-<div class="crr crr-m"><b>${S["money_bn"]}bn</b><span>of plant cost and capital, where published</span></div>
-<div class="crr"><b>{S["src"]}</b><span>cited sources, {S["sect"]} sectors</span></div>
-<div class="crr"><b>27</b><span>government audits, full text</span></div>
-<div class="crr"><b>{sum(len(b["ch"]) for b in BOOKS)}</b><span>chapters of scale-up method, cited throughout</span></div>
-<p class="cc-rl">Where they were decided</p>
-<div class="cgs">{rail_gates}</div>
-<p class="cc-rl">How they ended</p>
-{outcome_bar(S["oc"], S["n"], compact=True)}
-<a class="cc-rm" href="/cases/method/">Nothing guessed. How it is coded &rarr;</a>
-</aside>
-<div class="cc-main">
-<!--FT-ASK-FORM-->
-</div>
-</div>
-<div class="cc-tick"><div class="cc-tk">{ticker}{ticker}</div></div>
-</div>
-<div class="cqs" aria-label="Example questions"><span class="cqs-l">Or start here:</span>{exq}</div>""" if g.ASK and HAS else '')}
-</div></section>
-<section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
-<section class="tight"><div class="wrap"><p class="kick">Or start from your seat</p><h2 class="sec-h">Six seats, <em>six ways in.</em></h2>
-<ul class="h5s cseats">{seats}</ul>
-<p class="small mute ev-foot">Open, because the problems here are common and expensive, and more people should see them coming. <a href="/evidence/">The evidence</a> &middot; <a href="/library/">the four books</a> &middot; <a href="/tools/">the tools</a>.</p></div></section>
-'''
-    page('/', f'{g.BRAND} | The open reference for scaling deep tech, from lab to plant',
-         f'The open reference for scaling deep tech from the lab bench to the second plant: {ncs}Tesh’s Five Gates, and field guides by Teshiele Devprasad, Chemical Engineer (MIChemE). Built for investors, boards, CTOs, engineers, scientists and public funders.',
-         home, tail=PICK_JS, bodycls='lib',
+    import home_build
+    home = home_build.build(g, CS, page, None, g.ASK and HAS, CASES_CSS)
+    if tick:
+        home = home.replace('<!--FH-TICK-->', f'<div class="cc-tick fh-tick" role="region" aria-label="What happened at real scale-ups, from the case library"><p class="fh-tick-l">From the case library</p><div class="cc-tk">{ticker}{ticker}</div></div>', 1)
+    page('/', f'{g.BRAND} | De-risk and accelerate your scale-up',
+         f'De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes: contract manufacturer, toller and pilot plant profiles by process step, {ncs}process routes compared, Plant watch and funding calls. Free for the people building; manufacturers choose to hear from you.',
+         home, tail=f'<script src="/assets/js/home.js?v={g.V_HOME}" defer></script>', bodycls='lib fh',
          # the home page IS the assistant, so its stylesheet is part of the page; ask.js still waits
          # for the first interaction. ask.css carries the same version as gen.V_DOCK.
          head=(CASES_CSS if HAS else '') + (f'<link rel="stylesheet" href="/assets/css/ask.css?v={g.V_DOCK}">' if g.ASK and HAS else ''))
