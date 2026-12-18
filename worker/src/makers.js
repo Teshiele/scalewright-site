@@ -457,9 +457,9 @@ async function deliverWaiting(env, ref, ctx) {
 // For the outreach email: how many open briefs picked this firm while it was unclaimed, and what kind of work.
 export async function waitingFor(env, refs) {
   if (!refs.length) return {};
-  const r = (await env.APP.prepare("SELECT f.ref, b.body FROM brief_firms f JOIN briefs b ON b.id = f.brief_id WHERE f.sent IS NULL AND f.status = 'matched' AND f.reason LIKE 'pick:%' AND b.status = 'open' AND f.ref IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(refs)).all()).results || [];
+  const r = (await env.APP.prepare("SELECT f.ref, b.id, b.created, b.body FROM brief_firms f JOIN briefs b ON b.id = f.brief_id WHERE f.sent IS NULL AND f.status = 'matched' AND f.reason LIKE 'pick:%' AND b.status = 'open' AND f.ref IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(refs)).all()).results || [];
   const m = {};
-  r.forEach((x) => { const b = J(x.body, {}); (m[x.ref] = m[x.ref] || []).push({ partner: b.partner || 'manufacturer', steps: b.steps || [], scale: b.scale || '', regions: b.regions || [], timing: b.timing || '' }); });
+  r.forEach((x) => { const b = J(x.body, {}); (m[x.ref] = m[x.ref] || []).push({ id: x.id, created: x.created, partner: b.partner || 'manufacturer', steps: b.steps || [], scale: b.scale || '', regions: b.regions || [], timing: b.timing || '' }); });
   return m;
 }
 

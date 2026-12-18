@@ -4,6 +4,7 @@
 //   or at an email address on those countries' domains. Those firms are reached through their website contact form.
 //   The only exception is a firm that has claimed its profile, because claiming is an opt-in.
 // - Signed "First Tonne team"; the footer carries the UK postal address and a one-click opt-out.
+// - One first contact, then at most ONE follow-up, sent only when a buyer's brief matches the firm (Tesh, 18 Dec 2026).
 // - Content is built only from the firm's own profile (nothing invented); buyers never see the name.
 import { shell, button } from './account.js';
 import { kindOf, words, PARTNER_WORK } from './firmkind.js';
@@ -81,7 +82,7 @@ ${button(claim, tz ? 'Claim your profile and read the brief' : esc(W.cta))}
 <p style="font-size:14px"><a href="${how}">How First Tonne works for ${esc(W.pl)}, and what it costs</a></p>
 <p>If anything on your profile is wrong, or you would rather not be listed, just reply to this email and we will put it right.</p>
 <p>Best regards,<br>The First Tonne team</p>`;
-  const foot = `You are receiving this one-off email because ${esc(firm.name)} publishes this address as a business contact on its website. We will not email again unless you claim your profile. <a href="${esc(unsubUrl)}">Do not contact us again</a>.<br>First Tonne, ${esc(POSTAL)}`;
+  const foot = `You are receiving this email because ${esc(firm.name)} publishes this address as a business contact on its website. We will write once more at most, and only if a buyer’s brief matches your profile. <a href="${esc(unsubUrl)}">Do not contact us again</a>.<br>First Tonne, ${esc(POSTAL)}`;
   const html = shell(tz ? 'A buyer’s brief matches your profile' : 'Your company is listed on First Tonne', body, foot);
   const text = `Hello ${firm.name} team,
 ${tz ? `
@@ -108,9 +109,59 @@ Best regards,
 The First Tonne team
 
 --
-You are receiving this one-off email because ${firm.name} publishes this address as a business contact on its website. We will not email again unless you claim your profile. Do not contact us again: ${unsubUrl}
+You are receiving this email because ${firm.name} publishes this address as a business contact on its website. We will write once more at most, and only if a buyer’s brief matches your profile. Do not contact us again: ${unsubUrl}
 First Tonne, ${POSTAL}`;
   return { subject, html, text };
+}
+
+// The one follow-up (Tesh, 18 Dec 2026): after the first contact, First Tonne may write ONCE more, and only when a
+// buyer's brief matches the firm. Never a plain reminder. fresh = the matching briefs that arrived after the first contact.
+export function followUpEmail(env, firm, tax, unsubUrl, fresh, firstDate) {
+  const site = SITE(env), dom = firm.domain || '', W = words(kindOf(firm.types)), tz = teaser(fresh, tax);
+  const claim = `${site}/makers/?claim=${encodeURIComponent(firm.ref)}#firm`, how = `${site}/makers/for-manufacturers/`;
+  const when = firstDate ? new Date(firstDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' }) : '';
+  const subject = `A buyer’s brief now matches ${firm.name} on First Tonne`.slice(0, 120);
+  const line = `A buyer has sent ${tz.what} that fits your profile ${firm.ref}${tz.bits.length ? ': ' + tz.bits.join(', ') : ''}.${tz.more > 0 ? ` ${tz.more} more ${tz.more === 1 ? 'brief matches' : 'briefs match'} you too.` : ''}`;
+  const body = `<p>Hello ${esc(firm.name)} team,</p>
+<p>We wrote${when ? ` on ${esc(when)}` : ' recently'} to say that ${esc(firm.name)} is listed on First Tonne as ${esc(W.a)}. We said we would write once more only if a buyer’s brief matched you, and one has.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin:6px 0 18px 0;border-left:3px solid #3DDC97;background:#0F1A16;border-radius:0 10px 10px 0"><tr><td style="padding:14px 16px;font-size:15px;color:#F2F2EE">${esc(line)}<br><span style="font-size:13px;color:#9AA4B2">The buyer does not see your name unless you say you are interested.</span></td></tr></table>
+<p>Claim your verified profile, free, to read the whole brief and decide whether to reply.${dom ? ` Sign in with any email address at <b>${esc(dom)}</b> and the profile is yours straight away.` : ''}</p>
+${button(claim, 'Claim your profile and read the brief')}
+<p style="font-size:14px"><a href="${how}">How First Tonne works for ${esc(W.pl)}, and what it costs</a></p>
+<p>Best regards,<br>The First Tonne team</p>`;
+  const foot = `This is the last email we will send unless you claim your profile. <a href="${esc(unsubUrl)}">Do not contact us again</a>.<br>First Tonne, ${esc(POSTAL)}`;
+  const html = shell('A buyer’s brief matches your profile', body, foot);
+  const text = `Hello ${firm.name} team,
+
+We wrote${when ? ` on ${when}` : ' recently'} to say that ${firm.name} is listed on First Tonne as ${W.a}. We said we would write once more only if a buyer's brief matched you, and one has.
+
+${line} The buyer does not see your name unless you say you are interested.
+
+Claim your verified profile, free, to read the whole brief and decide whether to reply.${dom ? ` Sign in with any email address at ${dom} and the profile is yours straight away.` : ''}
+
+Claim your profile and read the brief: ${claim}
+How First Tonne works for ${W.pl}, and what it costs: ${how}
+
+Best regards,
+The First Tonne team
+
+--
+This is the last email we will send unless you claim your profile. Do not contact us again: ${unsubUrl}
+First Tonne, ${POSTAL}`;
+  return { subject, html, text };
+}
+export function followUpFormText(env, firm, tax, fresh) {
+  const site = SITE(env), W = words(kindOf(firm.types)), tz = teaser(fresh, tax);
+  return `Hello ${firm.name} team,
+
+We wrote recently to say that ${firm.name} is listed on First Tonne as ${W.a}, and that we would write once more only if a buyer's brief matched you. One has: ${tz.what}${tz.bits.length ? ' (' + tz.bits.join(', ') + ')' : ''}. The buyer does not see your name unless you say you are interested.
+
+Claim your verified profile, free, to read it and decide whether to reply: ${site}/makers/?claim=${encodeURIComponent(firm.ref)}#firm
+
+This is the last time we will write unless you claim your profile.
+
+The First Tonne team
+${POSTAL}`;
 }
 
 // The same message for a website contact form (plain text, shorter: forms often cap length, and no tracking links).
@@ -166,30 +217,42 @@ export async function exportList(env, want, base) {
   const firms = (await env.APP.prepare('SELECT * FROM firms').all()).results || [];
   const claimed = new Set(((await env.APP.prepare("SELECT DISTINCT ref FROM firm_users WHERE status = 'active'").all()).results || []).map((r) => r.ref));
   const sup = new Set(((await env.APP.prepare('SELECT k FROM suppress').all()).results || []).map((r) => r.k));
-  const st = Object.fromEntries((((await env.APP.prepare('SELECT ref, status FROM outreach').all()).results) || []).map((r) => [r.ref, r.status]));
+  const orows = ((await env.APP.prepare('SELECT ref, status, updated FROM outreach').all()).results) || [];
+  const st = Object.fromEntries(orows.map((r) => [r.ref, r.status])), at = Object.fromEntries(orows.map((r) => [r.ref, r.updated]));
   const waiting = await waitingFor(env, firms.map((f) => f.ref));
   const out = [];
   for (const f of firms) {
     if (claimed.has(f.ref) || sup.has(f.domain) || sup.has(f.ref) || st[f.ref] === 'opted-out') continue;
     const ch = channel(f, false);
     if (want && ch !== want) continue;
-    const c = J(f.contact, {}), w = waiting[f.ref] || null;
-    const row = { ref: f.ref, name: f.name, website: f.website, domain: f.domain, country: f.country, kind: kindOf(f.types), channel: ch, status: st[f.ref] || 'new', briefs_waiting: w ? w.length : 0 };
+    const c = J(f.contact, {}), w = waiting[f.ref] || null, s0 = st[f.ref] || 'new';
+    // Stage: first contact, or the one follow-up allowed once a brief that arrived after the first contact matches.
+    let stage = 'first', fresh = null;
+    if (FIRST_DONE.includes(s0)) {
+      fresh = (w || []).filter((b) => !at[f.ref] || String(b.created || '') > String(at[f.ref]));
+      stage = fresh.length ? 'followup' : 'done';
+    } else if (s0 !== 'new' && !RETRY.includes(s0)) stage = 'done';
+    const row = { ref: f.ref, name: f.name, website: f.website, domain: f.domain, country: f.country, kind: kindOf(f.types), channel: ch, status: s0, stage, briefs_waiting: w ? w.length : 0 };
+    if (stage === 'done') { out.push(row); continue; }
     if (ch === 'email') {
-      const u = await unsubUrl(env, f.ref, base), m = claimEmail(env, f, tax, u, w);
+      const u = await unsubUrl(env, f.ref, base), m = stage === 'followup' ? followUpEmail(env, f, tax, u, fresh, at[f.ref]) : claimEmail(env, f, tax, u, w);
       Object.assign(row, { email: c.email, subject: m.subject, unsub_url: u, text: m.text });
     } else if (ch === 'form') {
-      Object.assign(row, { form: c.form || '', contact_page: c.source || f.website, text: claimFormText(env, f, tax, w) });
+      Object.assign(row, { form: c.form || '', contact_page: c.source || f.website, text: stage === 'followup' ? followUpFormText(env, f, tax, fresh) : claimFormText(env, f, tax, w) });
     }
     out.push(row);
   }
   // Firms a buyer is waiting on come first: their email carries the brief hook.
-  out.sort((a, b) => b.briefs_waiting - a.briefs_waiting);
+  // stage 'done' rows carry no message: they are there for the counts only. The sending tool skips them.
+  const ORDER = { first: 0, followup: 1, done: 2 };
+  out.sort((a, b) => ORDER[a.stage] - ORDER[b.stage] || b.briefs_waiting - a.briefs_waiting);
   const by = out.reduce((a, r) => ((a[r.channel] = (a[r.channel] || 0) + 1), a), {});
   const kinds = out.reduce((a, r) => ((a[r.kind] = (a[r.kind] || 0) + 1), a), {});
-  return { counts: by, kinds, waiting: out.filter((r) => r.briefs_waiting).length, rows: out };
+  return { counts: by, kinds, waiting: out.filter((r) => r.briefs_waiting).length, followups: out.filter((r) => r.stage === 'followup').length, rows: out };
 }
-const STATUSES = ['new', 'sent', 'form-sent', 'form-captcha', 'skipped', 'bounced', 'opted-out'];
+// After 'sent' or 'form-sent' a firm gets at most one more message (the follow-up), then nothing until it claims.
+const FIRST_DONE = ['sent', 'form-sent'], RETRY = ['form-captcha', 'skipped'];
+const STATUSES = ['new', 'sent', 'form-sent', 'form-captcha', 'skipped', 'bounced', 'opted-out', 'followup-sent', 'followup-form-sent'];
 export async function mark(env, body) {
   const items = Array.isArray(body.items) ? body.items.slice(0, 500) : [];
   const ok = items.filter((x) => x && typeof x.ref === 'string' && STATUSES.includes(x.status));

@@ -462,10 +462,11 @@
         '<p class="small mute">' + (s.matched || 0) + ' brief' + (s.matched === 1 ? '' : 's') + ' matched your profile &middot; ' + (s.sent || 0) + ' sent to you &middot; ' + (s.introduced || 0) + ' introductions</p>' +
         '<h2 class="side-h">Briefs for you' + (open.length ? ' <span class="mkbadge">' + open.length + ' to answer</span>' : '') + '</h2>' +
         (f.inbox.length ? f.inbox.map(function (x) {
-          var st = { sent: 'New', opened: 'To answer', interested: 'You said yes', accepted: 'Introduced', declined: 'Declined', lapsed: 'Expired', rejected: 'Buyer passed' }[x.status] || x.status;
-          if (x.dibs && x.dibs.status === 'open' && (x.status === 'sent' || x.status === 'opened')) st = 'Yours first until ' + until(x.dibs.until);
-          else if (x.direct && (x.status === 'sent' || x.status === 'opened')) st = 'Via your link';
-          return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mkst-t small">' + esc(st) + '</span></p>' +
+          // Each status has its own coloured tag (Tesh, 18 Dec 2026): green new, red declined, and so on.
+          var st = { sent: 'New', opened: 'To answer', interested: 'You said yes', accepted: 'Introduced', declined: 'Declined', lapsed: 'Expired', rejected: 'Buyer passed' }[x.status] || x.status, tone = x.status;
+          if (x.dibs && x.dibs.status === 'open' && (x.status === 'sent' || x.status === 'opened')) { st = 'Yours first until ' + until(x.dibs.until); tone = 'dibs'; }
+          else if (x.direct && (x.status === 'sent' || x.status === 'opened')) { st = 'Via your link'; tone = 'link'; }
+          return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mktag mktag-' + esc(tone) + '">' + esc(st) + '</span></p>' +
             '<p class="small mute mb0">' + esc(x.id) + ' &middot; ' + esc(x.brief.scale || 'any') + ' scale &middot; ' + esc(x.brief.volume) + (x.open && (x.status === 'sent' || x.status === 'opened') ? ' &middot; reply by ' + esc(x.deadline) : '') + '</p></div>';
         }).join('') : '<p class="small mute">No briefs yet. They arrive here and by email when a buyer&rsquo;s brief fits your profile.</p>') +
         linkHtml(f) + capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
@@ -589,18 +590,21 @@
       var dib = x.dibs && x.dibs.status === 'open' && can ? '<div class="mkto"><p class="mkto-k">Sent to you first, through your own link</p><p class="small">No other firm sees this brief until <b>' + esc(until(x.dibs.until)) + '</b>. Say yes to keep it, or pass so the buyer can look elsewhere. It is free to you, always.</p>' +
         (x.dibs.extended ? '' : '<button type="button" class="btn sm ghost" id="mkext">Ask for one more working day</button>') + '<p class="small" id="mkexto" aria-live="polite"></p></div>' : '';
       M.innerHTML = back('#firm', 'Your briefs') + '<p class="kick mb0">For ' + esc(ref) + ' &middot; matched on your ' + (x.caps || []).map(function (c) { return esc(lab('capabilities', c)); }).join(', ') + '</p>' +
-        dib + docHtml(b, { id: id, date: (b.created || x.sent || '').slice(0, 10), hideNotes: b.confidential }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
+        dib + (can ? '<div class="mkact"><p class="mkact-q">' + esc(W.yes) + '</p><p class="small">Read the brief below, then answer. The buyer sees your name only if you say yes.</p><div class="mkact-b">' +
+          '<a class="btn btn-brief" href="#mkyes" data-go="mkyes">Yes, we are interested</a>' + (ask ? '<a class="btn ghost" href="#mkask" data-go="mkask">Ask the buyer a question</a>' : '') +
+          '<a class="btn mkno-b" href="#mkno" data-go="mkno">Not for us</a></div></div>' : '') + docHtml(b, { id: id, date: (b.created || x.sent || '').slice(0, 10), hideNotes: b.confidential }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
         firmQs(x, ask) +
-        (can ? '<form class="aform" id="mkyes"><h2 class="side-h">' + esc(W.yes) + '</h2>' +
+        (can ? '<form class="aform mkyesf" id="mkyes"><p class="mkto-k">Say yes</p><h2 class="side-h">' + esc(W.yes) + '</h2>' +
           '<p class="ail">' + esc(W.kit) + '</p>' + chipset('mkfit', FIT, true) + '<input id="mkfn" maxlength="300" placeholder="' + esc(W.kitPh) + '" aria-label="' + esc(W.kit) + '">' +
           '<div class="mk2"><label class="aig"><span class="ail">Earliest start</span><input id="mkd" type="date"></label><label class="aig"><span class="ail">' + esc(W.lead) + '</span><input id="mkl" maxlength="60" placeholder="' + esc(W.leadPh) + '"></label></div>' +
           '<p class="ail">Proposed next step</p>' + chipset('mknx', NEXTS, true) +
           '<label class="ail" for="mkn">A note for the buyer</label><textarea id="mkn" rows="3" maxlength="600" placeholder="Why you fit, similar work you have done, what you would need from them"></textarea>' +
-          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p><div class="mrow"><button class="btn sm" type="submit">Yes, we are interested</button></div>' +
+          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p><div class="mrow"><button class="btn btn-brief mkyes-go" type="submit">Yes, we are interested</button></div>' +
           '<p class="small mute">The buyer then sees your name, website and this reply, and chooses whether to be introduced.</p></form>' +
-          '<p class="small"><b>Or decline</b> (the buyer only sees a count):</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div>'
+          '<div class="mkno" id="mkno"><p class="mkno-k">Not for us</p><p class="small">Pick the reason and the brief closes for you. The buyer only sees a count of declines, never your name.</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div></div>'
           : '<p class="mknext">' + ({ interested: 'You said yes. The buyer is deciding.', accepted: 'You have been introduced by email.', declined: 'You declined this brief.', lapsed: 'This brief expired.', rejected: 'The buyer went another way.' }[x.status] || 'This brief is closed.') + '</p>');
       wireOne('.mkfit'); wireOne('.mknx');
+      $$('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { var t = document.getElementById(a.dataset.go); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); var f = t.querySelector('textarea, input, button'); if (f && a.dataset.go !== 'mkno') setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) {} }, 400); }); });
       var ex = $('#mkext'); if (ex) ex.addEventListener('click', function () { ex.disabled = true; call('/firm/dibs/extend', { id: id, ref: ref }).then(function (o) { $('#mkexto').textContent = 'Done. It is yours until ' + until(o.until) + '.'; ex.remove(); }).catch(function (err) { $('#mkexto').textContent = err.message; ex.disabled = false; }); });
       var y = $('#mkyes'); if (y) y.addEventListener('submit', function (e) { e.preventDefault(); call('/firm/respond', { id: id, ref: ref, action: 'interest', note: $('#mkn').value, capacity_date: $('#mkd').value, fit: picked('.mkfit'), fit_note: $('#mkfn').value, next: picked('.mknx'), lead: $('#mkl').value }).then(function () { fbrief(id, ref); }).catch(oops); });
       var aq = $('#mkask'); if (aq) aq.addEventListener('submit', function (e) { e.preventDefault(); var bt = $('button', aq); bt.disabled = true;

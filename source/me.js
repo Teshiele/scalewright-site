@@ -300,11 +300,11 @@
             (x.pick && String(x.pick).indexOf('pick:') === 0 ? '<br><b>Shortlisted</b> · ' + esc(String(x.pick).slice(5)) : '') + '</li>';
         }).join('') + '</ul></div>';
       }).join('');
-      var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; });
+      var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; if (x.stage === 'followup') st[k].fu = (st[k].fu || 0) + 1; });
       var CH = { email: 'By email', form: 'By contact form', none: 'No contact route' };
       var out = Object.keys(CH).filter(function (k) { return st[k]; }).map(function (k) {
         var t = st[k], n = Object.keys(t).reduce(function (a, s) { return a + t[s]; }, 0);
-        return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0)) + '</td></tr>';
+        return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0) + (t['followup-sent'] || 0) + (t['followup-form-sent'] || 0)) + '</td><td class="n">' + (t.fu || 0) + '</td></tr>';
       }).join('');
       M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
         '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
@@ -312,8 +312,8 @@
         spend + '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
         '<h2>Firms asking to claim a profile</h2><p class="small mute">Their sign-in email did not match the firm&rsquo;s website, so check before approving.</p><div id="ac">' + (claims || none) + '</div>' +
         '<h2>Good matches not yet claimed</h2><p class="small mute">Briefs only go to claimed profiles. These could be invited by hand.</p>' + (unc || none) +
-        '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p>' +
-        (out ? '<table><tr><th>Route</th><th class="n">Firms</th><th class="n">Not contacted</th><th class="n">Contacted</th></tr>' + out + '</table>' : none) +
+        '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p><p class="small mute">Each firm gets one first message, then at most one follow-up, and only when a buyer&rsquo;s brief matches it.</p>' +
+        (out ? '<table><tr><th>Route</th><th class="n">Firms</th><th class="n">Not contacted</th><th class="n">Contacted</th><th class="n">Follow-up due</th></tr>' + out + '</table>' : none) +
         '<p class="small mute" style="margin-top:28px"><a href="#" id="madout">Forget the key on this device</a></p></div>';
       $('#madout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} location.hash = '#insights'; });
       $$('#ah .row').forEach(function (row) { $$('button', row).forEach(function (b) { b.addEventListener('click', function () {
