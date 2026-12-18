@@ -25,13 +25,14 @@ export const MATURITY = ['lab', 'pilot', 'running-elsewhere', 'development-neede
 export const SCOPE = ['process-development', 'tech-transfer', 'production', 'analytical-testing', 'packaging', 'regulatory-support', 'samples'];
 export const MATERIALS = ['buyer-supplies', 'firm-sources', 'either'];
 export const HAZARDS = ['flammable-solvents', 'high-potency', 'combustible-dust', 'pressure-or-hydrogen', 'biohazard', 'corrosive-or-toxic', 'none-known'];
+export const PARTNERS = { manufacturer: 'the manufacturer', 'process-development': 'the process development house', 'analytical-lab': 'the lab', 'pilot-plant': 'the pilot facility' };
 export const FUNDING = ['self-funded', 'grant-funded', 'pre-seed-or-seed', 'series-a', 'series-b-plus', 'corporate', 'other'];
 const pick = (v, list) => (list.includes(v) ? v : '');
 const picks = (v, list) => (Array.isArray(v) ? v : []).filter((x) => list.includes(x)).slice(0, list.length);
 export function extra(x) {
   return { ramp: cleanRamp(x.ramp), proven: clip(x.proven, 600), specs: clip(x.specs, 600), market: clip(x.market, 300),
     maturity: pick(x.maturity, MATURITY), scope: picks(x.scope, SCOPE), materials: pick(x.materials, MATERIALS),
-    hazards: picks(x.hazards, HAZARDS), funding: pick(x.funding, FUNDING), trial: !!x.trial, trial_note: x.trial ? clip(x.trial_note, 200) : '', decide_by: /^\d{4}-\d{2}(-\d{2})?$/.test(x.decide_by || '') ? x.decide_by : '' };
+    hazards: picks(x.hazards, HAZARDS), funding: pick(x.funding, FUNDING), partner: PARTNERS[x.partner] ? x.partner : 'manufacturer', trial: !!x.trial, trial_note: x.trial ? clip(x.trial_note, 200) : '', decide_by: /^\d{4}-\d{2}(-\d{2})?$/.test(x.decide_by || '') ? x.decide_by : '' };
 }
 
 const SCHEMA = {
@@ -51,7 +52,7 @@ Rules, all of them strict:
 - Use ONLY facts in the buyer's input. Never invent a number, date, material, specification, customer, partner, certification, funding or company name. If a fact is missing, leave it out and ask for it in "questions".
 - Every number you write must appear in the input exactly as given.
 - Never name the buyer or their company, even if the input does. Say "the buyer" or "the company".
-- Call the contract manufacturer "the manufacturer", never "the firm" or "the partner", so nobody can mistake who is meant (for example "the manufacturer sources the raw materials").
+- Call the recipient by recipient_noun from the input (usually "the manufacturer"; it may be "the lab", "the process development house" or "the pilot facility"), never "the firm" or "the partner", so nobody can mistake who is meant (for example "the manufacturer sources the raw materials"). Wherever these instructions say "the manufacturer", use recipient_noun, and frame the work for that kind of recipient (a lab runs methods and tests, not production).
 - Write like an investment memo or a good engineering scope: plain, specific, confident, no hype, no adjectives like "revolutionary", "cutting-edge", "exciting". British English. No exclamation marks.
 - headline: up to 12 words, says what is to be made and at what scale.
 - summary: 2 or 3 sentences: what is needed, how much, by when, and why it is a worthwhile relationship (growth path), only from the input.
@@ -77,8 +78,8 @@ export async function draft(env, b, x, tax, acct) {
     steps: b.steps.map((k) => ({ key: k, name: (tax.capabilities || {})[k] || k })),
     scale: b.scale, volume_this_job: b.volume, timing: b.timing, regions: b.regions, quality: b.quality,
     notes: b.notes, proven: x.proven, specs: x.specs, market: x.market, process_maturity: x.maturity, scope_wanted: x.scope,
-    raw_materials: { 'buyer-supplies': 'the buyer supplies them', 'firm-sources': 'the manufacturer sources them', either: 'either way, to agree' }[x.materials] || '', hazards: x.hazards, funding: x.funding, decision_by: x.decide_by,
-    open_to_trial_first: x.trial,
+    raw_materials: { 'buyer-supplies': 'the buyer supplies them', 'firm-sources': `${PARTNERS[x.partner] || 'the manufacturer'} sources them`, either: 'either way, to agree' }[x.materials] || '', hazards: x.hazards, funding: x.funding, decision_by: x.decide_by,
+    open_to_trial_first: x.trial, recipient_noun: PARTNERS[x.partner] || 'the manufacturer',
     ramp: x.ramp.map((p) => ({ stage: p.stage, when: p.when, quantity: p.qty, unit: p.unit })),
     answers: (x.answers || []).slice(0, 3).map((a) => ({ q: clip(a.q, 200), a: clip(a.a, 400) })).filter((a) => a.a),
   };

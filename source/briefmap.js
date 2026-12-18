@@ -46,7 +46,7 @@
     [/mammalian|cho cell|cell culture|antibod|insect cell/i, 'fermentation-mammalian'], [/ferment|bioreactor|e\.? ?coli|yeast|fungal|microb|strain/i, 'fermentation-microbial'],
     [/downstream|purif|chromatograph|ultrafiltr|diafiltr|centrifug/i, 'dsp'], [/spray[- ]dr/i, 'spray-drying'], [/freeze[- ]dr|lyophil/i, 'freeze-drying'],
     [/hydrogenat/i, 'hydrogenation'], [/high[- ]pressure|autoclave/i, 'high-pressure'], [/cryogen|low[- ]temperature chem/i, 'cryogenic'],
-    [/nitrat|azide|phosgene|organometall|grignard|hazardous/i, 'hazardous-chemistry'], [/high[- ]potency|cytotoxic|hpapi|containment/i, 'high-potency'],
+    [/nitrat|sulfonat|sulphonat|SO3|oleum|chlorinat|azide|phosgene|organometall|grignard|hazardous/i, 'hazardous-chemistry'], [/high[- ]potency|cytotoxic|hpapi|containment/i, 'high-potency'],
     [/continuous|flow chem|flow reactor/i, 'continuous-flow'], [/crystalli|particle|precipitat/i, 'crystallisation'], [/mill|micronis|micronization|grind/i, 'milling-micronisation'],
     [/3d print|additive manuf|powder bed|binder jet/i, 'additive-manufacturing'], [/distil|fractionat/i, 'distillation'], [/extract|leach|solvent recovery|supercritical/i, 'extraction'], [/polymeris|polymeriz|resin|monomer/i, 'polymerisation'],
     [/compound|extru/i, 'compounding-extrusion'], [/calcin|kiln|furnace|sinter|roast/i, 'calcination-kilns'], [/electroly|electrochem/i, 'electrochemistry'],
@@ -71,7 +71,8 @@
 
   function go(p) {
     var d = { product: String(p.product || '').slice(0, 300), notes: String(p.notes || '').slice(0, 1500), steps: p.steps || caps((p.product || '') + ' ' + (p.notes || '')),
-      sector: p.sector || '', scale: p.scale || '', title: String(p.title || '').slice(0, 100), from: p.from || '' };
+      sector: p.sector || '', scale: p.scale || '', title: String(p.title || '').slice(0, 100), from: p.from || '',
+      scope: p.scope || [], trial: !!p.trial, partner: p.partner || '' };
     try { sessionStorage.setItem('ft-brief', JSON.stringify(d)); localStorage.setItem('ft-brief-next', JSON.stringify(d)); } catch (e) {}
     location.href = '/makers/#new';
   }

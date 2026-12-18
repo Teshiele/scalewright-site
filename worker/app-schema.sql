@@ -82,3 +82,6 @@ CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
 -- First contact with listed firms (claim-your-profile outreach) and the opt-out list. suppress.k is a domain or a ref.
 CREATE TABLE IF NOT EXISTS outreach (ref TEXT PRIMARY KEY, channel TEXT, status TEXT NOT NULL, updated TEXT NOT NULL, note TEXT);
 CREATE TABLE IF NOT EXISTS suppress (k TEXT PRIMARY KEY, since TEXT NOT NULL, reason TEXT);
+
+-- Saved briefings: the same question, facts, seat and page answered again from here for 30 days, at no AI cost.
+CREATE TABLE IF NOT EXISTS answer_cache (k TEXT PRIMARY KEY, ts INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0, body TEXT NOT NULL);
