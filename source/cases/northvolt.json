@@ -117,15 +117,22 @@
    "publisher": "electrive",
    "date": "2025-03-12",
    "url": "https://www.electrive.com/2025/03/12/northvolt-ab-files-for-bankruptcy-in-sweden/"
+  },
+  {
+   "title": "Northvolt takes major actions to support and enhance homegrown battery production platform",
+   "publisher": "Northvolt AB",
+   "date": "2024-11-21",
+   "url": "https://www.mynewsdesk.com/se/northvolt/pressreleases/northvolt-takes-major-actions-to-support-and-enhance-homegrown-battery-production-platform-3356175"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "metrics": {
   "capital_raised_usd_m": 14000,
   "public_money": "yes",
   "nameplate": "never",
   "min": [
    "capital_raised_usd_m"
-  ]
+  ],
+  "note": "Northvolt's own statement of 21 November 2024 gives about $145m of cash collateral held at the Chapter 11 filing and $100m of debtor-in-possession financing provided by one existing customer. That statement gives no plant cost, cell output or capacity figure, and neither does the company's Swedish bankruptcy announcement of 12 March 2025, so no cost, schedule or ramp figure is coded. Capital raised is a lower bound: over $14bn of equity and debt is the figure reported at the time of the Chapter 11 filing, not a company total."
  }
 }

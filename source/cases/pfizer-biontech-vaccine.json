@@ -90,11 +90,24 @@
    "publisher": "IndustryWeek",
    "date": "",
    "url": "https://www.industryweek.com/profiles-in-leadership/article/21259181/cracking-the-mrna-manufacturing-code-with-pfizers-supply-chain-chief"
+  },
+  {
+   "title": "Pfizer and BioNTech announce an agreement with the US government for up to 600 million doses of COVID-19 vaccine candidate",
+   "publisher": "Pfizer Inc. and BioNTech SE",
+   "date": "2020-07-22",
+   "url": "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-and-biontech-announce-agreement-us-government-600"
+  },
+  {
+   "title": "Operation Warp Speed: accelerated COVID-19 vaccine development status and efforts to address manufacturing challenges (GAO-21-319)",
+   "publisher": "US Government Accountability Office",
+   "date": "2021-02-11",
+   "url": "https://www.gao.gov/assets/gao-21-319.pdf"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "gate_note": "The first-plant decision was taken before the trial data, so production could start as soon as authorisation came.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "The US commitment was an advance purchase, not development funding: the companies' release of 22 July 2020 gives $1.95bn for an initial 100 million doses, payable once those doses are received after FDA authorisation or approval, with an option on up to 500 million more. The same release names capacity of up to 100 million doses by the end of 2020 and potentially more than 1.3 billion by the end of 2021. Public money is left uncoded because a purchase commitment is not a grant, loan, guarantee or public equity. GAO-21-319 (11 February 2021) counts 200 million doses contracted from the two authorised vaccines by 31 March 2021 and does not split federal obligations by company. No plant cost, schedule slip or ramp figure is in the public record."
  }
 }
