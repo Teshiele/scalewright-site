@@ -1,0 +1,68 @@
+{
+ "slug": "kawasaki-kobe-kcc-demonstration",
+ "name": "Kawasaki CO2 Capture demonstration facility, Kobe Works",
+ "org": "Kawasaki Heavy Industries",
+ "tech": "Solid-sorbent carbon dioxide capture (Kawasaki CO2 Capture) in two units, one taking carbon dioxide from the air and one from the exhaust of the site's gas engine power plant; desorption at about 60 degrees C on waste heat",
+ "sector": "carbon",
+ "country": "Japan",
+ "place": "Kobe Works, Hyogo Prefecture",
+ "lat": 34.68,
+ "lon": 135.17,
+ "status": "ramping",
+ "gate": "C",
+ "capacity": "Company figures: the direct air capture unit captures 100 to 200 tonnes of carbon dioxide a year per module and is 13 metres tall; the post-combustion unit captures 360 tonnes a year from the exhaust of the site's high-efficiency gas engine power plant, which the company calls its first such application on a distributed power plant. The commercial system the company says it is aiming at for 2030 would capture 500,000 to 1 million tonnes a year.",
+ "target": "Demonstration of the sorbent at 100 to 200 tonnes a year per module, ahead of a commercial system the company puts at 2030",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "ramp-up",
+  "timing",
+  "market"
+ ],
+ "why": "The honest thing about this plant is the size of the step it is meant to justify: from 100 to 200 tonnes a year to a commercial unit of 500,000 to 1 million tonnes a year by 2030, which is three to four orders of magnitude in about five years. The technology itself has an unusual provenance, developed from carbon dioxide removal for submarines and space stations, where the problem was always small volumes of a closed atmosphere rather than cost per tonne. Running the desorption at about 60 degrees C on factory waste heat is the whole economic argument, and no cost per tonne has been published to test it.",
+ "updates": [
+  {
+   "date": "2025-07-29",
+   "status": "building",
+   "text": "Construction was reported at Kobe Works of a demonstration facility for Kawasaki's low-concentration carbon dioxide capture technology, scheduled for completion in October 2025, with two units: a modular direct air capture unit at 100 to 200 tonnes a year per module and a post-combustion unit at 360 tonnes a year on the exhaust of the site's gas engine power plant. The sorbent releases carbon dioxide at about 60 degrees C against 100 to 120 degrees C for liquid absorbents, with steam from waste heat such as gas engine exhaust, and the design builds on earlier demonstrations at industrial power stations in Japan and the United States. The underlying company release is dated 14 July 2025.",
+   "src": [
+    "rc-2025"
+   ]
+  },
+  {
+   "date": "2025-11-13",
+   "status": "ramping",
+   "text": "Following a company statement of 12 November 2025, the facility was reported as one of Japan's largest direct air capture units, 13 metres tall, capturing 100 to 200 tonnes of carbon dioxide a year using a proprietary sorbent that releases the gas at about 60 degrees C and running on factory waste heat, with the technology drawn from carbon dioxide removal developed for submarines and space stations. The company said it aims to scale to a commercial unit capturing 500,000 to 1 million tonnes a year by 2030 and expects demand from economies that rely heavily on fossil fuels. No cost per tonne was given.",
+   "src": [
+    "ecobusiness-2025",
+    "rc-2025"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "rc-2025",
+   "title": "Installation of a demonstration facility for new low-concentration CO2 capture technology at Kobe Works",
+   "publisher": "Renewable Carbon News, carrying a Kawasaki Heavy Industries release of 14 July 2025",
+   "date": "2025-07-29",
+   "url": "https://renewable-carbon.eu/news/?p=170923"
+  },
+  {
+   "id": "ecobusiness-2025",
+   "title": "Kawasaki Heavy unveils Japan's biggest air carbon removal pilot, plans megatonne system by 2030",
+   "publisher": "Eco-Business",
+   "date": "2025-11-13",
+   "url": "https://www.eco-business.com/news/kawasaki-heavy-unveils-japans-biggest-air-carbon-removal-pilot-plans-megatonne-system-by-2030"
+  }
+ ],
+ "vendor": "The capacities, the 60 degree C desorption temperature, the comparison with liquid absorbents, the claim to be one of Japan's largest such units and the 2030 target of 500,000 to 1 million tonnes a year are all the company's own figures and claims. No cost per tonne, no energy consumption per tonne and no measured capture rate has been published.",
+ "seats": {
+  "investor": "A 100 to 200 tonne a year unit presented as the step to 500,000 to 1 million tonnes by 2030. Ask what plant sits between the two, because nothing has been announced.",
+  "board": "The economic claim rests entirely on free waste heat at 60 degrees C. Ask what the cost per tonne is where that heat has an alternative use.",
+  "cto-founder": "Technology developed for submarines and space stations optimises for a closed atmosphere, not for cost per tonne. The scale-up is also a change of objective function.",
+  "engineer": "Two units on one site, one at ambient concentration and one on engine exhaust, sharing a sorbent: comparing their cycle times and sorbent life is the most useful thing this plant will produce.",
+  "scientist": "Desorption at about 60 degrees C against 100 to 120 degrees C for liquid absorbents is the claim worth testing, along with what repeated humid cycling does to the sorbent.",
+  "policy": "The company expects demand from economies that rely heavily on fossil fuels. Whether a demonstration of this size supports that expectation is a policy question as much as a technical one."
+ },
+ "checked": "2026-12-18"
+}
