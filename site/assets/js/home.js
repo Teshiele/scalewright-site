@@ -35,9 +35,20 @@
     b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
   });
   /* The ticked jobs travel with the question as one plain line, so the answer leans that way. */
+  var signedIn = function () { try { return !!localStorage.getItem('ft-sess'); } catch (e) { return false; } };
+  if (!signedIn()) { var h = $('.fh-hint'); if (h) h.textContent = 'Tick any that apply; the answer leans that way. Answers need a free sign-in during the beta.'; }
   window.addEventListener('submit', function (e) {
     if (!F || e.target !== F) return;
     var ta = $('#aq', F); if (!ta || !ta.value.trim()) return;
+    /* Signed out: sign in first, before the bot check or the follow-up questions, and come back with the question kept. */
+    if (!signedIn()) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var on0 = $$('.fh-job[aria-pressed="true"]').map(function (b) { return b.textContent; });
+      try { sessionStorage.setItem('ft-ask', ta.value.trim() + (on0.length ? '\n\nHelp me most with: ' + on0.join(', ') + '.' : '')); } catch (x) {}
+      var role = (D.seats[sel.value] || {}).role;
+      location.href = '/me/?next=' + encodeURIComponent('/ask/' + (role ? '?role=' + role : ''));
+      return;
+    }
     var on = $$('.fh-job[aria-pressed="true"]').map(function (b) { return b.textContent; });
     var base = ta.value.replace(/\n*Help me most with: .*$/, '');
     ta.value = on.length ? base + '\n\nHelp me most with: ' + on.join(', ') + '.' : base;

@@ -1792,3 +1792,10 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .hd .acw .acct:hover{color:#07090D;box-shadow:0 0 18px rgba(46,233,255,.35)}
 .hd .acw{margin-left:10px}
 @media (max-width:760px){.fh-door #acount{display:none}.fh-door .aintake summary .mute{display:none}.fh-door .mrow .btn{width:100%}}
+/* the "Coming, paid" lists line up along the bottom of the board */
+@media (min-width:761px){
+.fh-col{display:flex;flex-direction:column}
+.fh-num small{min-height:3.9em}
+.fh-col ul{margin-bottom:16px}
+.fh-soon{margin-top:auto;height:96px;padding:10px 12px;border:1px dashed #263040;border-radius:10px;background:rgba(255,255,255,.015)}
+}
