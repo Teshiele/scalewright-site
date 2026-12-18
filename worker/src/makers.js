@@ -134,7 +134,13 @@ export async function counts(env) {
   CNT = { t: Date.now(), v }; return v;
 }
 
-export async function search(env, body) {
+export async function search(env, body, u) {
+  // Anti-scraping: a daily cap per account, and every search returns one page of at most 60 profiles (no offset or paging).
+  if (u && u.id) {
+    const lim = Number(env.SEARCHES_A_DAY || 40);
+    const n = await env.APP.prepare("SELECT COUNT(*) AS n FROM events WHERE acct = ?1 AND kind = 'makers-search' AND day = ?2").bind(u.id, now().slice(0, 10)).first();
+    if (lim && n && n.n >= lim) return { error: `That is ${lim} searches today, the daily limit. Narrow the filters you already have, or come back tomorrow. Sending a brief is not limited.`, status: 429 };
+  }
   const sector = clip(body.sector, 40), cap = clip(body.capability, 40), scale = clip(body.scale, 20), region = clip(body.region, 40);
   const where = [], args = [];
   const like = (col, v) => { args.push('%"' + v + '"%'); where.push(`${col} LIKE ?${args.length}`); };
@@ -244,6 +250,9 @@ export async function briefSave(env, u, body, ctx) {
   const b = { ...b0, ...DOC.extra(body || {}), doc: DOC.cleanDoc(body && body.doc, b0) };
   const c = completeness({ ...b, ramp: b.ramp || [] });
   if (c.missing.length) return { error: 'Please complete: ' + c.missing.join(', ') + '.', status: 400, missing: c.missing };
+  // The buyer agrees, each time, how the brief is shared (the tick on the send step). Kept with the brief.
+  if (!body || body.consent !== true) return { error: 'Please tick the box to agree how your brief is shared, then send it.', status: 400 };
+  b.consented = now();
   const lim = await limits(env, u);
   if (lim.used_open >= lim.open) return { error: `You can have ${lim.open} briefs open at once during the beta. Close or finish one first.`, status: 429 };
   if (lim.used_month >= lim.month) return { error: `You have sent ${lim.month} briefs this month, the beta limit. It resets on the 1st.`, status: 429 };

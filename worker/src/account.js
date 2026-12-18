@@ -342,6 +342,24 @@ export function googleStart(env, url) {
     `${COOKIE}=${state}.${b64u(from)}; Path=/auth/google; Max-Age=600; HttpOnly; Secure; SameSite=Lax`);
 }
 
+// Pop-up sign-in (Google Identity Services): the page gets an ID token from Google in a pop-up or One Tap and posts it
+// here. It did not come from Google's token endpoint, so Google's tokeninfo endpoint checks its signature and expiry;
+// we then check who it was issued to and that the email is verified, and hand back the same one-time token as an email link.
+export async function googleToken(env, body) {
+  if (!googleOn(env)) return { error: 'Google sign-in is not switched on yet.', status: 503 };
+  const cred = String((body && body.credential) || '');
+  if (!/^[\w-]+\.[\w-]+\.[\w-]+$/.test(cred) || cred.length > 4096) return { error: 'Google sign-in did not complete. Please try again.', status: 400 };
+  const r = await fetch((env.GOOGLE_TOKENINFO_URL || 'https://oauth2.googleapis.com/tokeninfo') + '?id_token=' + encodeURIComponent(cred));
+  if (!r.ok) return { error: 'Google sign-in did not complete. Please try again.', status: 401 };
+  const c = await r.json();
+  if (c.aud !== env.GOOGLE_CLIENT_ID || !['accounts.google.com', 'https://accounts.google.com'].includes(c.iss) || !(Number(c.exp) * 1000 > Date.now())) return { error: 'Google sign-in did not complete. Please try again.', status: 401 };
+  const email = String(c.email || '').toLowerCase();
+  if (!(c.email_verified === true || c.email_verified === 'true') || !EMAIL.test(email)) return { error: 'That Google account has no verified email.', status: 401 };
+  const t = rid(24);
+  await env.APP.prepare("INSERT INTO login_tokens (hash, email, expires) VALUES (?1, ?2, datetime('now', '+5 minutes'))").bind(await sha(t), email).run();
+  return { t };
+}
+
 export async function googleCallback(env, request, url) {
   const list = siteOrigins(env);
   const m = (request.headers.get('Cookie') || '').match(new RegExp(`(?:^|;\\s*)${COOKIE}=([\\w-]{20,64})\\.([\\w-]{4,200})`));

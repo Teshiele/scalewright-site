@@ -26,7 +26,9 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '24'
-ASK_V = '69'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
+# Beta (Tesh, 18 Dec 2026): the About page and footer carry no founder name or photo.
+BETA_ANON = True
+ASK_V = '70'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
 V_HOME = '6'   # bump when source/home.js changes
 UPDATED='2026-12-18'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
@@ -81,6 +83,8 @@ def ld_base():
       'knowsAbout':['Deep tech scale-up','Technology commercialisation','Lab to market','Pilot plants','First-of-a-kind (FOAK) plants','Process scale-up','Technology readiness levels','Stage-gate investment decisions','Techno-economic analysis'],
       'sameAs':same}
     if CFG['photo']: person['image']=SITE+CFG['photo']
+    # Beta (Tesh, 18 Dec 2026): no founder name in the search profile tag; the id stays so references still resolve.
+    if globals().get('BETA_ANON'): person={'@type':'Organization','@id':SITE+'/#person','name':BRAND,'url':SITE+'/'}
     book={'@type':'Book','@id':SITE+'/#book','name':BOOK_TITLE,'alternateName':'First of a Kind','author':{'@id':SITE+'/#person'},
       'url':SITE+'/book/','image':SITE+'/assets/img/og.jpg','inLanguage':'en',
       'description':'A field guide to everything that breaks between the first working prototype and the first plant that pays for itself, for deep tech investors, CTOs, engineers and scientists.',
@@ -323,12 +327,12 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 </main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes. Founded by <a href="/about/">Teshiele Devprasad</a>. Free for the people building.</p></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">De-risk and accelerate your scale-up. Where new technologies find who can make them at scale, and learn what it takes. Free for the people building.</p></div>
 <div><h4>De-risk</h4><ul>{'<li><a href="/ask/">Get a briefing</a></li>' if ASK else ''}<li><a href="/routes/">Process routes</a></li><li><a href="/cases/">Case library</a></li><li><a href="/calc/">Calculators</a></li><li><a href="/scope/">Gate checks</a></li><li><a href="/evidence/">Evidence</a></li></ul></div>
 <div><h4>Accelerate</h4><ul><li><a href="/makers/capabilities/">Find a partner</a></li><li><a href="/makers/#new">Send a brief</a></li><li><a href="/makers/">Capacity board</a></li><li><a href="/makers/for-manufacturers/">List your firm</a></li></ul><h4 class="ft-h2">Track</h4><ul><li><a href="/watch/">Plant watch</a></li><li><a href="/funding/">Funding calls</a></li><li><a href="/me/">Your project file</a></li></ul></div>
-<div><h4>First Tonne</h4><ul><li><a href="/about/">About</a></li><li><a href="/library/">The books</a></li><li><a href="/read/">Read free online</a></li><li><a href="/reference/">Method and sources</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><h4>First Tonne</h4><ul><li><a href="/about/">About</a></li><li><a href="/library/">The books</a></li><li><a href="/read/">Read free online</a></li><li><a href="/reference/">Method and sources</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 </div>
-<div class="base"><span>&copy; 2026 First Tonne &middot; Teshiele Devprasad &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
+<div class="base"><span>&copy; 2026 First Tonne &middot; Updated <time datetime="{UPDATED}">{nice_date(UPDATED)}</time></span><span>From the lab to the first tonne</span></div>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.menu'),n=document.getElementById('nav');b.addEventListener('click',function(){{var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 var mb=[].slice.call(n.querySelectorAll('.mxb')),shut=function(x){{mb.forEach(function(y){{if(y!==x){{y.setAttribute('aria-expanded','false');document.getElementById(y.getAttribute('aria-controls')).hidden=true}}}})}};
@@ -339,7 +343,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getEl
 if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
 send('site',t.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=9" defer></script>{tail}{dock(path)}
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=9" defer></script><script src="/assets/js/fb.js?v=1" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
@@ -772,8 +776,22 @@ _ab_trust = ''.join(f'<div class="ab-tr"><span class="rc-k">{k}</span><b>{t}</b>
     ('Cited', 'Every figure names its source', 'Cases, numbers and findings link to the public record they came from. When the record is silent, the field stays empty: nothing is estimated to fill a gap.'),
     ('Comparable', 'Like compared with like', 'Every case is coded the same way, by stage, gate, failure type and outcome, so a first plant is never benchmarked against a pilot. The codebook is open.'),
     ('Practitioner-built', 'Written from the plant floor', 'Built by a chemical engineer who has taken new technologies from the lab to commercial scale, and who has sat in the room when the numbers did not hold.')])
-page('/about/',f'About First Tonne and {AUTHOR}',
- f'First Tonne helps teams de-risk and accelerate the scale-up of new technology: sourced briefings on your project, the evidence from real scale-ups, and the partners who can take on the next step. Founded by Teshiele Devprasad, a Chemical Engineer (MIChemE) with nearly 20 years taking new technology from the lab to commercial scale.',
+_AB_FOUNDER = f'''<section class="ab-hero ab-fd"><div class="wrap ab-top">
+<p class="kick ab-fk">Who builds it</p>
+<div class="ab-id ab-anon" style="display:block"><div><h2 class="ab-h">Built by a <em>practitioner</em></h2>
+<p class="ab-l">A Chemical Engineer (MIChemE) with nearly 20 years on the R&amp;D and manufacturing side of new technology.</p>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>Contract manufacturing</span><span>First-of-a-kind plants</span></div>
+<div class="ctas ab-ctas"><a class="btn ghost" href="/">Get a briefing on your project</a><a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a></div></div></div>
+''' if BETA_ANON else f'''<section class="ab-hero ab-fd"><div class="wrap ab-top">
+<p class="kick ab-fk">About the founder</p>
+<div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
+<div><h2 class="ab-h">Teshiele <em>Devprasad</em></h2>
+<p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
+<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>Contract manufacturing</span><span>First-of-a-kind plants</span></div>
+<div class="ctas ab-ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Get a briefing on your project</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div></div>
+'''
+page('/about/','About First Tonne' if BETA_ANON else f'About First Tonne and {AUTHOR}',
+ f'First Tonne helps teams de-risk and accelerate the scale-up of new technology: sourced briefings on your project, the evidence from real scale-ups, and the partners who can take on the next step. {'Built by' if BETA_ANON else 'Founded by Teshiele Devprasad,'} a Chemical Engineer (MIChemE) with nearly 20 years taking new technology from the lab to commercial scale.',
 f'''<section class="hero ab-site"><div class="wrap">
 <p class="kick">About First Tonne</p><h1 class="ab-sh">De-risk and <em>accelerate</em> your scale-up.</h1>
 <p class="ab-sl">Know what changes at scale before it costs a plant, bring in the partner who has done it before, and keep track of what moves in your field. Free for the people building.</p>
@@ -786,14 +804,7 @@ f'''<section class="hero ab-site"><div class="wrap">
 <p class="kick">Why trust it</p><h2 class="sec-h">Built to be <em>checked.</em></h2>
 <div class="ab-trust">{_ab_trust}</div>
 </div></section>
-<section class="ab-hero ab-fd"><div class="wrap ab-top">
-<p class="kick ab-fk">About the founder</p>
-<div class="ab-id"><span class="ab-phw">{photo('ab-ph')}</span>
-<div><h2 class="ab-h">Teshiele <em>Devprasad</em></h2>
-<p class="ab-l">Chemical Engineer (MIChemE). Founder of First Tonne and author of four books on scaling deep tech.</p>
-<div class="ab-tags"><span>R&amp;D</span><span>Scale-up</span><span>Contract manufacturing</span><span>First-of-a-kind plants</span></div>
-<div class="ctas ab-ctas">{f'<a class="btn" href="{CFG["linkedin"]}" rel="noopener">Connect on LinkedIn</a>' if CFG['linkedin'] else ''}<a class="btn ghost" href="/">Get a briefing on your project</a>{f'<a class="btn ghost" href="mailto:{CFG["contact_email"]}">Email</a>' if CFG['contact_email'] else ''}</div></div></div>
-<div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods, at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
+{_AB_FOUNDER}<div class="ab-story"><div class="ab-row"><p class="ab-k">Experience</p><div><p>I&rsquo;ve spent nearly 20 years on the R&amp;D and manufacturing side of new technology, in advanced materials, petrochemicals and consumer goods, at global multinationals, at start-ups and at new deep technology ventures, across Europe, Africa, Asia and the Middle East.</p>
 <p>I&rsquo;ve sat in most of the seats this site serves: as a scientist, as an engineer, and in senior technical and leadership roles. Throughout, I&rsquo;ve worked with contract manufacturers, tollers, R&amp;D houses, analytical labs and the wider chain of suppliers that every scale-up depends on. The work has always followed one arc: novel technologies taken from the lab to commercial scale, as fast and as safely as the evidence allows.</p></div></div>
 <div class="ab-row"><p class="ab-k">Why First Tonne</p><div><p>In every role, the same challenges came back. Heat that won&rsquo;t come out of a big vessel. A powder that jams a hopper. A ramp-up planned like a light switch. The right partner for a trial run, hard to find and harder to brief. And four people in the room (the investor, the CTO, the engineer and the scientist), each holding a piece of the answer the others were missing.</p>
 <p>First Tonne is those challenges, consolidated and designed into one place with the technology available today: the evidence from real scale-ups, a decision engine that turns it into a verdict on your own project, and a way to reach the partners who can take on the next step. Two words have driven my work in every industry I&rsquo;ve worked in: de-risk and accelerate. Everything here is a means to those two ends.</p></div></div>
@@ -805,13 +816,38 @@ f'''<section class="hero ab-site"><div class="wrap">
 </div></section>
 ''',cur='/about/')
 
+# ================= TERMS (beta clickwrap, Tesh 18 Dec 2026) =================
+page('/terms/','Terms of use',
+ 'The terms for using First Tonne: the manufacturer directory, briefs, AI answers and accounts.',
+'''<section><div class="wrap prose"><p class="kick">Terms of use</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Terms</h1>
+<p class="mute small">Last updated: 18 December 2026. First Tonne is in a free beta, and these terms may change as it grows; the date above shows the latest version.</p>
+<p>These terms apply when you use First Tonne (FirstTonne.com). By creating an account or signing in, you agree to them and to the <a href="/privacy/">privacy notice</a>.</p>
+<h2>Using the site</h2>
+<p>You may use First Tonne for your own work and your organisation&rsquo;s. Please don&rsquo;t scrape, crawl or bulk-download the manufacturer directory, the briefings or the account features, don&rsquo;t use automated tools to get round the daily limits, and don&rsquo;t share your sign-in with others. We may limit or close an account that does.</p>
+<h2>The manufacturer directory</h2>
+<p>The directory is a database we have built with substantial effort from public sources, such as each firm&rsquo;s own website and industry directories, and from what firms tell us. You may search it and use what you find for your own sourcing. You may not copy, extract or reuse all or a substantial part of it, in one go or bit by bit. Firm names are shared only through briefs, when a manufacturer agrees. Profiles marked Verified have been checked against the firm&rsquo;s own website or confirmed by the firm; others are built from public sources and may be out of date.</p>
+<p>The case library, by contrast, is open data: its terms of reuse are on the <a href="/cases/method/">method page</a>.</p>
+<h2>Briefs</h2>
+<p>When you send a brief, you agree that it is shared, without your name, with manufacturers chosen to fit it. If the first ones do not reply within one working day, it may also go to others that fit. Your name and contact details go to a manufacturer only when you accept it. Please leave out anything you could not share with an outside supplier at this stage.</p>
+<p>Manufacturers choose whether to reply, and we cannot promise that any will, or that a reply leads to an agreement. Any agreement you make is between you and the manufacturer.</p>
+<h2>Manufacturers who claim a profile</h2>
+<p>If you claim a profile, you confirm that you work for that firm and may speak for it, and that what you add is accurate. Briefs you receive are shared with you in confidence, for deciding whether to take on the work.</p>
+<h2>AI answers</h2>
+<p>Briefings, reviews and shortlists are written with AI from the sources shown with them. They are a starting point for your own judgement, not professional, engineering, legal or investment advice, and they can be wrong. Check anything you rely on.</p>
+<h2>No warranty</h2>
+<p>First Tonne is provided free and as it is during the beta. To the extent the law allows, we are not liable for losses that come from using it or relying on it.</p>
+<h2>Contact</h2>
+<p>Questions about these terms: <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a>.</p>
+</div></section>
+''')
+
 # ================= PRIVACY =================
 _MATCHER = ASK
 page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
 <p class="mute small">Last updated: 17 December 2026</p>
-<p>First Tonne (FirstTonne.com) is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
+<p>This notice explains what personal data First Tonne (FirstTonne.com) collects and what happens to it.</p>
 <h2>What we collect</h2>
 <p>As little as we can. There are no advertising or tracking cookies. While First Tonne is in beta, most of it needs a free account, and what that account keeps is set out under Your account below. The books, the scorecard and the pages about the site are open without one. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>
@@ -894,8 +930,9 @@ import sys as _sys; _sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)
 import library as _library
 LIB_URLS=_library.build(_sys.modules[__name__]) or []
 import shutil as _sh; _sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'motion.js'),os.path.join(OUT,'assets','js','motion.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
+_sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fb.js'),os.path.join(OUT,'assets','js','fb.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
 _sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.js'),os.path.join(OUT,'assets','js','home.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
-urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']+LIB_URLS  # read.py rewrites the sitemap
+urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/','/terms/']+LIB_URLS  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder
 print('built')
