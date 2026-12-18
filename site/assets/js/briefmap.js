@@ -91,5 +91,33 @@
   function best(v, list, scale) {
     var n = 0; (list || []).forEach(function (c) { var x = scale ? (v.capability_scale || {})[c + '|' + scale] : (v.capability || {})[c]; if (x > n) n = x; }); return n;
   }
-  window.FTBRIEF = { go: go, caps: caps, counts: counts, best: best, family: FAMILY, sector: function (s) { return SECTOR[s] || ''; }, scale: function (s) { return STAGE[s] || ''; } };
+  /* The free AI allowance (a set amount of AI a month per account). When a reader reaches it, the page shows two
+     ways on, side by side: send a brief to manufacturers, which is always free, or Buyer Pro, with a one-off top-up
+     below it. Nobody can pay during the beta, so the Buyer Pro and top-up buttons only log the interest. */
+  var AL_CTX = {};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function allowance(where, ctx) {
+    AL_CTX[where] = ctx || {};
+    return '<section class="ftal" data-where="' + esc(where) + '"><p class="kick">Free AI allowance</p>' +
+      '<h3>You have used this month’s free AI allowance</h3><p class="small mute ftal-sub">It resets on the 1st. Until then, two ways to keep moving:</p>' +
+      '<div class="ftal-two"><div class="ftal-opt ftal-free"><h4>Send a brief to manufacturers <span class="ftal-tag">Free</span></h4>' +
+      '<p class="small">Turn what you are working on into a brief. Drafting and sending a brief never use your allowance, and each manufacturer chooses whether to reply.</p>' +
+      '<button type="button" class="btn btn-brief" data-ftal="brief">Draft a brief</button></div>' +
+      '<div class="ftal-opt ftal-pro"><h4>Keep going with Buyer Pro</h4>' +
+      '<p class="small">More AI briefings, document reviews and shortlists every month. Buyer Pro is not open yet during the beta.</p>' +
+      '<button type="button" class="btn ghost" data-ftal="pro">Tell me when Buyer Pro opens</button>' +
+      '<p class="small ftal-top">Only need a little more this month? A one-off AI top-up, planned at $9 to $19, is coming too. <a href="#" data-ftal="topup">Tell me when top-ups open</a></p></div></div></section>';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-ftal]'); if (!b) return;
+    e.preventDefault();
+    var box = b.closest('.ftal'), where = box ? box.dataset.where : '', what = b.dataset.ftal, c = AL_CTX[where] || {};
+    if (what === 'brief') return go({ product: c.product || '', notes: c.notes || '', from: c.from || where, steps: c.steps, sector: c.sector, scale: c.scale });
+    var s = ''; try { s = localStorage.getItem('ft-sess') || ''; } catch (x) {}
+    if (API && s) fetch(API.replace(/\/ask$/, '') + '/makers/interest', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s }, body: JSON.stringify({ what: what, where: where }) }).catch(function () {});
+    var t = document.createElement('p'); t.className = 'small ftal-ok';
+    t.textContent = what === 'topup' ? 'Noted. We will tell you when top-ups open.' : 'Noted. We will tell you when Buyer Pro opens.';
+    (what === 'topup' ? b.parentNode : b).replaceWith(t);
+  });
+  window.FTBRIEF = { allowance: allowance, go: go, caps: caps, counts: counts, best: best, family: FAMILY, sector: function (s) { return SECTOR[s] || ''; }, scale: function (s) { return STAGE[s] || ''; } };
 })();

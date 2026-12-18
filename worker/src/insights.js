@@ -43,7 +43,7 @@ export async function report(env, days) {
   const sinceDay = new Date(since).toISOString().slice(0, 10);
   const all = (q, ...b) => env.APP.prepare(q).bind(...b).all().then((r) => r.results || []).catch(() => []);
   const one = (q, ...b) => env.APP.prepare(q).bind(...b).first().catch(() => null);
-  const [acc, act, act7, areas, tools, seats, sectors, votes, questions, gaps, notes, daily] = await Promise.all([
+  const [acc, act, act7, areas, tools, seats, sectors, votes, questions, gaps, notes, daily, caps] = await Promise.all([
     one("SELECT COUNT(*) AS total, SUM(CASE WHEN created >= ?1 THEN 1 ELSE 0 END) AS new FROM users", sinceDay),
     one('SELECT COUNT(DISTINCT acct) AS n FROM events WHERE ts >= ?1', since),
     one('SELECT COUNT(DISTINCT acct) AS n FROM events WHERE ts >= ?1', d7),
@@ -56,7 +56,9 @@ export async function report(env, days) {
     all("SELECT day, seat, sector, q, names FROM signals WHERE ts >= ?1 AND kind = 'ask' AND q IS NOT NULL AND (no_case_match = 1 OR unknown_names > 0) ORDER BY ts DESC LIMIT 25", since),
     all('SELECT day, kind, vote, page, note FROM notes WHERE ts >= ?1 ORDER BY ts DESC LIMIT 40', since),
     all("SELECT day, COUNT(DISTINCT acct) AS accounts, SUM(CASE WHEN kind = 'view' THEN 1 ELSE 0 END) AS views FROM events WHERE ts >= ?1 GROUP BY day ORDER BY day DESC LIMIT 60", since),
+    // Who reached the free AI allowance and when, with whether they then asked about Buyer Pro or a top-up.
+    all("SELECT e.day, e.area, u.email, (SELECT GROUP_CONCAT(DISTINCT w.kind) FROM events w WHERE w.acct = e.acct AND w.kind IN ('want-pro', 'want-topup') AND w.ts >= e.ts) AS wants FROM events e LEFT JOIN users u ON u.id = e.acct WHERE e.kind = 'cap-hit' AND e.ts >= ?1 ORDER BY e.ts DESC LIMIT 100", since),
   ]);
   return { days: n, accounts: { total: (acc && acc.total) || 0, new: (acc && acc.new) || 0, active: (act && act.n) || 0, active_7d: (act7 && act7.n) || 0 },
-    areas, tools, seats, sectors, votes: votes || {}, daily, questions, gaps, notes };
+    areas, tools, seats, sectors, votes: votes || {}, daily, questions, gaps, notes, caps };
 }

@@ -64,9 +64,9 @@ function apply(t){it.sort(function(a,b){var x=t&&a.dataset.t.split(' ').indexOf(
 it.forEach(function(e,i){l.appendChild(e);e.classList.toggle('more',i>=5)});document.querySelectorAll('.pth-tp .chip').forEach(function(c){c.setAttribute('aria-pressed',c.dataset.topic===t?'true':'false')})}
 var q=new URLSearchParams(location.search).get('topic');if(q)apply(q);
 document.querySelectorAll('.pth-tp .chip').forEach(function(c){c.addEventListener('click',function(){var t=c.getAttribute('aria-pressed')==='true'?'':c.dataset.topic;apply(t);history.replaceState(null,'',t?'?topic='+t:location.pathname)})})})();</script>
-<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel" data-v="62" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" data-pin="1"><span class="ftdot" aria-hidden="true"></span><span>Apply <span class="ftd-l">this </span>to my project</span></button>
+<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel" data-v="64" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt" data-pin="1"><span class="ftdot" aria-hidden="true"></span><span>Apply <span class="ftd-l">this </span>to my project</span></button>
 <div class="ftscrim" id="ftscrim" hidden></div>
 <aside class="ftpanel" id="ftpanel" aria-label="Apply this page to your project" hidden></aside>
-<script src="/assets/js/dock.js?v=24&amp;a=62" defer></script>
+<script src="/assets/js/dock.js?v=24&amp;a=64" defer></script>
 </body>
 </html>

@@ -170,7 +170,7 @@
     '.mins td,.mins th{text-align:left;padding:8px 6px;border-top:1px solid #1F2733;vertical-align:top}.mins th{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#9AA4AD}' +
     '.mins td.n{text-align:right;white-space:nowrap}.mins .bar{height:6px;border-radius:3px;background:#2EE9FF;opacity:.7;margin-top:5px}.mins .ql li{margin:0 0 12px}.mins .days a{margin-right:14px}</style>';
   var AREA = { home: 'Home', ask: 'Ask', cases: 'Cases', evidence: 'Evidence', watch: 'Plant watch', funding: 'Funding calls', routes: 'Route library', scope: 'Scope of work', calc: 'Calculators', estimate: 'Estimate', review: 'Review', me: 'Account and projects', read: 'Books (read)', library: 'Books', tools: 'Tools', path: 'Find your path', 'for': 'Seat pages', answers: 'Answers', 'five-gates': 'Five Gates', about: 'About' };
-  var TOOL = { ask: 'Asked the assistant', review: 'Reviewed a document', match: 'AI case readout', project: 'Saved a project', watch: 'Followed plants' };
+  var TOOL = { ask: 'Asked the assistant', review: 'Reviewed a document', match: 'AI case readout', project: 'Saved a project', watch: 'Followed plants', 'cap-hit': 'Reached the free AI allowance', 'want-pro': 'Asked about Buyer Pro', 'want-topup': 'Asked about an AI top-up' };
   function insights() {
     hero('ins');
     var key = ''; try { key = localStorage.getItem('ft-admin') || ''; } catch (e) {}
@@ -196,6 +196,7 @@
         '<div class="kpis">' + kpi(a.total, 'Accounts') + kpi(a.new, 'New') + kpi(a.active, 'Active') + kpi(a.active_7d, 'Active last 7 days') + '</div>' +
         '<h2>Where they go</h2>' + tbl(['Part of the site', 'Accounts', 'Views'], (d.areas || []).map(function (r) { return '<tr><td>' + esc(AREA[r.area] || r.area) + '<div class="bar" style="width:' + Math.round(100 * r.accounts / maxA) + '%"></div></td><td class="n">' + r.accounts + '</td><td class="n">' + r.views + '</td></tr>'; })) +
         '<h2>What they use</h2>' + tbl(['Tool', 'Accounts', 'Uses'], (d.tools || []).map(function (r) { return '<tr><td>' + esc(TOOL[r.kind] || r.kind) + '</td><td class="n">' + r.accounts + '</td><td class="n">' + r.uses + '</td></tr>'; })) +
+        '<h2>Reached the free AI allowance</h2>' + tbl(['Account', 'Day', 'Where', 'Then asked about'], (d.caps || []).map(function (r) { return '<tr><td>' + esc(r.email || 'deleted account') + '</td><td class="n">' + esc(r.day) + '</td><td class="n">' + esc(r.area || '') + '</td><td class="n">' + esc((r.wants || '').replace('want-pro', 'Buyer Pro').replace('want-topup', 'Top-up').replace(',', ', ') || '–') + '</td></tr>'; })) +
         '<h2>Answers</h2><p class="small">' + (v.answers || 0) + ' answers, ' + (v.up || 0) + ' rated useful, ' + (v.down || 0) + ' not.' +
         ((d.seats || []).length ? ' Seats: ' + d.seats.map(function (r) { return esc(r.seat) + ' ' + r.n; }).join(', ') + '.' : '') +
         ((d.sectors || []).length ? ' Sectors: ' + d.sectors.slice(0, 8).map(function (r) { return esc(r.sector) + ' ' + r.n; }).join(', ') + '.' : '') + '</p>' +

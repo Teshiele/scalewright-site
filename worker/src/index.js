@@ -109,7 +109,9 @@ function reply(body, status, origin) {
   if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'; h['Access-Control-Max-Age'] = '86400'; }
   return new Response(body === null ? null : JSON.stringify(body), { status, headers: h });
 }
-const fail = (message, status, origin) => reply({ message }, status, origin);
+const fail = (message, status, origin, extra) => reply({ message, ...(extra || {}) }, status, origin);
+// At the monthly AI allowance: logged once a month per account, and the page shows its two options.
+const allowanceFail = async (env, acct, where, origin) => { await METER.allowanceHit(env, acct, where); return fail(METER.ALLOWANCE_MSG, 429, origin, { code: 'allowance' }); };
 const clip = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
 
 async function turnstileOk(token, ip, env) {
@@ -287,10 +289,13 @@ export default {
           '/makers/capacity': () => MK.capacityBoard(env, body), '/makers/shortlist': () => MK.shortlist(env, u, body),
           '/firm/capacity/save': () => MK.capacitySave(env, u, body), '/firm/capacity/renew': () => MK.capacityRenew(env, u, body), '/firm/capacity/remove': () => MK.capacityRemove(env, u, body),
           '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
-          '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx) }[path];
+          '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx),
+          // Interest in paid AI, logged while nobody can pay in beta: 'pro' (Buyer Pro) or 'topup' (one-off top-up).
+          '/makers/interest': async () => { const w = body && body.what === 'topup' ? 'want-topup' : 'want-pro'; await INS.event(env, u.id, w, String(body && body.where || '').slice(0, 30)); return { ok: true }; } }[path];
         if (!F) return fail('Not found.', 404, origin);
         const r = await F();
         if (!r.error && ['/makers/search', '/brief/save', '/firm/respond', '/makers/shortlist', '/firm/capacity/save'].includes(path)) void wu(ctx, INS.event(env, u.id, path.slice(1).replace('/', '-')));
+        if (r.error && r.code === 'allowance') return allowanceFail(env, u.id, path.slice(1).replace('/', '-'), origin);
         return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
       } catch (e) {
         console.log('makers failed:', e && e.message);
@@ -343,7 +348,7 @@ export default {
         : plan ? `You have used today’s ${plan.review_day} reviews on the ${plan.label} plan. They reset at midnight UTC.` : 'You have used your free reviews for today. Please try again tomorrow.', 429, origin);
       if (u && await METER.overAccountCap(env, u.id, plan.month_usd)) {
         await lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day, give: true }) });
-        return fail('You have reached this month’s AI allowance on this account. It resets on the 1st.', 429, origin);
+        return allowanceFail(env, u.id, 'review', origin);
       }
       const giveBack = () => lim.fetch('https://limiter/rv', { method: 'POST', body: JSON.stringify({ who, day, give: true }) });
       try {
@@ -405,7 +410,7 @@ export default {
     }
     if (u && await METER.overAccountCap(env, u.id, plan.month_usd)) {
       await lim.fetch('https://limiter/give', { method: 'POST', body: JSON.stringify({ who, day, hour }) });
-      return fail('You have reached this month’s AI allowance on this account. It resets on the 1st.', 429, origin);
+      return allowanceFail(env, u.id, isAsk ? 'ask' : 'match', origin);
     }
     const giveBack = () => lim.fetch('https://limiter/give', { method: 'POST', body: JSON.stringify({ who, day, hour }) });
 

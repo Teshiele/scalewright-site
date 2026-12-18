@@ -50,8 +50,26 @@ const sum = async (env, sql, ...args) => {
 
 export const spentThisMonth = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ?', month());
 export const spentToday = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE day = ?', today());
+// Brief drafting and brief routing are always free and never count toward a reader's allowance,
+// and nor does a run that failed. Everything else (briefings, reviews, shortlists, matches) does.
+export const FREE_KINDS = ['ask_failed', 'brief', 'brief-route'];
 export const accountSpentThisMonth = (env, acct) =>
-  (acct ? sum(env, "SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ? AND kind != 'ask_failed'", month(), acct) : Promise.resolve(0));
+  (acct ? sum(env, "SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ? AND kind NOT IN ('ask_failed', 'brief', 'brief-route')", month(), acct) : Promise.resolve(0));
+
+// The reply a reader gets at their allowance: a code the page turns into the two-option panel.
+export const ALLOWANCE_MSG = 'You have used this month’s free AI allowance. Sending a brief to manufacturers stays free. Your allowance resets on the 1st.';
+
+// Who reached the allowance and when, once per account a month, for the beta's own measure.
+export async function allowanceHit(env, acct, where) {
+  if (!env.APP || !acct) return;
+  try {
+    const mon = month();
+    const seen = await env.APP.prepare("SELECT 1 FROM events WHERE acct = ?1 AND kind = 'cap-hit' AND day LIKE ?2 LIMIT 1").bind(acct, mon + '%').first();
+    if (seen) return;
+    await env.APP.prepare("INSERT INTO events (ts, day, acct, kind, area) VALUES (?1, ?2, ?3, 'cap-hit', ?4)")
+      .bind(Date.now(), new Date().toISOString().slice(0, 10), acct, String(where || '').slice(0, 30)).run();
+  } catch (e) { console.log('allowance log failed:', e && e.message); }
+}
 
 // A heavy single account should not be able to eat the month's budget on its own.
 export async function overAccountCap(env, acct, planCap) {
