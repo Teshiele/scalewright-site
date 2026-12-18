@@ -239,11 +239,11 @@
           Object.keys(B.days).filter(function (d) { return d >= cut; }).forEach(function (d) { var o = B.days[d]; Object.keys(o).forEach(function (k) {
             byKey[k] = (byKey[k] || 0) + o[k]; if (sp.site_key_id && k === sp.site_key_id) site += o[k]; else other += o[k]; }); });
           var krows = Object.keys(byKey).sort(function (a, b) { return byKey[b] - byKey[a]; }).map(function (k) {
-            return '<tr><td>' + (k === sp.site_key_id ? 'Site key' : esc(k === 'other' ? 'Console, other' : k)) + '</td><td class="n">$' + byKey[k].toFixed(2) + '</td></tr>'; }).join('');
+            return '<tr><td>' + (k === sp.site_key_id ? 'Site key' : esc(k === 'other' ? 'Console, other' : ((B.names || {})[k] || k))) + '</td><td class="n">$' + byKey[k].toFixed(2) + '</td></tr>'; }).join('');
           var gap = sp.site_key_id ? site - calc : null;
           spend += '<h2>Billed by Anthropic</h2><p class="small mute">From Anthropic&rsquo;s cost report, last 30 days, by API key. Data lands 4 to 24 hours late, so the newest day can still grow' +
             (B.refreshed ? '; complete up to ' + esc(String(B.refreshed).slice(0, 16).replace('T', ' ')) + ' UTC' : '') + '.' +
-            (gap != null ? ' Site key billed $' + site.toFixed(2) + ' against $' + calc.toFixed(2) + ' calculated (' + (gap >= 0 ? '+' : '') + '$' + gap.toFixed(2) + ').' : ' Save the site key&rsquo;s ID as ANTHROPIC_KEY_ID to compare it with the calculated figure.') + '</p>' +
+            (gap != null ? ' Site key billed $' + site.toFixed(2) + ' against $' + calc.toFixed(2) + ' calculated (' + (gap >= 0 ? '+' : '') + '$' + gap.toFixed(2) + ').' : ' The site&rsquo;s key was not found among the organisation&rsquo;s keys, so billed and calculated cannot be compared yet.') + '</p>' +
             (krows ? '<table><tr><th>API key</th><th class="n">Billed</th></tr>' + krows + '</table>' : '<p class="small mute">Nothing billed in this range yet.</p>');
         } else if (sp.admin_key) {
           spend += '<p class="small mute">Billed figures from Anthropic: ' + (sp.billed_err ? 'the cost report refused the admin key (HTTP ' + esc(String(sp.billed_err.status)) + '): ' + esc(String(sp.billed_err.msg || '').slice(0, 160)) : 'admin key saved, waiting for the first report') + '.</p>';

@@ -98,7 +98,28 @@ export async function billed(env) {
     if (!j.has_more || !j.next_page) break;
     page = j.next_page;
   }
-  const v = { fetched: new Date().toISOString(), refreshed, days };
+  // Which key is the site's: list the organisation's API keys and match the site key against each
+  // key's redacted hint (start...end), so no key ID has to be looked up by hand. Names label the table.
+  let site_key_id = env.ANTHROPIC_KEY_ID || '';
+  const names = {};
+  try {
+    let after = '';
+    for (let i = 0; i < 5; i++) {
+      const q = new URLSearchParams({ limit: '1000' }); if (after) q.set('after_id', after);
+      const r = await fetch('https://api.anthropic.com/v1/organizations/api_keys?' + q.toString(), { headers: {
+        'x-api-key': env.ANTHROPIC_ADMIN_KEY, 'anthropic-version': '2026-10-21' } });
+      if (!r.ok) { console.log('api_keys: HTTP', r.status, (await r.text()).slice(0, 200)); break; }
+      const j = await r.json();
+      for (const k of j.data || []) {
+        names[k.id] = k.name || '';
+        const [a, b] = String(k.partial_key_hint || '').split('...');
+        if (!site_key_id && env.ANTHROPIC_API_KEY && a && b && env.ANTHROPIC_API_KEY.startsWith(a) && env.ANTHROPIC_API_KEY.endsWith(b)) site_key_id = k.id;
+      }
+      if (!j.has_more || !j.last_id) break;
+      after = j.last_id;
+    }
+  } catch (e) { console.log('api_keys:', e.message); }
+  const v = { fetched: new Date().toISOString(), refreshed, days, site_key_id, names };
   await env.APP.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind('billed', JSON.stringify(v)).run();
   await env.APP.prepare("DELETE FROM kv WHERE k = 'billed_err'").run().catch(() => null);
   return v;
