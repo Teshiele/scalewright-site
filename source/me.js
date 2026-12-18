@@ -289,8 +289,8 @@
           '<div class="acts"><a class="btn sm ghost" href="/makers/#b=' + esc(x.id) + '">Read it</a><button class="btn sm" data-k="release">Release to manufacturers</button><button class="btn sm ghost" data-k="reject">Reject</button></div></div>';
       }).join('');
       var claims = (q.claims || []).map(function (x) {
-        return '<div class="row" data-u="' + esc(x.user_id) + '" data-w="' + esc(x.website) + '"><p><b>' + esc(x.website) + '</b></p><p class="small mute">' + esc(String(x.since).slice(0, 10)) + ' · signed in as ' + esc(x.email) + '</p>' +
-          '<div class="acts"><input class="cq" aria-label="Search the list" placeholder="Name or website" value="' + esc(String(x.website).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '"><button class="btn sm ghost" data-k="find">Find profile</button><button class="btn sm ghost" data-k="drop-claim">Drop</button></div><div class="found small"></div></div>';
+        return '<div class="row" data-u="' + esc(x.user_id) + '" data-w="' + esc(x.website) + '"><p><b>' + esc(x.website) + '</b></p><p class="small mute">' + esc(String(x.since).slice(0, 10)) + ' · signed in as ' + esc(x.email) + (x.role ? ' · ' + esc(x.role) : '') + (x.hint ? ' · from the claim link for <b>' + esc(x.hint) + '</b>' : '') + '</p>' +
+          '<div class="acts"><input class="cq" aria-label="Search the list" placeholder="Name, website or FT- reference" value="' + esc(x.hint || String(x.website).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '"><button class="btn sm ghost" data-k="find">Find profile</button><button class="btn sm ghost" data-k="drop-claim">Drop</button></div><div class="found small"></div></div>';
       }).join('');
       var byBrief = {}; (q.unclaimed || []).forEach(function (x) { (byBrief[x.brief_id] = byBrief[x.brief_id] || []).push(x); });
       var unc = Object.keys(byBrief).map(function (id) {

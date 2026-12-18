@@ -6,7 +6,8 @@ import Anthropic from '@anthropic-ai/sdk';
 import * as METER from './meter.js';
 
 const clip = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B-\u001F]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
-export const UNITS = ['kg/yr', 't/yr', 'L/yr', 'm3/yr', 'units/yr', 'batches/yr', 'kg/batch', 'L/batch', 'm2/yr'];
+// Labs and pilot facilities count work, not output (18 Dec 2026): samples, trial runs and campaign days.
+export const UNITS = ['kg/yr', 't/yr', 'L/yr', 'm3/yr', 'units/yr', 'batches/yr', 'kg/batch', 'L/batch', 'm2/yr', 'samples', 'samples/month', 'trial runs', 'campaign days'];
 const STAGES = ['today', 'this-brief', 'next', 'full'];
 export const DRAFTS_A_DAY = 12;
 

@@ -242,3 +242,13 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 .mkok input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#3DDC97}
 .mkok a{color:#7FD6E8}
 #mksend:disabled{opacity:.55;cursor:not-allowed}
+/* A firm's own brief link: the banner on the buyer's form, the firm's first-dibs note, the link and badge box (18 Dec 2026) */
+.mkto{border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.06);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.mkto-k{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#3DDC97;margin:0 0 8px}
+.mkto-n{font-size:20px;margin:0 0 6px}.mkto-n .mkv{margin-left:6px;vertical-align:middle}
+.mkto .small{margin:6px 0 0}.mkto .btn{margin-top:10px}
+.mkchk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}.mkchk input{margin-top:3px;flex:none}
+.mklink-box{border:1px solid var(--line,#1E2630);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.mkcopy{display:flex;gap:8px;margin:8px 0 4px;align-items:center}.mkcopy .btn{flex:none;padding:10px 16px;border-radius:10px}.mkcopy input{flex:1;min-width:0;font:13px/1.3 Plex,ui-monospace,monospace}
+.mklink-box details{margin-top:6px}.mklink-box summary{cursor:pointer;color:var(--soft)}
+.mkdib{border-left:2px solid #3DDC97;padding:2px 0 2px 12px}
