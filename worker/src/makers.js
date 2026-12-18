@@ -88,8 +88,13 @@ function profile(row, edits) {
 }
 async function editsFor(env, refs) {
   if (!refs.length) return {};
-  const r = await env.APP.prepare(`SELECT ref, body FROM firm_edits WHERE ref IN (${refs.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...refs).all();
-  const m = {}; (r.results || []).forEach((x) => { m[x.ref] = { ...J(x.body, {}), verified: true }; }); return m;
+  // json_each keeps it to one bound value: D1 allows at most 100, and a full match can pass thousands of refs.
+  const r = await env.APP.prepare('SELECT ref, body FROM firm_edits WHERE ref IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(refs)).all();
+  const m = {}; (r.results || []).forEach((x) => { m[x.ref] = { ...J(x.body, {}), verified: true }; });
+  // Beta rule (Tesh, 18 Dec 2026): buyers see every listed profile unmarked; only a claimed profile carries the Verified tag.
+  const c = await env.APP.prepare("SELECT DISTINCT ref FROM firm_users WHERE status = 'active' AND ref IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(refs)).all();
+  (c.results || []).forEach((x) => { m[x.ref] = { ...(m[x.ref] || {}), verified: true }; });
+  return m;
 }
 
 export async function meta(env) {
@@ -129,10 +134,13 @@ export async function search(env, body) {
   if (cap) like('capabilities', cap);
   if (scale) like('scale', scale);
   if (region) { args.push(region); where.push(`(region = ?${args.length} OR site_regions LIKE '%"' || ?${args.length} || '"%')`); }
-  const sql = `SELECT * FROM firms ${where.length ? 'WHERE ' + where.join(' AND ') : ''} ORDER BY ref LIMIT 400`;
-  const rows = (await env.APP.prepare(sql).bind(...args).all()).results || [];
+  const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
+  // Fullest profiles first (named process steps, then scale), so a buyer's first screen is the most useful one.
+  const rows = (await env.APP.prepare(`SELECT * FROM firms ${w} ORDER BY (capabilities = '[]'), (scale = '[]'), ref LIMIT 400`).bind(...args).all()).results || [];
+  const total = ((await env.APP.prepare(`SELECT COUNT(*) AS n FROM firms ${w}`).bind(...args).first()) || {}).n || rows.length;
   const ed = await editsFor(env, rows.map((r) => r.ref));
-  return { count: rows.length, profiles: rows.slice(0, 60).map((r) => profile(r, ed[r.ref])) };
+  const ps = rows.map((r) => profile(r, ed[r.ref])), v = ps.filter((p) => p.verified);
+  return { count: total, profiles: v.concat(ps.filter((p) => !p.verified)).slice(0, 60) };
 }
 
 // ---------- matching ----------
@@ -302,7 +310,7 @@ export async function briefGet(env, u, body) {
   if (!x) return { error: 'That brief was not found.', status: 404 };
   const fs = (await env.APP.prepare('SELECT f.*, m.name, m.website, m.contact FROM brief_firms f LEFT JOIN firms m ON m.ref = f.ref WHERE f.brief_id = ?1 ORDER BY f.score DESC').bind(x.id).all()).results || [];
   const ed = await editsFor(env, fs.map((f) => f.ref));
-  const rows = (await env.APP.prepare(`SELECT * FROM firms WHERE ref IN (${fs.map((_, i) => '?' + (i + 1)).join(',') || "''"})`).bind(...fs.map((f) => f.ref)).all()).results || [];
+  const rows = (await env.APP.prepare('SELECT * FROM firms WHERE ref IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(fs.map((f) => f.ref))).all()).results || [];
   const byRef = {}; rows.forEach((r) => { byRef[r.ref] = r; });
   const cards = fs.filter((f) => f.status !== 'declined' && f.status !== 'lapsed').map((f) => {
     const p = byRef[f.ref] ? profile(byRef[f.ref], ed[f.ref]) : { ref: f.ref };
@@ -588,7 +596,7 @@ export async function capacityBoard(env, body) {
   const hit = rows.filter((x) => (!cap || J(x.capabilities, []).includes(cap)) && (!scale || x.scale === scale)
     && (!region || x.fregion === region || J(x.site_regions, []).includes(region)));
   const refs = [...new Set(hit.map((x) => x.ref))];
-  const firms = refs.length ? (await env.APP.prepare(`SELECT * FROM firms WHERE ref IN (${refs.map((_, i) => '?' + (i + 1)).join(',')})`).bind(...refs).all()).results || [] : [];
+  const firms = refs.length ? (await env.APP.prepare('SELECT * FROM firms WHERE ref IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(refs)).all()).results || [] : [];
   const ed = await editsFor(env, refs), byRef = {}; firms.forEach((f) => { byRef[f.ref] = profile(f, ed[f.ref]); });
   return { count: hit.length, total: rows.length, slots: hit.slice(0, 40).map((x) => ({ ...slotOut(x), profile: byRef[x.ref] || null })) };
 }
