@@ -1,0 +1,124 @@
+{
+ "slug": "intel-copy-exactly",
+ "title": "Copy Exactly!: the rule that a second fab may not be improved",
+ "org": "Intel Corporation",
+ "tech": "Semiconductor process transfer from a development line to volume factories, by copying every input rather than re-optimising it",
+ "sector": "semis",
+ "country": "United States",
+ "years": "1985-1998",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "ramp-up",
+  "quality",
+  "leadership"
+ ],
+ "roles": [
+  "board",
+  "cto-founder",
+  "engineer",
+  "scientist"
+ ],
+ "topics": [
+  "team",
+  "customers"
+ ],
+ "summary": "Intel's factories each ran their own equipment, recipes and settings, and a product could not be moved between them. The company's own published account of the 1.0 micron generation is that factory yields diverged after the first year and the other factories had to repeat the development line's learning curve; at 0.8 micron a reliability problem delayed one factory's start by three months and equivalent yields took about a year. The answer was a rule rather than a technology: copy everything that might affect the process or how it is run, down to fine detail, with an exception only where copying is physically impossible or the competitive benefit is overwhelming. Matching is then proved at four levels, from gas flows and temperatures up to the finished product, by formal statistical tests - and where a level fails, the instruction is to find the root cause, not to compensate with a local adjustment. The engineering cost is real and the company says so: plant managers lost authority and engineers who wanted to tune their own process were told they could not.",
+ "timeline": [
+  [
+   "Mid-1980s",
+   "Intel is losing money because it cannot manufacture its devices adequately, and is being beaten on cost and quality. Senior managers visit Japanese factories about twenty times over roughly two years, and conclude that the strength there is engineering discipline rather than a secret method."
+  ],
+  [
+   "1.0 micron generation",
+   "Factory yields diverge after the first year and the factories other than the development line have to repeat the learning curve."
+  ],
+  [
+   "0.8 micron generation",
+   "A reliability problem delays one factory's start-up by three months. Reaching equivalent yields takes about a year."
+  ],
+  [
+   "Late 1980s",
+   "The rule is imposed over the objections of the plant managers, Intel's own account recording a meeting of twenty-one senior manufacturing executives. The company had about half a dozen large manufacturing facilities, each with its own plant manager."
+  ],
+  [
+   "0.5 micron generation",
+   "The method runs across the R&D line and two new factories. A subtle metal-line problem is traced to a recipe typographical error within a week, where the company says the earlier approach would have taken many weeks."
+  ],
+  [
+   "0.35 and 0.25 micron generations",
+   "The practice moves towards near-identical fabs at several geographic sites, with yields matching the parent R&D line and the sites improving together."
+  ],
+  [
+   "Q4 1998",
+   "The method is written up in Intel's own technology journal, with its history, its matching criteria and its change-control rules set out in public."
+  ]
+ ],
+ "lessons": [
+  "The question at the second plant is not whether the process works but whether the knowledge of it exists outside the heads of the people who developed it, and copying is the cheapest way to find out.",
+  "A plant that is allowed to improve on the first one cannot be compared with it, and without comparison a divergence in yield has no diagnosis.",
+  "Matching has to be proved at the inputs as well as the outputs: gas flows, temperatures, pressures and power, then film thickness and resistance, then test structures, then the product.",
+  "The instruction that does the work is the one that forbids compensating adjustments: when a level fails to match, the only allowed response is to find the root cause.",
+  "Variables nobody thought to measure become the risk - the published account names barometric pressure and rinse-water temperature - and copying catches them without anyone having to identify them first.",
+  "The method costs the organisation its engineers' autonomy, and Intel's own account says plainly that it drives a lot of their people nuts.",
+  "Change control is part of the method and not an administrative afterthought: a change goes into the development line and the production lines within one week or on an approved schedule, so the copies never drift apart."
+ ],
+ "questions": [
+  "If our second plant performs differently from our first, could we tell whether the cause is the process or the plant?",
+  "What exactly would we copy, and what have we already decided to improve because we think we know better?",
+  "At which levels do we prove a match - the inputs, the intermediate outputs, the test structures, or only the finished product?",
+  "When a measurement fails to match, is our standing instruction to find the root cause or to adjust something until the number comes back?",
+  "Who in this company has the authority to tell a plant manager that they may not change anything, and have we given it to them?",
+  "Is a process change applied to every line on a controlled schedule, or does each line take it when it suits them?",
+  "Which of our process inputs have we never measured, and would copying catch them?"
+ ],
+ "lesson": "The question at the second plant is not whether the process works but whether the knowledge of it exists outside the heads of the people who developed it, and copying is the cheapest way to find out.",
+ "chapters": [
+  2,
+  11,
+  12
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "Copy Exactly",
+  "technology transfer",
+  "process transfer",
+  "wafer fab",
+  "semiconductor manufacturing",
+  "yield matching",
+  "statistical matching",
+  "change control",
+  "second plant",
+  "learning curve",
+  "Intel",
+  "SEMATECH"
+ ],
+ "sources": [
+  {
+   "title": "The Evolution of Intel's Copy Exactly! Technology Transfer Method",
+   "publisher": "Chris J. McDonald, Intel Technology Journal (Q4 1998)",
+   "date": "1998",
+   "url": "https://www.intel.com/content/dam/www/public/us/en/documents/research/1998-vol02-iss-4-intel-technology-journal.pdf"
+  },
+  {
+   "title": "Copy Exactly: Establishing Competitive Manufacturing Capabilities (Craig Barrett)",
+   "publisher": "Stanford Technology Ventures Program, Stanford eCorner",
+   "date": "2009-10-21",
+   "url": "https://stvp.stanford.edu/wp-content/uploads/sites/3/2024/09/copy-exactly-establishing-competitive-manufacturing-capabilities-transcript.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "The clearest gate E case the library holds, because it is about nothing else: whether the first plant's learning sits in documents rather than in heads, and what a company has to give up to put it there. The record is the company's own, written in public, and it names the cost to the organisation as well as the benefit.",
+ "metrics": {
+  "public_money": "no",
+  "note": "NO YIELD, DEFECT DENSITY, COST OR TOLERANCE FIGURE IS PUBLISHED in either source, so no metric is coded. The 1998 paper's yield charts are not described numerically in its text and it states no numeric matching tolerance at all: matching is judged by formal statistical tests at four levels (physical inputs such as gas flows, temperatures, pressures and RF power; process step outputs such as film thickness, resistance and composition; module-level test structures such as oxide capacitors and metal serpentine patterns; and final product characteristics). The only durations in the record are the failures that prompted the method - a three-month start-up delay and about a year to equivalent yields at 0.8 micron, and divergence after the first year at 1.0 micron - and one success, a 0.5 micron metal-line problem traced to a recipe typographical error within a week against the many weeks the paper says the earlier approach would have taken. Scope figures: three sites at 0.5 micron (the R&D line and two new factories); about half a dozen large manufacturing facilities at the time the rule was imposed; twenty-one senior manufacturing executives in the meeting the Stanford account describes. NO COST FIGURE of any kind, for the method or for the delays it was created to prevent, appears in either source."
+ }
+}
