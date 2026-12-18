@@ -10,7 +10,7 @@
   var sess = function () { try { return localStorage.getItem('ft-sess') || ''; } catch (e) { return ''; } };
   function call(path, body) {
     return fetch(BASE + path, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + sess() }, body: JSON.stringify(body || {}) }).then(function (r) {
-      return r.json().then(function (j) { if (!r.ok) { var e = new Error(j && j.message || 'That did not work. Please try again.'); e.status = r.status; throw e; } return j; });
+      return r.json().then(function (j) { if (!r.ok) { var e = new Error(j && j.message || 'That did not work. Please try again.'); e.status = r.status; e.code = j && j.code; throw e; } return j; });
     });
   }
   var REGIONS = ['North America', 'Latin America', 'Europe', 'Africa', 'Asia', 'Oceania'];
@@ -64,7 +64,7 @@
       $('#mksl').addEventListener('submit', function (e) {
         e.preventDefault(); var btn = $('button', e.target), o = $('#mkslo'); btn.disabled = true;
         o.innerHTML = '<p class="small mute">Reading your job and matching it&hellip;</p>';
-        call('/makers/shortlist', { text: $('#mkslt').value }).then(function (r) { btn.disabled = false; shortHtml(r); }).catch(function (err) { btn.disabled = false; o.innerHTML = '<p class="small">' + esc(err.message) + '</p>'; });
+        call('/makers/shortlist', { text: $('#mkslt').value }).then(function (r) { btn.disabled = false; shortHtml(r); }).catch(function (err) { btn.disabled = false; o.innerHTML = err.code === 'allowance' && window.FTBRIEF ? window.FTBRIEF.allowance('shortlist', { notes: $('#mkslt').value, product: $('#mkslt').value.slice(0, 300), from: 'shortlist' }) : '<p class="small">' + esc(err.message) + '</p>'; });
       });
       call('/makers/capacity').then(function (c) {
         var el = $('#mkcap'), more = false;

@@ -838,6 +838,7 @@
       .then(function (x) {
         if (state.cancelled) return;
         if (x.status === 401) throw new Error('signin');
+        if (x.j && x.j.code === 'allowance' && window.FTBRIEF) { stopWork(); res.hidden = false; out.innerHTML = window.FTBRIEF.allowance('ask', { product: q.slice(0, 300), notes: q, from: 'ask' }); res.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The assistant is not available right now.');
         stopWork(); show(x.j, DATA); state.prev = null;
       }).catch(function (err) {
