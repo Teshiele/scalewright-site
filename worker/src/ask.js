@@ -485,14 +485,32 @@ function unknownNames(q) {
   return [...new Set(out)];
 }
 
+// Common, long-established industrial chemistry and materials. A question about one of these is answered from
+// the library and standard practice, without paying for web searches. Names a reader capitalises (Aerogel,
+// Sodium Hypochlorite) are not company names, so they do not count as unknown names either.
+const ESTABLISHED = /\b(chlor-?alkali|hypochlorite|bleach|chlorine|caustic soda|sodium hydroxide|soda ash|sodium carbonate|ammonia|urea|sulph?uric acid|nitric acid|phosphoric acid|hydrochloric acid|hydrogen peroxide|methanol|ethanol|ethylene|propylene|polyethylene|polypropylene|pvc|pet resin|polyester|nylon|styrene|titanium dioxide|carbon black|silica|aerogel|alumina|cement|lime|gypsum|glass|steel|aluminium|aluminum|copper|zinc|ferric chloride|activated carbon|zeolite|biodiesel|esterification|fermentation|distillation|crystalli[sz]ation|spray drying|granulation|extrusion|electroplating|anodi[sz]ing)\b/i;
+const CHEMWORD = /(ides?|ates?|ites?|ols?|enes?|anes?|gels?|iums?|oxides?|acids?|oses?|ines?|silicas?|carbons?|blankets?|granules?|powders?|resins?|polymers?|fibres?|fibers?|composites?)$/i;
+export function established(q) { return ESTABLISHED.test(String(q || '')); }
+
+// Saved briefings: everything that shapes the answer goes into the key, so a hit is the answer this
+// reader would have got. The library version is in the key, so a rebuilt library starts afresh.
+export async function cacheKey(v, model, effort) {
+  const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/[?.!\s]+$/, '').trim();
+  const raw = JSON.stringify({ q: norm(v.q), role: v.role, job: v.job, context: v.context, prev: v.prev ? norm(v.prev.q) : '', facts: v.facts, model, effort, kb: KB.version || '', n: (KB.chunks || []).length });
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 // Decides whether this question gets the web, and why. Returns null when it does not.
 export function webPlan(v, src, cfg) {
   const mode = (cfg && cfg.mode) || 'trusted-first';
   if (mode === 'off') return null;
   const text = `${v.q} ${JSON.stringify(v.facts || {})}`;
   if (EXCLUDED.test(text) || EXCLUDED_ACRONYM.test(text)) return { blocked: true };
-  const names = unknownNames(v.q);
+  const names = unknownNames(v.q).filter((n) => !CHEMWORD.test(n) && !ESTABLISHED.test(n));
   const fresh = FRESH.test(v.q);
+  // A well-established process needs no web search unless the reader asked for today's position.
+  if (!fresh && ESTABLISHED.test(v.q) && !names.length) return null;
   // The library answers plenty on its own: only go out when a name it does not hold is in the
   // question, or the reader asked for today's position.
   if (!names.length && !fresh) return null;

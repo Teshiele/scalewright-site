@@ -220,8 +220,19 @@
     var get = function (p) { return fetch(BASE + p, { headers: { Authorization: 'Bearer ' + key } }).then(function (r) { if (r.status === 404) { try { localStorage.removeItem('ft-admin'); } catch (e) {} throw new Error('That key did not work. Reload to try another.'); } return r.json(); }); };
     var post = function (p, b) { return fetch(BASE + p, { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'That did not work.'); return j; }); }); };
     msg('<span class="spin"></span> Reading the queue…');
-    Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; })]).then(function (r) {
-      var q = r[0], o = r[1], f = q.funnel || {};
+    Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; }), get('/spend').catch(function () { return null; })]).then(function (r) {
+      var q = r[0], o = r[1], f = q.funnel || {}, sp = r[2];
+      var KN = { ask: 'Briefings', ask_saved: 'Briefings reused (free)', review: 'Document reviews', match: 'Case matches', brief: 'Brief drafts', shortlist: 'Shortlists' };
+      var spend = '';
+      if (sp) {
+        var agg = {}, cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+        (sp.days || []).filter(function (d) { return d.day >= cut; }).forEach(function (d) { var a = agg[d.kind] = agg[d.kind] || { runs: 0, usd: 0 }; a.runs += d.runs; a.usd += d.cost_usd; });
+        var rows = Object.keys(agg).sort(function (a, b) { return agg[b].usd - agg[a].usd; }).map(function (k) { var a = agg[k];
+          return '<tr><td>' + esc(KN[k] || k) + '</td><td class="n">' + a.runs + '</td><td class="n">$' + a.usd.toFixed(2) + '</td><td class="n">$' + (a.runs ? (a.usd / a.runs).toFixed(2) : '0.00') + '</td></tr>'; }).join('');
+        var pct = sp.month_cap_usd ? Math.round(100 * sp.month_usd / sp.month_cap_usd) : 0;
+        spend = '<h2>AI spend</h2><p class="small mute">This month $' + sp.month_usd.toFixed(2) + ' of the $' + sp.month_cap_usd + ' site cap (' + pct + '%). Today $' + sp.today_usd.toFixed(2) + '. Each account is capped at $' + sp.account_cap_usd + ' a month.</p>' +
+          (rows ? '<table><tr><th>Last 30 days</th><th class="n">Runs</th><th class="n">Cost</th><th class="n">Per run</th></tr>' + rows + '</table>' : '<p class="small mute">No AI runs yet.</p>');
+      }
       var kpi = function (n, l) { return '<div class="kpi"><b>' + (n || 0) + '</b><span>' + l + '</span></div>'; };
       var none = '<p class="small mute">Nothing waiting.</p>';
       var held = (q.held || []).map(function (x) {
@@ -251,7 +262,7 @@
       M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
         '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
         kpi(f.sent, 'Sent to manufacturers') + kpi(f.interested, 'Interested') + kpi(f.introduced, 'Introduced') + kpi(f.matches, 'Matches') + '</div>' +
-        '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
+        spend + '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
         '<h2>Firms asking to claim a profile</h2><p class="small mute">Their sign-in email did not match the firm&rsquo;s website, so check before approving.</p><div id="ac">' + (claims || none) + '</div>' +
         '<h2>Good matches not yet claimed</h2><p class="small mute">Briefs only go to claimed profiles. These could be invited by hand.</p>' + (unc || none) +
         '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p>' +

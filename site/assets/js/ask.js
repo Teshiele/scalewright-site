@@ -473,7 +473,7 @@
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
     var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up decision engine. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
-    out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
+    out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + (j.saved ? '<p class="small mute asaved">Saved briefing: the same question, facts and seat were answered on ' + esc(j.saved) + ', so it is shown again at no cost and does not use your allowance. Add a fact or change the wording for a fresh one.</p>' : '') + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
       cards(j, d) + nextCard(j) +
       detail +

@@ -409,10 +409,28 @@ export default {
         // month cannot arrive as a surprise bill.
         const acct = u ? u.id : '';
         if (await METER.overMonthCap(env)) { await giveBack(); return fail('The assistant has reached this month\'s budget. It comes back next month; the cases, calculators and scope library are unaffected.', 429, origin); }
+        // A saved briefing for exactly this question, facts, seat and page costs nothing and does not use
+        // the reader's allowance. "Today" questions are never saved, since they ask for the latest position.
+        const model = env.MODEL || 'claude-opus-5-5', effort = env.ASK_EFFORT || 'low';
+        const fresh = /\b(today|latest|this week|this month|right now|currently|news)\b/i.test(v.q);
+        const ck = env.APP && !fresh && body.fresh !== true ? await ASK.cacheKey(v, model, effort).catch(() => '') : '';
+        if (ck) {
+          const hit = await env.APP.prepare('SELECT body, ts FROM answer_cache WHERE k = ?').bind(ck).first().catch(() => null);
+          if (hit && Date.now() - hit.ts < 30 * 864e5) {
+            await giveBack();
+            const out = JSON.parse(hit.body);
+            out.facts = v.facts; out.saved = new Date(hit.ts).toISOString().slice(0, 10);
+            const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
+            void wu(ctx, METER.record(env, { kind: 'ask_saved', model, usage: {}, acct, rounds: 0 }));
+            void wu(ctx, env.APP.prepare('UPDATE answer_cache SET hits = hits + 1 WHERE k = ?').bind(ck).run().catch(() => null));
+            if (u) void wu(ctx, INS.event(env, u.id, 'ask', v.job));
+            return reply({ ...out, sig, qsig }, 200, origin);
+          }
+        }
         const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
         const reports = await ASK.reportChunks(env.LIBRARY, ASK.queryText(v));
         const webCfg = { mode: env.WEB_RESEARCH || 'trusted-first', max_searches: Number(env.WEB_MAX_SEARCHES || 5) };
-        const { src, params, plan } = ASK.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.ASK_EFFORT || 'low', reports, webCfg);
+        const { src, params, plan } = ASK.buildRequest(v, model, effort, reports, webCfg);
         const { res, working, usage, opened } = await ASK.answer(client, params);
         if (res.stop_reason === 'refusal') { await giveBack(); return fail('The assistant could not answer this one. Please rephrase it, or browse the cases and books.', 422, origin); }
         if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
@@ -426,6 +444,8 @@ export default {
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
         void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
+        if (ck && !(plan && plan.fresh)) void wu(ctx, env.APP.prepare('INSERT OR REPLACE INTO answer_cache (k, ts, hits, body) VALUES (?, ?, 0, ?)')
+          .bind(ck, Date.now(), JSON.stringify(out)).run().catch(() => null));
         // What this briefing could and could not answer. The row id goes back to the page so that a
         // thumbs up or down lands on the same row.
         const rid = await SIGNAL.record(env, { kind: 'ask', v, out, plan, src, usage, rounds: working.length,
