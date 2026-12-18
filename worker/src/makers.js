@@ -685,7 +685,7 @@ export async function shortlist(env, u, body) {
     const n = await env.APP.prepare("SELECT COUNT(*) AS n FROM events WHERE acct = ?1 AND kind = 'shortlist' AND day = ?2").bind(u.id, day).first();
     if (n && n.n >= SHORTLISTS_A_DAY) return { error: `That is ${SHORTLISTS_A_DAY} shortlists today. Adjust the fields of your last one, or try again tomorrow.`, status: 429 };
     const plan = planOf(env, u);
-    if (await METER.overAccountCap(env, u.id, plan.month_usd)) return { error: 'You have reached this month’s AI allowance on this account. It resets on the 1st.', status: 429 };
+    if (await METER.overAccountCap(env, u.id, plan.month_usd)) return { error: METER.ALLOWANCE_MSG, status: 429, code: 'allowance' };
     await env.APP.prepare("INSERT INTO events (ts, day, acct, kind, area) VALUES (?1, ?2, ?3, 'shortlist', 'makers')").bind(Date.now(), day, u.id).run();
     const schema = { type: 'object', additionalProperties: false, required: ['product', 'sector', 'steps', 'scale', 'regions', 'questions'],
       properties: {

@@ -261,6 +261,7 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
         if (x.status === 401) throw new Error('signin');
+        if (x.j && x.j.code === 'allowance' && window.FTBRIEF) { out.innerHTML = window.FTBRIEF.allowance('review', { notes: $('#rfocus').value.trim(), from: 'review' }); return; }
         if (!x.ok) throw new Error(x.j && x.j.message || 'The reviewer is not available right now.');
         return lib().then(function (d) { show(x.j, d); });
       }).catch(function (err) {
