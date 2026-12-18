@@ -47,16 +47,33 @@ export async function load(env, body) {
     ON CONFLICT(ref) DO UPDATE SET slug=excluded.slug, name=excluded.name, website=excluded.website, domain=excluded.domain, country=excluded.country,
       region=excluded.region, loc=excluded.loc, site_regions=excluded.site_regions, types=excluded.types, sectors=excluded.sectors, scale=excluded.scale,
       capabilities=excluded.capabilities, certifications=excluded.certifications, volume=excluded.volume, about=excluded.about, contact=excluded.contact,
-      updated=excluded.updated, run=excluded.run`);
+      updated=excluded.updated, run=excluded.run
+    WHERE firms.slug IS NOT excluded.slug OR firms.name IS NOT excluded.name OR firms.website IS NOT excluded.website OR firms.domain IS NOT excluded.domain
+      OR firms.country IS NOT excluded.country OR firms.region IS NOT excluded.region OR firms.loc IS NOT excluded.loc OR firms.site_regions IS NOT excluded.site_regions
+      OR firms.types IS NOT excluded.types OR firms.sectors IS NOT excluded.sectors OR firms.scale IS NOT excluded.scale OR firms.capabilities IS NOT excluded.capabilities
+      OR firms.certifications IS NOT excluded.certifications OR firms.volume IS NOT excluded.volume OR firms.about IS NOT excluded.about OR firms.contact IS NOT excluded.contact
+      OR firms.updated IS NOT excluded.updated`);
   const rows = list.filter((p) => p && /^FT-[A-Z]{2}-\d{4}$/.test(p.ref || '')).map((p) => st.bind(p.ref, clip(p.slug, 80), clip(p.name, 160), clip(p.website, 200),
     clip(p.domain, 120).toLowerCase(), clip(p.country, 60), clip(p.region, 40), clip(p.loc, 60), JSON.stringify(p.site_regions || []), JSON.stringify(p.types || []),
     JSON.stringify(p.sectors || []), JSON.stringify(p.scale || []), JSON.stringify(p.capabilities || []), JSON.stringify(p.certifications || []),
     clip(p.volume, 200), clip(p.about, 600), JSON.stringify(p.contact || {}), clip(p.updated, 10), run));
-  for (let i = 0; i < rows.length; i += 50) await env.APP.batch(rows.slice(i, i + 50));
-  // A firm dropped from the list (closed, or out of scope) goes once the whole run has arrived. Its claims and
-  // briefs stay, so nothing a buyer or firm wrote is lost.
-  if (body.last) await env.APP.prepare('DELETE FROM firms WHERE run <> ?1').bind(run).run();
-  return { ok: true, loaded: rows.length };
+  // An unchanged profile is skipped (the WHERE above), so a sync writes only what changed. Writes are the scarce
+  // D1 quota: the list is re-sent after every data push, and rewriting all of it each time used up the daily limit.
+  let written = 0;
+  for (let i = 0; i < rows.length; i += 50) { const r = await env.APP.batch(rows.slice(i, i + 50)); (r || []).forEach((x) => { written += (x && x.meta && x.meta.changes) || 0; }); }
+  // A firm dropped from the list (closed, or out of scope) goes once the whole run has arrived. Each part's references
+  // are kept under the run's id (one small write a part); the last part removes every firm the run did not name.
+  // Its claims and briefs stay, so nothing a buyer or firm wrote is lost.
+  const key = 'sync:' + run, seen = ((await kv(env, key)) || []).concat(list.map((p) => p && p.ref).filter(Boolean));
+  let dropped = 0;
+  if (body.last) {
+    if (seen.length >= 50) {
+      const r = await env.APP.prepare('DELETE FROM firms WHERE ref NOT IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(seen)).run();
+      dropped = (r && r.meta && r.meta.changes) || 0;
+    }
+    await env.APP.prepare("DELETE FROM kv WHERE k LIKE 'sync:%'").run();
+  } else await kv(env, key, seen);
+  return { ok: true, loaded: rows.length, written, dropped };
 }
 
 // ---------- what a buyer may see of a firm ----------
