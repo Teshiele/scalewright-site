@@ -1,0 +1,523 @@
+{
+ "family": "cable-harness-assembly",
+ "title": "Cable harness and interconnect assembly",
+ "challenge": "Cut, crimp and test thousands of connections, where one bad crimp fails in the field, not on the bench.",
+ "industries": [
+  "aerospace and defence",
+  "automotive and mobility",
+  "industrial equipment",
+  "medical devices",
+  "energy and power"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "A harness is the part of a first-of-a-kind machine that nobody writes a development plan for, and it is the part that comes back from the field. The joining methods are all mature, so the engineering question is never which one works; it is which one tells you that it worked. That is the line the routes below fall on. A hand crimp is judged by a sample pull test at each end of a shift, so the evidence is statistical and the parts you ship are never the parts you tested. A monitored automatic crimp records a force curve for every joint and reads the fault type off its shape. An ultrasonic weld leaves nothing to measure afterwards at all, so its evidence is entirely in the process record. Overmoulding hides the joint under plastic and moves the question to sealing. Choose by how the defect would reach the customer, and by how many of the assemblies you can afford to destroy proving it did not.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "hand-crimp-certified-tooling",
+   "name": "Hand or bench crimping with certified tooling and shift pull tests",
+   "summary": "A trained operator crimps each contact with a full-cycle ratcheting tool whose setting is sealed, and the shift opens and closes with destructive pull tests on sample crimps. Quality is carried by the tool, the training and the sample test rather than by any measurement of the joint itself.",
+   "unit_ops": [
+    "measure and cut",
+    "strip to length",
+    "crimp contact",
+    "pull test samples",
+    "insert into connector"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default for spacecraft, aircraft and any build of tens to hundreds of harnesses. NASA-STD-8739.4A requires full-cycle ratcheting tools with four or more indenter blades, calibration adjustments reachable only with the tool disassembled and only by the maker or a calibration laboratory, and production pull tests at the start and end of each shift, with three samples at zero failures before production continues. Pull speed is about 25 mm a minute and the minimum pull strengths in its Table 12-1 run from about 57 N for 22 AWG to about 290 N for 14 AWG copper, with anything not in the table held to at least 60 per cent of the wire's tensile strength.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "No process novelty at all. The novelty in a first build is in the drawing and the wire list, not the joining method, which is why a harness is usually the part of a first-of-a-kind machine that is bought rather than developed."
+   },
+   "strengths": [
+    "Lowest tooling cost of any route, and the only one that pays at single-figure volumes",
+    "Qualified by a public standard, so a buyer can audit against a document rather than a supplier's own procedure",
+    "A design change costs nothing but a new drawing",
+    "Works on any mix of wire gauges and contact types on the same bench"
+   ],
+   "watch_outs": [
+    "Throughput is one contact at a time, so cost per harness falls very slowly with volume",
+    "Pull testing is destructive, so it samples the process and never the parts you ship",
+    "A tool whose seal is broken, or a calibration that has lapsed, invalidates every crimp made since the last good test"
+   ],
+   "failure_modes": [
+    "Missing strands, where part of the conductor sits outside the barrel",
+    "Insulation crimped into the wire barrel, giving a joint that passes continuity and fails in service",
+    "Wrong strip length, leaving too much or too little conductor between insulation and barrel",
+    "Solid wire crimped into a contact meant for stranded wire, which NASA-STD-8739.4A prohibits outright"
+   ],
+   "control": "Sealed tool settings and calibration records; shift-start and shift-end pull tests; 100 per cent visual inspection of crimped connections at 4x to 10x magnification under at least 1077 lm/m2 of light; insulation clearance held between 0.25 mm and 0.75 mm for 20 AWG and smaller, or 1.25 mm for 18 AWG and larger.",
+   "safety": "Low-energy work, but repetitive strain is the real hazard on a long build, and crimped joints that fail in service carry the risk, not the shop. Harnesses on flight hardware have bend radius rules for a reason: NASA-STD-8739.4A sets optimum 10x and minimum 6x outer diameter for coaxial and heavy harnesses, 10x and 3x for lighter ones, and 15x and 10x for polyimide-insulated wire.",
+   "patents": {
+    "note": "The hand-crimp route itself is public domain; what is protected is tool geometry and the locators that set contact position.",
+    "examples": [
+     {
+      "number": "US6161407",
+      "title": "Process and apparatus for determination of the quality of a crimped connection",
+      "assignee": "Komax Holding AG",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6161407"
+     }
+    ]
+   },
+   "first_tests": [
+    "Pull test every wire gauge and contact combination you intend to use, against the standard's table or 60 per cent of wire tensile strength",
+    "Section and inspect ten crimps per combination to see insulation clearance, brush and strand count",
+    "Time a representative harness end to end, including stripping, inserting and tying, to get the real labour hours you will quote"
+   ],
+   "sources": [
+    "nasa-8739-4a",
+    "us6161407"
+   ]
+  },
+  {
+   "id": "automatic-crimp-force-monitored",
+   "name": "Automatic cut, strip and crimp with crimp force monitoring",
+   "summary": "A wire processing machine cuts, strips and crimps both ends, and a force sensor in the tool holder records the crimping force against press travel for every crimp. The curve is compared with a reference, zone by zone, so each joint is judged as it is made instead of being sampled.",
+   "unit_ops": [
+    "wire feed and cut",
+    "strip both ends",
+    "crimp contact",
+    "record and judge force curve",
+    "eject to magazine"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The automotive norm. Komax's US 6,161,407 builds the reference curve from ten good crimps, or from the average of the first five in its adaptive form, splits the curve into zones at the 90 and 10 per cent points of the force rise and decline, and compares the signed and unsigned area between measured and reference curve in each zone, normalised to parts per thousand. The patent reads fault types straight off the curve shape: missing strands lower the force in the middle zones, insulation pushed into the wire crimp spikes the force early, and a partly inserted wire lowers the force late. Its limit tables flag a fault when more than about 10 per cent of strands are missing, its worked example catches 3 of 19 strands missing, and the press angle comes from a resolver excited at about 5,000 Hz with about 0.35 degree resolution.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 3,
+    "note": "Changeover, not cycle time, is what this route costs you: every new wire gauge, contact and applicator needs its own reference curve and its own set-up."
+   },
+   "strengths": [
+    "Every crimp is judged, not a sample, so the escape rate is set by the monitor's sensitivity rather than by lot size",
+    "Cycle times of a second or two a wire make the labour cost per harness collapse at volume",
+    "The force curve is a diagnostic as well as a gate: the shape names the fault"
+   ],
+   "watch_outs": [
+    "A reference curve built from bad crimps certifies bad crimps; the first ten pieces decide the next ten thousand",
+    "Sensitivity is a trade: the patent's own factors run about 0.5 to 1, and tightening them raises false rejects",
+    "Monitoring does not see what happens after the crimp, so insertion, seating and routing faults are still unmonitored"
+   ],
+   "failure_modes": [
+    "Reference drift as the applicator wears, so limits are slowly recentred on a worsening process",
+    "Strand loss below the monitor's threshold, around a tenth of the conductor, passing as good",
+    "Insulation crimped into the barrel on a wire whose insulation is softer than the one the reference was built on"
+   ],
+   "control": "Force against travel for every crimp, zone areas against limits, crimp height measured on samples, and the applicator's own wear record. The sensor is calibrated with a crimping simulator rather than against production parts.",
+   "safety": "A press with an open tool area and an automatic cycle: guarding and two-hand or light-curtain interlocks are the whole safety case, and the usual injuries are hands in the tool during a jam clearance.",
+   "patents": {
+    "note": "Crimp force monitoring is heavily patented by the wire processing machine makers; the open question in any purchase is what the monitor does with the curve, not whether it records one.",
+    "examples": [
+     {
+      "number": "US6161407",
+      "title": "Process and apparatus for determination of the quality of a crimped connection",
+      "assignee": "Komax Holding AG",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6161407"
+     }
+    ]
+   },
+   "first_tests": [
+    "Build the reference curve from crimps you have sectioned and pull tested, never from the first ten off the machine",
+    "Seed known faults deliberately, a missing strand bundle and an insulation bite, and check the monitor catches them at your chosen sensitivity",
+    "Run a changeover, timed, for every wire and contact combination in the harness, because that time is your real capacity"
+   ],
+   "sources": [
+    "us6161407",
+    "nasa-8739-4a"
+   ]
+  },
+  {
+   "id": "ultrasonic-splice-welding",
+   "name": "Ultrasonic welding for splices and heavy conductors",
+   "summary": "A sonotrode presses stranded conductors against an anvil and vibrates them until the oxide films break and the strands weld cold. Used where a crimp would be bulky or unreliable: multi-wire splices, and heavy power conductors onto terminals.",
+   "unit_ops": [
+    "strip and align conductors",
+    "clamp in anvil",
+    "ultrasonic weld",
+    "seal or insulate joint"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for automotive splices and increasingly for battery and power connections. Auto Kabel's US 10,766,098 B2 addresses conductors above 16 mm2, above 50 mm2 and up to 200 mm2, where its background says one-sided energy input damages the outer strands touching the sonotrode and reliable welding had been limited to smaller cross sections. Its answer is a counterbearing on a linear guide that vibrates too, driven in opposition at a phase difference of 90 to 270 degrees, preferably 120 to 240 and about 180, with a path difference of a quarter to a half wavelength. It claims tensile strength up to 100 per cent higher at the same weld time, which is the maker's own claim.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The one genuinely process-like step in a harness shop: weld parameters have to be developed per conductor and per terminal material, and they do not transfer between machines."
+   },
+   "strengths": [
+    "A flat compact joint where a crimped splice would be a bulge in the bundle",
+    "No added metal, so no corrosion couple from a barrel of a third metal",
+    "Joins several conductors in one weld, which is what makes it the splice route"
+   ],
+   "watch_outs": [
+    "Strand damage at the sonotrode face, which the Auto Kabel background names as the limit on large conductors",
+    "Joint strength is invisible after the fact: unlike a crimp, there is nothing to measure but the weld's own process record",
+    "Aluminium to copper joints weld readily and then corrode; the sealing scheme is part of the route, not an afterthought"
+   ],
+   "failure_modes": [
+    "Cold weld from too little energy, which holds on the bench and opens under vibration",
+    "Over-welding, thinning the conductor at the weld and moving the failure to the edge of the joint",
+    "Contamination on the strands, so energy goes into breaking films rather than into the joint"
+   ],
+   "control": "Energy, amplitude, pressure and weld time per joint, with weld height as the usual accept gate; the Auto Kabel patent measures the counterbearing's oscillation by laser or distance sensor to judge weld quality.",
+   "safety": "Ultrasonic noise and the pinch point under the sonotrode. The joint's safety case is in service: a power splice that opens under load in a vehicle is a fire, not a fault.",
+   "patents": {
+    "note": "The core process is long public; the live art is in the anvil and counterbearing arrangement for large cross sections.",
+    "examples": [
+     {
+      "number": "US10766098B2",
+      "title": "Ultrasonic welding apparatus and method",
+      "assignee": "Auto Kabel Management GmbH",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10766098"
+     }
+    ]
+   },
+   "first_tests": [
+    "Weld, then peel and pull, every conductor combination and cross section in the design, including the largest",
+    "Section welds to look for strand damage at the sonotrode face, which is the failure the published art is most worried about",
+    "Run a salt or humidity exposure on any mixed-metal joint before committing to the sealing scheme"
+   ],
+   "sources": [
+    "us10766098",
+    "nasa-8739-4a"
+   ]
+  },
+  {
+   "id": "idc-mass-termination",
+   "name": "Insulation displacement, terminating a whole cable at once",
+   "summary": "Slotted contacts cut through the insulation and grip the conductor as the connector is pressed on, so a flat cable's conductors are all terminated in one stroke. No stripping, no crimping, no soldering.",
+   "unit_ops": [
+    "cut cable to length",
+    "align cable in connector",
+    "press to seat all contacts",
+    "cap for strain relief"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The ribbon cable interconnect that made internal wiring in electronics cheap. AMP's US 4,140,360 of 1979 terminates every wire of a flat multi-wire cable at once while keeping the wires at their original spacing, so the assembly stays compatible with standard connectors; its background describes earlier designs that had to spread the wires apart to reach the contact slots, and a prior art that bent tabs over and soldered wires to a bus bar with heated bars. Its ground version lets the builder choose which signal positions are grounded by removing bus bar tabs before assembly, and places two ground wires beside each signal wire. Its insertion tool inserts the wires and cuts them flush in one motion.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Nothing to develop, but nothing to change either: the pitch and the conductor size are set by the cable and connector you choose on day one."
+   },
+   "strengths": [
+    "Seconds per connector instead of minutes, with no operator judgement in the joint",
+    "No stripping step, so no stripping damage and no strand count to police",
+    "Repeatable by construction: the slot does the same thing on every conductor"
+   ],
+   "watch_outs": [
+    "Only works on the cable it was designed for: conductor size, pitch and insulation hardness are all part of the contact design",
+    "A gas-tight joint depends on the slot staying elastic, so relaxation and thermal cycling are the long-term risks",
+    "Reworking a mis-seated connector usually means cutting it off and losing cable length"
+   ],
+   "failure_modes": [
+    "Partial seating, where a contact grips insulation rather than conductor",
+    "Conductor over-deformation in the slot, nicking the copper and starting a fatigue crack",
+    "Cable slip under vibration when the strain relief cap is not fully latched"
+   ],
+   "control": "Seating force and connector height after pressing, a go/no-go gauge on the cap latch, and continuity plus isolation on every circuit, since a partially seated contact often reads open rather than marginal.",
+   "safety": "Bench-scale pressing forces and little else. The real exposure is downstream, where a mass-terminated connector carries dozens of circuits and one bad seat can take out a whole function.",
+   "patents": {
+    "note": "The founding patents have long expired; what is current is contact geometry for fine pitches and for stranded rather than solid conductors.",
+    "examples": [
+     {
+      "number": "US4140360",
+      "title": "Connector for mass termination of flat multiple wire cable",
+      "assignee": "AMP Incorporated",
+      "year": 1979,
+      "url": "https://patents.google.com/patent/US4140360A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Press and section ten connectors to see how far the slot cuts into the conductor",
+    "Thermal cycle a sample at the service range and re-measure contact resistance, since relaxation is the route's main ageing mechanism",
+    "Check compatibility by measuring the cable's actual conductor diameter and pitch, not the datasheet's"
+   ],
+   "sources": [
+    "us4140360",
+    "nasa-8739-4a"
+   ]
+  },
+  {
+   "id": "soldered-terminations",
+   "name": "Soldered cups and soldered splices",
+   "summary": "The conductor is soldered into a contact's cup or to a terminal, then insulated and strain-relieved. Kept for solid conductors, for contacts with no crimp version, and for repairs, rather than chosen for new high-volume work.",
+   "unit_ops": [
+    "strip to length",
+    "tin conductor",
+    "solder into cup or to terminal",
+    "clean flux",
+    "insulate and strain-relieve"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "NASA-STD-8739.4A makes the division explicit: crimped contacts take stranded wire only, solid wire and solid tinned wire are prohibited in crimped contacts, and solid conductors are soldered into contacts instead and inspected to J-STD-001. It requires flux cleaned from solder joints and mating surfaces, and says solder wicking must not reach any part that has to stay flexible.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "Materials novelty is possible here where a crimp has none: a lead-free alloy, a no-clean flux or a high-temperature service point each change the qualification."
+   },
+   "strengths": [
+    "Works where no crimp contact exists, including many solid-conductor and sensor terminations",
+    "Repairable: a bad joint is reworked rather than cut off",
+    "Low tooling cost and no applicator per contact type"
+   ],
+   "watch_outs": [
+    "Operator-dependent in a way a monitored crimp is not, which is why the standard sends it to a workmanship specification",
+    "Wicking stiffens the wire past the joint and moves the flex point to the stiff-to-flexible transition, which is where it breaks",
+    "Flux residue is a long-term corrosion and leakage path, so cleaning is part of the joint, not housekeeping"
+   ],
+   "failure_modes": [
+    "Cold or disturbed joint, bright and grainy, that passes continuity",
+    "Wick-stiffened conductor cracking at the edge of the solder under vibration",
+    "Insufficient strain relief, so the joint carries the load the boot was meant to carry"
+   ],
+   "control": "Visual inspection to a workmanship standard at 4x to 10x magnification, flux cleanliness, and a wicking limit measured from the cup. Aqueous cleaning is prohibited on silver-plated copper wire.",
+   "safety": "Solder fume extraction and hot-tip burns; lead where the alloy is leaded. The flexibility rule matters in service: a joint that stiffens a conductor inside a flexing harness fails late and at altitude.",
+   "patents": {
+    "note": "No live art on the joint itself; the specifications and the workmanship standards are what govern it.",
+    "examples": []
+   },
+   "first_tests": [
+    "Section joints to measure how far solder has wicked up the conductor",
+    "Flex test the stiff-to-flexible transition for the number of cycles the service life demands",
+    "Run an ionic cleanliness test after cleaning, on the real assembly rather than a coupon"
+   ],
+   "sources": [
+    "nasa-8739-4a"
+   ]
+  },
+  {
+   "id": "overmoulded-sealed-assembly",
+   "name": "Overmoulded and sealed cable assemblies",
+   "summary": "The terminated end is moulded over in plastic, so the strain relief, the seal and the housing come from one shot. Used wherever the assembly meets water, salt or vibration and a separate boot and grommet would be another thing to fit wrongly.",
+   "unit_ops": [
+    "terminate contacts",
+    "load into mould",
+    "inject overmould",
+    "seal check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Automotive and outdoor connectors. Molex's US 6,913,493 B2 overmoulds a plastic housing onto a die-cast metal cover part and puts a compliant layer, a conformal film or a preformed piece of silicone adhesive or thermoplastic elastomer, between flange and moulding. Its background states the problem plainly: plastic shrinks as it cools and can leave a small gap at the support interface, through which corrosive material such as salt migrates to the terminals, so overmoulding alone is not enough in harsh environments. The compliant layer is compressed by the injected plastic and expands as it cools to fill the gap.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 4,
+    "note": "A moulding step inside a wiring shop: tool lead time and first-article moulding trials are the schedule risk, and the tool is the thing that cannot be changed cheaply once the design moves."
+   },
+   "strengths": [
+    "Strain relief, sealing and housing in one operation, with nothing left to assemble wrongly",
+    "No separate boot to omit, and no backshell torque to get wrong",
+    "Good vibration performance, because the conductor is supported continuously out of the contact"
+   ],
+   "watch_outs": [
+    "Shrinkage leaves a leak path at every insert interface, which is the whole subject of the Molex patent",
+    "Injection pressure can move contacts or push plastic into the mating face",
+    "A design change past tool cutting is expensive in a way nothing else in a harness shop is"
+   ],
+   "failure_modes": [
+    "Salt or water migration along a shrink gap to the terminals",
+    "Conductor damage from heat or pressure at the mould gate",
+    "Voids behind the contacts that pass a pressure test cold and leak when hot"
+   ],
+   "control": "Melt and tool temperature, injection pressure and hold, plus a leak or pressure-decay test on the finished assembly. For sealed grades, a dye penetrant or submersion check on first articles.",
+   "safety": "Hot plastic and a closed mould: standard injection moulding guarding. The service failure is electrical, after a slow ingress nobody saw.",
+   "patents": {
+    "note": "Live art concentrates on sealing the interface between the moulding and whatever it is moulded onto, rather than on the moulding itself.",
+    "examples": [
+     {
+      "number": "US6913493B2",
+      "title": "Sealed electrical connector assembly and method of fabricating same",
+      "assignee": "Molex Incorporated",
+      "year": 2005,
+      "url": "https://patents.google.com/patent/US6913493"
+     }
+    ]
+   },
+   "first_tests": [
+    "Mould first articles and section them at every insert interface to look for shrink gaps",
+    "Run the thermal cycle and salt exposure the service calls for, then measure insulation resistance rather than just looking",
+    "Pull test the moulded strain relief against the cable, not the contact"
+   ],
+   "sources": [
+    "us6913493",
+    "nasa-8739-4a"
+   ]
+  },
+  {
+   "id": "robotic-form-board-routing",
+   "name": "Robotic routing on a form board",
+   "summary": "A manipulator dispenses and routes each wire on a form board, inserting contacts and laying the wire through fixed guides, so the harness is built to a program rather than to a drawing pinned on a board. The point is the length data as much as the labour.",
+   "unit_ops": [
+    "plan path",
+    "dispense and route wire",
+    "insert contact into connector",
+    "hold second end",
+    "bundle and tie"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Aerospace is where the economics bite. Boeing's US 11,264,152 B2 describes an end effector dispensing wire through a routing beak, hooking the first end's contact into a notch on a connector support and inserting it, then routing to a second-end holder clip, with a force and torque sensor watching wire tension and an encoder measuring wire dispensed. The patent prints the scale of the problem: an aircraft may have over 1,000 discrete wire bundles, a bundle assembly group up to 40 bundles and 1,000 wires, and form boards are perforated aluminium about an eighth of an inch thick with holes about three sixteenths of an inch apart. Its background is the honest part: each bundle configuration has typically needed its own form board, wire positions shift with whatever is already routed nearby, and lengths are hard to predict because wires are not laid in a repeatable order, so they are cut long and trimmed, which is where the scrap comes from.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 10,
+    "note": "The only route here with real development risk. Path planning and the per-design set-up are the work, and the patent's own background says robots have usually had to be trained or programmed by hand for each harness design."
+   },
+   "strengths": [
+    "Records a length per wire, so cutting allowances shrink as the data accumulates",
+    "Removes the labour from the longest and most repetitive part of the build",
+    "Both wire ends can be prepared in the automated stage, which takes work out of the manual finish"
+   ],
+   "watch_outs": [
+    "Set-up per design is the cost, and it is the cost that has kept this at demonstration scale",
+    "Tension control is the whole trick: too much and the wire is damaged, too little and the route is wrong",
+    "A form board is still a form board, so the fixture cost does not disappear"
+   ],
+   "failure_modes": [
+    "Wire tension outside limits, stretching or mis-routing the wire",
+    "Contact not fully seated by the beak, so the first end is wrong before routing starts",
+    "Accumulated position error over a long route, so the second end misses its clip"
+   ],
+   "control": "Wire tension from a force and torque sensor, dispensed length from an encoder, and a per-wire length record in a database that the patent says improves over repeated builds.",
+   "safety": "A collaborative or fenced robot cell with long moving reach over a large board. The hazard is ordinary industrial robotics, not the harness.",
+   "patents": {
+    "note": "Live and contested: the aerospace primes are filing on routing, form board preparation and bundling, which is a sign the route is still pre-commercial.",
+    "examples": [
+     {
+      "number": "US11264152B2",
+      "title": "Method and apparatus for robotically routing wires on a harness form board",
+      "assignee": "The Boeing Company",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11264152"
+     }
+    ]
+   },
+   "first_tests": [
+    "Route one real bundle and compare the measured wire lengths with the lengths your drawings assume",
+    "Measure set-up time for a second, different bundle, because that is the number that decides whether the cell pays",
+    "Pull and flex test wires that the beak has tensioned, against hand-laid controls"
+   ],
+   "sources": [
+    "us11264152",
+    "nasa-8739-4a"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Tens of assemblies, mixed gauges, qualification against a public standard",
+   "prefer": "hand-crimp-certified-tooling",
+   "why": "The tooling cost is trivial and NASA-STD-8739.4A gives you an auditable procedure, pull strengths and inspection rules without writing your own."
+  },
+  {
+   "if": "Thousands of assemblies and a field failure you cannot afford",
+   "prefer": "automatic-crimp-force-monitored",
+   "why": "Every crimp is judged instead of sampled, and the force curve names the fault rather than just rejecting the part."
+  },
+  {
+   "if": "A splice of several conductors, or a conductor above about 16 square millimetres",
+   "prefer": "ultrasonic-splice-welding",
+   "why": "A crimped splice of that size is bulky and adds a third metal; the published art on large cross sections is all about welding, not crimping."
+  },
+  {
+   "if": "Many parallel circuits at a fixed pitch inside a box",
+   "prefer": "idc-mass-termination",
+   "why": "One press terminates the whole cable with no stripping step and no operator judgement in the joint."
+  },
+  {
+   "if": "Solid conductors, or contacts with no crimp version",
+   "prefer": "soldered-terminations",
+   "why": "NASA-STD-8739.4A prohibits solid wire in crimped contacts and sends it to solder, inspected to a workmanship standard."
+  },
+  {
+   "if": "Service in water, salt or heavy vibration",
+   "prefer": "overmoulded-sealed-assembly",
+   "why": "Strain relief and seal come from one shot, and the failure mode moves to a shrink gap you can test for rather than an assembly step someone can skip."
+  },
+  {
+   "if": "Aircraft-scale bundles where wire scrap and labour dominate",
+   "prefer": "robotic-form-board-routing",
+   "why": "The per-wire length record is the real product; it is still pre-commercial, so treat it as a development project and not a purchase."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Non-destructive evidence for an ultrasonic splice, equivalent to what crimp force monitoring gives a crimp",
+   "why_thin": "The Auto Kabel patent judges weld quality by measuring the counterbearing's own oscillation, which is a proxy for the machine's behaviour rather than the joint's; nothing in the sources measures the finished splice.",
+   "source": "us10766098"
+  },
+  {
+   "idea": "A published pull-strength table for welded and insulation-displacement joints, like the crimp table every builder uses",
+   "why_thin": "NASA-STD-8739.4A prints minimum pull strengths for crimps by gauge and a 60 per cent of wire tensile fallback, and nothing equivalent appears for the other joining routes.",
+   "source": "nasa-8739-4a"
+  },
+  {
+   "idea": "Harness testing that catches intermittent faults rather than static opens and shorts",
+   "why_thin": "The published tester art is built around driving current and comparing against a threshold, and its own background names the wire that briefly touches the wrong terminal during assembly as the fault that gets through, recommending repeat testing rather than a different measurement.",
+   "source": "us4689551"
+  },
+  {
+   "idea": "Length prediction good enough to cut wire to final length on the first build",
+   "why_thin": "Boeing's background says wires are not laid in a repeatable order, so lengths are unpredictable and wires are cut long and trimmed; the patent's answer is to accumulate length data over repeated builds, which does not help a first of a kind.",
+   "source": "us11264152"
+  }
+ ],
+ "source_list": {
+  "nasa-8739-4a": {
+   "title": "Workmanship Standard for Crimping, Interconnecting Cables, Harnesses, and Wiring (NASA-STD-8739.4A w/Change 3)",
+   "publisher": "NASA Office of Safety and Mission Assurance",
+   "year": 2021,
+   "url": "https://standards.nasa.gov/sites/default/files/standards/NASA/A/3/nasa-std-87394a_w_change_3.pdf"
+  },
+  "us6161407": {
+   "title": "Process and apparatus for determination of the quality of a crimped connection",
+   "publisher": "Komax Holding AG (US 6,161,407)",
+   "year": 2000,
+   "url": "https://patents.google.com/patent/US6161407"
+  },
+  "us10766098": {
+   "title": "Ultrasonic welding apparatus and method",
+   "publisher": "Auto Kabel Management GmbH (US 10,766,098 B2)",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US10766098"
+  },
+  "us4140360": {
+   "title": "Connector for mass termination of flat multiple wire cable",
+   "publisher": "AMP Incorporated (US 4,140,360)",
+   "year": 1979,
+   "url": "https://patents.google.com/patent/US4140360A/en"
+  },
+  "us11264152": {
+   "title": "Method and apparatus for robotically routing wires on a harness form board",
+   "publisher": "The Boeing Company (US 11,264,152 B2)",
+   "year": 2022,
+   "url": "https://patents.google.com/patent/US11264152"
+  },
+  "us4689551": {
+   "title": "Testing wiring harnesses",
+   "publisher": "Tektite Corporation (US 4,689,551)",
+   "year": 1987,
+   "url": "https://patents.google.com/patent/US4689551"
+  },
+  "us6913493": {
+   "title": "Sealed electrical connector assembly and method of fabricating same",
+   "publisher": "Molex Incorporated (US 6,913,493 B2)",
+   "year": 2005,
+   "url": "https://patents.google.com/patent/US6913493"
+  }
+ }
+}

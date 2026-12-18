@@ -3,6 +3,7 @@
 // at deploy). The visitor's question is sent to the model and kept as the privacy page describes (signals.js).
 import Anthropic from '@anthropic-ai/sdk';
 import LIB from './library.json';
+import DL from './downloads.json';
 import * as ASK from './ask.js';
 import * as SHARE from './share.js';
 import * as REVIEW from './review.js';
@@ -230,6 +231,23 @@ export default {
     }
     if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
+    // The whole-library downloads (CSV and JSON). Every case page stays open to everyone and to every crawler;
+    // the bulk files are served from here behind a free sign-in, so the library cannot be collected wholesale by a bot.
+    if (request.method === 'GET' && (path === '/dl/cases.csv' || path === '/dl/cases.json')) {
+      const acct = await reader(env, request);
+      if (ACC.on(env) && !acct) return fail('The whole-library download needs a free sign-in at firsttonne.com/me/. Every case page stays open to everyone.', 401, origin || '*');
+      const day = new Date().toISOString().slice(0, 10);
+      const who = acct ? 'a:' + acct.id : await ipKey(request.headers.get('CF-Connecting-IP') || '', day);
+      const lim = env.LIMITER.get(env.LIMITER.idFromName('global'));
+      const take = await (await lim.fetch('https://limiter/dl', { method: 'POST', body: JSON.stringify({ who, day, cap: acct ? 10 : 3 }) })).json();
+      if (!take.ok) return fail('That is today\u2019s downloads used. Please try again tomorrow; the case pages are always open.', 429, origin || '*');
+      const csv = path.endsWith('.csv');
+      const h = { 'Content-Type': csv ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8',
+        'Content-Disposition': `attachment; filename="${csv ? 'firsttonne-cases.csv' : 'firsttonne-cases.json'}"`,
+        'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow', Vary: 'Origin' };
+      if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Allow-Methods'] = 'GET, OPTIONS'; h['Access-Control-Allow-Headers'] = 'Authorization'; }
+      return new Response(csv ? DL.csv : JSON.stringify(DL.index), { status: 200, headers: h });
+    }
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
     if (request.method === 'GET' && path === '/auth/google/start') return ACC.googleStart(env, url);
     if (request.method === 'GET' && path === '/auth/google/callback') {
@@ -560,6 +578,15 @@ export class Limiter {
       m.all += 1; m[q.who] = (m[q.who] || 0) + 1;
       await this.state.storage.put(k, m);
       await this.state.storage.delete('lg:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10));
+      return Response.json({ ok: true });
+    }
+    if (url.pathname === '/dl') {
+      // Whole-library downloads: a few a day per account, fewer per visitor while sign-in is off.
+      const k = 'dl:' + q.day, m = (await this.state.storage.get(k)) || {};
+      if ((m[q.who] || 0) >= (q.cap || 3)) return Response.json({ ok: false });
+      m[q.who] = (m[q.who] || 0) + 1;
+      await this.state.storage.put(k, m);
+      await this.state.storage.delete('dl:' + new Date(Date.parse(q.day) - 2 * 864e5).toISOString().slice(0, 10));
       return Response.json({ ok: true });
     }
     if (url.pathname === '/rv') {
