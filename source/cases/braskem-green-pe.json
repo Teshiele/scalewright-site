@@ -82,11 +82,18 @@
    "publisher": "Business Wire",
    "date": "2023-07-24",
    "url": "https://www.businesswire.com/news/home/20230724353609/en"
+  },
+  {
+   "title": "Braskem Expands Its Biopolymer Production by 30% Following an Investment of US$ 87 Million",
+   "publisher": "Braskem (Business Wire)",
+   "date": "2023-07-24",
+   "url": "https://businesswire.com/news/home/20230724353609/en/Braskem-Expands-Its-Biopolymer-Production-by-30-Following-an-Investment-of-US-87-Million"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The investment decision limited novelty to the feedstock: the ethylene and polyethylene steps were standard.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "Braskem's own release of 24 July 2023 states an investment of \"US$ 87 million\" to raise green ethylene capacity at Triunfo \"from 200,000 to 260,000 tons/year\", and dates the plant's start to 2010. The original plant's capital cost is not given in that release, so no cost_plan, cost_final or cost growth is coded; the 2023 figure is an expansion, not the first plant. The release gives no utilisation or ramp figure, saying only that \"the plant now operates at an increased capacity\", so ramp_months is left out. Nameplate is coded reached on the capacity statement itself: the plant ran at its 200,000 tons a year design rate for thirteen years before the expansion."
  }
 }

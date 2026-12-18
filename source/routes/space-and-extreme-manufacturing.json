@@ -1,0 +1,313 @@
+{
+ "family": "space-and-extreme-manufacturing",
+ "title": "Manufacturing for space and extreme environments",
+ "challenge": "Qualify processes and parts where testing at scale is scarce and failure is costly.",
+ "industries": ["aerospace and defence", "mobility", "energy and nuclear", "advanced materials", "photonics and optics"],
+ "updated": "2026-12-18",
+ "why_it_matters": "Every route here is qualified on a handful of articles, and in some cases on one. The number that should frighten a scale-up engineer is in NASA's own ISS printing data: Cooper (2019) reports that across 55 printed specimens, flight parts were stronger in tension and flexure but weaker in compression than ground parts, and the authors conclude plainly that they cannot attribute any of the observations to microgravity, because printer variability, extruder standoff distance and ordinary additive scatter are larger than the effect being measured. That is the signature problem of the field: the environment you are trying to characterise is smaller than the noise in your own process. The Mars 2020 heat shield shows the cost of the alternative, which is margin: Mahzari et al. applied aerothermal margins of 1.23 to 3.0, a factor of safety of 1.1 on thickness, a bondline limit cut from 250 to 177 degrees C, and still ended with a design factor of safety of 1.07 at one location. MOXIE makes the scale gap arithmetic: 6 to 8 g of oxygen an hour demonstrated against the 2 to 3 kg an hour a crewed mission needs, a factor of several hundred, with long-term continuous operation untested. Treat these routes as qualification programmes with a process attached, not the other way round.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "microgravity-polymer-extrusion",
+   "name": "Polymer extrusion (FDM) in microgravity",
+   "summary": "A filament printer runs in a sealed, ventilated enclosure on station, building tools, spares and test coupons in thermoplastic from stock filament.",
+   "unit_ops": ["filament storage and conditioning", "extruder and heated nozzle", "build tray adhesion", "print volume ventilation and off-gassing control", "part removal and inspection", "return to ground for destructive testing"],
+   "maturity": "demo",
+   "commercial_examples": "Two printers have run on the ISS. Cooper (2019) gives the 3D Printing in Zero G demonstrator as 6 x 12 x 6 cm build volume, 20 kg, 176 W, printing ABS, with 55 specimens printed by then across Phase I (November to December 2014) and Phase II (June to July 2016, 34 specimens of which 25 at optimal extruder standoff and 9 suboptimal). The Additive Manufacturing Facility prints ABS, ULTEM and HDPE and has made functional station parts including a SPHERES tow hitch, a REM shield enclosure, an antenna feed horn and an OGS adapter.",
+   "rand": {"new_steps_typical": 3, "solids": true, "balances_pct_typical": 40, "waste_typical": 2, "note": "Scored as a pioneer process because the operating environment, the operator and the inspection route are all new at once. Nothing about the extruder is novel; everything around it is."},
+   "strengths": [
+    "Removes a launch and a wait from the spares chain: a part is made where it is needed",
+    "Hardware is small and low power by station standards (20 kg, 176 W for the first printer, Cooper 2019)",
+    "Feedstock is ordinary engineering thermoplastic with a long ground history"
+   ],
+   "watch_outs": [
+    "The measurement you want is smaller than the process noise. Cooper (2019) reports flight specimens stronger in tension and flexure and weaker in compression, with ultimate tensile strength of 3.46 ksi for Phase I ground against 4.04 ksi for Phase I flight, and states the observations cannot be attributed to microgravity",
+    "Extruder standoff distance moved the result more than gravity did, and the suboptimal-standoff group in Phase II gave 3.93 ksi against 3.63 ksi for the optimal group",
+    "Feedstock ages in orbit: Phase II filament was two years older than Phase I, with small chemical changes by FTIR",
+    "Computed tomography showed more densification in the lower half of flight specimens, but not significantly, so no mechanism can be claimed from it"
+   ],
+   "failure_modes": [
+    "A part that passes dimensional inspection on station and fails mechanical test on the ground months later",
+    "Layer adhesion loss from a standoff or tray-adhesion drift that nobody on orbit can see",
+    "A qualified parameter set that does not transfer to the second printer of the same model"
+   ],
+   "control": "Extruder standoff distance, nozzle and tray temperature, feedstock lot and age, and build orientation, held as a qualified parameter set per printer. Cooper (2019) names a design properties database and a certification and inspection process as the Earth-based capabilities still needed, which is the honest statement of the control problem: on-orbit control is open loop until a witness coupon comes home.",
+   "safety": "Enclosure ventilation and off-gassing are the hazard, not the mechanics: the crew shares the air with the printer. Hot-end thermal protection and containment of loose filament and purge waste are standard requirements.",
+   "patents": {"note": "The founding fused deposition patent has long expired and the base process is free. Current filings around this route cover enclosure, feedstock handling and microgravity-specific build-plate and recycling hardware.", "examples": []},
+   "first_tests": [
+    "Print the same coupon set on two machines of the same model on the ground before flying either, and treat the spread as your noise floor",
+    "Fly matched specimens and keep an identical ground set printed from the same filament lot on the same day",
+    "Age a reserved length of filament for the planned mission duration and reprint from it",
+    "Decide in advance which flight part is allowed to be used without a destructive test, and write down why"
+   ],
+   "sources": ["cooper-2019"]
+  },
+  {
+   "id": "in-space-plastic-recycling",
+   "name": "Printed-part recycling back to filament",
+   "summary": "Used printed parts and packaging are reground and re-extruded into filament on station, closing the loop so the same mass prints more than once.",
+   "unit_ops": ["part collection and sorting by polymer", "size reduction", "drying", "re-extrusion to filament with diameter control", "filament spooling", "reprinting and property check"],
+   "maturity": "demo",
+   "commercial_examples": "Cooper (2019) describes the Refabricator, a combined FDM printer and recycler from Tethers Unlimited that recycles printed ULTEM 9085 back to filament by the Positrusion process: environmental testing of the engineering unit completed in April, payload critical design review in mid-June, ISS operation planned for 2018. Related work named in the same document includes recyclable thermoplastic foam packaging for FDM and reversible copolymer feedstocks, both at SBIR Phase II.",
+   "rand": {"new_steps_typical": 4, "solids": true, "balances_pct_typical": 35, "waste_typical": 3, "note": "Four genuinely new steps in series, and the mass balance across recycle cycles is the one nobody has closed. Any plant that recycles its own product has this shape of risk, in orbit or not."},
+   "strengths": [
+    "Cuts launch mass for long missions, which Cooper (2019) describes as a dramatic reduction in initial launch mass for long-duration missions",
+    "Turns station packaging into feedstock: current ISS packaging is LDPE, HDPE, PET, nylon and PVC",
+    "The same hardware prints and recycles, so no second rack is needed"
+   ],
+   "watch_outs": [
+    "Cooper (2019) gives no quantified mass saving, only the direction, so any business case built on a recycling number is building on a claim and not a measurement",
+    "Polymer degrades with each heat history, and the number of cycles before properties fall below the design allowable is the field's open question",
+    "Sorting is the hidden step: mixed polymer in equals unusable filament out, and the sorter on station is a person"
+   ],
+   "failure_modes": [
+    "Filament diameter drift that jams the extruder or quietly changes part density",
+    "Contamination from a single wrong part, which spoils a whole spool",
+    "Recycled filament that prints well and tests badly, discovered only after return"
+   ],
+   "control": "Polymer identity at the inlet, drying before extrusion, filament diameter and ovality in line, and a recycle-cycle counter carried with every spool. The property check belongs on the ground until a flight-rated in-line test exists.",
+   "safety": "Grinding and re-extrusion release the same volatiles as printing, into the same cabin air. Dust from size reduction is the new hazard that printing alone does not have.",
+   "patents": {"note": "Positrusion and related reclamation hardware are the subject of US filings by the developer; this run verified no patent number, so none is listed rather than quoted from memory.", "examples": []},
+   "first_tests": [
+    "Run a polymer to its failure point on the ground: print, grind, re-extrude and reprint to 10 cycles, testing every cycle",
+    "Deliberately contaminate one batch with 1 percent of a second polymer and see whether inspection catches it",
+    "Measure filament diameter distribution from recycled stock against virgin stock",
+    "Close the mass balance across one full cycle and report where the missing mass went"
+   ],
+   "sources": ["cooper-2019"]
+  },
+  {
+   "id": "in-space-metal-deposition",
+   "name": "Metal deposition and consolidation in space",
+   "summary": "Metal parts are built on orbit by wire and arc deposition, induction or low-power laser melting of wire, or by ultrasonic consolidation of metal foil, usually with a milling head in the same machine.",
+   "unit_ops": ["wire or foil feedstock handling", "deposition or consolidation head", "in-process milling", "chip and spatter containment", "post-build inspection", "ground qualification of the parameter set"],
+   "maturity": "lab",
+   "commercial_examples": "No metal route has operated on the ISS. Cooper (2019) lists the candidates as SBIR projects: Vulcan (FDM head plus wire and arc metal deposition plus a CNC end-mill), ultrasonic additive consolidation of metal foil layers, MAMBA with CNC-milled bulk feedstock, and SIMPLE using metal wire with inductive heating and a low-power laser. The FabLab path to a multi-material ISS facility is constrained to 2000 W per rack, under 576 lbm payload and a minimum 6 x 6 x 6 inch build envelope, phased from ground prototype to flight demonstration.",
+   "rand": {"new_steps_typical": 5, "solids": true, "balances_pct_typical": 30, "waste_typical": 3, "note": "The least proven route in this family and the screen says so. Containment of chips, spatter and fume in a crewed volume is a step with no ground analogue at all."},
+   "strengths": [
+    "Metal is what fails and what needs replacing: a structural spare cannot be printed in ABS",
+    "Wire and foil feedstock are compact, stable and not a respirable powder",
+    "A milling head in the same machine gives the dimensional control that deposition alone cannot"
+   ],
+   "watch_outs": [
+    "The 2000 W per rack limit Cooper (2019) gives for FabLab is a hard ceiling that rules out most terrestrial metal AM duty cycles",
+    "Swarf, spatter and fume have to be captured in a crewed volume, and nothing in the cited document shows that problem solved",
+    "Every candidate listed is at SBIR Phase I or II, so published property data for flight hardware does not yet exist"
+   ],
+   "failure_modes": [
+    "Loose conductive debris reaching station systems",
+    "Lack-of-fusion defects in a structural part with no computed tomography available on orbit",
+    "A thermal duty cycle that trips the rack power budget mid-build and leaves a part part-made"
+   ],
+   "control": "Wire feed rate, arc or laser energy per unit length, interpass temperature and milling allowance, plus a debris-capture check as a release criterion for the build. Until an on-orbit inspection method exists, control means a parameter set qualified on the ground and never varied.",
+   "safety": "Arc deposition in a sealed habitat couples a fume hazard, an ignition source and an oxygen-rich cabin. Ultrasonic consolidation avoids melting and is the quieter route on this count.",
+   "patents": {"note": "The main patent families here are the terrestrial wire-arc and ultrasonic additive processes, held by the developers of the SBIR hardware. No number was verified in this run, so none is quoted.", "examples": []},
+   "first_tests": [
+    "Run the full build in a sealed chamber on the ground with the real rack power limit enforced",
+    "Count and collect every particle above a stated size released during a build",
+    "Build the same part with the milling head disabled, to separate deposition quality from machining recovery",
+    "Fatigue-test parts built at the power ceiling, not at a laboratory-convenient setting"
+   ],
+   "sources": ["cooper-2019"]
+  },
+  {
+   "id": "microgravity-fluoride-glass",
+   "name": "Fluoride glass (ZBLAN) fibre drawn in microgravity",
+   "summary": "Heavy-metal fluoride glass preform is heated above its glass transition and drawn in free fall, the aim being to pass through the crystallisation window without nucleating the crystals that ruin the fibre on the ground.",
+   "unit_ops": ["preform preparation", "preheat just below the glass transition", "rapid heating above the transition in low gravity", "draw and tension control", "quench", "optical loss measurement on the ground"],
+   "maturity": "lab",
+   "commercial_examples": "Workman and Smith (1997), in the NASA ZBLAN Fiber Phase B Study, report reduced nucleation in ZBLAN fibre annealed in reduced gravity by two independent groups, with no quantitative figures given, and note that a DC-9 flight run showed a rapid drop in light intensity that they attribute to a mechanical response to rapid heating rather than to the gravity level. The work was annealing rather than drawing: a 150 mm fibre held in a furnace, preheated just below the glass transition and then heated above it as gravity fell toward 0.001 g, with flight furnace set points from 290 to 450 degrees C and ground runs duplicating them.",
+   "rand": {"new_steps_typical": 4, "solids": true, "balances_pct_typical": 30, "waste_typical": 2, "note": "A route where the controlling physics is still in dispute scores badly, and should. Nucleation during preform heating and nucleation during drawing have not been separated."},
+   "strengths": [
+    "Crystallisation is the single defect that keeps fluoride fibre out of long-haul use, and gravity-driven convection is one of its plausible causes",
+    "The product is small, light and high value, which is the only honest economic case for making anything in orbit",
+    "Ground and flight runs can use identical hardware and temperatures, as Workman and Smith (1997) did"
+   ],
+   "watch_outs": [
+    "The cited study reports no fibre loss figure in dB/km and no theoretical loss limit for ZBLAN against silica, so claims of a hundredfold loss advantage are not supported by this source",
+    "A 20-second low-gravity window on the KC-135 forces the preheat-then-rapid-heat design, and Workman and Smith name getting from preheat to target temperature quickly as the main source of variability",
+    "Nucleation is extreme during the high-gravity part of a parabola, so a parabolic flight can undo in pull-up what it gains in free fall",
+    "Differential scanning calorimetry and differential thermal analysis can only be used on the ground, so the in-flight diagnosis is indirect"
+   ],
+   "failure_modes": [
+    "Fibre fracture during the run: one ground run in the study ended early because the fibre broke",
+    "Crystals nucleated in the preform before the low-gravity window even opens, which no amount of free fall will undo",
+    "An intensity change read as a crystallisation signal when it is a mechanical response to heating rate"
+   ],
+   "control": "Preheat temperature relative to the glass transition, heating rate into the window, hold time, and the gravity level actually achieved, logged with the optical signal. Kinetics from the literature give the frame: fluorozirconate crystallisation with an Avrami exponent of about 3.2 and activation energies of 332 to 371 kJ/mol for ZrF4-BaF2 and ZrF4-BaF2-LaF3 (Workman and Smith 1997, Table I), with no ZBLAN-specific exponent given.",
+   "safety": "Fluoride glass and its processing dusts are toxic and hydrolyse to hydrogen fluoride in moist air. Furnace work at 290 to 450 degrees C in an aircraft cabin adds a containment requirement that ground laboratories do not have.",
+   "patents": {"note": "Fluoride glass compositions and drawing towers are long-standing terrestrial patent families; the microgravity-specific filings are on furnace and draw hardware. None was verified in this run, so none is quoted.", "examples": []},
+   "first_tests": [
+    "Separate the two hypotheses before flying anything: heat a preform and a drawn fibre under identical ground conditions and compare nucleation",
+    "Instrument the heating rate and prove it is repeatable within the available low-gravity window",
+    "Measure optical loss on returned samples against a ground control drawn from the same preform",
+    "Repeat with radiant heating in place of a resistance furnace, as the study itself suggests"
+   ],
+   "sources": ["workman-1997"]
+  },
+  {
+   "id": "regolith-sintering",
+   "name": "Sintering regolith into surfaces and shapes",
+   "summary": "Loose planetary soil is bonded in place or in a mould by concentrated sunlight, microwaves or a polymer binder, to make landing pads, roads, blocks and ceramic parts without launching cement.",
+   "unit_ops": ["soil collection and levelling", "energy delivery by solar concentrator or microwave applicator", "optional binder mixing", "sinter or melt pass", "cool-down", "load and abrasion testing"],
+   "maturity": "lab",
+   "commercial_examples": "Nothing has been sintered off Earth. Hintze, Curran and Back at NASA Kennedy Space Center report ground work with a 1 square metre tracking solar concentrator rastered across a bed of JSC-1 simulant: melting and sintering reach about 6 mm deep within 2 to 3 minutes and continued heating does not thicken the layer at the same rate, with a highest measured temperature of 1350 degrees C. Polymer routes solidified a 6 cm diameter, 1 cm deep area at 33 and 50 percent polymer to simulant. Trans Astronautica Corporation holds US11598581B2 on microwave sintering of celestial materials with mechanical compression.",
+   "rand": {"new_steps_typical": 4, "solids": true, "balances_pct_typical": 25, "waste_typical": 2, "note": "Feedstock that varies by metres of traverse, an energy source that varies by hour of day, and no closed heat balance. The screen result is the point: this is a research programme, not a process."},
+   "strengths": [
+    "The feedstock is already there, which is the whole economic argument",
+    "Solar is power-positive where sunlight is 1.3 kW per square metre, and the Hintze work shows a 1 square metre concentrator reaches sintering temperatures",
+    "Microwave with uniaxial compression gives a shaped part rather than a stabilised surface, as US11598581B2 claims"
+   ],
+   "watch_outs": [
+    "The published area rates are slow: for 100 square metres at 25 mm depth the same work gives 24 days by solar at perfect efficiency (36 days at 67 percent) and 31 days by a 1000 W microwave (52 days at 60 percent)",
+    "Solar heats only the surface and uneven heating causes problems; melted areas may be brittle and sintered areas may lack abrasion resistance",
+    "Microwave heating of regolith has shown thermal runaway and inconsistent results, with susceptors tried to localise the heating and magnetron cooling needed",
+    "Load-bearing and abrasion results in the cited work are planned or in progress with no numbers given, so no strength value can be quoted for either route",
+    "Everything is measured on simulant: JSC-1 and JSC-1A are not the Moon, and grain shape and volatile content differ"
+   ],
+   "failure_modes": [
+    "A pad that sinters to 6 mm and spalls under the first engine plume",
+    "Runaway in a microwave pass that melts a cavity and leaves the surrounding bed unbonded",
+    "A polymer binder that cures on Earth and outgasses or embrittles under vacuum and radiation"
+   ],
+   "control": "Energy flux at the surface, dwell time per unit area, depth of bond measured in section, and the distinction between sintering and melting held deliberately, because the cited work names control between the two as the requirement. For the microwave route, susceptor placement and applied uniaxial pressure.",
+   "safety": "Dust is the hazard that dominates the whole surface problem: the same work notes that landing ejecta affects visibility, erodes coated surfaces and enters mechanical assemblies. High-temperature optics and magnetrons add burn and radio-frequency exposure risks.",
+   "patents": {"note": "The microwave route is actively patented. The solar concentrator route rests on long-expired terrestrial sintering art.", "examples": [{"number": "US11598581B2", "title": "Fabrication of ceramics from celestial materials using microwave sintering and mechanical compression", "assignee": "Trans Astronautica Corp.", "year": 2023, "url": "https://patents.google.com/patent/US11598581B2/en"}]},
+   "first_tests": [
+    "Section every specimen and measure bond depth rather than judging it from the surface",
+    "Run compressive and abrasion tests to a stated standard and publish the numbers the cited work left open",
+    "Repeat the best case on two simulants with different grain shape",
+    "Put a sintered coupon through vacuum and thermal cycling before claiming a pad"
+   ],
+   "sources": ["hintze-ksc", "us11598581"]
+  },
+  {
+   "id": "co2-solid-oxide-electrolysis",
+   "name": "Solid oxide electrolysis of carbon dioxide to oxygen",
+   "summary": "Atmospheric carbon dioxide is filtered, compressed and split at about 800 degrees C in a solid oxide stack, giving oxygen on one side and carbon monoxide on the other.",
+   "unit_ops": ["dust filtration", "compression", "preheat", "solid oxide stack at 800 degrees C", "exhaust recirculation", "oxygen purity measurement", "thermal cycling between runs"],
+   "maturity": "pilot",
+   "commercial_examples": "MOXIE on the Perseverance rover is the only unit to have run on another planet. Hoffman, Hecht, Rapp and coauthors (Science Advances, 2022) report about 6 to 8 g of oxygen an hour, seven oxygen-producing runs in 2021 totalling about 49.9 g, operation at 800 degrees C with stack currents of 1.2 to 2 A, and a recommended purity above 99.6 percent. The same paper states a scaled system would need about 2 to 3 kg an hour.",
+   "rand": {"new_steps_typical": 3, "solids": false, "balances_pct_typical": 55, "waste_typical": 2, "note": "The chemistry is well behaved and the stack is understood. What is unproven is continuous operation and the compressor, which the paper says would likely be a different type at full scale."},
+   "strengths": [
+    "It worked, repeatedly, on Mars, which no other route in this family can claim",
+    "Purity is high when anode pressure is held above cathode pressure, and carbon dioxide contamination is then negligible",
+    "Nickel oxidation is manageable by recirculating about 6 percent of the carbon monoxide-rich exhaust"
+   ],
+   "watch_outs": [
+    "The scale gap is a factor of several hundred: 6 to 8 g an hour against the 2 to 3 kg an hour a crewed mission needs",
+    "Area-specific resistance rose from under 0.75 to a plateau near 0.9 ohm cm squared, which the authors attribute to thermal stress from heating and cooling between runs rather than to start-up or shutdown",
+    "Long-term continuous operation has not been tested, and the paper names intermittent operation as a major difference from a continuous plant",
+    "Carbon deposition on the cathode if voltage exceeds the carbon Nernst potential can raise resistance or fracture the cell, and the safe voltage window shrinks by 0.027 V for every 30 degrees C of cooling, with up to 10 degrees C of gradient across the stack",
+    "Voltage knowledge is only about plus or minus 15 mV per cell from lead resistance, which is a large share of that window",
+    "Dust is handled by a HEPA intake filter and the paper reports no dust-related failure analysis"
+   ],
+   "failure_modes": [
+    "Coking that raises resistance and eventually cracks a cell",
+    "A cooler cell at the edge of the stack crossing into the carbon-forming region while the average looks safe",
+    "Thermal cycling fatigue, since the authors expect nominal performance for more than 60 cycles and no more"
+   ],
+   "control": "Cell voltage against the carbon Nernst potential with margin for gradient and measurement error, stack temperature at 800 degrees C, anode-to-cathode pressure difference, exhaust recirculation fraction and cycle count. Oxygen purity falls as cathode overpressure rises, so the pressure margin is also the purity control.",
+   "safety": "Hot oxygen and a hot carbon monoxide stream in the same box, at 800 degrees C. Any scaled plant is an oxygen plant with every hazard that implies, in an environment where a leak cannot be walked away from.",
+   "patents": {"note": "Solid oxide electrolysis cell and stack patents are a mature terrestrial family from the fuel cell industry; the Mars-specific art is in compression, filtration and control. No number was verified in this run, so none is quoted.", "examples": []},
+   "first_tests": [
+    "Run continuously for thousands of hours, which the paper names as the untested case",
+    "Map the safe voltage window across the real thermal gradient, not at the mean temperature",
+    "Test the compressor type intended for full scale, since the demonstrated one is not it",
+    "Run a dust challenge to the filter and report the failure mode, which the flight experiment did not"
+   ],
+   "sources": ["hoffman-2022"]
+  },
+  {
+   "id": "ablative-tps-tiling",
+   "name": "Tiled ablative thermal protection",
+   "summary": "A heat shield is built up from machined ablator tiles bonded to a composite or honeycomb carrier, with filled gaps and a sprayed coating, then sized by analysis against arc jet data rather than by full-scale test.",
+   "unit_ops": ["ablator billet manufacture", "tile machining", "adhesive bonding to carrier structure", "gap filling and surface repair", "coating", "arc jet coupon testing", "thermal sizing with margins"],
+   "maturity": "commercial-few",
+   "commercial_examples": "Mahzari et al. describe the Mars 2020 shield as tiled PICA bonded with HT-424 paste adhesive on an aluminium honeycomb carrier with graphite fibre facesheets, gaps filled with RTV-560 and a sprayed NuSil CV-1144-0 coating, at a nominal PICA thickness of 3.18 cm; the backshell is SLA-561V at a uniform 1.27 cm, with Acusil-II on the cone and lid. The ground campaign was six arc jet series at NASA Ames, including 210 W per square centimetre for 33 s and 84 W per square centimetre for 65 s, with surface temperatures of about 1600 to 2100 degrees C and recession of 1.7 to 3 mm.",
+   "rand": {"new_steps_typical": 2, "solids": true, "balances_pct_typical": 70, "waste_typical": 2, "note": "A mature route with a well-exercised supply chain, and the screen reflects that. The risk is not the process but the qualification: the article flies once, and is never tested at full scale before it does."},
+   "strengths": [
+    "Flight heritage, and models that the data say are conservative: MEDLI2 flight data showed PICA and SLA-561V models predicted higher in-depth temperatures than were measured",
+    "Tiling lets a large shield be built from manufacturable billets and lets a defective tile be replaced",
+    "Arc jet conditions can bracket the flight environment for coupons even when the full article cannot be tested"
+   ],
+   "watch_outs": [
+    "Margin is what makes it work, and it is large: aerothermal margins of 1.23 for the heat shield at the maximum location, 1.41 radiative and 1.24 pressure, and 3.0 convective on the backshell, with a factor of safety of 1.1 on thickness and a bondline limit cut from 250 to 177 degrees C",
+    "Even with that, the lowest design factor of safety came out at 1.07 at the PCC lid triangle inner location, below the 1.1 guideline, and was accepted on the argument that the one-dimensional analysis was conservative",
+    "The manufacturing non-conformances are the real story: PICA tile discoloration, gap filler voids larger than allowed and repaired with plugs or surface fills, RTV fencing, NuSil coating that melted and flaked in arc jet tests, Acusil-II as thin as 0.92 inch against 1.00 nominal, and an Acusil-II model that popped out and had to be retested",
+    "A carrier structure failure during static testing of an MSL spare forced a redesign and removed a post-cure step, which is a reminder that the structure under the ablator is also qualification scope",
+    "The PICA FIAT model overpredicted recession at the low condition and underpredicted bondline temperature there by about 15 degrees C, so conservatism is not uniform across conditions"
+   ],
+   "failure_modes": [
+    "Bondline over temperature from a gap or void that inspection passed",
+    "Coating loss changing surface catalysis and emissivity early in entry",
+    "Recession beyond prediction at an off-nominal condition where the model is not conservative"
+   ],
+   "control": "Tile thickness and gap width to drawing, adhesive bondline thickness and void fraction, coating thickness, and the sizing margins themselves as controlled parameters. Verification is by arc jet coupons at bracketing conditions plus instrumented flight data where a predecessor mission provides it.",
+   "safety": "Phenolic dust from machining, isocyanate and silicone chemistry in bonding and filling, and arc jet facility hazards of high voltage, high enthalpy flow and hot test articles.",
+   "patents": {"note": "PICA and SLA-561V are NASA-developed materials with their original patents long issued, and production is licensed to industrial suppliers. No number was verified in this run, so none is quoted.", "examples": []},
+   "first_tests": [
+    "Test the repair, not just the article: build coupons with the plugged voids and surface fills you will actually use",
+    "Bracket the flight condition from both sides, because the model was conservative at one condition and not the other",
+    "Instrument a flight shield, as MEDLI2 did, and feed the data back into the next sizing",
+    "Static-test the carrier structure before committing the ablator layup"
+   ],
+   "sources": ["mahzari-2022"]
+  }
+ ],
+ "decision_guide": [
+  {"if": "A tool or non-structural spare is needed on station now", "prefer": "microgravity-polymer-extrusion", "why": "It is the only route here that has printed functional station parts, and the hardware is 20 kg and 176 W (Cooper, 2019). Accept that properties come back with the part, not with the print."},
+  {"if": "Launch mass over a long mission is the binding constraint", "prefer": "in-space-plastic-recycling", "why": "Cooper (2019) reports that recycling could dramatically reduce initial launch mass, though the document gives no figure, so prove the cycle count on the ground before sizing a mission on it."},
+  {"if": "A structural metal part has to be replaced off Earth", "prefer": "in-space-metal-deposition", "why": "Nothing else makes metal, but every candidate is still at SBIR stage inside a 2000 W rack limit, so plan a ground qualification programme and not a flight demonstration."},
+  {"if": "The product is small, high value and crystallisation-limited", "prefer": "microgravity-fluoride-glass", "why": "Reduced nucleation in low gravity has been reported by two independent groups (Workman and Smith, 1997), but no loss figure supports a performance claim yet, so treat it as physics to settle, not a product."},
+  {"if": "A surface, pad or block is needed and launching mass is impossible", "prefer": "regolith-sintering", "why": "Solar concentration reaches 1350 degrees C and bonds about 6 mm deep in 2 to 3 minutes, but the published area rates are weeks per 100 square metres and no strength number is published yet."},
+  {"if": "Oxygen has to be made from a carbon dioxide atmosphere", "prefer": "co2-solid-oxide-electrolysis", "why": "MOXIE made about 6 to 8 g an hour on Mars at 99.6 percent purity (Hoffman et al., 2022). The gap to 2 to 3 kg an hour, and continuous rather than intermittent duty, is the whole engineering programme."},
+  {"if": "A vehicle has to survive atmospheric entry", "prefer": "ablative-tps-tiling", "why": "It is the only route in this family with flight heritage and models the flight data call conservative. Budget for margin: Mars 2020 carried aerothermal margins of 1.23 to 3.0 and still landed at a design factor of safety of 1.07 in one place."}
+ ],
+ "unexplored": [
+  {"idea": "A microgravity effect large enough to see above process noise", "why_thin": "Cooper (2019) concludes that none of the ISS print observations can be attributed to microgravity, because extruder standoff, printer variability and ordinary additive scatter dominate; until a process is tight enough, the experiment cannot answer the question it was flown to answer.", "source": "cooper-2019"},
+  {"idea": "Separating nucleation in the preform from nucleation during drawing", "why_thin": "Workman and Smith (1997) state it is unclear whether nucleation sites arise in the preform or during drawing, and the diagnostics that would tell them apart can only be used on the ground.", "source": "workman-1997"},
+  {"idea": "Published strength data for sintered regolith", "why_thin": "The NASA Kennedy work reports load-bearing and abrasion testing as planned or in progress with no numeric values, so the whole surface-construction case rests on temperatures reached rather than on strengths achieved.", "source": "hintze-ksc"},
+  {"idea": "Continuous, rather than intermittent, carbon dioxide electrolysis", "why_thin": "Hoffman et al. (2022) expect nominal performance for more than 60 cycles, attribute the resistance rise to thermal cycling, and state that long-term continuous operation has not been tested and that a full plant needs thousands of hours of durability testing.", "source": "hoffman-2022"},
+  {"idea": "Qualifying a heat shield without a full-scale test", "why_thin": "Mars 2020 was sized by one-dimensional analysis on arc jet coupons with margins from 1.23 to 3.0, and one location was accepted below the stated factor of safety guideline on the argument that the analysis was conservative.", "source": "mahzari-2022"},
+  {"idea": "On-orbit non-destructive inspection", "why_thin": "Cooper (2019) names a certification and inspection process and a design properties database as Earth-based capabilities still needed, which means every part made in space today is qualified by a coupon that comes home.", "source": "cooper-2019"}
+ ],
+ "source_list": {
+  "cooper-2019": {
+   "title": "Additive Manufacturing for Human Space Exploration",
+   "publisher": "Ken Cooper, NASA Marshall Space Flight Center, IEEE SoutheastCon, Huntsville, Alabama, via NASA Technical Reports Server",
+   "year": 2019,
+   "url": "https://ntrs.nasa.gov/api/citations/20190030367/downloads/20190030367.pdf"
+  },
+  "workman-1997": {
+   "title": "ZBLAN Fiber Phase B Study (NASA-CR-205020)",
+   "publisher": "Gary L. Workman and Guy A. Smith, University of Alabama in Huntsville, for NASA, via NASA Technical Reports Server",
+   "year": 1997,
+   "url": "https://ntrs.nasa.gov/api/citations/19970023688/downloads/19970023688.pdf"
+  },
+  "hintze-ksc": {
+   "title": "The use of Solar Heating and Heat Cured Polymers for Lunar Surface Stabilization",
+   "publisher": "P. E. Hintze, J. P. Curran and T. A. Back, NASA Kennedy Space Center, via NASA Technical Reports Server accession 20120003574; the document itself prints no date",
+   "year": 2012,
+   "url": "https://ntrs.nasa.gov/api/citations/20120003574/downloads/20120003574.pdf"
+  },
+  "hoffman-2022": {
+   "title": "Mars Oxygen ISRU Experiment (MOXIE) - Preparing for human Mars exploration",
+   "publisher": "Jeffrey A. Hoffman, Michael H. Hecht, Donald Rapp and coauthors, Science Advances 8(35), eabp8636, via PubMed Central",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9432831"
+  },
+  "mahzari-2022": {
+   "title": "Development and Sizing of the Mars 2020 Thermal Protection System",
+   "publisher": "Milad Mahzari, Robin Beck, Helen Hwang, Joshua Monk, Jonathan Morgan (NASA Ames), Joseph Williams (AMA Inc.) and Karl Edquist (NASA Langley), AIAA Aviation, via NASA Technical Reports Server",
+   "year": 2022,
+   "url": "https://ntrs.nasa.gov/api/citations/20220006688/downloads/Development%20and%20Sizing%20of%20the%20Mars%202020%20Thermal%20Protection%20System_AIAA%20Aviation%202022.pdf"
+  },
+  "us11598581": {
+   "title": "US11598581B2, Fabrication of ceramics from celestial materials using microwave sintering and mechanical compression",
+   "publisher": "Trans Astronautica Corp. (inventors James G. Small and Joel C. Sercel), via Google Patents",
+   "year": 2023,
+   "url": "https://patents.google.com/patent/US11598581B2/en"
+  }
+ }
+}

@@ -14,7 +14,7 @@ When citing, please link to the chapter page and name the book and author.
 - [Advice by role](https://firsttonne.com/read/by-role/): what investors, CTOs, engineers and scientists should each take away
 - [Five Gates scorecard](https://firsttonne.com/scorecard/): fifteen questions to grade a project, free PDF
 - [The library](https://firsttonne.com/library/): how the field guides fit together, from the lab bench to the second plant
-- [Find your path](https://firsttonne.com/path/): reading paths by role (investor, board, CTO or founder, engineer, scientist, policy maker) and project stage
+- [Find your path](https://firsttonne.com/path/): reading paths by role (investor, board, founder or CEO, engineer, scientist, policy maker) and project stage
 - [Pilot Optional](https://firsttonne.com/books/pilot-optional/): when to go straight from lab to plant, and what has to replace the pilot
 - [It Works in the Lab](https://firsttonne.com/books/it-works-in-the-lab/): the bench choices that decide whether an invention survives the plant
 - [Free tools](https://firsttonne.com/tools/): techno-economic analysis template, gate checklists, diligence list, decision paper
@@ -56,9 +56,6 @@ When citing, please link to the chapter page and name the book and author.
 - [Go further](https://firsttonne.com/read/go-further/)
 - [About the author](https://firsttonne.com/read/about-the-author/)
 - [The Field Guide](https://firsttonne.com/field-guide/): the book taught on LinkedIn through 2027, two posts a week
-
-
-
 
 <!-- cases:start -->
 ## Deep tech case library
@@ -227,9 +224,9 @@ The calculators and the estimate scorer run in the reader’s own browser; nothi
 
 ### Process route library
 
-Evidence-backed process routes by family: what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored.
+Evidence-backed process routes, one page per process (a process is the thing being made; a route is one way of making it): what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored. The index is searchable by product, unit operation, industry and how proven a route is, and ?q= opens it already searched.
 
-- [Route library](https://firsttonne.com/routes/): every family, and which are covered
+- [Process routes](https://firsttonne.com/routes/): every process covered, searchable (for example https://firsttonne.com/routes/?q=spray+drying)
 - [Crystallisation, filtration and drying](https://firsttonne.com/routes/crystallisation-solids/): Make a solid product with the right purity, crystal form and particle size, then separate, wash and dry it without losing those properties.
 - [Catalytic hydrogenation](https://firsttonne.com/routes/catalytic-hydrogenation/): Add hydrogen across a bond selectively and safely, at a rate the plant can cool, with a catalyst you can recover.
 - [Battery cathode materials: precipitation and calcination](https://firsttonne.com/routes/battery-cathode-synthesis/): Make cathode powder with tight composition, particle size, tap density and low impurities, at tonnes a day, with reproducible electrochemistry.
@@ -269,6 +266,8 @@ Evidence-backed process routes by family: what each route is, where it runs comm
 - [Medical device and diagnostics manufacturing](https://firsttonne.com/routes/medical-device-manufacturing/): Move from prototypes to validated, high-yield production under quality-system rules.
 - [Fuel cell and electrolyser components (MEA, catalyst coating, stacks)](https://firsttonne.com/routes/fuel-cells-electrolyser-components/): Coat and assemble membranes and catalysts with low defects and low platinum-group metal use.
 - [Electrosynthesis and CO2 electroreduction](https://firsttonne.com/routes/electrosynthesis-co2/): Keep current density, selectivity and electrode life at industrial area.
+- [Process wastewater, brine and zero liquid discharge](https://firsttonne.com/routes/wastewater-and-zld/): Treat or reuse the water a new process makes, which is often left out of early TEAs.
+- [Manufacturing for space and extreme environments](https://firsttonne.com/routes/space-and-extreme-manufacturing/): Qualify processes and parts where testing at scale is scarce and failure is costly.
 
 ### Scope of work by seat
 
@@ -317,12 +316,13 @@ Short, sourced answers to the questions people ask about scaling deep tech. Ever
 
 A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.
 
-- [Plant watch](https://firsttonne.com/watch/): 77 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
+- [Plant watch](https://firsttonne.com/watch/): 78 plants on a world map, what moved, follow a plant (RSS: https://firsttonne.com/watch/feed.xml)
 - [Funding calls](https://firsttonne.com/funding/): 8 open grants, loans and auctions with deadlines
 - [ATLab Valenciennes](https://firsttonne.com/watch/orano-med-atlab-valenciennes/): Orano Med, France; status operating
 - [Aclara Metals rare earth metals and alloys demonstration plant](https://firsttonne.com/watch/aclara-huachipato-ree-metals/): Aclara Metals SpA, a 50-50 joint venture of Aclara Resources and CAP S.A., Chile; status ramping
 - [Afrigen mRNA technology transfer hub](https://firsttonne.com/watch/afrigen-mrna-hub/): Afrigen Biologics, with the World Health Organization and the Medicines Patent Pool, South Africa; status operating
 - [AirPlant One e-jet fuel plant](https://firsttonne.com/watch/twelve-airplant-one/): Twelve, United States; status commissioning
+- [Arcadia lithium sulphate plant](https://firsttonne.com/watch/prospect-lithium-zimbabwe-sulphate/): Prospect Lithium Zimbabwe (Huayou Cobalt), Zimbabwe; status ramping
 - [Avantium FDCA flagship plant](https://firsttonne.com/watch/avantium-delfzijl-fdca/): Avantium, Netherlands; status ramping
 - [BAM-2 silicon-carbon materials factory](https://firsttonne.com/watch/group14-bam2/): Group14 Technologies, United States; status building
 - [BioNTech Kigali mRNA manufacturing site](https://firsttonne.com/watch/biontech-kigali/): BioNTech Rwanda, Rwanda; status commissioning

@@ -143,11 +143,11 @@ def nextstep(path):
                    'Describe what you are building and the matcher picks the cases closest to it, with the decisions most at risk at your gate. Instant, no AI, nothing stored.',
                    [('/cases/match/','Find cases like mine'),('/cases/method/','How the cases are coded')])
 
-    # A process family in the route library.
+    # One process in the route library (a process, in plain words; a route is one way of doing it).
     if path.startswith('/routes/') and path!='/routes/':
         return _nx('Where to next','Compare the routes,<br><em>then check the gate.</em>',
-                   'Every family in the library lists its routes, what each one is good and bad at, the branches nobody has published, and the sources behind all of it.',
-                   [('/routes/','All the process families'),('/estimate/','Score your estimate')])
+                   'Every process lists the routes in use, what each one is good and bad at, the branches nobody has published, and the sources behind all of it.',
+                   [('/routes/','All the processes'),('/estimate/','Score your estimate')])
 
     # A sourced answer.
     if path.startswith('/answers/') and path!='/answers/':
@@ -248,7 +248,7 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <link rel="preload" href="/assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=47">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/css/site.css?v=48">{head}{'' if path=='/404.html' else ld_json(path,full,desc,ld)}
 </head>
 <body{f' class="{bodycls}"' if bodycls else ''}>
 <a class="skip" href="#main">Skip to content</a>
@@ -693,7 +693,7 @@ _AB = _about_counts()
 _ab_cards = ''.join(f'<a class="rcard" href="{u}"><span class="rc-k">{k}</span><b>{t}</b><span class="rc-t">{d}</span></a>' for u, k, t, d in [
     ('/', 'Sourced &middot; about a minute', 'The scale-up assistant', 'Ask in your own words and get a sourced briefing: a verdict, the numbers run by published calculators, and the closest real cases.'),
     ('/cases/', f'{_AB["cases"]} cases &middot; {_AB["sectors"]} sectors', 'The case library', 'Public scale-ups coded the same way: what happened, the gate where it was decided, and the hard numbers where they are public.'),
-    ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} families', 'Process routes', 'For a given chemistry or process, the routes in commercial use, how each one fails at scale and what to test first.'),
+    ('/routes/', f'{_AB["routes"]} routes &middot; {_AB["fams"]} processes', 'Process routes', 'For a given product or process, the routes in commercial use, how each one fails at scale and what to test first. Searchable by product, unit operation and how proven a route is.'),
     ('/library/', f'4 books &middot; {_AB["chapters"]} chapters', 'The four books', 'It Works in the Lab, Pilot Optional, First of a Kind and Scaling Sold Separately, from the bench to the second plant. All free to read online.'),
     ('/scope/', f'{_AB["deliv"]} deliverables &middot; {_AB["answers"]} answers', 'Scope of work and answers', 'What each seat owes the project at each of the five gates, and short answers to the questions people ask most, each with its source.'),
     ('/tools/', f'{_AB["reports"]} government reports, full text', 'Tools and sources', 'Calculators, the Five Gates scorecard, an estimate checker and a red-team review of your deck or plan, backed by public audit reports.')])

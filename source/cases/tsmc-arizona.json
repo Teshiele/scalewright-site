@@ -90,13 +90,24 @@
    "publisher": "Tom’s Hardware",
    "date": "2023",
    "url": "https://www.tomshardware.com/news/tsmc-postpones-mass-production-at-arizona-fab-to-2025"
+  },
+  {
+   "title": "Biden-Harris Administration Announces CHIPS Incentives Award to TSMC Arizona",
+   "publisher": "U.S. Department of Commerce",
+   "date": "2024-11-15",
+   "url": "https://www.commerce.gov/node/6986"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The process was proven; the first plant in a new country had to build a workforce and supply base.",
  "metrics": {
+  "cost_plan_usd_m": 65000,
+  "public_money": "yes",
   "delay_years": 1,
   "nameplate": "reached",
-  "public_money": "yes"
+  "min": [
+   "cost_plan_usd_m"
+  ],
+  "note": "US Department of Commerce, 15 November 2024, on finalising the CHIPS award: up to US$6.6bn of direct funding and up to US$5bn of proposed loans, against a company investment of \"more than $65 billion\" in three greenfield leading-edge fabs in Phoenix. The $65bn is the company's announced investment across all three fabs, not an audited cost and not the cost of the first fab, so it is recorded as a lower bound and no final cost or cost growth is coded. The same announcement says the first facility was \"on track\" to fully open in early 2025 and that early production yields there were on par with comparable fabs in Taiwan. The one-year delay already recorded comes from the 2023 reporting of the slip from 2024 to 2025."
  }
 }

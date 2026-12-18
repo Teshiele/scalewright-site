@@ -359,7 +359,7 @@
     var T = j.route_table || []; if (!T.length) return '';
     return '<div class="ablk ascale"><p class="kk">Routes compared</p><div class="ascw"><table class="asct"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Strength</th><th>Watch-out</th><th>First test</th></tr></thead><tbody>' +
       T.map(function (r) { return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.maturity) + '</td><td>' + inline(r.screen, j.sources) + '</td><td>' + inline(r.strength, j.sources) + '</td><td>' + inline(r.watch_out, j.sources) + '</td><td>' + inline(r.first_test, j.sources) + '</td></tr>'; }).join('') +
-      '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Open the route library</a>.</p></div>';
+      '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Compare the process routes</a>.</p></div>';
   }
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';

@@ -2,7 +2,15 @@
  "family": "exothermic-liquid-reactions",
  "title": "Fast and strongly exothermic liquid-phase reactions",
  "challenge": "Run a reaction that releases heat faster than a large vessel can remove it, at a scale where the cooling surface per unit of volume has fallen away.",
- "industries": "Fine chemicals, pharmaceuticals, agrochemicals, surfactants, explosives and energetic materials, polymers",
+ "industries": [
+  "fine chemicals",
+  "pharmaceuticals",
+  "agrochemicals",
+  "surfactants",
+  "explosives",
+  "energetic materials",
+  "polymers"
+ ],
  "updated": "2026-12-16",
  "why_it_matters": "The chemistry does not change with scale; the heat balance does. Heat generated goes with volume and heat removed goes with surface, so a reaction that is comfortable in a flask can be uncontrollable in a vessel. Batch reactors have an inadequate heat transfer area of about 20 to 100 square metres per cubic metre, which is the starting point of every flow-chemistry argument. The route you choose decides how much unreacted material is sitting in the vessel when the cooling fails, and that inventory, not the chemistry, is what decides whether a failure is an off-spec batch or an explosion. At T2 Laboratories a 2,450-gallon batch reactor exploded with a force equivalent to about 1,400 pounds of TNT, killing four people and injuring 32, because a second exotherm began only about 40 degrees Fahrenheit above the intended one and the cooling could not hold the gap.",
  "evidence_ids": [

@@ -21,7 +21,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '43'
+V = '44'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -410,7 +410,7 @@ ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
 _CBS = {c['slug']: c for c in data['cases']}
 WPL, WCL, WCH = watch_build.build_pages(gen, OUT, SITE, RHEAD, api, L['sector'], L['fail'], _CBS)
 NPF, NPP = patents_build.build_pages(gen, OUT, SITE, RHEAD, PFAMS, _RF, None, {p['slug']: p for p in WPLANTS}) if PFAMS else (0, 0)
-print(f'routes: {nfam} families, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
+print(f'routes: {nfam} processes, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # ---------------- /evidence/: one door into the four libraries ----------------
 # Tesh, 2026-12-16: nine menu items left new visitors lost. The menu now has five, and this page is the
@@ -422,8 +422,8 @@ _doors = [
      'Real scale-ups, coded the same way: what happened, the gate where it was decided, the numbers where they are public.',
      'Use it when you want to know who has been here before.',
      [('/cases/match/', 'Find cases like mine'), ('/cases/?gate=D', 'Plants that struggled to start up')]),
-    ('/routes/', f'{nroutes} routes in {nfam} families', 'Process routes',
-     'For a given chemistry or process, the routes on the table, where each runs commercially, how it fails and what to test first.',
+    ('/routes/', f'{nroutes} routes across {nfam} processes', 'Process routes',
+     'For a given product or process, the routes on the table, where each runs commercially, how it fails and what to test first. Search it by product, unit operation or how proven a route is.',
      'Use it when you are choosing how to make something at scale.',
      [('/ask/?role=engineer&q=Should%20my%20process%20run%20batch%20or%20continuous%20at%20full%20scale%3F%20Compare%20the%20routes%20in%20the%20library%20and%20tell%20me%20what%20decides%20it.', 'Batch or continuous?'), ('/ask/?role=engineer&q=Compare%20the%20routes%20for%20my%20process%3A%20which%20are%20proven%20at%20scale%2C%20how%20do%20they%20fail%2C%20and%20what%20should%20I%20test%20first%3F', 'Compare routes for my process')]),
     ('/scope/', f'{ndel} deliverables for {nseat} seats', 'What to deliver at each gate',
@@ -487,8 +487,8 @@ if os.path.exists(ll_path):
     if api:
         W.append(f'- [Ask the assistant]({SITE}/ask/): a question about your own project, answered from the books, the case library, the route library and public reports, with sources')
     W += ['', '### Process route library', '',
-          'Evidence-backed process routes by family: what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored.', '',
-          f'- [Route library]({SITE}/routes/): every family, and which are covered']
+          'Evidence-backed process routes, one page per process (a process is the thing being made; a route is one way of making it): what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored. The index is searchable by product, unit operation, industry and how proven a route is, and ?q= opens it already searched.', '',
+          f'- [Process routes]({SITE}/routes/): every process covered, searchable (for example {SITE}/routes/?q=spray+drying)']
     for f in fams:
         W.append(f'- [{f["title"]}]({SITE}/routes/{f["id"]}/): {f["challenge"]}')
     W += ['', '### Scope of work by seat', '',
