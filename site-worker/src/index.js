@@ -3,6 +3,7 @@
 // checks the sign-in before it sends any page outside the public shop window.
 import { gate, withAccountLink, logView } from './gate.js';
 import { fillCounts } from './counts.js';
+import { isJobsPath, jobsPage } from './jobs.js';
 
 const HOME = 'firsttonne.com';
 
@@ -83,10 +84,22 @@ export default {
       return out;
     }
 
-    const res = await env.ASSETS.fetch(request);
+    // Scale-up jobs: the list and each live role are drawn from the account store (public pages).
+    if (request.method === 'GET' && isJobsPath(path)) {
+      const jr = await jobsPage(request, env, url, ctx);
+      if (jr && !(jr.headers.get('Content-Type') || '').includes('text/html')) return withHeaders(jr, path, url.hostname);
+      if (jr) return finish(jr, request, env, ctx, url, path);
+    }
+
+    return finish(await env.ASSETS.fetch(request), request, env, ctx, url, path);
+  },
+};
+
+async function finish(res, request, env, ctx, url, path) {
+    {
     // On the preview copy, point pages and scripts at the preview service. Pages also get the account link.
     const api = apiOf(env), type = res.headers.get('Content-Type') || '';
-    const isHtml = res.status === 200 && type.includes('text/html');
+    const isHtml = (res.status === 200 || res.status === 410) && type.includes('text/html');
     if (isHtml || (api !== LIVE_API && res.status === 200 && /javascript/.test(type))) {
       let body = await res.text();
       if (api !== LIVE_API) body = body.split(LIVE_API).join(api);
@@ -99,5 +112,5 @@ export default {
       return out;
     }
     return withHeaders(res, path, url.hostname);
-  },
-};
+    }
+}

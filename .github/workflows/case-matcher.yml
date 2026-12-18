@@ -65,6 +65,19 @@ jobs:
             printf '\n[[d1_databases]]\nbinding = "APP"\ndatabase_name = "%s"\ndatabase_id = "%s"\n' "$APPDB" "$ID" >> wrangler.toml; echo "Account and share-link store bound: $APPDB."
             npx wrangler d1 execute "$APPDB" --remote --yes --file app-schema.sql
           else echo "Could not create the share-link store (the token may lack D1 access); deploying without sharing."; fi
+      - name: Create and bind the private CV store for the jobs board (R2)
+        if: env.HAS_TOKEN == 'true'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CVSB: ${{ github.ref == 'refs/heads/main' && 'first-tonne-cvs' || 'first-tonne-cvs-preview' }}
+        # Private bucket: no public address and no custom domain. If the token cannot use R2 (or R2 is not enabled on
+        # the account yet), the Worker deploys without it and CV uploads stay off; everything else works.
+        run: |
+          has() { npx wrangler r2 bucket list 2>/dev/null | grep -qE "(^|[[:space:]])$CVSB([[:space:]]|$)"; }
+          has || npx wrangler r2 bucket create "$CVSB" >/dev/null 2>&1 || true
+          if has; then printf '\n[[r2_buckets]]\nbinding = "CVS"\nbucket_name = "%s"\n' "$CVSB" >> wrangler.toml; echo "CV store bound: $CVSB."; else echo "No CV store (the token may lack R2 access, or R2 is not enabled); CV uploads stay off."; fi
       - name: Deploy
         if: env.HAS_TOKEN == 'true'
         uses: cloudflare/wrangler-action@v3

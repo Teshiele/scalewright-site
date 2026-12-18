@@ -1,0 +1,70 @@
+/* Scale-up jobs board (/jobs/, /jobs/<id>/, the firm portal's Jobs section and the owner's Jobs panel). Rows, not cards. */
+.jb-hero .lede{max-width:52ch}
+.jb-cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.jb-wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:start}
+.jb-head{display:flex;align-items:baseline;justify-content:space-between}
+.jb-n{font:500 13px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;color:var(--mute);margin-left:8px}
+.jb-f{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 6px;align-items:center}.jb-f input[type=search]{grid-column:1/-1}.jb-f .jb-tick{display:flex;gap:8px;align-items:center;margin:0}.jb-f .jb-tick input{width:auto}.jb-f #jf-clear{justify-self:start}
+.jb-f input,.jb-f select{width:100%;min-width:0;font:400 15px/1.2 Grotesk,sans-serif;color:var(--paper);background:var(--ink2);border:1px solid var(--line);border-radius:2px;padding:11px 10px}
+.jb-l{list-style:none;margin:0;padding:0;border-top:2px solid var(--paper)}
+.jb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;border-bottom:1px solid var(--line);padding:18px 0}
+.jb a{display:grid;gap:4px;text-decoration:none;color:inherit}
+.jb a:hover .jb-t{color:var(--o)}
+.jb-t{font:600 20px/1.3 Grotesk,sans-serif}
+.jb-e{color:var(--paper)}
+.jb-m{font-size:15px;color:var(--soft)}
+.jb-c{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.jb-c i{font:500 12px/1 Plex,ui-monospace,monospace;letter-spacing:.04em;font-style:normal;color:var(--soft);border-left:2px solid var(--o);padding:3px 8px}
+.jb-c i.jb-pay{border-left-color:#3DDC97;color:var(--paper)}
+.jb time{font:500 12px/1.4 Plex,ui-monospace,monospace;color:var(--mute);white-space:nowrap;padding-top:4px}
+.jb-none{border:1px dashed var(--line);padding:22px 22px 6px;margin:18px 0}
+.jb-nf{margin-top:16px}
+.jb-how{padding-left:20px;margin:0 0 18px}.jb-how li{margin:0 0 12px;font-size:16px;line-height:1.5}
+.jb-me h3{font:600 16px/1.3 Grotesk,sans-serif;margin:26px 0 10px;color:var(--paper)}
+.jbme-g{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px}
+.jb-me .aform{max-width:none;margin:0;background:none;border:0;padding:0}
+.jb-me input:not([type=checkbox]),.jb-me select,.jb-me textarea,.jb-apply input:not([type=checkbox]),.jb-apply textarea,.jbp input:not([type=checkbox]),.jbp select,.jbp textarea,.jba input,.jba textarea{width:100%;box-sizing:border-box;font:400 16px/1.4 Grotesk,sans-serif;color:var(--paper);background:var(--ink);border:1px solid var(--line);border-radius:2px;padding:11px 12px;margin:0 0 6px}
+.jb-me textarea,.jb-apply textarea,.jbp textarea{min-height:0;resize:vertical}
+.jb-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.jb-tick{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;margin:14px 0}
+.jb-tick input{margin-top:4px;flex:none;width:18px;height:18px;accent-color:var(--o)}
+.jb-row{border-top:1px solid var(--line);padding:12px 0}
+.jb-log{padding-left:18px;color:var(--soft)}
+.jbfile{cursor:pointer}
+.jb-note{border-left:3px solid #FFB547;padding:8px 12px;background:var(--ink2)}
+.jb-done{border-left:3px solid #3DDC97;padding:10px 14px;background:var(--ink2)}
+/* one role */
+.jbv h1{font:700 clamp(30px,4.4vw,52px)/1.1 Grotesk,sans-serif;margin:0 0 10px;max-width:24ch}
+.jbv-e{font-size:20px;margin:0 0 20px}
+.jbv-conf{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border:1px solid var(--line);padding:4px 7px;margin-left:6px;vertical-align:middle}
+.jbv-g{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px;align-items:start;margin-top:26px}
+.jbv-d{font-size:17px;max-width:68ch}.jbv-d ul{padding-left:22px}
+.jbv-s{position:sticky;top:96px}
+.jbv-f{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0 0 22px;padding:16px 0;border-top:2px solid var(--paper);border-bottom:1px solid var(--line);font-size:15px}
+.jbv-f dt{font:500 11px/1.9 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}.jbv-f dd{margin:0}
+#jbapply{margin:0 0 14px}
+.jb-apply{border:1px solid var(--line);padding:16px;background:var(--ink2)}
+.jb-to{font-size:15px;margin:0 0 14px}.jb-to b{font-size:18px}
+/* firm portal */
+.jbp{margin:8px 0 0}
+.jbp-r{border-top:1px solid var(--line);padding:14px 0}
+.jbp-r:last-child{border-bottom:1px solid var(--line)}
+.jbp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.jbp-h b{font-size:17px}
+.jbp-st{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;padding:4px 7px;border:1px solid currentColor}
+.jbp-st.live{color:#3DDC97}.jbp-st.pending{color:#FFB547}.jbp-st.rejected{color:#FF6B6B}.jbp-st.closed{color:var(--mute)}
+.jbp details{margin:8px 0}
+.jbp summary{cursor:pointer;font-size:15px}
+.jba{border-left:2px solid var(--line);padding:4px 0 4px 14px;margin:12px 0}
+.jba.shortlisted{border-left-color:#3DDC97}.jba.declined{opacity:.6}
+.jbchk{border:1px solid var(--line);padding:12px 14px;margin:12px 0;font-size:15px}
+.jbchk.warn{border-color:#FFB547}
+.jbchk ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:900px){.jb-wrap,.jbv-g,.jbme-g{grid-template-columns:1fr;gap:28px}.jb-f{grid-template-columns:1fr 1fr}.jbv-s{position:static}}
+@media (max-width:520px){.jb{grid-template-columns:1fr}.jb time{padding:0}.jb-2{grid-template-columns:1fr}}
+/* Button rows in the job profile, firm portal and apply box: wrap, never spill into the next column. */
+.jb-me .mrow,#mkjobs .mrow,.jbv .mrow{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:flex-start}.jb-me .mrow .btn,#mkjobs .mrow .btn,.jbv .mrow .btn{width:auto;min-width:0;flex:0 0 auto;padding-left:22px;padding-right:22px}
+/* Firm post form: full-width fields, two columns where paired. */
+.jbpf input:not([type=checkbox]):not([type=radio]),.jbpf select,.jbpf textarea{width:100%;box-sizing:border-box;font:400 15px/1.3 Grotesk,sans-serif;color:var(--paper);background:var(--ink);border:1px solid var(--line);border-radius:2px;padding:11px 10px}
+.jbpf .ail{display:block;margin:14px 0 6px}.jbpf .jb-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.jbpf textarea#jf-d{min-height:220px}.jbpf .jb-tick{display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:14px}
+.jbpf .jb-tick input{width:auto;margin-top:3px}

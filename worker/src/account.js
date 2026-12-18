@@ -3,6 +3,7 @@
 // The browser keeps a session token in localStorage and sends it as a Bearer token; only its hash is stored.
 import LIB from './library.json';
 import { forget as forgetMakers } from './makers.js';
+import { forget as forgetJobs } from './jobs.js';
 
 const enc = new TextEncoder();
 const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
@@ -199,6 +200,8 @@ export async function setDigest(env, u, body) {
   return { ok: true };
 }
 export async function deleteAccount(env, u) {
+  // The jobs board first: its CV files live in the R2 store, outside the database batch below.
+  await forgetJobs(env, u.id);
   await env.APP.batch([
     env.APP.prepare('DELETE FROM projects WHERE user_id = ?1').bind(u.id),
     env.APP.prepare('DELETE FROM watch_prefs WHERE user_id = ?1').bind(u.id),
