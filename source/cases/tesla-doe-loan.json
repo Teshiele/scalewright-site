@@ -68,6 +68,12 @@
  ],
  "sources": [
   {
+   "title": "Loan Programs Office project poster: Tesla Motors, Fremont, California",
+   "publisher": "U.S. Department of Energy, Loan Programs Office",
+   "date": "2015-08",
+   "url": "https://www.energy.gov/sites/default/files/2015/08/f26/DOE-LPO_Project-Posters_ATVM_Tesla.pdf"
+  },
+  {
    "title": "Tesla repays $465 million loan nine years early",
    "publisher": "Christian Science Monitor",
    "date": "2013-05-23",
@@ -90,6 +96,6 @@
  "gate_note": "The investment decision was funded by public debt with milestones, then refinanced as the product sold.",
  "metrics": {
   "public_money": "yes",
-  "note": "$465 million DOE loan (2010), repaid in full in May 2013."
+  "note": "$465 million DOE loan (2010), repaid in full in May 2013. The primary record is DOE's own Loan Programs Office project poster for the Fremont loan: USD 465m issued January 2010 against advanced vehicle manufacturing at Fremont, with about 1,500 permanent United States jobs, about 5.87 million gallons of gasoline saved a year and about 52,000 tonnes of CO2 avoided a year. The poster states no repayment date, no repaid amount and no interest or premium paid to the government, so the early repayment that defines this case in the trade press is not evidenced by the lender's own published sheet. public_money stays yes with the loan figure and no repayment figure coded. GAO-11-145 on ATVM oversight was rate-limited when this run tried it and is the next source owed to this case."
  }
 }
