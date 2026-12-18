@@ -1,0 +1,128 @@
+{
+ "slug": "hazer-commercial-demonstration-plant",
+ "title": "Hazer's demonstration plant: thirteen months lost to one alloy",
+ "org": "Hazer Group Limited",
+ "tech": "Methane pyrolysis of biogas over an iron ore catalyst, making hydrogen and solid graphitic carbon",
+ "sector": "hydrogen",
+ "country": "Australia",
+ "years": "2020–2026",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "quality",
+  "policy",
+  "partner"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Hazer built its first fully integrated plant at the Woodman Point wastewater treatment facility in Munster, Western Australia, to turn biogas that would otherwise be flared into hydrogen and synthetic graphite. The chemistry was not what delayed it. A flaw found in the reactor shell in late 2021 sent fabrication back to the start; a heat exchanger then failed its final heat treatment in July 2022 because the exotic alloy supplied was defective although it had passed testing, and remaking that equipment took about thirteen months of close monitoring. A fuel cell ordered in the third quarter of 2020, before an Australian standard for it existed, could not be certified once the 2021 standard appeared, and in the third quarter of 2023 Hazer gave up and bought a unit that was already approved in the state. First hydrogen and graphite were announced in January 2024.",
+ "timeline": [
+  [
+   "Q3 2020",
+   "Fuel cell ordered, before an Australian standard for it exists."
+  ],
+  [
+   "Late 2021",
+   "An unrecoverable flaw is found in the reactor shell; fabrication restarts."
+  ],
+  [
+   "June 2022",
+   "Construction and commissioning announced complete; first gas introduced for a cold reactor phase."
+  ],
+  [
+   "July 2022",
+   "A heat exchanger fails final heat treatment; the supplied exotic material is judged defective."
+  ],
+  [
+   "October 2022",
+   "The supplier's materials are ruled non-compliant and re-ordered elsewhere; remaking takes about thirteen months."
+  ],
+  [
+   "Q3 2023",
+   "Approval of the original fuel cell judged unachievable; it is replaced with an already-approved unit."
+  ],
+  [
+   "October 2023",
+   "About 101,500 hours worked on site with no injuries."
+  ],
+  [
+   "January 2024",
+   "First hydrogen and graphite production announced."
+  ],
+  [
+   "October 2026",
+   "The plant is between production campaigns while new equipment is designed for installation and testing in 2027."
+  ]
+ ],
+ "lessons": [
+  "A first-of-a-kind plant is usually late because of one long-lead item, not because of its chemistry.",
+  "An exotic alloy needs a supplier with experience in that alloy, and your own people in the fabrication shop; a third-party inspection certificate is not the same as a part that works.",
+  "Order equipment that is already certified where you will operate it, even at a higher price, because a standard published after you order can be applied to what you have already bought.",
+  "Design the plant to use as few exotic materials as you can get away with."
+ ],
+ "questions": [
+  "Which single item on our critical path has the longest lead time, and what happens to the schedule if it has to be remade?",
+  "Has the supplier of our most demanding material made that alloy before, for this duty?",
+  "Will our own staff be in the fabrication shop, or are we relying on third-party inspection?",
+  "Is every bought-in package already approved by the regulator in the jurisdiction where the plant will run?"
+ ],
+ "lesson": "A first-of-a-kind plant is usually late because of one long-lead item, not because of its chemistry.",
+ "chapters": [
+  7,
+  12,
+  20
+ ],
+ "keywords": [
+  "hydrogen",
+  "methane pyrolysis",
+  "Hazer",
+  "graphite",
+  "biogas",
+  "Western Australia",
+  "ARENA",
+  "first of a kind",
+  "long lead items",
+  "fabrication"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "delay_years": 2,
+  "approx": [
+   "delay_years"
+  ],
+  "note": "CSIRO's HyResource entry puts the plant at about 100 tonnes a year of hydrogen and 380 tonnes a year of synthetic graphite, with an estimated capital cost of AUD 23 to 25 million, up to AUD 9.41 million committed by ARENA and a conditional AUD 6.2 million awarded in December 2024 from the Lower Carbon Grants Program. No source converts those figures to US dollars, so no cost field is coded. The slip is taken as the gap between construction and commissioning being announced complete in June 2022 and first hydrogen and graphite being announced in January 2024, which is about nineteen months, and is marked approximate because the June 2022 milestone covered a cold reactor phase rather than hot operation. Nameplate is recorded as partly, because the plant has produced both products but was still between campaigns in October 2026 with new equipment planned for 2027, and no source states a sustained run at the design rate."
+ },
+ "sources": [
+  {
+   "title": "Hazer Commercial Demonstration Plant: lessons learned report 3",
+   "publisher": "Australian Renewable Energy Agency",
+   "date": "2024-07-01",
+   "url": "https://arena.gov.au/assets/2024/07/Hazer-Commercial-Demo-Plant-Lessons-Learned-Report-3.pdf"
+  },
+  {
+   "title": "Hazer Commercial Demonstration Plant: lessons learned report 1",
+   "publisher": "Australian Renewable Energy Agency",
+   "date": "2024-07-01",
+   "url": "https://arena.gov.au/assets/2024/07/Hazer-Commercial-Demo-Plant-Lessons-Learned-Report-1.pdf"
+  },
+  {
+   "title": "Hazer Commercial Demonstration Plant",
+   "publisher": "CSIRO HyResource",
+   "date": "2026-10-11",
+   "url": "https://research.csiro.au/hyresource/hazer-commercial-demonstration-plant"
+  }
+ ],
+ "checked": "2026-12-18"
+}
