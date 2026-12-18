@@ -1,123 +1,130 @@
 {
-  "slug": "boundary-dam-ccs",
-  "title": "Boundary Dam 3: the first full-scale coal carbon capture unit and its long ramp",
-  "org": "SaskPower",
-  "tech": "Post-combustion amine carbon capture on a coal power unit",
-  "sector": "carbon",
-  "country": "Canada",
-  "years": "2011–2024",
-  "stage": "first-plant",
-  "gate": "D",
-  "gates_at_risk": [
-    "E"
+ "slug": "boundary-dam-ccs",
+ "title": "Boundary Dam 3: the first full-scale coal carbon capture unit and its long ramp",
+ "org": "SaskPower",
+ "tech": "Post-combustion amine carbon capture on a coal power unit",
+ "sector": "carbon",
+ "country": "Canada",
+ "years": "2011–2024",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "engineer",
+  "policy",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "ai-data"
+ ],
+ "summary": "Boundary Dam Unit 3 in Saskatchewan became the world’s first commercial-scale coal power unit with carbon capture in 2014, designed to capture about 1 million tonnes of CO2 a year. Equipment problems kept capture well below design in its early years, and later reports showed it still capturing less than promised. It remains running, and the lessons fed the design of later capture units.",
+ "timeline": [
+  [
+   "2011",
+   "Construction begins on a retrofitted coal unit with amine-based capture."
   ],
-  "outcome": "setbacks",
-  "failures": [
-    "ramp-up",
-    "scale-physics",
-    "unit-economics"
+  [
+   "October 2014",
+   "Starts operation as the first commercial-scale coal unit with carbon capture."
   ],
-  "roles": [
-    "engineer",
-    "policy",
-    "investor",
-    "board"
+  [
+   "2015",
+   "SaskPower acknowledges equipment problems that keep capture far below its design rate."
   ],
-  "topics": [
-    "ai-data"
-  ],
-  "summary": "Boundary Dam Unit 3 in Saskatchewan became the world’s first commercial-scale coal power unit with carbon capture in 2014, designed to capture about 1 million tonnes of CO2 a year. Equipment problems kept capture well below design in its early years, and later reports showed it still capturing less than promised. It remains running, and the lessons fed the design of later capture units.",
-  "timeline": [
-    [
-      "2011",
-      "Construction begins on a retrofitted coal unit with amine-based capture."
-    ],
-    [
-      "October 2014",
-      "Starts operation as the first commercial-scale coal unit with carbon capture."
-    ],
-    [
-      "2015",
-      "SaskPower acknowledges equipment problems that keep capture far below its design rate."
-    ],
-    [
-      "2023–2024",
-      "Reports show capture still below the original 90 percent target over long periods."
-    ]
-  ],
-  "lessons": [
-    "The first unit of a new system is where you learn what breaks; plan and pay for that learning.",
-    "Report performance honestly against design; a credible record matters more than a launch headline.",
-    "A capture plant is a chemical plant attached to a power plant; staff and maintain it like one."
-  ],
-  "questions": [
-    "What did we promise in availability and capture rate, and what are we measuring?",
-    "Who owns the fixes, and is the budget for them in the plan?",
-    "What lessons are we recording for the next unit?"
-  ],
-  "lesson": "Plan and pay for the learning that a first unit always needs.",
-  "chapters": [
-    10,
-    11,
-    13
-  ],
-  "tools": [
-    "checklists"
-  ],
-  "keywords": [
-    "carbon capture",
-    "CCS",
-    "amine",
-    "coal",
-    "power plant",
-    "Saskatchewan",
-    "retrofit",
-    "capture rate",
-    "CO2"
-  ],
-  "sources": [
-    {
-      "title": "SaskPower admits to problems at first full-scale carbon capture project at Boundary Dam plant",
-      "publisher": "POWER Magazine",
-      "date": "2015",
-      "url": "https://www.powermag.com/saskpower-admits-to-problems-at-first-full-scale-carbon-capture-project-at-boundary-dam-plant/"
-    },
-    {
-      "title": "Sask.’s Boundary Dam carbon capture project underperforming: report",
-      "publisher": "CTV News",
-      "date": "2024",
-      "url": "https://regina.ctvnews.ca/sask-s-boundary-dam-carbon-capture-project-underperforming-report-1.6870521"
-    },
-    {
-      "title": "Missed emissions goals at Sask. carbon capture project raising questions",
-      "publisher": "CBC News",
-      "date": "2024",
-      "url": "https://www.cbc.ca/1.7191867"
-    },
-    {
-      "title": "Boundary Dam fact sheet: carbon dioxide capture and storage project",
-      "publisher": "MIT Carbon Capture and Sequestration Technologies program",
-      "date": "2016-09",
-      "url": "https://sequestration.mit.edu/tools/projects/boundary_dam.html"
-    },
-    {
-      "title": "Boundary Dam’s price tag increases 9 percent to $1.36 billion",
-      "publisher": "ExchangeMonitor (GHG Monitor)",
-      "date": "2014-03-17",
-      "url": "https://www.exchangemonitor.com/boundary-dame28099s-price-tag-increases-9-percent-to-136-billion/"
-    }
-  ],
-  "checked": "2026-12-16",
-  "gate_note": "The unit was commissioned on time but took years to approach steady operation at its design capture rate.",
-  "metrics": {
-    "public_money": "yes",
-    "nameplate": "partly",
-    "cost_growth_pct": 15,
-    "delay_years": 0.5,
-    "approx": [
-      "cost_growth_pct",
-      "delay_years"
-    ],
-    "note": "In Canadian dollars: original cost C$1.3 billion, total C$1.5 billion, of which C$800 million for the capture process and C$500 million for the power unit retrofit; C$240 million from the federal government (MIT CCS project database, closed September 2016). The overrun was on the power unit, not the capture plant (SaskPower, reported March 2014). Expected online April 2014; capture started October 2014, fully operational end 2016. Capacity 1 Mt CO2 a year at 90% capture."
+  [
+   "2023–2024",
+   "Reports show capture still below the original 90 percent target over long periods."
+  ]
+ ],
+ "lessons": [
+  "The first unit of a new system is where you learn what breaks; plan and pay for that learning.",
+  "Report performance honestly against design; a credible record matters more than a launch headline.",
+  "A capture plant is a chemical plant attached to a power plant; staff and maintain it like one."
+ ],
+ "questions": [
+  "What did we promise in availability and capture rate, and what are we measuring?",
+  "Who owns the fixes, and is the budget for them in the plan?",
+  "What lessons are we recording for the next unit?"
+ ],
+ "lesson": "Plan and pay for the learning that a first unit always needs.",
+ "chapters": [
+  10,
+  11,
+  13
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "carbon capture",
+  "CCS",
+  "amine",
+  "coal",
+  "power plant",
+  "Saskatchewan",
+  "retrofit",
+  "capture rate",
+  "CO2",
+  "availability"
+ ],
+ "sources": [
+  {
+   "title": "BD3 Status Update: Q4 2024",
+   "publisher": "SaskPower",
+   "date": "2025-01-21",
+   "url": "https://saskpower.com/about-us/our-company/blog/2025/bd3-status-update-q4-2024"
+  },
+  {
+   "title": "SaskPower admits to problems at first full-scale carbon capture project at Boundary Dam plant",
+   "publisher": "POWER Magazine",
+   "date": "2015",
+   "url": "https://www.powermag.com/saskpower-admits-to-problems-at-first-full-scale-carbon-capture-project-at-boundary-dam-plant/"
+  },
+  {
+   "title": "Sask.’s Boundary Dam carbon capture project underperforming: report",
+   "publisher": "CTV News",
+   "date": "2024",
+   "url": "https://regina.ctvnews.ca/sask-s-boundary-dam-carbon-capture-project-underperforming-report-1.6870521"
+  },
+  {
+   "title": "Missed emissions goals at Sask. carbon capture project raising questions",
+   "publisher": "CBC News",
+   "date": "2024",
+   "url": "https://www.cbc.ca/1.7191867"
+  },
+  {
+   "title": "Boundary Dam fact sheet: carbon dioxide capture and storage project",
+   "publisher": "MIT Carbon Capture and Sequestration Technologies program",
+   "date": "2016-09",
+   "url": "https://sequestration.mit.edu/tools/projects/boundary_dam.html"
+  },
+  {
+   "title": "Boundary Dam’s price tag increases 9 percent to $1.36 billion",
+   "publisher": "ExchangeMonitor (GHG Monitor)",
+   "date": "2014-03-17",
+   "url": "https://www.exchangemonitor.com/boundary-dame28099s-price-tag-increases-9-percent-to-136-billion/"
   }
+ ],
+ "checked": "2026-12-16",
+ "gate_note": "The unit was commissioned on time but took years to approach steady operation at its design capture rate.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "partly",
+  "cost_growth_pct": 15,
+  "delay_years": 0.5,
+  "approx": [
+   "cost_growth_pct",
+   "delay_years"
+  ],
+  "note": "In Canadian dollars: original cost C$1.3 billion, total C$1.5 billion, of which C$800 million for the capture process and C$500 million for the power unit retrofit; C$240 million from the federal government (MIT CCS project database, closed September 2016). The overrun was on the power unit, not the capture plant (SaskPower, reported March 2014). Expected online April 2014; capture started October 2014, fully operational end 2016. Capacity 1 Mt CO2 a year at 90% capture. The operator's own quarterly update of 21 January 2025 gives what it achieves: 848,388 tonnes captured in 2024, its strongest calendar year, against a design 1 Mt a year, with the plant available 85 per cent of the year against its own 80 per cent target, 2,484 tonnes a day while online, and 6,606,728 tonnes cumulative by the end of 2024."
+ }
 }
