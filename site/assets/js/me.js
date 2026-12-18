@@ -217,7 +217,7 @@
       var maxA = Math.max.apply(null, [1].concat((d.areas || []).map(function (r) { return r.accounts; })));
       var tbl = function (head, rows) { return rows.length ? '<table><tr>' + head.map(function (h, i) { return '<th' + (i ? ' class="n"' : '') + '>' + h + '</th>'; }).join('') + '</tr>' + rows.join('') + '</table>' : '<p class="small mute">Nothing yet.</p>'; };
       var q = function (r) { return '<li><span class="small mute">' + esc(r.day) + (r.seat ? ' · ' + esc(r.seat) : '') + (r.sector ? ' · ' + esc(r.sector) : '') + (r.vote ? ' · ' + (r.vote === 'up' ? '👍' : '👎') : '') + '</span><br>' + esc(r.q) + '</li>'; };
-      addCss('madmcss', ADM_CSS); M.innerHTML = css + '<div class="mins"><p class="small mtabs"><b>Beta insights</b><a href="#admin">Admin</a></p><p class="small days">Last ' + d.days + ' days. <a href="#insights=7">7 days</a><a href="#insights=30">30 days</a><a href="#insights=90">90 days</a></p>' +
+      addCss('madmcss', ADM_CSS); M.innerHTML = css + '<div class="mins"><p class="small mtabs"><b>Beta insights</b><a href="#admin">Admin</a><a href="#jobs-admin">Jobs</a></p><p class="small days">Last ' + d.days + ' days. <a href="#insights=7">7 days</a><a href="#insights=30">30 days</a><a href="#insights=90">90 days</a></p>' +
         '<div class="kpis">' + kpi(a.total, 'Accounts') + kpi(a.new, 'New') + kpi(a.active, 'Active') + kpi(a.active_7d, 'Active last 7 days') + '</div>' +
         '<h2>Where they go</h2>' + tbl(['Part of the site', 'Accounts', 'Views'], (d.areas || []).map(function (r) { return '<tr><td>' + esc(AREA[r.area] || r.area) + '<div class="bar" style="width:' + Math.round(100 * r.accounts / maxA) + '%"></div></td><td class="n">' + r.accounts + '</td><td class="n">' + r.views + '</td></tr>'; })) +
         '<h2>What they use</h2>' + tbl(['Tool', 'Accounts', 'Uses'], (d.tools || []).map(function (r) { return '<tr><td>' + esc(TOOL[r.kind] || r.kind) + '</td><td class="n">' + r.accounts + '</td><td class="n">' + r.uses + '</td></tr>'; })) +
@@ -314,7 +314,7 @@
         var t = st[k], n = Object.keys(t).reduce(function (a, s) { return a + t[s]; }, 0);
         return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0) + (t['followup-sent'] || 0) + (t['followup-form-sent'] || 0)) + '</td><td class="n">' + (t.fu || 0) + '</td></tr>';
       }).join('');
-      M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
+      M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b><a href="#jobs-admin">Jobs</a></p>' +
         '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
         kpi(f.sent, 'Sent to manufacturers') + kpi(f.interested, 'Interested') + kpi(f.introduced, 'Introduced') + kpi(f.matches, 'Matches') + '</div>' +
         spend + '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
@@ -450,7 +450,16 @@
       if (p) edit(p, d); else if (location.hash === '#settings') settings(me); else list(me, d);
     }).catch(function (e) { if (!sess()) signin(); else msg(esc(e.message)); });
   }
-  function start() { if (/^#insights/.test(location.hash)) return insights(); if (location.hash === '#admin') return admin(); features().then(function (f) {
+  /* Jobs board admin (/me/#jobs-admin, Tesh 18 Dec 2026): drawn by jobs-admin.js with the same admin key. */
+  function jobsAdmin() {
+    hero('adm');
+    var key = ''; try { key = localStorage.getItem('ft-admin') || ''; } catch (e) {}
+    addCss('minscss', INS_CSS); addCss('madmcss', ADM_CSS);
+    if (!key) { location.hash = '#insights'; return; }
+    if (window.ftJobsAdmin) window.ftJobsAdmin(M, BASE, key);
+    else msg('The jobs panel did not load. Please reload the page.');
+  }
+  function start() { if (/^#insights/.test(location.hash)) return insights(); if (location.hash === '#admin') return admin(); if (location.hash === '#jobs-admin') return jobsAdmin(); features().then(function (f) {
     if (!f.accounts) return msg('Project files are being switched on. Meanwhile, <a href="/ask/">ask the assistant</a> or <a href="/review/">review a document</a>.');
     var q = new URLSearchParams(location.search), stop = q.get('stop'), nx = nextOf(q.get('next'));
     if (nx) { try { localStorage.setItem(NEXT, nx); } catch (e) {} history.replaceState(null, '', '/me/' + location.hash);
@@ -467,5 +476,5 @@
     load();
   }); }
   start();
-  window.addEventListener('hashchange', function () { if (/^#insights/.test(location.hash)) insights(); else if (location.hash === '#admin') admin(); else if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
+  window.addEventListener('hashchange', function () { if (/^#insights/.test(location.hash)) insights(); else if (location.hash === '#admin') admin(); else if (location.hash === '#jobs-admin') jobsAdmin(); else if (/^#t=/.test(location.hash)) start(); else if (/^#p=/.test(location.hash) || location.hash === '#settings' || !location.hash) load(); });
 })();

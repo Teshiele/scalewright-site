@@ -337,11 +337,11 @@ mbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <div id="me"><noscript><p>Project files need JavaScript.</p></noscript></div>
 </div></section>'''
 gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, reviews and gate tracker on First Tonne.',
-         mbody, cur='/me/', head=HEAD, tail=ACC)
+         mbody, cur='/me/', head=HEAD, tail=f'\n<script src="/assets/js/jobs-admin.js?v={V}j1" defer></script>' + ACC.replace(f'me.js?v={V}', f'me.js?v={V}j1'))  # own me.js version: the Jobs admin tab (bump j1 on me.js changes)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
-MV = '57'  # cache version of makers.js and makers.css; bump on each change to them
-CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}">'
+MV = '59'  # cache version of makers.js and makers.css; bump on each change to them
+CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}"><link rel="stylesheet" href="/assets/css/jobs.css?v={MV}">'
 # ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
 shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')
 shutil.copy(os.path.join(HERE, 'makers.css'), OUT + '/assets/css/makers.css')
@@ -353,8 +353,11 @@ kbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">{capabilit
 <div id="mk"><noscript><p>This page needs JavaScript.</p></noscript></div>
 </div></section>'''
 gen.page('/makers/', 'Contract manufacturers: find who can make it', 'Find contract manufacturers, tollers and open pilot plants by process step, scale and region, and send one brief to the firms that fit.',
-         kbody, cur='/makers/', head=CHEAD_K, tail=ACC + f'\n<script src="/assets/js/makers.js?v={MV}" defer></script>')
+         kbody, cur='/makers/', head=CHEAD_K, tail=ACC + f'\n<script src="/assets/js/jobs-firm.js?v={MV}" defer></script><script src="/assets/js/makers.js?v={MV}" defer></script>')
 _m = open(OUT + '/makers/index.html').read(); open(OUT + '/makers/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
+# The scale-up jobs board (/jobs/, /jobs/view/), Tesh 18 Dec 2026. Its pages carry only the account config, not me.js.
+import jobs_build
+jobs_build.build(gen, OUT, f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div>', MV)
 # The capability directory: public pages in the Manufacturers sub-menu, for people and AI search (counts filled in by the site worker).
 _cap_urls = capabilities_build.build(gen, V, CHEAD_K)
 if os.path.exists(OUT + '/sitemap.xml'):

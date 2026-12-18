@@ -488,6 +488,8 @@
         });
       });
       wireCap(f); funding(f); wireLink(); wirePlan();
+      // Scale-up jobs board (Tesh, 18 Dec 2026): claimed firms post roles and read applications here (jobs-firm.js).
+      if (window.ftJobsFirm) { var jb = document.createElement('section'); jb.id = 'mkjobs'; M.appendChild(jb); window.ftJobsFirm(jb); }
     }).catch(oops);
   }
   /* ---------- firm: plan and fees (Tesh, 18 Dec 2026). Absent while pricing is switched off on the server. ---------- */

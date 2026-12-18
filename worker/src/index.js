@@ -13,6 +13,7 @@ import * as SIGNAL from './signals.js';
 import * as INS from './insights.js';
 import * as MK from './makers.js';
 import * as OUT from './outreach.js';
+import * as JOBS from './jobs.js';
 
 // waitUntil where the runtime gives us a context, otherwise just let the promise run.
 const wu = (ctx, p) => (ctx && ctx.waitUntil ? ctx.waitUntil(p) : p.catch(() => {}));
@@ -114,6 +115,13 @@ const fail = (message, status, origin, extra) => reply({ message, ...(extra || {
 // At the monthly AI allowance: logged once a month per account, and the page shows its two options.
 const allowanceFail = async (env, acct, where, origin) => { await METER.allowanceHit(env, acct, where); return fail(METER.ALLOWANCE_MSG, 429, origin, { code: 'allowance' }); };
 const clip = (s, n) => String(s || '').replace(/\s+/g, ' ').trim().slice(0, n);
+// A CV from the private store, streamed to the one reader allowed to see it. Never cached, never a public address.
+function fileReply(r, origin) {
+  const h = { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="${String(r.name || 'CV.pdf').replace(/"/g, '')}"`, 'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex', Vary: 'Origin' };
+  if (origin) { h['Access-Control-Allow-Origin'] = origin; h['Access-Control-Expose-Headers'] = 'Content-Disposition'; }
+  return new Response(r.file.body, { status: 200, headers: h });
+}
 
 async function turnstileOk(token, ip, env) {
   if (!env.TURNSTILE_SECRET) return true; // not configured yet
@@ -157,7 +165,7 @@ export default {
     // Hourly: first-dibs briefs whose working day has passed. The daily chain runs on the 06:00 cron only.
     if (event && event.cron && event.cron !== '0 6 * * *') { ctx.waitUntil(MK.hourly(env, ctx)); return; }
     ctx.waitUntil(MK.hourly(env, ctx).catch(() => {}));
-    ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).then(() => METER.budgetAlert(env)).catch((e) => console.log('cron:', e && e.message))); },
+    ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => JOBS.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).then(() => METER.budgetAlert(env)).catch((e) => console.log('cron:', e && e.message))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -215,6 +223,19 @@ export default {
         console.log('admin failed:', e && e.message);
         return fail('That did not work.', 500, origin);
       }
+    }
+    // Private: the jobs board panel (queue, switches, budget, costs, metrics, any role's applicants). ADMIN_TOKEN.
+    if (path === '/admin/jobs' || path.startsWith('/admin/jobs/')) {
+      const t = (request.headers.get('Authorization') || '').replace(/^Bearer\s+/, '');
+      if (!env.ADMIN_TOKEN || t !== env.ADMIN_TOKEN || !env.APP) return fail('Not found.', 404, origin);
+      try {
+        if (path === '/admin/jobs' && request.method === 'GET') return reply({ ...(await JOBS.adminView(env)), ...(await JOBS.adminJobs(env)) }, 200, origin || '*');
+        if (request.method !== 'POST') return fail('Not found.', 404, origin);
+        let b; try { b = await request.json(); } catch { return fail('Bad request.', 400, origin); }
+        const r = path === '/admin/jobs/act' ? await JOBS.adminAct(env, b) : path === '/admin/jobs/apps' ? await JOBS.adminApps(env, b) : path === '/admin/jobs/cv' ? await JOBS.adminCv(env, b) : { error: 'Not found.', status: 404 };
+        if (r.file) return fileReply(r, origin || '*');
+        return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin || '*');
+      } catch (e) { console.log('jobs admin failed:', e && e.message); return fail('That did not work.', 500, origin); }
     }
     // Outreach opt-out link (public, signed per firm) and the owner's export and progress marks (ADMIN_TOKEN).
     if (path === '/o/unsub' && env.APP) {
@@ -311,6 +332,32 @@ export default {
       if (!ok.ok) return fail('You have made a lot of share links today. Please try again tomorrow.', 429, origin);
       const r = await SHARE.create(env, body);
       return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin);
+    }
+    // Scale-up jobs board. The external "apply on their site" count needs no sign-in; everything else does.
+    if (path === '/jobs/click') return env.APP ? reply(await JOBS.click(env, body), 200, origin) : fail('Not found.', 404, origin);
+    if (path.startsWith('/jobs/')) {
+      if (!env.APP) return fail('Not found.', 404, origin);
+      try {
+        const u = await ACC.user(env, request);
+        if (!u) return fail('Please sign in again.', 401, origin);
+        const F = { '/jobs/me': () => JOBS.me(env, u), '/jobs/profile/save': () => JOBS.profileSave(env, u, body), '/jobs/cv/upload': () => JOBS.cvUpload(env, u, body),
+          '/jobs/cv/delete': () => JOBS.cvDelete(env, u), '/jobs/cv/get': () => JOBS.cvGet(env, u), '/jobs/apply/prep': () => JOBS.applyPrep(env, u, body),
+          '/jobs/apply/note': () => JOBS.applyNote(env, u, body), '/jobs/apply': () => JOBS.apply(env, u, body, ctx), '/jobs/withdraw': () => JOBS.withdraw(env, u, body),
+          '/jobs/intro/answer': () => JOBS.introAnswer(env, u, body), '/jobs/delete-all': () => JOBS.deleteAll(env, u),
+          '/jobs/firm/list': () => JOBS.firmList(env, u), '/jobs/firm/check': () => JOBS.firmCheck(env, u, body), '/jobs/firm/save': () => JOBS.firmSave(env, u, body, ctx),
+          '/jobs/firm/close': () => JOBS.firmClose(env, u, body), '/jobs/firm/renew': () => JOBS.firmRenew(env, u, body), '/jobs/firm/feedback': () => JOBS.firmFeedback(env, u, body),
+          '/jobs/firm/apps': () => JOBS.firmApps(env, u, body), '/jobs/firm/mark': () => JOBS.firmMark(env, u, body), '/jobs/firm/cv': () => JOBS.firmCv(env, u, body),
+          '/jobs/firm/people': () => JOBS.firmPeople(env, u, body), '/jobs/firm/intro': () => JOBS.firmIntro(env, u, body), '/jobs/firm/intros': () => JOBS.firmIntros(env, u, body),
+          '/jobs/firm/intro-cv': () => JOBS.firmIntroCv(env, u, body) }[path];
+        if (!F) return fail('Not found.', 404, origin);
+        const r = await F();
+        if (r.file) return fileReply(r, origin);
+        if (!r.error && ['/jobs/apply', '/jobs/cv/upload', '/jobs/firm/save', '/jobs/profile/save'].includes(path)) void wu(ctx, INS.event(env, u.id, path.slice(1).replace(/\//g, '-')));
+        return r.error ? fail(r.error, r.status, origin, r.code ? { code: r.code } : undefined) : reply(r, 200, origin);
+      } catch (e) {
+        console.log('jobs failed:', e && e.message);
+        return fail('That did not work. Please try again in a few minutes.', 503, origin);
+      }
     }
     // Contract manufacturer map: search profiles, send briefs, and the firm portal. Signed-in only.
     if (path.startsWith('/makers/') || path.startsWith('/brief/') || path.startsWith('/firm/')) {
