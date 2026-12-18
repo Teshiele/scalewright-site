@@ -27,6 +27,12 @@ def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
 # The instruction is sent to the model by the Worker (looked up by key), never taken from the browser.
+
+# Keep a number with its unit ("20,000 t", "50 L", "USD 120m") so examples never break across lines.
+_NB1 = re.compile(r'(\d[\d,.]*) (?=(?:t|L|kg|g|tonnes?|litres?|MW|kW|GW|MWh|bar|°C|m3|mL|ml|years?|months?|weeks?)\b)')
+_NB2 = re.compile(r'\b(USD|EUR|GBP) (?=\d)')
+def glue(s): return _NB2.sub('\\1\u00a0', _NB1.sub('\\1\u00a0', s))
+
 JOBS = [
  ('investor', 'diligence', 'Diligence a scale-up claim', 'Describe the company, its technology, its stage and the claim you want to test.',
   'Write a diligence brief for an investor: the claims that matter at this stage, the "show me" evidence to ask for on each, the base rates from the library and outside evidence, red flags seen in similar cases, and 8 to 12 questions for the next meeting, grouped by gate.'),
@@ -177,7 +183,7 @@ kinds = collections.Counter(c['kind'] for c in chunks)
 # ---------------- the /ask/ page ----------------
 api = CONF.get('matcher_api', '').strip().rstrip('/'); site_key = CONF.get('turnstile_sitekey', '').strip()
 role_btns = ''.join(f'<button type="button" class="arole" data-role="{k}" aria-pressed="false">{esc(v)}</button>' for k, v in ROLE_LABEL.items())
-job_btns = ''.join(f'<button type="button" class="ajob" data-job="{k}" data-role="{r}" data-ph="{esc(ph)}" hidden>{esc(t)}</button>' for r, k, t, ph, _ in JOBS)
+job_btns = ''.join(f'<button type="button" class="ajob" data-job="{k}" data-role="{r}" data-ph="{esc(glue(ph))}" hidden>{esc(t)}</button>' for r, k, t, ph, _ in JOBS)
 ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
 srcs = f'{len(data["cases"])} cases, four books, {len(data.get("evidence", []))} outside studies and audits, the gate checklists and the toolkit'
 REPORTS = json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))['reports']
@@ -203,7 +209,7 @@ def ask_form(rows=5, note=True, ctx_attr='', btn='Get my briefing', ph='Example:
             f'<div class="aroles" role="group" aria-labelledby="aseatl">{role_btns}</div>\n'
             f'<div class="ajobs" id="ajobs">{job_btns}</div>\n'
             '<label for="aq" class="sr">Your question</label>\n'
-            f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="{esc(ph)}"></textarea>\n'
+            f'<textarea id="aq" maxlength="2000" rows="{rows}" placeholder="{esc(glue(ph))}"></textarea>\n'
             '<details class="aintake" id="aintake"><summary><b>Add your project facts</b> <span class="mute" id="aicount">optional, 20 seconds</span></summary>\n'
             '<div class="aif" id="aif"></div></details>\n'
             f'<div class="mrow"><span class="small mute" id="acount">0 / 2,000</span><button class="btn" type="submit">{btn}</button></div>\n'

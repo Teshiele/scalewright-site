@@ -8,6 +8,7 @@ the live count of manufacturer profiles, which the site Worker fills from the fi
 
 Each job also lists what is coming and paid, so future offerings have a home on the page from day one.
 """
+import re
 import os, json, glob, html, statistics, collections, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -96,6 +97,12 @@ def jobs(N):
     ]
 
 
+# Keep a number with its unit ("20,000 t", "50 L", "USD 120m") so examples never break across lines.
+_NB1 = re.compile(r'(\d[\d,.]*) (?=(?:t|L|kg|g|tonnes?|litres?|MW|kW|GW|MWh|bar|°C|m3|mL|ml|years?|months?|weeks?)\b)')
+_NB2 = re.compile(r'\b(USD|EUR|GBP) (?=\d)')
+def glue(s): return _NB2.sub('\\1\u00a0', _NB1.sub('\\1\u00a0', s))
+
+
 # Seats: label, ask.js role (or ''), jobs to highlight, links to mark, example question, example path.
 # Path steps: (text, small, job, url). Generic on purpose: no count we cannot show on the page it links to.
 def seats(N):
@@ -179,7 +186,7 @@ def build(g, cases, page, head, has_ask, cases_css):
 
     chips = ''.join(f'<button type="button" class="fh-job" data-j="{k}" aria-pressed="false" style="--jc:{c}">{n}</button>' for k, (n, c) in jn.items())
     opts = ''.join(f'<option value="{k}">{esc(v[0])}</option>' for k, v in S.items())
-    data = {k: dict(role=v[1], fy=v[2], me=v[3], q=v[4], path=[dict(t=a, s=b, j=j, u=u.replace('&amp;', '&')) for a, b, j, u in v[5]]) for k, v in S.items()}
+    data = {k: dict(role=v[1], fy=v[2], me=v[3], q=glue(v[4]), path=[dict(t=a, s=b, j=j, u=u.replace('&amp;', '&')) for a, b, j, u in v[5]]) for k, v in S.items()}
     jobmeta = {k: dict(n=n, c=c) for k, (n, c) in jn.items()}
 
     door = ('<!--FT-ASK-FORM-->' if has_ask else
