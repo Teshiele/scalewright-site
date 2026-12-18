@@ -79,6 +79,12 @@
  ],
  "sources": [
   {
+   "title": "La filiere EPR (rapport public thematique)",
+   "publisher": "Cour des comptes",
+   "date": "2020-06-29",
+   "url": "https://www.vie-publique.fr/sites/default/files/rapport/pdf/275117.pdf"
+  },
+  {
    "title": "Flamanville 3 reactor online in France after 12-year delay",
    "publisher": "POWER Magazine",
    "date": "2024-12-22",
@@ -100,13 +106,13 @@
  "checked": "2026-12-15",
  "gate_note": "Building the first unit of a new design after a long gap.",
  "metrics": {
-  "cost_growth_pct": 300,
+  "cost_growth_pct": 313,
   "delay_years": 12,
   "public_money": "yes",
   "approx": [
    "cost_growth_pct",
    "delay_years"
   ],
-  "note": "Original estimate €3.3 billion; latest about €13.2 billion. EDF is state-owned."
+  "note": "The Cour des comptes's 2020 report on the EPR programme gives an initial estimate of about EUR 3 billion in 2004 against EDF's cost at completion of EUR 12.4 billion in 2015 euros, which it calls provisional, plus further costs of up to about EUR 6.7 billion in 2015 euros by commissioning, about EUR 4.2 billion of it financing. It records the commissioning date moving from June 2012 to mid-2023 at the earliest and the build lengthening from 54 to 187 months. The growth figure is computed from those two euro estimates, which are on different price bases, so it is marked approximate; no dollar figure is coded because no source converts them. The reactor finally reached the grid in December 2024."
  }
 }
