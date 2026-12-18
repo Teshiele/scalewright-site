@@ -1,0 +1,650 @@
+{
+ "family": "selective-oxidation",
+ "title": "Selective oxidation with air, oxygen or peroxide",
+ "challenge": "Take a hydrocarbon or alcohol part-way to the product you want without burning it, with a flammable mixture and a runaway to design against.",
+ "industries": [
+  "chemicals",
+  "petrochemicals",
+  "pharma and fine chemicals",
+  "polymers",
+  "advanced materials"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Oxidation is the step where thermodynamics is against you: carbon dioxide and water are more stable than anything you are trying to make, so selectivity is kinetic and it is held by temperature, contact time and how much oxygen the molecule ever sees at once. Gavriilidis and co-authors (2016) count 109 oxidation processes above 1,000 t/yr in Ullmann's, of which oxygen is the oxidant in 61.4 per cent, and put the heat release of the p-xylene route to terephthalic acid at about 2 x 10^8 J per kg of p-xylene. The same review states flatly that a multipurpose batch reactor has so much headspace that aerobic oxidations cannot be run in it, which is why most of the routes below are either dedicated continuous plants or deliberately avoid gaseous oxygen. The engineering consequence is that three things are being designed at once: the reaction, the heat path, and the flammable envelope.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "cooled-multitubular",
+   "name": "Vapour-phase oxidation in a salt-cooled multitubular reactor",
+   "summary": "Thousands of narrow tubes packed with a mixed-metal-oxide catalyst, all sitting in a circulating molten salt bath. The tube is narrow so that heat has a short path to the wall; the salt is there because it is the only cheap fluid that holds a near-constant temperature at 300 to 400 degrees C.",
+   "unit_ops": [
+    "multitubular packed-bed reactor",
+    "molten salt circulation and cooling",
+    "gas feed mixing and preheat",
+    "product condensation or scrubbing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard reactor for o-xylene to phthalic anhydride and for propylene to acrolein and acrylic acid. US7226567B1 (BASF, priority 1999, granted 2007) claims a tube bundle of 10,000 to 50,000 parallel tubes with a tube-spacing to tube-diameter ratio of 1.3 to 1.6 and the heat transfer medium flowing essentially radially across them, which is a fair description of the commercial hardware.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "note": "Where the catalyst is a known commercial grade the process novelty is near zero and the risk sits in the thermal design, not the chemistry. A new catalyst or a new feed moves one step back into novel territory and should be scored as such.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Heat comes out where it is made, so the catalyst can be held inside the narrow band where selectivity is good",
+    "One full-length tube is an honest pilot: the diameter and the heat path are the same as the plant, so kinetics and hot-spot behaviour transfer",
+    "Mechanically simple, inspectable, and the catalyst can be reloaded tube by tube"
+   ],
+   "watch_outs": [
+    "Selectivity falls with conversion, so the reactor is usually run short of full conversion and the recovery section carries the recycle",
+    "Loading has to be even across tens of thousands of tubes; a tube loaded light takes more flow, runs hotter and ages first",
+    "Start-up is the dangerous part, not steady operation, because the catalyst is cold and the hot spot moves as loading is raised"
+   ],
+   "failure_modes": [
+    "Hot spot runaway in the first third of the bed, where most of the conversion happens and the heat is concentrated",
+    "Progressive loss of selectivity as the hot spot sinters the catalyst at the front and the active zone marches down the tube",
+    "Pressure-drop drift from catalyst breakage, which redistributes flow and makes some tubes hotter still",
+    "Salt-side fouling or poor circulation, which turns a designed isothermal bath into a reactor with a temperature profile nobody modelled"
+   ],
+   "control": "Salt bath temperature, hydrocarbon loading in the feed, and the inlet gas temperature; conversion is trimmed by loading, not by salt temperature, because salt temperature moves selectivity faster than it moves conversion. The instrument that matters is the axial thermocouple string: the position and height of the hot spot, watched over weeks, is the real measure of catalyst life.",
+   "safety": "The feed is a hydrocarbon in air and the plant lives either below the lower flammable limit or above the upper one, never in between, so the feed-mixing system and its analysers are safety-critical. Runaway is a credible scenario, not a theoretical one, and the mitigation is a designed one: BASF's US8492566B2 (priority 2008, granted 2013) interrupts the catalyst layer with a less active or inactive moderator layer that cools the gas before the next bed, specifically to cut hot-spot formation so that loading can be raised faster at start-up.",
+   "patents": {
+    "note": "The chemistry and the reactor concept are long public. What is still claimed is the geometry (tube count, pitch, salt flow path) and the loading scheme: graded activity along the tube, inert dilution at the inlet, and moderator layers.",
+    "examples": [
+     {
+      "number": "US7226567B1",
+      "title": "Multi-tube fixed-bed reactor, especially for catalytic gas phase reactions",
+      "assignee": "BASF",
+      "year": 2007,
+      "url": "https://patents.google.com/patent/US7226567B1/en"
+     },
+     {
+      "number": "US8492566B2",
+      "title": "Method for starting a gas-phase oxidation reactor",
+      "assignee": "BASF SE",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8492566B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a single full-length tube of the plant diameter, with the plant salt temperature, before any multi-tube work: anything narrower hides the hot spot",
+    "Measure the adiabatic temperature rise at the highest loading you intend to run, and compare it with the catalyst's sintering temperature, not its operating temperature",
+    "Map the hot-spot height against loading in small steps and record where it stops moving smoothly; that knee is the operating limit",
+    "Measure pressure drop on a tube loaded by the method the plant will actually use, including the drop from handling and vibration"
+   ],
+   "sources": [
+    "us7226567",
+    "us8492566",
+    "gavriilidis-2016"
+   ]
+  },
+  {
+   "id": "fluid-bed-oxidation",
+   "name": "Bubbling fluidised bed with air and the hydrocarbon fed together",
+   "summary": "Fine catalyst particles kept fluidised by the air feed, with the hydrocarbon injected into the bed through its own distributor. The bed is close to isothermal because the solids mix, and internal coils take out the heat.",
+   "unit_ops": [
+    "fluidised bed reactor",
+    "air and hydrocarbon distributors",
+    "internal cooling coils",
+    "cyclones and fines recovery",
+    "quench and absorption"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The reactor used for propylene ammoxidation to acrylonitrile and for n-butane to maleic anhydride. US4370279A (Nitto Chemical Industry, priority 1976, granted 1983) claims propylene with ammonia and an oxygen-containing gas over a silica-supported iron-antimony oxide catalyst in a fluidised bed at about 380 to 500 degrees C and 0.2 to 3 kg/cm2 gauge. US4351773A (The Standard Oil Company, priority 1980, published 1982) claims n-butane oxidation in a fluid bed at about 250 to 600 degrees C over a spray-dried, microspheroidal vanadium-phosphorus oxide catalyst.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "Solids handling is unavoidable here and RAND penalises it heavily. Fines losses, attrition and the cyclone duty are the parts of the balance least likely to be proven before the plant runs.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Near-isothermal bed, so no hot spot to design against and a wider safe operating window than a packed tube",
+    "The hydrocarbon can be fed into a bed that is already oxygen-lean at that point, so the vapour space composition is managed by mixing rather than by dilution alone",
+    "Very high heat transfer to internal coils, which makes large single trains possible"
+   ],
+   "watch_outs": [
+    "Catalyst has to be made as an attrition-resistant microsphere, which is a manufacturing development of its own and usually the long pole",
+    "Gas bypassing through bubbles cuts contact with the catalyst, so conversion per pass is lower than a packed bed at the same inventory",
+    "Scale-up of the fluid dynamics does not follow from the kinetics; bed diameter changes bubble size and therefore conversion"
+   ],
+   "failure_modes": [
+    "Attrition that turns catalyst into fines faster than the cyclones can hold them, so inventory, activity and the dust load all drift together",
+    "Slugging or channelling in a tall bed, which was traced as the cause of much lower than expected yields in two 5 m diameter Fischer-Tropsch bubbling beds reported by Cocco and Chew",
+    "Afterburning in the freeboard or the cyclones, where the gas is hot, dilute and no longer in contact with selective catalyst",
+    "Coil erosion and tube failure, which puts cooling water into a hot oxidation bed"
+   ],
+   "control": "Air rate sets fluidisation and therefore the bed's hydrodynamics; hydrocarbon rate sets conversion and heat release; coil duty holds the temperature. Bed density and pressure-drop profile are the diagnostics that tell you whether the bed is still behaving like the one you designed.",
+   "safety": "The reactor usually runs with the overall feed inside or near the flammable region, with safety coming from the bed itself rather than from the mixture, so distributor integrity and the prevention of a defluidised zone are the safety case. A loss of fluidisation is simultaneously a loss of heat transfer and a loss of the oxygen-lean condition, which is why trip systems watch bed pressure drop as closely as temperature.",
+   "patents": {
+    "note": "Composition claims on the mixed oxide dominate, together with the spray-drying and calcination route that makes the catalyst fluidisable. Reactor geometry is largely public; catalyst preparation is not.",
+    "examples": [
+     {
+      "number": "US4370279A",
+      "title": "Process for production of acrylonitrile",
+      "assignee": "Nitto Chemical Industry Co Ltd",
+      "year": 1983,
+      "url": "https://patents.google.com/patent/US4370279A/en"
+     },
+     {
+      "number": "US4351773A",
+      "title": "Preparation of maleic anhydride from butane using fluidized vanadium-phosphorous-oxide containing catalysts",
+      "assignee": "The Standard Oil Co",
+      "year": 1982,
+      "url": "https://patents.google.com/patent/US4351773A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure attrition on the actual spray-dried batch, in a jet cup or equivalent, before any reaction work: an unfluidisable catalyst ends the route",
+    "Run a cold-flow bed at the plant diameter to see bubble behaviour and solids circulation, since these do not scale with the kinetics",
+    "Check freeboard afterburning by measuring carbon oxides against bed height at the design gas velocity",
+    "Establish the oxygen profile through the bed, not just at the outlet, so you know where the mixture is actually oxygen-lean"
+   ],
+   "sources": [
+    "us4370279",
+    "us4351773",
+    "cocco-chew-2024"
+   ]
+  },
+  {
+   "id": "circulating-redox",
+   "name": "Circulating bed redox, where the catalyst carries the oxygen",
+   "summary": "The hydrocarbon meets catalyst that has already been oxidised in a separate vessel, so there is no gaseous oxygen in the reaction zone at all. The reduced catalyst is carried back to an air regenerator, re-oxidised, and returned.",
+   "unit_ops": [
+    "riser or short-contact reactor",
+    "catalyst standpipes and slide valves",
+    "fluidised air regenerator",
+    "cyclones",
+    "product recovery"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "DuPont built this for n-butane to maleic anhydride. Contractor and co-authors (1994) report that the process took about ten years of work, that a demonstration plant was used to activate the catalyst, tune the fluid dynamics and confirm attrition resistance, that an attrition-resistant catalyst form was itself demonstrated at commercial scale, and that the first commercial plant was scheduled for completion in 1995.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 65,
+    "note": "Two coupled fluidised systems with circulating solids between them, plus a catalyst that must survive thousands of redox cycles. This is the most novel arrangement in the family and the RAND screen should be read as a warning, not a formality.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No oxygen in the hydrocarbon stream, so the flammable envelope problem largely disappears from the reaction section",
+    "Selectivity can be higher because the oxygen is delivered from the lattice rather than from the gas, in the amount the surface can give",
+    "Reaction and regeneration can be run at different temperatures and contact times, which decouples two things a fixed bed has to compromise on"
+   ],
+   "watch_outs": [
+    "The catalyst now has two jobs, reaction and oxygen carrying, and it must do both for thousands of cycles without losing phase or strength",
+    "Solids circulation rate becomes a process variable that sets the oxygen supply, so the standpipes and valves are process equipment, not utilities",
+    "Development time is long. The one well-documented commercial case took about a decade"
+   ],
+   "failure_modes": [
+    "Attrition over cycling, which is more severe than in a bubbling bed because particles pass through transport lines and valves",
+    "Loss of the active phase after repeated deep reduction, so performance drifts across the inventory rather than failing in one place",
+    "Circulation upsets that starve the reactor of lattice oxygen, giving a sharp selectivity loss with no temperature warning",
+    "Carry-over of oxidising or reducing gas between the two vessels through imperfect stripping, which couples the systems in ways the design assumed away"
+   ],
+   "control": "Solids circulation rate and regenerator air rate set the oxygen inventory delivered to the reactor; contact time in the riser sets conversion. The inventory is controlled on differential pressure around the loop, and loop stability has to be demonstrated before any chemistry conclusion from the unit can be trusted.",
+   "safety": "The reaction side is inherently safer than a co-fed oxidation because there is no gaseous oxygen with the hydrocarbon. The hazards move to the solids loop: a blown slide valve or a reversed flow puts hydrocarbon into an air-rich regenerator, which is the event the whole interlock system exists to prevent.",
+   "patents": {
+    "note": "Claims here cluster on attrition-resistant catalyst forms and on the circulation and stripping arrangement. The reactor concept itself is older than most of the patents around it.",
+    "examples": []
+   },
+   "first_tests": [
+    "Cycle the catalyst through hundreds of redox cycles in a small unit and measure both activity and crush strength at the end, not just activity",
+    "Demonstrate stable circulation in a cold unit of the design geometry before coupling the chemistry to it",
+    "Measure the oxygen carried per pass, so that the circulation rate can be sized on an experiment rather than an assumption",
+    "Quantify stripping efficiency between vessels under upset as well as design flows"
+   ],
+   "sources": [
+    "contractor-1994",
+    "cocco-chew-2024"
+   ]
+  },
+  {
+   "id": "liquid-aerobic-metal",
+   "name": "Liquid-phase aerobic oxidation with a soluble metal-bromide catalyst",
+   "summary": "Air or oxygen sparged into a hot, pressurised solvent holding the substrate and a dissolved cobalt, manganese and bromide catalyst. The radical chain does the work; the solvent absorbs the heat and the product is often precipitated out.",
+   "unit_ops": [
+    "sparged pressure reactor or bubble column",
+    "off-gas condensation and oxygen analysis",
+    "crystallisation and filtration",
+    "solvent recovery and dehydration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route to terephthalic acid from p-xylene. Gavriilidis and co-authors (2016) describe the Amoco process as running at 175 to 225 degrees C and 15 to 30 bar in acetic acid, and name its characteristic problems: corrosive bromine in acetic acid, solvent burning, and sub-stoichiometric oxygen. US4562285A (Mitsubishi Chemical Industries, priority 1976, granted 1985) claims p-xylene oxidation with molecular oxygen in acetic acid over a cobalt, manganese and bromine system, with methyl acetate recovered from the mother liquor and recycled to cut acetic acid loss, and specifies 150 to 250 degrees C and a 30 to 200 minute residence time in its claim 5.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The reaction chemistry is well known, but a new substrate brings a new solvent-burning rate and a new impurity profile, and the product is usually a solid, so the solids penalty applies to the isolation train as much as the reactor.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Air is the cheapest oxidant there is, and the by-product is water",
+    "The solvent gives a large thermal mass and an evaporative heat sink, so the reactor is far more forgiving than a gas-phase bed",
+    "Product crystallising out of the reaction shifts the equilibrium and simplifies recovery"
+   ],
+   "watch_outs": [
+    "The solvent is oxidised too. Solvent burning is a yield loss and a cost line, and it is measured as carbon oxides in the off-gas",
+    "Bromide in hot acetic acid attacks almost everything. The Mitsubishi examples were run in a titanium reactor, and titanium or titanium-clad construction is normal in this route",
+    "Oxygen solubility falls as temperature rises, so the pressure needed to keep oxygen available works against the temperature the kinetics want"
+   ],
+   "failure_modes": [
+    "Oxygen starvation in part of the reactor, which stops the chain, builds unoxidised intermediate, and then restarts the chain somewhere hotter",
+    "Off-gas reaching a flammable composition as conversion falls or air rate rises, which is why the oxygen analyser on the vent is a safety instrument",
+    "Catalyst precipitation or bromide loss, which quietly halves the rate before anyone sees a temperature change",
+    "Corrosion-driven metal ingress that poisons the chemistry and shows up first as an impurity, not as a leak"
+   ],
+   "control": "Air rate against oxygen in the vent gas is the primary loop: the plant is held so that the vent stays well below the flammable composition while enough oxygen is dissolved to keep the chain running. Temperature is held by the boiling solvent, and catalyst ratio is trimmed against impurity levels in the isolated solid.",
+   "safety": "Two hazards sit side by side. The vent gas can become flammable, so inert dilution and oxygen analysis with trip action are standard. And the inventory is a hot, pressurised, flammable liquid: the Flixborough explosion in 1974 happened on a cyclohexane oxidation plant, where a bypass installed around a cracked reactor ruptured and released cyclohexane that formed a vapour cloud, killing 28 people on site, 18 of them in a control room that the HSE notes was not designed for a major hazard event. The HSE's own lessons from it are about modification control, pipework design, plant layout and inerting reliability, none of which is chemistry.",
+   "patents": {
+    "note": "The core radical chemistry is public. Live claims are on solvent and catalyst recovery, impurity control in the crude product, and the purification step that follows.",
+    "examples": [
+     {
+      "number": "US4562285A",
+      "title": "Process for producing terephthalic acid",
+      "assignee": "Mitsubishi Chemical Industries Ltd",
+      "year": 1985,
+      "url": "https://patents.google.com/patent/US4562285A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure solvent burning as carbon oxides per kg of product at your intended temperature before fixing the solvent choice",
+    "Measure the limiting oxygen concentration for your solvent at the reaction temperature and pressure, not from a table at ambient conditions",
+    "Run a corrosion coupon set, including weld metal, in the real liquor with bromide at temperature",
+    "Establish the impurity profile of the isolated solid at the conversion you intend to run, since the purification train is sized by it"
+   ],
+   "sources": [
+    "us4562285",
+    "gavriilidis-2016",
+    "hse-flixborough"
+   ]
+  },
+  {
+   "id": "peroxide-heterogeneous",
+   "name": "Hydrogen peroxide oxidation over a solid catalyst",
+   "summary": "Hydrogen peroxide, made elsewhere, is reacted with the substrate over a titanium-containing zeolite in a solvent. There is no gaseous oxygen in the reactor, and the only co-product of the oxidation itself is water.",
+   "unit_ops": [
+    "fixed-bed or trickle-bed reactor",
+    "peroxide dosing and dilution",
+    "solvent recovery and recycle",
+    "catalyst regeneration wash",
+    "product distillation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The HPPO route to propylene oxide. The thyssenkrupp Uhde brochure for its Evonik joint technology describes a fixed-bed epoxidation reactor with a titanium silicalite catalyst, below 100 degrees C and about 30 bar, and lists four plants: SK picglobal at Ulsan in South Korea, operating since 2008 and expanded to 130,000 t/yr in 2012; JiShen Chemical at Jilin City, 300,000 t/yr, started up 2014; QXTD at Zibo, 300,000 t/yr, onstream 2022; and MOL Group at Tiszaujvaros in Hungary, 200,000 t/yr. The brochure claims propylene-based selectivity above 96 per cent and states that the only co-product is water; both are the vendor's claims, as are the by-product figures of about 15 kg propylene glycol and about 23 kg methoxypropanols per tonne of product.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "note": "No solids in the process stream and a short flowsheet, which is why this route screens well. The novelty that remains is the catalyst cycle and the peroxide supply, neither of which is a reactor problem.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No oxygen and hydrocarbon mixed in a vapour space, so the classic flammable-envelope problem of air oxidation is avoided",
+    "Mild conditions, which keeps selectivity high and lets the reactor be a conventional cooled fixed bed",
+    "A short flowsheet with water as the main co-product, compared with the chlorohydrin and co-product routes it competes with"
+   ],
+   "watch_outs": [
+    "The economics depend on the delivered price of hydrogen peroxide, so the plant is usually built next to a peroxide plant and the two are one investment decision",
+    "Peroxide decomposes catalytically on metals and on fouled surfaces, releasing oxygen and heat; the inventory and the dilution strategy are part of the safety case",
+    "Catalyst activity falls and has to be restored on a cycle, which makes reactor availability a function of the regeneration procedure"
+   ],
+   "failure_modes": [
+    "Runaway peroxide decomposition from metal contamination or a hot spot, which both pressurises the system and makes an oxygen-rich vapour space",
+    "Catalyst deactivation faster than the regeneration cycle can keep up with, which turns a two-bed swing design into a bottleneck",
+    "Loss of selectivity to glycols and ethers as water accumulates in the recycle solvent",
+    "Incomplete peroxide conversion carried forward into downstream separation, where it concentrates"
+   ],
+   "control": "Peroxide feed rate against conversion, bed temperature and solvent water content. The measurement that matters most is residual peroxide at the bed outlet: it sets both the yield loss and the hazard carried downstream.",
+   "safety": "The hazard is peroxide, not a flammable vapour cloud. Hydrogen peroxide at process strength decomposes exothermically and autocatalytically when contaminated, so passivated construction, strict material exclusion, dilution control and relief sized for decomposition are the core of the design. Oxygen released by decomposition can also make an otherwise safe organic vapour space flammable, which is the coupling that catches people out.",
+   "patents": {
+    "note": "Composition claims on titanium silicalite are old; what is claimed now is the operating and regeneration cycle. US6878836B2 (Uhde and Degussa, now thyssenkrupp Industrial Solutions and Evonik Operations, priority 2003, published 2005) claims continuous propene epoxidation with hydrogen peroxide over titanium silicalite in methanol, with periodic regeneration by washing with methanol at 100 degrees C or above, at least 300 hours of operation between regenerations, and down-flow trickle operation during the wash.",
+    "examples": [
+     {
+      "number": "US6878836B2",
+      "title": "Process for the epoxidation of propene",
+      "assignee": "Uhde GmbH and Degussa GmbH (now thyssenkrupp Industrial Solutions and Evonik Operations)",
+      "year": 2005,
+      "url": "https://patents.google.com/patent/US6878836B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the catalyst to at least one full regeneration cycle and measure activity after the wash, not just before it; the second cycle tells you the plant's availability",
+    "Measure peroxide decomposition rate against the real materials of construction, including welds and gasket faces, at temperature",
+    "Measure the oxygen build-up in the vapour space under a credible decomposition case and check it against the organic's limiting oxygen concentration",
+    "Track water accumulation in the recycled solvent over a long run, since the glycol selectivity loss follows it"
+   ],
+   "sources": [
+    "tk-uhde-po",
+    "us6878836"
+   ]
+  },
+  {
+   "id": "mediated-nitroxyl",
+   "name": "Mediated oxidation with a nitroxyl radical and a cheap terminal oxidant",
+   "summary": "A catalytic nitroxyl radical such as TEMPO shuttles the oxidation, with bleach or another cheap oxidant regenerating it. It converts alcohols to aldehydes or acids at near ambient temperature without gaseous oxygen or a heavy metal.",
+   "unit_ops": [
+    "stirred or flow reactor with controlled oxidant dosing",
+    "pH control",
+    "inline quench",
+    "phase separation and extraction"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Routine in pharmaceutical manufacture. The ACS Green Chemistry Institute Pharmaceutical Roundtable reagent guide for TEMPO and bleach cites examples at 50 L (where sodium iodide was used to stop heteroaromatic chlorination and racemisation had to be controlled), 100 L in methyl acetate or THF, and 2,000 L for a statin oxidation and a maraviroc intermediate, and concludes that with optimised catalyst loading and a low molecular weight oxidant such as sodium hypochlorite this oxidation is a good choice.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "note": "A single well-understood step in a familiar reactor. The novelty is in impurity control rather than in the plant, which is why this route screens well even though the chemistry is specific to the molecule.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No gaseous oxygen and no pressure, so a general-purpose plant can run it",
+    "Mild enough to keep stereocentres and sensitive functional groups intact, which is why it displaced chromium and sulfoxide-based oxidations in pharma",
+    "Good atom efficiency with sodium chloride as the main by-product"
+   ],
+   "watch_outs": [
+    "Over-oxidation to the acid is the standing problem: Naik and co-authors (2023) report about 7 to 10 per cent over-oxidised acid in the batch maraviroc-intermediate route, controlled only by slow oxidant addition and tight temperature control",
+    "The reagent guide warns that all TEMPO oxidations are exothermic and may show delayed exotherms, which is the hazard that slow addition is managing",
+    "Nitroxyl radicals and hydroxylamine intermediates are flagged as potential genotoxic impurities, so the quench and purge strategy is part of the chemistry, not a detail"
+   ],
+   "failure_modes": [
+    "Delayed exotherm after accumulation of unreacted oxidant, where the addition rate outran the reaction and the heat arrives later",
+    "Chlorination of heteroaromatic rings by hypochlorite, giving an impurity that purification cannot remove",
+    "Racemisation under the basic conditions used to hold pH",
+    "Aged hypochlorite: Naik and co-authors report that aged, less concentrated bleach dropped yield to 60 per cent, and that fresh reagent also limits chlorine formation"
+   ],
+   "control": "Oxidant addition rate against measured conversion, temperature, and pH held near the window the chemistry needs; Naik and co-authors held pH near 9.5 with bicarbonate. Addition rate is the control variable that is also the safety variable, which is the reason this route moves to flow when throughput rises.",
+   "safety": "Exothermic with the possibility of delayed heat release, so the addition-controlled regime has to be proven rather than assumed, and the compatibility of hypochlorite with everything else in the vessel has to be checked. Flow operation changes the hazard: the same chemistry at 7.5 minutes residence time in a millimetre channel holds almost no inventory, and Naik and co-authors pair it with an inline thiosulfate quench to destroy the nitroxyl species before isolation.",
+   "patents": {
+    "note": "The mediator chemistry is public and TEMPO is a bulk item. Claims are on specific substrates, co-oxidant combinations and continuous arrangements, so the freedom-to-operate question is substrate by substrate rather than route-wide.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run reaction calorimetry with the intended addition rate and deliberately stop the addition mid-run to see whether unreacted oxidant accumulates",
+    "Check the oxidant's assay on arrival and after storage; build the process around the assay you will actually receive",
+    "Screen for chlorinated and over-oxidised impurities at the conversion you intend to stop at, not at full conversion",
+    "Prove the quench destroys the nitroxyl species to the level the specification needs, on the real matrix"
+   ],
+   "sources": [
+    "acs-gcipr-tempo",
+    "naik-2023"
+   ]
+  },
+  {
+   "id": "aerobic-flow",
+   "name": "Aerobic oxidation in flow, with oxygen delivered through a contactor",
+   "summary": "The same air or oxygen chemistry, run in a tube, a packed bed or a gas-permeable membrane contactor so that the reacting inventory is small and the gas and liquid meet in a controlled way rather than across a large headspace.",
+   "unit_ops": [
+    "segmented-flow tube, packed bed or tube-in-tube membrane",
+    "gas dosing and back-pressure control",
+    "inline quench",
+    "continuous phase separation"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Used at kilogram scale and demonstrated well beyond it for fine chemicals. Gavriilidis and co-authors (2016) collect the cases: a palladium and pyridine alcohol oxidation in segmented flow scaled to 1 kg; a manganese-catalysed aldehyde oxidation at 95 per cent conversion; a Ru/Al2O3 packed bed run for 72 hours; a copper and TEMPO system in a Teflon AF-2400 tube-in-tube at 24 bar oxygen with about one minute residence time; monolith work where rates were an order of magnitude higher than in an autoclave; and a buspirone metabolite route that gave over 7 kg at 71 per cent yield from a 10 kg batch, with a continuous reactor projected above 100 kg.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "note": "Novel equipment with little commercial operating history for this duty, so both the step count and the proven-balance fraction should be scored honestly. The screen is low for a reason: the chemistry is usually fine and the hardware is what has not been proven for years of running.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Small inventory, so the consequence of a runaway or an ignition is bounded by design rather than by control",
+    "Gas-liquid mass transfer per unit volume is far higher than in a sparged vessel, which is often what limited the batch route",
+    "The headspace problem largely disappears: a membrane contactor can keep oxygen out of a vapour space altogether"
+   ],
+   "watch_outs": [
+    "Membrane materials have to combine high oxygen flux with pressure tolerance, and that combination is the limiting factor rather than the chemistry",
+    "Any solid formed in the reaction, including catalyst fines or product, will eventually block a narrow channel",
+    "Long runs expose equipment faults rather than chemistry faults: Naik and co-authors lost yield mid-campaign to a pump fault that only regular sampling caught"
+   ],
+   "failure_modes": [
+    "Channel fouling or blockage, which changes residence time distribution before it stops flow altogether",
+    "Membrane failure, which puts gas straight into the liquid and loses the whole basis of the safety case",
+    "Pump or dosing drift over a long campaign, giving a slow change in stoichiometry that looks like catalyst decay",
+    "Scale-out mismatch, where parallel channels do not share flow evenly and the mean result hides two different reactions"
+   ],
+   "control": "Residence time, gas pressure across the contactor, and temperature; because the inventory is small the control job is holding feed rates steady rather than managing accumulated heat. The useful instruments are inline analysis at the outlet and a pressure signal sensitive enough to see fouling start.",
+   "safety": "This is the route chosen because of safety rather than in spite of it, since the flammable vapour space is designed out. What replaces it is an equipment reliability case: the hazard is concentrated in the contactor and the pumps, and the consequence of a membrane or seal failure has to be assessed as the primary scenario.",
+   "patents": {
+    "note": "Hardware claims around gas-permeable tube-in-tube contactors and channel geometries, plus substrate-specific claims. Older process patents written for stirred autoclaves do not necessarily read on a flow implementation, which is one of the reasons to check rather than assume.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the intended campaign length, not a demonstration run, and sample on a schedule: equipment faults are the failure mode here",
+    "Test with the dirtiest feed you expect, including recycle, to find blockage before the plant does",
+    "Measure the oxygen transfer rate directly in the contactor rather than inferring it from conversion",
+    "Prove flow distribution across parallel channels with a tracer, before relying on any scale-out claim"
+   ],
+   "sources": [
+    "gavriilidis-2016",
+    "naik-2023"
+   ]
+  },
+  {
+   "id": "alkane-mmo",
+   "name": "Direct alkane oxidation or ammoxidation over a mixed metal oxide",
+   "summary": "Feeding the cheap alkane, propane or butane, instead of the alkene, and asking a multi-element molybdenum, vanadium and niobium oxide to activate the C-H bond selectively. The feedstock saving is large; the selectivity is harder to hold.",
+   "unit_ops": [
+    "fluidised bed or cooled fixed bed",
+    "feed mixing and recycle",
+    "quench and absorption",
+    "unconverted alkane recovery"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Heavily patented and demonstrated, with less public operating detail than the alkene routes. US8697596B2 (Ineos USA, priority 2007, published 2014) claims mixed metal oxide catalysts for the ammoxidation of lower alkanes, mainly propane and isobutane, to acrylonitrile and methacrylonitrile, containing molybdenum, vanadium and niobium plus at least one of antimony, titanium or cerium, with crystalline phases of specified unit cell volume and aspect ratio. We have not verified an operating plant from a public source, so this route is scored as demonstrated rather than commercial.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "note": "A new catalyst, a new feed and usually a larger recycle than the alkene route, in a reactor that still handles solids. Scoring this as a near-copy of the propylene plant is the mistake to avoid.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "The feedstock is markedly cheaper than the corresponding alkene, which is the entire reason the route exists",
+    "It removes a dehydrogenation step from the chain, so the overall flowsheet from refinery cut to product is shorter",
+    "The reactor technology is inherited from the alkene routes rather than invented"
+   ],
+   "watch_outs": [
+    "Per-pass conversion is lower and selectivity more fragile, so the recycle and recovery section is bigger than on the alkene route and carries the economics",
+    "The catalysts are multi-element and phase-sensitive; reproducing the active phase at manufacturing scale is a project in its own right",
+    "Published performance comes largely from patent examples, which are written to support a claim rather than to size a plant"
+   ],
+   "failure_modes": [
+    "Phase change in the catalyst under process conditions, losing the specific crystalline structure the patents identify as the active one",
+    "Deep oxidation taking over as conversion is pushed to reduce the recycle, so the plant is trapped at an uneconomic conversion",
+    "Ammonia or nitrogen-oxide handling problems in the ammoxidation case, where the nitrogen balance is easy to get wrong",
+    "Recycle accumulation of inerts and intermediates that were not present in the once-through lab test"
+   ],
+   "control": "Alkane-to-oxygen ratio, temperature and contact time, with conversion deliberately held short of the point where deep oxidation wins. The economically binding variable is usually the recycle purge rate, not anything in the reactor.",
+   "safety": "Same flammable-mixture discipline as any co-fed air oxidation, with the extra point that alkane-rich operation is often chosen to stay above the upper flammable limit, so the hazard appears at start-up, shutdown and any dilution transient rather than in steady operation. Ammoxidation adds ammonia inventory and hydrogen cyanide as a by-product in the acrylonitrile case, which changes the whole recovery section's hazard profile.",
+   "patents": {
+    "note": "This is a crowded and active patent area, and the claims reach the catalyst's crystalline phase and particle characteristics, not just its composition. Treat composition-space freedom as unresolved until it has been checked properly.",
+    "examples": [
+     {
+      "number": "US8697596B2",
+      "title": "Mixed metal oxide catalysts and catalytic conversions of lower alkane hydrocarbons",
+      "assignee": "Ineos USA LLC",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8697596B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Reproduce the patent example's catalyst yourself and measure it on your own rig before believing any published selectivity",
+    "Run with the recycle composition, not with fresh feed, as early as possible: inerts and intermediates change the answer",
+    "Establish the conversion-selectivity curve far enough to find the economic optimum, then design the recovery section for that point",
+    "Characterise the catalyst's phase before and after a long run, since drift here is invisible in the short test"
+   ],
+   "sources": [
+    "us8697596"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A large-tonnage vapour-phase oxidation with a known catalyst and a narrow selectivity window",
+   "prefer": "cooled-multitubular",
+   "why": "Heat has to leave where it is made, and a single full-length tube gives you a pilot that genuinely transfers to the plant."
+  },
+  {
+   "if": "Strongly exothermic duty where temperature uniformity matters more than conversion per pass",
+   "prefer": "fluid-bed-oxidation",
+   "why": "A mixed bed removes the hot spot entirely, at the price of a catalyst that must be made attrition-resistant and fluid dynamics that do not scale with the kinetics."
+  },
+  {
+   "if": "Gaseous oxygen with the hydrocarbon is the thing you most want to avoid, and the duty is large",
+   "prefer": "circulating-redox",
+   "why": "Lattice oxygen delivery removes the flammable mixture from the reaction zone. Budget the decade of development the one documented commercial case needed."
+  },
+  {
+   "if": "A bulk liquid substrate, air as the oxidant, and the product crystallises out",
+   "prefer": "liquid-aerobic-metal",
+   "why": "The cheapest oxidant and a forgiving thermal design, provided you can live with solvent burning, corrosion and an off-gas that must be kept out of the flammable region."
+  },
+  {
+   "if": "A selective oxidation where oxygen and hydrocarbon must never share a vapour space and peroxide can be bought nearby",
+   "prefer": "peroxide-heterogeneous",
+   "why": "Mild conditions, water as the co-product and a short flowsheet. The decision is really about the peroxide supply, so make it a single investment case."
+  },
+  {
+   "if": "An alcohol to aldehyde or acid step in a general-purpose plant, with stereocentres to protect",
+   "prefer": "mediated-nitroxyl",
+   "why": "No pressure, no gaseous oxygen and mild enough for sensitive molecules; the work goes into controlling over-oxidation and the genotoxic impurity question."
+  },
+  {
+   "if": "Aerobic chemistry that works in the lab but cannot be run in your batch plant because of the headspace",
+   "prefer": "aerobic-flow",
+   "why": "It designs the flammable vapour space out and fixes the mass transfer limit at once, but you are then buying an equipment reliability case instead of a chemistry one."
+  },
+  {
+   "if": "Feedstock cost dominates and the alkane is much cheaper than the alkene",
+   "prefer": "alkane-mmo",
+   "why": "The prize is real and so is the gap: score it as a new catalyst and a new feed, and expect the recovery section, not the reactor, to decide the economics."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Aerobic oxidation in general-purpose pharmaceutical plant, rather than in dedicated or flow equipment",
+   "why_thin": "Gavriilidis and co-authors (2016) state that batch multipurpose reactors have so much headspace that aerobic oxidations simply cannot be performed in them, which is why the fine chemicals industry still reaches for stoichiometric oxidants on molecules where air would do.",
+   "source": "gavriilidis-2016"
+  },
+  {
+   "idea": "Membrane contactors with both high oxygen flux and real pressure tolerance",
+   "why_thin": "The same review names this combination as the limiting factor for membrane reactors that would keep oxygen out of the headspace, which leaves the most attractive safety architecture waiting on a material.",
+   "source": "gavriilidis-2016"
+  },
+  {
+   "idea": "Redox catalysts proven over thousands of cycles outside the one commercial case",
+   "why_thin": "Contractor and co-authors (1994) describe roughly ten years of work and a demonstration plant devoted largely to catalyst activation, fluid dynamics and attrition resistance, and the published record of other duties taken that far is thin.",
+   "source": "contractor-1994"
+  },
+  {
+   "idea": "Fluid-bed scale-up tools good enough to predict a selective oxidation yield at plant diameter",
+   "why_thin": "Cocco and Chew (2024) report that scale-up tools have not significantly changed, call the scale-up of that era largely Edisonian, and trace lower than expected yields in two 5 m diameter bubbling beds to slugging in the pilot reactor.",
+   "source": "cocco-chew-2024"
+  },
+  {
+   "idea": "Published industrial operating data for direct alkane oxidation, rather than patent examples",
+   "why_thin": "The alkane routes are heavily patented, including down to the catalyst's crystalline phase, but we could not verify operating plant performance from a public source, which leaves anyone sizing a plant working from examples written to support a claim.",
+   "source": "us8697596"
+  }
+ ],
+ "source_list": {
+  "us7226567": {
+   "title": "Multi-tube fixed-bed reactor, especially for catalytic gas phase reactions",
+   "publisher": "US patent 7,226,567 B1 (BASF), Google Patents",
+   "year": 2007,
+   "url": "https://patents.google.com/patent/US7226567B1/en"
+  },
+  "us8492566": {
+   "title": "Method for starting a gas-phase oxidation reactor",
+   "publisher": "US patent 8,492,566 B2 (BASF SE), Google Patents",
+   "year": 2013,
+   "url": "https://patents.google.com/patent/US8492566B2/en"
+  },
+  "us4370279": {
+   "title": "Process for production of acrylonitrile",
+   "publisher": "US patent 4,370,279 A (Nitto Chemical Industry Co Ltd), Google Patents",
+   "year": 1983,
+   "url": "https://patents.google.com/patent/US4370279A/en"
+  },
+  "us4351773": {
+   "title": "Preparation of maleic anhydride from butane using fluidized vanadium-phosphorous-oxide containing catalysts",
+   "publisher": "US patent 4,351,773 A (The Standard Oil Co), Google Patents",
+   "year": 1982,
+   "url": "https://patents.google.com/patent/US4351773A/en"
+  },
+  "us4562285": {
+   "title": "Process for producing terephthalic acid",
+   "publisher": "US patent 4,562,285 A (Mitsubishi Chemical Industries Ltd), Google Patents",
+   "year": 1985,
+   "url": "https://patents.google.com/patent/US4562285A/en"
+  },
+  "us6878836": {
+   "title": "Process for the epoxidation of propene",
+   "publisher": "US patent 6,878,836 B2 (Uhde GmbH and Degussa GmbH), Google Patents",
+   "year": 2005,
+   "url": "https://patents.google.com/patent/US6878836B2/en"
+  },
+  "us8697596": {
+   "title": "Mixed metal oxide catalysts and catalytic conversions of lower alkane hydrocarbons",
+   "publisher": "US patent 8,697,596 B2 (Ineos USA LLC), Google Patents",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8697596B2/en"
+  },
+  "contractor-1994": {
+   "title": "A New Commercial Scale Process for n-Butane Oxidation to Maleic Anhydride Using a Circulating Fluidized Bed Reactor",
+   "publisher": "Studies in Surface Science and Catalysis 82, 233-242 (Contractor, Garnett, Horowitz, Bergna, Patience, Schwartz and Sisler), Penn State record",
+   "year": 1994,
+   "url": "https://pure.psu.edu/en/publications/a-new-commercial-scale-process-for-n-butane-oxidation-to-maleic-a/"
+  },
+  "gavriilidis-2016": {
+   "title": "Aerobic oxidations in flow",
+   "publisher": "Reaction Chemistry & Engineering 1, 595 (Gavriilidis, Constantinou, Hellgardt, Hii, Hutchings, Brett, Kuhn and Marsden)",
+   "year": 2016,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2016/re/c6re00155f"
+  },
+  "tk-uhde-po": {
+   "title": "Propylene oxide: HPPO technology brochure",
+   "publisher": "thyssenkrupp Uhde (vendor document; its performance and plant figures are the vendor's claims)",
+   "year": 2024,
+   "url": "https://ucpcdn.thyssenkrupp.com/_binary/UCPthyssenkruppUhde/1996d510-75cc-4548-b4d9-b7a7cb2b94e6/tk_uhde_Brosch_Propylene-Oxide_RZ112024_fin.pdf"
+  },
+  "acs-gcipr-tempo": {
+   "title": "TEMPO-bleach, reagent guide: oxidation to aldehydes and ketones",
+   "publisher": "ACS Green Chemistry Institute Pharmaceutical Roundtable reagent guides",
+   "year": 2026,
+   "url": "https://reagents.acsgcipr.org/reagent-guides/oxidation-to-aldehyde-and-ketones/list-of-reagents/tempo-bleach/"
+  },
+  "naik-2023": {
+   "title": "Continuous Flow Oxidation of Alcohols Using TEMPO/NaOCl for the Selective and Scalable Synthesis of Aldehydes",
+   "publisher": "Organic Process Research & Development 28(5), 1587-1596 (Naik, Garcia-Lacuna, O'Neill and Baumann)",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11110051"
+  },
+  "cocco-chew-2024": {
+   "title": "Fluidized Bed Scale-Up for Sustainability Challenges. 1. Tomorrow's Tools",
+   "publisher": "Industrial & Engineering Chemistry Research 63(6), 2519-2533 (Cocco and Chew), Chalmers repository copy",
+   "year": 2024,
+   "url": "https://research.chalmers.se/publication/539978/file/539978_Fulltext.pdf"
+  },
+  "hse-flixborough": {
+   "title": "Flixborough (Nypro UK) Explosion 1st June 1974",
+   "publisher": "UK Health and Safety Executive, COMAH case histories",
+   "year": 1974,
+   "url": "https://www.hse.gov.uk/Comah/sragtech/caseflixboroug74.htm"
+  }
+ }
+}
