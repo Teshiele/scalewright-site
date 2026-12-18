@@ -316,7 +316,7 @@
       var lab = function (c) { return String((v.labels.capabilities || {})[c] || c).split(' (')[0].split(':')[0]; };
       var start = function (list) { B.go({ product: p.summary || p.name, steps: list, sector: sector, scale: scale, title: p.name, from: 'project' }); };
       var rows = caps.map(function (c) { var ns = scale ? v.capability_scale[c + '|' + scale] : 0, n = ns || v.capability[c] || 0;
-        return '<div class="mkwho"><span>' + esc(lab(c)) + (n ? ': <b>' + n + ' profiles</b>' + (ns ? ' at ' + esc(scale) + ' scale' : '') : '') + '</span><button type="button" class="btn sm ghost" data-cap="' + esc(c) + '">Draft a brief</button></div>'; }).join('');
+        return '<div class="mkwho"><span>' + esc(lab(c)) + (n ? ': <b>' + n + ' profiles</b>' + (ns ? ' at ' + esc(scale) + ' scale' : '') : '') + '</span><button type="button" class="btn sm btn-brief" data-cap="' + esc(c) + '">Draft a brief</button></div>'; }).join('');
       box.innerHTML = '<h2 class="side-h">Who makes this?</h2>' + (rows ? '<p class="small mute">Contract manufacturers on First Tonne that list the steps in your summary. They see a brief without your name; you choose whom to meet.</p>' + rows :
         '<p class="small mute">Name the process steps in your summary (for example fermentation, spray drying, calcination) to see how many contract manufacturers can run them. Or <a href="#" id="mwhoany">draft a brief</a> now.</p>');
       [].slice.call(box.querySelectorAll('[data-cap]')).forEach(function (b) { b.addEventListener('click', function () { start([b.dataset.cap]); }); });

@@ -38,7 +38,7 @@
       var m = r[0], L = r[1], lim = L.limits;
       M.innerHTML =
         '<div class="mkhead"><p class="mkn"><b>' + m.profiles.toLocaleString() + '</b> capability profiles from <b>' + m.listed.toLocaleString() + '</b> firms checked so far, and growing every day.</p>' +
-        '<a class="btn" href="#new">Write a brief</a></div>' +
+        '<a class="btn btn-brief" href="#new">Write a brief</a></div>' +
         '<section class="mksl"><h2 class="side-h">Find who can make it</h2><p class="small mute">Describe the job in your own words. You get the best-fit profiles, why each one fits, and what to ask them. Free.</p>' +
         '<form id="mksl" class="aform"><textarea id="mkslt" rows="3" maxlength="1500" aria-label="Describe the job" placeholder="e.g. About 500 kg of an enzyme powder for customer trials: microbial fermentation, then spray drying. Europe preferred, start in the spring."></textarea>' +
         '<button class="btn sm" type="submit">Get my shortlist</button></form><div id="mkslo" aria-live="polite"></div></section>' +
@@ -122,7 +122,7 @@
       (r.profiles.length ? '<p class="mkslr-n"><b>' + r.count + '</b> profile' + (r.count === 1 ? '' : 's') + ' fit. Your best ' + r.profiles.length + ':</p><ol class="mkrank">' + r.profiles.map(row).join('') + '</ol>'
         : '<p class="small">No profile fits all of that yet. Our list grows every day; a brief still reaches new firms as they join.</p>') +
       ((r.questions || []).length ? '<div class="mkask"><p class="mkjob-k">Before you choose, ask them</p><ol>' + r.questions.map(function (q) { return '<li><p class="q">' + esc(q.q) + '</p><p class="w">' + esc(q.why) + '</p></li>'; }).join('') + '</ol></div>' : '') +
-      '<div class="mkcta"><button type="button" class="btn" id="mkslb">Send a brief to these manufacturers</button>' +
+      '<div class="mkcta"><button type="button" class="btn btn-brief" id="mkslb">Send a brief to these manufacturers</button>' +
       '<p class="small">Your brief goes to the best fits that have joined First Tonne' + (r.joined ? ' (' + r.joined + ' of these so far)' : '') + '. You see who they are once they say yes.</p></div></div>';
     $('#mkslb').addEventListener('click', function () { toBrief({ product: f.product, sector: f.sector, steps: f.steps, scale: f.scale, regions: f.regions, notes: f.text }); });
   }
@@ -255,7 +255,7 @@
         '<label class="ail" for="b-notes">Anything else a manufacturer needs to judge fit</label><textarea id="b-notes" rows="3" maxlength="1500" placeholder="Materials, equipment, tech transfer, what you need from the manufacturer."></textarea>' +
         '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a manufacturer</label>' +
         '<div class="mkmeter"><span id="b-bar"></span></div><p class="small mute" id="b-pct"></p>' +
-        '<button class="btn" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
+        '<button class="btn btn-brief" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
         '<p class="small" id="b-out" aria-live="polite"></p></form>';
       $$('#mkb .aroles .arole').forEach(function (b) { b.addEventListener('click', function () {
         var on = b.getAttribute('aria-pressed') !== 'true';

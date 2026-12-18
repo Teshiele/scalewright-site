@@ -1844,15 +1844,15 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .fh-tick{-webkit-mask-image:none;mask-image:none}
 
 /* Briefing buttons: "Draft a brief" is the one call to action; save, download, share and copy stay quiet */
-.aans .btn:not(.anx-go),.aans .btn.ghost:not(.anx-go){background:transparent!important;color:#C9D1DB!important;border:1px solid #2A3442!important;box-shadow:none!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 16px!important;font-size:13.5px!important;font-weight:500!important}
-.aans .btn:not(.anx-go):hover{border-color:#5A6676!important;color:#fff!important}
+.aans .btn:not(.anx-go):not(.btn-brief),.aans .btn.ghost:not(.anx-go):not(.btn-brief){background:transparent!important;color:#C9D1DB!important;border:1px solid #2A3442!important;box-shadow:none!important;width:auto!important;min-width:0!important;height:auto!important;min-height:36px;padding:7px 16px!important;font-size:13.5px!important;font-weight:500!important}
+.aans .btn:not(.anx-go):not(.btn-brief):hover{border-color:#5A6676!important;color:#fff!important}
 .anext .btn.anx-go{margin-top:10px;width:auto;min-width:0;height:auto;min-height:42px;padding:10px 20px;font-size:14.5px;font-weight:600;border-radius:999px;
-  background:#FFC531!important;color:#14100A!important;border:1px solid #FFC531!important;box-shadow:0 0 0 0 rgba(255,197,49,0),0 6px 22px rgba(255,197,49,.22)}
+  background:#3DDC97!important;color:#04140C!important;border:1px solid #3DDC97!important;box-shadow:0 0 0 0 rgba(61,220,151,0),0 6px 22px rgba(61,220,151,.22)}
 .anext .btn.anx-go:after{content:" \2192";font-weight:600}
-.anext .btn.anx-go:hover{background:#FFD45E!important;box-shadow:0 8px 28px rgba(255,197,49,.35)}
-.anext{border-color:rgba(255,197,49,.35);background:linear-gradient(135deg,rgba(255,197,49,.07),rgba(46,233,255,.02))}
-.anext .kk{color:#FFC531}
-.anxl li:before{border-color:rgba(255,197,49,.55);color:#FFC531}
+.anext .btn.anx-go:hover{background:#5FE8AC!important;box-shadow:0 8px 28px rgba(61,220,151,.35)}
+.anext{border-color:rgba(61,220,151,.35);background:linear-gradient(135deg,rgba(61,220,151,.07),rgba(46,233,255,.02))}
+.anext .kk{color:#3DDC97}
+.anxl li:before{border-color:rgba(61,220,151,.55);color:#3DDC97}
 @media(max-width:640px){.anext .btn.anx-go{width:100%}}
 .anext .anx-n{margin:8px 0 0!important;font-size:12.5px!important;line-height:1.5!important;color:#8E96A3!important;max-width:64ch}
 
@@ -1877,7 +1877,7 @@ a.mxc:hover{border-color:rgba(46,233,255,.6);background:#0F1720}
 .mxc span{display:block;color:#8E96A3;font-size:13px;line-height:1.45}
 .mxc.soon{opacity:.55}.mxc.soon i{color:#8E96A3}
 .mxcta{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;background:#2EE9FF;color:#04121A!important;font:600 14.5px/1 Geist,sans-serif;text-decoration:none!important}
-.mxcta.mxcta-b{background:#FFC531}
+.mxcta.mxcta-b{background:#3DDC97}
 .mxcta:hover{filter:brightness(1.08)}
 .hdr .navd{white-space:nowrap}
 @media (max-width:900px){
@@ -1905,6 +1905,11 @@ body:not(.reading) main :is(h1,h2,h3):not(.fbd-h),body:not(.reading) main :is(h1
 body:not(.reading) main :is(h1,h2):not(.fbd-h){font-weight:600!important}
 body:not(.reading) main :is(h1,h2,h3):not(.fbd-h) em{font-family:SS4,Georgia,serif!important;font-style:italic;font-weight:400!important;letter-spacing:-.01em!important}
 .fbd :is(h1,h2,h3),.fbd :is(h1,h2,h3) *{font-family:SS4,Georgia,serif!important}
-.btn.btn-brief{background:#FFC531!important;color:#14100A!important;border-color:#FFC531!important;box-shadow:0 6px 22px rgba(255,197,49,.22)!important}
+.btn.btn-brief{background:#3DDC97!important;color:#04140C!important;border-color:#3DDC97!important;box-shadow:0 6px 22px rgba(61,220,151,.22)!important}
 .btn.btn-brief:after{content:" \2192"}
-.btn.btn-brief:hover{background:#FFD45E!important}
+.btn.btn-brief:hover{background:#5FE8AC!important}
+
+/* Verdict chips: process maturity sits beside confidence in the call */
+.avcs{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.avm{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #2A3442;color:#C9D1DB}
+.avm.established{border-color:rgba(61,220,151,.5);color:#3DDC97}.avm.novel{border-color:rgba(46,233,255,.5);color:#2EE9FF}

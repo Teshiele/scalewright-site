@@ -361,10 +361,11 @@
       T.map(function (r) { return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.maturity) + '</td><td>' + inline(r.screen, j.sources) + '</td><td>' + inline(r.strength, j.sources) + '</td><td>' + inline(r.watch_out, j.sources) + '</td><td>' + inline(r.first_test, j.sources) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Compare the process routes</a>.</p></div>';
   }
+  var MAT = {established:'Well-established process',emerging:'Emerging process',novel:'New to the world'};
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
-    return '<div class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avc ' + esc(v.confidence) + '">Confidence: ' + esc(v.confidence) + '</span></div>' + opts +
+    return '<div class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avcs">' + (MAT[v.maturity] ? '<span class="avm ' + esc(v.maturity) + '">' + MAT[v.maturity] + '</span>' : '') + '<span class="avc ' + esc(v.confidence) + '" title="How sure the engine is of this call, judged on all the evidence">Confidence in this call: ' + esc(v.confidence) + '</span></span></div>' + opts +
       (v.summary ? '<p class="avs">' + inline(v.summary, j.sources) + '</p>' : '') +
       (v.reasons.length ? '<ol class="avr">' + v.reasons.map(function (r) { return '<li>' + inline(r, j.sources) + '</li>'; }).join('') + '</ol>' : '') + '</div>';
   }
@@ -538,7 +539,7 @@
   }
   function shown(j) { return (j.working || []).filter(function (w) { return w.name !== 'library_benchmark' || (w.results || {}).nameplate_known >= 3; }); }
   function plain(j) {
-    var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (confidence: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
+    var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (' + (MAT[v.maturity] ? MAT[v.maturity] + '; ' : '') + 'confidence in this call: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
     (v.reasons || []).forEach(function (r, i) { t += (i + 1) + '. ' + r.replace(/\*\*/g, '') + '\n'; });
     if (shown(j).length) t += '\nTHE NUMBERS\n' + shown(j).map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
     var NS = near(j, DATA); if (NS) t += '\nWHERE YOUR PROJECT SITS\n' + nearSummary(NS, DATA).text + '\n';
@@ -596,7 +597,7 @@
       var n = v ? B.best(v, caps) : 0, lab = v && v.labels ? (v.labels.capabilities[caps[0]] || '') : '';
       box.innerHTML = '<div class="amk"><p class="kick">Need a partner to make it?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne list ' + esc(lab.split(' (')[0].split(':')[0].toLowerCase()) + '. ' : '') +
         'Turn this briefing into a manufacturing brief in two minutes. Manufacturers see it without your name; you choose whom to meet.</p>' +
-        '<button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
+        '<button type="button" class="btn sm btn-brief" id="amkgo">Draft a brief for this step</button></div>';
       $('#amkgo').addEventListener('click', function () { B.go({ product: state.q || j.title, notes: (j.verdict || {}).headline ? 'From a First Tonne briefing: ' + j.verdict.headline : '', steps: caps, sector: sector, scale: scale, title: j.title, from: 'briefing' }); });
     });
   }
@@ -616,7 +617,7 @@
       'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top;font-size:9.5pt}th{background:#EEF6F8;text-align:left}.v{font-size:15pt;font-weight:bold;color:#0A6F80}.m{color:#666;font-size:9pt}sup{font-size:7pt}</style></head><body>' +
       '<p class="m">Decision note · ' + today + '</p><h1>' + esc(j.title) + '</h1>' +
       ((j.shared ? j.q : state.q) ? '<p class="m">Question: ' + esc(j.shared ? j.q : state.q) + '</p>' : '') + (state.share ? '<p class="m">Online: <a href="' + esc(state.share.url) + '">' + esc(state.share.url) + '</a></p>' : '') +
-      '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>Confidence: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
+      '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>' + (MAT[v.maturity] ? esc(MAT[v.maturity]) + '. ' : '') + 'Confidence in this call: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
       (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Inputs in italics were assumed by the AI; check them first. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
       (cases ? '<h2>Closest real cases</h2><table><tr><th>Case</th><th>Design rate; outcome</th></tr>' + cases + '</table>' + (j.cases_pattern ? '<p>' + cite(j.cases_pattern) + '</p>' : '') : '') +
