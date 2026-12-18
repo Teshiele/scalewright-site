@@ -44,7 +44,7 @@ function teaser(w, tax) {
   const b = w[0], caps = (tax && tax.capabilities) || {};
   const steps = (b.steps || []).map((k) => String(caps[k] || k).split(/[:(]/)[0].trim().replace(/^In-house /, '')).slice(0, 4);
   const bits = [steps.length ? steps.join(', ').toLowerCase() : '', b.scale ? (SCALE[b.scale] || b.scale).toLowerCase() + ' scale' : '',
-    (b.regions || []).length ? 'made in ' + b.regions.join(' or ') : '', TIMING[b.timing] ? 'starting ' + TIMING[b.timing] : ''].filter(Boolean);
+    (b.regions || []).length ? (b.partner && b.partner !== 'manufacturer' ? 'in ' : 'made in ') + b.regions.join(' or ') : '', TIMING[b.timing] ? 'starting ' + TIMING[b.timing] : ''].filter(Boolean);
   return { what: PARTNER_WORK[b.partner] || PARTNER_WORK.manufacturer, bits, more: w.length - 1 };
 }
 const upper = (t) => String(t).charAt(0).toUpperCase() + String(t).slice(1);

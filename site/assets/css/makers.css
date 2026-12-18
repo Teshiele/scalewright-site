@@ -281,3 +281,5 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 .mkno .arole:hover{background:rgba(255,90,90,.12);border-color:#FF6B6B}
 #mkask{scroll-margin-top:90px}
 @media (max-width:560px){.mkact-b .btn{flex:1 1 100%;text-align:center}.mkref{flex-wrap:wrap}.mktag{margin-left:0}}
+/* chipset container named mkfit must not take the small "fits" badge look */
+.aroles.mkfit{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;border:0;border-radius:0;padding:0;margin-left:0}
