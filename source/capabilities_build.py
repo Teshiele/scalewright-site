@@ -100,7 +100,8 @@ def build(gen, V, head, tail=''):
 <li>Every brief is non-binding on both sides until you agree terms directly.</li></ul>
 <h2>Free with your claimed profile</h2>
 <ul><li><b>Open capacity board.</b> Post free time on your lines, pilot units, instruments or team: the steps, scale, dates, equipment and a short note. Buyers browse the board under your reference code and can start a brief from your slot. Each slot leaves the board at its end date or after 60 days, with a reminder to renew, so buyers never see stale capacity.</li>
-<li><b>Funding calls in your field.</b> Your portal lists open grants and loans that fit your sectors and country, with the next deadline. Some fund firms like yours directly; many fund start-ups that will need you, so they are leads too.</li></ul>
+<li><b>Funding calls in your field.</b> Your portal lists open grants and loans that fit your sectors and country, with the next deadline. Some fund firms like yours directly; many fund start-ups that will need you, so they are leads too.</li>
+<li><b>Scale-up jobs board.</b> Post process engineering, scale-up, pilot plant, tech transfer and manufacturing roles on the public <a href="/jobs/">scale-up jobs board</a>, free during the beta. Applications and CVs arrive in your portal, you contact the people you shortlist directly, and First Tonne takes no commission. Each role stays up for 30 days, and you can hide your name until a candidate applies.</li></ul>
 <h2>Your profile</h2>
 <p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. If your sign-in email is not at your company&rsquo;s own domain, we check your claim by hand, usually within one working day. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
 <p>Profiles are never ranked by payment, and any sponsored placement will always be labelled.</p>
