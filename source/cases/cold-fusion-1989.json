@@ -45,7 +45,9 @@
  "lessons": [
   "When a claimed mechanism is real, the by-products scale with the effect: the panel's decisive finding was that the fusion products never matched the heat.",
   "A result that appears in some laboratories and not others is a measurement problem until proved otherwise.",
-  "A review can decline to fund a programme without declaring the science closed, and both reviews did exactly that."
+  "A review can decline to fund a programme without declaring the science closed, and both reviews did exactly that.",
+  "The replication record is more precise than the controversy remembers: by May 1989 the excess-heat claims ranged from 16.3 W per cubic centimetre to nothing at all, measured on nominally the same experiment, and the people reporting the largest number said it would not stand up in court.",
+  "When a result cannot be reproduced, the useful proposal is procedural rather than scientific: a few laboratories, the same materials, shared samples and data, and a decision."
  ],
  "questions": [
   "Does the signal we are measuring scale with the mechanism we are claiming?",
@@ -81,6 +83,12 @@
    "url": "https://ftpmirror.your.org/pub/wikimedia/images/wikipedia/commons/c/c6/Cold_Fusion_Research_-_ERAB_-_1989.pdf"
   },
   {
+   "title": "Highlights of Papers Presented at the Workshop on Cold Fusion Phenomena, Santa Fe, 23–25 May 1989 (LA-11686-C, UC-910)",
+   "publisher": "Los Alamos National Laboratory, US Department of Energy",
+   "date": "1989-09-01",
+   "url": "https://www.osti.gov/servlets/purl/5589838"
+  },
+  {
    "title": "US review rekindles cold fusion debate",
    "publisher": "Nature",
    "date": "2004-12-01",
@@ -88,5 +96,10 @@
   }
  ],
  "checked": "2026-12-16",
- "gate_note": "Two public reviews, fifteen years apart, found the lab evidence not persuasive enough to fund a programme."
+ "gate_note": "Two public reviews, fifteen years apart, found the lab evidence not persuasive enough to fund a programme.",
+ "metrics": {
+  "note": "The Los Alamos workshop report of September 1989 is the dated record of what the replication attempts actually measured. Texas A&M reported excess heat of 16.3 to 19.3 W per cubic centimetre of palladium in 0.1M LiOD and said in its own words that the results did not constitute evidence that would stand up in court; Argonne reported no excess heat over 1,200 hours in six cells, as did Caltech and the University of British Columbia, while Stanford reported up to 12 per cent excess in one heavy-water run, and Bockris and colleagues calculated that chemical explanations could account for at most 2.1 W per cubic centimetre against roughly 10 reported. On nuclear products, Texas A&M saw neutron rates three to four times background in one cell and about 5 x 10^12 tritium atoms, Brigham Young reported average 2.5 MeV neutron rates of 0.06 counts a second with a maximum of 0.40 and Gran Sasso about 0.25 to 0.33, while Caltech, Oak Ridge, Yale and Brookhaven, Princeton and Chalk River found nothing above background and MIT saw no tritium build-up. The co-chairman's own summary was that there was no agreement that cold fusion was a phenomenon of consequence, and his proposal was that a few laboratories run a coordinated effort with free exchange of samples and data to settle it once and for all. The 1989 Energy Research Advisory Board report is cited from a public mirror because the Department of Energy no longer serves the PDF. No cost or schedule figure applies to a laboratory claim, so none is coded.",
+  "nameplate": "not-built",
+  "public_money": "yes"
+ }
 }

@@ -47,12 +47,15 @@
  "lessons": [
   "Outsourcing design to suppliers who have not done it before moves the risk, it does not remove it.",
   "Integration is the core skill; keep enough of it in-house to see problems early.",
-  "A new material and a new production model at once compound the risk."
+  "A new material and a new production model at once compound the risk.",
+  "A novel structure drags the regulator into the design: five of the 787's fifteen FAA special conditions existed only because the standards had been written for aluminium, and the last of them was still being issued in December 2010, months before certification.",
+  "Four requested extensions and a three-year delay are the published record of a programme whose schedule was set before the suppliers, the structure and the rules were settled."
  ],
  "questions": [
   "Which suppliers are doing design work for the first time for us?",
   "How will we see a supplier’s problem before it arrives at our assembly line?",
-  "How many new things (material, process, supply model) are we changing at once?"
+  "How many new things (material, process, supply model) are we changing at once?",
+  "Which of our requirements has no standard behind it yet, and who writes the standard we will be certified against?"
  ],
  "lesson": "Outsourcing design to inexperienced suppliers moves the risk, it does not remove it.",
  "chapters": [
@@ -75,6 +78,12 @@
   "aviation"
  ],
  "sources": [
+  {
+   "title": "Aviation Safety: Status of FAA's Actions to Oversee the Safety of Composite Airplanes (GAO-11-849)",
+   "publisher": "United States Government Accountability Office",
+   "date": "2011-09-21",
+   "url": "https://www.gao.gov/assets/gao-11-849.pdf"
+  },
   {
    "title": "A wing and a prayer: outsourcing at Boeing",
    "publisher": "YaleGlobal Online",
@@ -101,6 +110,7 @@
   "nameplate": "reached",
   "min": [
    "delay_years"
-  ]
+  ],
+  "note": "GAO-11-849 of 21 September 2011 dates the certification: Boeing applied to the FAA in March 2003, planned deliveries in 2008, requested four extensions, began flight testing in April 2010 and was certified by the FAA and EASA in August 2011, which the report describes as a three-year schedule delay, with about 800 orders and first delivery to All Nippon Airways planned for the third quarter of 2011. It records the aircraft as about 50 per cent composite by weight excluding engines and as the first mostly composite large commercial transport to go through certification, with five of its fifteen FAA special conditions covering the composite fuselage and wings: fuselage fire and flame resistance (September 2007), crashworthiness and occupant survivability including descent velocities up to 30 feet per second (October 2007), wing fuel tank resistance to tyre debris (October 2007), wing and fuel tank post-crash fire safety requiring five minutes of fuel-fed fire endurance (November 2007) and fuel tank lightning protection (December 2010). One equivalent level of safety finding was granted on fuselage flame penetration. EASA raised eleven review items producing seven special conditions, five similar to the FAA's and six different. GAO also records that 73 per cent of FAA inspectors assigned to large-airplane composite repair stations had completed one or more composites courses. The report does not discuss outsourcing or the supply chain, so the programme's cost figures remain press-sourced and none is coded."
  }
 }
