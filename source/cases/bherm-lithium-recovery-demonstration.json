@@ -1,0 +1,117 @@
+{
+ "slug": "bherm-lithium-recovery-demonstration",
+ "title": "BHERM: a lithium demonstration whose media died cycle by cycle",
+ "org": "BHER Minerals, LLC, with technology from Conductive Energy, Inc.",
+ "tech": "Ion-exchange lithium recovery from geothermal brine using lithium titanate sieve media in a polymer binder",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2020-2024",
+ "stage": "pilot",
+ "gate": "B",
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "partner",
+  "feedstock"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Berkshire Hathaway Energy Renewables' minerals subsidiary built a one-tenth commercial scale lithium recovery demonstration beside a Salton Sea geothermal unit on a USD 6m California Energy Commission grant. The media had passed laboratory acceptance testing above 90 per cent adsorption. In the plant it degraded in every test: by cycle 30 of the sixth test adsorption was 25 per cent, X-ray diffraction found the lithium titanate structure itself had broken down, and runs were stopped early at cycles 44, 21 and 30 rather than completing the planned 90-day continuous operation. The technology provider's contract was terminated for lack of progress, three of the project's tasks were cancelled with the techno-economic analysis attached to them, and the recipient's own final report states plainly that the project did not result in a successful demonstration.",
+ "timeline": [
+  [
+   "3 August 2020",
+   "USD 6m California Energy Commission grant awarded, agreement EPC-19-020."
+  ],
+  [
+   "June 2021",
+   "Construction begins at Calipatria, California."
+  ],
+  [
+   "April 2022",
+   "Construction completed."
+  ],
+  [
+   "5 June 2022",
+   "Commissioning; media test 1 runs 5 to 8 June."
+  ],
+  [
+   "19-31 December 2022",
+   "Media test 2; the run is stopped at cycle 44 and X-ray diffraction later shows the lithium titanate structure degraded."
+  ],
+  [
+   "February to May 2023",
+   "Media tests 3 to 6; adsorption falls to 25 per cent by cycle 30 of test 6."
+  ],
+  [
+   "23 June 2023",
+   "Termination notice issued and acknowledged."
+  ],
+  [
+   "August 2024",
+   "Final project report published as CEC-500-2024-094."
+  ]
+ ],
+ "lessons": [
+  "Laboratory acceptance testing of a sorbent or membrane says nothing about its life in the plant; cycles, not percentages, are the number to demand.",
+  "When the novel step is bought in, the programme inherits the supplier's development risk and can lose the whole demonstration with the contract.",
+  "Cancelling the techno-economic analysis because the runs failed destroys the one output that would have survived the failure."
+ ],
+ "questions": [
+  "How many cycles has this material run, on real feed, and what did its performance look like at the last one rather than the first?",
+  "If the licensor fails to deliver, what of our demonstration survives?",
+  "Have we protected the analysis and the knowledge transfer from being cut when the plant runs late?"
+ ],
+ "lesson": "Laboratory acceptance testing of a sorbent says nothing about its life in the plant.",
+ "chapters": [
+  7,
+  5,
+  22,
+  12
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "lithium",
+  "ion exchange",
+  "lithium titanate",
+  "geothermal brine",
+  "Salton Sea",
+  "Calipatria",
+  "demonstration plant",
+  "media degradation",
+  "adsorption",
+  "technology licensing"
+ ],
+ "metrics": {
+  "cost_plan_usd_m": 6,
+  "public_money": "yes",
+  "nameplate": "never",
+  "note": "From the recipient's own final project report to the California Energy Commission, CEC-500-2024-094 of August 2024, agreement EPC-19-020. The USD 6m coded here is the CEC grant awarded on 3 August 2020, not a plant cost; the report also cites a USD 12m budget in its first chapter without explaining the difference, and states NO cost share and NO final spend. Design throughput 100 gallons a minute, which the report does not say was sustained. Recovery targets conflict within the document, over 85 per cent in chapter 1 and 90 per cent in the executive summary; neither was met, adsorption falling from above 90 per cent in laboratory acceptance testing to 25 per cent by cycle 30 of test 6. A 90-day continuous run and three months of operation were planned and neither is shown as completed, runs ending at cycles 44, 21 and 30. The cost target below USD 4,000 a tonne of salable lithium carbonate was not demonstrated and no achieved cost, purity or output is given. Targets for a five-year payback, technology readiness level 8 and freshwater use below 50,000 gallons a tonne are not reported as achieved. The site was a 10,000 square foot plot south of the Unit-5 geothermal facility at Calipatria."
+ },
+ "sources": [
+  {
+   "title": "BHERM Lithium Recovery Demonstration, Final Project Report (CEC-500-2024-094)",
+   "publisher": "California Energy Commission",
+   "date": "2024-08",
+   "url": "https://www.energy.ca.gov/sites/default/files/2024-08/CEC-500-2024-094.pdf"
+  },
+  {
+   "title": "Pilot Scale Recovery of Lithium from Geothermal Brines, Final Project Report (CEC-500-2024-020)",
+   "publisher": "California Energy Commission",
+   "date": "2024-03",
+   "url": "https://www.energy.ca.gov/sites/default/files/2024-03/CEC-500-2024-020.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "The demonstration ran and answered gate B honestly: the media would not survive the duty."
+}
