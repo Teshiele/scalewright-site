@@ -242,3 +242,44 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 .mkok input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#3DDC97}
 .mkok a{color:#7FD6E8}
 #mksend:disabled{opacity:.55;cursor:not-allowed}
+/* A firm's own brief link: the banner on the buyer's form, the firm's first-dibs note, the link and badge box (18 Dec 2026) */
+.mkto{border:1px solid rgba(61,220,151,.45);background:rgba(61,220,151,.06);border-radius:14px;padding:14px 16px;margin:0 0 18px}
+.mkto-k{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#3DDC97;margin:0 0 8px}
+.mkto-n{font-size:20px;margin:0 0 6px}.mkto-n .mkv{margin-left:6px;vertical-align:middle}
+.mkto .small{margin:6px 0 0}.mkto .btn{margin-top:10px}
+.mkchk{display:flex;gap:10px;align-items:flex-start;margin-top:10px;cursor:pointer}.mkchk input{margin-top:3px;flex:none}
+.mklink-box{border:1px solid var(--line,#1E2630);border-radius:12px;padding:12px 14px;margin:0 0 12px}
+.mkcopy{display:flex;gap:8px;margin:8px 0 4px;align-items:center}.mkcopy .btn{flex:none;padding:10px 16px;border-radius:10px}.mkcopy input{flex:1;min-width:0;font:13px/1.3 Plex,ui-monospace,monospace}
+.mklink-box details{margin-top:6px}.mklink-box summary{cursor:pointer;color:var(--soft)}
+.mkdib{border-left:2px solid #3DDC97;padding:2px 0 2px 12px}
+
+/* Firm portal: one coloured tag per brief status (Tesh, 18 Dec 2026), and a clear answer bar on the brief. */
+.mktag{margin-left:auto;flex:none;display:inline-block;font:600 11px/1 Plex,ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.mktag-sent{color:#3DDC97;background:rgba(61,220,151,.12);border-color:rgba(61,220,151,.5)}
+.mktag-opened{color:#2EE9FF;background:rgba(46,233,255,.1);border-color:rgba(46,233,255,.45)}
+.mktag-dibs{color:#FFB547;background:rgba(255,181,71,.12);border-color:rgba(255,181,71,.5)}
+.mktag-link{color:#B48CFF;background:rgba(180,140,255,.12);border-color:rgba(180,140,255,.5)}
+.mktag-interested{color:#6FA8FF;background:rgba(111,168,255,.12);border-color:rgba(111,168,255,.5)}
+.mktag-accepted{color:#04140C;background:#3DDC97;border-color:#3DDC97}
+.mktag-declined{color:#FF6B6B;background:rgba(255,90,90,.12);border-color:rgba(255,90,90,.5)}
+.mktag-lapsed,.mktag-rejected{color:#9AA4B2;background:rgba(154,164,178,.08);border-color:#3A4452}
+.mkref{display:flex;align-items:center;gap:12px}
+.mkact{border:1px solid rgba(61,220,151,.5);background:linear-gradient(180deg,rgba(61,220,151,.09),rgba(61,220,151,.03));border-radius:16px;padding:18px 20px;margin:0 0 22px}
+.mkact-q{font-size:20px;font-weight:600;margin:0 0 4px;color:#F2F2EE}
+.mkact .small{margin:0 0 14px;color:#C9D1DB}
+.mkact-b{display:flex;flex-wrap:wrap;gap:10px}
+.mkact-b .btn{flex:none;width:auto!important;min-width:0!important;padding:11px 18px!important;font-size:15px;border-radius:12px}
+.btn.mkno-b{background:transparent!important;color:#FF8A8A!important;border:1px solid rgba(255,90,90,.6)!important;box-shadow:none!important}
+.btn.mkno-b:hover{background:rgba(255,90,90,.1)!important}
+.mkyesf{border:1px solid rgba(61,220,151,.5);border-radius:16px;padding:18px 20px;background:rgba(61,220,151,.04);scroll-margin-top:90px}
+.mkyesf .side-h{margin-top:0}
+.btn.mkyes-go{padding:13px 26px;font-size:16px;border-radius:12px}
+.mkno{border:1px solid rgba(255,90,90,.45);border-radius:16px;padding:16px 20px;margin:18px 0 0;background:rgba(255,90,90,.04);scroll-margin-top:90px}
+.mkno-k{font:500 11px/1 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#FF8A8A;margin:0 0 8px}
+.mkno .small{margin:0 0 10px}
+.mkno .arole{border-color:rgba(255,90,90,.45)}
+.mkno .arole:hover{background:rgba(255,90,90,.12);border-color:#FF6B6B}
+#mkask{scroll-margin-top:90px}
+@media (max-width:560px){.mkact-b .btn{flex:1 1 100%;text-align:center}.mkref{flex-wrap:wrap}.mktag{margin-left:0}}
+/* chipset container named mkfit must not take the small "fits" badge look */
+.aroles.mkfit{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;border:0;border-radius:0;padding:0;margin-left:0}

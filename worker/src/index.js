@@ -153,7 +153,11 @@ const SIGN_IN = 'Please sign in to use this. It is free during the beta: firstto
 const reader = (env, request) => (ACC.on(env) ? ACC.user(env, request).catch(() => null) : Promise.resolve(null));
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).then(() => METER.budgetAlert(env)).catch((e) => console.log('cron:', e && e.message))); },
+  async scheduled(event, env, ctx) {
+    // Hourly: first-dibs briefs whose working day has passed. The daily chain runs on the 06:00 cron only.
+    if (event && event.cron && event.cron !== '0 6 * * *') { ctx.waitUntil(MK.hourly(env, ctx)); return; }
+    ctx.waitUntil(MK.hourly(env, ctx).catch(() => {}));
+    ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).then(() => METER.budgetAlert(env)).catch((e) => console.log('cron:', e && e.message))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -228,6 +232,13 @@ export default {
         const r = await OUT.mark(env, b);
         return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin || '*');
       } catch (e) { console.log('outreach failed:', e && e.message); return fail('That did not work.', 500, origin); }
+    }
+    // A claimed firm's own brief link (/makers/?to=<ref>): its name and kind, for the page a visitor lands on before
+    // signing in. Only claimed profiles answer; sharing the link is the firm's consent to be named on it.
+    if (request.method === 'GET' && path === '/makers/link') {
+      if (!env.APP) return fail('Not found.', 404, origin);
+      const r = await MK.linkInfo(env, { ref: url.searchParams.get('ref') || '' });
+      return r.error ? fail(r.error, r.status, origin || '*') : reply(r, 200, origin || '*');
     }
     if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
     if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), google_client_id: ACC.googleOn(env) ? env.GOOGLE_CLIENT_ID : '', review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
@@ -315,7 +326,7 @@ export default {
           '/makers/capacity': () => MK.capacityBoard(env, body), '/makers/shortlist': () => MK.shortlist(env, u, body),
           '/firm/capacity/save': () => MK.capacitySave(env, u, body), '/firm/capacity/renew': () => MK.capacityRenew(env, u, body), '/firm/capacity/remove': () => MK.capacityRemove(env, u, body),
           '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
-          '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx),
+          '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx), '/firm/dibs/extend': () => MK.dibsExtend(env, u, body),
           // Interest in paid AI, logged while nobody can pay in beta: 'pro' (Buyer Pro) or 'topup' (one-off top-up).
           '/makers/interest': async () => { const w = body && body.what === 'topup' ? 'want-topup' : 'want-pro'; await INS.event(env, u.id, w, String(body && body.where || '').slice(0, 30)); return { ok: true }; } }[path];
         if (!F) return fail('Not found.', 404, origin);
