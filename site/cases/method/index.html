@@ -30,7 +30,7 @@
 <section class="hero lib-hero"><div class="wrap"><p class="kick">The case library &middot; Method and codebook</p>
 <h1 class="cs-h1">How cases are chosen, coded and checked</h1>
 <p class="lede w">Public stories from public sources, coded the same way so they can be compared. The method is open.</p>
-<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
+<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite and download</a></p></div></section>
 <section class="alt tight"><div class="wrap prl"><nav class="prl-nav" aria-label="On this page"><p class="prl-h">On this page</p><ol><li><a href="#what-makes-a-case">What makes a case</a></li><li><a href="#sources">Sources</a></li><li><a href="#sources-2">Open data sources</a></li><li><a href="#fairness">Fairness</a></li><li><a href="#gates">Tesh&rsquo;s Five Gates</a></li><li><a href="#stage-reached">Stage reached</a></li><li><a href="#what-broke-or-held">What broke (or held)</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#sectors">Sectors</a></li><li><a href="#codebook">Codebook: the numbers</a></li><li><a href="#benchmarks">Benchmarks</a></li><li><a href="#corrections">Corrections</a></li><li><a href="#cite">Reuse and how to cite</a></li></ol></nav><div class="prose">
 <h2 id="what-makes-a-case">What makes a case</h2>
 <p>A case is a real attempt to take a new technology from the lab towards a commercial plant or product, where the public record shows what decided it. The library deliberately includes successes, because what held matters as much as what broke.</p>
@@ -65,10 +65,38 @@
 <h2 id="corrections">Corrections</h2>
 <p>If a fact or a coded field is wrong or out of date, email <a href="mailto:hello@firsttonne.com?subject=Case%20correction">hello@firsttonne.com</a> with the case and a source. Corrections are checked and the &ldquo;last checked&rdquo; date updated.</p>
 <h2 id="cite">Reuse and how to cite</h2>
-<p>The summaries, classifications and coded data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, with a credit and a link back. The data is at <a href="/cases/index.json">/cases/index.json</a> and <a href="/cases/cases.csv">/cases/cases.csv</a>. You are welcome to use this codebook and Tesh&rsquo;s Five Gates to code your own cases; please cite them.</p>
+<p>The summaries, classifications and coded data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, with a credit and a link back. You are welcome to use this codebook and Tesh&rsquo;s Five Gates to code your own cases; please cite them.</p>
+<p>The whole library downloads as one file, as a spreadsheet or as JSON. Every case page is open to everyone and to every search engine; the whole-library files ask for a free sign-in, so the library is read by people rather than collected in bulk by a bot.</p>
+<p id="dl" data-api="https://case-matcher.teshiele-devprasad.workers.dev"><button type="button" class="btn" data-dl="cases.csv">Download the data (CSV)</button> <button type="button" class="btn" data-dl="cases.json">Download the data (JSON)</button></p>
+<p class="small mute" id="dlmsg"></p>
 <p><b>Suggested citation</b></p><p class="cite"><code>Devprasad, T. (2026). Deep tech scale-up case library, version 2026-12-18. https://firsttonne.com/cases/. Licensed CC BY 4.0.</code></p>
 <p><b>For a single case</b></p><p class="cite"><code>Devprasad, T. (2026). &ldquo;[Case title].&rdquo; Deep tech scale-up case library. https://firsttonne.com/cases/[case]/. Accessed [date].</code></p>
-</div></div></section>
+</div></div></section><script>
+(function(){
+  var box = document.getElementById('dl'); if (!box) return;
+  var api = box.getAttribute('data-api'), msg = document.getElementById('dlmsg');
+  if (!api) { box.style.display = 'none'; return; }
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-dl]'); if (!b) return;
+    var name = b.getAttribute('data-dl'), tok = '';
+    try { tok = localStorage.getItem('ft-sess') || ''; } catch (err) {}
+    b.disabled = true; msg.textContent = 'Preparing the file…';
+    fetch(api + '/dl/' + name, { headers: tok ? { Authorization: 'Bearer ' + tok } : {} }).then(function(r){
+      if (r.status === 401) { msg.innerHTML = 'The whole-library download needs a free sign-in. <a href="/me/">Sign in</a>, then come back to this page. Every case page stays open to everyone.'; return null; }
+      if (!r.ok) { return r.json().catch(function(){ return {}; }).then(function(j){ msg.textContent = j.message || 'That did not work. Please try again.'; return null; }); }
+      return r.blob();
+    }).then(function(bl){
+      if (bl) {
+        var u = URL.createObjectURL(bl), a = document.createElement('a');
+        a.href = u; a.download = 'firsttonne-' + name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+        msg.textContent = 'Downloaded. Please credit First Tonne and link back (CC BY 4.0).';
+      }
+    }).catch(function(){ msg.textContent = 'That did not work. Please try again.'; })
+      .then(function(){ b.disabled = false; });
+  });
+})();
+</script>
 </main>
 <section class="ftbeta" id="feedback" aria-labelledby="ftbeta-h"><div class="wrap"><div class="ftb-l"><p class="kick mb0"><span class="beta" style="margin-left:0">Beta</span></p><h2 id="ftbeta-h">Tell us what would help</h2><p class="small mute">First Tonne is new and built in the open. We keep what you write and the page you were on, with no name or email.</p></div><form class="ftnote" data-api="https://case-matcher.teshiele-devprasad.workers.dev"><div class="ftb-q"><label class="ftl" for="ftnote-t">What would make this more useful to you?</label><textarea id="ftnote-t" rows="3" maxlength="1000" placeholder="Something you came for and did not find, something that looked wrong, or what you would want it to do for your scale-up."></textarea></div><div class="ftb-go"><button class="btn sm" type="submit">Send</button><p class="small mute ftnote-ok" hidden>Thank you. It is read, and it shapes what gets built.</p></div></form></div></section>
 <footer class="ft"><div class="wrap">
@@ -91,9 +119,9 @@ var send=function(k,v){if(v.trim())fetch(u,{method:'POST',headers:{'Content-Type
 send('site',t.value);
 f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=9" defer></script>
 <script src="/assets/js/cases.js?v=13" defer></script>
-<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel" data-v="62" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt"><span class="ftdot" aria-hidden="true"></span><span>Apply <span class="ftd-l">this </span>to my project</span></button>
+<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel" data-v="63" data-sitekey="0x4AAAAAAGx647Ot_qwSEGAt"><span class="ftdot" aria-hidden="true"></span><span>Apply <span class="ftd-l">this </span>to my project</span></button>
 <div class="ftscrim" id="ftscrim" hidden></div>
 <aside class="ftpanel" id="ftpanel" aria-label="Apply this page to your project" hidden></aside>
-<script src="/assets/js/dock.js?v=24&amp;a=62" defer></script>
+<script src="/assets/js/dock.js?v=24&amp;a=63" defer></script>
 </body>
 </html>

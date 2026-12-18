@@ -352,8 +352,10 @@ ds = {'@type': 'Dataset', '@id': SITE + '/cases/#dataset', 'name': 'Deep tech sc
       'creator': {'@id': SITE + '/#person'}, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True, 'dateModified': max(c['checked'] for c in CASES),
       'keywords': ['deep tech', 'scale-up', 'first-of-a-kind plant', 'valley of death', 'technology commercialisation', 'case studies'],
       'variableMeasured': ['sector', 'gate', 'failure type', 'outcome', 'stage'] + [v[0] for v in METRICS.values()],
-      'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/cases/index.json'},
-                       {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + '/cases/cases.csv'}]}
+      'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/cases/method/#cite',
+                        'description': 'The whole-library JSON, free under CC BY 4.0, behind a free sign-in so the library is not collected in bulk.'},
+                       {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': SITE + '/cases/method/#cite',
+                        'description': 'The whole-library CSV, free under CC BY 4.0, behind a free sign-in so the library is not collected in bulk.'}]}
 gen.page('/cases/', 'Deep tech scale-up case library: what broke, what held, and why',
          f'{len(CASES)} sourced deep tech scale-up cases from lab to first plant, across batteries, hydrogen, biofuels, synthetic biology, semiconductors and more. Filter by sector, gate, failure type and outcome.',
          body, cur='/cases/', head=HEAD, tail=TAIL, ld=[ds, itemlist(ordered, 'Deep tech scale-up cases')])
@@ -431,6 +433,34 @@ def _match_sources():
 MATCH_SOURCES = _match_sources()
 
 api = CONF.get('matcher_api', '').strip(); site_key = CONF.get('turnstile_sitekey', '').strip()
+# The download buttons on /cases/method/. The files are served by the Worker, not by the site, so the
+# browser has to send the reader's session token; a plain link cannot. Signed out, the button says so.
+DL_JS = """<script>
+(function(){
+  var box = document.getElementById('dl'); if (!box) return;
+  var api = box.getAttribute('data-api'), msg = document.getElementById('dlmsg');
+  if (!api) { box.style.display = 'none'; return; }
+  box.addEventListener('click', function(e){
+    var b = e.target.closest('[data-dl]'); if (!b) return;
+    var name = b.getAttribute('data-dl'), tok = '';
+    try { tok = localStorage.getItem('ft-sess') || ''; } catch (err) {}
+    b.disabled = true; msg.textContent = 'Preparing the file\u2026';
+    fetch(api + '/dl/' + name, { headers: tok ? { Authorization: 'Bearer ' + tok } : {} }).then(function(r){
+      if (r.status === 401) { msg.innerHTML = 'The whole-library download needs a free sign-in. <a href="/me/">Sign in</a>, then come back to this page. Every case page stays open to everyone.'; return null; }
+      if (!r.ok) { return r.json().catch(function(){ return {}; }).then(function(j){ msg.textContent = j.message || 'That did not work. Please try again.'; return null; }); }
+      return r.blob();
+    }).then(function(bl){
+      if (bl) {
+        var u = URL.createObjectURL(bl), a = document.createElement('a');
+        a.href = u; a.download = 'firsttonne-' + name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+        msg.textContent = 'Downloaded. Please credit First Tonne and link back (CC BY 4.0).';
+      }
+    }).catch(function(){ msg.textContent = 'That did not work. Please try again.'; })
+      .then(function(){ b.disabled = false; });
+  });
+})();
+</script>"""
 ts = f'\n<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>' if (api and site_key) else ''
 body = f'''<section class="hero lib-hero"><div class="wrap">
 <p class="kick">Case matcher</p>
@@ -482,7 +512,7 @@ cite = f'Devprasad, T. ({VERSION[:4]}). Deep tech scale-up case library, version
 body = f'''<section class="hero lib-hero"><div class="wrap"><p class="kick">The case library &middot; Method and codebook</p>
 <h1 class="cs-h1">How cases are chosen, coded and checked</h1>
 <p class="lede w">Public stories from public sources, coded the same way so they can be compared. The method is open.</p>
-<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite</a> &middot; <a href="/cases/cases.csv">Download the data (CSV)</a></p></div></section>
+<p class="small"><a href="#gates">Tesh&rsquo;s Five Gates</a> &middot; <a href="#codebook">Codebook</a> &middot; <a href="#benchmarks">Benchmarks</a> &middot; <a href="#sources">Data sources</a> &middot; <a href="#cite">How to cite and download</a></p></div></section>
 <section class="alt tight"><div class="wrap prose">
 <h2>What makes a case</h2>
 <p>A case is a real attempt to take a new technology from the lab towards a commercial plant or product, where the public record shows what decided it. The library deliberately includes successes, because what held matters as much as what broke.</p>
@@ -517,10 +547,13 @@ body = f'''<section class="hero lib-hero"><div class="wrap"><p class="kick">The 
 <h2>Corrections</h2>
 <p>If a fact or a coded field is wrong or out of date, {f'email <a href="mailto:{gen.CFG["contact_email"]}?subject=Case%20correction">{gen.CFG["contact_email"]}</a> with the case and a source' if gen.CFG.get('contact_email') else 'please get in touch with the case and a source'}. Corrections are checked and the &ldquo;last checked&rdquo; date updated.</p>
 <h2 id="cite">Reuse and how to cite</h2>
-<p>The summaries, classifications and coded data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, with a credit and a link back. The data is at <a href="/cases/index.json">/cases/index.json</a> and <a href="/cases/cases.csv">/cases/cases.csv</a>. You are welcome to use this codebook and Tesh&rsquo;s Five Gates to code your own cases; please cite them.</p>
+<p>The summaries, classifications and coded data are free to reuse under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, with a credit and a link back. You are welcome to use this codebook and Tesh&rsquo;s Five Gates to code your own cases; please cite them.</p>
+<p>The whole library downloads as one file, as a spreadsheet or as JSON. Every case page is open to everyone and to every search engine; the whole-library files ask for a free sign-in, so the library is read by people rather than collected in bulk by a bot.</p>
+<p id="dl" data-api="{esc(api)}"><button type="button" class="btn" data-dl="cases.csv">Download the data (CSV)</button> <button type="button" class="btn" data-dl="cases.json">Download the data (JSON)</button></p>
+<p class="small mute" id="dlmsg"></p>
 <p><b>Suggested citation</b></p><p class="cite"><code>{esc(cite)}</code></p>
 <p><b>For a single case</b></p><p class="cite"><code>Devprasad, T. ({VERSION[:4]}). &ldquo;[Case title].&rdquo; Deep tech scale-up case library. {SITE}/cases/[case]/. Accessed [date].</code></p>
-</div></section>'''
+</div></section>''' + DL_JS
 gen.page('/cases/method/', 'Method and codebook: how deep tech scale-up cases are coded', 'The open method behind the deep tech case library: Tesh’s Five Gates, failure types, outcomes, the codebook of coded fields (cost growth, schedule slip, ramp-up, design rate, capital), benchmarks and how to cite.',
          body, cur='/cases/', head=HEAD, tail=TAIL,
          ld=[{'@type': 'TechArticle', 'headline': 'Method and codebook for the deep tech scale-up case library', 'url': SITE + '/cases/method/', 'author': {'@id': SITE + '/#person'},
@@ -532,8 +565,10 @@ feed = [{'slug': c['slug'], 'title': c['title'], 'org': c['org'], 'tech': c['tec
          'outcome': c['outcome'], 'failure_types': c['failures'], 'roles': c['roles'], 'topics': c.get('topics', []), 'lesson': c['lesson'],
          'metrics': {k: v for k, v in c.get('metrics', {}).items()}, 'url': f'{SITE}/cases/{c["slug"]}/'} for c in ordered]
 os.makedirs(OUT + '/cases', exist_ok=True)
-json.dump({'name': 'Deep tech scale-up case library', 'url': SITE + '/cases/', 'license': 'CC BY 4.0', 'updated': max(c['checked'] for c in CASES),
-           'count': len(feed), 'cases': feed}, open(OUT + '/cases/index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+# The whole-library files are NOT published with the site. They go into the Worker's bundle and are served
+# from /dl/ behind a free sign-in, so a bot cannot collect the library in one request (Tesh, 18 Dec 2026).
+DL_INDEX = {'name': 'Deep tech scale-up case library', 'url': SITE + '/cases/', 'license': 'CC BY 4.0', 'updated': max(c['checked'] for c in CASES),
+            'count': len(feed), 'cases': feed}
 # the matcher's data: everything it scores on and shows, plus the label maps
 mdata = {'labels': {'sector': {k: v[0] for k, v in SECTORS.items()}, 'outcome': OUTCOMES, 'fail': FAILS, 'stage': STAGES, 'gate': GATE_SHORT,
                     'chapter': {str(i + 1): t for i, t in enumerate(CHS)}, 'chapter_url': {str(i + 1): ch_url(i + 1) for i in range(len(CHS))},
@@ -563,8 +598,10 @@ mdata['courses'] = [{k: co.get(k, d) for k, d in (('key', ''), ('name', ''), ('u
 mdata['evidence'] = [{k: e[k] for k in ('id', 'publisher', 'title', 'year', 'url', 'finding', 'stages', 'sectors', 'fails')}
                      | ({'asked': e['asked']} if e.get('asked') else {}) for e in EVID['evidence']]
 json.dump(mdata, open(OUT + '/cases/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-import csv
-with open(OUT + '/cases/cases.csv', 'w', encoding='utf-8', newline='') as fh:
+import csv, io as _io
+_csv = _io.StringIO()
+if True:
+    fh = _csv
     w = csv.writer(fh)
     cols = ['slug', 'title', 'org', 'sector', 'country', 'years', 'stage', 'gate', 'gates_at_risk', 'outcome', 'failure_types'] + list(METRICS) + ['metric_flags', 'metric_note', 'sources', 'url']
     w.writerow(cols)
@@ -577,6 +614,9 @@ with open(OUT + '/cases/cases.csv', 'w', encoding='utf-8', newline='') as fh:
 wd = os.path.join(os.path.dirname(HERE), 'worker', 'src')
 if os.path.isdir(wd):
     json.dump(mdata, open(os.path.join(wd, 'library.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    # the whole-library downloads, served from the Worker behind a free sign-in instead of as static files
+    json.dump({'csv': _csv.getvalue(), 'index': DL_INDEX}, open(os.path.join(wd, 'downloads.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
 
 # ---------------- assets ----------------
 os.makedirs(OUT + '/assets/js', exist_ok=True)
