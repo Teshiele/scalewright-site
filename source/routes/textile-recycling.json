@@ -1,0 +1,301 @@
+{
+ "family": "textile-recycling",
+ "title": "Textile recycling and fibre recovery",
+ "challenge": "Sort, break down and respin mixed textiles into fibre good enough to use again.",
+ "industries": ["textiles and apparel", "polymers", "pulp and regenerated cellulose", "chemical recycling", "carpets and interiors"],
+ "updated": "2026-12-18",
+ "why_it_matters": "This family is where a first plant meets every pioneer-plant risk at once: a feedstock nobody specifies, a product that must match a commodity fibre on price, and solids handling throughout. The European Commission's 2021 study of textile fibre recycling put EU textile waste collection at about 25 per cent and said that globally less than 1 per cent of the material used to make clothing is recycled into new clothing. It also recorded the scale that existed then: mechanical technology holders at 5,000 to 36,000 tonnes a year, PET monomer recycling with a largest available capacity of 500 tonnes a year, and enzymatic polycotton at 15 to 2,800 tonnes a year. Renewcell then built a 60,000 tonne-a-year plant into that market and went bankrupt, which is the single most instructive scale-up event in the field.",
+ "evidence_ids": ["rand-pioneer-cost", "rand-startup"],
+ "routes": [
+  {
+   "id": "mechanical-shred-respin",
+   "name": "Mechanical shredding and respinning",
+   "summary": "Sort, remove hard parts, tear the fabric back to staple fibre on a shredding and carding line, then blend the short fibre with virgin or longer fibre and spin a new yarn.",
+   "unit_ops": ["manual or NIR sorting", "trim and hardware removal", "shredding or tearing", "carding", "blending with virgin fibre", "ring or rotor spinning"],
+   "maturity": "commercial-many",
+   "commercial_examples": "The most industrially mature cotton route. Silva et al. (2026) name Frankenhuis and the Boer Group, Wolkat, FerreYarns with Recover, Saentis, WeTurn and Giotex; the European Commission study put mechanical technology holders at 5,000 to 10,000 and as much as 36,000 tonnes a year.",
+   "rand": {"new_steps_typical": 0, "solids": true, "balances_pct_typical": 80, "note": "No new unit operation for a spinner, but the whole line is solids handling on a feed that varies by the bale. Balances are proven in principle and break on contamination rather than on chemistry.", "waste_typical": 2},
+   "strengths": [
+    "No solvent, no depolymerisation and no new chemistry: the capital is conventional textile machinery",
+    "Works on wool and cotton as well as synthetics, and on pre-consumer cutting waste without sorting",
+    "Shortest route from waste to a saleable yarn, so working capital turns quickly"
+   ],
+   "watch_outs": [
+    "Shredding and carding shorten the fibre, which lowers yarn strength and evenness; Silva et al. (2026) report that mechanically recycled fabrics usually take only about 20 to 30 per cent recycled content without a significant quality loss, and that recycled cotton yarn typically needs blending with 60 to 80 per cent virgin fibre, especially in finer counts",
+    "Elastane above about 10 per cent is problematic for most mechanical processes (European Commission, 2021), and coatings, zippers and buttons have to come out first",
+    "Dyes and finishing chemicals cannot be removed mechanically at all, so colour sorting is the only colour control and REACH-restricted substances ride through"
+   ],
+   "failure_modes": [
+    "The blend ratio the mill will accept turns out lower than the business case assumed, so the plant sells tonnes of low-value wiper or insulation feed instead of yarn",
+    "A bale of mixed post-consumer feed jams or contaminates the line, and throughput collapses while someone hand-sorts",
+    "Fibre quality falls with every cycle, so a closed loop cannot actually be closed on this route alone"
+   ],
+   "control": "Control the feed, not the machine: composition by NIR, colour by sorting band, and hard-part removal before tearing. Then measure fibre length distribution and yarn tensile strength against a virgin reference on every batch, because those two numbers are what the customer is really buying.",
+   "safety": "Textile dust and fly throughout, which is both a respiratory and a fire and explosion hazard; card and filter rooms need dust extraction and ignition control. Hidden metal in post-consumer feed is a machine and spark risk, so metal detection ahead of the tearing line.",
+   "patents": {"note": "The equipment is long out of patent; what is protected is branded fibre systems and blend recipes rather than the unit operations. Search trade marks and blend patents of the named fibre brands rather than assuming the route is free.", "examples": []},
+   "first_tests": [
+    "Tear a real bale of the intended feed and measure the fibre length distribution, not a clean pre-consumer proxy",
+    "Spin yarn at several recycled contents and test tensile strength and evenness against the mill's virgin specification",
+    "Assay the feed for elastane and for coatings, and run the dust explosibility test on the card waste"
+   ],
+   "sources": ["silva-2026", "ec-textile-recycling-2021"]
+  },
+  {
+   "id": "pet-mechanical-remelt",
+   "name": "Mechanical remelt and re-extrusion of polyester",
+   "summary": "Clean and sort a mono-PET stream, dry it, melt it and extrude new filament or staple, with solid-state polymerisation if the intrinsic viscosity has to be rebuilt.",
+   "unit_ops": ["sorting to mono-PET", "washing", "drying", "extrusion and filtration", "solid-state polymerisation (optional)", "melt spinning"],
+   "maturity": "commercial-many",
+   "commercial_examples": "Bottle-to-fibre is mature and is the source of most recycled polyester on the market; Silva et al. (2026) name Unifi Repreve, Seaqual and Regen. Textile-to-textile on the same equipment is far rarer, because the feed is rarely mono-PET.",
+   "rand": {"new_steps_typical": 0, "solids": true, "balances_pct_typical": 85, "note": "Proven train, but the balances were proven on bottles. A plant designed on bottle data and fed on garments is, on the RAND reading, running a new technology.", "waste_typical": 2},
+   "strengths": [
+    "Lowest cost per tonne of any polyester route, with no chemistry and no solvent inventory",
+    "Equipment, suppliers and operating know-how are all off the shelf",
+    "Produces a polymer, so it serves non-textile markets too when fibre prices fall"
+   ],
+   "watch_outs": [
+    "It needs clean, well-sorted feedstock; Silva et al. (2026) note that transparent bottles give the best recycled PET and that dyed, coloured and multilayer streams get pushed to chemical routes instead",
+    "Dye and additive carry-over sets the colour floor: you can go darker but never lighter, so the product mix is decided by the feed",
+    "Intrinsic viscosity falls on each melt pass, so without solid-state polymerisation the fibre gets weaker every cycle"
+   ],
+   "failure_modes": [
+    "Moisture or residual contamination causes hydrolytic chain scission in the extruder and the filament breaks on the spinning line",
+    "Gels and black specks from unmelted contaminants blind the melt filters and force continuous screen changes",
+    "The plant cannot source enough mono-PET textile and quietly reverts to bottles, which is a different business"
+   ],
+   "control": "Intrinsic viscosity and moisture on every lot in, melt pressure across the filter as the fouling indicator, and colour measured as L*a*b* against the product band. Drying to specification before extrusion is the single highest-value control point.",
+   "safety": "Hot melt handling, with the usual burn and fume risks on purge and screen change, plus dust at the grinding and drying stages. Antimony catalyst residues in the feed are a worker and wastewater question for any wet cleaning step.",
+   "patents": {"note": "Melt recycling and solid-state polymerisation are mature art. Patent risk sits in filtration, decolouration and additive packages rather than in the extrusion itself.", "examples": []},
+   "first_tests": [
+    "Intrinsic viscosity before and after a melt pass on the real feed, to size any solid-state polymerisation step",
+    "A spinning trial long enough to see filter blinding, measured as melt pressure rise per hour",
+    "Colour trial across the dirtiest feed the plant will accept, to fix the honest colour range"
+   ],
+   "sources": ["silva-2026", "ec-textile-recycling-2021"]
+  },
+  {
+   "id": "pet-glycolysis",
+   "name": "Glycolysis of polyester to BHET",
+   "summary": "Depolymerise PET with excess ethylene glycol and a catalyst to bis(2-hydroxyethyl) terephthalate, purify the monomer and repolymerise it to virgin-equivalent polyester.",
+   "unit_ops": ["size reduction", "glycolysis reactor", "catalyst dosing", "monomer purification and decolouration", "repolymerisation"],
+   "maturity": "commercial-few",
+   "commercial_examples": "Periyasamy et al. (2026) describe glycolysis and alkaline hydrolysis as commercially established among the polycotton routes, and name CuRe and Rewin on glycolysis; Silva et al. (2026) add Ioniqa, Jeplan, Infinite Loop and Texloop on chemical polyester routes. The European Commission study recorded a largest available PET monomer recycling capacity of 500 tonnes a year in 2021.",
+   "rand": {"new_steps_typical": 2, "solids": true, "balances_pct_typical": 60, "note": "Reaction, purification and decolouration are each new to a textile company, and solid feed goes in at the front. Published conditions are specific and repeatable, which is why the balances are better than for the solvent routes.", "waste_typical": 3},
+   "strengths": [
+    "Tolerates coloured and mixed-grade polyester that mechanical remelt cannot take",
+    "Published conditions are concrete: ethylene glycol with zinc acetate at 196 degrees C, or sodium carbonate at 200 degrees C for 5 hours, giving BHET or TPA with minimal cellulose degradation on blends (Periyasamy et al., 2026)",
+    "Output is a monomer, so the polymer grade is reset rather than degraded"
+   ],
+   "watch_outs": [
+    "Energy use is high and Periyasamy et al. (2026) name high initial investment and cellulose hornification at high temperature as the two standing drawbacks when the feed is a blend",
+    "BHET purification, not the reaction, is where the cost and the yield sit; colour bodies and antimony have to come out before repolymerisation",
+    "Ethylene glycol recovery has to be near-complete for the economics and the life-cycle case; the same review puts viability at solvent recovery above 99 per cent"
+   ],
+   "failure_modes": [
+    "Monomer purity misses polymer-grade specification, so the plant sells a chemical intermediate at a fraction of the fibre price",
+    "Catalyst carry-over discolours the repolymerised resin, and the fix is another purification stage nobody budgeted",
+    "Glycol losses turn a 99 per cent recovery assumption into an operating cost that erases the margin"
+   ],
+   "control": "Hold reactor temperature and glycol-to-PET ratio, follow depolymerisation by melt or solution viscosity, and release monomer on purity and colour. Track glycol inventory as a closed balance from the first day of commissioning, because leaks look like yield loss.",
+   "safety": "Hot glycol at about 200 degrees C, with burn and thermal-decomposition risk; zinc and antimony compounds in the catalyst and residue streams need their own handling and disposal route. Dust and hardware ingress at the size-reduction front end.",
+   "patents": {"note": "Glycolysis of PET is old art, so freedom to operate questions concentrate on catalyst systems, decolouration and BHET purification trains. Verify against each vendor's own filings before licensing a package.", "examples": []},
+   "first_tests": [
+    "Depolymerise the real feed, not clean flake, and measure BHET yield and colour",
+    "Purify to polymer grade and repolymerise a sample to intrinsic viscosity, then spin it",
+    "Close a glycol balance over a multi-day run to see the true recovery, not the design figure"
+   ],
+   "sources": ["periyasamy-2026", "silva-2026", "ec-textile-recycling-2021"]
+  },
+  {
+   "id": "pet-alkaline-hydrolysis",
+   "name": "Alkaline hydrolysis of polyester, including polycotton separation",
+   "summary": "Hydrolyse the polyester with caustic soda to terephthalic acid, which on a blended feed also separates the cotton: the polyester dissolves away and the cellulose is left to be recovered.",
+   "unit_ops": ["size reduction", "caustic hydrolysis reactor", "phase separation and cotton recovery", "acid precipitation of TPA", "neutralisation and salt handling"],
+   "maturity": "commercial-few",
+   "commercial_examples": "Periyasamy et al. (2026) print the conditions in use: 10 per cent NaOH at 90 degrees C with benzyltributylammonium chloride for 15 to 240 minutes, producing TPA and cotton; on polyester-viscose, 5 per cent NaOH at 90 degrees C for 1 to 24 hours. They name Circ on alkaline hydrolysis and describe the route as commercially established.",
+   "rand": {"new_steps_typical": 2, "solids": true, "balances_pct_typical": 60, "note": "Caustic handling and salt disposal are both new to a textile operator, and two solid products come out instead of one. The reaction itself is well characterised.", "waste_typical": 4},
+   "strengths": [
+    "It is one of very few routes that addresses the real bottleneck, blended fabric, and recovers both fractions rather than burning one",
+    "Conditions are mild compared with methanolysis or hydrothermal routes: around 90 degrees C at atmospheric pressure",
+    "Terephthalic acid is a commodity with an existing market and specification, so the product is not a novelty"
+   ],
+   "watch_outs": [
+    "Neutralising the alkali consumes chemicals and water and leaves a salt stream, which Periyasamy et al. (2026) name as the route's standing cost",
+    "On polyester-viscose the caustic reduces the viscose molecular weight, and oxygen-free conditions are needed to limit that degradation",
+    "The cotton that survives is not automatically spinnable: it still has to go through a dissolution or mechanical route to become fibre again"
+   ],
+   "failure_modes": [
+    "Salt and effluent disposal costs, discovered at commissioning, exceed the value of the recovered TPA",
+    "Cellulose comes out degraded and is sold as a low-value pulp rather than as fibre feed, halving the revenue model",
+    "Elastane, coatings or trim survive the reactor and contaminate both products"
+   ],
+   "control": "Caustic concentration, temperature and residence time, with phase-transfer catalyst dosing if used; follow conversion by residual polyester in the solid, and release TPA on purity and colour. Monitor dissolved oxygen where viscose is in the feed.",
+   "safety": "Hot caustic at concentration is the principal hazard: splash, burn and the heat of neutralisation. The acid precipitation step brings strong acid onto the same site, so segregate and interlock. Salt-laden effluent needs a discharge consent before the plant is built, not after.",
+   "patents": {"note": "Alkaline depolymerisation of PET is old, but blend-separation processes built on it are actively filed. Check the filings of the firms named on this route before building the same train.", "examples": []},
+   "first_tests": [
+    "Hydrolyse the real blended fabric and assay BOTH products: TPA purity and the cellulose's degree of polymerisation",
+    "Measure caustic and acid consumption per tonne and cost the salt stream at local disposal rates",
+    "Spin or dissolve the recovered cotton to prove it is fibre feed and not pulp"
+   ],
+   "sources": ["periyasamy-2026", "silva-2026"]
+  },
+  {
+   "id": "pet-enzymatic",
+   "name": "Enzymatic depolymerisation of polyester",
+   "summary": "Use an engineered cutinase or PETase to hydrolyse amorphised PET to terephthalic acid and ethylene glycol in water at mild temperature, then recover and repolymerise the monomers.",
+   "unit_ops": ["size reduction and amorphisation", "enzymatic hydrolysis reactor", "enzyme and biomass separation", "monomer recovery and purification", "repolymerisation"],
+   "maturity": "demo",
+   "commercial_examples": "Periyasamy et al. (2026) record commercial cutinase at 55 degrees C for 24 hours yielding TPA and glucose from blends without affecting dyes or finishes, and call the route early-stage; Silva et al. (2026) place enzymatic PET recycling at pilot scale. Carbios is building the first plant at Longlaville, France: CHEManager reported on 2 January 2026 that construction had been postponed by about three months, that contracts covered close to 50 per cent of the future site's capacity, that confirmed public aid stood at 42.5 million euros with a small part of the financing still to secure, and that commissioning is targeted for the first half of 2028.",
+   "rand": {"new_steps_typical": 4, "solids": true, "balances_pct_typical": 40, "note": "Amorphisation, biocatalysis, enzyme recovery and monomer purification are all new steps for anyone, on a solid feed. This is the profile the RAND pioneer-plant work says performs worst in the first half-years, and the Longlaville schedule is already behaving that way.", "waste_typical": 3},
+   "strengths": [
+    "Runs near 55 degrees C in water, so the energy and pressure case is far gentler than glycolysis or methanolysis",
+    "Reported not to affect dyes and finishes, which means coloured and finished feed can go in (Periyasamy et al., 2026)",
+    "On blends it attacks the polyester and leaves cellulose convertible to glucose, so one reactor addresses the blend problem"
+   ],
+   "watch_outs": [
+    "Enzyme stability and throughput are the named barriers in both reviews, together with solvent recovery and additives",
+    "PET has to be amorphised before the enzyme can work at a useful rate, which is a thermal and mechanical pretreatment nobody counts in the reaction time",
+    "Enzyme cost per tonne of product only closes if the enzyme is recovered or produced on site, and neither is proven at plant scale"
+   ],
+   "failure_modes": [
+    "Financing and schedule, not chemistry: the first plant of this kind has already been rescheduled more than once while the reaction worked in the laboratory",
+    "Reaction rate falls off on real, finished fabric compared with the model substrate, and the reactor is suddenly undersized",
+    "Enzyme inhibition or fouling by dyes, finishes or trim shortens the batch and raises the enzyme bill"
+   ],
+   "control": "Crystallinity of the feed after amorphisation, enzyme activity assay per batch, and conversion followed as TPA released against time. Hold pH and temperature tightly; the reaction window is narrow and the penalty is a dead batch rather than an off-spec one.",
+   "safety": "Mild thermally, but a biological process: containment and inactivation of the engineered organism or enzyme preparation, and the usual sensitisation risk from handling enzyme powders and aerosols. The monomer recovery end brings the acid handling of any TPA route.",
+   "patents": {"note": "This is a live and crowded patent field; the foundational filings are specific and verifiable, so search them before any process design.", "examples": [{"number": "EP2922906B1", "title": "Method for recycling plastic products", "assignee": "Carbios SA", "year": 2018, "url": "https://patents.google.com/patent/EP2922906B1/en"}]},
+   "first_tests": [
+    "Run the enzyme on the real finished fabric, dyes and all, and compare the rate with the amorphised model substrate",
+    "Measure enzyme consumption per kilogram of TPA across several reuse cycles, which is the number the business case turns on",
+    "Assay the recovered cellulose or glucose fraction, because it decides whether the route has one product or two"
+   ],
+   "sources": ["periyasamy-2026", "silva-2026", "chemanager-carbios-2026", "carbios-ep2922906"]
+  },
+  {
+   "id": "cellulose-dissolve-respin",
+   "name": "Cellulose dissolution and respinning to regenerated fibre",
+   "summary": "Purify the cotton fraction to a dissolving pulp, dissolve it in NMMO, an ionic liquid or cold alkali, and wet-spin a regenerated cellulose filament with lyocell or viscose-like properties.",
+   "unit_ops": ["depolymerisation or pulping to dissolving grade", "bleaching and decolouration", "dissolution", "wet spinning and coagulation", "solvent recovery"],
+   "maturity": "demo",
+   "commercial_examples": "Silva et al. (2026) name Re:newcell with Circulose, Finex, Birla Liva Reviva, Infinited Fibre with Infinna, SaXcell and Ioncell, and say these routes have tenacity comparable to viscose or lyocell while remaining at pilot scale. Periyasamy et al. (2026) give cellulose recovery of 40 to 95 per cent on NMMO, and for ionic liquids AmimCl at 80 degrees C for 3 hours giving 55 to 65 per cent cellulose and 92 to 96 per cent polyester.",
+   "rand": {"new_steps_typical": 3, "solids": true, "balances_pct_typical": 50, "note": "Pulping, dissolution and solvent recovery are all new to a textile firm, and the product has to meet an existing fibre specification rather than create its own. Renewcell shows the balances were the least of it.", "waste_typical": 3},
+   "strengths": [
+    "Produces a fibre that a spinner can drop in against viscose or lyocell, with comparable tenacity, rather than a blend-limited staple",
+    "Breaks the mechanical route's quality ceiling, because the polymer is dissolved and reformed rather than torn",
+    "Solvent systems are proven at scale in the virgin lyocell and viscose industries, so the equipment has precedent"
+   ],
+   "watch_outs": [
+    "THE DEMAND SIDE IS THE RISK, NOT THE PROCESS. Renewcell built up to 60,000 tonnes a year at Ortviken in Sundsvall, was producing about 1,400 tonnes a month late in 2023, delivered NO recycled dissolving pulp to customers in November 2023, and was declared bankrupt by the Stockholm District Court on 27 February 2024, saying it had not been able to secure sufficient financing (EUWID, 2024)",
+    "Solvent recovery sets the economics and the life-cycle case: Periyasamy et al. (2026) put viability at recovery above 99 per cent and low-carbon power, and note NMMO's sensitivity to low metal-residue limits",
+    "Feedstock quality is unforgiving; the reviews tie these routes to high-quality, well-sorted cotton-rich feed, which competes with the mechanical route for the same bales"
+   ],
+   "failure_modes": [
+    "A nameplate built for a market that does not place orders: the plant runs at a fraction of capacity, burns cash and fails on financing with the process working",
+    "NMMO runaway or degradation, the long-standing hazard of the lyocell process, from metal contamination or a hot spot",
+    "Dissolving pulp comes out off-specification on brightness or degree of polymerisation and the spinning line will not take it"
+   ],
+   "control": "Degree of polymerisation and brightness of the pulp, metal residues before dissolution, dope viscosity and filterability, and solvent recovery measured as a closed balance. Qualify at least two spinners on the pulp before the plant is built.",
+   "safety": "NMMO is prone to exothermic decomposition in the presence of metals and heat, which is the defining hazard of the lyocell route and needs stabiliser dosing, temperature control and relief design. Ionic liquids and cold alkali bring corrosivity and handling issues instead. Bleaching chemicals add their own storage and segregation requirements.",
+   "patents": {"note": "Dissolution and spinning art is largely mature; the live filings are on pretreatment, decolouration and specific solvent systems. The collapse of a major holder also means patents and plant can be bought rather than invented, which is worth checking before developing anything.", "examples": []},
+   "first_tests": [
+    "Make dissolving pulp from the actual post-consumer feed and have a commercial spinner run it on their own line",
+    "Close a solvent balance over a continuous run and compare it with the 99 per cent the life-cycle case assumes",
+    "Get binding offtake, not letters of intent, before sizing the plant: that is the lesson Renewcell paid for"
+   ],
+   "sources": ["silva-2026", "periyasamy-2026", "euwid-renewcell-2024", "ec-textile-recycling-2021"]
+  },
+  {
+   "id": "solvent-blend-separation",
+   "name": "Selective solvent separation of blends",
+   "summary": "Dissolve one fibre out of a blend with an organic, switchable or deep eutectic solvent at modest temperature, leaving the other fibre intact, then precipitate and recover both.",
+   "unit_ops": ["size reduction", "selective dissolution", "filtration and washing", "precipitation or coagulation", "solvent distillation and recovery"],
+   "maturity": "pilot",
+   "commercial_examples": "Periyasamy et al. (2026) list the systems with their conditions: organic solvents at 70 to 110 degrees C for 1 to 2 hours giving 15 to 57 per cent polyester powder; dimethylcyclohexylamine at 50 degrees C for 8 hours, reported as the most promising, with up to 96 per cent recycling efficiency, 77 per cent polyester yield and 100 per cent cotton yield with decolouration; triethylamine at 50 degrees C for 20 minutes; and choline chloride deep eutectic systems at about 60 to 120 degrees C, described as early-stage. Silva et al. (2026) call binary solvent separation still emerging.",
+   "rand": {"new_steps_typical": 4, "solids": true, "balances_pct_typical": 35, "note": "Every step is new and the published yields range from 15 to 96 per cent depending on the solvent, which is the signature of a route that is not yet designable. Treat any vendor number here as a single data point.", "waste_typical": 4},
+   "strengths": [
+    "Attacks the blend problem at low temperature, with no depolymerisation, so both polymers can in principle come out intact",
+    "The best-reported system recovers the cotton quantitatively and decolours it at the same time, which no thermal route does",
+    "Equipment is conventional solvent processing rather than high-pressure or biological plant"
+   ],
+   "watch_outs": [
+    "Solvent cost and recovery are the named barrier in both reviews; organic solvents are costly to recover and often need multi-step purification, and tetramethylene sulfone routes additionally require a fully dry feedstock to avoid polyester degradation",
+    "Published yields are laboratory yields on prepared fabric; Periyasamy et al. (2026) give no plant capacity for any of these systems and Silva et al. (2026) place blend technologies far from large-scale industrial deployment",
+    "Triethylamine releases the cotton fast but is expected to degrade its mechanical properties, so a high separation yield does not mean a saleable fibre"
+   ],
+   "failure_modes": [
+    "Solvent losses per tonne, not conversion, kill the economics: a route that recovers 95 per cent of an expensive amine is not viable",
+    "Residual solvent in the recovered fibre fails textile chemical compliance and the product cannot be sold into apparel",
+    "The separation works and neither recovered fraction meets a fibre specification, so the plant produces two intermediates and no product"
+   ],
+   "control": "Solvent purity and water content in, dissolution temperature and time, and both products assayed every batch: polyester intrinsic viscosity and cotton degree of polymerisation plus residual solvent. Meter solvent make-up as the primary economic indicator from commissioning.",
+   "safety": "Flammable and often amine solvents at 50 to 110 degrees C: vapour control, ignition sources, and occupational exposure limits for amines, which are low. Dichloromethane and trifluoroacetic acid systems carry carcinogen and severe corrosive classifications and should be screened out on that basis before process economics are even discussed.",
+   "patents": {"note": "Switchable and selective solvent separations are being filed actively by small firms and universities; the art is young, so a freedom-to-operate search is a genuine design input rather than a formality.", "examples": []},
+   "first_tests": [
+    "Run the candidate solvent on the real blend and assay BOTH recovered fractions for molecular weight and residual solvent",
+    "Measure solvent make-up per tonne over a closed multi-cycle run, which is the only number that matters at scale",
+    "Screen the solvent on occupational exposure and effluent consent before any process development, not after"
+   ],
+   "sources": ["periyasamy-2026", "silva-2026"]
+  },
+  {
+   "id": "polyamide-depolymerisation",
+   "name": "Polyamide depolymerisation back to caprolactam",
+   "summary": "Collect nylon-6 rich waste such as fishing nets and carpet face fibre, clean and sort it, depolymerise it to caprolactam, purify the monomer and repolymerise to new nylon-6.",
+   "unit_ops": ["collection and sorting", "cleaning and separation of nylon fraction", "depolymerisation", "caprolactam purification", "repolymerisation and spinning"],
+   "maturity": "commercial-few",
+   "commercial_examples": "Silva et al. (2026) name Econyl from Aquafil, with Hyosung and Fulgar, as the polyamide route. Aquafil's own account, on the European Circular Economy Stakeholder Platform, describes collecting fishing nets, fabric scraps, carpet flooring and industrial plastic worldwide, sorting and cleaning them to recover as much nylon as possible, and an advanced chemical recycling process back to new nylon. VENDOR CLAIM: that the regenerated nylon retains 100 per cent of the qualities of new nylon and is infinitely recyclable, and that every 10,000 tonnes of raw material saves 70,000 barrels of crude oil. No plant capacity, no process conditions and no life-cycle data are published on that page, and no limitation is stated.",
+   "rand": {"new_steps_typical": 2, "solids": true, "balances_pct_typical": 55, "note": "The chemistry is established in the virgin caprolactam industry, so the new steps are the waste-side ones: collection, separation and cleaning of a feed that arrives as nets and carpet. Published process data is thin because the operator does not publish it.", "waste_typical": 3},
+   "strengths": [
+    "Caprolactam is an existing commodity with an existing specification, so the recovered monomer has a market beyond fibre",
+    "The route is genuinely operating at commercial scale, which almost nothing else in this family can claim",
+    "Feedstocks such as fishing nets and carpet face fibre are high in nylon and outside the apparel sorting bottleneck"
+   ],
+   "watch_outs": [
+    "Almost everything published about it is the operator's own claim; treat retention of 100 per cent of virgin qualities and infinite recyclability as vendor claims with no supporting data on that page",
+    "The hard part is the feed: nets and carpet arrive with sand, salt, backing and other polymers, so the separation and cleaning plant is the real capital, not the reactor",
+    "Nylon-6 and nylon-6,6 do not share a route; a feed survey that says only nylon is not a feed survey"
+   ],
+   "failure_modes": [
+    "Collection economics fail quietly: the feed is dispersed, heavy and low value, and the logistics cost more than the monomer is worth",
+    "Contaminated feed poisons the depolymerisation or discolours the monomer, and purification cost rises to meet specification",
+    "Nylon-6,6 or polypropylene backing in the feed survives and contaminates the polymer"
+   ],
+   "control": "Composition and contamination of each feed stream before it enters, monomer purity and colour on release, and polymer relative viscosity after repolymerisation. Treat the cleaning line, not the reactor, as the throughput-limiting step until proven otherwise.",
+   "safety": "Caprolactam is an irritant and the process runs hot; vapour and dust exposure control are the routine issues. Dirty marine and carpet feed brings biological, sharps and heavy-metal contamination into the yard, which is a worker-safety question before it is a process one.",
+   "patents": {"note": "Caprolactam depolymerisation is long-established art; current filings cluster on feed cleaning, separation of mixed carpet and colour removal. Search those rather than the reaction.", "examples": []},
+   "first_tests": [
+    "Characterise the intended feed for nylon-6 content, nylon-6,6 content and inorganic contamination, on real bales from the real collector",
+    "Depolymerise that feed and measure caprolactam yield, purity and colour against virgin specification",
+    "Cost the collection and cleaning chain per tonne delivered, because that is where this route usually fails"
+   ],
+   "sources": ["silva-2026", "eu-platform-econyl", "ec-textile-recycling-2021"]
+  }
+ ],
+ "decision_guide": [
+  {"if": "Pre-consumer cutting waste or a single-colour mono-material stream, and a spinner next door", "prefer": "mechanical-shred-respin", "why": "No new chemistry, fastest payback, and the blend ratio limit is tolerable when the feed is clean and the colour is known."},
+  {"if": "A reliable mono-PET stream and polymer-grade quality is not required", "prefer": "pet-mechanical-remelt", "why": "Lowest cost per tonne of any polyester route, as long as the plant is honest that colour and intrinsic viscosity are set by the feed."},
+  {"if": "Coloured or mixed-grade polyester and the product must match virgin", "prefer": "pet-glycolysis", "why": "Conditions are published and repeatable and the polymer grade is reset; budget for monomer purification rather than for the reactor."},
+  {"if": "Polyester-cotton blends, which is most of the waste stream", "prefer": "pet-alkaline-hydrolysis", "why": "The mildest of the routes that actually separates a blend at scale; cost the salt stream and the cellulose's onward route before committing."},
+  {"if": "Coloured, finished fabric and a long development horizon with patient capital", "prefer": "pet-enzymatic", "why": "Mild conditions and dye tolerance are real advantages, but the first plant of its kind has slipped repeatedly on financing and is not due to commission before 2028."},
+  {"if": "Cotton-rich feed and a buyer who will sign for regenerated fibre", "prefer": "cellulose-dissolve-respin", "why": "It is the only route that gives a drop-in cellulosic fibre, and the binding offtake is the precondition, not the reward."},
+  {"if": "Nylon-rich industrial waste such as fishing nets or carpet", "prefer": "polyamide-depolymerisation", "why": "The only commercially operating depolymerisation route in this family; the capital goes into cleaning and separation, not the reaction."},
+  {"if": "Laboratory-stage separation chemistry is the only thing that fits the feed", "prefer": "solvent-blend-separation", "why": "Keep it in the laboratory and prove solvent make-up per tonne first: published yields span 15 to 96 per cent, which means the route is not yet designable."}
+ ],
+ "unexplored": [
+  {"idea": "Sorting accurate enough to create a mono-stream from post-consumer garments", "why_thin": "Robust automated sorting is named as a key barrier; labelling is inconsistent and digital product passports, tracers and AI sorting are described as promising rather than proven.", "source": "silva-2026"},
+  {"idea": "Elastane removal at an industrial rate", "why_thin": "Elastane above about 10 per cent is problematic for most mechanical processes and there is no established removal step, so a common garment composition has no route at all.", "source": "ec-textile-recycling-2021"},
+  {"idea": "Solvent recovery above 99 per cent demonstrated on a real plant rather than assumed in a life-cycle assessment", "why_thin": "The review makes viability conditional on that recovery and on low-carbon power, and no published plant balance tests it.", "source": "periyasamy-2026"},
+  {"idea": "Dye and finishing-chemical fate through recycling", "why_thin": "Dyes and chemicals cannot be removed mechanically and may conflict with REACH, and no route publishes what becomes of them.", "source": "ec-textile-recycling-2021"},
+  {"idea": "Demand-side commitment ahead of plant construction", "why_thin": "The field's largest plant failed with the process working and no deliveries in a month, which is a commercial failure mode nobody models as a technical risk.", "source": "euwid-renewcell-2024"}
+ ],
+ "source_list": {
+  "silva-2026": {"title": "Fibre-to-Fibre Recycling in Textiles: Strategies, Limitations and Industrial Perspectives", "publisher": "Textiles 6(1) 30 (Silva, Barreiros, Azevedo, Bras, Teixeira, Fangueiro and Ferreira)", "year": 2026, "url": "https://www.mdpi.com/2673-7248/6/1/30"},
+  "periyasamy-2026": {"title": "Recent Advances in Recycling Polyester-Cotton Blended Textiles: Review", "publisher": "Textiles 6(3) 92 (Periyasamy, Seppala, Maattanen and Harlin), VTT repository", "year": 2026, "url": "https://cris.vtt.fi/ws/portalfiles/portal/140032513/textiles-06-00092-v2.pdf"},
+  "ec-textile-recycling-2021": {"title": "Study on the technical, regulatory, economic and environmental effectiveness of textile fibres recycling: Final Report", "publisher": "European Commission, DG Internal Market, Industry, Entrepreneurship and SMEs (Duhoux et al.)", "year": 2021, "url": "https://www.ecologic.eu/sites/default/files/publication/2022/50030-study-textile-recycling-web.pdf"},
+  "euwid-renewcell-2024": {"title": "Textile fibre recycler Renewcell files for bankruptcy", "publisher": "EUWID Recycling and Waste Management", "year": 2024, "url": "https://www.euwid-recycling.com/news/business/textile-fibre-recycler-renewcell-files-for-bankruptcy-270224/"},
+  "chemanager-carbios-2026": {"title": "Carbios confirms Longlaville plant plans while revising project schedule", "publisher": "CHEManager", "year": 2026, "url": "https://chemanager-online.com/en/news/carbios-confirms-longlaville-plant-plans-while-revising-project-schedule"},
+  "eu-platform-econyl": {"title": "ECONYL regenerated nylon yarn", "publisher": "European Circular Economy Stakeholder Platform (European Commission and EESC), practice submitted for Aquafil", "year": 2025, "url": "https://circulareconomy.europa.eu/platform/en/good-practices/econylr-regenerated-nylon-yarn"},
+  "carbios-ep2922906": {"title": "EP2922906B1, Method for recycling plastic products (Carbios SA, granted 2018)", "publisher": "European Patent Office via Google Patents", "year": 2018, "url": "https://patents.google.com/patent/EP2922906B1/en"}
+ }
+}

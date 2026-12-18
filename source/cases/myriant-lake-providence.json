@@ -1,0 +1,60 @@
+{
+ "slug": "myriant-lake-providence",
+ "title": "Myriant at Lake Providence: the plant started, the cheap feedstock did not",
+ "org": "Myriant Corporation, with the US Department of Energy",
+ "tech": "Fermentation of sugars to bio-succinic acid, a platform chemical, at a purpose-built plant designed to run on several feedstocks",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2010\u20132015",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": ["D"],
+ "outcome": "scaled",
+ "failures": ["what-went-right", "feedstock", "ramp-up"],
+ "roles": ["engineer", "board", "investor", "policy"],
+ "topics": ["money", "customers"],
+ "summary": "Myriant took a DOE integrated biorefinery award in March 2010 and built a plant at the Port of Lake Providence, Louisiana, designed for about 30 million pounds a year of bio-succinic acid. The fact sheet describes it as multi-feedstock: sorghum grain sugars at the start, with cellulosic sugars from energy crops and agricultural residues to follow. The plant was meant to start up in the first quarter of 2013; DOE's own 2015 peer review records that production began in June 2013 and that a phased start-up was used to mitigate schedule delays, with no major change of scope. The technical result is the part worth reading twice. The fermentation was validated at ten times the previous scale and the product quality is reported as exceeding the design basis, which is more than most first plants in this library can show. The part that did not arrive was the cheap feedstock the whole economic case rested on: the same review states that cellulosic sugars gave positive results but were not commercially viable. A plant can meet its process targets and still be left running on the expensive feed, because the step that was supposed to lower the cost sat outside the fermenter.",
+ "timeline": [
+  ["January 2010", "Project initiated, according to DOE's 2015 peer review."],
+  ["31 March 2010", "DOE award date on the integrated biorefinery fact sheet."],
+  ["December 2012", "Fact sheet published: about 30 million pounds a year of bio-succinic acid at the Port of Lake Providence, start-up scheduled for the first quarter of 2013, about 50 direct jobs, greenhouse gas reduction above 60 per cent."],
+  ["Second quarter 2013", "Commercial start originally planned, per the peer review."],
+  ["June 2013", "Production begins; the review credits a phased start-up with mitigating schedule delays."],
+  ["25 March 2015", "DOE peer review reports the fermentation validated at ten times scale and product quality exceeding the design basis, and that cellulosic sugars gave positive results but were not commercially viable."]
+ ],
+ "lessons": [
+  "A fermentation can pass every scale-up test and the project can still fail its cost case, because the economics turned on a feedstock step that sits outside the fermenter.",
+  "A phased start-up is a real schedule tool: DOE's own review credits it with absorbing delay on a first-of-a-kind plant, which is cheaper than a single date everyone misses.",
+  "\u201cMulti-feedstock\u201d in a funding document usually means one feed that works now and one that is hoped for: ask which is which before the plant is sized.",
+  "Product quality above the design basis is worth saying out loud, because it is the evidence a customer qualification needs and it does not appear in the cost model."
+ ],
+ "questions": [
+  "Which of our feedstocks is proven at commercial cost today, and which is the one the business case is actually built on?",
+  "If the cheaper feed never becomes viable, does this plant still clear its hurdle rate on the expensive feed?",
+  "Have we validated the fermentation at the scale step we are about to take, or only at the one below it?",
+  "Is our start-up phased, and what does each phase have to prove before the next one begins?"
+ ],
+ "lesson": "The fermentation scaled tenfold and the product beat its design basis; the cellulosic sugars the cost case depended on never became commercially viable.",
+ "chapters": [10, 12, 15],
+ "keywords": ["succinic acid", "bio-based chemicals", "fermentation", "Myriant", "Lake Providence", "Louisiana", "sorghum", "cellulosic sugars", "integrated biorefinery", "Department of Energy", "scale-up", "feedstock"],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "The DOE fact sheet (DOE/EE-0824, December 2012) gives a nameplate of 30 million pounds a year of bio-succinic acid, an award date of 31 March 2010, start-up scheduled for the first quarter of 2013, about 50 direct jobs and a greenhouse gas reduction above 60 per cent, and states no award amount, cost share or total project cost. The 2015 peer review gives production beginning in June 2013 against a planned second quarter of 2013, fermentation validated at ten times scale, product quality exceeding the design basis, and cellulosic sugars not commercially viable. Its cost table lists DOE-funded figures of USD 37,210,368, USD 12,291,887 and USD 497,756 and cost-share figures of USD 41,755,267 and USD 7,826,602, but the column labels do not line up with the values, so no cost figure is coded from it. No source read states output against the 30 million pound nameplate, so nameplate is recorded as partly."
+ },
+ "sources": [
+  {
+   "title": "Integrated Biorefinery Project: Myriant Corporation (DOE/EE-0824)",
+   "publisher": "US Department of Energy, Office of Energy Efficiency and Renewable Energy",
+   "date": "2012-12-01",
+   "url": "https://www1.eere.energy.gov/bioenergy/pdfs/ibr_arra_myriant.pdf"
+  },
+  {
+   "title": "Demonstration and Market Transformation \u2014 2015 Project Peer Review",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2015-03-25",
+   "url": "https://www.energy.gov/sites/default/files/2015/04/f22/demonstration_market_transformation_shmorhun_3421.pdf"
+  }
+ ],
+ "checked": "2026-12-18"
+}

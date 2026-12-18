@@ -1,0 +1,67 @@
+{
+ "slug": "irhythm-zio-at-warning-letter",
+ "title": "Zio AT: a cleared device changed faster than its clearance",
+ "org": "iRhythm Technologies, Inc.",
+ "tech": "A wearable patch cardiac monitor with a paired gateway and cloud software that transmits patient-triggered and automatically detected arrhythmia events to a monitoring centre during wear",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2017\u20132023",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": ["D"],
+ "outcome": "setbacks",
+ "failures": ["quality", "policy", "ramp-up"],
+ "roles": ["engineer", "board", "cto-founder", "investor"],
+ "topics": ["customers", "safety"],
+ "summary": "The system was cleared in 2017 under K163512 for patients aged 18 and over, with the clearance stating plainly that it is not intended for use on critical care patients. What FDA's May 2023 warning letter describes is a product that kept changing after that: unreported hardware and firmware changes, an algorithm adjustment in September 2019, and marketing that called it a mobile cardiac telemetry monitor giving near real-time monitoring for high-risk patients, which FDA read as a new intended use needing a new 510(k). The operational findings are the ones a scale-up reader should sit with. The device stops transmitting after 100 patient-triggered or 500 automatically detected events, and the labelling did not tell a physician or a patient that the limit existed, what happens when it is hit, or what to do then. FDA says the firm had known since 2019, from complaints including two deaths and unreported significant arrhythmias, that the limit was being reached more often than expected. Returned gateway boards were put back into use with no verification step confirming the previous patient's data had been erased. A retrospective review of 999,328 complaints from March 2019 to August 2022 produced thirteen adverse event reports, and FDA says some were still missed. This is what a quality system looks like when volume has outrun it.",
+ "timeline": [
+  ["2 June 2017", "Substantial equivalence letter for K163512, for patients 18 and over and not for critical care patients."],
+  ["2017", "FDA says the firm knew from this year that patient data was inaccessible in its cloud system when device registration was incomplete."],
+  ["September 2019", "An algorithm adjustment FDA says required a new 510(k) and new testing."],
+  ["2019", "FDA says complaints from this year onward showed the transmission limit being reached more often than expected, including two deaths."],
+  ["25 October 2021", "The date FDA says the firm knew of two deaths later reported late."],
+  ["27 April 2022", "The date FDA says the firm knew of a hospitalisation event later reported late."],
+  ["25 July to 12 August 2022", "FDA inspects the Cypress, California facility."],
+  ["1 September 2022", "A voluntary recall, RES 90954, begins."],
+  ["24 September and 3 December 2022", "The two death reports reach FDA, past the thirty-day deadline."],
+  ["5 October 2022", "A correction and removal report is filed under 21 CFR 806."],
+  ["25 May 2023", "FDA issues warning letter CMS 643474, citing adulteration, misbranding, CAPA, complaint handling, process validation and reporting failures."]
+ ],
+ "lessons": [
+  "A clearance is a description of a device at a moment: hardware changes, firmware changes and an algorithm adjustment can each take the product outside it, and FDA will treat the marketing copy as evidence of the intended use.",
+  "A capacity limit the user cannot see is a labelling failure, not a specification: the device stopped transmitting at 100 patient-triggered or 500 detected events and the labelling said nothing about it.",
+  "Shipping a replacement unit is not a corrective action when the gap is that the patient and the physician were never told what the limit does.",
+  "Reusing returned hardware needs a verification step, not a cleaning step: boards went back out with no check that the previous patient's data had gone.",
+  "A complaint backlog is a reporting backlog. Reviewing 999,328 complaints retrospectively and finding thirteen reportable events is the shape of a system that was never set up to classify them as they arrived."
+ ],
+ "questions": [
+  "Which changes have we made since clearance, and which of them would a regulator read as a new intended use?",
+  "Does our marketing describe a patient population our clearance excludes?",
+  "What does our product do when it reaches its own limits, and does the label say so in words a patient can act on?",
+  "When we reuse or refurbish returned hardware, what verifies that the previous user's data is gone, and is that step validated?",
+  "Are complaints classified for reportability as they arrive, or are we one audit away from a retrospective review of a million of them?"
+ ],
+ "lesson": "A cleared device kept changing in hardware, firmware and algorithm without a new clearance, while a transmission limit the labelling never mentioned sat behind complaints that included two deaths.",
+ "chapters": [11, 19, 20],
+ "keywords": ["cardiac monitoring", "wearable patch", "Zio AT", "iRhythm", "FDA warning letter", "510(k)", "design change", "quality system", "CAPA", "complaint handling", "medical device reporting", "process validation", "recall"],
+ "metrics": {
+  "nameplate": "reached",
+  "public_money": "no",
+  "note": "Figures are taken from FDA's warning letter CMS 643474 of 25 May 2023: inspection of the Cypress, California facility 25 July to 12 August 2022; a transmission stop after 100 patient-triggered or 500 automatically detected arrhythmia events; a voluntary recall RES 90954 begun 1 September 2022 and a 21 CFR 806 report filed 5 October 2022; 39 confirmed examples of inaccessible patient data from a list whose total is redacted; two deaths known 25 October 2021 and reported 24 September and 3 December 2022; a hospitalisation known 27 April 2022 and reported 24 September 2022; and a retrospective review of 999,328 complaints from 1 March 2019 to 6 August 2022 that produced 13 medical device reports. The clearance limits come from the 510(k) record for K163512, substantial equivalence letter dated 2 June 2017 with an administrative update dated 15 November 2023; that record names the Zio QX ECG Monitoring System and the 2023 update letter names the Zio AT ECG Monitoring System. Nameplate is recorded as reached because the device was in commercial distribution at volume; no unit production figure, revenue figure or plant capacity is stated in either source, so none is coded."
+ },
+ "sources": [
+  {
+   "title": "Warning letter to iRhythm Technologies, Inc., CMS 643474",
+   "publisher": "US Food and Drug Administration, Center for Devices and Radiological Health",
+   "date": "2023-05-25",
+   "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/irhythm-technologies-inc-643474-05252023"
+  },
+  {
+   "title": "510(k) premarket notification K163512: substantial equivalence letter and indications for use",
+   "publisher": "US Food and Drug Administration",
+   "date": "2017-06-02",
+   "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf16/K163512.pdf"
+  }
+ ],
+ "checked": "2026-12-18"
+}

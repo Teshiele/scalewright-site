@@ -1,0 +1,594 @@
+{
+ "family": "labelling-and-serialisation",
+ "title": "Labelling, coding and serialisation",
+ "challenge": "Put a unique, verified identity on every unit and keep the data straight across the supply chain.",
+ "industries": [
+  "packaging and labels",
+  "pharmaceuticals",
+  "food and beverage",
+  "medical devices",
+  "consumer goods",
+  "chemicals",
+  "logistics and distribution"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Coding is the last step on the line and the first one a regulator, a customer or a recall will look at, and it is the only process in this library whose output is read by a machine rather than used. That changes what a pass means. A mark that a person can read and a mark that a scanner can grade are different things, and almost every failure in this family is a code that looked right and did not read: Hewlett-Packard's own marking patent says plainly that laser marks on plastic often lack contrast for handheld scanners, and Videojet's says that an inkjet's drop break-up point drifts with ink viscosity, temperature and velocity through a long run, so a start-up calibration is not enough. The seven routes divide on one question, whether the identity is added to the pack or built into it. Inkjet, thermal transfer and a printed label are added, and each brings a consumable that decides the running cost and most of the stoppages - a ribbon of which, by Markem Imaje's own figure, about 30 per cent of the ink in the print area is used and the rest discarded; a liner; a make-up solvent nobody budgets. Laser marking and in-mould labelling build it in, and the price is that the material now has to be markable or mouldable to a specification the coder never used to own. Scale-up breaks here in three ways. The code is qualified on a flat coupon and applied to a hot, wet, curved or dusty pack. The verification is a presence check rather than a grade, so a line runs for a shift putting unreadable data matrices on good product. And serialisation is treated as a printer purchase when the deliverable is a parent-child record: Covectra's aggregation patent is candid that legacy pharmaceutical lines are mostly manual, run at 60 to 120 units a minute and are not configured to support track-and-trace requirements, which is the real scope of the project.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "continuous-inkjet-coding",
+   "name": "Continuous inkjet coding",
+   "summary": "Pump a solvent ink through a nozzle, break the jet into drops with a piezo stimulation, charge each drop and deflect the ones that should print, and catch the rest in a gutter for reuse. The standard way to put a date, a batch and a code on a moving pack with nothing touching it.",
+   "unit_ops": [
+    "ink and make-up supply with viscosity control",
+    "nozzle and piezo drop generation",
+    "charge electrode and phase detection",
+    "deflection and gutter recirculation",
+    "substrate conveying and product detection",
+    "print verification"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default date and batch coder across food, beverage, pharmaceutical and cable marking lines. Videojet's own 2008 patent describes a print head of 256 jets driven by 64-output drivers, which is the architecture of an industrial coder rather than a desktop printer.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "note": "Non-contact, no consumable other than ink and make-up, and it prints on anything that passes. The risk is not the step, it is that the step is unattended and silently drifts.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Prints without touching the pack, so it works on a soft bag, a hot bottle or a wet surface",
+    "Throws its drops across a standoff, so the head does not need to sit against the product",
+    "Unprinted drops are recovered to the gutter, so most of the ink is reused",
+    "Changes content between every pack, which is what a serialised code needs"
+   ],
+   "watch_outs": [
+    "Videojet's patent states the drift problem plainly: the jet's break-up point depends on ink viscosity, temperature and velocity, and all three drift during long print runs, so a start-up calibration is not enough",
+    "Manufacturing tolerances mean every nozzle has a different break-up point and needs its own phase setting",
+    "Solvent evaporates from the ink continuously, so make-up addition is a process in its own right and the patent read here gives no figure for it",
+    "The ink is the hidden cost and nobody budgets the make-up"
+   ],
+   "failure_modes": [
+    "Phase drift so that drops are charged at the wrong moment and the characters smear or disappear",
+    "Nozzle blockage after a shutdown that was not flushed",
+    "A code that prints but cannot be read by a scanner, which passes a human check and fails a customer's",
+    "Drops deposited on the substrate to detect an uncharged stream, because the gutter cannot be moved between print cycles, which is the patent's own stated constraint"
+   ],
+   "control": "Phase detection on the stream itself rather than a periodic manual calibration. Videojet's method superimposes a phase-detect pulse, preferably a half-width pulse, on the charging voltage and measures the charge, with driver electronics reaching up to 180 V and a resistor divider giving a phase-detect voltage at 80 per cent of the applied voltage. Note the patent's own limits: half-width pulses cannot be used while printing because the non-printed drops must stay charged to reach the gutter.",
+   "safety": "Ketone and alcohol solvents, so a flammable-liquids classification, ventilation at the head and bonded containers. The make-up is the larger inventory and it is usually stored on the line, not in the solvent store.",
+   "first_tests": [
+    "Print the production code on the real substrate at the real line speed and grade it with a verifier, not with an eye",
+    "Run four hours unattended and verify the code at the start, the middle and the end to see the drift",
+    "Shut down and restart ten times the way an operator will, not the way the manual says",
+    "Measure the make-up consumption over a shift and price it per thousand packs"
+   ],
+   "sources": [
+    "us7393085"
+   ],
+   "patents": {
+    "note": "The coder patents are about control rather than chemistry: how to keep the drop break-up phased while the ink drifts.",
+    "examples": [
+     {
+      "number": "US 7,393,085 B2",
+      "title": "Method of operating a continuous ink jet printer apparatus",
+      "assignee": "Videojet Technologies Inc",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7393085B2/en"
+     }
+    ]
+   }
+  },
+  {
+   "id": "thermal-transfer-overprinting",
+   "name": "Thermal transfer overprinting onto film",
+   "summary": "Press a thermal printhead against a ribbon and a flexible film, melt the ink off the ribbon onto the film in the pack's own print window, and index the ribbon on. The usual way to print a high-resolution code directly into flexible packaging.",
+   "unit_ops": [
+    "ribbon supply and take-up or re-inked band",
+    "printhead actuation against a platen",
+    "heating element firing from print data",
+    "film indexing and registration",
+    "ribbon or band tensioning",
+    "code verification"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard on vertical and horizontal form-fill-seal lines in food and medical packaging. Markem Imaje's own patent benchmarks the installed base: a spool-to-spool printer making a 20 mm print at 1 m/s reaches about 172 packs a minute, and current shuttle printers about 474.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "note": "One new step on an existing packaging machine, and it has to keep that machine's rate. The ribbon is the consumable that decides the running cost and the stoppage count.",
+    "waste_typical": 30
+   },
+   "strengths": [
+    "Prints at real resolution, so a data matrix, a logo and small text all come off the same head",
+    "Prints into the film before the pack is made, which is the only moment the surface is flat and still",
+    "No solvent and no drying, so nothing evaporates and nothing has to be ventilated",
+    "Markem Imaje's re-inked band design claims a pack rate above 650 and says 845 packs a minute can be readily achieved, approaching 4,000 with the head permanently down (company claim in a patent, not a measured field figure)"
+   ],
+   "watch_outs": [
+    "The ribbon is mostly thrown away: the patent states that a typical print uses about 30 per cent of the ink in the print area and that the rest, with the substrate and the cores, is waste",
+    "A spool-to-spool machine has to accelerate and reverse heavy ribbon spools for every print, which is what caps the rate",
+    "Printhead heating is resistive, so the elements must heat and cool, and that is the real speed limit",
+    "A shuttle printer's print length is capped by the shuttle's travel"
+   ],
+   "failure_modes": [
+    "Ribbon break at the index, stopping the packaging machine rather than just the coder",
+    "Missing elements in the head, which drop a row out of a data matrix and fail its grade while the human-readable text still looks right",
+    "Print placed outside the pack's print window because the film registration drifted",
+    "Ink that transfers but does not anchor, so the code rubs off in the case"
+   ],
+   "control": "Drive the ribbon from a rotary encoder on the print roller so that band and substrate move at the same speed, as the patent does with an encoder and a stepper. Its own process window is the one to copy for a re-inked design: a band under 25 micrometres and above 0.120 W/m-K of heat transfer (7.5 micrometre polyimide or 5 micrometre stainless in the examples), an ink roller textured to at least 3.2 micrometres of roughness and held at about 80 degrees in a 70 to 90 range, a blade limiting the coating to 3 to 7 micrometres, wax-based hot melt at about 20 per cent pigment, band tension about 6 newtons and a target substrate speed of 3 m/s.",
+   "safety": "A hot printhead and a trapping nip. The hazard is the packaging machine the printer is bolted into, not the printer.",
+   "first_tests": [
+    "Print and grade the code on the actual laminate, which is where anchorage fails, not on a paper coupon",
+    "Run a full ribbon out and count the stoppages it caused",
+    "Abrade and heat-seal a printed pack and re-grade the code",
+    "Measure ribbon metres per thousand packs and price it beside the inkjet make-up"
+   ],
+   "sources": [
+    "us9296200"
+   ],
+   "patents": {
+    "note": "The recent art is about getting the ribbon out of the way: re-inked continuous bands instead of spool-to-spool or shuttle motion.",
+    "examples": [
+     {
+      "number": "US 9,296,200 B2",
+      "title": "Apparatus and method for thermal transfer printing",
+      "assignee": "Markem Imaje Corporation, now Dover Europe SARL",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9296200B2/en"
+     }
+    ]
+   }
+  },
+  {
+   "id": "laser-marking",
+   "name": "Laser marking",
+   "summary": "Burn, foam or bleach the mark into the pack or the part itself with a scanned beam, so the identity is the material rather than something added to it.",
+   "unit_ops": [
+    "beam delivery and galvo scanning",
+    "substrate or additive preparation",
+    "fume extraction",
+    "part or web presentation",
+    "contrast verification"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard on glass, cartonboard, metal and moulded parts, and now on eggs and fruit where no consumable is wanted. Hewlett-Packard's patent is a marking method for its own moulded plastic parts rather than for packaging, and it is the clearest published account of why plastic marks read badly.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 98,
+    "note": "No ink, no ribbon, no label: nothing is consumed but power and extraction. In exchange the mark's contrast is a property of the substrate, which means the material specification is now part of the coding specification.",
+    "waste_typical": 0
+   },
+   "strengths": [
+    "No consumable at all, so the running cost is power and the stoppage count falls",
+    "The mark is permanent and cannot be peeled, which is what a regulator and an anti-counterfeiting case both want",
+    "HP's two-beam method reports that a scratch through a mark does not substantially impair reading, because the scratch floor stays as dark as the burnt mark",
+    "Changes content between parts with no mechanical change"
+   ],
+   "watch_outs": [
+    "HP's own statement of the problem is the warning: laser marks on plastic often lack contrast for handheld scanners and are easily scratched",
+    "Contrast depends on an absorber in the polymer, about one per cent carbon black in HP's example, so the part has to be formulated to be markable",
+    "Marks placed beside an untreated surface can read badly, which is the defect the two-beam method exists to avoid",
+    "Power, speed and frequency have to be retuned per material, which the patent says outright"
+   ],
+   "failure_modes": [
+    "A mark that a verifier grades but a warehouse scanner cannot read under its own lighting",
+    "Melting or cutting through a thin film or a label face",
+    "Resin lot change that moves the absorber and takes the contrast with it",
+    "Fume deposit on the lens that slowly lowers power until the mark fades"
+   ],
+   "control": "Mark against a prepared background rather than raw material: HP lightens the surface with a first pass and darkens the mark with a second. Its worked settings are the window to start from, on a Q-switched Nd:YAG at 1064 nm, 4.38 W and 60 kHz for both beams, about 1500 mm/s to lighten and about 350 mm/s to mark, within stated general ranges of 1 to 50 W and 100 to 4000 mm/s, on substrates from Noryl PPX630 and liquid crystal polymer to PET, PVC and ABS.",
+   "safety": "A class 4 beam needs full enclosure and interlocks, and the plume from marking plastics needs extraction and filtration. Marking a filled or flame-retarded polymer can release something the extraction was not sized for.",
+   "first_tests": [
+    "Grade the mark with a verifier on every resin lot in the qualification, not only the first",
+    "Read the mark with the scanner the customer actually uses, in their lighting",
+    "Mark, then abrade, steam and autoclave as the product will be, and re-grade",
+    "Measure the fume load before sizing the extraction, on the real material"
+   ],
+   "sources": [
+    "us7005603"
+   ],
+   "patents": {
+    "note": "Marking patents are mostly about contrast - either an absorber in the polymer or a prepared background under the mark.",
+    "examples": [
+     {
+      "number": "US 7,005,603 B2",
+      "title": "Laser marking",
+      "assignee": "Hewlett-Packard Development Company LP",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US7005603B2/en"
+     }
+    ]
+   }
+  },
+  {
+   "id": "print-and-apply-pressure-sensitive",
+   "name": "Print-and-apply pressure-sensitive labelling",
+   "summary": "Print a self-adhesive label on demand, peel it from its liner over a peel plate, hold it on a vacuum pad and tamp, blow or wipe it onto the pack. The route that puts a full label, not just a code, on a variable product.",
+   "unit_ops": [
+    "label web supply and printing",
+    "peel plate stripping",
+    "vacuum pick-up on an applicator pad",
+    "tamp, blow or wipe application",
+    "liner rewind and scrap handling",
+    "label presence and code verification"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal in distribution, parcel and case labelling and in variable retail packs. National Presort's 2020 patent is a mail and parcel applicator whose numbers show where the speed limit sits.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 98,
+    "note": "Mechanically the busiest of the coding routes: a web, a peel, a vacuum, a stroke and a rewind, all of which can jam. It buys the ability to put a whole label, including the artwork, onto a pack that changes every time.",
+    "waste_typical": 45
+   },
+   "strengths": [
+    "Carries artwork, human-readable text and a barcode together, so one step replaces a pre-printed label plus a coder",
+    "Tolerates a product whose size changes between packs, with height measured on the fly",
+    "Applies to the top, side or front with the same mechanism and a different stroke",
+    "National Presort's linear-motor applicator reports a slider speed of up to at least 7.3 m/s, acceleration over 780 m/s squared and a 150 ms actuation profile, over a package height range of 0 to 18 inches"
+   ],
+   "watch_outs": [
+    "The patent's own statement of the limit: throughput is set by the speed of the tamp assembly, and pneumatic cylinders, rotary steppers and rotary servos all cap it",
+    "Every label has a liner, and the liner is waste that has to leave the line",
+    "The applicator has consumable soft parts, a polyurethane foam pad faced with UHMW polyethylene in this design",
+    "A label applied to a dusty, cold or curved surface lifts later, and nothing on the line sees that"
+   ],
+   "failure_modes": [
+    "Missed label, where the pack leaves unlabelled and the line does not know",
+    "Label applied skewed or folded, which fails a scan but passes a presence check",
+    "Web break or liner wrap on the rewind",
+    "Labels dispensed two at a time after a splice"
+   ],
+   "control": "Detect position deviation at the actuator rather than inferring it from the label: this design reports deviations immediately from the circuit board to the control system, with defective labels diverted to an accumulation pad in a rejection assembly. Pair that with a scan-after-apply so that presence, position and readability are all proved on the pack.",
+   "safety": "A fast linear stroke in an operator's reach, so guarding and a trip. At over 780 m/s squared the pad is not something to clear a jam beside while powered.",
+   "first_tests": [
+    "Run the smallest and the largest pack in the same batch and count missed and skewed labels",
+    "Scan every label after application for a shift and grade the misses by cause",
+    "Apply to a chilled or condensation-wet pack and peel-test it a day later",
+    "Weigh the liner waste per thousand packs"
+   ],
+   "sources": [
+    "us10543947"
+   ],
+   "patents": {
+    "note": "The applicator art is a speed race in the actuator: pneumatic, then rotary servo, then linear motor.",
+    "examples": [
+     {
+      "number": "US 10,543,947 B1",
+      "title": "High-speed print-and-apply label applicator",
+      "assignee": "National Presort LP",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10543947"
+     }
+    ]
+   }
+  },
+  {
+   "id": "in-mould-labelling",
+   "name": "In-mould labelling",
+   "summary": "Place the printed label in the mould cavity and let the moulding or blowing step bond it to the container, so the pack leaves the machine already decorated and there is no labelling line at all.",
+   "unit_ops": [
+    "label printing and cutting or web feed",
+    "label placement into the cavity by robot or web",
+    "electrostatic or vacuum hold",
+    "moulding, blowing or stretch blow moulding",
+    "label presence sensing and machine interlock",
+    "web recovery or scrap handling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Long established in injection-moulded thin-wall packaging and in blow-moulded bottles. Alpla and Innovia's granted European patent covers a web-fed label running through a slit in the mould during PET stretch blow moulding, which removes both the liner and the label-handling robot.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "note": "The label step disappears into the moulding cycle, which is the whole point and also the whole risk: a label fault is now a moulding fault, and a moulding fault is a damaged tool.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "No separate labelling machine, no liner, no adhesive application and no labelling-line stoppage",
+    "The label is part of the wall, so it cannot peel or scuff, which is the complaint against applied labels the patent cites",
+    "A web-fed design needs no liner at all, and the label detaches from the web as the article leaves the mould",
+    "Alpla and Innovia publish the recycling answer as test data rather than a claim: wash-off in 2 per cent caustic took 5.9 minutes at 80 degrees for their WPA film and 8.8 for CPA, against 31.7 and over 45 minutes at 60 degrees"
+   ],
+   "watch_outs": [
+    "The label has to survive the cycle: activation is specified at about 40 to 100 degrees for polyester bottles, preferably 55 to 65, and the label should not peel at up to about 55",
+    "Label films run 10 to 240 micrometres, preferably 15 to 90, with a heat-activatable EVA layer of at least 1 and preferably 2 to 3 g per square metre, so the film and the adhesive are a specification, not a purchase",
+    "A changed label means a changed moulding process, not a changed label reel",
+    "The web-to-label gap is held between 0.01 and 1.5 mm, preferably 0.1 to 1 and most preferably 0.3 to 0.8, bridged by micro-tags, perforations or thinned areas - a converting tolerance that the label printer, not the moulder, has to hold"
+   ],
+   "failure_modes": [
+    "A label missing or misplaced in the cavity, which the 1980 Vinyl Clad patent treats as a mould-damage event rather than a quality one: three spring-biased pins sense the label and alter an earth-leakage circuit to disable the moulding machine",
+    "Label trapped under the clamp, which is the damage the prior art warned about, since precise sequential movements are required or serious damage to the mould can occur",
+    "Static hold lost on a humid day so labels fall in the cavity",
+    "A cycle lengthened by the placement, which the same patent names as the cost: it reduces output volumes"
+   ],
+   "control": "Interlock the moulding machine to label presence and position, as the Vinyl Clad design does, rather than inspecting the finished container. Place with vacuum and release by reversing the air through the same outlets, hold with an electrostatic charge, and register the web on printed position marks so the label lands in the mould window; the Alpla and Innovia patent states that the label can stay in position without extra positioning means such as vacuum suction, which is worth testing before a vacuum tool is bought.",
+   "safety": "A robot or an arm inside a closing mould, so the interlocks are the safety case as well as the quality case. Electrostatic charging near a dusty label store needs its own assessment.",
+   "first_tests": [
+    "Run the label through the cycle at the bottom and the top of the activation window and peel-test the wall",
+    "Seed missing and skewed labels deliberately and prove the machine stops",
+    "Run the caustic wash-off test on the finished container, not on the film, if the pack has to be recyclable",
+    "Hold the plant at high humidity for a shift and count placement faults"
+   ],
+   "sources": [
+    "ep2807014",
+    "us4236954"
+   ],
+   "patents": {
+    "note": "Two generations are visible in the record: robot placement with electrostatic hold and a machine interlock, and web-fed labels running through the mould with no liner at all.",
+    "examples": [
+     {
+      "number": "EP 2 807 014 B1",
+      "title": "In-mould labelling process",
+      "assignee": "Alpla Werke Alwin Lehner GmbH & Co KG and Innovia Films Ltd",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/EP2807014B1/en"
+     },
+     {
+      "number": "US 4,236,954 A",
+      "title": "Label applicator",
+      "assignee": "Vinyl Clad Pty Ltd",
+      "year": 1980,
+      "url": "https://patents.google.com/patent/US4236954"
+     }
+    ]
+   }
+  },
+  {
+   "id": "shrink-sleeve-labelling",
+   "name": "Shrink sleeve labelling",
+   "summary": "Open a flattened printed tube, cut it to length over a mandrel, drop it over the container and shrink it on in a steam or hot-air tunnel, so a complex shape gets 360 degree decoration and a tamper band in one step.",
+   "unit_ops": [
+    "sleeve film supply and opening",
+    "mandrel feed and cutting to length",
+    "sleeve placement over the container",
+    "steam or hot-air shrink tunnel",
+    "tamper band perforation",
+    "inspection for wrinkle and position"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for beverages, household products and pharmaceutical tamper evidence. Axon's granted mandrel patent is about the consumable rather than the process, which is itself the finding.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "Two steps that an applied label does not need, a cutting mandrel and a heat tunnel, and the tunnel is an energy load that nobody counts when the decoration is chosen.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Decorates a shaped container that a flat label cannot follow",
+    "Gives a tamper-evident band and the decoration in the same operation",
+    "Carries print over the whole surface, which is why it is chosen for shelf presence",
+    "No adhesive and no liner"
+   ],
+   "watch_outs": [
+    "The cut is where the running cost lives: Axon's patent exists because in the prior two-piece mandrel the blade damages the ends of both mandrel portions, so both periodically need replacement",
+    "The shrink step distorts the print, so the artwork has to be pre-distorted for each container and is not portable between shapes",
+    "A steam tunnel puts moisture on a pack that then goes into a carton",
+    "The patent read here gives no line speed, no sleeve material or thickness, no blade life and no registration accuracy, which are exactly the four numbers a buyer needs"
+   ],
+   "failure_modes": [
+    "Wrinkles and scalloping where the shrink rate does not match the container's change in diameter",
+    "Sleeve riding up or down so a code or a fill line is covered",
+    "Short cuts or long cuts as the blade wears into the mandrel groove",
+    "A sleeve that shrinks correctly and then cannot be removed in recycling, which is a design fault rather than a line fault"
+   ],
+   "control": "Make the worn part the cheap part: this design separates a replaceable cutting insert from the upper and lower mandrel elements, spaced so the blade never touches them, with the insert no more than about a fifth and preferably a sixth of the mandrel's axial length and a taper running downward and outward to ease the cut sleeve edge past. Track cut length as a control variable, since it moves with wear rather than failing outright.",
+   "safety": "Steam and hot air at an open conveyor, so burn and scald risk, and a rotating cutter inside the mandrel. Condensate on the floor is the hazard that actually hurts someone.",
+   "first_tests": [
+    "Shrink the real container through the real tunnel and inspect for wrinkle, not a sample sleeve on a mandrel",
+    "Run a mandrel insert to the end of its life and record how cut length drifts before it fails",
+    "Check that codes applied before the sleeve are still readable after it",
+    "Run the finished pack through the recycler's separation test if recyclability is claimed"
+   ],
+   "sources": [
+    "us9809331"
+   ],
+   "patents": {
+    "note": "The sleeve art that is still being granted is about the consumable geometry, not the process - which says where the money goes.",
+    "examples": [
+     {
+      "number": "US 9,809,331 B2",
+      "title": "Mandrel for applying and cutting shrink sleeve material to containers",
+      "assignee": "Axon Corporation",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9809331B2/en"
+     }
+    ]
+   }
+  },
+  {
+   "id": "serialisation-and-aggregation",
+   "name": "Serialisation and aggregation",
+   "summary": "Give every saleable unit a unique number, read it back to prove it was applied, and record which units went into which bundle, case and pallet, so the pack hierarchy can be reconstructed from the data alone.",
+   "unit_ops": [
+    "unique number generation and allocation",
+    "code printing on the unit",
+    "vision or scanner verification and rejection",
+    "diverting and counted batching",
+    "packing, bundle and case scanning",
+    "palletisation and data upload"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Mandated in pharmaceutical supply chains and spreading into food and medical devices. Covectra's patent describes the line mechanics rather than the data model, which is the part most projects underestimate.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "note": "This is the only route in the family that adds a data system to the plant. The three new steps are verification, counted diverting and the parent-child record, and the third is the one that is still unfinished a year after the line runs.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Makes a pack's identity provable rather than asserted, which is what a recall and an anti-counterfeiting case both need",
+    "Aggregation lets a case be scanned instead of opened, which is where the distribution saving is",
+    "Rejection happens on the line: items whose codes do not match the serialisation record, or cannot be read, are pushed off by a rejection actuator",
+    "Covectra's design gives diverter throughput examples of 30, 60, 90 or 120 products a minute and says a size changeover can be performed within 30 minutes or less"
+   ],
+   "watch_outs": [
+    "The patent's own account of why legacy lines resist this: they are mostly manual and are not configured to support serialisation and track-and-trace requirements, and they are customised for one product and package size",
+    "Manual packaging lines are described in it as relatively low speed at 60 to 120 units a minute, which is the rate serialisation has to live with on an old line",
+    "It gives no read rates, no error rates and no maximum line speed, which are the three numbers that decide whether the line can run",
+    "The description is written around barcodes while the claims recite a general unique signature - so a project can buy the mechanism and still have to settle the code standard itself"
+   ],
+   "failure_modes": [
+    "A number applied but not verified, so the record says a unit exists that nobody can find",
+    "Aggregation broken by an operator repacking a case by hand, which the data cannot see",
+    "One aggregation line disabled, or the user away from a station, so the diverter sends everything to the other line - the patent's own stated behaviour",
+    "Worn diverter paddles that drop the count without stopping the line"
+   ],
+   "control": "Verify on the line and reject on the line rather than reconciling afterwards: image the portion of each item expected to carry the unique signature, verify it against the serialisation record, divert verified items to an aggregation line and failures to a rejection line, then register and re-verify the bundle signature the same way. Treat the parent-child record as the deliverable, not the printer.",
+   "safety": "No process hazard of its own. The real exposure is regulatory and commercial: a line that cannot prove its numbers cannot ship.",
+   "first_tests": [
+    "Run a deliberate mis-code and prove it is rejected and recorded, not just rejected",
+    "Break an aggregation by hand mid-case and see whether the data notices",
+    "Measure read rate over a full shift and state it as a rate, not as a pass",
+    "Time a real size changeover against the 30 minutes the design claims"
+   ],
+   "sources": [
+    "us9233400"
+   ],
+   "patents": {
+    "note": "The aggregation patents describe conveyors, diverters and packing stations, because that is what serialising an existing line actually costs.",
+    "examples": [
+     {
+      "number": "US 9,233,400 B2",
+      "title": "Systems and methods for aggregating serialized goods",
+      "assignee": "Covectra Inc",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9233400B2/en"
+     }
+    ]
+   }
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A date and batch code on a moving pack of any shape, at speed",
+   "prefer": "continuous-inkjet-coding",
+   "why": "Non-contact, prints across a standoff onto hot, wet or soft surfaces, and recovers most of its ink to the gutter. Budget the make-up and the phase drift, not the printer."
+  },
+  {
+   "if": "A data matrix or small text that has to grade, in flexible packaging",
+   "prefer": "thermal-transfer-overprinting",
+   "why": "Real resolution printed into the film while it is still flat and still, with no solvent and no drying. The ribbon is the cost and the stoppage count."
+  },
+  {
+   "if": "No consumable wanted, and a permanent mark that cannot be peeled",
+   "prefer": "laser-marking",
+   "why": "The mark is the material. Accept that contrast becomes a resin specification - about one per cent carbon black in HP's own example - and verify on every lot."
+  },
+  {
+   "if": "A whole label with artwork onto a product whose size changes every pack",
+   "prefer": "print-and-apply-pressure-sensitive",
+   "why": "One step replaces a pre-printed label and a coder, and height can be measured on the fly. The tamp stroke caps the rate and the liner leaves as waste."
+  },
+  {
+   "if": "High volume of one moulded or blown container, decoration included",
+   "prefer": "in-mould-labelling",
+   "why": "The labelling line disappears into the moulding cycle, with no liner and no adhesive, and Alpla and Innovia publish caustic wash-off times rather than a recyclability claim. A label fault becomes a mould event."
+  },
+  {
+   "if": "A shaped container needing 360 degree decoration and a tamper band",
+   "prefer": "shrink-sleeve-labelling",
+   "why": "Nothing else follows the shape. Price the steam tunnel's energy and the cutting-insert life, and pre-distort the artwork per container."
+  },
+  {
+   "if": "A regulator requires unit-level traceability",
+   "prefer": "serialisation-and-aggregation",
+   "why": "The printer is the easy part. The deliverable is a verified parent-child record, and the line has to reject on code rather than reconcile afterwards."
+  },
+  {
+   "if": "An old manual line at 60 to 120 units a minute has to be serialised",
+   "prefer": "serialisation-and-aggregation",
+   "why": "Covectra's patent names that exact case: lines customised for one product and package size are not configured for track and trace, so plan the diverting and the packing stations, not just the coder."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Published read rates and verifier grades from running coding lines",
+   "why_thin": "Not one of the seven sources read gives a read rate, an error rate or a code grade. Covectra's aggregation patent states outright that it gives no read rates, no error rates and no maximum line speed, and the laser and sleeve patents give no contrast value and no line speed either. The number that decides whether a coding project succeeded is absent from the whole published record.",
+   "source": "us9233400"
+  },
+  {
+   "idea": "Code survival through the rest of the pack's life",
+   "why_thin": "Every source qualifies the mark as applied. None tests it after heat-sealing, retort, steam shrinking, case abrasion or a month in a warehouse, although that is where a code is actually read. HP comes closest with a claim that a scratch does not substantially impair reading, and offers no test behind it.",
+   "source": "us7005603"
+  },
+  {
+   "idea": "The energy and consumable cost of each route, per thousand packs",
+   "why_thin": "Markem Imaje gives a ribbon utilisation of about 30 per cent and Axon's design admits that blades consume mandrels, and neither prices anything. No source read gives a solvent make-up rate, a liner mass, a tunnel energy figure or a cost per thousand packs, so the choice between routes is made on capital and rate alone.",
+   "source": "us9296200"
+  },
+  {
+   "idea": "Registration tolerance, the number every one of these routes depends on",
+   "why_thin": "Markem Imaje gives no registration accuracy, Axon gives none, the print-and-apply patent describes registration only as sensors, and the in-mould patent gives position marks with no numeric tolerance. Yet a code outside its print window is the most common cosmetic reject in this family.",
+   "source": "us9809331"
+  },
+  {
+   "idea": "What happens to aggregation when a human repacks a case",
+   "why_thin": "The aggregation patent's own fallback is that if a line is disabled or a user is away from a station, the diverter sends everything to the other line. Nothing read here addresses manual repacking downstream, which is where the parent-child record silently stops being true.",
+   "source": "us9233400"
+  },
+  {
+   "idea": "Linerless and direct-to-pack labelling as a route of its own",
+   "why_thin": "The web-fed in-mould patent removes the liner inside the mould and the print-and-apply patent keeps a liner and a rewind, but no source read treats linerless pressure-sensitive labelling as a manufacturing route with its own adhesive, cutting and anti-blocking numbers.",
+   "source": "ep2807014"
+  }
+ ],
+ "source_list": {
+  "us7393085": {
+   "title": "Method of operating a continuous ink jet printer apparatus (US 7,393,085 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Videojet Technologies Inc",
+   "year": 2008,
+   "url": "https://patents.google.com/patent/US7393085B2/en"
+  },
+  "us9296200": {
+   "title": "Apparatus and method for thermal transfer printing (US 9,296,200 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Markem Imaje Corporation, now Dover Europe SARL",
+   "year": 2016,
+   "url": "https://patents.google.com/patent/US9296200B2/en"
+  },
+  "us7005603": {
+   "title": "Laser marking (US 7,005,603 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Hewlett-Packard Development Company LP",
+   "year": 2006,
+   "url": "https://patents.google.com/patent/US7005603B2/en"
+  },
+  "us10543947": {
+   "title": "High-speed print-and-apply label applicator (US 10,543,947 B1)",
+   "publisher": "United States Patent and Trademark Office, assignee National Presort LP",
+   "year": 2020,
+   "url": "https://patents.google.com/patent/US10543947"
+  },
+  "ep2807014": {
+   "title": "In-mould labelling process (EP 2 807 014 B1)",
+   "publisher": "European Patent Office, proprietors Alpla Werke Alwin Lehner GmbH & Co KG and Innovia Films Ltd",
+   "year": 2021,
+   "url": "https://patents.google.com/patent/EP2807014B1/en"
+  },
+  "us4236954": {
+   "title": "Label applicator (US 4,236,954 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Vinyl Clad Pty Ltd",
+   "year": 1980,
+   "url": "https://patents.google.com/patent/US4236954"
+  },
+  "us9809331": {
+   "title": "Mandrel for applying and cutting shrink sleeve material to containers (US 9,809,331 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Axon Corporation",
+   "year": 2017,
+   "url": "https://patents.google.com/patent/US9809331B2/en"
+  },
+  "us9233400": {
+   "title": "Systems and methods for aggregating serialized goods (US 9,233,400 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Covectra Inc",
+   "year": 2016,
+   "url": "https://patents.google.com/patent/US9233400B2/en"
+  }
+ }
+}

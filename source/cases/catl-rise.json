@@ -46,12 +46,15 @@
  "lessons": [
   "Start with people who have already run high-volume cell manufacturing.",
   "A demanding first customer teaches automotive-grade quality faster than any plan.",
-  "Policy tailwinds help most when you already have the manufacturing base to use them."
+  "Policy tailwinds help most when you already have the manufacturing base to use them.",
+  "The largest cell maker in the world reported capacity utilisation of 70.47 per cent against 552 GWh of capacity in its own annual report, with another 100 GWh under construction: at this scale the binding constraint is demand matching, not making cells.",
+  "Scale is bought with engineers as much as with plant: 20,604 of 116,055 employees in research and development, at 4.58 per cent of revenue."
  ],
  "questions": [
   "Who in our team has run a high-volume line before?",
   "Which demanding first customer would force us to reach their quality standard?",
-  "What happens to our business if the policy support we rely on is withdrawn?"
+  "What happens to our business if the policy support we rely on is withdrawn?",
+  "What utilisation does our business case assume, and what does the market leader actually achieve?"
  ],
  "lesson": "Start with people who have already run high-volume cell manufacturing.",
  "chapters": [
@@ -75,6 +78,12 @@
  ],
  "sources": [
   {
+   "title": "2023 Annual Report (2023 年年度报告), stock code 300750",
+   "publisher": "Contemporary Amperex Technology Co., Limited, filed to the Shenzhen Stock Exchange via cninfo",
+   "date": "2024-03-16",
+   "url": "https://static.cninfo.com.cn/finalpage/2024-03-16/1219313047.PDF"
+  },
+  {
    "title": "How CATL became the world’s biggest electric car battery company",
    "publisher": "Quartz",
    "date": "2019",
@@ -85,17 +94,12 @@
    "publisher": "CleanTechnica",
    "date": "2022-06-30",
    "url": "https://cleantechnica.com/2022/06/30/how-herbert-diess-zeng-yuqun-sparked-the-rise-of-catl/"
-  },
-  {
-   "title": "CATL",
-   "publisher": "Wikipedia",
-   "date": "",
-   "url": "https://en.wikipedia.org/wiki/CATL"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "Scale came from manufacturing experience, a demanding first customer and supportive policy together.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "CATL's own 2023 annual report, filed to the Shenzhen Stock Exchange, gives the figures this case turns on. Capacity 552 GWh with 100 GWh under construction, and CAPACITY UTILISATION 70.47 PER CENT. Production 389 GWh against 325 GWh in 2022, sales 390 GWh, up 34.95 per cent, of which power batteries 321 GWh and energy storage 69 GWh, with 70 GWh of inventory. Operating revenue RMB 400.9 billion, up 22.01 per cent, net profit attributable to shareholders RMB 44.1 billion, up 43.58 per cent, research and development RMB 18.4 billion at 4.58 per cent of revenue, 116,055 employees of whom 20,604 are research and development staff. Named production bases include Ningde and Fuding in Fujian, Xiamen, Jiangsu with the Liyang plant, Sichuan, Zhaoqing and Foshan in Guangdong, Yichun in Jiangxi, Guizhou, Xining in Qinghai, Yibin, Jining, and overseas Thuringia in Germany, Hungary and Indonesia. The report states figures in renminbi and no source converts them to US dollars, so no cost or revenue field is coded."
  }
 }
