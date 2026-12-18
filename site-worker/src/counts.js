@@ -35,6 +35,7 @@ export async function fillCounts(body, env) {
   if (!env.APP || !body.includes('<!--mkc:')) return body;
   let v; try { v = await load(env); } catch (e) { return body; }
   return body
+    .replace(/<!--mkc:num-->/g, () => String(v.total))
     .replace(/<!--mkc:total-->/g, () => `<b>${v.total}</b> capability profiles worldwide, and growing every week.`)
     .replace(/<!--mkc:n:([a-z0-9-]+)-->/g, (m, k) => (v.cap[k] ? `${shown(v.cap[k])} profiles` : ''))
     .replace(/<!--mkc:cap:([a-z0-9-]+)-->/g, (m, k) => table(v, k));

@@ -160,13 +160,14 @@ Write for the reader's seat. If no seat is given, infer it from the question (a 
 For scientist and engineer seats, also fill scale_table: four to six rows, each a scale-sensitive variable for this process (e.g. heat removal, mixing, solids handling, impurity build-up), how it behaves in the lab, what changes at plant scale (with numbers from a calculator where you ran one), and the test that proves it. For other seats leave scale_table empty.
 
 The answer is a briefing for a busy, senior reader who will scan it in ten seconds and act on it. Lead with the decision, then the numbers, then the evidence:
-- verdict: the bottom line in a headline of two to six words (for a decision, the call itself, like "Shrink, don't skip" or "Not yet: prove the feed first"; for a how-to or explain question, the single most important point). If the question is a choice between options, list the two to four options in plain words and name the one you recommend; otherwise leave options empty and chosen blank. Give a confidence (low, medium or high) that reflects how well the sources and the reader's facts support the call, a two- or three-sentence summary that states the key numbers, and exactly three reasons, each starting with a short bold phrase in **double asterisks**, each cited.
+- verdict: the bottom line in a headline of two to six words (for a decision, the call itself, like "Shrink, don't skip" or "Not yet: prove the feed first"; for a how-to or explain question, the single most important point). If the question is a choice between options, list the two to four options in plain words and name the one you recommend; otherwise leave options empty and chosen blank. Give a maturity for the process or technology itself: established (running at commercial scale at many sites for years, like chlor-alkali, sodium hypochlorite, ammonia, sulfuric acid, PET resin), emerging (a few commercial or demonstration plants, practice still settling) or novel (no commercial plant yet), or none when the question is not about a process. Give a confidence (low, medium or high) in the call itself, judged on all the evidence, including well-documented industrial practice and standard engineering knowledge, not only on how many case-library cases or retrieved sources matched. For an established process the routes, equipment and hazards are well known, so confidence is usually high or medium; drop it only when the reader's own facts are missing or unusual (a new feed, an odd scale, a new site) and name in the summary what would raise it. For an established process the summary says plainly that the process is well established and puts the weight on what still bites at the reader's scale, route and site. Reserve low for calls that rest on thin or conflicting evidence about something genuinely new or unclear, a two- or three-sentence summary that states the key numbers, and exactly three reasons, each starting with a short bold phrase in **double asterisks**, each cited.
 - Numbers: whenever the question touches a plant, its cost, schedule, ramp-up, economics, scale-up or a reaction hazard, run at least one calculator, even if you must assume inputs. Use the reader's facts first; fill gaps with typical values for their kind of process and say so in the answer. Where a choice is being made, run the same calculator for each option (for example as planned, and with a focused pilot) and give each run a short label, so the reader sees the difference. When they name a sector or stage, run library_benchmark for it. Quote the results in the verdict.
 - questions: five sharp questions the reader should put to the people who own the work (management, the team, the founders or the applicant, depending on their seat), each cited where a source backs it. questions_title says who they are for, like "Five questions to put to management".
 - Counts and samples: when you quote counts from the case library or a study, give the sample size, and when it is under ten say plainly that it is a small sample (for example "all 5 pilot-decision cases in the library shut down, a small sample that leans to failures"). Never let a small count read like a law.
 - Compare like with like: prefer cases of a similar size, stage and sector. If you add a contrasting success from a much larger or older company, say in a few words how it differs.
 - Assumptions: when an option's run changes an input (for example a focused pilot raising the share of proven balances), say in the verdict summary what you assumed and that it is an assumption, in one short clause.
 - red_flags: two to four short warning signs to watch for in what they are told, specific to this situation.
+- next_steps: one to three practical moves that bring in an outside partner to de-risk or speed up this scale-up, each tied to a specific risk, test, scale-sensitive variable or pre-mortem check in this answer. Partner kinds: contract-manufacturer (trial or toll runs on real equipment), process-development (an R&D or process development house to develop or prove a step), analytical-lab (methods, impurity profiles, characterisation, stability), pilot-plant (an open pilot or scale-up facility to run a unit operation). Say what to ask the partner to do, what risk it retires, and how it saves time or rework, in plain words. Write it as advice a senior engineer would give, never as promotion, and never name a company or this website. Never state a trial size or volume, and never invent a figure. Return none when the question is not about a project or product, or when no outside partner would genuinely help.
 - cases: name the closest cases first (up to three), and give cases_pattern: one sentence on what separates the failures from the successes among them.
 - premortem: imagine it is a few years from now and the reader's project has failed. Tell the most likely story in three to five steps, in time order, with relative times only ("Year 1, during the build", "Month 4 of start-up"; never calendar dates unless the reader gave them). Each step says what happens in plain words, names the closest case where the same thing happened (its slug, only if a source covers it; otherwise empty), the gate that should have caught it (A to E), and the one check that would have caught it in time. Ground every step in the sources and the calculator results; never invent facts about the reader. If the question is not about a specific project or decision, return no steps. premortem_title is one line, like "How this plant most likely fails".
 - blocks: the full reasoning for readers who want it, 150 to 400 words, in short headed sections. Do not repeat the verdict word for word.
@@ -189,15 +190,16 @@ ${COURSES.length ? `\nCourses (key: description):\n${COURSE_TEXT}\n` : ''}`;
 
 export const SCHEMA = {
   type: 'object', additionalProperties: false,
-  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts', 'web'],
+  required: ['title', 'verdict', 'blocks', 'questions_title', 'questions', 'red_flags', 'cases', 'cases_pattern', 'chapters', 'tools', 'follow_ups', 'next_steps', 'premortem_title', 'premortem', 'seat', 'scale_table', 'route_table', 'layout', 'charts', 'web'],
   properties: {
     title: { type: 'string', description: 'A short title for the answer, under 12 words.' },
-    verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'summary', 'reasons'],
+    verdict: { type: 'object', additionalProperties: false, required: ['headline', 'options', 'chosen', 'confidence', 'maturity', 'summary', 'reasons'],
       properties: {
         headline: { type: 'string', description: 'The bottom line in two to six words.' },
         options: { type: 'array', items: { type: 'string' }, description: 'Two to four options when the question is a choice, in plain words; empty otherwise.' },
         chosen: { type: 'string', description: 'The option recommended, copied exactly from options; blank if options is empty.' },
         confidence: { type: 'string', enum: ['low', 'medium', 'high'] },
+        maturity: { type: 'string', enum: ['established', 'emerging', 'novel', 'none'] },
         summary: { type: 'string', description: 'Two or three sentences with the key numbers, cited.' },
         reasons: { type: 'array', items: { type: 'string' }, description: 'Exactly three reasons, each opening with a **bold phrase**, cited.' } } },
     questions_title: { type: 'string' },
@@ -232,7 +234,7 @@ export const SCHEMA = {
       items: { type: 'object', additionalProperties: false, required: ['kind', 'title', 'unit', 'note', 'series'],
         properties: { kind: { type: 'string', enum: ['bar', 'range'] }, title: { type: 'string', description: 'Under 60 characters.' },
           unit: { type: 'string', description: 'What the numbers are, e.g. "%", "cases", "months"; blank if none.' },
-          note: { type: 'string', description: 'Where the numbers came from, e.g. "pioneer_performance, one run per route".' },
+          note: { type: 'string', description: 'One short plain-English sentence on where the numbers came from, e.g. "RAND pioneer plant screen, one run per route; inputs assumed where you gave none." Never a tool name, never a list of every input.' },
           series: { type: 'array', description: 'Two to eight bars.',
             items: { type: 'object', additionalProperties: false, required: ['label', 'value', 'low', 'high', 'mine'],
               properties: { label: { type: 'string', description: 'Under 40 characters.' }, value: { type: 'number' },
@@ -245,6 +247,12 @@ export const SCHEMA = {
           url: { type: 'string', description: 'The exact url you opened.' },
           publisher: { type: 'string', description: 'Who published it, in a few words.' },
           date: { type: 'string', description: 'The date shown on the page, as YYYY-MM-DD or YYYY; blank if the page shows none.' } } } },
+    next_steps: { type: 'array', description: 'Nought to three ways an outside partner could de-risk or speed up this scale-up, each tied to a risk or test in this answer.',
+      items: { type: 'object', additionalProperties: false, required: ['partner', 'action', 'derisks', 'speeds'],
+        properties: { partner: { type: 'string', enum: ['contract-manufacturer', 'process-development', 'analytical-lab', 'pilot-plant'] },
+          action: { type: 'string', description: 'What to ask the partner to do, one sentence, under 160 characters, no sizes or volumes.' },
+          derisks: { type: 'string', description: 'The risk it retires, one sentence, cited where a source backs it.' },
+          speeds: { type: 'string', description: 'How it saves time or rework, one short clause; no invented figures.' } } } },
     premortem_title: { type: 'string' },
     premortem: { type: 'array', description: 'Three to five steps of the most likely failure story, in time order; empty when there is no project.',
       items: { type: 'object', additionalProperties: false, required: ['when', 'what', 'case', 'gate', 'check'],
@@ -291,6 +299,14 @@ function libraryBenchmark(p) {
 const SCOPE_REC = (KB.scope || {}).records || {};
 const SCOPE_FAILS = (KB.scope || {}).fails || { labels: {}, by_gate: {}, n_gate: {} };
 const SCOPE_SEAT_KEYS = Object.keys(SCOPE_REC);
+// A chart note in plain words: tool names replaced, cut at a sentence end rather than mid-word.
+const TOOLN = { pioneer_performance: 'RAND pioneer plant screen', pioneer_cost_growth: 'RAND cost growth screen', learning_curve: 'learning curve', unit_economics: 'unit economics', scale_ratios: 'scale ratios', reaction_heat: 'reaction heat screen', library_benchmark: 'case library benchmark', gate_readiness: 'gate readiness check' };
+function noteClip(t) {
+  let x = String(t || '').replace(/\b([a-z]+(?:_[a-z]+)+)\b/g, (m) => TOOLN[m] || m.replace(/_/g, ' ')).trim();
+  if (x.length <= 200) return x;
+  const cut = x.slice(0, 200), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  return end > 40 ? cut.slice(0, end + 1).replace(/;$/, '.') : cut.replace(/\s+\S*$/, '') + '…';
+}
 function gateReadiness(p) {
   const rec = SCOPE_REC[p.seat];
   if (!rec) throw new Error(`No scope written yet for seat "${p.seat}". Seats available: ${SCOPE_SEAT_KEYS.join(', ') || 'none'}.`);
@@ -311,7 +327,8 @@ function gateReadiness(p) {
   }
   const n = SCOPE_FAILS.n_gate[p.gate] || 0;
   const rank = open.map((d) => ({ deliverable: d.name, if_missing: d.if_missing, pays_back: d.pays_back,
-    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0 }))
+    failure_type: SCOPE_FAILS.labels[d.maps_to] || d.maps_to, cases_failed_this_way_at_this_gate: (SCOPE_FAILS.by_gate[p.gate] || {})[d.maps_to] || 0,
+    example_cases: (((SCOPE_FAILS.cases || {})[p.gate] || {})[d.maps_to] || []).slice(0, 3).map((x) => ({ slug: x[0], name: x[1] })) }))
     .sort((a, b) => b.cases_failed_this_way_at_this_gate - a.cases_failed_this_way_at_this_gate);
   return { title: `Gate ${p.gate} readiness, ${rec.title.toLowerCase()} seat`, inputs: p,
     results: { gate: p.gate, gate_title: g.title, deliverables_total: g.deliverables.length, in_place: matched.length, open: open.length,
@@ -468,14 +485,32 @@ function unknownNames(q) {
   return [...new Set(out)];
 }
 
+// Common, long-established industrial chemistry and materials. A question about one of these is answered from
+// the library and standard practice, without paying for web searches. Names a reader capitalises (Aerogel,
+// Sodium Hypochlorite) are not company names, so they do not count as unknown names either.
+const ESTABLISHED = /\b(chlor-?alkali|hypochlorite|bleach|chlorine|caustic soda|sodium hydroxide|soda ash|sodium carbonate|ammonia|urea|sulph?uric acid|nitric acid|phosphoric acid|hydrochloric acid|hydrogen peroxide|methanol|ethanol|ethylene|propylene|polyethylene|polypropylene|pvc|pet resin|polyester|nylon|styrene|titanium dioxide|carbon black|silica|aerogel|alumina|cement|lime|gypsum|glass|steel|aluminium|aluminum|copper|zinc|ferric chloride|activated carbon|zeolite|biodiesel|esterification|fermentation|distillation|crystalli[sz]ation|spray drying|granulation|extrusion|electroplating|anodi[sz]ing)\b/i;
+const CHEMWORD = /(ides?|ates?|ites?|ols?|enes?|anes?|gels?|iums?|oxides?|acids?|oses?|ines?|silicas?|carbons?|blankets?|granules?|powders?|resins?|polymers?|fibres?|fibers?|composites?)$/i;
+export function established(q) { return ESTABLISHED.test(String(q || '')); }
+
+// Saved briefings: everything that shapes the answer goes into the key, so a hit is the answer this
+// reader would have got. The library version is in the key, so a rebuilt library starts afresh.
+export async function cacheKey(v, model, effort) {
+  const norm = (t) => String(t || '').toLowerCase().replace(/\s+/g, ' ').replace(/[?.!\s]+$/, '').trim();
+  const raw = JSON.stringify({ q: norm(v.q), role: v.role, job: v.job, context: v.context, prev: v.prev ? norm(v.prev.q) : '', facts: v.facts, model, effort, kb: KB.version || '', n: (KB.chunks || []).length });
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 // Decides whether this question gets the web, and why. Returns null when it does not.
 export function webPlan(v, src, cfg) {
   const mode = (cfg && cfg.mode) || 'trusted-first';
   if (mode === 'off') return null;
   const text = `${v.q} ${JSON.stringify(v.facts || {})}`;
   if (EXCLUDED.test(text) || EXCLUDED_ACRONYM.test(text)) return { blocked: true };
-  const names = unknownNames(v.q);
+  const names = unknownNames(v.q).filter((n) => !CHEMWORD.test(n) && !ESTABLISHED.test(n));
   const fresh = FRESH.test(v.q);
+  // A well-established process needs no web search unless the reader asked for today's position.
+  if (!fresh && ESTABLISHED.test(v.q) && !names.length) return null;
   // The library answers plenty on its own: only go out when a name it does not hold is in the
   // question, or the reader asked for today's position.
   if (!names.length && !fresh) return null;
@@ -584,13 +619,13 @@ export function clean(out, src, req, opened = null) {
   const v = out.verdict || {};
   const options = (Array.isArray(v.options) ? v.options : []).slice(0, 4).map((o) => clip(o, 60)).filter(Boolean);
   const verdict = { headline: clip(v.headline, 80), options, chosen: options.includes(clip(v.chosen, 60)) ? clip(v.chosen, 60) : '',
-    confidence: ['low', 'medium', 'high'].includes(v.confidence) ? v.confidence : 'medium', summary: fix(v.summary, 900), reasons: list(v.reasons, 3, 500) };
+    confidence: ['low', 'medium', 'high'].includes(v.confidence) ? v.confidence : 'medium', maturity: ['established', 'emerging', 'novel'].includes(v.maturity) ? v.maturity : '', summary: fix(v.summary, 900), reasons: list(v.reasons, 3, 500) };
   const questions = list(out.questions, 6, 400), red_flags = list(out.red_flags, 4, 300);
   const blocks = (out.blocks || []).filter((b) => ['heading', 'para', 'bullet', 'step'].includes(b.kind)).slice(0, 60)
     .map((b) => ({ kind: b.kind, text: fix(b.text, 1500) })).filter((b) => b.text);
   const num = (x) => (typeof x === 'number' && isFinite(x) ? Math.round(x * 100) / 100 : null);
   const charts = (Array.isArray(out.charts) ? out.charts : []).slice(0, 3).map((c) => ({
-    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: clip(c && c.note, 160),
+    kind: c && c.kind === 'range' ? 'range' : 'bar', title: clip(c && c.title, 80), unit: clip(c && c.unit, 20), note: noteClip(c && c.note),
     series: (Array.isArray(c && c.series) ? c.series : []).slice(0, 8).map((r) => ({
       label: clip(r && r.label, 60), value: num(r && r.value), low: num(r && r.low), high: num(r && r.high), mine: !!(r && r.mine),
     })).filter((r) => r.label && r.value !== null),
@@ -601,6 +636,9 @@ export function clean(out, src, req, opened = null) {
   return {
     title: clip(out.title, 160),
     premortem_title: clip(out.premortem_title, 100) || 'How this most likely fails', premortem,
+    next_steps: (Array.isArray(out.next_steps) ? out.next_steps : []).slice(0, 3).map((x) => ({
+      partner: ['contract-manufacturer', 'process-development', 'analytical-lab', 'pilot-plant'].includes(x && x.partner) ? x.partner : '',
+      action: fix(x && x.action, 260), derisks: fix(x && x.derisks, 400), speeds: fix(x && x.speeds, 200) })).filter((x) => x.partner && x.action),
     seat: ROLES[out.seat] ? out.seat : (req && req.role) || '',
     scale_table: (Array.isArray(out.scale_table) ? out.scale_table : []).slice(0, 6).map((r) => ({ variable: clip(r.variable, 80), lab: fix(r.lab, 300), at_scale: fix(r.at_scale, 300), test: fix(r.test, 300) })).filter((r) => r.variable),
     route_table: (Array.isArray(out.route_table) ? out.route_table : []).slice(0, 5).map((r) => ({ route: clip(r.route, 90), maturity: clip(r.maturity, 60), screen: fix(r.screen, 80),
@@ -634,8 +672,8 @@ const MAX_ROUNDS = 4;
 // written to a clock, not to a round count: research gets RESEARCH_MS, and if it overruns, the
 // model is asked to write its answer from what it has within ANSWER_MS. Without this a single
 // question could sit in the browser for ten minutes and then fail, which is what it did.
-const RESEARCH_MS = 60000;
-const ANSWER_MS = 35000;
+const RESEARCH_MS = 50000;
+const ANSWER_MS = 60000;
 // Every page the model actually opened in this request, so a url it wrote from memory can be
 // told apart from one it read. Server tools answer inside the response, so the urls are in the blocks.
 export function openedUrls(content, into = new Set()) {
@@ -651,12 +689,13 @@ export function openedUrls(content, into = new Set()) {
   return into;
 }
 
-export async function answer(client, params, budgetMs = RESEARCH_MS) {
+export async function answer(client, params, budgetMs = RESEARCH_MS, meter = {}) {
   const messages = [...params.messages];
   const working = [];
   const opened = new Set();
   const t0 = Date.now(), left = () => budgetMs - (Date.now() - t0);
   let usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, web_searches: 0 };
+  meter.usage = usage;
   // One call. `fin` closes the turn: no more tool calls, so the model must write the answer
   // from what it already has. Retries are off because a retry spends the budget twice.
   const call = (fin, timeout) => client.beta.messages.create(

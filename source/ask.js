@@ -56,10 +56,10 @@
       if (!KEY) return resolve('');
       if (!window.turnstile) return reject(new Error('blocked'));
       var late = setTimeout(function () { reject(new Error('check')); }, 25000);
-      var pass = function (t) { clearTimeout(late); resolve(t); };
+      var pass = function (t) { clearTimeout(late); resolve(t); var w = $('#atsw'); if (w) setTimeout(function () { w.classList.add('tsw-done'); }, 900); };
       var stop = function (e) { clearTimeout(late); reject(e); };
       try {
-        if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; }
+        if (tsId !== null) { window.turnstile.remove(tsId); tsId = null; } var tw = $('#atsw'); if (tw) tw.classList.remove('tsw-done');
         tsId = window.turnstile.render($('#atsw'), { sitekey: KEY, size: 'flexible', callback: pass, 'error-callback': function () { stop(new Error('check')); }, 'timeout-callback': function () { stop(new Error('check')); }, 'expired-callback': function () { stop(new Error('check')); } });
       } catch (e) { stop(e); }
     });
@@ -201,16 +201,38 @@
   }
   function numbers(j) {
     var W = j.working || []; if (!W.length) return '';
-    var seen = {}, cards = [];
+    var seen = {}, cards = [], gates = [];
     W.forEach(function (w, i) {
       var key = w.name + '|' + (w.name === 'library_benchmark' ? JSON.stringify(w.inputs) : '');
       if (seen[key]) return; seen[key] = 1;
       if (w.name === 'library_benchmark' && !((w.results || {}).nameplate_known >= 3)) return; // too few cases to show as a figure
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
+      if (w.name === 'gate_readiness') { gates.push(gateCard(w)); return; }
       cards.push(numCard(w, others, i, j.facts || state.facts));
     });
-    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div>' +
-      '<p class="small mute mb0">Inputs marked <span class="ana">assumed</span> were filled in by the AI. Check them first: they can move the result more than anything else.</p></div>' : '';
+    if (!cards.length && !gates.length) return '';
+    var anyA = cards.length && W.some(function (w) { return w.name !== 'gate_readiness' && splitInputs(w, j.facts || state.facts).a.length; });
+    return '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p>' + (cards.length ? '<div class="anums">' + cards.join('') + '</div>' : '') +
+      (anyA ? '<div class="aassume"><p><b>Inputs marked <span class="ana">assumed</span> were filled in by the AI.</b> Check them first: they move the result more than anything else. To use your own numbers:</p>' +
+        '<ul><li>Press <b>Change them</b> on a card to rerun that calculation with your inputs.</li>' +
+        '<li>Add your <b>project facts</b> (stage, scale, unproven steps, cost estimate, solids or liquids) before you ask, and every calculation starts from them.</li>' +
+        '<li>Or put the numbers in your question, such as &ldquo;3 of our 7 steps are new&rdquo; or &ldquo;our estimate is USD 120 m&rdquo;, and ask again.</li></ul></div>' : '') +
+      gates.join('') + '</div>';
+  }
+  // Gate readiness: how many of the gate's deliverables the reader said are in place, and which open ones to close first.
+  function gateCard(w) {
+    var r = w.results || {}, i = w.inputs || {}, src = w.source || {}, gaps = (r.gaps_ranked || []).slice(0, 3);
+    var tot = +r.deliverables_total || 0, inp = +r.in_place || 0, pct = tot ? Math.round(100 * inp / tot) : 0;
+    var seat = SEATN[i.seat] || '';
+    return '<div class="agate"><div class="agate-l"><p class="anl">Gate ' + esc(r.gate || i.gate || '') + (r.gate_title ? ' &middot; ' + esc(r.gate_title) : '') + '</p>' +
+      '<p class="anv">' + inp + ' of ' + tot + ' <small>deliverables in place</small></p><div class="anbar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="ans">What this gate asks of you' + (seat ? ' in the ' + esc(seat) + ' seat' : '') + '. Only what you told us counts as in place; nothing is assumed.</p>' +
+      (src.url ? '<p class="ans"><a href="' + esc(src.url) + '">The full Gate ' + esc(r.gate || '') + ' scope for this seat</a></p>' : '') + '</div>' +
+      (gaps.length ? '<div class="agate-r"><p class="anl">Close these first</p><ol>' + gaps.map(function (g) {
+        var n = +g.cases_failed_this_way_at_this_gate || 0;
+        return '<li><b>' + esc(g.deliverable) + '</b>' + (g.if_missing ? '<span>' + esc(g.if_missing) + '</span>' : '') +
+          (n ? '<i>' + n + ' case' + (n > 1 ? 's' : '') + ' at this gate failed this way' + ((g.example_cases || []).length ? ': ' + g.example_cases.map(function (c) { return '<a href="/cases/' + esc(c.slug) + '/">' + esc(c.name) + '</a>'; }).join(', ') + (n > g.example_cases.length ? ' and ' + (n - g.example_cases.length) + ' more' : '') : '') + '</i>' : '') + '</li>';
+      }).join('') + '</ol></div>' : '') + '</div>';
   }
   // For each card, find the assumed input that moves the result most across a plausible range, and say so.
   var RANGE = { pct_new_equipment: [10, 60], impurities_rating: [0, 4], linked_steps: [3, 10], inclusiveness_pct: [0, 100], project_definition: [3, 8],
@@ -361,10 +383,11 @@
       T.map(function (r) { return '<tr><td><b>' + esc(r.route) + '</b></td><td>' + esc(r.maturity) + '</td><td>' + inline(r.screen, j.sources) + '</td><td>' + inline(r.strength, j.sources) + '</td><td>' + inline(r.watch_out, j.sources) + '</td><td>' + inline(r.first_test, j.sources) + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="small mute">The start-up screen is RAND&rsquo;s average output in the second six months for pioneer plants like those it studied, not a chance of success. <a href="/routes/">Compare the process routes</a>.</p></div>';
   }
+  var MAT = {established:'Well-established process',emerging:'Emerging process',novel:'New to the world'};
   function verdictCard(j) {
     var v = j.verdict || {}; if (!v.headline) return '';
     var opts = v.options && v.options.length > 1 ? '<div class="avopts">' + v.options.map(function (o) { return '<span' + (o === v.chosen ? ' class="on"' : '') + '>' + esc(o) + '</span>'; }).join('') + '</div>' : '';
-    return '<div class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avc ' + esc(v.confidence) + '">Confidence: ' + esc(v.confidence) + '</span></div>' + opts +
+    return '<div class="averd"><p class="kk">Bottom line</p><div class="avh"><h3>' + esc(v.headline) + '</h3><span class="avcs">' + (MAT[v.maturity] ? '<span class="avm ' + esc(v.maturity) + '">' + MAT[v.maturity] + '</span>' : '') + '<span class="avc ' + esc(v.confidence) + '" title="How sure the engine is of this call, judged on all the evidence">Confidence in this call: ' + esc(v.confidence) + '</span></span></div>' + opts +
       (v.summary ? '<p class="avs">' + inline(v.summary, j.sources) + '</p>' : '') +
       (v.reasons.length ? '<ol class="avr">' + v.reasons.map(function (r) { return '<li>' + inline(r, j.sources) + '</li>'; }).join('') + '</ol>' : '') + '</div>';
   }
@@ -386,7 +409,7 @@
     var c = {}; j.sources.forEach(function (s) { c[s.kind] = (c[s.kind] || 0) + 1; });
     var calcs = shown(j).length, bits = KINDS.filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + (c[k[0]] === 1 ? k[1] : k[2]); });
     if (calcs) bits.push(calcs + ' calculation' + (calcs === 1 ? '' : 's'));
-    return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + ' sources</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
+    return bits.length ? '<p class="afoot"><b>Drawn from ' + j.sources.length + (j.sources.length === 1 ? ' source' : ' sources') + '</b>' + bits.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</p>' : '';
   }
   // The model chooses which cards to show and in what order; anything it leaves out, or cannot fill, is dropped.
   function cards(j, d) {
@@ -430,7 +453,7 @@
           '<span class="acv">' + esc(String(r.value)) + (c.unit ? '<span class="acu">' + esc(c.unit) + '</span>' : '') + '</span></div>';
       }).join('');
       return '<div class="ablk achart"><p class="kk">' + esc(c.title) + '</p><div class="acw">' + rows + '</div>' +
-        (c.note ? '<p class="small mute">' + esc(c.note) + '</p>' : '') + '</div>';
+        (c.note ? '<p class="small mute">' + esc(String(c.note).replace(/\b([a-z]+(?:_[a-z]+)+)\b/g, function (m) { return m === 'pioneer_performance' ? 'RAND pioneer plant screen' : m.replace(/_/g, ' '); })) + '</p>' : '') + '</div>';
     }).join('');
   }
 
@@ -448,18 +471,18 @@
     var fu = FU.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + FU.map(function (f) {
       return '<button type="button" class="afq" data-q="' + esc(f.question) + '">' + esc(f.question) + (f.why ? '<span class="afw">' + esc(f.why) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
-    var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
+    var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up decision engine. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
-    out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
+    out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + (j.saved ? '<p class="small mute asaved">Saved briefing: the same question, facts and seat were answered on ' + esc(j.saved) + ', so it is shown again at no cost and does not use your allowance. Add a fact or change the wording for a fresh one.</p>' : '') + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
-      cards(j, d) +
+      cards(j, d) + nextCard(j) +
       detail +
       '<div class="aact"><button type="button" class="btn sm" id="aword">Download board paper</button>' + (j.sig && BASE ? '<button type="button" class="btn sm ghost" id="ashare">Share link</button>' : '') + '<button type="button" class="btn sm ghost" id="acopy">Copy</button></div>' +
       (sh ? '' : '<div id="amk"></div>') + (j.sig && BASE ? shareBox() : '') + (sh ? '<p class="ashared">Want one for your own project? <a href="#aform" class="aown">Ask your own question</a>. It is free.</p>' : fbBox()) + srcs + '<p class="note">Written by an AI model from the sources listed, with published calculators. It can be wrong: check the sources before relying on it. This is not advice.</p></article>' +
       '<aside class="aside">' + caseTable(j, d) + next(j, d) + fu + '</aside></div>';
     if (!sh && window.FTACC) { var sv = document.createElement('div'); $('.aact').parentNode.insertBefore(sv, $('.aact').nextSibling);
       window.FTACC.offer(sv, function () { return { title: j.title, headline: (j.verdict || {}).headline || '', kind: 'briefing', q: state.q || '', link: state.share ? '/b/' + state.share.id : '', facts: j.facts || state.facts || null }; }); }
-    if (!sh) mkWire(j);
+    if (!sh) { mkWire(j); nextWire(j); }
     if (!sh) fbWire(j); editWire(j); swingWire(j); $('#acopy').addEventListener('click', copy); $('#aword').addEventListener('click', word);
     if ($('#ashare')) shareWire(j);
     $$('.aown').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); F.scrollIntoView({ behavior: 'smooth' }); ta.focus(); }); });
@@ -538,26 +561,57 @@
   }
   function shown(j) { return (j.working || []).filter(function (w) { return w.name !== 'library_benchmark' || (w.results || {}).nameplate_known >= 3; }); }
   function plain(j) {
-    var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (confidence: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
+    var v = j.verdict || {}, t = j.title + '\n\nBOTTOM LINE: ' + v.headline + ' (' + (MAT[v.maturity] ? MAT[v.maturity] + '; ' : '') + 'confidence in this call: ' + v.confidence + ')\n' + (v.summary || '') + '\n';
     (v.reasons || []).forEach(function (r, i) { t += (i + 1) + '. ' + r.replace(/\*\*/g, '') + '\n'; });
     if (shown(j).length) t += '\nTHE NUMBERS\n' + shown(j).map(function (w) { var h = headline(w); return '- ' + w.title + (w.label ? ' (' + w.label + ')' : '') + ': ' + h.v + ' ' + h.what + (h.sub ? '; ' + h.sub : '') + ' [method: ' + (w.source || {}).label + ']'; }).join('\n') + '\n';
     var NS = near(j, DATA); if (NS) t += '\nWHERE YOUR PROJECT SITS\n' + nearSummary(NS, DATA).text + '\n';
     if ((j.premortem || []).length) t += '\nPRE-MORTEM: ' + (j.premortem_title || '').toUpperCase() + '\n' + j.premortem.map(function (p, i) { return (i + 1) + '. ' + p.when + ': ' + p.what + (p.check ? ' Caught by: ' + p.check : '') + (p.gate ? ' (Gate ' + p.gate + ')' : ''); }).join('\n') + '\n';
     if (j.questions.length) t += '\n' + j.questions_title.toUpperCase() + '\n' + j.questions.map(function (q, i) { return (i + 1) + '. ' + q; }).join('\n') + '\n';
+    if ((j.next_steps || []).length) t += '\nDE-RISK AND ACCELERATE: NEXT STEPS\n' + j.next_steps.map(function (x) { return '- ' + ((NXK[x.partner] || {}).n || '') + ': ' + x.action + (x.derisks ? ' De-risks: ' + x.derisks : ''); }).join('\n') + '\n';
     if (j.red_flags.length) t += '\nRED FLAGS\n' + j.red_flags.map(function (q) { return '- ' + q; }).join('\n') + '\n';
     t += '\nTHE FULL REASONING\n';
     j.blocks.forEach(function (b) { t += (b.kind === 'heading' ? '\n' + b.text.toUpperCase() : b.kind === 'para' ? b.text : '- ' + b.text) + '\n'; });
     t += '\nSources\n' + j.sources.map(function (s) { return '[' + s.n + '] ' + s.label + ' ' + (/^https?:/.test(s.url) ? s.url : location.origin + s.url); }).join('\n');
     if (state.share) t += '\n\nRead it online: ' + state.share.url;
-    return t + '\n\nFrom the scale-up assistant at ' + location.origin + '/ask/ (AI-written; check the sources).';
+    return t + '\n\nFrom the First Tonne scale-up decision engine at ' + location.origin + '/ask/ (AI-written; check the sources).';
   }
   function copy() {
     var b = $('#acopy'); navigator.clipboard.writeText(plain(state.last)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
   }
   // "Draft a brief for this step": when the briefing is about making something, offer to turn it into a
   // manufacturing brief, with the count of contract manufacturer profiles that can do the work.
+  // "De-risk and accelerate your scale-up": the engine's partner moves, each tied to a risk in the briefing,
+  // each with a brief prefilled for that kind of partner. Advice first; the brief is the means, not the pitch.
+  var NXK = { 'contract-manufacturer': { n: 'Contract manufacturer', w: 'trial runs on real equipment', scope: ['production'], trial: true, b: 'Brief contract manufacturers to run this trial' },
+    'process-development': { n: 'Process development house', w: 'develop and prove the step', scope: ['process-development'], caps: ['process-development'], b: 'Brief process development houses on this step' },
+    'analytical-lab': { n: 'Analytical lab', w: 'methods, impurities, characterisation', scope: ['analytical-testing'], caps: ['analytical-qc'], b: 'Brief analytical labs to test this' },
+    'pilot-plant': { n: 'Pilot or scale-up facility', w: 'run the unit operation at scale', scope: ['process-development'], trial: true, b: 'Brief pilot facilities to run this step' } };
+  function nextCard(j) {
+    var N = (j.next_steps || []).filter(function (x) { return NXK[x.partner]; }); if (!N.length) return '';
+    return '<div class="ablk anext"><p class="kk">Recommended next steps</p><h3 class="anext-h">De-risk and <em>accelerate</em> your scale-up</h3>' +
+      '<p class="small mute">Outside partners who can take on the risks above. Brief them from here in a few clicks, without your name, and choose who to talk to.</p><ol class="anxl">' +
+      N.map(function (x, i) { var k = NXK[x.partner];
+        return '<li><p class="anx-p"><span class="anx-t">' + k.n + '</span><span class="anx-c" data-i="' + i + '"></span></p>' +
+          '<p class="anx-a">' + inline(x.action, j.sources) + '</p>' +
+          (x.derisks ? '<p class="anx-r"><b>De-risks:</b> ' + inline(x.derisks, j.sources) + '</p>' : '') +
+          (x.speeds ? '<p class="anx-r"><b>Speeds up:</b> ' + inline(x.speeds, j.sources) + '</p>' : '') +
+          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">' + k.b + '</button>' +
+            '<p class="anx-n">Becomes a short outsourcing brief, filled in from this briefing. About two minutes, free. Partners see it without your name; you choose who to talk to.</p>') + '</li>';
+      }).join('') + '</ol></div>';
+  }
+  function nextWire(j) {
+    var B = window.FTBRIEF, N = (j.next_steps || []).filter(function (x) { return NXK[x.partner]; }); if (!B || !N.length) return;
+    var f = j.facts || state.facts || {}, sector = B.sector(f.sector || ''), scale = B.scale(f.stage || ''), base = B.caps((state.q || '') + ' ' + j.title);
+    var capsOf = function (x) { var k = NXK[x.partner], c = (k.caps || []).slice(); B.caps(x.action + ' ' + (state.q || '') + ' ' + j.title).concat(base).forEach(function (y) { if (c.length < 3 && c.indexOf(y) < 0) c.push(y); }); return c; };
+    $$('.anx-go').forEach(function (b) { b.addEventListener('click', function () { var x = N[+b.dataset.i], k = NXK[x.partner];
+      B.go({ product: state.q || j.title, notes: 'From a First Tonne briefing (' + (j.verdict || {}).headline + '). Next step: ' + plainText(x.action) + (x.derisks ? ' This de-risks: ' + plainText(x.derisks) : ''),
+        steps: capsOf(x), sector: sector, scale: scale, title: j.title, from: 'briefing', scope: k.scope, trial: !!k.trial, partner: x.partner === 'contract-manufacturer' ? 'manufacturer' : x.partner }); }); });
+    B.counts(function (v) { if (!v) return; $$('.anx-c').forEach(function (el) { var n = B.best(v, capsOf(N[+el.dataset.i]));
+      if (n >= 3) el.textContent = n + ' profiles on First Tonne'; }); });
+  }
+  function plainText(t) { return String(t || '').replace(/\s*\[\d+\]/g, '').replace(/\*\*/g, ''); }
   function mkWire(j) {
-    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B) return;
+    var box = $('#amk'), B = window.FTBRIEF; if (!box || !B || (j.next_steps || []).length) return;
     var f = j.facts || state.facts || {}, text = (state.q || '') + ' ' + j.title, caps = B.caps(text);
     var sector = B.sector(f.sector || ''), scale = B.scale(f.stage || '');
     if (!caps.length) return;
@@ -565,7 +619,7 @@
       var n = v ? B.best(v, caps) : 0, lab = v && v.labels ? (v.labels.capabilities[caps[0]] || '') : '';
       box.innerHTML = '<div class="amk"><p class="kick">Need a partner to make it?</p><p>' + (n ? '<b>' + n + ' contract manufacturer profiles</b> on First Tonne list ' + esc(lab.split(' (')[0].split(':')[0].toLowerCase()) + '. ' : '') +
         'Turn this briefing into a manufacturing brief in two minutes. Manufacturers see it without your name; you choose whom to meet.</p>' +
-        '<button type="button" class="btn sm" id="amkgo">Draft a brief for this step</button></div>';
+        '<button type="button" class="btn sm btn-brief" id="amkgo">Draft a brief for this step</button></div>';
       $('#amkgo').addEventListener('click', function () { B.go({ product: state.q || j.title, notes: (j.verdict || {}).headline ? 'From a First Tonne briefing: ' + j.verdict.headline : '', steps: caps, sector: sector, scale: scale, title: j.title, from: 'briefing' }); });
     });
   }
@@ -585,7 +639,7 @@
       'table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4pt;vertical-align:top;font-size:9.5pt}th{background:#EEF6F8;text-align:left}.v{font-size:15pt;font-weight:bold;color:#0A6F80}.m{color:#666;font-size:9pt}sup{font-size:7pt}</style></head><body>' +
       '<p class="m">Decision note · ' + today + '</p><h1>' + esc(j.title) + '</h1>' +
       ((j.shared ? j.q : state.q) ? '<p class="m">Question: ' + esc(j.shared ? j.q : state.q) + '</p>' : '') + (state.share ? '<p class="m">Online: <a href="' + esc(state.share.url) + '">' + esc(state.share.url) + '</a></p>' : '') +
-      '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>Confidence: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
+      '<h2>Recommendation</h2><p class="v">' + esc(v.headline) + '</p><p>' + (MAT[v.maturity] ? esc(MAT[v.maturity]) + '. ' : '') + 'Confidence in this call: ' + esc(v.confidence) + (v.options && v.options.length > 1 ? '. Options considered: ' + esc(v.options.join('; ')) + '.' : '.') + '</p><p>' + cite(v.summary || '') + '</p>' +
       (v.reasons.length ? '<ol>' + v.reasons.map(function (r) { return '<li>' + cite(r) + '</li>'; }).join('') + '</ol>' : '') +
       (nums ? '<h2>The numbers</h2><table><tr><th>Calculation</th><th>Result</th><th>Assumptions</th></tr>' + nums + '</table><p class="m">Published base-rate equations (RAND and others), not forecasts. Inputs in italics were assumed by the AI; check them first. Change the inputs at ' + location.origin + '/calc/.</p>' : '') +
       (cases ? '<h2>Closest real cases</h2><table><tr><th>Case</th><th>Design rate; outcome</th></tr>' + cases + '</table>' + (j.cases_pattern ? '<p>' + cite(j.cases_pattern) + '</p>' : '') : '') +
@@ -595,7 +649,7 @@
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Sources</h2><ol class="m">' + j.sources.map(function (s) { return '<li><a href="' + esc(abs(s.url)) + '">' + esc(s.label) + '</a></li>'; }).join('') + '</ol>' +
-      '<p class="m"><b>Prepared with First Tonne</b>, the free scale-up assistant at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
+      '<p class="m"><b>Prepared with First Tonne</b>, the free scale-up decision engine at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
     var url = URL.createObjectURL(new Blob(['﻿', doc], { type: 'application/msword' }));
     var l = document.createElement('a'); l.href = url; l.download = 'Board-paper-' + j.title.replace(/[^\w\- ]+/g, '').slice(0, 50).trim().replace(/\s+/g, '-') + '.doc';
     document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
@@ -706,7 +760,7 @@
     }).catch(function (e) { out.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message) + ' <a href="/ask/">Ask your own question</a>.</p></div>'; });
   }
 
-  var STEPS = ['Searching the four books, the case library and the outside studies', 'Reading the full text of the government reports', 'Running the calculators on your numbers', 'Weighing the evidence and writing the verdict', 'Checking every source and number'];
+  var STEPS = ['Searching the library: coded cases, field guides and outside studies', 'Reading the full text of the government reports', 'Running the calculators on your numbers', 'Weighing the evidence and writing the verdict', 'Checking every source and number'];
   /* While the engine works, the form gives way to a working panel in the same place and at the same height,
      so nothing on the page moves. It shows the question being answered, honest progress, and one sourced
      finding at a time from the outside evidence, so the wait is worth something on its own. */
@@ -725,6 +779,8 @@
       + '<p class="awk-f">' + (F.dataset.dock ? 'Usually 30 to 60 seconds. The answer opens here.' : 'Usually 30 to 60 seconds. Your briefing opens just below when it is ready.') + ' <button type="button" class="linkbtn awk-x">Cancel</button></p>';
     F.parentNode.insertBefore(WK, F); F.hidden = true;
     var t0 = Date.now(), li = $$('.awk-s li', WK), bar = $('.awk-bar i', WK), clk = $('.awk-t', WK), w = $('.awk-w', WK);
+    var fo = !F.dataset.dock && window.innerWidth >= 1000 && document.querySelector('.fh-out');
+    if (fo) { w.classList.add('awk-side'); fo.appendChild(w); }
     wkT.push(setInterval(function () {
       var s = (Date.now() - t0) / 1000, k = Math.min(Math.floor(s / 8), STEPS.length - 1);
       clk.textContent = Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2);
@@ -746,6 +802,7 @@
   }
   function stopWork() {
     wkT.forEach(clearInterval); wkT = [];
+    $$('.awk-side').forEach(function (x) { x.parentNode.removeChild(x); });
     if (WK) { WK.parentNode.removeChild(WK); WK = null; } F.hidden = false;
   }
   function fail(html) {
@@ -759,7 +816,9 @@
     warm();
     var q = ta.value.trim();
     if (q.length < 15) { count.textContent = 'Please write a sentence or two.'; ta.focus(); return; }
-    if (IN && !state.facts && !nudged && q.length < 260) { nudged = true; factsDialog('nudge'); return; }
+    // A question carried over from before sign-in runs straight away: they already pressed the button once.
+    if (IN && !state.facts && !nudged && !F.dataset.auto && q.length < 260) { nudged = true; factsDialog('nudge'); return; }
+    delete F.dataset.auto;
     go();
   });
   function go() {
@@ -790,4 +849,12 @@
         fail(esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.');
       }).then(function () { clearTimeout(lateT); btn.disabled = false; state.ctl = null; if (state.cancelled) ta.focus(); });
   }
+  /* Sent here from the home page to sign in first: carry on with the question they already asked. */
+  try {
+    if (sessionStorage.getItem('ft-ask-go')) {
+      sessionStorage.removeItem('ft-ask-go');
+      var goT = $('#aq', F);
+      if (goT && goT.value.trim() && localStorage.getItem('ft-sess')) setTimeout(function () { F.dataset.auto = '1'; F.requestSubmit(); }, 300);
+    }
+  } catch (e) {}
 })();

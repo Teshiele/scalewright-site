@@ -115,7 +115,7 @@
     features().then(function (f) {
       var box = $('#mgoo'); if (!f.google || !box) return;
       /* Google's own button style (white, the four-colour G), so it reads as the sign-in people know */
-      box.innerHTML = '<a class="mgsi" href="/auth/google/start" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;padding:0 16px;background:#fff;color:#1F1F1F;border:1px solid #747775;border-radius:24px;font:500 16px/1 Roboto,Arial,sans-serif;letter-spacing:.25px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a><p class="small mute mor">or use your email</p>';
+      box.innerHTML = '<a class="mgsi" href="/auth/google/start" style="display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:320px;min-height:44px;padding:0 16px;background:#fff;color:#1F1F1F;border:1px solid #747775;border-radius:24px;font:500 16px/1 Roboto,Arial,sans-serif;letter-spacing:.25px;text-decoration:none"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></a><p class="small mute mor">or use your email</p>';
     });
     $('#mlogin').addEventListener('submit', function (e) {
       e.preventDefault(); var b = $('button', e.target); b.disabled = true; var out = $('#mlout');
@@ -209,7 +209,7 @@
   /* Owner admin (/me/#admin): the jobs only the owner can do, on one page, with the same admin key as insights.
      Held briefs (release or reject), firms asking to claim a profile (find the profile, approve or drop),
      good matches that have not claimed yet (to invite by hand), and outreach progress (read only while it is on hold). */
-  var ADM_CSS = '<style id="madmcss">.madm .row{border-top:1px solid #1F2733;padding:14px 0}.madm .row p{margin:0 0 6px}' +
+  var ADM_CSS = '<style id="madmcss">.madm table th.n,.madm table td.n{text-align:right!important;width:16%;white-space:nowrap}.madm .row{border-top:1px solid #1F2733;padding:14px 0}.madm .row p{margin:0 0 6px}' +
     '.madm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.madm .acts input{flex:1 1 180px;min-width:0}.madm .found button{display:block;width:100%;height:auto;min-height:0;white-space:normal;line-height:1.35;padding:14px 24px !important;border-radius:26px;margin:8px 0 0;text-align:center}.madm .tag{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AD}' +
     '.madm .hold{border:1px solid #1F2733;border-radius:12px;padding:12px 14px;margin:0 0 14px;color:#C9D1D9}.mtabs a,.mtabs b{margin-right:18px}</style>';
   function admin() {
@@ -220,8 +220,37 @@
     var get = function (p) { return fetch(BASE + p, { headers: { Authorization: 'Bearer ' + key } }).then(function (r) { if (r.status === 404) { try { localStorage.removeItem('ft-admin'); } catch (e) {} throw new Error('That key did not work. Reload to try another.'); } return r.json(); }); };
     var post = function (p, b) { return fetch(BASE + p, { method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'That did not work.'); return j; }); }); };
     msg('<span class="spin"></span> Reading the queue…');
-    Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; })]).then(function (r) {
-      var q = r[0], o = r[1], f = q.funnel || {};
+    Promise.all([get('/admin/queue'), get('/admin/outreach/export').catch(function () { return { rows: [] }; }), get('/spend').catch(function () { return null; })]).then(function (r) {
+      var q = r[0], o = r[1], f = q.funnel || {}, sp = r[2];
+      var KN = { ask: 'Briefings', ask_failed: 'Briefings that failed (still charged)', ask_saved: 'Briefings reused (free)', review: 'Document reviews', match: 'Case matches', brief: 'Brief drafts', shortlist: 'Shortlists' };
+      var spend = '';
+      if (sp) {
+        var agg = {}, cut = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+        (sp.days || []).filter(function (d) { return d.day >= cut; }).forEach(function (d) { var a = agg[d.kind] = agg[d.kind] || { runs: 0, usd: 0 }; a.runs += d.runs; a.usd += d.cost_usd; });
+        var rows = Object.keys(agg).sort(function (a, b) { return agg[b].usd - agg[a].usd; }).map(function (k) { var a = agg[k];
+          return '<tr><td>' + esc(KN[k] || k) + '</td><td class="n">' + a.runs + '</td><td class="n">$' + a.usd.toFixed(2) + '</td><td class="n">$' + (a.runs ? (a.usd / a.runs).toFixed(2) : '0.00') + '</td></tr>'; }).join('');
+        var pct = sp.month_cap_usd ? Math.round(100 * sp.month_usd / sp.month_cap_usd) : 0;
+        spend = '<h2>AI spend</h2><p class="small mute">This month $' + sp.month_usd.toFixed(2) + ' of the $' + sp.month_cap_usd + ' site cap (' + pct + '%). Today $' + sp.today_usd.toFixed(2) + '. Each account is capped at $' + sp.account_cap_usd + ' a month.</p>' +
+          (rows ? '<table><tr><th>Last 30 days, calculated</th><th class="n">Runs</th><th class="n">Cost</th><th class="n">Per run</th></tr>' + rows + '</table>' : '<p class="small mute">No AI runs yet.</p>');
+        var calc = 0; Object.keys(agg).forEach(function (k) { calc += agg[k].usd; });
+        var B = sp.billed;
+        if (B && B.days) {
+          var site = 0, other = 0, byKey = {};
+          Object.keys(B.days).filter(function (d) { return d >= cut; }).forEach(function (d) { var o = B.days[d]; Object.keys(o).forEach(function (k) {
+            byKey[k] = (byKey[k] || 0) + o[k]; if (sp.site_key_id && k === sp.site_key_id) site += o[k]; else other += o[k]; }); });
+          var krows = Object.keys(byKey).sort(function (a, b) { return byKey[b] - byKey[a]; }).map(function (k) {
+            return '<tr><td>' + (k === sp.site_key_id ? 'Site key' : esc(k === 'other' ? 'Console, other' : ((B.names || {})[k] || k))) + '</td><td class="n">$' + byKey[k].toFixed(2) + '</td></tr>'; }).join('');
+          var gap = sp.site_key_id ? site - calc : null;
+          spend += '<h2>Billed by Anthropic</h2><p class="small mute">From Anthropic&rsquo;s cost report, last 30 days, by API key. Data lands 4 to 24 hours late, so the newest day can still grow' +
+            (B.refreshed ? '; complete up to ' + esc(String(B.refreshed).slice(0, 16).replace('T', ' ')) + ' UTC' : '') + '.' +
+            (gap != null ? ' Site key billed $' + site.toFixed(2) + ' against $' + calc.toFixed(2) + ' calculated (' + (gap >= 0 ? '+' : '') + '$' + gap.toFixed(2) + ').' : ' The site&rsquo;s key was not found among the organisation&rsquo;s keys, so billed and calculated cannot be compared yet.') + '</p>' +
+            (krows ? '<table><tr><th>API key</th><th class="n">Billed</th></tr>' + krows + '</table>' : '<p class="small mute">Nothing billed in this range yet.</p>');
+        } else if (sp.admin_key) {
+          spend += '<p class="small mute">Billed figures from Anthropic: ' + (sp.billed_err ? 'the cost report refused the admin key (HTTP ' + esc(String(sp.billed_err.status)) + '): ' + esc(String(sp.billed_err.msg || '').slice(0, 160)) : 'admin key saved, waiting for the first report') + '.</p>';
+        } else {
+          spend += '<p class="small mute">Billed figures from Anthropic appear here once an admin key is saved (see the setup steps).</p>';
+        }
+      }
       var kpi = function (n, l) { return '<div class="kpi"><b>' + (n || 0) + '</b><span>' + l + '</span></div>'; };
       var none = '<p class="small mute">Nothing waiting.</p>';
       var held = (q.held || []).map(function (x) {
@@ -251,7 +280,7 @@
       M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
         '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
         kpi(f.sent, 'Sent to manufacturers') + kpi(f.interested, 'Interested') + kpi(f.introduced, 'Introduced') + kpi(f.matches, 'Matches') + '</div>' +
-        '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
+        spend + '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
         '<h2>Firms asking to claim a profile</h2><p class="small mute">Their sign-in email did not match the firm&rsquo;s website, so check before approving.</p><div id="ac">' + (claims || none) + '</div>' +
         '<h2>Good matches not yet claimed</h2><p class="small mute">Briefs only go to claimed profiles. These could be invited by hand.</p>' + (unc || none) +
         '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p>' +
@@ -316,7 +345,7 @@
       var lab = function (c) { return String((v.labels.capabilities || {})[c] || c).split(' (')[0].split(':')[0]; };
       var start = function (list) { B.go({ product: p.summary || p.name, steps: list, sector: sector, scale: scale, title: p.name, from: 'project' }); };
       var rows = caps.map(function (c) { var ns = scale ? v.capability_scale[c + '|' + scale] : 0, n = ns || v.capability[c] || 0;
-        return '<div class="mkwho"><span>' + esc(lab(c)) + (n ? ': <b>' + n + ' profiles</b>' + (ns ? ' at ' + esc(scale) + ' scale' : '') : '') + '</span><button type="button" class="btn sm ghost" data-cap="' + esc(c) + '">Draft a brief</button></div>'; }).join('');
+        return '<div class="mkwho"><span>' + esc(lab(c)) + (n ? ': <b>' + n + ' profiles</b>' + (ns ? ' at ' + esc(scale) + ' scale' : '') : '') + '</span><button type="button" class="btn sm btn-brief" data-cap="' + esc(c) + '">Draft a brief</button></div>'; }).join('');
       box.innerHTML = '<h2 class="side-h">Who makes this?</h2>' + (rows ? '<p class="small mute">Contract manufacturers on First Tonne that list the steps in your summary. They see a brief without your name; you choose whom to meet.</p>' + rows :
         '<p class="small mute">Name the process steps in your summary (for example fermentation, spray drying, calcination) to see how many contract manufacturers can run them. Or <a href="#" id="mwhoany">draft a brief</a> now.</p>');
       [].slice.call(box.querySelectorAll('[data-cap]')).forEach(function (b) { b.addEventListener('click', function () { start([b.dataset.cap]); }); });

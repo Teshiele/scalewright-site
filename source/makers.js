@@ -38,7 +38,7 @@
       var m = r[0], L = r[1], lim = L.limits;
       M.innerHTML =
         '<div class="mkhead"><p class="mkn"><b>' + m.profiles.toLocaleString() + '</b> capability profiles from <b>' + m.listed.toLocaleString() + '</b> firms checked so far, and growing every day.</p>' +
-        '<a class="btn" href="#new">Write a brief</a></div>' +
+        '<a class="btn btn-brief" href="#new">Write a brief</a></div>' +
         '<section class="mksl"><h2 class="side-h">Find who can make it</h2><p class="small mute">Describe the job in your own words. You get the best-fit profiles, why each one fits, and what to ask them. Free.</p>' +
         '<form id="mksl" class="aform"><textarea id="mkslt" rows="3" maxlength="1500" aria-label="Describe the job" placeholder="e.g. About 500 kg of an enzyme powder for customer trials: microbial fermentation, then spray drying. Europe preferred, start in the spring."></textarea>' +
         '<button class="btn sm" type="submit">Get my shortlist</button></form><div id="mkslo" aria-live="polite"></div></section>' +
@@ -122,7 +122,7 @@
       (r.profiles.length ? '<p class="mkslr-n"><b>' + r.count + '</b> profile' + (r.count === 1 ? '' : 's') + ' fit. Your best ' + r.profiles.length + ':</p><ol class="mkrank">' + r.profiles.map(row).join('') + '</ol>'
         : '<p class="small">No profile fits all of that yet. Our list grows every day; a brief still reaches new firms as they join.</p>') +
       ((r.questions || []).length ? '<div class="mkask"><p class="mkjob-k">Before you choose, ask them</p><ol>' + r.questions.map(function (q) { return '<li><p class="q">' + esc(q.q) + '</p><p class="w">' + esc(q.why) + '</p></li>'; }).join('') + '</ol></div>' : '') +
-      '<div class="mkcta"><button type="button" class="btn" id="mkslb">Send a brief to these manufacturers</button>' +
+      '<div class="mkcta"><button type="button" class="btn btn-brief" id="mkslb">Send a brief to these manufacturers</button>' +
       '<p class="small">Your brief goes to the best fits that have joined First Tonne' + (r.joined ? ' (' + r.joined + ' of these so far)' : '') + '. You see who they are once they say yes.</p></div></div>';
     $('#mkslb').addEventListener('click', function () { toBrief({ product: f.product, sector: f.sector, steps: f.steps, scale: f.scale, regions: f.regions, notes: f.text }); });
   }
@@ -170,23 +170,28 @@
     return '<div class="fr-head"><span class="fr-unit">' + esc(unit) + '</span>' + (mult ? '<span class="fr-mult"><b>' + mult.toLocaleString() + '&times;</b> from this brief to ' + esc((RSTAGE[z.stage] || '').toLowerCase()) + '</span>' : '') + '</div>' +
       '<svg class="fr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Planned volumes in ' + esc(unit) + ', log scale">' + g + '</svg><p class="fbd-note">Log scale. The buyer&rsquo;s own estimates.</p>';
   }
+  var PART = { manufacturer: { noun: 'the manufacturer', kind: 'Manufacturing brief', pl: 'Contract manufacturers and tollers' },
+    'process-development': { noun: 'the process development house', kind: 'Process development brief', pl: 'R&D and process development houses' },
+    'analytical-lab': { noun: 'the lab', kind: 'Analytical testing brief', pl: 'Analytical labs' },
+    'pilot-plant': { noun: 'the pilot facility', kind: 'Pilot trial brief', pl: 'Pilot and scale-up facilities' } };
+  function part(b) { return PART[b && b.partner] || PART.manufacturer; }
   var TRIAL = 'The buyer is open to starting with one or two small trial runs, at whatever scale suits the manufacturer\u2019s equipment, before committing to larger batches. It is a low-risk way for both sides to confirm the fit.';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function month(v) { var m = /^(\d{4})-(\d{2})/.exec(v || ''); return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : v; }
   function docHtml(b, meta) {
-    var d = b.doc || {}, m = meta || {}, notes = d.notes || {}, N = 0;
+    var d = b.doc || {}, m = meta || {}, notes = d.notes || {}, N = 0, P = part(b), cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
     var E = function (f) { return m.edit ? ' data-f="' + f + '"' : ''; };
     var sec = function (t, body) { if (!body) return ''; N++; return '<section class="fbd-s"><h3><span>' + (N < 10 ? '0' : '') + N + '</span>' + t + '</h3>' + body + '</section>'; };
     var p = function (t, f) { return t ? '<p' + (f ? E(f) : '') + '>' + esc(t) + '</p>' : ''; };
     var rows = [['Sector', lab('sectors', b.sector)], ['Where', ((b.regions || []).join(', ') || 'Anywhere') + (b.region_must ? ' only' : '')], ['Quality', b.quality || 'To agree'],
-      b.maturity ? ['Process', MAT[b.maturity]] : null, b.materials ? ['Raw materials', MATS[b.materials]] : null, b.funding ? ['Funding', FUND[b.funding]] : null, b.decide_by ? ['Choosing a partner by', month(b.decide_by)] : null].filter(Boolean);
+      b.maturity ? ['Process', MAT[b.maturity]] : null, b.materials ? ['Raw materials', b.materials === 'firm-sources' ? cap(P.noun) + ' sources them' : MATS[b.materials]] : null, b.funding ? ['Funding', FUND[b.funding]] : null, b.decide_by ? ['Choosing a partner by', month(b.decide_by)] : null].filter(Boolean);
     var r = b.ramp || [], ra = r.filter(function (x) { return x.stage === 'this-brief'; })[0] || r[0], rz = r[r.length - 1];
     var mult = ra && rz && rz !== ra && rz.qty / ra.qty >= 2 ? Math.round(rz.qty / ra.qty) : 0;
     var hl = [mult ? 'Grows ' + mult.toLocaleString() + '&times; to ' + esc((RSTAGE[rz.stage] || '').toLowerCase()) : '', b.funding && b.funding !== 'other' && FUND[b.funding] ? 'Funding: ' + esc(FUND[b.funding]) : '',
       b.trial ? 'Open to a trial run first' : '', b.decide_by ? 'Choosing a partner by ' + esc(month(b.decide_by)) : ''].filter(Boolean);
     var big = [['This job', b.volume], ['Scale', b.scale ? b.scale.charAt(0).toUpperCase() + b.scale.slice(1) : 'Any'], ['Start', TIMING[b.timing] || '']];
     return '<article class="fbd' + (m.edit ? ' fbd-ed' : '') + '" id="fbd">' +
-      '<header class="fbd-top"><div class="fbd-mast"><span class="fbd-brand">first tonne<i></i></span><span class="fbd-kind">Manufacturing brief</span><span class="fbd-id">' + esc(m.id || 'Draft') + (m.date ? ' &middot; ' + esc(m.date) : '') + '</span></div>' +
+      '<header class="fbd-top"><div class="fbd-mast"><span class="fbd-brand">first tonne<i></i></span><span class="fbd-kind">' + P.kind + '</span><span class="fbd-id">' + esc(m.id || 'Draft') + (m.date ? ' &middot; ' + esc(m.date) : '') + '</span></div>' +
       '<h1 class="fbd-h"' + E('headline') + '>' + esc(d.headline || b.title || b.product) + '</h1>' +
       '<p class="fbd-sum"' + E('summary') + '>' + esc(d.summary || b.product) + '</p>' +
       (hl.length ? '<ul class="fbd-hl">' + hl.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
@@ -197,15 +202,15 @@
       sec('Process', '<ol class="fbd-flow">' + (b.steps || []).map(function (k, i) {
         return '<li><span class="fbd-n">' + (i + 1) + '</span><div><b>' + esc(lab('capabilities', k)) + '</b>' + (notes[k] || m.edit ? '<p' + (m.edit ? ' data-k="' + k + '"' : '') + '>' + esc(notes[k] || '') + '</p>' : '') + '</div></li>';
       }).join('') + '</ol>') +
-      sec('Asked of the manufacturer', (b.scope || []).length ? '<ul class="fbd-ticks">' + b.scope.map(function (k) { return '<li>' + esc(SCOPE[k]) + '</li>'; }).join('') + '</ul>' : '') +
+      sec('Asked of ' + P.noun, (b.scope || []).length ? '<ul class="fbd-ticks">' + b.scope.map(function (k) { return '<li>' + esc(SCOPE[k]) + '</li>'; }).join('') + '</ul>' : '') +
       sec('Where it stands', d.context ? p(d.context, 'context') : p(b.proven)) +
       sec('Requirements', ((d.requirements || []).length ? '<ul class="fbd-ticks"' + E('requirements') + '>' + d.requirements.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + (b.specs ? p(b.specs) : '') +
         ((b.hazards || []).length ? '<p class="fbd-haz"><span>Hazards</span>' + b.hazards.map(function (k) { return esc(HAZ[k]); }).join(' &middot; ') + '</p>' : '')) +
-      (d.trial || b.trial ? '<aside class="fbd-trial"><h4>Open to starting small</h4><p' + E('trial') + '>' + esc(d.trial || TRIAL) + '</p></aside>' : '') +
+      (d.trial || b.trial ? '<aside class="fbd-trial"><h4>Open to starting small</h4><p' + E('trial') + '>' + esc(d.trial || TRIAL.replace('the manufacturer\u2019s', P.noun + '\u2019s')) + '</p></aside>' : '') +
       sec('A good first job', d.success ? p(d.success, 'success') : '') +
       (b.notes && !m.hideNotes ? sec('From the buyer', '<blockquote>' + esc(b.notes) + '</blockquote>') : b.confidential ? sec('From the buyer', '<p class="fbd-note">More detail is shared once the buyer accepts an introduction.</p>') : '') +
       '<aside class="fbd-next"><h4>Interested?</h4><p>If this fits your capabilities, say so in your First Tonne inbox. The buyer sees your capability profile and chooses whom to meet, and both sides are introduced by email. Saying you are interested costs nothing and commits you to nothing.</p></aside>' +
-      '</div><footer class="fbd-foot"><p><b>How this works.</b> Manufacturers whose capabilities fit receive this brief. A manufacturer that is interested says so; the buyer then chooses whom to meet, and both are introduced by email.</p>' +
+      '</div><footer class="fbd-foot"><p><b>How this works.</b> ' + P.pl + ' whose capabilities fit receive this brief. One that is interested says so; the buyer then chooses whom to meet, and both are introduced by email.</p>' +
       '<p class="fbd-fine">This brief is a high-level, non-binding description based on the best information available when it was written, and may change. It is not an offer, order or contract, and neither party is committed to anything until they agree terms directly. Figures are the buyer&rsquo;s own estimates. Prepared on First Tonne, firsttonne.com.</p></footer></article>';
   }
   function pdfBtn(name) { return '<button type="button" class="btn sm ghost fbd-pdf">Download PDF</button>'; }
@@ -229,6 +234,7 @@
         '<label class="aig"><span class="ail">Scale *</span><select id="b-scale">' + opts('scale', '', 'Choose') + '</select></label>' +
         '<label class="aig"><span class="ail">How much, how often *</span><input id="b-vol" maxlength="120" placeholder="e.g. 3 batches of 500 L"></label>' +
         '<label class="aig"><span class="ail">When *</span><select id="b-time"><option value="">Choose</option>' + Object.keys(TIMING).map(function (k) { return '<option value="' + k + '">' + TIMING[k] + '</option>'; }).join('') + '</select></label></div>' +
+        '<label class="ail" for="b-partner">Who should receive it</label><select id="b-partner" class="mksel">' + Object.keys(PART).map(function (k) { return '<option value="' + k + '">' + esc(PART[k].pl) + '</option>'; }).join('') + '</select>' +
         '<p class="ail">Process steps you need *</p><div class="aroles mksteps">' + Object.keys(T.taxonomy.capabilities).map(function (k) { return '<button type="button" class="arole" data-k="' + k + '" aria-pressed="false">' + esc(lab('capabilities', k)) + '</button>'; }).join('') + '</div>' +
         '<p class="ail">Where it can be made *</p><div class="aroles mkreg">' + REGIONS.map(function (r) { return '<button type="button" class="arole" data-k="' + r + '" aria-pressed="false">' + r + '</button>'; }).join('') + '</div>' +
         '<label class="small mcheck"><input type="checkbox" id="b-must"> Only in these regions</label>' +
@@ -249,7 +255,7 @@
         '<label class="ail" for="b-notes">Anything else a manufacturer needs to judge fit</label><textarea id="b-notes" rows="3" maxlength="1500" placeholder="Materials, equipment, tech transfer, what you need from the manufacturer."></textarea>' +
         '<label class="small mcheck"><input type="checkbox" id="b-conf"> Keep these notes back until I accept a manufacturer</label>' +
         '<div class="mkmeter"><span id="b-bar"></span></div><p class="small mute" id="b-pct"></p>' +
-        '<button class="btn" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
+        '<button class="btn btn-brief" type="submit">Draft my brief</button><p class="small mute">Nothing is sent yet. You check and approve every word first.</p>' +
         '<p class="small" id="b-out" aria-live="polite"></p></form>';
       $$('#mkb .aroles .arole').forEach(function (b) { b.addEventListener('click', function () {
         var on = b.getAttribute('aria-pressed') !== 'true';
@@ -261,7 +267,7 @@
         return { title: $('#b-title').value, product: $('#b-prod').value, sector: $('#b-sec').value, scale: $('#b-scale').value, volume: $('#b-vol').value, timing: $('#b-time').value,
           steps: picked('.mksteps'), regions: picked('.mkreg'), region_must: $('#b-must').checked, quality: $('#b-q').value, notes: $('#b-notes').value, confidential: $('#b-conf').checked,
           proven: $('#b-proven').value, specs: $('#b-specs').value, maturity: picked('.mkmat')[0] || '', scope: picked('.mkscope'), materials: picked('.mkmats')[0] || '',
-          hazards: picked('.mkhaz'), funding: picked('.mkfund')[0] || '', decide_by: $('#b-dec').value, trial: $('#b-trial').checked, trial_note: '',
+          hazards: picked('.mkhaz'), funding: picked('.mkfund')[0] || '', decide_by: $('#b-dec').value, trial: $('#b-trial').checked, trial_note: '', partner: $('#b-partner').value,
           ramp: $$('.mkramp-r').map(function (r) { return { stage: r.dataset.st, qty: parseFloat($('.mkr-q', r).value), when: $('.mkr-w', r).value, unit: unit }; }).filter(function (x) { return x.qty > 0; }) };
       };
       var fill = function (d) {
@@ -270,6 +276,7 @@
         $$('.mkreg .arole').forEach(function (b) { if ((d.regions || []).indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); });
         [['.mkmat', 'maturity'], ['.mkscope', 'scope'], ['.mkmats', 'materials'], ['.mkhaz', 'hazards'], ['.mkfund', 'funding']].forEach(function (g) { var v = [].concat(d[g[1]] || []); $$(g[0] + ' .arole').forEach(function (b) { if (v.indexOf(b.dataset.k) >= 0) b.setAttribute('aria-pressed', 'true'); }); });
         if (d.decide_by) $('#b-dec').value = d.decide_by;
+        if (d.partner && PART[d.partner]) $('#b-partner').value = d.partner;
         $('#b-trial').checked = !!d.trial;
         (d.ramp || []).forEach(function (p) { var r = $('.mkramp-r[data-st="' + p.stage + '"]'); if (r) { $('.mkr-q', r).value = p.qty; $('.mkr-w', r).value = p.when || ''; } if (p.unit) $('#b-unit').value = p.unit; });
         $('#b-must').checked = !!d.region_must; $('#b-conf').checked = !!d.confidential;

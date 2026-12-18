@@ -15,13 +15,14 @@ import patents_build  # noqa: E402
 import scope_build  # noqa: E402
 import answers_build  # noqa: E402
 import watch_build  # noqa: E402
+import home_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '62'
+V = gen.ASK_V
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -214,15 +215,15 @@ def ask_form(rows=5, note=True, ctx_attr='', btn='Get my briefing', ph='Example:
 
 body = f'''<section class="ask-top"><div class="wrap ask-w">
 <div class="ask-main">
-<p class="kick" id="akick">Scale-up assistant<span class="beta">Beta</span></p>
-<h1 class="ask-h" id="ah1">Ask about your <em>scale-up</em></h1>
-<p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases.</p>
+<p class="kick" id="akick">Scale-up decision engine<span class="beta">Beta</span></p>
+<h1 class="ask-h" id="ah1">De-risk your <em>scale-up</em></h1>
+<p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases, and the partners who can take on the next step.</p>
 {ask_form()}</div>
 <aside class="ask-side" id="aside0">
 <div id="ahist" hidden><h2 class="side-h">Your briefings</h2><ol class="ahl" id="ahl"></ol>
 <p class="small mute">Kept in this browser only, never sent anywhere. <button type="button" class="linkbtn" id="ahclr">Clear</button></p></div>
-<div id="ahow"><h2 class="side-h">How it answers</h2><ul class="ahw">
-<li>Reads the library first: {srcs}.</li>
+<div id="ahow">{home_build.depth_html(home_build.depth(), 'fh-depth fh-depth-side')}<h2 class="side-h">How it answers</h2><ul class="ahw">
+<li>Reads the library first, then cites every point it makes.</li>
 <li>Runs <a href="/calc/">published calculators</a> when a question needs a number, and shows the working.</li>
 <li>Checks the live web only when your question is newer than the library, and marks those sources.</li>
 <li>Says so when nothing fits. It gives no investment, legal or medical advice.</li></ul>
@@ -232,23 +233,23 @@ body = f'''<section class="ask-top"><div class="wrap ask-w">
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/briefmap.js?v={V}" defer></script><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
-gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
-         f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source.',
+gen.page('/ask/', 'Get a briefing: de-risk your scale-up with a free decision engine',
+         f'Describe your scale-up and get a sourced briefing: a verdict, the numbers, the closest of {NCASE} real cases, published audits, and the partners who can take on the next step. Every point is linked to its source.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
-         ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
+         ld=[{'@type': 'WebApplication', 'name': 'Scale-up decision engine', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 import shutil
 # The docked assistant panel, fetched by /assets/js/dock.js the first time a visitor opens it on any page.
 # It is the same form as the page above, so there is one assistant, not two.
-panel = ('<div class="ftp-h"><div class="ftp-hd"><p class="ftp-k"><span class="ftdot" aria-hidden="true"></span>Ask about this page</p><p class="ftp-t" id="ftpt"></p></div>'
+panel = ('<div class="ftp-h"><div class="ftp-hd"><p class="ftp-k"><span class="ftdot" aria-hidden="true"></span>Apply this page to your project</p><p class="ftp-t" id="ftpt"></p></div>'
          '<button type="button" class="ftp-x" id="ftpx" aria-label="Hide the assistant">Close</button></div>'
          + ask_form(rows=4, note=False, ctx_attr=' data-dock="1"', btn='Ask',
-                    ph='Ask about anything on this page, or how it applies to your own project.')
+                    ph='Describe your project, or ask about anything on this page. The answer reads this page first.')
          + '<div class="ftp-sug" id="ftpsug"><p class="ftp-sl">Try</p>'
          + ''.join(f'<button type="button" class="ftq">{q}</button>' for q in (
-             'Sum up this page in five points I can act on',
-             'What on this page matters most for my seat?',
-             'What should I check first on my own project?'))
+             'What on this page could derail my scale-up?',
+             'Which outside partner could de-risk this for me?',
+             'Sum up this page in five points I can act on'))
          + '</div><section id="ares" hidden><div id="aout"></div></section>')
 open(OUT + '/ask/panel.html', 'w', encoding='utf-8').write(panel)
 shutil.copy(os.path.join(HERE, 'dock.js'), OUT + '/assets/js/dock.js')
@@ -258,6 +259,8 @@ if os.path.exists(HOME):
     h = open(HOME, encoding='utf-8').read()
     if '<!--FT-ASK-FORM-->' in h:
         h = h.replace('<!--FT-ASK-FORM-->', ask_form(rows=3, note='home', ctx_attr=' data-lazy="1"'))
+        # The briefing on the home page offers "Draft a brief" and "Save to project" like /ask/ does, so it needs the same helpers.
+        if 'briefmap.js' not in h: h = h.replace('</body>', ACC + '\n</body>', 1)
         open(HOME, 'w', encoding='utf-8').write(h)
         print('home: assistant placed inline')
     else:
@@ -303,7 +306,7 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <li><b>The numbers, checked</b>: capex, cost per unit, ramp-up and the rest, rerun with the <a href="/calc/">published calculators</a> and marked plausible, optimistic, unsupported or inconsistent.</li>
 <li><b>A gate-by-gate view</b> of what the document shows and what is missing for its stage, against <a href="/read/gates/">Tesh&rsquo;s Five Gates</a>.</li>
 <li><b>A downloadable review</b> you can take into the meeting.</li></ul>
-<p>It works from the same sources as the <a href="/ask/">scale-up assistant</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
+<p>It works from the same sources as the <a href="/ask/">scale-up decision engine</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
 gen.page('/review/', 'Red-team review: a free sceptical read of your scale-up deck, plan or TEA',
          f'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against {NCASE} cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
          rbody, cur='/review/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/review.js?v={V}" defer></script>',
@@ -328,7 +331,7 @@ gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, 
          mbody, cur='/me/', head=HEAD, tail=ACC)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
-MV = '47'  # cache version of makers.js and makers.css; bump on each change to them
+MV = '49'  # cache version of makers.js and makers.css; bump on each change to them
 CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}">'
 # ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
 shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')

@@ -410,7 +410,7 @@ export async function firmMe(env, u) {
       caps: J(x.caps, []), brief: { title: b.title, product: b.product, sector: b.sector, steps: b.steps, scale: b.scale, volume: b.volume, timing: b.timing,
         regions: b.regions, quality: b.quality, notes: b.confidential ? '' : b.notes, confidential: b.confidential,
         doc: b.doc || null, ramp: b.ramp || [], proven: b.proven || '', specs: b.specs || '', market: b.market || '', created: x.created,
-        region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '', trial: !!b.trial, trial_note: b.trial_note || '' } }; });
+        region_must: !!b.region_must, maturity: b.maturity || '', scope: b.scope || [], materials: b.materials || '', hazards: b.hazards || [], funding: b.funding || '', decide_by: b.decide_by || '', trial: !!b.trial, trial_note: b.trial_note || '', partner: b.partner || 'manufacturer' } }; });
   }
   if (inbox.length) {
     const ids = [...new Set(inbox.map((x) => x.id))];
