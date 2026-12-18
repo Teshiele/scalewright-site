@@ -9,7 +9,7 @@
   if (!B) {
     var HF = document.querySelector('#aform[data-lazy]'); if (!HF) return;
     var hv = (document.querySelector('script[src*="/assets/js/dock.js"]') || {}).src || '';
-    hv = (hv.match(/v=([0-9]+)/) || [0, '1'])[1];
+    hv = (hv.match(/[?&]a=([0-9]+)/) || hv.match(/v=([0-9]+)/) || [0, '1'])[1];
     var hKey = HF.dataset.sitekey || '', hLoaded = false, hBusy = false;
     function hcss(href) { if (!document.querySelector('link[href="' + href + '"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; document.head.appendChild(l); } }
     var hQueue = [];

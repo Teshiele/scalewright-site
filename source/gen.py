@@ -26,6 +26,7 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '23'
+ASK_V = '48'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
 V_HOME = '4'   # bump when source/home.js changes
 UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
@@ -179,15 +180,15 @@ NODOCK = ('/', '/ask/', '/review/', '/404.html')   # the home page is the assist
 def dock(path):
     if not ASK: return ''
     # The home page carries the assistant inline, so it needs the loader but no button or panel.
-    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>'
+    if path == '/': return '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '&amp;a=' + ASK_V + '" defer></script>'
     if path in NODOCK or path.startswith('/read/'): return ''
     return ('\n<button type="button" class="ftdock" id="ftdock" aria-expanded="false" aria-controls="ftpanel"'
-            f' data-v="{V_DOCK}" data-sitekey="{html.escape(TS_KEY)}"'
+            f' data-v="{ASK_V}" data-sitekey="{html.escape(TS_KEY)}"'
             + (' data-pin="1"' if nav_cur(path) in ('/evidence/', '/library/', '/tools/') else '') + '>'
             '<span class="ftdot" aria-hidden="true"></span>Ask <span class="ftd-l">about </span>this page</button>'
             '\n<div class="ftscrim" id="ftscrim" hidden></div>'
             '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
-            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
+            '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '&amp;a=' + ASK_V + '" defer></script>')
 
 NAV_OF=(('/makers/for-manufacturers/','/makers/for-manufacturers/'),('/makers/','/makers/capabilities/'),
         ('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
