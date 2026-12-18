@@ -1918,3 +1918,11 @@ body:not(.reading) main :is(h1,h2,h3):not(.fbd-h) em{font-family:SS4,Georgia,ser
 .awk-w{height:150px;min-height:0;overflow:hidden;box-sizing:border-box}
 .awk-wf{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .awk-w.awk-side{margin-top:18px}
+
+/* Numbers: how to replace assumed inputs; gate readiness as one wide card */
+.aassume{margin:12px 0 0;padding:12px 16px;border:1px dashed #2A3442;border-radius:12px;font-size:13.5px;line-height:1.55;color:#AEB8C4}
+.aassume p{margin:0 0 6px}.aassume ul{margin:0;padding-left:18px}.aassume li{margin:2px 0}.aassume b{color:#E6EBF1;font-weight:600}
+.agate{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:24px;margin-top:12px;background:#0A0E14;border:1px solid #1F2733;border-radius:12px;padding:18px 20px}
+.agate-r ol{margin:0;padding-left:20px}.agate-r li{margin:0 0 10px;font-size:14px;line-height:1.45}.agate-r li b{display:block;color:var(--paper);font-weight:600}
+.agate-r li span{display:block;color:#AEB8C4}.agate-r li i{display:block;font-style:normal;font-size:12.5px;color:#FF8A7A;margin-top:2px}
+@media(max-width:760px){.agate{grid-template-columns:1fr;gap:14px}}

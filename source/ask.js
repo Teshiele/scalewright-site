@@ -201,16 +201,38 @@
   }
   function numbers(j) {
     var W = j.working || []; if (!W.length) return '';
-    var seen = {}, cards = [];
+    var seen = {}, cards = [], gates = [];
     W.forEach(function (w, i) {
       var key = w.name + '|' + (w.name === 'library_benchmark' ? JSON.stringify(w.inputs) : '');
       if (seen[key]) return; seen[key] = 1;
       if (w.name === 'library_benchmark' && !((w.results || {}).nameplate_known >= 3)) return; // too few cases to show as a figure
       var others = W.filter(function (o, k) { return k !== i && o.name === w.name && w.name !== 'library_benchmark'; });
+      if (w.name === 'gate_readiness') { gates.push(gateCard(w)); return; }
       cards.push(numCard(w, others, i, j.facts || state.facts));
     });
-    return cards.length ? '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p><div class="anums">' + cards.join('') + '</div>' +
-      '<p class="small mute mb0">Inputs marked <span class="ana">assumed</span> were filled in by the AI. Check them first: they can move the result more than anything else.</p></div>' : '';
+    if (!cards.length && !gates.length) return '';
+    var anyA = cards.length && W.some(function (w) { return w.name !== 'gate_readiness' && splitInputs(w, j.facts || state.facts).a.length; });
+    return '<div class="ablk"><p class="kk">The numbers · calculated, not guessed</p>' + (cards.length ? '<div class="anums">' + cards.join('') + '</div>' : '') +
+      (anyA ? '<div class="aassume"><p><b>Inputs marked <span class="ana">assumed</span> were filled in by the AI.</b> Check them first: they move the result more than anything else. To use your own numbers:</p>' +
+        '<ul><li>Press <b>Change them</b> on a card to rerun that calculation with your inputs.</li>' +
+        '<li>Add your <b>project facts</b> (stage, scale, unproven steps, cost estimate, solids or liquids) before you ask, and every calculation starts from them.</li>' +
+        '<li>Or put the numbers in your question, such as &ldquo;3 of our 7 steps are new&rdquo; or &ldquo;our estimate is USD 120 m&rdquo;, and ask again.</li></ul></div>' : '') +
+      gates.join('') + '</div>';
+  }
+  // Gate readiness: how many of the gate's deliverables the reader said are in place, and which open ones to close first.
+  function gateCard(w) {
+    var r = w.results || {}, i = w.inputs || {}, src = w.source || {}, gaps = (r.gaps_ranked || []).slice(0, 3);
+    var tot = +r.deliverables_total || 0, inp = +r.in_place || 0, pct = tot ? Math.round(100 * inp / tot) : 0;
+    var seat = SEATN[i.seat] || '';
+    return '<div class="agate"><div class="agate-l"><p class="anl">Gate ' + esc(r.gate || i.gate || '') + (r.gate_title ? ' &middot; ' + esc(r.gate_title) : '') + '</p>' +
+      '<p class="anv">' + inp + ' of ' + tot + ' <small>deliverables in place</small></p><div class="anbar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="ans">What this gate asks of you' + (seat ? ' in the ' + esc(seat) + ' seat' : '') + '. Only what you told us counts as in place; nothing is assumed.</p>' +
+      (src.url ? '<p class="ans"><a href="' + esc(src.url) + '">The full Gate ' + esc(r.gate || '') + ' scope for this seat</a></p>' : '') + '</div>' +
+      (gaps.length ? '<div class="agate-r"><p class="anl">Close these first</p><ol>' + gaps.map(function (g) {
+        var n = +g.cases_failed_this_way_at_this_gate || 0;
+        return '<li><b>' + esc(g.deliverable) + '</b>' + (g.if_missing ? '<span>' + esc(g.if_missing) + '</span>' : '') +
+          (n ? '<i>' + n + ' case' + (n > 1 ? 's' : '') + ' at this gate failed this way</i>' : '') + '</li>';
+      }).join('') + '</ol></div>' : '') + '</div>';
   }
   // For each card, find the assumed input that moves the result most across a plausible range, and say so.
   var RANGE = { pct_new_equipment: [10, 60], impurities_rating: [0, 4], linked_steps: [3, 10], inclusiveness_pct: [0, 100], project_definition: [3, 8],
