@@ -1,5 +1,5 @@
 {
- "note": "Coverage list for Plant watch: every deep tech first-of-a-kind plant that should be on the map. 'added' = slug of the plant file once written. Each candidate needs 2+ dated sources before it is added. Excluded: anything in the UAE or GCC or led by UAE/GCC developers, Sasol, Unilever, Nexeon, VentureOne.",
+ "note": "Coverage list for Plant watch: every deep tech first-of-a-kind plant that should be on the map. 'added' = slug of the plant file once written. Each candidate needs 2+ dated sources before it is added. Excluded: anything in the UAE or GCC or led by UAE/GCC developers, Sasol, Unilever, Nexeon, VentureOne. SWEEP NOTE 18 Dec 2026 (evening run): a press-phrase sweep of the thinnest sectors (medtech 2, mobility 2, geothermal 2 after a duplicate merge, solar-wind 3) returned PRODUCT launches rather than plants - India's hydrogen train, enhanced-geothermal milestones at Fervo's Cape Station, which is already held. Phrase searches are exhausted as a finder for these sectors; the next run should work the structured trackers named in the task (IEA hydrogen and CCUS databases, GEM, DOE OCED and LPO lists, EU Innovation Fund winners) one sector at a time instead. Two candidates were removed this run as scope verdicts already recorded against them (EGA Paarl, Trelleborg Costa Rica) and one was written as a plant (EMS Hortolandia).",
  "items": [
   {
    "name": "Gennova mRNA vaccine manufacturing facility",
@@ -27,31 +27,6 @@
    "why": "Described by its project engineer as the first company in Indonesia producing plastic pyrolysis oils at mass scale; commissioned November 2026 at 2,000 t/y rising to 16,000 t/y. Checked 17 Dec 2026: only one dated source found, the S&P Global interview; a second is needed before it can be added. Checked 18 Dec 2026: the S&P Global piece of 4 December 2026 is solid (Serang in Banten, 2,000 mt/year, commissioned, announced 12 November 2026, expansion to 16,000 mt/year in 2028-2029, the company claiming Indonesia's first mass-scale plastic pyrolysis oil production), but no SECOND dated source was found, so it stays a candidate. Searches return national pyrolysis policy pieces and unrelated Cilegon petrochemical plants. Checked 18 Dec 2026: S&P Global of 4 Dec 2026 is a good dated source (commissioned, announced 12 Nov 2026, 2,000 t/y in Serang, Banten, expansion to 16,000 t/y in 2028-2029), but no second dated source names this plant - the Argus piece of 15 Nov 2023 is about recycled polypropylene supply and the Efactor3 item is a different, mechanical plant at Cikande and prints no date. Needs one more dated source naming Serang. BLOCKED 18 Dec 2026: a second dated source could not be found. A search returned only the same S&P Global Platts piece of 4 Dec 2026 plus unrelated Indonesian pyrolysis stories, so the plant has one source and cannot be added. Try the company's own site or Indonesian business press (Bisnis, Kontan, Jakarta Post) next.",
    "source": "https://www.spglobal.com/energy/en/news-research/latest-news/chemicals/120426-pan-era-commissions-indonesia-chemical-recycling-plant-plans-eightfold-expansion",
    "added": ""
-  },
-  {
-   "name": "EGA solar panel plant, Paarl",
-   "org": "EGA",
-   "country": "South Africa",
-   "sector": "solar-wind",
-   "why": "SCOPE VERDICT 18 Dec 2026, DOES NOT QUALIFY: two sources read (Daily Maverick of 17 Feb 2026 on the opening, 120 panels a nine-hour shift, panels from 5 W to 620 W, ramping up; Green Building Africa of 6 May 2026, R135m, nameplate up to 150 MW a year on three shifts, about 30 employees, single shift today). NEITHER CLAIMS A FIRST of any kind, the plant is module assembly from imported cells, glass, frames and encapsulant, and South Africa has other assemblers. A proven design copied is out of scope. engineeringnews.co.za is robots_disallowed, so do not plan a fetch there.",
-   "source": "https://www.engineeringnews.co.za/print-version/ega-commissions-its-solar-panel-plant-in-paarl-2026-05-04",
-   "added": ""
-  },
-  {
-   "name": "Trelleborg medical device plant, Costa Rica",
-   "org": "Trelleborg Medical Solutions",
-   "country": "Costa Rica",
-   "sector": "medtech",
-   "why": "SCOPE VERDICT 18 Dec 2026, DOES NOT QUALIFY AS WRITTEN: both sources checked (Trelleborg's own release of 6 Feb 2024, SEK 225m, 10,000 sq m at Grecia in Alajuela, and MD+DI of 4 Dec 2025 on the opening, 107,600 sq ft, liquid silicone rubber moulding, dipping, thermoplastics and assembly) state only that it is THE COMPANY'S first facility in Central America. No source claims a first for the region or for the process, and Costa Rica already assembles medical devices at scale, so it fails the first-of-its-kind and first-for-the-region tests. Re-open only if a source shows the silicone process itself is new to the region.",
-   "source": "https://www.mddionline.com/manufacturing/trelleborg-opens-medical-device-manufacturing-facility-in-central-america"
-  },
-  {
-   "name": "Brazil's first synthetic polypeptide plant",
-   "org": "to be confirmed",
-   "country": "Brazil",
-   "sector": "pharma",
-   "why": "Reported as Brazil's first synthetic polypeptide plant, for diabetes and obesity treatments, which is a first commercial plant for that process in the country. The operator must be confirmed from a primary source before it is written; Brazilian local-production announcements have been made by more than one firm and by the health ministry.",
-   "source": "https://consultorsalud.com/planta-polipeptidos-sinteticos-brasil-diabetes"
   }
  ]
 }
