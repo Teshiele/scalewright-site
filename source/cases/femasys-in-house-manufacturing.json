@@ -1,0 +1,112 @@
+{
+ "slug": "femasys-in-house-manufacturing",
+ "title": "Femasys: cleared devices, in-house lines and a scale decision waiting on an approval",
+ "org": "Femasys Inc.",
+ "tech": "Single-use gynaecological devices, including an intratubal insemination catheter and a non-surgical permanent birth control system, made and assembled in house",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2023-2025",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "financing",
+  "policy",
+  "partner",
+  "market"
+ ],
+ "roles": [
+  "board",
+  "cto-founder",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Femasys makes all of its products at its own facility and tells its shareholders it can scale up relatively quickly with modest capital investment, which is the gate B claim every device company makes and few evidence. Its filing shows what is actually resolved and what is not. The quality system is real and audited: FDA Quality System Regulation compliance, MDSAP and ISO 13485:2016 certification, an EU MDR certificate in June 2024, and FemaSeed cleared by the FDA as substantially equivalent on 22 September 2023. What is unresolved is everything about volume. No capacity figure appears anywhere, components come from a limited number of third-party suppliers with no long-term agreements and no redundant supply for some parts, sterilisation is outsourced, and the company says it may outsource sub-assemblies as commercial production scales. Over all of it sits the risk summary's own sentence: there is substantial doubt about its ability to continue as a going concern. The plant decision is waiting on a regulatory decision, not an engineering one.",
+ "timeline": [
+  [
+   "June 2023",
+   "FDA approves the investigational device exemption for FemBloc, the non-surgical permanent birth control system."
+  ],
+  [
+   "22 September 2023",
+   "FDA clears FemaSeed Intratubal Insemination, 510(k) K231730, as substantially equivalent, product code MQF under regulation 884.6110, applicant address Suwanee, Georgia."
+  ],
+  [
+   "June 2024",
+   "An EU Medical Device Regulation certificate is announced."
+  ],
+  [
+   "Fiscal year ended 31 December 2024",
+   "The Form 10-K states that all products are manufactured or assembled at the company's own facility, that capacity is believed sufficient for the clinical programme, the FemaSeed launch and global demand until any FDA approval of FemBloc, and that there is substantial doubt about the company's ability to continue as a going concern."
+  ],
+  [
+   "Second quarter of 2025",
+   "The company expected to complete enrolment of the first 50 patients in the FemBloc programme."
+  ]
+ ],
+ "lessons": [
+  "A certified quality system is not evidence of capacity: this company holds ISO 13485, MDSAP and FDA audits and publishes no units-per-year figure at any point.",
+  "Scale up relatively quickly with modest capital investment is a claim, not a plan, and a reader should ask which line, which shift pattern and which supplier it assumes.",
+  "A single-use device's scale risk sits in its supply chain: a limited number of third-party suppliers, no long-term supply agreements, no redundant supply for certain components and outsourced sterilisation.",
+  "When the product that would need the plant is unapproved, the plant decision is a regulatory decision wearing an engineering costume.",
+  "Going-concern doubt changes the gate B question from can we build it to can we wait for it."
+ ],
+ "questions": [
+  "What is our capacity in units a year, on the current line, on the current shift pattern?",
+  "Which of our components has one supplier and no agreement, and what is the lead time to a second?",
+  "If the approval slips a year, what happens to the scale-up plan and the cash?",
+  "Does our quality certification cover the volume we are promising, or only the volume we make now?"
+ ],
+ "lesson": "A certified quality system is not evidence of capacity.",
+ "chapters": [
+  1,
+  11,
+  19
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "medical device",
+  "510(k)",
+  "ISO 13485",
+  "MDSAP",
+  "EU MDR",
+  "single-use device",
+  "sterilisation",
+  "contract supplier",
+  "going concern",
+  "capacity",
+  "scale-up",
+  "gynaecology",
+  "catheter",
+  "in-house manufacturing"
+ ],
+ "metrics": {
+  "public_money": "no",
+  "nameplate": "partly",
+  "note": "No capacity, no units a year, no plant investment and no cost figure is published in the filing read here, and the excerpt read stops before the financial statements, so cash and net loss were not taken from it. The only quantified operating facts are regulatory: 510(k) K231730 cleared 22 September 2023, an IDE approved June 2023 and a first 50 patients expected to complete enrolment in the second quarter of 2025."
+ },
+ "sources": [
+  {
+   "title": "Femasys Inc. Form 10-K for the fiscal year ended December 31, 2024",
+   "publisher": "US Securities and Exchange Commission, EDGAR",
+   "date": "2025-03-31",
+   "url": "https://sec.gov/Archives/edgar/data/1339005/000114036125010598/ef20038998_10k.htm"
+  },
+  {
+   "title": "510(k) Premarket Notification K231730, FemaSeed Intratubal Insemination",
+   "publisher": "US Food and Drug Administration, Center for Devices and Radiological Health",
+   "date": "2023-09-22",
+   "url": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K231730"
+  }
+ ],
+ "checked": "2026-12-18"
+}
