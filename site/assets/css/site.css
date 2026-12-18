@@ -1824,7 +1824,7 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .anext{margin:4px 0 26px;padding:20px 22px;border-radius:14px;background:linear-gradient(135deg,rgba(46,233,255,.07),rgba(46,233,255,.015));border:1px solid rgba(46,233,255,.28)}
 .anext .kk{color:#2EE9FF}
 .anext h3.anext-h{font-family:Geist,system-ui,sans-serif!important;letter-spacing:-.01em;font-size:22px;line-height:1.25;margin:2px 0 6px;font-weight:600;color:#fff}
-.anext h3.anext-h em{font-family:"Source Serif 4",Georgia,serif;font-style:italic;font-weight:500;color:#2EE9FF;font-feature-settings:"ss04"}
+.anext h3.anext-h em{font-family:SS4,Georgia,serif;font-style:italic;font-weight:500;color:#2EE9FF;font-feature-settings:"ss04"}
 .anxl{list-style:none;counter-reset:anx;padding:0;margin:14px 0 0;display:grid;gap:12px}
 .anxl li{counter-increment:anx;position:relative;padding:14px 16px 14px 50px;border-radius:12px;background:#0A0E14;border:1px solid #1F2733}
 .anxl li:before{content:counter(anx);position:absolute;left:14px;top:14px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(46,233,255,.5);color:#2EE9FF;font:600 12px/22px Geist,system-ui,sans-serif;text-align:center}
@@ -1855,3 +1855,56 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .anxl li:before{border-color:rgba(255,197,49,.55);color:#FFC531}
 @media(max-width:640px){.anext .btn.anx-go{width:100%}}
 .anext .anx-n{margin:8px 0 0!important;font-size:12.5px!important;line-height:1.5!important;color:#8E96A3!important;max-width:64ch}
+
+/* Mission navigation: De-risk / Accelerate / Track, each a panel that shows the depth behind it */
+.nav .mxi{position:static}
+.nav .mxb{position:relative;z-index:1;background:none;border:0;cursor:pointer;padding:10px 18px;border-radius:999px;font:500 15px/1 Geist,system-ui,sans-serif;color:#A9B3C1;transition:color .25s ease,background .25s ease}
+.nav .mxb:after{content:"";display:inline-block;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);margin-left:9px;transition:transform .2s ease}
+.nav .mxb:hover,.nav .mxb[aria-current]{color:#EEF2F7}
+.nav .mxb[aria-current]{background:rgba(46,233,255,.08)}
+.nav .mxb[aria-expanded="true"]{color:#fff;background:#141C26}
+.nav .mxb[aria-expanded="true"]:after{transform:rotate(225deg) translateY(-1px)}
+.mxp{position:fixed;left:0;right:0;top:72px;z-index:60;background:rgba(9,13,19,.98);border-bottom:1px solid #1E2733;box-shadow:0 30px 60px rgba(0,0,0,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.mxin{max-width:1240px;margin:0 auto;padding:28px 48px 32px;display:grid;grid-template-columns:300px 1fr;gap:44px}
+.mxh2{font:600 25px/1.2 Geist,system-ui,sans-serif;margin:0 0 10px;color:#fff;letter-spacing:-.01em}
+.mxh2 em{font-family:SS4,Georgia,serif;font-style:italic;font-weight:500;color:#2EE9FF;font-feature-settings:"ss04"}
+.mxl{color:#AEB6C1;font-size:14.5px;line-height:1.55;margin:0 0 18px}
+.mxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:start}
+.mxc{display:block;padding:14px 16px;border:1px solid #1E2733;border-radius:12px;text-decoration:none!important;background:#0D131B;transition:border-color .2s ease,background .2s ease}
+a.mxc:hover{border-color:rgba(46,233,255,.6);background:#0F1720}
+.mxc i{display:block;font-style:normal;color:#2EE9FF;font:600 12.5px/1 Geist,sans-serif;margin-bottom:7px}
+.mxc b{display:block;color:#fff;font:600 15px/1.3 Geist,sans-serif;margin-bottom:4px}
+.mxc span{display:block;color:#8E96A3;font-size:13px;line-height:1.45}
+.mxc.soon{opacity:.55}.mxc.soon i{color:#8E96A3}
+.mxcta{display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:999px;background:#2EE9FF;color:#04121A!important;font:600 14.5px/1 Geist,sans-serif;text-decoration:none!important}
+.mxcta.mxcta-b{background:#FFC531}
+.mxcta:hover{filter:brightness(1.08)}
+.hdr .navd{white-space:nowrap}
+@media (max-width:900px){
+  .nav .mxi{width:100%}
+  .nav .mxb{width:100%;text-align:left;padding:12px 0;font-size:19px;color:#EEF2F7;display:flex;justify-content:space-between;align-items:center;border-radius:0}
+  .nav .mxb[aria-expanded="true"],.nav .mxb[aria-current]{background:none}
+  .mxp{position:static;background:none;border:0;box-shadow:none;backdrop-filter:none}
+  .mxin{padding:4px 0 14px;display:block}
+  .mxh2,.mxl{display:none}
+  .mxg{grid-template-columns:1fr;gap:8px}
+  .mxc{padding:12px 14px}.mxc span{display:none}
+  .mxcta{margin-top:12px}
+  .mxh{order:2}
+}
+.ft .ft-h2{margin-top:26px}
+@media (min-width:901px){.hd .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,17,24,.92)}}
+.mxp{background:#090D13}
+.nav a.mxc{border-radius:12px!important;padding:14px 16px!important;font-size:inherit;color:inherit;transform:none}
+.nav a.mxcta{border-radius:999px!important;padding:11px 20px!important;color:#04121A!important;font-size:14.5px}
+@media (max-width:900px){.nav a.mxc{padding:12px 14px!important}.nav a.mxcta{font-size:16px}}
+
+/* One headline voice across the site (Tesh, 18 Dec 2026): Geist headings with the cyan serif italic accent.
+   The books' reading pages and the paper-style brief keep their serif. */
+body:not(.reading) main :is(h1,h2,h3):not(.fbd-h),body:not(.reading) main :is(h1,h2,h3):not(.fbd-h) *:not(em){font-family:Geist,system-ui,sans-serif!important;letter-spacing:-.02em!important}
+body:not(.reading) main :is(h1,h2):not(.fbd-h){font-weight:600!important}
+body:not(.reading) main :is(h1,h2,h3):not(.fbd-h) em{font-family:SS4,Georgia,serif!important;font-style:italic;font-weight:400!important;letter-spacing:-.01em!important}
+.fbd :is(h1,h2,h3),.fbd :is(h1,h2,h3) *{font-family:SS4,Georgia,serif!important}
+.btn.btn-brief{background:#FFC531!important;color:#14100A!important;border-color:#FFC531!important;box-shadow:0 6px 22px rgba(255,197,49,.22)!important}
+.btn.btn-brief:after{content:" \2192"}
+.btn.btn-brief:hover{background:#FFD45E!important}

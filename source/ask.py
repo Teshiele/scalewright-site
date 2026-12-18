@@ -216,8 +216,8 @@ def ask_form(rows=5, note=True, ctx_attr='', btn='Get my briefing', ph='Example:
 body = f'''<section class="ask-top"><div class="wrap ask-w">
 <div class="ask-main">
 <p class="kick" id="akick">Scale-up decision engine<span class="beta">Beta</span></p>
-<h1 class="ask-h" id="ah1">Ask about your <em>scale-up</em></h1>
-<p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases.</p>
+<h1 class="ask-h" id="ah1">De-risk your <em>scale-up</em></h1>
+<p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases, and the partners who can take on the next step.</p>
 {ask_form()}</div>
 <aside class="ask-side" id="aside0">
 <div id="ahist" hidden><h2 class="side-h">Your briefings</h2><ol class="ahl" id="ahl"></ol>
@@ -233,23 +233,23 @@ body = f'''<section class="ask-top"><div class="wrap ask-w">
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/briefmap.js?v={V}" defer></script><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
-gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up decision engine',
-         f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source.',
+gen.page('/ask/', 'Get a briefing: de-risk your scale-up with a free decision engine',
+         f'Describe your scale-up and get a sourced briefing: a verdict, the numbers, the closest of {NCASE} real cases, published audits, and the partners who can take on the next step. Every point is linked to its source.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
          ld=[{'@type': 'WebApplication', 'name': 'Scale-up decision engine', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 import shutil
 # The docked assistant panel, fetched by /assets/js/dock.js the first time a visitor opens it on any page.
 # It is the same form as the page above, so there is one assistant, not two.
-panel = ('<div class="ftp-h"><div class="ftp-hd"><p class="ftp-k"><span class="ftdot" aria-hidden="true"></span>Ask about this page</p><p class="ftp-t" id="ftpt"></p></div>'
+panel = ('<div class="ftp-h"><div class="ftp-hd"><p class="ftp-k"><span class="ftdot" aria-hidden="true"></span>Apply this page to your project</p><p class="ftp-t" id="ftpt"></p></div>'
          '<button type="button" class="ftp-x" id="ftpx" aria-label="Hide the assistant">Close</button></div>'
          + ask_form(rows=4, note=False, ctx_attr=' data-dock="1"', btn='Ask',
-                    ph='Ask about anything on this page, or how it applies to your own project.')
+                    ph='Describe your project, or ask about anything on this page. The answer reads this page first.')
          + '<div class="ftp-sug" id="ftpsug"><p class="ftp-sl">Try</p>'
          + ''.join(f'<button type="button" class="ftq">{q}</button>' for q in (
-             'Sum up this page in five points I can act on',
-             'What on this page matters most for my seat?',
-             'What should I check first on my own project?'))
+             'What on this page could derail my scale-up?',
+             'Which outside partner could de-risk this for me?',
+             'Sum up this page in five points I can act on'))
          + '</div><section id="ares" hidden><div id="aout"></div></section>')
 open(OUT + '/ask/panel.html', 'w', encoding='utf-8').write(panel)
 shutil.copy(os.path.join(HERE, 'dock.js'), OUT + '/assets/js/dock.js')

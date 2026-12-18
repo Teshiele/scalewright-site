@@ -90,13 +90,13 @@
       .catch(function (err) {
         loading = false;
         if (err && err.signin) {
-          P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Ask about this page</p>'
+          P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Apply this page to your project</p>'
             + '<button type="button" class="ftp-x" onclick="document.getElementById(\'ftdock\').click()">Close</button></div>'
             + '<p>The assistant answers from the cases, Plant watch and the books, with sources. It is free during the beta: sign in with Google or your email, no password.</p>'
             + '<p><a class="btn" href="/me/?next=' + encodeURIComponent(location.pathname + location.search) + '">Sign in free</a></p>';
           return;
         }
-        P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Ask about this page</p>'
+        P.innerHTML = '<div class="ftp-h"><p class="ftp-k">Apply this page to your project</p>'
           + '<button type="button" class="ftp-x" onclick="document.getElementById(\'ftdock\').click()">Close</button></div>'
           + '<p>The assistant could not load here. <a href="/ask/">Open it on its own page</a>.</p>';
       });
