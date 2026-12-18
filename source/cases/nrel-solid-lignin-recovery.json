@@ -1,0 +1,98 @@
+{
+ "slug": "nrel-solid-lignin-recovery",
+ "title": "NREL solid lignin recovery: a separation that works and a flocculant that decides whether it pays",
+ "org": "National Renewable Energy Laboratory",
+ "tech": "Flocculation and washing to recover insoluble lignin solids from biomass hydrolysate",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2019-2023",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "unit-economics",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A six hundred thousand dollar seed project at the National Renewable Energy Laboratory to recover solid lignin from biomass hydrolysate by flocculation and washing, so that the lignin can be sold rather than burned. The separation targets are ordinary engineering. What the project really measured is the price of the flocculant, which ranges over three orders of magnitude in dose across the candidates screened, and that cost is what decides whether a step that works is a step worth taking.",
+ "timeline": [
+  [
+   "1 October 2019",
+   "Project starts as a seed project of about six hundred thousand dollars, aiming to move from TRL 3 to TRL 5."
+  ],
+  [
+   "December 2020",
+   "Flocculant screening milestone."
+  ],
+  [
+   "April 2023",
+   "Presented at the Bioenergy Technologies Office peer review, with 51,100 dollars costed in FY22, no project partners and no output reported."
+  ],
+  [
+   "30 September 2023",
+   "Scheduled end."
+  ]
+ ],
+ "lessons": [
+  "A separation step is usually priced by its consumable, not by its equipment.",
+  "Screening over three orders of magnitude of dose is how you find out whether a reagent is viable, and it is cheap to do early.",
+  "A seed project that reaches TRL 5 on paper has still never been run at scale."
+ ],
+ "questions": [
+  "What does the consumable cost per unit of product, not per kilogram of reagent?",
+  "Have we screened the dose across orders of magnitude, or only around the supplier's recommendation?",
+  "Which of our targets has been met in a continuous run rather than in a bottle?"
+ ],
+ "lesson": "A separation step is usually priced by its consumable, not by its equipment.",
+ "chapters": [
+  6,
+  14,
+  4
+ ],
+ "tools": [
+  "tea"
+ ],
+ "keywords": [
+  "lignin",
+  "flocculation",
+  "separation",
+  "biorefinery",
+  "NREL",
+  "BETO",
+  "Department of Energy",
+  "peer review",
+  "hydrolysate",
+  "consumable cost"
+ ],
+ "sources": [
+  {
+   "title": "Solid lignin recovery, WBS 3.3.4.601, Bioenergy Technologies Office 2023 project peer review, systems development and integration",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2023-04-05",
+   "url": "https://www.energy.gov/sites/default/files/2023-05/beto-27-project-peer-review-sdi-sup-apr-2023-schell.pdf"
+  },
+  {
+   "title": "Bioenergy Technologies Office 2023 project peer review report, introduction",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2024-04",
+   "url": "https://www.energy.gov/sites/default/files/2024-04/beto-2023-peer-review-report_01-intro_0.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A bench separation project: the targets are set and screened at laboratory scale, and the pilot decision had not been taken at the review date.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Project WBS 3.3.4.601, total award about 600,000 USD with 51,100 USD costed in FY22 and no cost share value stated; 1 October 2019 to 30 September 2023; TRL 3 at start and 5 at end. Process targets: sugar recovery 95 per cent, wash ratio 17.5 litres per kilogram of insoluble solids, flocculant loading 20 grams per kilogram of insoluble solids, equipment capacity 12 kilograms of insoluble solids per square metre per hour, insoluble solids recovery 99.5 per cent and cake total solids 27 per cent, against the office's biochemical target of 2.50 USD a gallon of gasoline equivalent. THE DECISIVE NUMBERS ARE THE FLOCCULANT'S: screened doses span 0.4 to 800 milligrams per litre and 0.08 to 1,400 grams per kilogram of insoluble solids, with reagent prices of 0.40, 1.32, 2.00 and 3.00 USD a kilogram translating to an estimated 0.04, 0.12, 0.18 and 0.27 USD a gallon of gasoline equivalent. Vendor equipment pressures are quoted at 3 to 4, 10 and 100 bar. No cost figure is coded because no plant exists and the award is not a plant cost. The deck states no reactor volume, no throughput in dry tonnes a day, no hours of operation, no percent complete, no final techno-economic result and no minimum fuel selling price."
+ }
+}
