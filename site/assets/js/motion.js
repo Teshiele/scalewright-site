@@ -4,7 +4,7 @@
   var nav = document.getElementById('nav'); if (!nav) return;
   var ask = nav.querySelector('a[href="/"]'); if (ask) ask.classList.add('nav-ask');
   var pill = document.createElement('span'); pill.className = 'nav-pill'; pill.setAttribute('aria-hidden', 'true'); nav.insertBefore(pill, nav.firstChild);
-  var cur = nav.querySelector('a[aria-current]');
+  var cur = nav.querySelector(':scope > a[aria-current]');
   var desk = window.matchMedia('(min-width:901px)');
   function put(a, hov) {
     if (!desk.matches || !a) { pill.classList.remove('on'); return; }
@@ -13,7 +13,7 @@
   }
   // Place it without sliding in from the left on page load.
   var t = pill.style.transition; pill.style.transition = 'none'; put(cur); pill.offsetWidth; pill.style.transition = t;
-  nav.querySelectorAll('a').forEach(function (a) {
+  nav.querySelectorAll(':scope > a').forEach(function (a) {
     a.addEventListener('mouseenter', function () { put(a, true); });
     a.addEventListener('focus', function () { put(a, true); });
   });

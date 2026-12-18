@@ -31,6 +31,7 @@
     cn.textContent = (words.length || filtered) ? seen + ' of ' + cards.length + ' process steps' + (where ? ', counts ' + where : '') : '';
   }
   q.addEventListener('input', apply); sc.addEventListener('change', apply); rg.addEventListener('change', apply);
+  var q0 = new URLSearchParams(location.search).get('q'); if (q0) { q.value = q0; apply(); }
   if (API) fetch(API + '/makers/counts').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (v) {
     if (!v || !v.capability_scale_region) return;
     C = v; (v.regions || []).forEach(function (r) { var o = document.createElement('option'); o.value = r; o.textContent = r; rg.appendChild(o); });

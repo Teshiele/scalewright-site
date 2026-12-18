@@ -26,12 +26,16 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '23'
+V_HOME = '1'   # bump when source/home.js changes
 UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
 BIO_SHORT='Chemical Engineer (MIChemE) with nearly 20 years on the R&D and manufacturing side of new technology, across advanced materials, petrochemicals and consumer goods.'
 # Five doors only (Tesh, 2026-12-16: the nine-item menu overwhelmed new visitors). The libraries sit behind
 # one Evidence page; the seat paths, the Five Gates and the Field Guide are reached from Books, Tools and the footer.
-NAV=[('/','Ask'),('/makers/','Manufacturers'),('/evidence/','Evidence'),('/watch/','Watch'),('/library/','Books'),('/tools/','Tools'),('/about/','About')]
+# Four verbs and two doors (Tesh agreed the redesign, 18 Dec 2026): Find, Learn, Watch, Books, then the
+# For manufacturers door and Sign in. The home page is the front door, so it needs no menu item.
+NAV=[('/makers/capabilities/','Find'),('/evidence/','Learn'),('/watch/','Watch'),('/library/','Books')]
+NAV_DOORS=[('/makers/for-manufacturers/','For manufacturers','navd')]   # Sign in / Account is added by the site Worker (gate.js withAccountLink)
 # The scale-up assistant (/ask/) and its entry points show only once the AI service is switched on (matcher_api set), so no dead links.
 try:
     _CC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cases_config.json')))
@@ -185,11 +189,11 @@ def dock(path):
             '\n<aside class="ftpanel" id="ftpanel" aria-label="Ask about this page" hidden></aside>'
             '\n<script src="/assets/js/dock.js?v=' + V_DOCK + '" defer></script>')
 
-NAV_OF=(('/makers/','/makers/'),('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
-        ('/ask/','/'),('/review/','/'),('/me/','/'),('/b/','/'),
-        ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'),
-        ('/tools/','/tools/'),('/calc/','/tools/'),('/estimate/','/tools/'),('/scorecard/','/tools/'),('/five-gates/','/tools/'),('/field-guide/','/tools/'),
-        ('/about/','/about/'),('/reference/','/about/'),('/privacy/','/about/'))
+NAV_OF=(('/makers/for-manufacturers/','/makers/for-manufacturers/'),('/makers/','/makers/capabilities/'),
+        ('/evidence/','/evidence/'),('/watch/','/watch/'),('/funding/','/watch/'),('/cases/','/evidence/'),('/routes/','/evidence/'),('/scope/','/evidence/'),('/answers/','/evidence/'),
+        ('/tools/','/evidence/'),('/calc/','/evidence/'),('/estimate/','/evidence/'),('/scorecard/','/evidence/'),('/five-gates/','/evidence/'),('/field-guide/','/evidence/'),
+        ('/review/','/evidence/'),('/me/','/me/'),
+        ('/library/','/library/'),('/books/','/library/'),('/book/','/library/'),('/read/','/library/'),('/path/','/library/'),('/for/','/library/'))
 def nav_cur(path):
     if path=='/': return '/'
     for pre,item in NAV_OF:
@@ -229,7 +233,8 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
     # Page and section titles read on one line: a <br> inside a heading becomes a space.
     import re as _hre; body=_hre.sub(r'<(h1|h2 class="big[^"]*")([^>]*)>(.*?)</(h1|h2)>',lambda m:m.group(0).replace('<br>',' '),body,flags=_hre.S)
     # Contract manufacturers is the one item marked out in the menu (Tesh, 17 Dec 2026): it is where the site earns.
-    nav=''.join(f'<a href="{h}"'+(' class="navx"' if h=='/makers/' else '')+(' aria-current="page"' if h==cur else '')+'>'+(f'{t}<span class="navnew">New</span>' if h=='/makers/' else t)+'</a>' for h,t in NAV)
+    nav=''.join(f'<a href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t in NAV)
+    doors=''.join(f'<a class="{c}" href="{h}"'+(' aria-current="page"' if h==cur else '')+f'>{t}</a>' for h,t,c in NAV_DOORS)
     full=title if (title.startswith(BRAND) or title.endswith(BRAND)) else f'{title} | {BRAND}'
     url=SITE+path
     doc=f'''<!DOCTYPE html>
@@ -255,14 +260,15 @@ def page(path,title,desc,body,cur=None,head='',tail='',bodycls='',ld=None):
 <header class="hd"><div class="wrap">
 <a class="logo lg" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span><span class="lg-y" aria-hidden="true">your</span><span class="lgw">{ftw("first")} <span class="rot lrot" data-words="tonne|wafer|dose|gigawatt-hour"><b>{ftw("tonne")}</b></span></span></a>
 <button class="menu" aria-expanded="false" aria-controls="nav">MENU</button>
-<nav class="nav" id="nav" aria-label="Main">{nav}</nav>
+<nav class="nav" id="nav" aria-label="Main">{nav}<span class="navdoors">{doors}</span></nav>
+<div class="hdr">{doors}</div>
 </div></header>
 <main id="main">
 {body}
 </main>
 {betastrip()}<footer class="ft"><div class="wrap">
 <div class="g">
-<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">The open reference for scaling deep tech, founded and written by <a href="/about/">Teshiele Devprasad</a>. Free to read.</p></div>
+<div><a class="logo lg lg-st" href="/" aria-label="First Tonne, home"><span class="vh">First Tonne</span>{ftw("first\ntonne")}</a><p class="mt40" style="max-width:40ch">Where new technologies find who can make them at scale, and learn what it takes. Founded by <a href="/about/">Teshiele Devprasad</a>. Free for the people building.</p></div>
 <div><h4>Start</h4><ul>{'<li><a href="/ask/">Ask about your scale-up</a></li>' if ASK else ''}<li><a href="/evidence/">The evidence</a></li><li><a href="/path/">Find your path</a></li><li><a href="/five-gates/">Tesh’s Five Gates</a></li><li><a href="/tools/">Free tools</a></li><li><a href="/field-guide/">The Field Guide</a></li></ul></div>
 <div><h4>Read free</h4><ul><li><a href="/read/it-works-in-the-lab/">It Works in the Lab</a></li><li><a href="/read/pilot-optional/">Pilot Optional</a></li><li><a href="/read/">First of a Kind</a></li><li><a href="/read/scaling-sold-separately/">Scaling Sold Separately</a></li><li><a href="/library/">How the four fit together</a></li></ul></div>
 <div><h4>More</h4><ul><li><a href="/about/">About</a></li>{f'<li><a href="{CFG["linkedin"]}" rel="noopener">LinkedIn</a></li>' if CFG['linkedin'] else ''}{f'<li><a href="mailto:{CFG["contact_email"]}">Email</a></li>' if CFG['contact_email'] else ''}<li><a href="/privacy/">Privacy</a></li></ul></div>
@@ -275,7 +281,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();var t=document.getEl
 if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){{if(v.trim())fetch(u,{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{note:v,kind:k,page:location.pathname}})}}).catch(function(){{}})}};
 send('site',t.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=8" defer></script>{tail}{dock(path)}
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){{x.hidden=true}});f.querySelector('.ftnote-ok').hidden=false}})}}}})();</script><script src="/assets/js/motion.js?v=9" defer></script>{tail}{dock(path)}
 </body>
 </html>
 '''
@@ -804,6 +810,7 @@ import sys as _sys; _sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)
 import library as _library
 LIB_URLS=_library.build(_sys.modules[__name__]) or []
 import shutil as _sh; _sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'motion.js'),os.path.join(OUT,'assets','js','motion.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
+_sh.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.js'),os.path.join(OUT,'assets','js','home.js')) if os.path.isdir(os.path.join(OUT,'assets','js')) else None
 urls=['/','/field-guide/','/read/','/book/','/five-gates/','/scorecard/','/course/','/about/','/privacy/']+LIB_URLS  # read.py rewrites the sitemap
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls)+'</urlset>\n')
 # Netlify config: _redirects and _headers are written by hand in the site folder
