@@ -285,6 +285,7 @@
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
       .then(function (x) {
         if (x.status === 401) throw new Error('signin');
+        if (x.j && x.j.code === 'allowance') { aiout.innerHTML = '<div class="ai"><p class="mb0">' + esc(x.j.message) + ' <a href="/makers/#new">Draft a brief (free)</a>.</p></div>'; go.disabled = false; return; }
         if (!x.ok) throw new Error(x.j && x.j.message ? x.j.message : 'The full readout is not available right now. The instant match above still stands.');
         aiout.innerHTML = readout(x.j); go.remove();
       }).catch(function (e) {
