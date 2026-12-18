@@ -1,0 +1,646 @@
+{
+ "family": "precast-and-concrete-products",
+ "title": "Precast concrete and concrete products",
+ "challenge": "Cast, cure and handle heavy units to strength and dimension, where curing conditions are the whole schedule.",
+ "industries": [
+  "construction materials",
+  "heavy industry",
+  "infrastructure",
+  "mining and minerals"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "A precast plant's output is not set by its mixer. It is moulds multiplied by turns a day, and every route on this page is an answer to one question: how do I get the unit out of the mould sooner without losing strength, finish or dimension. Read that way the family sorts itself. Dry cast answers it by removing the wait entirely - Besser's own machine patent describes filling in about two seconds and maximum vibration to about four, with a cycle of roughly seven - and pays for it in finish and in cement-poor strength. Slipform extrusion answers it by deleting the mould: the prestressing bed is the mould, tensioned once for a whole bed. Self-consolidating concrete answers a different half of the same question, filling sections a vibrator cannot reach and leaving the face finished, at the price of a mix with a narrow window. The curing routes attack the clock directly: controlled-temperature curing strips on a measured equivalent age rather than on the calendar, while carbonation curing changes the reagent from water to carbon dioxide and puts the cure in hours. Autoclaved aerated concrete is the outlier, the one route where the gassing reaction is the product rather than a means to a faster turn. Two cautions run through all of it. First, the thermal ceiling is real: the curing patent keeps peak concrete temperature below about 70 degrees C, and the gypsum and brick pages in this library make the same point from the other direction - the plant is sized by its slowest thermal step. Second, this trade publishes almost nothing about yield. EPA's AP-42 gives particulate factors per tonne to three decimal places and no scrap rate at all, and the patents give cycle times and temperatures and never a reject figure, so the balance estimates here are estimates and are marked as such.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup",
+  "flyvbjerg-2014"
+ ],
+ "routes": [
+  {
+   "id": "wet-cast-forms-vibration",
+   "name": "Wet cast in reusable forms with vibration",
+   "summary": "Batch a flowable mix, place it in a steel or timber form, compact it with internal pokers or form-mounted vibrators, and strip the form the next day. The route that gives the architectural face, and the one whose output is set by how many forms you own and how often each turns.",
+   "unit_ops": [
+    "aggregate and cement weigh batching",
+    "central or truck mixing",
+    "form setting, reinforcement and cast-in fixings",
+    "placing and vibration compaction",
+    "overnight cure, heated or ambient",
+    "stripping, patching and yard storage"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for girders, cladding panels, structural components and paving. EPA's AP-42 section 11.12 (6/06) describes the batching plant behind it - cement to elevated silos pneumatically or by bucket elevator, aggregate and sand to bins, gravity or screw feed to weigh hoppers - and distinguishes truck mix, where the concrete mixes on the way to the site, from central mix, where a central drum mixes it first. Its metric mix basis is 846 kg coarse aggregate, 648 kg sand, 223 kg cement, 33 kg cement supplement and about 75 litres of water, giving 1,826 kg of concrete.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "Nothing novel: silos, a mixer, forms and a yard. The loss is wash-out, trimmings and rejected units, and the dust factors in AP-42 are small per tonne but large in total because the tonnage is large."
+   },
+   "strengths": [
+    "The form sets the face, so colour, texture and tolerance are controllable in a way no machine-formed route matches",
+    "Reinforcement, inserts, conduits and lifting anchors are placed by hand before casting, which is why complex units are made this way",
+    "Every element of the kit is ordinary and second-hand plant exists, so a first plant carries little technology risk",
+    "The mix can be changed between pours without changing the machine"
+   ],
+   "watch_outs": [
+    "Output is forms multiplied by turns a day, so capacity is bought in moulds, not in mixer size",
+    "A form that strips at 24 hours and not 16 costs a third of the plant's output and no amount of mixer capacity recovers it",
+    "Vibration is a skill: too little leaves honeycombing at the face, too much segregates the mix and pushes paste to the surface",
+    "Wash water and returned concrete are a permitted discharge in most places and need a settling and recycling loop from day one"
+   ],
+   "failure_modes": [
+    "Honeycombing and bug holes on the visible face, rejected by the architect rather than by any strength test",
+    "Early stripping cracks: the unit passes a cube test and still cracks at the lifting anchor",
+    "Dimensional drift as steel forms wear or are repaired, which shows up in site fit-up, not in the plant",
+    "Cast-in items misplaced, which is a site rework cost many times the unit's value"
+   ],
+   "control": "Slump or flow on every batch, cube or cylinder strength at stripping age, and form temperature if the cure is heated. Maturity meters in the unit are the only way to know when a particular pour, rather than the day's average, is ready to strip.",
+   "safety": "Formwork collapse during placing, crane lifts of heavy units, silica dust in batching and in patching, and cement burns. AP-42 gives the particulate factors for the batching plant: 0.36 kg/Mg for pneumatic cement delivery to the silo against 0.0035 kg/Mg for aggregate transfer, so the cement handling is where the control equipment goes.",
+   "patents": {
+    "note": "The forming route itself is far out of patent; what is patented around it is curing control and admixtures.",
+    "examples": [
+     {
+      "number": "US8855803B2",
+      "title": "Method for electronic temperature controlled curing of concrete and accelerating concrete maturity or equivalent age of precast concrete structures and objects",
+      "assignee": "Romeo Ilarian Ciuperca (a later assignment to Greencraft LLC is shown)",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8855803"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cast one unit in the actual form and strip it at the intended age, then saw it and look at the face and the anchor zone",
+    "Run the batching plant for a day and weigh what goes to waste as wash-out and returned concrete",
+    "Measure the real form turn time including setting reinforcement, not the cure time alone"
+   ],
+   "sources": [
+    "epa-ap42-concrete",
+    "us8855803"
+   ]
+  },
+  {
+   "id": "dry-cast-vibro-compaction",
+   "name": "Dry cast machine moulding with vibro-compaction",
+   "summary": "Fill a mould box with a near zero slump mix on a pallet, compact it with heavy vibration under pressure, and lift the mould off immediately so the unit stands up on its own. The block, paver and pipe route, where the whole cycle is seconds and the mould never waits for the concrete to set.",
+   "unit_ops": [
+    "low water mix in a planetary or pan mixer",
+    "feed box fill onto a pallet",
+    "vibration under a stripping head",
+    "immediate demould and pallet transfer",
+    "racked curing chamber, often heated and humid",
+    "cubing, strapping and yard"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard masonry route; AP-42 names 8 x 8 x 16-inch masonry block among the precast products made in a factory. Besser's US4978488A describes the cycle in a production block machine: feed-box travel of about half a second, filling finishing around two seconds, maximum vibration running to about four seconds, a claim describing a cycle of roughly seven seconds, with typical filling of 0.75 to 2.5 seconds and compaction of 1.5 to 3.5 seconds.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "A green unit that fails is tipped straight back into the mixer, so the material loss is low; the loss that matters is machine downtime, because a block plant earns only while the machine cycles."
+   },
+   "strengths": [
+    "No moulds are tied up curing: the mould returns to the next cycle in seconds, so a single machine replaces hundreds of forms",
+    "The mix is cheap, with little cement and almost no water, and it needs no plasticiser",
+    "Output scales by adding cavities to the mould rather than by adding plant",
+    "Green units are self-supporting, which is what makes the racked, heated cure cheap"
+   ],
+   "watch_outs": [
+    "Amplitude has to change through the cycle as the mould fills, because the vibrating mass changes; a machine that cannot vary it compensates for nothing",
+    "US4978488A's background records the real cost of the old start-stop approach: brakes, motors and shafts sized for acceleration, up to about four times the horsepower needed to produce the vibration itself",
+    "Face finish is whatever vibration gives you, so this route cannot make an architectural face without a secondary process",
+    "Height and weight control depend on consistent feed density, which depends on aggregate moisture, which changes with the weather"
+   ],
+   "failure_modes": [
+    "Slumped or cracked green units on demould, usually too much water or too little compaction",
+    "Height variation through the pallet, which shows up only when the units are laid",
+    "Mould wear that puts a taper on the unit and is invisible until a course of blocks will not line up",
+    "Efflorescence after curing, a finish complaint that no strength test catches"
+   ],
+   "control": "Unit weight and height on every pallet, feed moisture at the mixer, vibration programme per product stored in the controller, and compressive strength at the cure's end. Weight is the production proxy for compaction and is the one number a block plant watches continuously.",
+   "safety": "The machine is the hazard: a vibrating mould system with heavy moving parts, pinch points at pallet transfer and cubing, and continuous noise. Silica dust from dry mixes and from cutting is the long-term exposure.",
+   "patents": {
+    "note": "Machine patents in this family are about how the vibration is produced and controlled, not about the product.",
+    "examples": [
+     {
+      "number": "US4978488A",
+      "title": "Concrete block molding machine having continuously driven vibrating shaft mechanism which can be programmably vibrated",
+      "assignee": "Besser Co",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4978488"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run one product for a full shift and plot unit weight against aggregate moisture",
+    "Demould a green unit and push it over by hand to feel the green strength the cure has to protect",
+    "Time a real cycle including pallet handling, because the published cycle rarely includes it"
+   ],
+   "sources": [
+    "epa-ap42-concrete",
+    "us4978488"
+   ]
+  },
+  {
+   "id": "slipform-extrusion-hollowcore",
+   "name": "Slipform extrusion on a long prestressing bed",
+   "summary": "Tension strand down a long casting bed, then drive a machine along it that forms and compacts a continuous hollow-core slab behind itself. There is no mould at all: the bed is the mould, and the product is cut to length after it cures.",
+   "unit_ops": [
+    "bed preparation and strand tensioning",
+    "extrusion or slipforming pass along the bed",
+    "covered cure on the bed, often heated",
+    "detensioning",
+    "saw cutting to length and camber check",
+    "lifting and yard stacking"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard hollow-core floor route worldwide. Fabcon's US4943219A describes a single-pass machine on a moving bed: concrete is poured around the front of a slipform that forms the bottom layer, core material is fed through ports in the slipform from a hopper, each slipform has a wedge-shaped front tip that packs concrete up, down and to both sides to form the voids, and the slipform frame vibrates to aid packing and core flow. Its example is a six-void plank with a core height of about 6 inches in an 8-inch product and about 10 inches in a 12-inch product.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 4,
+    "note": "One genuinely unusual step, continuous forming of a voided section in zero-slump concrete, and the waste is the bed's end offcuts, which is why bed length and product length have to be planned together."
+   },
+   "strengths": [
+    "No moulds and no form stripping: the plant's capital is a bed and a machine",
+    "Prestress is applied once for a whole bed, so a 100 metre bed produces many units from one tensioning operation",
+    "Section depth and void pattern change by changing the forming tooling, not the bed",
+    "Spans and load capacity come from strand, not from depth, which is what makes the floor economic"
+   ],
+   "watch_outs": [
+    "Mix consistency is the whole route: the concrete must hold a void unsupported the instant it leaves the machine",
+    "The background to US4943219A names a defect peculiar to this route - falling core material buffeting the lower concrete layer and causing stretch marks or tears - and its answer is geometric, angled baffle plates preferably about 56 degrees from horizontal, with shallower angles cutting the flow rate too far and steeper ones deflecting too little",
+    "The bed is a single point of failure: one bad pass loses the whole bed, not one unit",
+    "Cutting is a wet, abrasive operation that produces slurry nobody budgets for"
+   ],
+   "failure_modes": [
+    "Void collapse or sagging soffits behind the machine",
+    "Longitudinal cracking at detensioning when the transfer strength was not reached",
+    "Camber that varies along the bed and is discovered on site when floors do not meet",
+    "Strand slip, which is a structural failure with no visible symptom"
+   ],
+   "control": "Concrete consistency at the machine, extrusion speed, transfer strength before detensioning by cube or maturity, and camber measured on every unit. The transfer strength gate is the one that cannot be negotiated.",
+   "safety": "Stored energy in tensioned strand is the dominant hazard: a strand failure during tensioning or detensioning is lethal along the bed line. Add the moving machine, saw cutting and overhead lifts of long, flexible units.",
+   "patents": {
+    "note": "This family's patents are mostly machine geometry - slipform tips, core feed and cutting - and the older ones are expired.",
+    "examples": [
+     {
+      "number": "US4943219A",
+      "title": "Hollow core concrete extruder",
+      "assignee": "Fabcon Inc",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4943219A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run one bed and saw a unit at mid-bed and at both ends to compare void shape",
+    "Test transfer strength by maturity against cubes on the same bed, since the bed is where the two diverge",
+    "Measure how long tensioning and bed preparation actually take, because that, not the pass, sets beds per week"
+   ],
+   "sources": [
+    "us4943219"
+   ]
+  },
+  {
+   "id": "self-consolidating-no-vibration",
+   "name": "Self-consolidating concrete, placed without vibration",
+   "summary": "Use a superplasticiser and a controlled powder content to make a mix that fills a congested form under its own weight. The vibrator and the person holding it both leave the plant, and the face improves, but the mix becomes a formulation to be defended rather than a recipe.",
+   "unit_ops": [
+    "high-fines mix design with a polycarboxylate-type dispersant",
+    "tightly controlled batching, including aggregate moisture",
+    "flow and segregation testing on every batch",
+    "placing by chute or pump into sealed forms",
+    "cure and strip as for wet cast"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard in architectural and congested precast. Sika's US5919300A, which claims a copolymer of an N-vinyl lactam or amide with a polyethylene glycol maleate ester and an unsaturated dicarboxylic acid, shows the effect that makes the route possible: at a water-to-cement ratio of 0.45 an unadmixed control spread about 29 cm, while the claimed polymers reached roughly 52 to 62 cm at time zero and held around 50 to 62 cm at 120 minutes, against a comparative polymer that fell to 37 cm by 60 minutes. In a high-strength mix at about 0.22 water to powder the control measured under 35 cm slump-flow and the claimed polymers gave about 54 to 65 cm, holding near 60 cm at two hours. Dosage is claimed at 0.05 to 5 parts solid polymer per 100 parts cement, 0.1 to 3 preferred; the tests used 0.3 and 1.6 per cent.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 4,
+    "note": "No new equipment, but the mix is a new step in the sense that matters: it has a narrow window and an out-of-window batch is scrap rather than a slow pour."
+   },
+   "strengths": [
+    "Fills congested reinforcement and deep, narrow sections that vibration cannot reach",
+    "Removes the vibration skill, the vibration noise and the hand-arm vibration exposure at once",
+    "The face comes out of the form finished, which cuts patching, the hidden labour of architectural precast",
+    "Retention is now a formulation property: the Sika data holds flow for two hours, which is what makes a long pour possible"
+   ],
+   "watch_outs": [
+    "Segregation is the failure the test has to catch, and slump flow alone does not catch it",
+    "The route is sensitive to aggregate moisture and to fines content, so a batching plant that was adequate for wet cast may not be",
+    "US5919300A's own background is the clearest statement of what came before: melamine and naphthalene formaldehyde types and lignosulfonates can delay set badly and cost early strength, and polyacrylate types often bleed, segregate or set too slowly",
+    "Form pressure is higher and can approach full fluid head, so forms designed for vibrated concrete may not hold it"
+   ],
+   "failure_modes": [
+    "Aggregate settling to the bottom of the unit, which shows as a weak, paste-rich top and is found by coring",
+    "Blocking at reinforcement, leaving an unfilled zone behind a dense face that looks perfect",
+    "Set retardation on an overdose, which costs the day's form turn",
+    "Form blow-out from the higher fluid pressure"
+   ],
+   "control": "Slump flow and a segregation or passing test on every batch, aggregate moisture compensation at the batcher, admixture dosed by mass not by volume, and a hold point if flow drifts. Temperature matters more than in vibrated concrete because it moves both flow and retention.",
+   "safety": "Chemical handling of the admixture, higher form pressures, and the usual cement and silica exposures. The route removes the vibration hazards it replaces.",
+   "patents": {
+    "note": "The live patent position in this family is in admixture chemistry, not in the placing method.",
+    "examples": [
+     {
+      "number": "US5919300A",
+      "title": "Dispersing agent for high-flow or self-compacting concrete",
+      "assignee": "Sika AG vorm. Kaspar Winkler & Co (current assignee listed as Sika Schweiz AG)",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5919300A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cast the real congested section and core it top and bottom for aggregate distribution",
+    "Hold a batch for two hours and re-test flow, because retention, not initial flow, is what a pour needs",
+    "Pressure-test the form at full fluid head before trusting it"
+   ],
+   "sources": [
+    "us5919300"
+   ]
+  },
+  {
+   "id": "controlled-temperature-maturity-cure",
+   "name": "Controlled-temperature curing to a maturity target",
+   "summary": "Heat the unit through blankets or heated forms on a measured temperature profile and strip it when a maturity calculation, not the clock, says it has the strength. The route that buys a form turn without buying a steam plant.",
+   "unit_ops": [
+    "embedded temperature sensors in the unit",
+    "electric heating blankets or heated forms",
+    "controller following a set temperature profile",
+    "maturity or equivalent-age calculation",
+    "strip at calculated strength, controlled cool-down"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Maturity-based stripping is routine in precast and in cold-weather construction. US8855803B2 describes the controlled form of it: sensors measure concrete temperature and a computing device drives electric blankets or heated forms along a predetermined profile, with maturity measured as equivalent age in temperature-hours. The patent's printed window keeps peak concrete temperature below about 70 degrees C, prefers a peak of about 60 to 70, holds above about 30 to 60 degrees C for roughly one to four days and above ambient for one to fourteen, and cools from peak at about 0.5 to 5 degrees C a day, preferably about one. Its targets are an equivalent age at three days at least 25 per cent above an unheated form's and about 70 per cent above ASTM C-39 curing, with the same 70 per cent figure at seven days.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "The novelty is instrumentation and control rather than process chemistry, which is the cheapest kind of new step to add to an existing plant."
+   },
+   "strengths": [
+    "Strips on evidence rather than on a rule of thumb, which is where the extra turn comes from",
+    "The 70 degree C ceiling in the patent is the practical limit for avoiding delayed ettringite damage, and a controller can hold it where a steam line cannot",
+    "No boiler, no steam distribution and no condensate: blankets and heated forms are retrofittable to an existing yard",
+    "The same sensors give a record per unit, which is what a structural client actually wants"
+   ],
+   "watch_outs": [
+    "Maturity is calibrated per mix: a curve borrowed from another mix will over-predict strength and the failure appears at stripping",
+    "A constant amount of heat switched on and off is explicitly not the method; the profile is the invention and an uncontrolled blanket gives none of the benefit",
+    "Cooling is slower than heating by design, so the gain is in stripping, not in clearing the bed",
+    "Sensors in the wrong place measure the warmest part of the unit and flatter the result"
+   ],
+   "failure_modes": [
+    "Cracking at the anchor or lifting point on a unit stripped at a flattering maturity reading",
+    "Thermal gradient cracking when the blanket covers unevenly",
+    "Delayed ettringite formation months later if the peak was allowed above about 70 degrees C",
+    "Loss of the record when a sensor fails mid-cure, leaving no basis for the strip decision"
+   ],
+   "control": "Mix-specific maturity calibration, at least two sensors per unit at known depths, peak and gradient alarms, and periodic cube verification against the maturity prediction. The verification is the part plants drop first and the part the whole route rests on.",
+   "safety": "Electrical safety of blankets in a wet yard, burns on heated forms, and the structural risk of a unit stripped too early. Keeping the peak below the patent's ceiling is a durability control, not a safety one.",
+   "patents": {
+    "note": "Curing control is an active patent area, unlike the forming routes it serves.",
+    "examples": [
+     {
+      "number": "US8855803B2",
+      "title": "Method for electronic temperature controlled curing of concrete and accelerating concrete maturity or equivalent age of precast concrete structures and objects",
+      "assignee": "Romeo Ilarian Ciuperca (a later assignment to Greencraft LLC is shown)",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8855803"
+     }
+    ]
+   },
+   "first_tests": [
+    "Calibrate the maturity curve for the exact mix and compare it with cubes at three stripping ages",
+    "Put sensors at the surface and at mid-depth of the same unit and look at the gradient under the blanket",
+    "Strip one unit at the calculated age and load-test it to the anchor's design value"
+   ],
+   "sources": [
+    "us8855803"
+   ]
+  },
+  {
+   "id": "carbonation-curing",
+   "name": "Carbonation curing in a CO2 chamber",
+   "summary": "Cure the green unit in carbon dioxide instead of water vapour, so the strength comes from carbonate rather than from hydration. It turns the curing chamber into a reactor and the cure time into a gas-transport problem.",
+   "unit_ops": [
+    "green unit forming, usually dry cast",
+    "sealed chamber loading",
+    "air purge and CO2 fill to a set concentration",
+    "controlled temperature, humidity and slight overpressure",
+    "hold, then vent and recover CO2",
+    "unload and yard"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "US9221027B2, filed by Solidia Technologies and now listed to Carbicrete, prints the window: CO2 at a target of 50 to 90 per cent by volume reached by purging ambient air, with a broader process range of about 10 to 90 per cent; about 20 to 150 degrees C, with preferred bands of 30 to 120, 60 to 110 and 80 to 100; humidity set points anywhere from 1 to 99 per cent; pressure from ambient to about 50 psi above it, preferably up to about 30; and cures of about 1 to 70 hours, with worked examples of 48 hours at 90 degrees C and 20 psig and 19 hours at 60 degrees C and ambient pressure. The composite is given at about 90 to 175 MPa compressive and about 5 to 30 MPa flexural strength. Those are the patent's figures, not an operating plant's.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 5,
+    "note": "Two new steps at once - a reactive gas cure and a CO2 supply and recovery loop - and the balance that is thin is the gas: how much CO2 is taken up against how much is fed is the number that decides both the cost and the climate claim."
+   },
+   "strengths": [
+    "The patent's own framing is the useful one: in conventional curing water is a reagent, here water is the reaction medium and CO2 is the reagent, so humidity becomes a process variable rather than a precaution",
+    "Cure is hours rather than days in the worked examples, which attacks the clock that limits every other route",
+    "The chamber is ordinary pressure vessel engineering at up to about 30 psi above ambient, not an autoclave",
+    "It gives a product with a defensible CO2 uptake figure, which is a market, not only a cost, argument"
+   ],
+   "watch_outs": [
+    "Gas has to reach the middle of the unit, so depth of carbonation, not chamber time, is the real variable and thick units are the hard case",
+    "The patent's background puts conventional hydration's optimum at about 60 degrees C and calls below 10 and above 70 highly unfavourable, which is a reminder that a part-carbonated unit is also a part-hydrated one and both regimes have to be respected",
+    "CO2 supply, purity and recovery are a plant of their own; venting the chamber to atmosphere forfeits the point of the route",
+    "Only cements and binders that carbonate usefully will do, so this is a binder decision before it is a curing decision"
+   ],
+   "failure_modes": [
+    "A carbonated shell over an uncured core, which passes a surface test and fails in service",
+    "Reinforcement corrosion, because carbonation removes the alkalinity that protects steel - the route suits unreinforced products",
+    "Strength that does not reproduce between chamber positions, the classic batch-reactor non-uniformity",
+    "A CO2 uptake claim that cannot be substantiated once feed and vent are both metered"
+   ],
+   "control": "CO2 concentration, temperature, humidity and pressure logged through the cure, carbonation depth by phenolphthalein on cut samples, mass gain of the unit, and metered CO2 in and out. Mass gain is the cheapest honest measure of uptake.",
+   "safety": "CO2 is an asphyxiant that collects at low level: the chamber is a confined space and the yard around it needs fixed detection. Add pressure-vessel release and the acid gas duty on any recovery equipment.",
+   "patents": {
+    "note": "This is a crowded and recent patent area covering chamber design, gas handling and binder chemistry together; freedom to operate is a question for a patent attorney, not for this page.",
+    "examples": [
+     {
+      "number": "US9221027B2",
+      "title": "Curing systems for materials that consume carbon dioxide and method of use thereof",
+      "assignee": "Solidia Technologies Inc (current assignee listed as Carbicrete Inc)",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9221027B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cure one unit and cut it to measure carbonation depth against the chamber time",
+    "Meter CO2 in and out for one batch and weigh the units before and after, then compare the two uptake numbers",
+    "Repeat the same cure with the units in different chamber positions and compare strengths"
+   ],
+   "sources": [
+    "us9221027"
+   ]
+  },
+  {
+   "id": "autoclaved-aerated-concrete",
+   "name": "Autoclaved aerated concrete",
+   "summary": "Gas the mix with aluminium powder so it rises like a dough, cut the green cake to size with wires, then harden it in a steam autoclave. The only precast route where the product's whole value, lightness and insulation, comes from a gas-generating reaction.",
+   "unit_ops": [
+    "sand milling to a slurry",
+    "mixing with lime, cement and aluminium powder",
+    "casting into a mould and rising",
+    "pre-cure to cutting strength",
+    "wire cutting of the green cake",
+    "autoclave hardening",
+    "packaging"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "A mature product across Europe and Asia. EP2602234A1, from Vilnius Gediminas Technical University, prints a full schedule for a fibre-modified version: a mix claimed at 3 to 25 per cent cement, 15 to 30 lime, 60 to 80 sand, 0.15 to 0.3 aluminium powder, 0.4 to 1 pozzolanic additive and 0.1 to 0.8 basalt wool fibre, with an example at 8, 21.1, 69 and 0.2; maturing of the poured mix at 60 degrees C for two hours before cutting; and autoclave hardening claimed at 173 to 187 degrees C, 0.8 to 1.2 MPa and 8.5 to 12 hours, the examples running 180 degrees C, 1.0 MPa and 11 hours within a 15-hour total including pressure rise and fall. Its compressive strengths are 3.4 and 3.6 MPa, falling to 2.4 and 2.6 after 25 heating and cooling cycles.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 6,
+    "note": "The gassing reaction is the one genuinely unusual step; the waste is cutting trim, which in a well-run plant is recycled back into the slurry, so the headline figure overstates the loss."
+   },
+   "strengths": [
+    "One mix gives a material at a fraction of concrete's density that can still be cut, nailed and chased",
+    "Cutting happens green, so the product range is a software change on the cutting line, not a new mould",
+    "Autoclaving finishes the chemistry, so the product leaves the plant at full strength rather than gaining it in the yard",
+    "The example schedule is a 15-hour total including pressure rise and fall, which makes a single daily autoclave cycle planable"
+   ],
+   "watch_outs": [
+    "The rise is a timed reaction: if the cake is cut too soft it collapses and too hard it tears, and the window is a couple of hours",
+    "The lime's reactivity sets the rise, so an ingredient change that looks commercial is a process change",
+    "Autoclaves at around 1 MPa and 180 degrees C are pressure vessels under a statutory inspection regime, which is a cost and a shutdown that newcomers underestimate",
+    "The patent's own background is a warning about fibre choices: glass, carbon and cellulose fibres bonded poorly, lost dimensional stability above 400 degrees C and cost too much"
+   ],
+   "failure_modes": [
+    "Cake collapse or uneven rise, which scraps a whole mould rather than a unit",
+    "Cutting damage and dimensional error that only appears after autoclaving",
+    "Cracking during pressure rise or fall if the ramp is too fast",
+    "Strength loss on thermal cycling, which the patent quantifies at roughly 30 per cent after 25 cycles"
+   ],
+   "control": "Slurry density and temperature, rise height and time, green strength at cutting measured rather than judged, autoclave pressure and temperature profile recorded per cycle, and dry density and compressive strength on cut samples.",
+   "safety": "Aluminium powder is a combustible dust and the reaction evolves hydrogen, so the casting hall needs ventilation and ignition control. The autoclave is the plant's major stored-energy hazard, and the lime handling is caustic.",
+   "patents": {
+    "note": "The base process is long out of patent; current filings cover mixes, fibre additions and cutting lines.",
+    "examples": [
+     {
+      "number": "EP2602234A1",
+      "title": "Method for manufacturing of products from autoclaved aerated concrete and composition of autoclaved aerated concrete",
+      "assignee": "Vilnius Gediminas Technical University",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/EP2602234A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cast one mould and measure green strength every 15 minutes to find the real cutting window for your lime",
+    "Run the autoclave schedule on cut samples and test dry density and strength together, since density is the product",
+    "Put samples through 25 heating and cooling cycles before quoting a strength"
+   ],
+   "sources": [
+    "ep2602234"
+   ]
+  },
+  {
+   "id": "printed-elements-extrusion",
+   "name": "Printed elements by extrusion in the plant",
+   "summary": "Extrude the element layer by layer from a moving nozzle instead of casting it in a mould. In a factory it is a way to make one-off geometry without a mould; the open question is reinforcement and the cold joint between layers.",
+   "unit_ops": [
+    "mix design for pumpability and early stiffening",
+    "continuous pumping to a nozzle",
+    "layer deposition on a bed or pallet",
+    "optional containment sleeve or internal reinforcement",
+    "cure as for wet cast",
+    "finishing of the printed face"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Printing of precast elements is at pilot and demonstration scale rather than in routine factory production. US10486330B2, from Armatron Systems, describes a high-speed extrusion variant: a new layer goes on once the previous one reaches about 500 psi, in three to five minutes; brick sections are cast about 4 to 12 inches high with 6 inches as the average; reinforcement is a flexible fabric containment sleeve that can be left in place, with optional internal nets and grooves for rebar, rods, cables and utility runs; solidification takes about 24 hours; and the machine is given at about 350 to 750 lb drawing about 4 to 8 kW. Those are the patent's figures.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 8,
+    "note": "Three new steps together - a rheology-controlled mix, continuous pumping to a moving nozzle, and reinforcement without a cage - and the thinnest balance in this family, because published work reports geometry far more often than yield."
+   },
+   "strengths": [
+    "No mould at all, so a one-off geometry costs the same as a repeat",
+    "Voids, channels and service runs can be printed in rather than cast around",
+    "In a factory the two things that defeat site printing, weather and ground, are removed",
+    "The patent's own list of site problems - inconsistent slump and pumping rates, obstacles, uneven ground, continuous-only printing - reads as the argument for doing it indoors"
+   ],
+   "watch_outs": [
+    "The cold joint between layers is the structural question, and the patent's background names surface preparation as the prior answer",
+    "Reinforcement is unresolved: a fabric sleeve, nets and grooves for bars are workarounds for the cage a cast element simply has",
+    "The mix has a narrow window: pumpable now, stiff enough to carry the next layer in minutes",
+    "A 500 psi gate every three to five minutes sets the machine's pace, so throughput is a cure-rate problem, not a motion problem"
+   ],
+   "failure_modes": [
+    "Layer collapse or buckling when the previous layer had not stiffened",
+    "Delamination at a cold joint, which strength tests on cores across the joint will find and tests along a layer will not",
+    "Nozzle blockage, which stops the print and usually scraps the element",
+    "A printed element that meets geometry and has no code route to acceptance, which is a commercial failure rather than a technical one"
+   ],
+   "control": "Pumping pressure and flow, time between layers, stiffening measured rather than assumed, and cores taken across the joint as well as along the layer. Geometry is the easy measurement and the least informative.",
+   "safety": "Pumped concrete at pressure, a moving machine in a shared space, and silica dust. Nothing novel, but the moving gantry and the pump line together need a defined exclusion zone.",
+   "patents": {
+    "note": "A dense and recent patent landscape covering nozzles, reinforcement and control; several of the foundational filings are nozzle geometry.",
+    "examples": [
+     {
+      "number": "US10486330B2",
+      "title": "Method of reinforced cementitious construction by high speed extrusion printing and apparatus for using same",
+      "assignee": "Armatron Systems LLC",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/US10486330B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Print a wall section and core it across the layer joints, not along them",
+    "Measure stiffening on the real mix at the intended plant temperature and compare it with the layer interval",
+    "Print the same element twice and compare dimensions and joint strength, because reproducibility is what a factory sells"
+   ],
+   "sources": [
+    "us10486330"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "An architectural panel or a structural unit with cast-in items and a face the client will inspect",
+   "prefer": "wet-cast-forms-vibration",
+   "why": "The form sets the face and everything is placed by hand before casting. Buy capacity in moulds and attack the cure separately."
+  },
+  {
+   "if": "A high-volume, unreinforced product such as block, paver or kerb",
+   "prefer": "dry-cast-vibro-compaction",
+   "why": "A seven-second cycle with immediate demould replaces hundreds of forms, and the mix is cheap. Finish is the price."
+  },
+  {
+   "if": "A repeating floor or roof element sold by span",
+   "prefer": "slipform-extrusion-hollowcore",
+   "why": "One tensioning operation serves a whole bed and there is no mould to strip; the capital is a bed and a machine."
+  },
+  {
+   "if": "Congested reinforcement, deep narrow sections, or a plant trying to remove patching labour",
+   "prefer": "self-consolidating-no-vibration",
+   "why": "The mix fills what a poker cannot reach and the face leaves the form finished. In exchange the mix becomes a controlled formulation."
+  },
+  {
+   "if": "An existing yard that needs one more form turn a day without a boiler",
+   "prefer": "controlled-temperature-maturity-cure",
+   "why": "Blankets or heated forms on a measured profile, stripped on maturity, are retrofittable and give a record per unit."
+  },
+  {
+   "if": "An unreinforced product where a substantiated CO2 figure is part of the sale",
+   "prefer": "carbonation-curing",
+   "why": "Hours rather than days in the published examples, at modest pressure, but carbonation removes the alkalinity that protects steel, so keep it to unreinforced units."
+  },
+  {
+   "if": "A lightweight, insulating walling product rather than a structural one",
+   "prefer": "autoclaved-aerated-concrete",
+   "why": "The gassing reaction is the product; cutting green gives the whole size range from one mould and the autoclave finishes the chemistry."
+  },
+  {
+   "if": "One-off or low-volume geometry where a mould would cost more than the element",
+   "prefer": "printed-elements-extrusion",
+   "why": "No mould at any volume, and indoors the weather and ground problems disappear. Treat reinforcement and the layer joint as unresolved."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Carbonation curing of reinforced precast with a protected steel system",
+   "why_thin": "The chemistry that gives the strength also removes the alkalinity that passivates steel, so every published commercial route keeps carbonation to unreinforced products. Nobody has published a reinforced precast product cured this way with a corrosion case to match, and the market for precast is overwhelmingly reinforced.",
+   "source": "us9221027"
+  },
+  {
+   "idea": "Maturity-controlled curing applied to a dry-cast block plant's racked chamber rather than to wet-cast units",
+   "why_thin": "The curing-control patents are written around blankets and heated forms on individual units, and the block trade controls its chamber by time and temperature set points alone. A block plant's output is chamber turns, so the same equivalent-age argument should apply, and no published work makes it.",
+   "source": "us8855803"
+  },
+  {
+   "idea": "Programmable vibration amplitude on wet-cast form vibrators",
+   "why_thin": "The block machine trade has had amplitude varied through the cycle since 1990 because the vibrating mass changes as the mould fills; a wet-cast form passes through the same change as it is filled, and vibration there is still a person with a poker and a judgement.",
+   "source": "us4978488"
+  },
+  {
+   "idea": "Slipform extrusion of sections other than hollow-core floors",
+   "why_thin": "The machines form a voided slab on a prestressing bed and the whole patent family is about slab geometry and core feed. The underlying trick, holding an unsupported void in zero-slump concrete behind a moving tip, is not specific to floors, and nothing published extends it to walls or columns.",
+   "source": "us4943219"
+  },
+  {
+   "idea": "A printed element with a conventional reinforcement cage",
+   "why_thin": "Published printing routes work around reinforcement with fabric sleeves, nets and grooves for bars added later. Printing around a pre-placed cage would keep the code route that precast already has, and the patent record shows workarounds rather than attempts.",
+   "source": "us10486330"
+  },
+  {
+   "idea": "Aerated concrete hardened without an autoclave",
+   "why_thin": "The autoclave is the plant's largest capital item, its statutory inspection burden and its hydrogen and pressure hazard, and the schedule in the published patent is 8.5 to 12 hours at 173 to 187 degrees C. Alternatives would change the product's economics entirely, and the published schedules all end in a pressure vessel.",
+   "source": "ep2602234"
+  },
+  {
+   "idea": "Published yield and scrap figures for precast plants",
+   "why_thin": "AP-42 quantifies dust to three decimal places per tonne and says nothing about rejected units, and the patents quantify cycles and temperatures but never scrap. A trade whose economics are mould turns and rejects publishes neither, which is why the balances on this page are estimates.",
+   "source": "epa-ap42-concrete"
+  }
+ ],
+ "source_list": {
+  "epa-ap42-concrete": {
+   "title": "11.12 Concrete Batching",
+   "publisher": "AP-42 emission factor section, US Environmental Protection Agency; the page is marked 6/06",
+   "year": 2006,
+   "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s12.pdf"
+  },
+  "us4943219": {
+   "title": "Hollow core concrete extruder",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US4943219A, Fabcon Inc)",
+   "year": 1990,
+   "url": "https://patents.google.com/patent/US4943219A/en"
+  },
+  "us4978488": {
+   "title": "Concrete block molding machine having continuously driven vibrating shaft mechanism which can be programmably vibrated and method of programmably vibrating such machines",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US4978488A, Besser Co)",
+   "year": 1990,
+   "url": "https://patents.google.com/patent/US4978488"
+  },
+  "us5919300": {
+   "title": "Dispersing agent for high-flow or self-compacting concrete",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US5919300A, Sika AG vorm. Kaspar Winkler & Co; current assignee listed as Sika Schweiz AG)",
+   "year": 1999,
+   "url": "https://patents.google.com/patent/US5919300A/en"
+  },
+  "us8855803": {
+   "title": "Method for electronic temperature controlled curing of concrete and accelerating concrete maturity or equivalent age of precast concrete structures and objects",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US8855803B2, Romeo Ilarian Ciuperca; a later assignment to Greencraft LLC is shown)",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8855803"
+  },
+  "us9221027": {
+   "title": "Curing systems for materials that consume carbon dioxide and method of use thereof",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US9221027B2, Solidia Technologies Inc; current assignee listed as Carbicrete Inc)",
+   "year": 2015,
+   "url": "https://patents.google.com/patent/US9221027B2/en"
+  },
+  "ep2602234": {
+   "title": "Method for manufacturing of products from autoclaved aerated concrete and composition of autoclaved aerated concrete",
+   "publisher": "European Patent Office, via Google Patents (EP2602234A1, Vilnius Gediminas Technical University)",
+   "year": 2013,
+   "url": "https://patents.google.com/patent/EP2602234A1/en"
+  },
+  "us10486330": {
+   "title": "Method of reinforced cementitious construction by high speed extrusion printing and apparatus for using same",
+   "publisher": "US Patent and Trademark Office, via Google Patents (US10486330B2, Armatron Systems LLC)",
+   "year": 2019,
+   "url": "https://patents.google.com/patent/US10486330B2/en"
+  }
+ }
+}
