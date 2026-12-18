@@ -21,7 +21,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '46'
+V = '47'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -214,7 +214,7 @@ def ask_form(rows=5, note=True, ctx_attr='', btn='Get my briefing', ph='Example:
 
 body = f'''<section class="ask-top"><div class="wrap ask-w">
 <div class="ask-main">
-<p class="kick" id="akick">Scale-up assistant<span class="beta">Beta</span></p>
+<p class="kick" id="akick">Scale-up decision engine<span class="beta">Beta</span></p>
 <h1 class="ask-h" id="ah1">Ask about your <em>scale-up</em></h1>
 <p class="ask-l" id="alede">A sourced briefing in about a minute: a verdict, the numbers, the closest real cases.</p>
 {ask_form()}</div>
@@ -232,10 +232,10 @@ body = f'''<section class="ask-top"><div class="wrap ask-w">
 HEAD = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}">' + ts
 ACC = f'\n<div id="ftacc" data-api="{esc(api)}" data-sitekey="{esc(site_key)}" hidden></div><script src="/assets/js/briefmap.js?v={V}" defer></script><script src="/assets/js/me.js?v={V}" defer></script>'
 TAIL = ACC + f'\n<script src="/assets/js/ask.js?v={V}" defer></script>'
-gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up assistant',
+gen.page('/ask/', 'Ask about your scale-up: a free deep tech scale-up decision engine',
          f'Ask a question about scaling deep tech from lab to plant. Answers are grounded in four books, {NCASE} public cases and published audits, with every point linked to its source.',
          body, cur='/ask/', head=HEAD, tail=TAIL,
-         ld=[{'@type': 'WebApplication', 'name': 'Scale-up assistant', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
+         ld=[{'@type': 'WebApplication', 'name': 'Scale-up decision engine', 'url': SITE + '/ask/', 'applicationCategory': 'BusinessApplication',
               'operatingSystem': 'Any', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}])
 import shutil
 # The docked assistant panel, fetched by /assets/js/dock.js the first time a visitor opens it on any page.
@@ -303,7 +303,7 @@ rbody = f'''<section class="hero lib-hero ask-hero"><div class="wrap">
 <li><b>The numbers, checked</b>: capex, cost per unit, ramp-up and the rest, rerun with the <a href="/calc/">published calculators</a> and marked plausible, optimistic, unsupported or inconsistent.</li>
 <li><b>A gate-by-gate view</b> of what the document shows and what is missing for its stage, against <a href="/read/gates/">Tesh&rsquo;s Five Gates</a>.</li>
 <li><b>A downloadable review</b> you can take into the meeting.</li></ul>
-<p>It works from the same sources as the <a href="/ask/">scale-up assistant</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
+<p>It works from the same sources as the <a href="/ask/">scale-up decision engine</a> and no others. It is a first, sceptical read by an AI model, not investment, legal or safety advice: check the sources before relying on it.</p></div></section>'''
 gen.page('/review/', 'Red-team review: a free sceptical read of your scale-up deck, plan or TEA',
          f'Upload a deck, plan, techno-economic analysis or grant application and get a red-team review: claims tested against {NCASE} cases and public reports, numbers rerun with published calculators, readiness against five gates. Free; your document is not stored.',
          rbody, cur='/review/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/review.js?v={V}" defer></script>',

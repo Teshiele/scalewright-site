@@ -634,8 +634,8 @@ const MAX_ROUNDS = 4;
 // written to a clock, not to a round count: research gets RESEARCH_MS, and if it overruns, the
 // model is asked to write its answer from what it has within ANSWER_MS. Without this a single
 // question could sit in the browser for ten minutes and then fail, which is what it did.
-const RESEARCH_MS = 60000;
-const ANSWER_MS = 35000;
+const RESEARCH_MS = 50000;
+const ANSWER_MS = 60000;
 // Every page the model actually opened in this request, so a url it wrote from memory can be
 // told apart from one it read. Server tools answer inside the response, so the urls are in the blocks.
 export function openedUrls(content, into = new Set()) {

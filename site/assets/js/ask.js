@@ -448,7 +448,7 @@
     var fu = FU.length ? '<div class="afu"><h2 class="side-h">Ask next</h2>' + FU.map(function (f) {
       return '<button type="button" class="afq" data-q="' + esc(f.question) + '">' + esc(f.question) + (f.why ? '<span class="afw">' + esc(f.why) + '</span>' : '') + '</button>'; }).join('') + '</div>' : '';
     var detail = j.blocks.length ? '<details class="adetail"><summary>Read the full reasoning</summary>' + blocks(j) + '</details>' : '';
-    var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up assistant. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
+    var top = sh ? '<p class="ashared">A briefing shared from First Tonne, the free scale-up decision engine. <a href="#aform" class="aown">Ask your own question</a></p>' : '';
     var asked = sh && j.q ? '<p class="aasked"><span class="k">Question</span>' + esc(j.q) + '</p>' : '';
     out.innerHTML = top + '<div class="agrid"><article class="aans" id="aans"><p class="kick">' + (sh ? 'Shared briefing' : 'Briefing') + '</p><h2>' + esc(j.title) + '</h2>' + asked + footprint(j) + factsLine(j) +
       (j.seat && SEATN[j.seat] ? '<p class="aseat">Written for: <b>' + SEATN[j.seat] + '</b>' + (state.role || sh ? '' : ' <span class="mute">(from your question; pick a seat above to change it)</span>') + '</p>' : '') +
@@ -549,7 +549,7 @@
     j.blocks.forEach(function (b) { t += (b.kind === 'heading' ? '\n' + b.text.toUpperCase() : b.kind === 'para' ? b.text : '- ' + b.text) + '\n'; });
     t += '\nSources\n' + j.sources.map(function (s) { return '[' + s.n + '] ' + s.label + ' ' + (/^https?:/.test(s.url) ? s.url : location.origin + s.url); }).join('\n');
     if (state.share) t += '\n\nRead it online: ' + state.share.url;
-    return t + '\n\nFrom the scale-up assistant at ' + location.origin + '/ask/ (AI-written; check the sources).';
+    return t + '\n\nFrom the First Tonne scale-up decision engine at ' + location.origin + '/ask/ (AI-written; check the sources).';
   }
   function copy() {
     var b = $('#acopy'); navigator.clipboard.writeText(plain(state.last)).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
@@ -595,7 +595,7 @@
       (j.questions.length ? '<h2>' + esc(j.questions_title) + '</h2><ol>' + j.questions.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ol>' : '') +
       (j.red_flags.length ? '<h2>Red flags</h2><ul>' + j.red_flags.map(function (q) { return '<li>' + cite(q) + '</li>'; }).join('') + '</ul>' : '') +
       '<h2>Sources</h2><ol class="m">' + j.sources.map(function (s) { return '<li><a href="' + esc(abs(s.url)) + '">' + esc(s.label) + '</a></li>'; }).join('') + '</ol>' +
-      '<p class="m"><b>Prepared with First Tonne</b>, the free scale-up assistant at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
+      '<p class="m"><b>Prepared with First Tonne</b>, the free scale-up decision engine at ' + location.origin + '/ask/. Written by an AI model from the sources listed; check them before relying on it. Not investment, legal or engineering advice.</p></body></html>';
     var url = URL.createObjectURL(new Blob(['﻿', doc], { type: 'application/msword' }));
     var l = document.createElement('a'); l.href = url; l.download = 'Board-paper-' + j.title.replace(/[^\w\- ]+/g, '').slice(0, 50).trim().replace(/\s+/g, '-') + '.doc';
     document.body.appendChild(l); l.click(); l.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
@@ -706,7 +706,7 @@
     }).catch(function (e) { out.innerHTML = '<div class="ai"><p class="mb0">' + esc(e.message) + ' <a href="/ask/">Ask your own question</a>.</p></div>'; });
   }
 
-  var STEPS = ['Searching the four books, the case library and the outside studies', 'Reading the full text of the government reports', 'Running the calculators on your numbers', 'Weighing the evidence and writing the verdict', 'Checking every source and number'];
+  var STEPS = ['Searching the library: coded cases, field guides and outside studies', 'Reading the full text of the government reports', 'Running the calculators on your numbers', 'Weighing the evidence and writing the verdict', 'Checking every source and number'];
   /* While the engine works, the form gives way to a working panel in the same place and at the same height,
      so nothing on the page moves. It shows the question being answered, honest progress, and one sourced
      finding at a time from the outside evidence, so the wait is worth something on its own. */
@@ -790,4 +790,12 @@
         fail(esc(err.message && err.message !== 'check' ? err.message : 'The bot check did not complete. Please try again.') + ' <a href="/cases/match/">Find similar cases instead</a>.');
       }).then(function () { clearTimeout(lateT); btn.disabled = false; state.ctl = null; if (state.cancelled) ta.focus(); });
   }
+  /* Sent here from the home page to sign in first: carry on with the question they already asked. */
+  try {
+    if (sessionStorage.getItem('ft-ask-go')) {
+      sessionStorage.removeItem('ft-ask-go');
+      var goT = $('#aq', F);
+      if (goT && goT.value.trim() && localStorage.getItem('ft-sess')) setTimeout(function () { F.requestSubmit(); }, 300);
+    }
+  } catch (e) {}
 })();

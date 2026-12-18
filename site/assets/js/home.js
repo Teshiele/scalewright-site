@@ -44,7 +44,7 @@
     if (!signedIn()) {
       e.preventDefault(); e.stopImmediatePropagation();
       var on0 = $$('.fh-job[aria-pressed="true"]').map(function (b) { return b.textContent; });
-      try { sessionStorage.setItem('ft-ask', ta.value.trim() + (on0.length ? '\n\nHelp me most with: ' + on0.join(', ') + '.' : '')); } catch (x) {}
+      try { sessionStorage.setItem('ft-ask-go', '1'); sessionStorage.setItem('ft-ask',ta.value.trim() + (on0.length ? '\n\nHelp me most with: ' + on0.join(', ') + '.' : '')); } catch (x) {}
       var role = (D.seats[sel.value] || {}).role;
       location.href = '/me/?next=' + encodeURIComponent('/ask/' + (role ? '?role=' + role : ''));
       return;
