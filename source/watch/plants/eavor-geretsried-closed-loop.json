@@ -1,0 +1,68 @@
+{
+ "slug": "eavor-geretsried-closed-loop",
+ "name": "Eavor-Loop Geretsried closed-loop geothermal plant",
+ "org": "Eavor Technologies, through Eavor GmbH",
+ "tech": "Closed-loop geothermal: multilateral wells sealed with the company's Rock-Pipe method, circulating by thermosiphon, for combined heat and power",
+ "sector": "geothermal",
+ "country": "Germany",
+ "place": "Geretsried, Bavaria",
+ "lat": 47.86,
+ "lon": 11.47,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "Four Eavor-Loops rated 64 MW thermal and 8 MW electrical in combination, as reported by POWER Magazine; ThinkGeoEnergy gives about 64 MW thermal and 8.2 MW electrical as the site target. Two vertical wells have been drilled, each with six horizontal laterals, twelve in all, with about 16 km of continuous wellbore per lateral pair.",
+ "target": "Full output from four loops supplying heat and power to the local municipality; no date for the remaining loops has been published",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "ramp-up",
+  "timing",
+  "policy",
+  "financing"
+ ],
+ "why": "The first closed-loop geothermal project to deliver power to a commercial grid, and the first operational deployment of multilateral Eavor-Loop wells, both by the company's own account. Closed-loop geothermal matters because it does not depend on finding a permeable reservoir, so in principle it works anywhere; the open question has always been whether enough heat can be moved through sealed pipe to pay for the drilling. Geretsried is the first place where that question has a commercial answer rather than a modelled one.",
+ "updates": [
+  {
+   "date": "2025-12-04",
+   "status": "ramping",
+   "text": "Eavor reported first electricity generation at Geretsried and the start of supply to the grid, which it described as partial commercial operation, so the site is not at full capacity. ThinkGeoEnergy gives the site target as about 64 MW thermal and 8.2 MW electrical, and states no loop count completed against planned, no heat offtake agreement and no schedule for the remaining loops.",
+   "src": [
+    "tge-2025"
+   ]
+  },
+  {
+   "date": "2026-01-08",
+   "status": "ramping",
+   "text": "POWER Magazine reported that power was delivered to the commercial grid on 4 December 2025 and set out the project record: construction began in October 2022, drilling in July 2023 and power plant commissioning ran through late 2024. The design is two vertical wells each with six horizontal laterals, twelve in total, with about 16 km of continuous wellbore per lateral pair, and four Eavor-Loops rated together at 64 MW thermal and 8 MW electrical. Funding includes a 91.6 million euro European Commission Innovation Fund grant and feed-in tariffs of about 250 euro per MWh. Eavor claims to be the first company to deliver closed-loop geothermal power to a commercial grid and the first to deploy multilateral Eavor-Loop wells operationally.",
+   "src": [
+    "powermag-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tge-2025",
+   "title": "Eavor reports first electricity generation at pioneering geothermal project in Geretsried, Germany",
+   "publisher": "ThinkGeoEnergy",
+   "date": "2025-12-04",
+   "url": "https://www.thinkgeoenergy.com/eavor-reports-first-electricity-generation-at-pioneering-geothermal-project-in-geretsried-germany/"
+  },
+  {
+   "id": "powermag-2026",
+   "title": "Eavor's First-of-Its-Kind Closed-Loop Geothermal Project Produces Grid Power in Germany",
+   "publisher": "POWER Magazine",
+   "date": "2026-01-08",
+   "url": "https://www.powermag.com/eavors-first-of-its-kind-closed-loop-geothermal-project-produces-grid-power-in-germany/"
+  }
+ ],
+ "vendor": "The 64 MW thermal and 8 MW electrical ratings, the well and lateral counts, the wellbore length and both claims to be first are the company's own, reported by the trade press. Partial commercial operation is the company's own wording; no output figure in megawatt hours has been published.",
+ "seats": {
+  "investor": "A 91.6 million euro Innovation Fund grant and a roughly 250 euro per MWh feed-in tariff sit under the first revenue. Read the economics as supported, not proven.",
+  "board": "Three years from construction start to first power, with power plant commissioning a year before generation. Ask how many of the four loops are actually built before counting 8 MW.",
+  "cto-founder": "Closed loop removes reservoir risk and replaces it with drilling and heat transfer risk. This is the first site where that trade has a commercial number attached.",
+  "engineer": "Twelve laterals from two vertical wells, about 16 km of continuous wellbore per pair, circulating by thermosiphon with no downhole pump. Heat transfer area is bought with drilled metres.",
+  "scientist": "Sealed-wellbore heat extraction at this length is being measured against field data for the first time rather than against a model.",
+  "policy": "European public money funded the first closed-loop geothermal power on a commercial grid. The question for the next one is how much of the tariff it still needs."
+ },
+ "checked": "2026-12-18"
+}
