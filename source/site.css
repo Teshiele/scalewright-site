@@ -1674,7 +1674,8 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .rcard:not(.has-r) .rc-rh{display:none}
 .rcard:not(.has-r) .rc-routes{display:none}
 .rnone{color:var(--soft);padding:18px 0}
-.rind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 22px}
+.rind{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 0}
+.rind+p .btn,.rind+p{margin-top:28px}
 .rind-h{font-family:Plex,monospace!important;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .rind a{font-size:13.5px;color:var(--soft);text-decoration:none;border:1px solid #1E2733;border-radius:999px;padding:5px 11px}
 .rind a:hover{border-color:rgba(46,233,255,.5);color:var(--paper)}
