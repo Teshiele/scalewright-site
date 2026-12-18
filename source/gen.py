@@ -83,6 +83,8 @@ def ld_base():
       'knowsAbout':['Deep tech scale-up','Technology commercialisation','Lab to market','Pilot plants','First-of-a-kind (FOAK) plants','Process scale-up','Technology readiness levels','Stage-gate investment decisions','Techno-economic analysis'],
       'sameAs':same}
     if CFG['photo']: person['image']=SITE+CFG['photo']
+    # Beta (Tesh, 18 Dec 2026): no founder name in the search profile tag; the id stays so references still resolve.
+    if globals().get('BETA_ANON'): person={'@type':'Organization','@id':SITE+'/#person','name':BRAND,'url':SITE+'/'}
     book={'@type':'Book','@id':SITE+'/#book','name':BOOK_TITLE,'alternateName':'First of a Kind','author':{'@id':SITE+'/#person'},
       'url':SITE+'/book/','image':SITE+'/assets/img/og.jpg','inLanguage':'en',
       'description':'A field guide to everything that breaks between the first working prototype and the first plant that pays for itself, for deep tech investors, CTOs, engineers and scientists.',
@@ -845,7 +847,7 @@ page('/privacy/','Privacy notice',
  'How this site handles your personal data.',
 f'''<section><div class="wrap prose"><p class="kick">Privacy notice</p><h1 class="display" style="font-size:clamp(48px,7vw,88px)">Privacy</h1>
 <p class="mute small">Last updated: 17 December 2026</p>
-<p>First Tonne (FirstTonne.com) is run by Teshiele Devprasad. This notice explains what personal data the site collects and what happens to it.</p>
+<p>This notice explains what personal data First Tonne (FirstTonne.com) collects and what happens to it.</p>
 <h2>What we collect</h2>
 <p>As little as we can. There are no advertising or tracking cookies. While First Tonne is in beta, most of it needs a free account, and what that account keeps is set out under Your account below. The books, the scorecard and the pages about the site are open without one. Our web host keeps standard server logs (such as IP address and pages requested) for security and to keep the site running.</p>
 <p>The online reader remembers your theme and text size in your own browser (local storage). That setting never leaves your device.</p>

@@ -90,8 +90,9 @@ jobs:
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           ANTHROPIC_ADMIN_KEY: ${{ secrets.ANTHROPIC_ADMIN_KEY }}
           ANTHROPIC_KEY_ID: ${{ secrets.ANTHROPIC_KEY_ID }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
         run: |
-          for k in RESEND_API_KEY GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET ADMIN_TOKEN ANTHROPIC_ADMIN_KEY ANTHROPIC_KEY_ID; do
+          for k in RESEND_API_KEY GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET ADMIN_TOKEN ANTHROPIC_ADMIN_KEY ANTHROPIC_KEY_ID ALERT_TO; do
             v="${!k}"
             if [ -n "$v" ]; then printf '%s' "$v" | npx wrangler secret put "$k" >/dev/null && echo "$k set."; else echo "$k not saved in GitHub yet, skipped."; fi
           done
