@@ -47,12 +47,14 @@ PER_IP_DAY = "6"
 # later are a change here, not a rebuild. Per plan: AI answers (assistant and readouts) a day and an hour,
 # red-team reviews a day, and US dollars of AI a month. The service-wide caps above and below still apply.
 DEFAULT_PLAN = "beta"
-PLANS = '{"beta":{"label":"Beta","ask_day":10,"ask_hour":5,"review_day":3,"month_usd":0.75}}'
+PLANS = '{"beta":{"label":"Beta","ask_day":10,"ask_hour":5,"review_day":3,"month_usd":0.75,"kit_month":2}}'
 # "yes": the assistant, the red-team review and the AI readout answer signed-in readers only.
 SIGNIN_FOR_AI = "yes"
 # Red-team document reviews (about USD 0.2-0.4 each): a separate, small daily allowance.
 REVIEW_CAP = "5"
 REVIEW_PER_IP = "2"
+# Funding application kits (about USD 0.3-0.5 each): per account a month comes from the plan (kit_month), plus a site-wide daily ceiling.
+KIT_CAP = "6"
 
 # Email sign-in sends from this address (the domain must be verified in Resend). Secret: RESEND_API_KEY.
 MAIL_FROM = "First Tonne <hello@firsttonne.com>"

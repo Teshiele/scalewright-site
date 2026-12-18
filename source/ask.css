@@ -158,3 +158,22 @@ a.cite:hover{background:var(--o);color:#07090D}
 .ftal-opt h4 .ftal-tag{white-space:nowrap}
 .ftal-ok{color:#3DDC97;margin:0}
 @media (max-width:640px){.ftal-two{grid-template-columns:1fr}.ftal{padding:16px 14px}}
+/* funding application kit (/funding/kit/) */
+.kprice{margin:6px 0 22px;font-size:16px}.kprice b{color:var(--paper)}.kfree{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;border:1px solid var(--o);color:var(--o);font:500 13px/1.4 Plex,monospace}
+.kform .kgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;margin-bottom:18px}
+@media (max-width:860px){.kform .kgrid{grid-template-columns:1fr}}
+.kform label.small{display:block;margin:12px 0 6px;color:var(--soft)}
+.kform select,.kform input{width:100%;font:400 16px/1.4 Grotesk,sans-serif;color:var(--paper);background:var(--ink);border:1px solid var(--line);border-radius:2px;padding:11px 12px}
+.kform select:focus,.kform input:focus{outline:none;border-color:var(--o)}
+.kform textarea{min-height:90px;font-size:16px}
+.kform .krow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kform .req{font:500 11px Plex,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--o);margin-left:6px}
+.kform .kproj{padding:12px 14px;border:1px dashed var(--line);border-radius:10px;margin-bottom:6px}
+mark.kadd{background:rgba(255,196,0,.18);color:inherit;border-bottom:1px dashed #E3A700;padding:0 2px;border-radius:2px}
+.kans .ksec{scroll-margin-top:90px}
+.kchecks{list-style:none;padding:0;margin:10px 0 0}.kchecks li{margin:6px 0;font-size:15px}
+.kwps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.kwp{border:1px solid var(--line);border-left:3px solid var(--o);border-radius:6px;padding:12px 14px}
+.kwp ul{margin:6px 0;padding-left:18px}.kwph{margin:0 0 6px}.kwpn{font:600 12px Plex,monospace;letter-spacing:.1em;color:var(--o)}
+.kpay{margin:16px 0;padding:14px 16px;border:1px solid var(--line);border-radius:12px}.kpay .mrow{margin-top:10px;gap:10px;justify-content:flex-start}
+.kadds ol{padding-left:20px}.kadds li{margin:4px 0}

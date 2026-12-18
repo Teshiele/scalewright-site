@@ -52,9 +52,14 @@ export const spentThisMonth = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FR
 export const spentToday = (env) => sum(env, 'SELECT SUM(cost_micros) AS c FROM usage_log WHERE day = ?', today());
 // Brief drafting and brief routing are always free and never count toward a reader's allowance,
 // and nor does a run that failed. Everything else (briefings, reviews, shortlists, matches) does.
-export const FREE_KINDS = ['ask_failed', 'brief', 'brief-route'];
+// The funding kit has its own monthly count on the plan, so it stays out of the allowance too.
+export const FREE_KINDS = ['ask_failed', 'brief', 'brief-route', 'kit'];
 export const accountSpentThisMonth = (env, acct) =>
-  (acct ? sum(env, "SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ? AND kind NOT IN ('ask_failed', 'brief', 'brief-route')", month(), acct) : Promise.resolve(0));
+  (acct ? sum(env, "SELECT SUM(cost_micros) AS c FROM usage_log WHERE mon = ? AND acct = ? AND kind NOT IN ('ask_failed', 'brief', 'brief-route', 'kit')", month(), acct) : Promise.resolve(0));
+// How many runs of one kind, for an account this month or across the site today.
+export const countKind = (env, kind, { acct, mon, day } = {}) => (acct
+  ? sum(env, 'SELECT COUNT(*) AS c FROM usage_log WHERE kind = ? AND acct = ? AND mon = ?', kind, acct, mon || month())
+  : sum(env, 'SELECT COUNT(*) AS c FROM usage_log WHERE kind = ? AND day = ?', kind, day || today()));
 
 // The reply a reader gets at their allowance: a code the page turns into the two-option panel.
 export const ALLOWANCE_MSG = 'You have used this month’s free AI allowance. Sending a brief to manufacturers stays free. Your allowance resets on the 1st.';

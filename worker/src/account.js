@@ -147,7 +147,7 @@ function cleanProject(p) {
     },
     gates,
     briefings: (Array.isArray(p.briefings) ? p.briefings : []).slice(0, 40).map((b) => ({
-      title: clip(b.title, 160), headline: clip(b.headline, 90), kind: b.kind === 'review' ? 'review' : 'briefing',
+      title: clip(b.title, 160), headline: clip(b.headline, 90), kind: ['review', 'kit'].includes(b.kind) ? b.kind : 'briefing',
       date: /^\d{4}-\d{2}-\d{2}$/.test(b.date || '') ? b.date : '', link: /^\/b\/[\w-]{6,20}$/.test(b.link || '') ? b.link : '', q: clip(b.q, 400),
     })).filter((b) => b.title),
   };

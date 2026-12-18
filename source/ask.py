@@ -178,7 +178,9 @@ idx = {w: [math.log(1 + (N - len(p) + .5) / (len(p) + .5)), [x for pair in p for
 # chapters (from cases.py) and the catalogue the model may name
 kb = {'version': V, 'stop': sorted(STOP), 'avgdl': avg, 'dl': dl, 'idx': idx, 'chunks': chunks,
       'jobs': {k: {'role': r, 'title': t, 'instruction': ins} for r, k, t, _, ins in JOBS},
-      'roles': ROLE_LABEL, 'routes': ROUTES, 'scope': SCOPE}
+      'roles': ROLE_LABEL, 'routes': ROUTES, 'scope': SCOPE,
+      # Funding calls, so the funding kit (worker/src/kit.js) drafts against the call's own eligibility text.
+      'calls': [{k: c.get(k) for k in ('id', 'title', 'funder', 'region', 'kind', 'amount', 'who', 'stages', 'sectors', 'deadlines', 'rolling', 'note', 'url', 'source', 'checked')} for c in WCALLS]}
 os.makedirs(OUT + '/ask', exist_ok=True)
 json.dump(kb, open(OUT + '/ask/kb.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 kinds = collections.Counter(c['kind'] for c in chunks)
@@ -325,6 +327,73 @@ if api and os.path.exists(OUT + '/sitemap.xml'):
     sm = open(OUT + '/sitemap.xml').read()
     if f'<loc>{SITE}/review/</loc>' not in sm:
         open(OUT + '/sitemap.xml', 'w').write(sm.replace('</urlset>', f'<url><loc>{SITE}/review/</loc></url>\n</urlset>'))
+
+# ---------------- the /funding/kit/ page: funding application kit ----------------
+shutil.copy(os.path.join(HERE, 'kit.js'), OUT + '/assets/js/kit.js')
+import datetime as _dt
+_today = _dt.date.today().isoformat()
+def _nextdl(c):
+    f = [d for d in c['deadlines'] if d >= _today]
+    return min(f) if f else ('9999-12-31' if c['rolling'] else '')
+_live = sorted([c for c in WCALLS if _nextdl(c)], key=_nextdl)
+call_opts = ''.join(f'<option value="{esc(c["id"])}">{esc(c["title"])} ({esc(c["region"])}{", next deadline " + watch_build.fdate(_nextdl(c)) if not _nextdl(c).startswith("9") else ", rolling"})</option>' for c in _live)
+stage_opts = ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in L['stage'].items())
+sector_opts = ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k, v in sorted(L['sector'].items(), key=lambda kv: kv[1]))
+kbody = f"""<section class="hero lib-hero ask-hero"><div class="wrap">
+<p class="kick"><a href="/funding/">Funding calls</a> &middot; Application kit<span class="beta">Beta</span></p>
+<h1 class="display" style="font-size:clamp(40px,6.4vw,80px)">Write the scale-up case <em>funders score</em></h1>
+<p class="lede w">Pick a call, describe your project, and get a first draft of the sections reviewers judge hardest: work plan, milestones tied to real risks, risk register, readiness and path to market. Built from {NCASE} real scale-up cases and the public audits of where funded projects went wrong.</p>
+<p class="kprice"><b>USD 99 per application</b> when the beta ends. <span class="kfree">Free during the beta: 2 kits a month for each account.</span></p>
+<form class="aform kform" id="kform" data-api="{esc(api + '/kit' if api else '')}" data-sitekey="{esc(site_key)}" data-v="{V}">
+<div class="kgrid">
+<div class="kcol"><p class="ail">1. The call</p>
+<label for="kcall" class="small">Choose an open call</label>
+<select id="kcall"><option value="">Another call (name it below)</option>{call_opts}</select>
+<div id="kother"><label for="kfunder" class="small">Funder and programme</label><input id="kfunder" maxlength="200" placeholder="Example: Innovate UK Smart Grants, or your national agency"></div>
+<details class="aintake"><summary><b>Paste what the call asks for</b> <span class="mute">optional, sharpens the draft</span></summary>
+<label for="kcrit" class="sr">Call criteria</label><textarea id="kcrit" rows="6" maxlength="8000" placeholder="The scope, eligibility and the scoring criteria from the call document."></textarea></details>
+</div>
+<div class="kcol"><p class="ail">2. Your project</p>
+<div class="kproj" id="kproj" hidden><label for="kpick" class="small">Start from a saved project</label><select id="kpick"><option value="">Choose a project file</option></select></div>
+<div class="krow"><div><label for="kname" class="small">Project name</label><input id="kname" maxlength="120" placeholder="Working name"></div>
+<div><label for="kstage" class="small">Stage</label><select id="kstage"><option value="">Choose</option>{stage_opts}</select></div>
+<div><label for="ksector" class="small">Sector</label><select id="ksector"><option value="">Choose</option>{sector_opts}</select></div></div>
+<label for="ktech" class="small">The technology and what it makes <span class="req">required</span></label>
+<textarea id="ktech" rows="4" maxlength="1500" placeholder="What it is, how it works, what it replaces, and why it matters."></textarea>
+<label for="kwork" class="small">What the money would pay for <span class="req">required</span></label>
+<textarea id="kwork" rows="3" maxlength="1500" placeholder="The work, the scale you move to, and what you will have at the end."></textarea>
+<details class="aintake"><summary><b>Results, team, partners, budget, timeline</b> <span class="mute">optional, fewer gaps to fill later</span></summary>
+<label for="knum" class="small">Results and numbers so far</label><textarea id="knum" rows="3" maxlength="1200" placeholder="Yields, purity, run hours, scale reached, cost per unit, letters of intent."></textarea>
+<label for="kteam" class="small">The team</label><textarea id="kteam" rows="2" maxlength="800" placeholder="Who leads the technical work and the scale-up, and their track record."></textarea>
+<label for="kpart" class="small">Partners in place</label><input id="kpart" maxlength="600" placeholder="Universities, pilot plants, manufacturers, customers">
+<div class="krow"><div><label for="kbud" class="small">Budget asked</label><input id="kbud" maxlength="300" placeholder="Example: EUR 2.1 million over 24 months"></div>
+<div><label for="ktime" class="small">Timeline</label><input id="ktime" maxlength="300" placeholder="Example: 24 months from June 2027"></div></div>
+</details></div></div>
+<div class="mrow"><span class="small mute">Takes one to two minutes. You need to be signed in.</span><button class="btn" type="submit">Draft my application</button></div>
+<div id="ktsw" class="tsw"></div>
+<p class="small mute mb0">What you type is sent once to write the draft and is not stored, by {gen.BRAND_DOMAIN} or anyone else. Leave out anything you could not share with an outside adviser. The draft is a starting point: check every claim, fill every [ADD: &hellip;] placeholder, and follow the funder&rsquo;s own template and rules.</p>
+</form></div></section>
+<section class="tight" id="kres" hidden><div class="wrap"><div id="kout"></div></div></section>
+<section class="alt tight"><div class="wrap prose"><h2>What you get</h2>
+<ul><li><b>Fit to the call</b>: stage, sector, region and applicant type checked against the call&rsquo;s own eligibility text, with gaps named.</li>
+<li><b>A project summary</b> in your voice, ready to edit.</li>
+<li><b>Objectives and work packages</b> with tasks, deliverables and timing.</li>
+<li><b>Milestones tied to real risks</b>: each one a go or no-go test that says which risk it retires, the thing public audits most often find missing.</li>
+<li><b>A risk register</b> built from what went wrong in similar cases and your route&rsquo;s known traps, with sources.</li>
+<li><b>Readiness and path to market</b>: the gate you are at, the gate the work reaches, the evidence reviewers will look for, and the partners who would de-risk it.</li>
+<li><b>Budget categories and reviewer questions</b>, with how to justify and answer each.</li>
+<li><b>A checklist of every gap to fill</b>, and a Word file to take into your funder&rsquo;s template.</li></ul>
+<p>It never invents your numbers. Where the draft needs a fact you did not give, it leaves a marked placeholder, so you can see exactly what a reviewer will look for. It is a first draft by an AI model, not grant-writing, legal or investment advice.</p>
+<h2>Price</h2><p>USD 99 per application once the beta ends. During the beta each account gets 2 kits a month, free. Sending a brief to manufacturers, labs and R&amp;D houses stays free, always.</p></div></section>"""
+gen.page('/funding/kit/', 'Funding application kit: draft the scale-up sections of your grant application',
+         f'Pick an open grant or loan call, describe your project, and get a first draft of the work plan, risk-based milestones, risk register, readiness and path to market, built from {NCASE} real scale-up cases and public audits. USD 99 per application; free during the beta.',
+         kbody, cur='/funding/', head=HEAD, tail=ACC + f'\n<script src="/assets/js/kit.js?v={V}" defer></script>',
+         ld=[{'@type': 'WebApplication', 'name': 'Funding application kit', 'url': SITE + '/funding/kit/', 'applicationCategory': 'BusinessApplication',
+              'operatingSystem': 'Any', 'offers': {'@type': 'Offer', 'price': '99', 'priceCurrency': 'USD', 'description': 'Per application; free during the beta (2 a month per account).'}}])
+if os.path.exists(OUT + '/sitemap.xml'):
+    sm = open(OUT + '/sitemap.xml').read()
+    if f'<loc>{SITE}/funding/kit/</loc>' not in sm:
+        open(OUT + '/sitemap.xml', 'w').write(sm.replace('</urlset>', f'<url><loc>{SITE}/funding/kit/</loc></url>\n</urlset>'))
 
 # ---------------- the /me/ page: project files (shown only once email sign-in is switched on) ----------------
 shutil.copy(os.path.join(HERE, 'me.js'), OUT + '/assets/js/me.js')
@@ -516,7 +585,8 @@ if os.path.exists(ll_path):
     W += ['', '### Plant watch and funding calls', '',
           'A live tracker of first-of-a-kind plants being built now, each with its status, the gate it faces and a dated, sourced timeline; and open funding calls for scale-up work, by deadline. Checked weekly.', '',
           f'- [Plant watch]({SITE}/watch/): {len(WPLANTS)} plants on a world map, what moved, follow a plant (RSS: {SITE}/watch/feed.xml)',
-          f'- [Funding calls]({SITE}/funding/): {len(WCALLS)} open grants, loans and auctions with deadlines']
+          f'- [Funding calls]({SITE}/funding/): {len(WCALLS)} open grants, loans and auctions with deadlines',
+          f'- [Funding application kit]({SITE}/funding/kit/): pick an open call, describe the project, and get a first draft of the scale-up sections funders score (fit to the call, summary, objectives, work packages, milestones tied to the risks they retire, a risk register built from {NCASE} cases and public audits, readiness, path to market, budget categories, reviewer questions), with placeholders where facts are missing; USD 99 per application, free during the beta (2 a month per account), sign-in needed']
     for _p in sorted(WPLANTS, key=lambda p: p['name']):
         W.append(f'- [{_p["name"]}]({SITE}/watch/{_p["slug"]}/): {_p["org"]}, {_p["country"]}; status {_p["status"]}')
     if PFAMS: W += ['', '### Patent watch', '',

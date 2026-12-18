@@ -332,12 +332,14 @@ def build_pages(gen, OUT, SITE, head, api, sectors, fails, cases_by_slug):
                  f'<div><dt>Stages</dt><dd>{esc(", ".join(CALL_STAGES[s] for s in c["stages"]))}</dd></div></dl>'
                  + (f'<p class="small">{esc(c["note"])}</p>' if c.get('note') else '') +
                  f'<p class="small mute">Source: <a href="{esc(c["url"])}" rel="noopener">{esc(c["source"])}</a>. Checked {esc(fdate(c["checked"]))}.</p>'
+                 + f'<p class="small"><a href="/funding/kit/?call={esc(c["id"])}">Draft my application for this call &rarr;</a></p>'
                  + (f'<p><button type="button" class="pw-ics" data-id="{esc(c["id"])}" data-t="{esc(c["title"])}" data-dl="{nd}" data-u="{esc(c["url"])}">Add the deadline to my calendar</button></p>' if not nd.startswith('9') else '') +
                  '</article>')
     body = f'''<section class="hero lib-hero pw-hero"><div class="wrap">
 <p class="kick"><a href="/watch/">Plant watch</a> &middot; Funding</p>
 <h1 class="cs-h1">Open funding calls, <em>by deadline.</em></h1>
 <p class="lede w">Grants, loans and auctions for scale-up work, with who can apply and the date that matters. Checked every week.</p>
+<p class="fc-kit"><a class="btn" href="/funding/kit/">Draft your application</a> <span class="small mute">The funding kit drafts the work plan, risk-based milestones and risk register reviewers score. Free during the beta.</span></p>
 </div></section>
 <section class="tight pw-sec"><div class="wrap">
 <div class="pw-bar"><div class="pw-chips" role="group" aria-label="Filter calls"><button type="button" class="pw-chip on" data-f="all">All</button>{rchips}{stchips}</div></div>

@@ -61,6 +61,9 @@
       });
     },
   };
+  /* The signed-in reader's saved projects (empty when signed out), for pages that start from one, like the funding kit. */
+  window.FTACC.projects = function () { return sess() ? call('/me').then(function (me) { return me.projects || []; }).catch(function () { return []; }) : Promise.resolve([]); };
+  window.FTACC.signedIn = function () { return !!sess(); };
   function strip(p) { return { name: p.name, summary: p.summary, facts: p.facts, gates: p.gates, briefings: p.briefings }; }
 
   /* ---------- Plant watch: the plants this reader follows, kept with the account ---------- */
@@ -401,7 +404,7 @@
           '<div class="mrow"><input class="mnote" maxlength="600" placeholder="Evidence, owner or next step" value="' + esc(r.note || '') + '"><input class="mdate" type="date" value="' + esc(r.date || '') + '" aria-label="Target date"></div></div>'; }).join('') + '</div>' +
       '<div id="mwho"></div>' +
       ((p.briefings || []).length ? '<h2 class="side-h">Saved briefings and reviews</h2><ul class="mbr">' + p.briefings.map(function (b, i) {
-        return '<li><span class="small mute">' + esc(b.date) + ' · ' + (b.kind === 'review' ? 'Review' : 'Briefing') + '</span><br><b>' + (b.link ? '<a href="' + esc(b.link) + '">' + esc(b.title) + '</a>' : esc(b.title)) + '</b>' + (b.headline ? ': ' + esc(b.headline) : '') + (b.q ? '<br><span class="small mute">' + esc(b.q) + '</span>' : '') + ' <button type="button" class="linkbtn small" data-rm="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '') +
+        return '<li><span class="small mute">' + esc(b.date) + ' · ' + (b.kind === 'review' ? 'Review' : b.kind === 'kit' ? 'Funding kit' : 'Briefing') + '</span><br><b>' + (b.link ? '<a href="' + esc(b.link) + '">' + esc(b.title) + '</a>' : esc(b.title)) + '</b>' + (b.headline ? ': ' + esc(b.headline) : '') + (b.q ? '<br><span class="small mute">' + esc(b.q) + '</span>' : '') + ' <button type="button" class="linkbtn small" data-rm="' + i + '">Remove</button></li>'; }).join('') + '</ul>' : '') +
       '<div class="aact"><button class="btn sm" type="submit">Save</button><button type="button" class="btn sm ghost" id="mask">Ask about this project</button><a class="btn sm ghost" href="/review/">Review a document</a>' + (p.id ? '<button type="button" class="btn sm ghost" id="mrm">Delete project</button>' : '') + '</div><p class="small mute mb0" id="mfout" aria-live="polite"></p></form>';
     whoMakes(p);
     $$('.mgr').forEach(function (row) { $$('.arole', row).forEach(function (b) { b.addEventListener('click', function () { $$('.arole', row).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); }); });

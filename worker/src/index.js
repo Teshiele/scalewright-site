@@ -7,6 +7,7 @@ import DL from './downloads.json';
 import * as ASK from './ask.js';
 import * as SHARE from './share.js';
 import * as REVIEW from './review.js';
+import * as KIT from './kit.js';
 import * as ACC from './account.js';
 import * as METER from './meter.js';
 import * as SIGNAL from './signals.js';
@@ -328,7 +329,7 @@ export default {
           '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
           '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx), '/firm/dibs/extend': () => MK.dibsExtend(env, u, body),
           // Interest in paid AI, logged while nobody can pay in beta: 'pro' (Buyer Pro) or 'topup' (one-off top-up).
-          '/makers/interest': async () => { const w = body && body.what === 'topup' ? 'want-topup' : 'want-pro'; await INS.event(env, u.id, w, String(body && body.where || '').slice(0, 30)); return { ok: true }; } }[path];
+          '/makers/interest': async () => { const w = { topup: 'want-topup', 'kit-yes': 'kit-would-pay', 'kit-no': 'kit-would-not' }[body && body.what] || 'want-pro'; await INS.event(env, u.id, w, String(body && body.where || '').slice(0, 30)); return { ok: true }; } }[path];
         if (!F) return fail('Not found.', 404, origin);
         const r = await F();
         if (!r.error && ['/makers/search', '/brief/save', '/firm/respond', '/makers/shortlist', '/firm/capacity/save'].includes(path)) void wu(ctx, INS.event(env, u.id, path.slice(1).replace('/', '-')));
@@ -411,6 +412,43 @@ export default {
         await giveBack();
         console.log('review failed:', e && (e.status || ''), e && e.message);
         return fail('The reviewer is not available right now. Please try again in a few minutes.', 503, origin);
+      }
+    }
+    // Funding application kit: signed-in only, its own monthly count per account (it is a paid product in
+    // trial, so it does not draw on the free AI allowance) and a small site-wide daily ceiling.
+    if (path === '/kit') {
+      if (!ACC.on(env)) return fail('The funding kit needs an account, and sign-in is not switched on yet.', 503, origin);
+      const v = KIT.validate(body);
+      if (v.error) return fail(v.error, 400, origin);
+      const u = await reader(env, request);
+      if (!u) return fail(SIGN_IN, 401, origin);
+      const plan = ACC.planOf(env, u);
+      const ip = request.headers.get('CF-Connecting-IP') || '';
+      if (!(await turnstileOk(body.token, ip, env))) return fail('The bot check did not complete. Please try again.', 403, origin);
+      const perMonth = Number(plan.kit_month ?? env.KIT_PER_MONTH ?? 2), cap = +env.KIT_CAP || 6;
+      const mine = await METER.countKind(env, 'kit', { acct: u.id, mon: METER.month() });
+      if (mine >= perMonth) return fail(`You have used this month’s ${perMonth} funding kits on the ${plan.label} plan. They reset on the 1st.`, 429, origin, { code: 'kit-month' });
+      if (await METER.countKind(env, 'kit', { day: METER.today() }) >= cap) return fail('Today’s funding kits have all been used across the site. Please try again tomorrow.', 429, origin);
+      if (await METER.overMonthCap(env)) return fail('The funding kit has reached this month’s budget. It comes back next month.', 429, origin);
+      try {
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, ...(env.ANTHROPIC_BASE_URL ? { baseURL: env.ANTHROPIC_BASE_URL } : {}) });
+        const reports = await ASK.reportChunks(env.LIBRARY, 'public funding milestones oversight ' + REVIEW.keywords(v.tech + ' ' + v.work, 10).join(' '), 5);
+        const { src, params } = KIT.buildRequest(v, env.MODEL || 'claude-opus-5-5', env.KIT_EFFORT || 'medium', reports);
+        const res = await client.beta.messages.create(params, { timeout: 170000, maxRetries: 0 });
+        if (res.stop_reason === 'refusal') return fail('The kit could not draft this application. Please check the project is a scale-up project and try again.', 422, origin);
+        if (res.stop_reason === 'max_tokens') throw new Error('max_tokens');
+        const t = res.content.find((b) => b.type === 'text');
+        const out = KIT.clean(ASK.parseJson(t ? t.text : '{}'), src, v);
+        if (!out.work_packages.length || !out.risks.length) throw new Error('empty kit');
+        // Only counts are logged: never the project text or the call criteria.
+        void wu(ctx, METER.record(env, { kind: 'kit', model: params.model, usage: res.usage, acct: u.id, rounds: 1 }));
+        void wu(ctx, INS.event(env, u.id, 'kit', v.call ? v.call.id.slice(0, 30) : 'other'));
+        out.left = Math.max(0, perMonth - mine - 1); out.per_month = perMonth;
+        console.log('kit ok', JSON.stringify({ call: v.call ? v.call.id : 'other', chars: v.tech.length + v.work.length, usage: res.usage }));
+        return reply(out, 200, origin);
+      } catch (e) {
+        console.log('kit failed:', e && (e.status || ''), e && e.message);
+        return fail('The funding kit is not available right now. Please try again in a few minutes.', 503, origin);
       }
     }
     const isAsk = path === '/ask';
