@@ -124,7 +124,10 @@ for c in data['cases']:
     nums = '; '.join(f'{L["metric"].get(k, k)}: {v}' for k, v in m.items() if k not in ('approx', 'min', 'note'))
     t = (f'{c["title"]} ({c["org"]}, {c["country"]}, {c["years"]}). Technology: {c["tech"]}. Stage: {L["stage"][c["stage"]]}; decided at Gate {c["gate"]}; '
          f'outcome: {L["outcome"][c["outcome"]]}; what broke: {", ".join(L["fail"][f] for f in c["failures"])}.\n{c["summary"]}\n'
-         f'Lessons: {" ".join(c["lessons"])}\nQuestions to ask: {" ".join(c["questions"])}' + (f'\nNumbers: {nums}.' if nums else '') + (f' {m["note"]}' if m.get('note') else ''))
+         f'Lessons: {" ".join(c["lessons"])}\nQuestions to ask: {" ".join(c["questions"])}' + (f'\nNumbers: {nums}.' if nums else '') + (f' {m["note"]}' if m.get('note') else '')
+         # The curated keywords say what the case is about in the words a reader uses, which the summary often
+         # does not: a sugar refinery case never says "powder". Without them case search misses the plainest queries.
+         + (f'\nAlso about: {", ".join(c["keywords"])}.' if c.get('keywords') else ''))
     chunks.append(dict(id=len(chunks), kind='case', label=f'Case: {c["title"]}', url=f'/cases/{c["slug"]}/', text=t, slug=c['slug']))
 for e in data.get('evidence', []):
     pub = e['publisher']

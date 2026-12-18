@@ -1,0 +1,110 @@
+{
+ "slug": "1366-technologies-direct-wafer",
+ "title": "1366 Technologies: the wafer passed at the customer's line and the factory was never built",
+ "org": "1366 Technologies, with a US Department of Energy award and a loan guarantee offer",
+ "tech": "Direct Wafer: growing a standard 156 mm multicrystalline silicon wafer straight from molten silicon, with no ingot and no saw",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2012–2018",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "what-went-right",
+  "unit-economics",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Gate B asks whether a customer has tested the material, and this is one of the few cases where the answer is a clear yes. The Department of Energy final report on award DE-EE0005737 records cells made from Direct Wafer averaging 16.9 per cent at customer lines, then 17.4 per cent, then 18.3 per cent across more than ten thousand cells, with Hanwha Q Cells certifying a 19.1 per cent cell, and an adjusted cost of USD 0.19 a watt against a target below USD 0.20. The demonstration furnace made about a hundred wafers a day and a twenty-four hour run on the production furnace yielded 1,226 wafers, about 51 an hour. An unloading step that failed about five per cent of the time was redesigned in August 2013. So the wafer worked, the customer agreed it worked, and the cost target was met on the project's own accounting. What did not follow was the plant. A categorical exclusion determination from the Loan Programs Office describes Project Eagle Phase 1, a 20 MW a year line in a converted 1970 warehouse at Newton, Massachusetts, with Phase 2's location left blank in the document. The 1 GW factory planned for Western New York in 2016 and 2017 does not appear in the final report, and the claims behind it, half the silicon, a third less capital and a thousand jobs, are projections rather than results.",
+ "timeline": [
+  [
+   "September 2012",
+   "The Department of Energy project begins under award DE-EE0005737.000."
+  ],
+  [
+   "2012",
+   "A categorical exclusion determination covers Project Eagle Phase 1, a 20 MW a year wafer line in a converted warehouse at Newton, Massachusetts, under a Title XVII loan guarantee; Phase 2's location is left blank."
+  ],
+  [
+   "August 2013",
+   "The wafer unloading step, which had been failing about five per cent of the time, is redesigned."
+  ],
+  [
+   "2015",
+   "Cells from the wafers reach 18.3 per cent average across more than ten thousand cells, and Hanwha Q Cells certifies one at 19.1 per cent."
+  ],
+  [
+   "September 2015",
+   "The project period ends."
+  ],
+  [
+   "January 2016",
+   "The final report is submitted, giving an adjusted cost of USD 0.19 a watt against a target below USD 0.20, and showing no 1 GW factory built."
+  ]
+ ],
+ "lessons": [
+  "A customer qualification is the strongest gate B evidence there is, and it is still only evidence about the material. Ten thousand cells at a customer's line said the wafer was good; they said nothing about whether the factory could be financed.",
+  "A cost figure at demonstration scale is an adjusted figure. The report reaches USD 0.19 a watt against a target below USD 0.20 on a line making about a hundred wafers a day, which is a cost model standing on a small sample, not a plant cost.",
+  "Throughput at gate B is the number to watch and the easiest to leave out of the story: about 51 wafers an hour on a production furnace is three orders of magnitude from a gigawatt of annual output, and that gap is the whole of gate C.",
+  "A five per cent handling failure rate that needed a redesign is exactly the kind of finding a pilot exists to produce, and it was produced and fixed. Pilots earn their money on the unglamorous mechanical steps.",
+  "When milestones are revised during a project, the revisions are part of the record. Here the GE installation was cut from 60 kW to 50 kW and the efficiency targets moved, which is a different project from the one first funded."
+ ],
+ "questions": [
+  "Has a customer run our material through their own line, at what volume, and what did their yield and performance figures say?",
+  "What is our cost per unit at demonstration scale, what has been adjusted to get there, and what sample size is it standing on?",
+  "What is our demonstrated throughput an hour, and what multiple of it does the announced factory need?",
+  "Which milestones have been revised since funding, and would the original decision have been taken against the revised ones?",
+  "If the commercial plant is never financed, what is the business, and have we said so out loud?"
+ ],
+ "lesson": "A customer qualified the wafer and the cost target was met, and the gigawatt factory still never got built.",
+ "chapters": [
+  7,
+  10,
+  14
+ ],
+ "keywords": [
+  "solar wafer",
+  "Direct Wafer",
+  "1366 Technologies",
+  "kerfless",
+  "multicrystalline silicon",
+  "Hanwha Q Cells",
+  "loan guarantee",
+  "demonstration line",
+  "customer qualification",
+  "Department of Energy"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "The Department of Energy's page for the final report on award DE-EE0005737.000 gives a project period of September 2012 to September 2015, a report covering April to June 2015 and submitted in January 2016, and states no award amount and no cost-sharing partners, so no award figure is coded. The performance figures are the report's own: about 100 wafers a day on the demonstration furnace, 1,226 wafers in a 24-hour production-furnace run at about 51 an hour, cell efficiency 16.9 then 17.4 then 18.3 per cent at customer lines across more than 10,000 cells, a 19.1 per cent cell certified by Hanwha Q Cells, and an adjusted USD 0.19 a watt against a target below USD 0.20. Nameplate is recorded as partly because the demonstration furnace ran and produced qualified wafers while the 20 MW a year Phase 1 line and the planned 1 GW Western New York factory are not shown built in either document. The loan guarantee amount is not stated in the categorical exclusion determination, whose signature date is not legible on the published copy, so it is dated to 2012 from the January 2012 site visit it cites. The 50 per cent silicon saving, 35 per cent lower capital cost and 1,000 jobs are projections in the source, not measured results."
+ },
+ "sources": [
+  {
+   "title": "Final report: 1366 Project Silicon — reclaiming US silicon PV leadership (award DE-EE0005737.000)",
+   "publisher": "US Department of Energy, Solar Energy Technologies Office",
+   "date": "2016-01",
+   "url": "https://www.energy.gov/eere/solar/articles/final-report-1366-project-silicon-reclaiming-us-silicon-pv-leadership"
+  },
+  {
+   "title": "Categorical exclusion determination CX-007677: 1366 Technologies Project Eagle Phase 1, Newton, Massachusetts",
+   "publisher": "US Department of Energy, Loan Programs Office",
+   "date": "2012",
+   "url": "https://www.energy.gov/sites/default/files/CX-007677.pdf"
+  }
+ ],
+ "checked": "2026-12-18"
+}

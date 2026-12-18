@@ -1,0 +1,110 @@
+{
+ "slug": "ineos-new-planet-vero-beach",
+ "title": "INEOS New Planet at Vero Beach: the fermentation worked and everything feeding it did not",
+ "org": "INEOS New Planet BioEnergy LLC (INEOS Bio and New Planet Energy), with US Department of Energy funding",
+ "tech": "Two-step cellulosic ethanol: gasify wood waste and vegetative waste to syngas, then ferment the carbon monoxide and hydrogen with bacteria to ethanol",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2009–2016",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "feedstock",
+  "ramp-up",
+  "what-went-right"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The biology was the novel part and the biology held. INEOS Bio's final report to the Department of Energy says the fermentation was robust whenever it was given good syngas and largely met design expectations, and that the plant made on-spec ethanol in its first test runs in 2012. What never came right was everything upstream and around it. Incoming feedstock arrived wetter than design, so the dryers could not reach the moisture the gasifiers needed; the gasifier suffered mechanical failures, slag building up in its throat and fan seal problems; the syngas carried more hydrogen cyanide than planned, which poisons the fermentation bacteria, and a scrubber retrofitted in 2015 helped significantly but arrived three years after mechanical completion; air leaked into the syngas lines and raised nitrogen; the quench tower fouled with rust and sulfur deposits and the heat exchanger fouled too; the dry gas scrubber corroded; the utility supply kept tripping the plant; and the fermenter would not run at its design pressure, so the plan became to run it lower. A commissioning period planned at six months had passed three years when the report was written, the final performance test run had not been completed, and the report states in plain words that commercial viability was not achieved. The 50 million gallon expansion was on hold.",
+ "timeline": [
+  [
+   "2009",
+   "The Department of Energy awards a USD 50 million grant, against a capital budget of about USD 121 million, with the recipient required to put in at least half the equity."
+  ],
+  [
+   "February 2011",
+   "Groundbreaking at Vero Beach, Indian River County, Florida, next to a landfill."
+  ],
+  [
+   "June 2012",
+   "Mechanical completion, about fifteen months after groundbreaking. Commissioning is planned to take six months."
+  ],
+  [
+   "2012",
+   "First test runs make usable syngas from wood chips and vegetative waste, and the fermentation makes on-spec ethanol."
+  ],
+  [
+   "2015",
+   "A scrubber is installed for hydrogen cyanide and helps significantly."
+  ],
+  [
+   "22 July 2016",
+   "The final scientific report records that the facility performance test run is not complete, that commercial viability was not achieved, and that the expansion is on hold."
+  ]
+ ],
+ "lessons": [
+  "A pilot proves the step you were worried about, not the plant: the fermentation here met design and the project still failed, because feed drying, gasification, gas cleanup, heat exchange and the utility supply each had to work as well.",
+  "Contaminants are a gate B question, not a commissioning question. Hydrogen cyanide above design poisoned the organism, and the scrubber that fixed it was retrofitted three years after mechanical completion, which means the pilot never showed what the real syngas would carry.",
+  "Feedstock moisture above design defeats the whole front end: the dryers could not reach the figure the gasifiers needed, which is a supply specification problem dressed as an equipment problem.",
+  "A six-month commissioning plan that runs past three years is itself the evidence. The schedule was the first thing to be falsified, and nothing after it was ever tested at design rate.",
+  "Design pressure that the fermenter will not hold becomes a lower operating pressure, and a lower operating pressure becomes a lower plant. Derating is a decision about the business case, not a process tweak."
+ ],
+ "questions": [
+  "Which contaminants will the real feed carry into our biology, and have we measured them on the feed we will actually buy rather than a clean surrogate?",
+  "Has our pilot run the whole chain at once, feed preparation through product recovery, or only the step we were proud of?",
+  "What moisture, size and consistency does our feedstock specification demand, and who has committed to supply it at that specification?",
+  "If a unit will not hold its design pressure or rate, what does the plant make then, and does that version still pay?",
+  "How long has commissioning been planned for, and what will we conclude if it takes five times that?"
+ ],
+ "lesson": "The fermentation met its design and the plant still failed: feed drying, gasification, gas cleanup and the utility supply each had to work too.",
+ "chapters": [
+  7,
+  10,
+  12
+ ],
+ "keywords": [
+  "cellulosic ethanol",
+  "syngas fermentation",
+  "INEOS Bio",
+  "New Planet Energy",
+  "Vero Beach",
+  "gasification",
+  "hydrogen cyanide",
+  "integrated biorefinery",
+  "commissioning",
+  "Department of Energy"
+ ],
+ "metrics": {
+  "nameplate": "never",
+  "public_money": "yes",
+  "note": "The final scientific report gives a DOE grant of USD 50 million awarded in 2009 and a capital budget of USD 121 million; it states the recipient had to contribute at least 50 per cent equity but gives no dollar figure for that share, so no recipient cost-share amount is coded. Design capacity was 8 million gallons a year of fuel ethanol plus 6 MW of electricity with up to 2 MW exported. Nameplate is recorded as never because the report says the facility performance test run had not been completed and that the plant might produce below design levels even at 8,000 hours a year. No operating-hours total, no first-production date and no measured annual output are given anywhere in the report, so no production figure is coded. The report's footers carry DE-EE0002883 while the cover gives award DE-EE0002882.001; both are recorded rather than reconciled."
+ },
+ "sources": [
+  {
+   "title": "Final scientific report: Indian River County bioenergy facility, Vero Beach, Florida (award DE-EE0002882.001)",
+   "publisher": "INEOS New Planet BioEnergy LLC, for the US Department of Energy (OSTI 1268295)",
+   "date": "2016-07-22",
+   "url": "https://www.osti.gov/servlets/purl/1268295"
+  },
+  {
+   "title": "Integrated biorefinery lessons learned and best practices",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2014-07-29",
+   "url": "https://www.energy.gov/eere/bioenergy/articles/integrated-biorefinery-lessons-learned-and-best-practices"
+  }
+ ],
+ "checked": "2026-12-18"
+}
