@@ -1636,6 +1636,1150 @@
     "nuclear",
     "heavy-industry"
    ]
+  },
+  {
+   "id": "preparative-chromatography",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Preparative and process chromatography",
+   "challenge": "Move a column from analytical to production scale, where resin cost, cycle time and buffer volumes decide whether the product is affordable.",
+   "sectors": [
+    "pharma",
+    "synbio",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "simulated-moving-bed",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Simulated moving bed and continuous chromatography",
+   "challenge": "Replace a batch column with a continuous one, and tune a system whose steady state only appears after many cycles.",
+   "sectors": [
+    "pharma",
+    "chemicals",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "solid-liquid-separation",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Filtration, centrifugation and dewatering",
+   "challenge": "Get the solids out of the liquid at rate, where cake washing, blinding and residual moisture decide the next step's success.",
+   "sectors": [
+    "chemicals",
+    "pharma",
+    "water-minerals",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "evaporation-and-concentration",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Evaporation and concentration",
+   "challenge": "Take water out of a stream without fouling, scaling or cooking the product, at an energy cost that sets the plant's economics.",
+   "sectors": [
+    "food-ag",
+    "chemicals",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "adsorption-and-psa",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Adsorption, PSA and molecular sieves",
+   "challenge": "Hit a purity target with a bed that must be regenerated thousands of times without losing capacity.",
+   "sectors": [
+    "hydrogen",
+    "chemicals",
+    "carbon",
+    "semis"
+   ]
+  },
+  {
+   "id": "supercritical-extraction",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Supercritical CO2 and solvent extraction of naturals",
+   "challenge": "Pull an extract out of a botanical at pressure, with feedstock variability and yield both moving every season.",
+   "sectors": [
+    "food-ag",
+    "pharma",
+    "materials"
+   ]
+  },
+  {
+   "id": "desalination-and-water-reuse",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Desalination and water reuse",
+   "challenge": "Make drinking or process water from seawater or effluent, where pretreatment and membrane fouling decide uptime.",
+   "sectors": [
+    "water-minerals",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "solvent-recovery",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Solvent recovery and recycling",
+   "challenge": "Recover a solvent clean enough to reuse, so the process stops buying and burning it.",
+   "sectors": [
+    "pharma",
+    "chemicals",
+    "materials"
+   ]
+  },
+  {
+   "id": "gas-dehydration-and-treating",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Gas dehydration and treating",
+   "challenge": "Dry and sweeten a gas to pipeline or process specification, with glycol, amine or membrane each failing differently.",
+   "sectors": [
+    "fuels",
+    "hydrogen",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "sludge-and-biosolids",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Sludge handling and biosolids",
+   "challenge": "Thicken, digest, dewater and dispose of what is left after treatment, which is most of the cost nobody budgets for.",
+   "sectors": [
+    "water-minerals",
+    "carbon",
+    "food-ag"
+   ]
+  },
+  {
+   "id": "pfas-and-micropollutants",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "PFAS and micropollutant removal and destruction",
+   "challenge": "Take a molecule out of water at parts per trillion, and then destroy it rather than move it.",
+   "sectors": [
+    "water-minerals",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "nitration-and-energetics",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Nitration and energetic chemistry",
+   "challenge": "Run one of the most hazardous reactions in the industry at scale, where mixing and cooling failures are explosions.",
+   "sectors": [
+    "chemicals",
+    "pharma"
+   ]
+  },
+  {
+   "id": "sulfonation",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Sulfonation and sulfation",
+   "challenge": "Handle oleum or SO3 against a fast exotherm, and neutralise and colour-correct what comes out.",
+   "sectors": [
+    "chemicals"
+   ]
+  },
+  {
+   "id": "grignard-and-organometallic",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Grignard and organometallic reactions",
+   "challenge": "Initiate and control a reaction that can sit dormant and then run away, with pyrophoric reagents and water as the enemy.",
+   "sectors": [
+    "pharma",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "hydroformylation-and-carbonylation",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Hydroformylation and carbonylation",
+   "challenge": "Work with carbon monoxide at pressure, with catalyst recovery deciding whether the chemistry is viable.",
+   "sectors": [
+    "chemicals",
+    "fuels"
+   ]
+  },
+  {
+   "id": "friedel-crafts-and-alkylation",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Friedel-Crafts and alkylation",
+   "challenge": "Get the substitution where you want it, and deal with the aluminium chloride or acid waste the route leaves.",
+   "sectors": [
+    "chemicals",
+    "pharma"
+   ]
+  },
+  {
+   "id": "diazotisation-and-dyes",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Diazotisation, azo chemistry and dyes",
+   "challenge": "Make and consume an unstable intermediate in situ, to a shade the customer will match against a standard.",
+   "sectors": [
+    "chemicals",
+    "materials"
+   ]
+  },
+  {
+   "id": "phosgene-and-toxic-gas",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Phosgene and toxic gas chemistry",
+   "challenge": "Make and use a lethal gas on demand rather than store it, with containment that has to work every time.",
+   "sectors": [
+    "chemicals",
+    "materials"
+   ]
+  },
+  {
+   "id": "fluoropolymers",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Fluoropolymer manufacture",
+   "challenge": "Polymerise a monomer that is hard to handle and getting harder to permit, to properties nothing else matches.",
+   "sectors": [
+    "chemicals",
+    "materials",
+    "semis"
+   ]
+  },
+  {
+   "id": "thermoset-resins",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Epoxy, phenolic and polyester resins",
+   "challenge": "Build a resin to a cure profile and viscosity a moulder can run, batch after batch.",
+   "sectors": [
+    "materials",
+    "mobility",
+    "solar-wind"
+   ]
+  },
+  {
+   "id": "water-treatment-chemicals",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Water treatment chemical manufacture",
+   "challenge": "Make coagulants, polymers and biocides at commodity cost, with handling and freight often dearer than the chemistry.",
+   "sectors": [
+    "water-minerals",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "agrochemical-formulation",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Agrochemical formulation",
+   "challenge": "Turn an active into a product that sprays, sticks and stores, through a registration that fixes the recipe.",
+   "sectors": [
+    "food-ag",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "biopesticides-and-biologicals",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Biopesticides and agricultural biologicals",
+   "challenge": "Produce and stabilise a living or biological active that must still work after a season on a shelf.",
+   "sectors": [
+    "food-ag",
+    "synbio"
+   ]
+  },
+  {
+   "id": "controlled-release-fertilisers",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Controlled release and coated fertilisers",
+   "challenge": "Coat a granule so it releases over months, at a few cents a kilo.",
+   "sectors": [
+    "food-ag",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "sulphuric-and-nitric-acid",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Sulphuric and nitric acid plants",
+   "challenge": "Run a converter and absorber for years, where the catalyst, the heat recovery and the emissions limit are the plant.",
+   "sectors": [
+    "chemicals",
+    "food-ag",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "soda-ash-and-alkalis",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Soda ash and alkali production",
+   "challenge": "Move millions of tonnes of solids and brine for a cheap product, where energy and tailings are the whole argument.",
+   "sectors": [
+    "chemicals",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "titanium-dioxide",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Titanium dioxide pigment",
+   "challenge": "Run chloride or sulphate route to a pigment judged on whiteness and durability, with a huge acid or chlorine loop behind it.",
+   "sectors": [
+    "materials",
+    "chemicals"
+   ]
+  },
+  {
+   "id": "carbon-black-and-activated-carbon",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Carbon black and activated carbon",
+   "challenge": "Make and activate carbon in a furnace, and reactivate a customer's spent carbon as a service.",
+   "sectors": [
+    "materials",
+    "chemicals",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "silicates-and-silica",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Silicates, silica and silanes",
+   "challenge": "Precipitate or pyrolyse silica to a surface area and particle size the application needs.",
+   "sectors": [
+    "materials",
+    "chemicals",
+    "mobility"
+   ]
+  },
+  {
+   "id": "polysilicon-and-silicon-metal",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Silicon metal and polysilicon",
+   "challenge": "Reduce quartz and purify silicon to nine nines, in the most energy-intensive step in the solar and chip chains.",
+   "sectors": [
+    "solar-wind",
+    "semis",
+    "materials"
+   ]
+  },
+  {
+   "id": "industrial-salts-and-brines",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Industrial salts and brine evaporation",
+   "challenge": "Evaporate, crystallise and handle salts at scale, where the pond or the crystalliser decides purity.",
+   "sectors": [
+    "chemicals",
+    "water-minerals",
+    "batteries"
+   ]
+  },
+  {
+   "id": "abrasives-and-refractories",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Abrasives and refractories",
+   "challenge": "Fuse, crush and bond materials that have to survive what everything else cannot.",
+   "sectors": [
+    "materials",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "comminution-circuits",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Crushing, grinding and comminution circuits",
+   "challenge": "Break rock at the lowest energy per tonne, where circuit design decides both recovery and the power bill.",
+   "sectors": [
+    "water-minerals",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "electrowinning-and-refining",
+   "group": "electro",
+   "wave": 3,
+   "status": "queued",
+   "title": "Electrowinning and electrorefining",
+   "challenge": "Plate metal out of solution to saleable purity, where current efficiency and impurity control are the economics.",
+   "sectors": [
+    "water-minerals",
+    "batteries",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "heap-and-insitu-leaching",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Heap and in-situ leaching",
+   "challenge": "Leach an ore where it lies, and live with kinetics measured in months and a water balance you cannot reset.",
+   "sectors": [
+    "water-minerals",
+    "batteries",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "titanium-and-zircon-minerals",
+   "group": "minerals",
+   "wave": 3,
+   "status": "queued",
+   "title": "Mineral sands, titanium and zircon processing",
+   "challenge": "Separate heavy minerals by gravity, magnetism and electrostatics, and manage the radioactivity that comes with them.",
+   "sectors": [
+    "materials",
+    "water-minerals",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "forging-and-hot-working",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Forging and hot working",
+   "challenge": "Deform metal to shape and grain flow, with die life, furnace time and scrap all set at the first trial.",
+   "sectors": [
+    "mobility",
+    "heavy-industry",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "rolling-and-extrusion-metals",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Metal rolling, extrusion and drawing",
+   "challenge": "Hold gauge, temper and surface over long lengths, where a mill is set up for weeks not parts.",
+   "sectors": [
+    "heavy-industry",
+    "mobility",
+    "batteries"
+   ]
+  },
+  {
+   "id": "tube-and-wire-manufacture",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Tube, wire and cable manufacture",
+   "challenge": "Draw, weld and insulate continuous product, where a defect anywhere scraps the whole length.",
+   "sectors": [
+    "mobility",
+    "solar-wind",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "sheet-metal-fabrication",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Sheet metal fabrication and welding",
+   "challenge": "Cut, bend, weld and finish to a drawing, where fit-up and distortion decide whether the assembly goes together.",
+   "sectors": [
+    "heavy-industry",
+    "mobility",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "precision-machining",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Precision machining and finishing",
+   "challenge": "Hold tolerance and surface at volume, where fixturing, tool life and metrology, not the cut, set the cost.",
+   "sectors": [
+    "semis",
+    "medtech",
+    "mobility",
+    "nuclear"
+   ]
+  },
+  {
+   "id": "hot-isostatic-pressing",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Hot isostatic pressing and densification",
+   "challenge": "Close porosity in a casting or printed part, in a vessel whose cycle costs more than the part.",
+   "sectors": [
+    "mobility",
+    "nuclear",
+    "medtech"
+   ]
+  },
+  {
+   "id": "brazing-and-joining",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Brazing, diffusion bonding and joining",
+   "challenge": "Join dissimilar materials without melting them, to a joint that survives thermal cycling.",
+   "sectors": [
+    "nuclear",
+    "mobility",
+    "semis"
+   ]
+  },
+  {
+   "id": "investment-and-precision-casting",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Investment and precision casting",
+   "challenge": "Build a shell, burn out the wax and fill it, with yield and inclusions set by steps nobody can see.",
+   "sectors": [
+    "mobility",
+    "heavy-industry",
+    "medtech"
+   ]
+  },
+  {
+   "id": "transformers-and-magnetics",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Transformers, magnetics and grid hardware",
+   "challenge": "Wind, impregnate and test equipment that has to run for forty years, where core steel and insulation are the supply chain.",
+   "sectors": [
+    "heavy-industry",
+    "solar-wind",
+    "mobility"
+   ]
+  },
+  {
+   "id": "permanent-magnets",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Permanent magnet manufacture",
+   "challenge": "Press, sinter and magnetise rare earth material, where grain boundary chemistry decides performance and supply decides price.",
+   "sectors": [
+    "mobility",
+    "solar-wind",
+    "water-minerals"
+   ]
+  },
+  {
+   "id": "battery-pack-assembly",
+   "group": "electro",
+   "wave": 3,
+   "status": "queued",
+   "title": "Battery module and pack assembly",
+   "challenge": "Join cells into a pack with its own thermal, safety and testing problems, at a takt time nobody hits first time.",
+   "sectors": [
+    "batteries",
+    "mobility"
+   ]
+  },
+  {
+   "id": "electrolyser-stack-assembly",
+   "group": "electro",
+   "wave": 3,
+   "status": "queued",
+   "title": "Electrolyser stack assembly",
+   "challenge": "Stack, seal and test hundreds of cells so that the weakest one does not set the stack's life.",
+   "sectors": [
+    "hydrogen",
+    "solar-wind"
+   ]
+  },
+  {
+   "id": "heat-pumps-and-refrigeration",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Heat pump and refrigeration manufacture",
+   "challenge": "Build and charge a sealed system to efficiency and leak standards, with a refrigerant the rules keep changing.",
+   "sectors": [
+    "mobility",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "power-electronics",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Power electronics and inverters",
+   "challenge": "Assemble and test modules where thermal design and solder joint life, not the silicon, decide field failures.",
+   "sectors": [
+    "solar-wind",
+    "mobility",
+    "semis"
+   ]
+  },
+  {
+   "id": "nuclear-fuel-fabrication",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Nuclear fuel fabrication",
+   "challenge": "Make, inspect and certify fuel in a licensed facility where every deviation is a regulatory event.",
+   "sectors": [
+    "nuclear"
+   ]
+  },
+  {
+   "id": "smr-components",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Small modular reactor components",
+   "challenge": "Make reactor-grade components to code, in a supply chain that has not built at this cadence before.",
+   "sectors": [
+    "nuclear",
+    "heavy-industry"
+   ]
+  },
+  {
+   "id": "hot-melt-extrusion",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Hot melt extrusion and solid dispersions",
+   "challenge": "Melt a drug into a polymer to make it dissolve, without degrading it or letting it recrystallise on the shelf.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "nanomilling-and-nanosuspensions",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Nanomilling and nanosuspensions",
+   "challenge": "Get a poorly soluble drug to nanometres and keep it there, against Ostwald ripening and media wear.",
+   "sectors": [
+    "pharma",
+    "materials"
+   ]
+  },
+  {
+   "id": "inhalation-manufacture",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Inhalation products and dry powder inhalers",
+   "challenge": "Make and fill a powder whose aerodynamic size is the dose, where humidity and static undo good work.",
+   "sectors": [
+    "pharma",
+    "medtech"
+   ]
+  },
+  {
+   "id": "transdermal-and-patches",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Transdermal patches and films",
+   "challenge": "Coat and laminate a drug-loaded film, where coating uniformity is dose uniformity.",
+   "sectors": [
+    "pharma",
+    "medtech"
+   ]
+  },
+  {
+   "id": "ophthalmic-and-injectable-sterile",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Ophthalmic and small volume sterile products",
+   "challenge": "Make a sterile product with particulate and endotoxin limits that leave no room at all.",
+   "sectors": [
+    "pharma",
+    "medtech"
+   ]
+  },
+  {
+   "id": "controlled-release-coating",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Controlled release coating",
+   "challenge": "Spray a film that meters the dose over hours, and prove it still does after two years.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "radiopharmaceuticals",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Radiopharmaceutical manufacture",
+   "challenge": "Make, test and ship a product that is decaying while you work, in a licensed hot cell.",
+   "sectors": [
+    "pharma",
+    "nuclear",
+    "medtech"
+   ]
+  },
+  {
+   "id": "controlled-substances",
+   "group": "reaction",
+   "wave": 3,
+   "status": "queued",
+   "title": "Controlled substance manufacture",
+   "challenge": "Make a scheduled compound under licence, with security, reconciliation and destruction as production steps.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "blood-and-plasma-products",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Plasma fractionation and blood products",
+   "challenge": "Fractionate a donated biological feedstock whose supply you do not control, to several products at once.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
+   "id": "tissue-and-biomaterials",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Tissue products and biomaterials",
+   "challenge": "Process biological material into an implantable product, with sourcing, viral safety and sterilisation all binding.",
+   "sectors": [
+    "medtech",
+    "pharma"
+   ]
+  },
+  {
+   "id": "insect-and-alternative-protein",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Insect and alternative protein production",
+   "challenge": "Rear, process and dry a living feedstock to a protein spec, where the biology, not the plant, sets the rate.",
+   "sectors": [
+    "food-ag",
+    "synbio"
+   ]
+  },
+  {
+   "id": "mycelium-and-biomaterials",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Mycelium and grown materials",
+   "challenge": "Grow a material to shape and density, with contamination and drying as the two failure modes.",
+   "sectors": [
+    "materials",
+    "food-ag",
+    "synbio"
+   ]
+  },
+  {
+   "id": "biopolymers-pha-pla",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Biopolymers: PLA, PHA and bio-based plastics",
+   "challenge": "Ferment or polymerise a bio-based plastic that must then run on equipment built for fossil resin.",
+   "sectors": [
+    "materials",
+    "synbio",
+    "carbon"
+   ]
+  },
+  {
+   "id": "biochar-and-pyrolysis-solids",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Biochar and solid pyrolysis products",
+   "challenge": "Carbonise biomass to a product with a market, where feedstock variability and emissions decide permits.",
+   "sectors": [
+    "carbon",
+    "food-ag",
+    "materials"
+   ]
+  },
+  {
+   "id": "thermal-processing-retort",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Retort, canning and thermal processing",
+   "challenge": "Deliver a lethality without destroying the food, and validate it for every pack size you make.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "aseptic-and-uht",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Aseptic processing and UHT",
+   "challenge": "Sterilise product and pack separately and join them without letting anything in, for months of shelf life.",
+   "sectors": [
+    "food-ag",
+    "pharma"
+   ]
+  },
+  {
+   "id": "high-pressure-processing",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "High pressure processing",
+   "challenge": "Use pressure instead of heat, within a vessel cycle and a pack format that limit what you can sell.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "freezing-and-cold-chain",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Freezing, chilling and cold chain",
+   "challenge": "Freeze fast enough to protect texture, and hold the chain through everyone else's handling.",
+   "sectors": [
+    "food-ag",
+    "pharma"
+   ]
+  },
+  {
+   "id": "drying-and-dehydration",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Food drying and dehydration",
+   "challenge": "Take water out to a safe activity without cooking the colour and flavour away.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "confectionery-and-chocolate",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Chocolate and confectionery processing",
+   "challenge": "Temper, deposit and cool to a gloss and snap that a degree of temperature can ruin.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "bakery-processing",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Industrial bakery processing",
+   "challenge": "Scale a dough whose behaviour changes with every flour delivery, on a line that will not wait.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "beverage-filling-carbonation",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Beverage carbonation and filling",
+   "challenge": "Fill thousands of containers an hour without losing gas, gaining oxygen or letting anything in.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "juice-and-puree-processing",
+   "group": "bio",
+   "wave": 3,
+   "status": "queued",
+   "title": "Juice, puree and concentrate processing",
+   "challenge": "Press, clarify and concentrate a seasonal crop, with enzymes and heat deciding yield and flavour.",
+   "sectors": [
+    "food-ag"
+   ]
+  },
+  {
+   "id": "infant-formula",
+   "group": "particles",
+   "wave": 3,
+   "status": "queued",
+   "title": "Infant formula manufacture",
+   "challenge": "Hit a nutritional specification exactly, in the most heavily regulated food category there is.",
+   "sectors": [
+    "food-ag",
+    "pharma"
+   ]
+  },
+  {
+   "id": "botanical-extraction",
+   "group": "separation",
+   "wave": 3,
+   "status": "queued",
+   "title": "Botanical and cannabinoid extraction",
+   "challenge": "Extract, winterise and distil a plant product to a potency spec, with solvent safety and testing as the bottleneck.",
+   "sectors": [
+    "food-ag",
+    "pharma"
+   ]
+  },
+  {
+   "id": "flexible-packaging-printing",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Flexible packaging printing and lamination",
+   "challenge": "Print, laminate and slit a web whose barrier, seal and ink migration all have to pass.",
+   "sectors": [
+    "food-ag",
+    "pharma",
+    "materials"
+   ]
+  },
+  {
+   "id": "corrugated-and-cartons",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Corrugated board and folding cartons",
+   "challenge": "Convert board at speed to a box that performs in a warehouse, not just in a specification.",
+   "sectors": [
+    "food-ag",
+    "materials"
+   ]
+  },
+  {
+   "id": "metal-cans-and-closures",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Metal cans, aerosols and closures",
+   "challenge": "Draw, coat and seam a container at hundreds a minute, where the coating is as critical as the metal.",
+   "sectors": [
+    "food-ag",
+    "materials"
+   ]
+  },
+  {
+   "id": "glass-containers",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Glass container forming",
+   "challenge": "Form and anneal containers continuously, where a mould change costs a shift and a cooling fault costs the lot.",
+   "sectors": [
+    "food-ag",
+    "pharma",
+    "materials"
+   ]
+  },
+  {
+   "id": "blister-and-pharma-packaging",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Blister packaging and pharmaceutical packing",
+   "challenge": "Form, fill, seal and serialise a pack that has to prove its barrier and its identity.",
+   "sectors": [
+    "pharma",
+    "medtech"
+   ]
+  },
+  {
+   "id": "labelling-and-serialisation",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Labelling, coding and serialisation",
+   "challenge": "Put a unique, verified identity on every unit and keep the data straight across the supply chain.",
+   "sectors": [
+    "pharma",
+    "food-ag",
+    "medtech"
+   ]
+  },
+  {
+   "id": "textile-recycling",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Textile recycling and fibre recovery",
+   "challenge": "Sort, break down and respin mixed textiles into fibre good enough to use again.",
+   "sectors": [
+    "materials",
+    "carbon"
+   ]
+  },
+  {
+   "id": "garment-and-technical-sewing",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Technical sewing and assembly",
+   "challenge": "Cut, sew and bond soft goods to a specification, where labour, not equipment, sets the rate.",
+   "sectors": [
+    "materials",
+    "medtech"
+   ]
+  },
+  {
+   "id": "printed-and-flexible-electronics",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Printed and flexible electronics",
+   "challenge": "Print conductive and functional layers on film at speed, with yield and adhesion as the whole problem.",
+   "sectors": [
+    "semis",
+    "medtech",
+    "solar-wind"
+   ]
+  },
+  {
+   "id": "wafer-test-and-dicing",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Wafer test, thinning and dicing",
+   "challenge": "Thin, probe and cut wafers without cracking or contaminating the die you have already paid for.",
+   "sectors": [
+    "semis"
+   ]
+  },
+  {
+   "id": "cable-harness-assembly",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Cable harness and interconnect assembly",
+   "challenge": "Cut, crimp and test thousands of connections, where one bad crimp fails in the field, not on the bench.",
+   "sectors": [
+    "mobility",
+    "heavy-industry",
+    "medtech"
+   ]
+  },
+  {
+   "id": "precast-and-concrete-products",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Precast concrete and concrete products",
+   "challenge": "Cast, cure and handle heavy units to strength and dimension, where curing conditions are the process.",
+   "sectors": [
+    "heavy-industry",
+    "materials"
+   ]
+  },
+  {
+   "id": "bricks-and-ceramic-building",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Bricks, tiles and heavy clay",
+   "challenge": "Fire clay products continuously, where drying cracks and kiln schedules decide the yield.",
+   "sectors": [
+    "heavy-industry",
+    "materials"
+   ]
+  },
+  {
+   "id": "insulation-and-boards",
+   "group": "forming",
+   "wave": 3,
+   "status": "queued",
+   "title": "Insulation, boards and panels",
+   "challenge": "Foam, press or spin a board to thermal and fire performance, at a price per square metre.",
+   "sectors": [
+    "heavy-industry",
+    "materials"
+   ]
+  },
+  {
+   "id": "gypsum-and-plasterboard",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Gypsum and plasterboard",
+   "challenge": "Calcine, slurry and set a board on a continuous line that is forgiving of nothing.",
+   "sectors": [
+    "heavy-industry",
+    "materials"
+   ]
+  },
+  {
+   "id": "asphalt-and-bitumen",
+   "group": "thermal",
+   "wave": 3,
+   "status": "queued",
+   "title": "Asphalt, bitumen and road materials",
+   "challenge": "Blend and modify binders to a performance grade, with temperature and emissions governing the plant.",
+   "sectors": [
+    "heavy-industry",
+    "materials"
+   ]
   }
  ]
 }

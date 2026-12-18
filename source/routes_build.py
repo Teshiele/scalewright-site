@@ -163,7 +163,9 @@ def build_pages(gen, OUT, SITE, V, head, api):
     queue = ''
     for g, gt in groups.items():
         q = [f for f in fam['families'] if f['group'] == g and f['id'] not in F]
-        if q: queue += f'<div class="rq-g"><h3>{esc(gt)}</h3><ul>' + ''.join(f'<li title="{esc(f["challenge"])}">{esc(f["title"])}</li>' for f in q) + '</ul></div>'
+        if q: queue += (f'<details class="rq-g"><summary><span class="rq-h">{esc(gt)}</span>'
+                        f'<span class="rq-n">{len(q)}</span></summary><ul>'
+                        + ''.join(f'<li title="{esc(f["challenge"])}">{esc(f["title"])}</li>' for f in q) + '</ul></details>')
     n = sum(len(d['routes']) for d in F.values())
     industries = [n for n, _ in IND if any(n in buckets(d.get('industries', [])) for d in F.values())]
     def chips(k, xs):
@@ -180,7 +182,9 @@ def build_pages(gen, OUT, SITE, V, head, api):
     rows = (filt + f'<div class="rcards">{cards}</div>'
             '<p class="rnone" id="rnone" hidden>Nothing matches that yet. Clear the filters, or '
             '<a href="/ask/?role=engineer">ask the assistant</a> about your process.</p>'
-            + (f'<div class="rqueue"><h2>Being researched</h2><p class="mute small">A process is added only once its sources are checked.</p><div class="rq-cols">{queue}</div></div>' if queue else ''))
+            + (f'<div class="rqueue"><h2>Being researched</h2><p class="mute small">{len([f for f in fam["families"] if f["id"] not in F])} more processes are being written up, a few each day. '
+               'A process is added only once its routes, failure modes, patents and public sources have been checked one by one.</p>'
+               f'<div class="rq-cols">{queue}</div></div>' if queue else ''))
     body = ('<section class="hero lib-hero"><div class="wrap">'
             '<p class="kick">Process routes &middot; For engineers and scientists</p>'
             '<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>'
@@ -219,4 +223,4 @@ def build_pages(gen, OUT, SITE, V, head, api):
         for u in ['/routes/'] + [f'/routes/{f}/' for f in F]:
             if f'<loc>{SITE}{u}</loc>' not in sm: sm = sm.replace('</urlset>', f'<url><loc>{SITE}{u}</loc></url>\n</urlset>')
         open(sm_path, 'w').write(sm)
-    return len(F), n
+    return len(F), n, len([f for f in fam['families'] if f['id'] not in F])

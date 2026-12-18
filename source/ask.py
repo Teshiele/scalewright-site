@@ -21,7 +21,7 @@ SITE = gen.SITE
 os.environ['SITE_OUT'] = REAL_OUT
 
 CONF = json.load(open(os.path.join(HERE, 'cases_config.json')))
-V = '44'
+V = '46'
 def esc(x): return html.escape(str(x), quote=True)
 
 # ---------------- jobs: one-tap starting points, by role ----------------
@@ -400,7 +400,7 @@ if os.path.exists(sm_path):
 
 # ---------------- the /routes/ pages: the process route library ----------------
 RHEAD = CHEAD
-nfam, nroutes = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
+nfam, nroutes, nqueued = routes_build.build_pages(gen, OUT, SITE, V, RHEAD, api)
 shutil.copy(os.path.join(HERE, 'scope.js'), OUT + '/assets/js/scope.js')
 nseat, ndel = scope_build.build_pages(gen, OUT, SITE, RHEAD, api, V)
 
@@ -410,7 +410,7 @@ ANS = answers_build.build_pages(gen, OUT, SITE, RHEAD, api, _ch_url)
 _CBS = {c['slug']: c for c in data['cases']}
 WPL, WCL, WCH = watch_build.build_pages(gen, OUT, SITE, RHEAD, api, L['sector'], L['fail'], _CBS)
 NPF, NPP = patents_build.build_pages(gen, OUT, SITE, RHEAD, PFAMS, _RF, None, {p['slug']: p for p in WPLANTS}) if PFAMS else (0, 0)
-print(f'routes: {nfam} processes, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
+print(f'routes: {nfam} processes written, {nqueued} queued, {nroutes} routes; scope: {nseat} seats, {ndel} deliverables; answers: {len(ANS["answers"])}')
 
 # ---------------- /evidence/: one door into the four libraries ----------------
 # Tesh, 2026-12-16: nine menu items left new visitors lost. The menu now has five, and this page is the
@@ -488,7 +488,7 @@ if os.path.exists(ll_path):
         W.append(f'- [Ask the assistant]({SITE}/ask/): a question about your own project, answered from the books, the case library, the route library and public reports, with sources')
     W += ['', '### Process route library', '',
           'Evidence-backed process routes, one page per process (a process is the thing being made; a route is one way of making it): what each route is, where it runs commercially, how it screens on the RAND pioneer predictors, its failure modes, safety, patents to check, the first tests to run, and what is unexplored. The index is searchable by product, unit operation, industry and how proven a route is, and ?q= opens it already searched.', '',
-          f'- [Process routes]({SITE}/routes/): every process covered, searchable (for example {SITE}/routes/?q=spray+drying)']
+          f'- [Process routes]({SITE}/routes/): {nfam} processes written up so far and {nqueued} more being researched, searchable (for example {SITE}/routes/?q=spray+drying)']
     for f in fams:
         W.append(f'- [{f["title"]}]({SITE}/routes/{f["id"]}/): {f["challenge"]}')
     W += ['', '### Scope of work by seat', '',
