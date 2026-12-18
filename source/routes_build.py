@@ -15,6 +15,31 @@ def rand_perf(rd):
     v = 85.77 - 9.69 * rd['new_steps_typical'] + 0.33 * rd['balances_pct_typical'] - 4.12 * rd.get('waste_typical', 1) - 17.91 * (1 if rd['solids'] else 0)
     return max(0, min(100, round(v)))
 
+# The families name their own industries in their own words (112 different strings across 41 files), which is
+# right on a page and useless as a filter, so each is mapped to one of a dozen plain industry names for the
+# chips. The family's own words still show on its page and still feed the search.
+IND = [('Pharma and biotech', ('pharma', 'biolog', 'vaccin', 'cell and gene', 'therap', 'medic', 'diagnost', 'synthetic biology', 'bioproc')),
+       ('Chemicals', ('chemical', 'surfactant', 'polymer', 'plastic', 'agrochem', 'fertilis', 'catalyst', 'solvent', 'coating', 'petrochem', 'refining')),
+       ('Food and ingredients', ('food', 'ingredient', 'nutrition', 'protein', 'brewing', 'dairy', 'agric')),
+       ('Hydrogen and fuels', ('hydrogen', 'fuel', 'ammonia', 'methanol', 'biogas', 'oil and gas', 'shipping', 'aviation')),
+       ('Batteries and storage', ('batter', 'storage', 'anode', 'cathode', 'electrolyser', 'fuel cell')),
+       ('Minerals, metals and recycling', ('mineral', 'metal', 'mining', 'lithium', 'nickel', 'cobalt', 'rare earth', 'steel', 'iron', 'recycl', 'uranium', 'alumin')),
+       ('Electronics and photonics', ('semiconduct', 'electronic', 'photonic', 'display', 'optic', 'sensor', 'chip')),
+       ('Advanced materials', ('advanced material', 'nanomaterial', 'composite', 'ceramic', 'graphene', 'carbon', 'textile', 'fibre', 'abrasive', 'pigment')),
+       ('Water and environment', ('water', 'desalination', 'wastewater', 'effluent', 'environment', 'emission', 'capture')),
+       ('Energy and power', ('power', 'energy', 'nuclear', 'solar', 'wind', 'grid', 'geotherm')),
+       ('Cement and construction', ('cement', 'lime', 'concrete', 'construction', 'glass')),
+       ('Aerospace, space and defence', ('aerospace', 'space', 'defence', 'defense', 'satellite', 'launch')),
+       ('Mobility and automotive', ('mobility', 'automotive', 'vehicle', 'rail', 'aviation'))]
+
+def buckets(industries):
+    """Plain industry names for a family, from the words it uses itself."""
+    out = []
+    low = ' ; '.join(i.lower() for i in industries)
+    for name, keys in IND:
+        if any(k in low for k in keys): out.append(name)
+    return out
+
 def load():
     fam = json.load(open(os.path.join(HERE, 'routes', 'families.json')))
     out = {}
@@ -52,9 +77,9 @@ def add_chunks(chunks):
     fam, F = load()
     for fid, d in F.items():
         url = f'/routes/{fid}/'
-        chunks.append(dict(id=len(chunks), kind='route', label=f'Route library: {d["title"]}', url=url, text=family_text(d), family=fid))
+        chunks.append(dict(id=len(chunks), kind='route', label=f'Process routes: {d["title"]}', url=url, text=family_text(d), family=fid))
         for r in d['routes']:
-            chunks.append(dict(id=len(chunks), kind='route', label=f'Route library: {r["name"]}', url=url + '#' + r['id'], text=route_text(d, r), family=fid))
+            chunks.append(dict(id=len(chunks), kind='route', label=f'Process routes: {r["name"]}', url=url + '#' + r['id'], text=route_text(d, r), family=fid))
     # compact records for the route_library tool in the Worker
     lib = {'families': [{'id': f['id'], 'title': f['title'], 'status': 'covered' if f['id'] in F else 'queued'} for f in fam['families']],
            'records': {fid: {k: d[k] for k in ('family', 'title', 'challenge', 'why_it_matters', 'routes', 'decision_guide', 'unexplored', 'source_list')} for fid, d in F.items()}}
@@ -92,12 +117,16 @@ def build_pages(gen, OUT, SITE, V, head, api):
         unx = ''.join(f'<li><b>{esc(u["idea"])}.</b> {esc(u["why_thin"])} (<a href="{esc(S[u["source"]]["url"])}" rel="noopener">source</a>)</li>' for u in d.get('unexplored', []))
         cases = ''.join(f'<a href="/cases/{c}/">{esc(c.replace("-", " ").title())}</a> ' for c in d.get('related_cases', []))
         ask = f'<p><a class="btn" href="/ask/?role=engineer">Compare routes for your process</a></p>' if api else ''
+        inds = ('<span class="rind-h">Used in</span>' + ''.join(
+            f'<a href="/routes/?q={esc(i.lower().replace(" ", "+"))}">{esc(i)}</a>' for i in d.get('industries', []))) if d.get('industries') else ''
         body = f'''<section class="hero lib-hero"><div class="wrap">
-<p class="kick"><a href="/routes/">Route library</a> &middot; Updated {esc(d["updated"])}</p>
+<p class="kick"><a href="/routes/">Process routes</a> &middot; Updated {esc(d["updated"])}</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,68px)">{esc(d["title"])}</h1>
-<p class="lede w">{esc(d["challenge"])}</p>{ask}</div></section>
+<p class="lede w">{esc(d["challenge"])}</p>
+{f'<p class="rind">{inds}</p>' if inds else ''}{ask}</div></section>
 <section class="tight"><div class="wrap prose"><h2>Why it is hard to scale</h2><p>{esc(d["why_it_matters"])}</p>{f"<p>Related cases: {cases}</p>" if cases else ""}
-<h2>The routes at a glance</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Main watch-out</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
+<h2>The routes at a glance</h2>
+<p class="rnote">A route is one way of making this product: its own chain of unit operations, its own equipment, and its own way of failing at scale.</p><div class="tablewrap"><table class="rtab"><thead><tr><th>Route</th><th>Maturity</th><th>Start-up screen</th><th>Main watch-out</th></tr></thead><tbody>{cmp_rows}</tbody></table></div>
 <p class="rnote">The start-up screen runs RAND&rsquo;s pioneer plant performance equation (R-2569) with typical inputs for each route: the average share of design output in the second six months after start-up for plants like those RAND studied. It is a base rate for comparing routes, not a chance of success. Your plant&rsquo;s own new steps and proven balances matter more.</p>
 <h2>How to choose</h2><div class="tablewrap"><table class="rtab"><thead><tr><th>If</th><th>Prefer</th><th>Why</th></tr></thead><tbody>{guide}</tbody></table></div>
 </div></section>
@@ -108,24 +137,57 @@ def build_pages(gen, OUT, SITE, V, head, api):
 <h2>What is thin or unexplored</h2><ul>{unx}</ul>
 {f'<p><b>Patents:</b> who holds what in this family, what has expired and where nobody is filing, in <a href="/patents/{fid}/">Patent watch</a>.</p>' if os.path.exists(os.path.join(HERE, 'patents', fid + '.json')) and __import__('patents_build').ENABLED else ''}
 <p class="rnote">Compiled from the public sources listed under each route. Vendor claims are marked as such. Nothing here is a design or safety case: test on your own material.</p></div></section>'''
-        gen.page(f'/routes/{fid}/', f'{d["title"]}: process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
+        gen.page(f'/routes/{fid}/', f'{d["title"]}: the process routes compared', f'{d["title"]}: the process routes in use, their maturity, how each fails, first tests to run, patents and public sources, with a RAND start-up screen for each.',
                  body, cur='/routes/', head=head, tail=f'\n<script src="/assets/js/briefmap.js?v={V}" data-api="{esc(api or "")}" defer></script><script src="/assets/js/routes.js?v={V}" defer></script>')
-    # index: the families that are written up, as cards; the queue, as a short list by group underneath
-    live = ''.join(f'<a class="rcard" href="/routes/{f["id"]}/"><span class="rc-n">{len(F[f["id"]]["routes"])} routes &middot; {esc(groups.get(f["group"], ""))}</span>'
-                   f'<b>{esc(f["title"])}</b><span class="rc-t">{esc(f["challenge"])}</span></a>'
-                   for f in fam['families'] if f['id'] in F)
+    # index: every process that is written up, as a card with its routes listed, searchable and filterable;
+    # anything still being researched as a short list by area underneath. Plain words throughout: a "process"
+    # is the thing being made, a "route" is one way of making it (Tesh, 18 Dec: name them what they are).
+    MGROUP = {'commercial-many': 'commercial', 'commercial-few': 'commercial', 'demo': 'demo', 'pilot': 'pilot', 'lab': 'lab'}
+    cards = ''
+    for f in fam['families']:
+        if f['id'] not in F: continue
+        d = F[f['id']]
+        inds = d.get('industries', [])
+        buck = buckets(inds)
+        mats = sorted({MGROUP[r['maturity']] for r in d['routes']})
+        hay = ' '.join([d['title'], d['challenge']] + inds + [r['name'] for r in d['routes']]
+                       + [u for r in d['routes'] for u in r['unit_ops']]).lower()
+        rl = ''.join(f'<li><a href="/routes/{f["id"]}/#{r["id"]}" data-q="{esc((r["name"] + " " + " ".join(r["unit_ops"])).lower())}">{esc(r["name"])}</a></li>'
+                     for r in d['routes'])
+        cards += (f'<div class="rcard" data-g="{esc(f["group"])}" data-m="{esc(" ".join(mats))}" '
+                  f'data-i="{esc("|".join(buck))}" data-q="{esc(hay)}">'
+                  f'<span class="rc-n">{len(d["routes"])} routes &middot; {esc(groups.get(f["group"], ""))}</span>'
+                  f'<b><a href="/routes/{f["id"]}/">{esc(f["title"])}</a></b>'
+                  f'<span class="rc-t">{esc(f["challenge"])}</span>'
+                  f'<span class="rc-rh">Matching routes</span><ul class="rc-routes">{rl}</ul></div>')
     queue = ''
     for g, gt in groups.items():
         q = [f for f in fam['families'] if f['group'] == g and f['id'] not in F]
         if q: queue += f'<div class="rq-g"><h3>{esc(gt)}</h3><ul>' + ''.join(f'<li title="{esc(f["challenge"])}">{esc(f["title"])}</li>' for f in q) + '</ul></div>'
-    rows = (f'<div class="rcards">{live}</div>'
-            f'<div class="rqueue"><h2>Being researched</h2><p class="mute small">Each family is added only once its sources are checked.</p><div class="rq-cols">{queue}</div></div>')
     n = sum(len(d['routes']) for d in F.values())
-    body = f'''<section class="hero lib-hero"><div class="wrap">
-<p class="kick">Route library &middot; For engineers and scientists</p>
-<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>
-<p class="lede w">The routes in use for each process, how they fail and what to test first: {len(F)} families, {n} routes so far.</p></div></section>
-<section class="tight"><div class="wrap">{rows}</div></section>'''
+    industries = [n for n, _ in IND if any(n in buckets(d.get('industries', [])) for d in F.values())]
+    def chips(k, xs):
+        return ''.join(f'<button type="button" class="rchip" data-k="{k}" data-v="{esc(v)}">{esc(lab)}</button>' for v, lab in xs)
+    filt = ('<div class="rfilt" id="rfilt">'
+            '<label class="rsearch"><span class="vh">Search the process routes</span>'
+            '<input type="search" id="rq" placeholder="Search a product, process or unit operation &mdash; lithium, crystalliser, electrolyser, spray dryer" autocomplete="off"></label>'
+            f'<div class="rchips"><span class="rchip-h">Industry</span>{chips("i", [(i, i) for i in industries])}</div>'
+            f'<div class="rchips"><span class="rchip-h">Process area</span>{chips("g", list(groups.items()))}</div>'
+            '<div class="rchips"><span class="rchip-h">How proven</span>'
+            + chips('m', [('commercial', 'Running commercially'), ('demo', 'Demonstration'), ('pilot', 'Pilot'), ('lab', 'Lab')]) + '</div>'
+            f'<p class="rcount"><span id="rshow">{len(F)}</span> of {len(F)} processes &middot; {n} routes '
+            '<button type="button" class="linkbtn" id="rclear" hidden>Clear</button></p></div>')
+    rows = (filt + f'<div class="rcards">{cards}</div>'
+            '<p class="rnone" id="rnone" hidden>Nothing matches that yet. Clear the filters, or '
+            '<a href="/ask/?role=engineer">ask the assistant</a> about your process.</p>'
+            + (f'<div class="rqueue"><h2>Being researched</h2><p class="mute small">A process is added only once its sources are checked.</p><div class="rq-cols">{queue}</div></div>' if queue else ''))
+    body = ('<section class="hero lib-hero"><div class="wrap">'
+            '<p class="kick">Process routes &middot; For engineers and scientists</p>'
+            '<h1 class="display" style="font-size:clamp(40px,6vw,76px)">Compare <em>process routes</em></h1>'
+            f'<p class="lede w">For {len(F)} processes, the {n} routes in use to make each one: what each route is, where it already runs, how it fails at scale and what to test first.</p>'
+            '<p class="small mute">A <b>process</b> is the thing you are making or doing &mdash; water electrolysis, battery cathode material, microbial fermentation. '
+            'A <b>route</b> is one way of doing it, with its own unit operations, equipment and failure modes.</p></div></section>'
+            f'<section class="tight"><div class="wrap">{rows}</div></section>')
     # machine-readable feed, so the library can be read, quoted and cited without scraping the pages
     feed = {'name': 'First Tonne process route library', 'url': SITE + '/routes/', 'license': 'https://creativecommons.org/licenses/by/4.0/',
             'about': 'Process routes by family, with maturity, where each runs commercially, the RAND pioneer start-up screen, failure modes, control, safety, patents, first tests and the public source behind every claim.',
@@ -141,16 +203,16 @@ def build_pages(gen, OUT, SITE, V, head, api):
     os.makedirs(OUT + '/assets/js', exist_ok=True)
     shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'routes.js'), OUT + '/assets/js/routes.js')
     json.dump(feed, open(OUT + '/routes/routes.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-    ds = {'@type': 'Dataset', '@id': SITE + '/routes/#dataset', 'name': 'Process route library for scale-up', 'url': SITE + '/routes/',
-          'description': f'{n} process routes across {len(F)} process families, each with its maturity, where it runs commercially, the RAND pioneer plant start-up screen, failure modes, control and safety notes, patents to check, first tests to run, and dated public sources.',
+    ds = {'@type': 'Dataset', '@id': SITE + '/routes/#dataset', 'name': 'Process routes for scale-up', 'url': SITE + '/routes/',
+          'description': f'{n} process routes across {len(F)} processes, each with its maturity, where it runs commercially, the RAND pioneer plant start-up screen, failure modes, control and safety notes, patents to check, first tests to run, and dated public sources.',
           'creator': {'@id': SITE + '/#person'}, 'license': 'https://creativecommons.org/licenses/by/4.0/', 'isAccessibleForFree': True,
           'dateModified': max(d['updated'] for d in F.values()),
           'keywords': ['process routes', 'unit operations', 'scale-up', 'process design', 'first-of-a-kind plant', 'pioneer plant'],
           'variableMeasured': ['maturity', 'new process steps', 'solids handling', 'share of proven heat and material balances', 'RAND start-up performance screen'],
           'distribution': [{'@type': 'DataDownload', 'encodingFormat': 'application/json', 'contentUrl': SITE + '/routes/routes.json'}]}
-    gen.page('/routes/', 'Process route library: compare routes, failure modes and first tests',
-             'A free, sourced library of process routes for scale-up: crystallisation, hydrogenation, battery cathode materials and more, with maturity, failure modes, first tests, patents and a RAND start-up screen for each route.',
-             body, cur='/routes/', head=head, ld=[ds])
+    gen.page('/routes/', 'Process routes: compare the ways to make it, how each fails and what to test first',
+             'A free, sourced library of process routes for scale-up, searchable by product, unit operation, industry and how proven a route is: crystallisation, hydrogenation, battery cathode materials and more, each with its maturity, failure modes, first tests, patents and a RAND start-up screen.',
+             body, cur='/routes/', head=head, ld=[ds], tail=f'\n<script src="/assets/js/routes.js?v={V}" defer></script>')
     sm_path = OUT + '/sitemap.xml'
     if os.path.exists(sm_path):
         sm = open(sm_path).read()
