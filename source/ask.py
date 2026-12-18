@@ -340,7 +340,7 @@ gen.page('/me/', 'Your project file', 'Your saved scale-up projects, briefings, 
          mbody, cur='/me/', head=HEAD, tail=f'\n<script src="/assets/js/jobs-admin.js?v={V}j1" defer></script>' + ACC.replace(f'me.js?v={V}', f'me.js?v={V}j1'))  # own me.js version: the Jobs admin tab (bump j1 on me.js changes)
 _m = open(OUT + '/me/index.html').read(); open(OUT + '/me/index.html', 'w').write(_m.replace('<head>', '<head>\n<meta name="robots" content="noindex">', 1))
 
-MV = '58'  # cache version of makers.js and makers.css; bump on each change to them
+MV = '59'  # cache version of makers.js and makers.css; bump on each change to them
 CHEAD_K = f'\n<link rel="stylesheet" href="/assets/css/cases.css?v={V}"><link rel="stylesheet" href="/assets/css/ask.css?v={V}"><link rel="stylesheet" href="/assets/css/makers.css?v={MV}"><link rel="stylesheet" href="/assets/css/jobs.css?v={MV}">'
 # ---------------- the /makers/ page: contract manufacturer profiles, briefs and the firm portal (signed in) ----------------
 shutil.copy(os.path.join(HERE, 'makers.js'), OUT + '/assets/js/makers.js')

@@ -372,7 +372,7 @@ export default {
           '/firm/ask': () => MK.firmAsk(env, u, body, ctx),
           '/makers/capacity': () => MK.capacityBoard(env, body), '/makers/shortlist': () => MK.shortlist(env, u, body),
           '/firm/capacity/save': () => MK.capacitySave(env, u, body), '/firm/capacity/renew': () => MK.capacityRenew(env, u, body), '/firm/capacity/remove': () => MK.capacityRemove(env, u, body),
-          '/firm/me': () => MK.firmMe(env, u), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
+          '/firm/me': () => MK.firmMe(env, u), '/firm/plan': () => MK.firmPlan(env, u, body), '/firm/claim': () => MK.firmClaim(env, u, body), '/firm/save': () => MK.firmSave(env, u, body),
           '/firm/open': () => MK.firmOpen(env, u, body), '/firm/respond': () => MK.firmRespond(env, u, body, ctx), '/firm/dibs/extend': () => MK.dibsExtend(env, u, body),
           // Interest in paid AI, logged while nobody can pay in beta: 'pro' (Buyer Pro) or 'topup' (one-off top-up).
           '/makers/interest': async () => { const w = body && body.what === 'topup' ? 'want-topup' : 'want-pro'; await INS.event(env, u.id, w, String(body && body.where || '').slice(0, 30)); return { ok: true }; } }[path];

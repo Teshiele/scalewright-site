@@ -283,3 +283,8 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 @media (max-width:560px){.mkact-b .btn{flex:1 1 100%;text-align:center}.mkref{flex-wrap:wrap}.mktag{margin-left:0}}
 /* chipset container named mkfit must not take the small "fits" badge look */
 .aroles.mkfit{font:inherit;letter-spacing:normal;text-transform:none;color:inherit;border:0;border-radius:0;padding:0;margin-left:0}
+/* Firm plan and fees (firmplan.js), shown only when firm pricing is switched on (18 Dec 2026) */
+.mkplan{border:1px solid rgba(127,214,232,.35);background:rgba(127,214,232,.05);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.mkplan .mkto-k{color:#7FD6E8}.mkplan-h{font-size:18px;margin:0 0 6px}
+.mkplan-l{margin:6px 0 10px;padding-left:18px}.mkplan-l li{margin:0 0 6px;line-height:1.5}
+.mkplan .mrow{gap:8px;flex-wrap:wrap}.mkfee{border-left:3px solid #7FD6E8;padding:4px 0 4px 10px;color:#C9D1DB}
