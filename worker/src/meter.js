@@ -82,7 +82,12 @@ export async function billed(env) {
     if (page) q.set('page', page);
     const r = await fetch('https://api.anthropic.com/v1/organizations/analytics/cost?' + q.toString(), { headers: {
       'x-api-key': env.ANTHROPIC_ADMIN_KEY, 'anthropic-version': '2026-10-21', 'anthropic-beta': 'analytics-usage-cost-2026-08-24' } });
-    if (!r.ok) { console.log('billed: HTTP', r.status, (await r.text()).slice(0, 300)); return null; }
+    if (!r.ok) {
+      const msg = (await r.text()).slice(0, 300); console.log('billed: HTTP', r.status, msg);
+      await env.APP.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v')
+        .bind('billed_err', JSON.stringify({ at: new Date().toISOString(), status: r.status, msg })).run().catch(() => null);
+      return null;
+    }
     const j = await r.json();
     refreshed = j.data_refreshed_at || refreshed;
     for (const row of j.data || []) {
@@ -95,5 +100,6 @@ export async function billed(env) {
   }
   const v = { fetched: new Date().toISOString(), refreshed, days };
   await env.APP.prepare('INSERT INTO kv (k, v) VALUES (?1, ?2) ON CONFLICT(k) DO UPDATE SET v = excluded.v').bind('billed', JSON.stringify(v)).run();
+  await env.APP.prepare("DELETE FROM kv WHERE k = 'billed_err'").run().catch(() => null);
   return v;
 }

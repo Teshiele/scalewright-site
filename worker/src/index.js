@@ -177,9 +177,13 @@ export default {
                 SUM(cache_read) AS cache_read FROM usage_log GROUP BY day, kind ORDER BY day DESC LIMIT 120`,
       ).all().then((r) => r.results || []).catch(() => []) : [];
       const month_usd = (await METER.spentThisMonth(env)) / 1e6, today_usd = (await METER.spentToday(env)) / 1e6;
-      if (new URL(request.url).searchParams.get('refresh') === 'billed') await METER.billed(env).catch(() => null);
-      const billed = await env.APP.prepare("SELECT v FROM kv WHERE k = 'billed'").first().then((r) => (r ? JSON.parse(r.v) : null)).catch(() => null);
-      return reply({ billed, site_key_id: env.ANTHROPIC_KEY_ID || '', month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
+      const kvGet = (k) => env.APP.prepare('SELECT v FROM kv WHERE k = ?1').bind(k).first().then((r) => (r ? JSON.parse(r.v) : null)).catch(() => null);
+      let billed = await kvGet('billed');
+      // Fetch the billed report when asked, or by itself when there is none yet or it is over 6 hours old.
+      const stale = env.ANTHROPIC_ADMIN_KEY && (!billed || Date.now() - Date.parse(billed.fetched || 0) > 6 * 36e5);
+      if (new URL(request.url).searchParams.get('refresh') === 'billed' || stale) billed = (await METER.billed(env).catch(() => null)) || billed;
+      const billed_err = env.ANTHROPIC_ADMIN_KEY ? await kvGet('billed_err') : null;
+      return reply({ billed, billed_err, admin_key: !!env.ANTHROPIC_ADMIN_KEY, site_key_id: env.ANTHROPIC_KEY_ID || '', month_usd: Math.round(month_usd * 100) / 100, today_usd: Math.round(today_usd * 100) / 100,
         month_cap_usd: Number(env.MONTH_CAP_USD || 0), account_cap_usd: Number(env.ACCOUNT_MONTH_CAP_USD || 0),
         days: rows.map((r) => ({ ...r, cost_usd: Math.round((r.cost / 1e6) * 1000) / 1000, per_run_usd: Math.round((r.cost / r.runs / 1e6) * 1000) / 1000 })) }, 200, origin || '*');
     }

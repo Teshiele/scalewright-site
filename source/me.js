@@ -245,6 +245,8 @@
             (B.refreshed ? '; complete up to ' + esc(String(B.refreshed).slice(0, 16).replace('T', ' ')) + ' UTC' : '') + '.' +
             (gap != null ? ' Site key billed $' + site.toFixed(2) + ' against $' + calc.toFixed(2) + ' calculated (' + (gap >= 0 ? '+' : '') + '$' + gap.toFixed(2) + ').' : ' Save the site key&rsquo;s ID as ANTHROPIC_KEY_ID to compare it with the calculated figure.') + '</p>' +
             (krows ? '<table><tr><th>API key</th><th class="n">Billed</th></tr>' + krows + '</table>' : '<p class="small mute">Nothing billed in this range yet.</p>');
+        } else if (sp.admin_key) {
+          spend += '<p class="small mute">Billed figures from Anthropic: ' + (sp.billed_err ? 'the cost report refused the admin key (HTTP ' + esc(String(sp.billed_err.status)) + '): ' + esc(String(sp.billed_err.msg || '').slice(0, 160)) : 'admin key saved, waiting for the first report') + '.</p>';
         } else {
           spend += '<p class="small mute">Billed figures from Anthropic appear here once an admin key is saved (see the setup steps).</p>';
         }
