@@ -1709,7 +1709,7 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 @media (max-width:900px){.hdr{display:none}.hd .menu{margin-left:auto}.nav .navdoors{display:flex;flex-direction:column;gap:14px;width:100%;padding-top:16px;border-top:1px solid #1C2532}.nav .navdoors a{font-size:18px}.nav .navdoors .navs{color:var(--o)}}
 
 /* ---- Home (redesign 2027, phase 1): front door, example path, five jobs board ---- */
-.fh .fh-w{max-width:1240px}
+.fh .fh-w{max-width:var(--w)}
 .fh-top{padding:40px 0 34px;background:radial-gradient(760px 340px at 85% -20%,rgba(46,233,255,.09),transparent 65%);border-bottom:1px solid #161D27}
 .fh-h1{font:650 clamp(28px,3.1vw,40px)/1.12 Geist,system-ui,sans-serif!important;letter-spacing:-.025em;margin:0;color:#EEF2F7;max-width:none!important}
 .fh-h1 em,.fh h2 em{font-family:SS4,Georgia,serif!important;font-style:italic;font-weight:400;color:var(--o);letter-spacing:-.01em}
@@ -1913,3 +1913,8 @@ body:not(.reading) main :is(h1,h2,h3):not(.fbd-h) em{font-family:SS4,Georgia,ser
 .avcs{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
 .avm{font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:1px solid #2A3442;color:#C9D1DB}
 .avm.established{border-color:rgba(61,220,151,.5);color:#3DDC97}.avm.novel{border-color:rgba(46,233,255,.5);color:#2EE9FF}
+
+/* While you wait: one fixed size, so the card never jumps as facts rotate; on wide screens it sits under the path */
+.awk-w{height:150px;min-height:0;overflow:hidden;box-sizing:border-box}
+.awk-wf{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.awk-w.awk-side{margin-top:18px}

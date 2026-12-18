@@ -757,6 +757,8 @@
       + '<p class="awk-f">' + (F.dataset.dock ? 'Usually 30 to 60 seconds. The answer opens here.' : 'Usually 30 to 60 seconds. Your briefing opens just below when it is ready.') + ' <button type="button" class="linkbtn awk-x">Cancel</button></p>';
     F.parentNode.insertBefore(WK, F); F.hidden = true;
     var t0 = Date.now(), li = $$('.awk-s li', WK), bar = $('.awk-bar i', WK), clk = $('.awk-t', WK), w = $('.awk-w', WK);
+    var fo = !F.dataset.dock && window.innerWidth >= 1000 && document.querySelector('.fh-out');
+    if (fo) { w.classList.add('awk-side'); fo.appendChild(w); }
     wkT.push(setInterval(function () {
       var s = (Date.now() - t0) / 1000, k = Math.min(Math.floor(s / 8), STEPS.length - 1);
       clk.textContent = Math.floor(s / 60) + ':' + ('0' + Math.floor(s % 60)).slice(-2);
@@ -778,6 +780,7 @@
   }
   function stopWork() {
     wkT.forEach(clearInterval); wkT = [];
+    $$('.awk-side').forEach(function (x) { x.parentNode.removeChild(x); });
     if (WK) { WK.parentNode.removeChild(WK); WK = null; } F.hidden = false;
   }
   function fail(html) {
