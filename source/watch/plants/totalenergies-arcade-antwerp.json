@@ -1,0 +1,66 @@
+{
+ "slug": "totalenergies-arcade-antwerp",
+ "name": "ARCaDe carbon capture and DeNOx, Antwerp refinery",
+ "org": "TotalEnergies Refinery Antwerp and TotalEnergies Petrochemicals & Refining",
+ "tech": "Adsorption-based CO2 capture with cryogenic purification on a fluid catalytic cracker, plus a selective catalytic reduction unit for NOx",
+ "sector": "carbon",
+ "country": "Belgium",
+ "place": "Antwerp refinery and integrated platform",
+ "lat": 51.29,
+ "lon": 4.31,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "Up to 750,000 tonnes of CO2 a year, with later phases possibly reaching 800 kilotonnes a year. The new selective catalytic reduction unit removes at least 95 per cent of NOx and the project cuts NOx emissions by 950 tonnes a year.",
+ "target": "Capture the CO2 from a fluid catalytic cracker at full scale, liquefy it on site, move it by ship or barge from a terminal and inject it under the North Sea, into routes the company names as Aramis in the Netherlands and Northern Lights in Norway.",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "policy",
+  "timing",
+  "partner"
+ ],
+ "why": "The company calls it the first large-scale CO2 capture application on a fluid catalytic cracker, which is the hardest flue gas in a refinery and the one most refineries will eventually have to deal with.",
+ "updates": [
+  {
+   "date": "2025-07-22",
+   "status": "planned",
+   "text": "CINEA announced that ARCaDe, the Antwerp Refinery Carbon capture and DeNOx project, was one of six projects signing grant agreements under the Innovation Fund's IF23 call. The six share nearly EUR 319m and 24.1 million tonnes CO2e avoided over their first ten years; no per-project grant figure is given.",
+   "src": [
+    "cinea-2025-07"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "status": "planned",
+   "text": "TotalEnergies' own Antwerp site page describes the process as adsorption followed by cryogenic purification of the CO2 stream, up to 750,000 tonnes a year with later phases possibly reaching 800 kilotonnes, a new selective catalytic reduction unit removing at least 95 per cent of NOx and cutting NOx by 950 tonnes a year, and the CO2 liquefied on site, taken to a terminal, loaded onto ships or barges and injected under the North Sea into depleted gas fields or geological formations such as Aramis and Northern Lights. It calls ARCaDe one of the company's first full-scale CO2 capture projects and the first large-scale CO2 capture application on an FCC unit. The page names no capture technology supplier, no investment figure, no grant amount and no construction or start-up date, and carries no publication date.",
+   "src": [
+    "tte-antwerp"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cinea-2025-07",
+   "title": "Innovation Fund: six additional projects supporting the decarbonisation of European industry",
+   "publisher": "European Climate, Infrastructure and Environment Executive Agency (CINEA)",
+   "date": "2025-07-22",
+   "url": "https://cinea.ec.europa.eu/news-events/news/innovation-fund-six-additional-projects-supporting-decarbonisation-european-industry-2025-07-22_en"
+  },
+  {
+   "id": "tte-antwerp",
+   "title": "ARCaDe: innovative CO2 capture project at the Antwerp refinery",
+   "publisher": "TotalEnergies Antwerpen (company site)",
+   "date": "2026-12-18",
+   "url": "https://antwerpen.totalenergies.be/arcade-innovatief-co2-opvangproject-de-antwerpse-raffinaderij"
+  }
+ ],
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "No investment figure and no grant amount is published for this project alone, so the capital intensity of capture on an FCC cannot be read from the record. The transport and storage cost sits with Aramis and Northern Lights, not here.",
+  "board": "The project has no published construction or start-up date, which on a refinery capture scheme is the number that decides whether it meets a compliance deadline. Ask for it before treating 750 kt a year as a plan.",
+  "cto-founder": "The claim is a first application on a fluid catalytic cracker. An FCC flue gas is hot, dilute, high in oxygen and carries catalyst fines, so a capture process proven on a power or cement stream is not proven here.",
+  "engineer": "Adsorption with cryogenic purification is an unusual choice against amine absorption and the supplier is not named. The 950 tonnes a year of NOx reduction and the 95 per cent SCR removal are the numbers that will be measured first, because they are simpler than the capture.",
+  "scientist": "Catalyst fines and oxygen are what kill adsorbents on an FCC. Adsorbent life under that duty is the property to ask about and it is nowhere in the public record.",
+  "policy": "The project depends on cross-border CO2 transport and storage, named as Aramis in the Netherlands and Northern Lights in Norway, so three jurisdictions have to stay aligned for Belgian emissions to be stored under the Norwegian or Dutch shelf. That is the policy risk, not the capture."
+ }
+}
