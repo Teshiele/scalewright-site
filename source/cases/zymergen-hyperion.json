@@ -2,7 +2,7 @@
  "slug": "zymergen-hyperion",
  "title": "Zymergen: a new film customers could not use",
  "org": "Zymergen",
- "tech": "Bio-based polyimide film (Hyperion) for foldable phone screens",
+ "tech": "Bio-based optical film (Hyaline) for foldable phone screens",
  "sector": "synbio",
  "country": "United States",
  "years": "2019–2022",
@@ -77,6 +77,12 @@
  ],
  "sources": [
   {
+   "title": "In the Matter of Zymergen Inc.: Order Instituting Cease-and-Desist Proceedings Pursuant to Section 8A of the Securities Act of 1933, Securities Act Release No. 11303",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2024-09-13",
+   "url": "https://sec.gov/files/litigation/admin/2024/33-11303.pdf"
+  },
+  {
    "title": "Synthetic biology company Zymergen plunges 68% after saying product revenue will be ‘immaterial’ in 2022, removing CEO",
    "publisher": "CNBC",
    "date": "2021-08-03",
@@ -87,21 +93,18 @@
    "publisher": "ICIS",
    "date": "2021-08-04",
    "url": "https://www.icis.com/explore/resources/news/2021/08/04/10670574/stock-of-us-biotech-firm-zymergen-falls-76-on-product-sales-warning"
-  },
-  {
-   "title": "Zymergen",
-   "publisher": "Wikipedia",
-   "date": "",
-   "url": "https://en.wikipedia.org/wiki/Zymergen"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The product reached customers before it had passed their qualification on real production lines.",
  "metrics": {
-  "capital_raised_usd_m": 500,
+  "capital_raised_usd_m": 1330,
+  "approx": [
+   "capital_raised_usd_m"
+  ],
   "min": [
    "capital_raised_usd_m"
   ],
-  "note": "About $500 million raised at the 2021 listing alone."
+  "note": "The SEC's settled cease-and-desist order of 13 September 2024 is the primary record and it prices the whole story: over USD 800m raised privately from 2013 to autumn 2020 and about USD 530m at the IPO that closed on 26 April 2021, so capital_raised is the sum of the two and is a lower bound. The order's findings are about the MARKET, not the plant: the S-1 said the display market alone for the film was over USD 1bn in 2020, a figure the finance team built in early January 2021 of which rigid touch sensors and fingerprint-on-display made up over 99 per cent, at an assumed USD 100 a square metre against about USD 20 for the dominant films, three to five times high; the sales team's own analysis weeks later put the 2021 display opportunity at USD 42m to USD 100m, 5 to 10 per cent of that, and its 2021 to 2023 projections 60 to 70 per cent below management's September 2020 numbers, after which the finance team halved 2021 and ADDED ABOUT USD 740M to the 2022 to 2025 totals. The first earnings call of 24 May 2021 omitted that at least three major customers had dropped out of the short-term pipeline and another had bought a competitor's product; on 3 August 2021 the company said product revenue was gone and the stock fell about 76 per cent; on 3 November 2021 all but one product was discontinued. Sold at about USD 300m on 19 October 2022, roughly a tenth of its IPO-time valuation, Chapter 11 on 3 October 2023, and a USD 30m civil penalty. NO YIELD, THROUGHPUT OR SCALE-UP FIGURE APPEARS ANYWHERE IN THE ORDER - it calls the qualification failures only technical issues and technical challenges - so no production number is coded. The order names the film Hyaline throughout, which is the name this case should carry; the slug keeps the older Hyperion spelling so the page's address does not change."
  }
 }

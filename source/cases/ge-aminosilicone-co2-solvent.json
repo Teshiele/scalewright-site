@@ -1,0 +1,105 @@
+{
+ "slug": "ge-aminosilicone-co2-solvent",
+ "title": "GE's silicone CO2 solvent: it beat the incumbent on the model and lost its amine in two weeks",
+ "org": "GE Global Research, with the National Carbon Capture Center and US Department of Energy funding",
+ "tech": "Post-combustion CO2 capture with an amino-silicone solvent (GAP-1 with triethylene glycol) in place of aqueous monoethanolamine",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2011–2017",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "This is what a gate B pilot is supposed to produce, and it produced it twice over. The bench study under award FE0007502 modelled the solvent against monoethanolamine for a pulverised coal boiler and reported an energy penalty of about 30.4 per cent against 35.9 for MEA, and a rise in the cost of electricity over the no-capture case of 98 to 103 per cent against about 109 for MEA. The pilot that followed, award DE-FE0013755, ran 0.5 MWe on real flue gas at the National Carbon Capture Center for more than 900 hours, and the first desorber configuration failed in exactly the way a pilot exists to reveal: thermal degradation of the rich solvent was the main loss mechanism and about 15 weight per cent of the amine was gone in the first two weeks, with urea by-products forming, foaming and liquid-level instability at 11 weight per cent water, solvent carried over into the CO2 product unless water was kept below 5 per cent, and the stirred-tank desorber unable to reach full working capacity at 0.5 MWe because the lean cooler and the rich-solvent pump ran out. Changing to a steam stripper column fixed most of it: 90 to 95 per cent capture at 0.5 MWe, amine degradation below 0.05 weight per cent a day, about 25 per cent more working capacity and about 10 per cent less specific steam duty than MEA at a desorption temperature about 10 degrees Fahrenheit lower, and a first-year removal cost of about 48 dollars a ton of CO2 for a 550 MW plant, about 20 per cent below MEA. The report is equally plain that the solvent costs more than aqueous amines and that the economics depend on a lower manufacturing cost, a better flowsheet or a next-generation solvent, none of which it shows achieved.",
+ "timeline": [
+  [
+   "Bench study",
+   "Award FE0007502 models the amino-silicone solvent against MEA for a pulverised coal boiler and reports the energy penalty and cost of electricity."
+  ],
+  [
+   "1 January 2014",
+   "The pilot project starts under award DE-FE0013755."
+  ],
+  [
+   "CSTR campaign",
+   "More than 500 hours with a stirred-tank desorber: 95 per cent capture at 0.25 MWe but 65 per cent at 0.5 MWe, about 15 weight per cent of the amine lost in the first two weeks, urea by-products, foaming, and carryover controlled only by keeping water below 5 per cent."
+  ],
+  [
+   "Steam stripper campaign",
+   "About 350 hours with a steam stripper column: 90 to 95 per cent capture at 0.5 MWe and amine degradation below 0.05 weight per cent a day."
+  ],
+  [
+   "30 April 2017",
+   "The pilot project ends, with a first-year removal cost of about USD 48 a ton modelled for a 550 MW plant and no result above 0.5 MWe."
+  ]
+ ],
+ "lessons": [
+  "A solvent and its desorber are one decision, not two. The same chemistry lost 15 weight per cent of its amine in two weeks in a stirred-tank desorber and degraded below 0.05 per cent a day in a steam stripper, so a solvent cannot be scored without naming the equipment it will sit in.",
+  "The pilot found what the bench model could not have: urea by-products, foaming at 11 per cent water, carryover below 5 per cent water, and a working capacity capped by the lean cooler and the pump rather than by the chemistry.",
+  "Capture rate is a function of throughput, and reporting one number hides that: 95 per cent at 0.25 MWe became 65 per cent at 0.5 MWe on the same unit.",
+  "A cost advantage that depends on a cheaper version of your own material is not yet an advantage. The report says plainly that the solvent costs more than aqueous amines and that the case rests on manufacturing cost, flowsheet work or a next solvent, and does not claim those were achieved.",
+  "Report the hours. More than 900 in total, more than 500 on one desorber and about 350 on the other is the number that makes every other number in the report mean something."
+ ],
+ "questions": [
+  "Which desorber, reactor or separator is our performance number attached to, and what happens to it in the other configuration?",
+  "How does our conversion or capture rate move with throughput, and have we run at the top of our own design range?",
+  "What builds up in the loop over weeks, not hours, and have we measured the degradation rate per day?",
+  "Which of our economics depend on a cheaper future version of our own material, and what is the case without it?",
+  "How many operating hours do we actually have, split by configuration?"
+ ],
+ "lesson": "The same solvent lost 15 per cent of its amine in a stirred-tank desorber and was stable in a steam stripper: the equipment was the variable.",
+ "chapters": [
+  7,
+  10,
+  12
+ ],
+ "keywords": [
+  "carbon capture",
+  "post-combustion",
+  "amino-silicone",
+  "aminosilicone solvent",
+  "MEA",
+  "steam stripper",
+  "solvent degradation",
+  "National Carbon Capture Center",
+  "pilot plant",
+  "cost of CO2 captured",
+  "GE Global Research"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "Two awards, both from the US Department of Energy: FE0007502 for the bench study and DE-FE0013755 for the 0.5 MWe pilot, which ran from 1 January 2014 to 30 April 2017. NEITHER PUBLIC PAGE STATES A DOE OR COST-SHARE AMOUNT, so no funding figure is coded and public_money is recorded on the awards alone. Figures are the reports' own: bench, an energy penalty of about 30.4 per cent against 35.9 for MEA and a cost of electricity 98 to 103 per cent above the no-capture case against about 109 for MEA, with steam at 395 C; pilot, more than 900 hours in all, more than 500 with the stirred-tank desorber and about 350 with the steam stripper, 95 per cent capture at 0.25 MWe falling to 65 at 0.5 MWe on the stirred tank, 90 to 95 per cent at 0.5 MWe on the steam stripper, amine degradation below 0.05 weight per cent a day, about 25 per cent higher working capacity and about 10 per cent lower specific steam duty than MEA at about 10 F lower desorption temperature, CO2 purity above 99 per cent in one sample set, and a first-year removal cost of about USD 48 a ton for a 550 MW coal plant, about 20 per cent below MEA. The bench page states NO capture rate, purity, solvent capacity, viscosity or cost per tonne, which is why the pilot record carries this case. Nameplate is partly: the pilot met 90 to 95 per cent capture at its own 0.5 MWe design point with the steam stripper, and nothing above that scale is reported. The USD 48 a ton is a modelled first-year cost for a plant that was not built, so no cost_final is coded."
+ },
+ "sources": [
+  {
+   "title": "Pilot-scale silicone process for low-cost CO2 capture, final technical report (award DE-FE0013755)",
+   "publisher": "GE Global Research with the National Carbon Capture Center, for the US Department of Energy (OSTI 1373652)",
+   "date": "2017-04-30",
+   "url": "https://www.osti.gov/servlets/purl/1373652"
+  },
+  {
+   "title": "Bench-scale silicone process for low-cost CO2 capture (contract FE0007502)",
+   "publisher": "General Electric Co., for the US Department of Energy (OSTI 1133118)",
+   "date": "2014",
+   "url": "https://www.osti.gov/servlets/purl/1133118"
+  }
+ ],
+ "checked": "2026-12-18"
+}
