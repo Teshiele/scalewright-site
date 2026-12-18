@@ -209,7 +209,7 @@
   /* Owner admin (/me/#admin): the jobs only the owner can do, on one page, with the same admin key as insights.
      Held briefs (release or reject), firms asking to claim a profile (find the profile, approve or drop),
      good matches that have not claimed yet (to invite by hand), and outreach progress (read only while it is on hold). */
-  var ADM_CSS = '<style id="madmcss">.madm .row{border-top:1px solid #1F2733;padding:14px 0}.madm .row p{margin:0 0 6px}' +
+  var ADM_CSS = '<style id="madmcss">.madm table th.n,.madm table td.n{text-align:right!important;width:16%;white-space:nowrap}.madm .row{border-top:1px solid #1F2733;padding:14px 0}.madm .row p{margin:0 0 6px}' +
     '.madm .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.madm .acts input{flex:1 1 180px;min-width:0}.madm .found button{display:block;width:100%;height:auto;min-height:0;white-space:normal;line-height:1.35;padding:14px 24px !important;border-radius:26px;margin:8px 0 0;text-align:center}.madm .tag{font:500 11px/1.4 Plex,ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:#9AA4AD}' +
     '.madm .hold{border:1px solid #1F2733;border-radius:12px;padding:12px 14px;margin:0 0 14px;color:#C9D1D9}.mtabs a,.mtabs b{margin-right:18px}</style>';
   function admin() {
