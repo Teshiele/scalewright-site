@@ -1,0 +1,66 @@
+{
+ "slug": "ecoplanta-el-morell",
+ "name": "Ecoplanta waste-to-methanol plant, El Morell",
+ "org": "Ecoplanta Molecular Recycling Solutions (Agbar, Repsol and Enerkem)",
+ "tech": "Gasification of non-recyclable municipal solid waste to syngas and on to circular methanol",
+ "sector": "chemicals",
+ "country": "Spain",
+ "place": "El Morell, near the port of Tarragona, Catalonia",
+ "lat": 41.19,
+ "lon": 1.21,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "Up to 400,000 tonnes a year of residual municipal waste in, about 240,000 tonnes a year of methanol out, with 70 per cent of the feedstock carbon recovered",
+ "target": "Engineering and procurement under way; the sources give no construction start or start-up date",
+ "case": "enerkem-edmonton",
+ "watch": [
+  "feedstock",
+  "financing",
+  "unit-economics"
+ ],
+ "why": "Described as the first plant in Europe to turn non-recyclable municipal solid waste into circular methanol at scale. Enerkem's earlier commercial plant of this type, at Edmonton, is in the case library as a first-of-a-kind that never reached its design output, so this is the same technology attempting the step again in another region.",
+ "updates": [
+  {
+   "date": "2022-04-01",
+   "status": "planned",
+   "text": "Ecoplanta, a joint venture of Agbar, Repsol and Enerkem, signed the grant agreement with the European Commission under the Innovation Fund large-scale call, as one of seven projects selected at European level and the only Spanish candidate in that call. The plant at the El Morell petrochemical complex near Tarragona would take non-recyclable municipal waste rejected by sorting centres and make 240,000 tonnes a year of methanol, recovering 70 per cent of the feedstock carbon, with a projected 3.4 million tonnes CO2-equivalent reduction over its first ten years. No grant amount, investment figure or schedule was published.",
+   "src": [
+    "repsol-2022-04"
+   ]
+  },
+  {
+   "date": "2025-10-01",
+   "status": "planned",
+   "text": "Repsol awarded Technip Energies two engineering services contracts, one for the Enerkem core process and one for the balance of plant, covering engineering and procurement and oversight of the integration of Enerkem's gasification technology. The plant was described as processing up to 400,000 tonnes a year of residual municipal waste for about 240,000 tonnes of methanol, and as first-of-a-kind. No construction or start-up dates were given.",
+   "src": [
+    "ms-2025-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "repsol-2022-04",
+   "title": "Ecoplanta signs the grant agreement with the European Commission under the Innovation Fund",
+   "publisher": "Repsol",
+   "date": "2022-04-01",
+   "url": "https://repsol.com/en/products-and-services/chemicals/news/ecoplanta-signs-with-european-commission-grant-agreement-under-innovation-fund/index.cshtml"
+  },
+  {
+   "id": "ms-2025-10",
+   "title": "Technip Energies wins two services contracts for first-of-a-kind waste-to-methanol Ecoplanta project",
+   "publisher": "MarketScreener",
+   "date": "2025-10-01",
+   "url": "https://uk.marketscreener.com/news/technip-energies-wins-two-services-contracts-for-first-of-a-kind-waste-to-methanol-ecoplanta-project-ce7d5bd9d980f427"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "Three and a half years from the Innovation Fund grant agreement to the engineering contracts, with no published investment figure or start-up date in either source. Ask for the schedule before the carbon maths.",
+  "board": "The same gasification technology already has a first commercial plant elsewhere that fell short of design. Read that plant's record before approving this one's budget.",
+  "cto-founder": "Splitting the scope into a core process contract and a balance of plant contract is how the integration risk gets owned by someone. It is also where first-of-a-kind projects usually lose time.",
+  "engineer": "Feedstock is waste rejected by sorting centres, so composition varies by season and by municipality. That, not the gasifier, is what the Edmonton record says to design for.",
+  "scientist": "Seventy per cent carbon recovery from mixed waste is the claim to test. Nothing in these sources reports a measured carbon efficiency at scale.",
+  "policy": "One of seven projects in an Innovation Fund large-scale call and the only Spanish one, with no grant amount disclosed. The 3.4 million tonne CO2-equivalent saving is a projection over ten years of operation."
+ }
+}

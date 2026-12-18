@@ -1,0 +1,66 @@
+{
+ "slug": "octavia-hummingbird-gilgil",
+ "name": "Project Hummingbird direct air capture, Gilgil",
+ "org": "Octavia Carbon with Cella Mineral Storage",
+ "tech": "Amine direct air capture run on geothermal steam, with CO2 injected into basalt to mineralise",
+ "sector": "carbon",
+ "country": "Kenya",
+ "place": "Gilgil, north of Lake Naivasha, Great Rift Valley",
+ "lat": -0.5,
+ "lon": 36.32,
+ "status": "commissioning",
+ "gate": "B",
+ "capacity": "Four prototypes initially rated at 60 tonnes of CO2 a year each; more than 80 per cent of the thermal energy from excess geothermal steam; a Cella injection pilot of 200 tonnes",
+ "target": "1,000 tonnes of CO2 a year as announced in 2023, with operations then planned from October 2024",
+ "case": "",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "market"
+ ],
+ "why": "On the company's own description the first plant of its kind in the Global South, and the only one that runs on the waste heat of a geothermal field rather than on bought energy. The question it answers is whether capture belongs where the cheap heat is rather than where the buyers are.",
+ "updates": [
+  {
+   "date": "2023-07-19",
+   "status": "planned",
+   "text": "Octavia Carbon and Cella Mineral Storage announced Project Hummingbird, aiming to capture 1,000 tonnes of CO2 a year using Rift Valley geothermal energy with injection into volcanic rock, operations to start in October 2024 and credits to be verified by Puro.earth. It was described as the first direct air capture plant in the Southern Hemisphere, against 18 DAC plants then operating worldwide, mostly in Canada, the United States and Europe, the largest in Iceland at 4,000 tonnes a year.",
+   "src": [
+    "tc-2023-07"
+   ]
+  },
+  {
+   "date": "2025-12-22",
+   "status": "commissioning",
+   "text": "Field testing at Gilgil began in June 2025 and was continuing, with four prototypes each initially rated at 60 tonnes of CO2 a year, more than 80 per cent of the thermal energy coming from excess geothermal steam, and captured CO2 going to a nearby Cella facility for injection into basalt. Cella's 200-tonne injection pilot this year was funded mainly by the Frontier advance market commitment. The plant was not reported as being in full commercial operation.",
+   "src": [
+    "mtr-2025-12"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "tc-2023-07",
+   "title": "Direct air capture plant planned for Kenya",
+   "publisher": "TechCentral",
+   "date": "2023-07-19",
+   "url": "https://techcentral.co.za/direct-air-capture-plant-planned-for-kenya/228593"
+  },
+  {
+   "id": "mtr-2025-12",
+   "title": "How geothermal energy is powering carbon capture in Kenya",
+   "publisher": "MIT Technology Review",
+   "date": "2025-12-22",
+   "url": "https://www.technologyreview.com/2025/12/22/1130153/geothermal-energy-carbon-capture-kenya-climate-solution/amp/"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "Announced at 1,000 tonnes a year for October 2024; field testing four 60 tonne prototypes from June 2025. The gap between announced capacity and installed capacity is the whole investment question.",
+  "board": "Revenue here is carbon credits bought in advance, so the offtake exists before the plant does. That is an unusual order and it shifts the risk onto delivery.",
+  "cto-founder": "Siting next to free geothermal steam removes the energy cost that dominates DAC. It also ties the plant to one field, one storage partner and one country's grid and permitting.",
+  "engineer": "Four prototypes rather than one unit is a deliberate choice to learn across copies. Watch what the measured capture per unit is against the 60 tonne rating.",
+  "scientist": "Amine capture powered by low-grade steam and basalt mineralisation are both known separately. Pairing them in one location is the new part.",
+  "policy": "Mostly funded through a private advance market commitment rather than a public programme, which is the opposite of how the comparable plants in North America and Europe were financed."
+ }
+}

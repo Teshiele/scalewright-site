@@ -1,0 +1,66 @@
+{
+ "slug": "3sun-catania-gigafactory",
+ "name": "3Sun PV gigafactory, Catania",
+ "org": "3Sun Srl (Enel Green Power)",
+ "tech": "Silicon heterojunction bifacial PV cells and modules, with a tandem silicon-on-perovskite line",
+ "sector": "solar-wind",
+ "country": "Italy",
+ "place": "Catania, Sicily",
+ "lat": 37.46,
+ "lon": 15.07,
+ "status": "building",
+ "gate": "D",
+ "capacity": "Expansion from about 200 MW a year to 3 GW a year of bifacial heterojunction modules, with a tandem silicon-on-perovskite technology line; about EUR 667 million total project cost",
+ "target": "3 GW a year by the end of 2024; tandem cells targeted by the company to exceed 30 per cent efficiency",
+ "case": "",
+ "watch": [
+  "financing",
+  "unit-economics",
+  "quality"
+ ],
+ "why": "Europe's attempt to build PV cells and modules at gigawatt scale inside the EU rather than import them, with a perovskite tandem line attached to a working factory instead of a laboratory.",
+ "updates": [
+  {
+   "date": "2024-01-24",
+   "status": "building",
+   "text": "3Sun secured EUR 560 million of financing: the EIB backed by InvestEU together with UniCredit (EUR 147.5 million plus an EUR 85 million VAT loan), Banco BPM and BPER Banca at EUR 140 million each, with SACE guaranteeing 80 per cent of the three commercial loans. The EIB called it Europe's biggest solar factory and the world's most automated PV panel plant, running 24/7, and put capacity at about 200 MW a year rising to 3 GW a year by the end of 2024.",
+   "src": [
+    "eib-2024-01"
+   ]
+  },
+  {
+   "date": "2024-03-20",
+   "status": "building",
+   "text": "The EIB project sheet records the loan as signed on 21 and 22 December 2023, about EUR 166 million of EIB finance against a total project cost of about EUR 667 million, for expansion from 200 MW a year to 3 GW a year including a new building, upgraded facilities and a tandem silicon-on-perovskite technology line.",
+   "src": [
+    "eib-sheet-2024"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "eib-2024-01",
+   "title": "Europe's biggest solar gigafactory 3Sun secures EUR560 million financing from EIB and pool of Italian banks led by UniCredit and backed by SACE",
+   "publisher": "European Investment Bank",
+   "date": "2024-01-24",
+   "url": "https://www.eib.org/en/press/all/2024-020-europe-s-biggest-solar-gigafactory-3sun-secures-eur560-million-financing-from-eib-and-pool-of-italian-banks-led-by-unicredit-and-backed-by-sace"
+  },
+  {
+   "id": "eib-sheet-2024",
+   "title": "3SUN PV GIGAFACTORY, project 20220497 summary sheet",
+   "publisher": "European Investment Bank",
+   "date": "2024-03-20",
+   "url": "https://www.eib.org/en/projects/all/20220497"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "EUR 560 million of debt against a EUR 667 million project, 80 per cent of the commercial tranche guaranteed by the state insurer. Almost none of this risk sits with a commercial lender unguaranteed.",
+  "board": "A fifteen-fold capacity step, 200 MW a year to 3 GW, on one site and one shutdown-free line. Ask what the plan is if yield at 3 GW is below yield at 200 MW.",
+  "cto-founder": "A tandem perovskite line inside a plant that already ships product is the cheapest way to industrialise a new cell. The factory pays the overhead; the new line only has to prove itself.",
+  "engineer": "Heterojunction at 3 GW a year running 24/7 is a yield and uptime problem, not a cell physics one. The company claim of the world's most automated PV plant is a claim, not a measurement.",
+  "scientist": "The 30 per cent-plus tandem efficiency target is the company's, and the sources give no measured cell result from this line.",
+  "policy": "InvestEU, SACE guarantees and REPowerEU targets in one deal. This is what EU-made solar costs in public risk cover per gigawatt."
+ }
+}
