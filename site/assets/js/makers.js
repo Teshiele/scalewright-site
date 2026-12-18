@@ -39,10 +39,14 @@
       M.innerHTML =
         '<div class="mkhead"><p class="mkn"><b>' + m.profiles.toLocaleString() + '</b> capability profiles from <b>' + m.listed.toLocaleString() + '</b> firms checked so far, and growing every day.</p>' +
         '<a class="btn" href="#new">Write a brief</a></div>' +
+        '<section class="mksl"><h2 class="side-h">Find who can make it</h2><p class="small mute">Describe the job in your own words. You get the best-fit profiles, why each one fits, and what to ask them. Free.</p>' +
+        '<form id="mksl" class="aform"><textarea id="mkslt" rows="3" maxlength="1500" aria-label="Describe the job" placeholder="e.g. About 500 kg of an enzyme powder for customer trials: microbial fermentation, then spray drying. Europe preferred, start in the spring."></textarea>' +
+        '<button class="btn sm" type="submit">Get my shortlist</button></form><div id="mkslo" aria-live="polite"></div></section>' +
         '<h2 class="side-h">Your briefs</h2>' + (L.briefs.length ? '<ul class="mkl">' + L.briefs.map(function (b) {
           return '<li><a href="#b=' + esc(b.id) + '"><b>' + esc(b.title) + '</b></a><span class="small mute"> ' + esc(b.id) + ' &middot; ' + esc(b.created) + '</span><br><span class="small">' + stageLine(b) + '</span></li>';
         }).join('') + '</ul>' : '<p class="small mute">None yet. One short brief reaches the firms whose profile fits; you see who they are once they say yes.</p>') +
         '<p class="small mute">Beta limits: ' + lim.open + ' briefs open at once, ' + lim.month + ' a month. They rise as your briefs lead to replies.</p>' +
+        '<h2 class="side-h">Open capacity now</h2><p class="small mute">Slots that manufacturers have free, posted by the firms themselves. Each one leaves the board at its end date or after 60 days.</p><div id="mkcap" aria-live="polite"><p class="small mute">Loading&hellip;</p></div>' +
         '<h2 class="side-h">Browse the profiles</h2><form class="mkf" id="mks"><select id="mks-s" aria-label="Sector">' + opts('sectors', '', 'Any sector') + '</select>' +
         '<select id="mks-c" aria-label="Process step">' + opts('capabilities', '', 'Any process step') + '</select>' +
         '<select id="mks-z" aria-label="Scale">' + opts('scale', '', 'Any scale') + '</select>' +
@@ -57,8 +61,72 @@
         }).catch(function (e) { $('#mkr').textContent = e.message; });
       };
       $$('#mks select').forEach(function (x) { x.addEventListener('change', go); }); go();
+      $('#mksl').addEventListener('submit', function (e) {
+        e.preventDefault(); var btn = $('button', e.target), o = $('#mkslo'); btn.disabled = true;
+        o.innerHTML = '<p class="small mute">Reading your job and matching it&hellip;</p>';
+        call('/makers/shortlist', { text: $('#mkslt').value }).then(function (r) { btn.disabled = false; shortHtml(r); }).catch(function (err) { btn.disabled = false; o.innerHTML = '<p class="small">' + esc(err.message) + '</p>'; });
+      });
+      call('/makers/capacity').then(function (c) {
+        var el = $('#mkcap'), more = false;
+        var draw = function () { el.innerHTML = c.slots.length ? slotRows(c.slots.slice(0, more ? 40 : 5)) + (!more && c.slots.length > 5 ? '<button type="button" class="mklink" id="mkcapm">Show all ' + c.slots.length + ' slots &darr;</button>' : '')
+          : '<p class="small mute">No open slots yet. Manufacturers who have claimed their profile can post free capacity here.</p>';
+          var m = $('#mkcapm'); if (m) m.addEventListener('click', function () { more = true; draw(); });
+          $$('.mkbr', el).forEach(function (b) { b.addEventListener('click', function () { var x = c.slots[+b.dataset.i]; toBrief({ steps: x.capabilities, scale: x.scale, notes: x.equipment ? 'Seen on the open capacity board (' + x.ref + '): ' + x.equipment : '' }); }); }); };
+        draw();
+      }).catch(function () { $('#mkcap').innerHTML = ''; });
     }).catch(oops);
   }
+  // Starts a brief with these fields filled in (the form reads 'ft-brief-next').
+  function toBrief(d) { try { localStorage.setItem('ft-brief-next', JSON.stringify(d)); } catch (e) {} location.hash = '#new'; }
+  var when = function (x) { return 'Free from ' + esc(x.from) + (x.to ? ' to ' + esc(x.to) : '') + ' &middot; on the board until ' + esc(x.expires); };
+  var cap1 = function (t) { t = String(t || ''); return t.charAt(0).toUpperCase() + t.slice(1); };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var dshort = function (d) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? (+m[3]) + ' ' + MON[+m[2] - 1] : ''; };
+  var dnum = function (d) { return Date.parse(d + 'T00:00:00Z'); };
+  // Open capacity as a shared timeline: one row per slot, a bar from its start to its end (or to when it leaves the board).
+  function timeline(slots, row) {
+    var t0 = dnum(new Date().toISOString().slice(0, 10)), end = t0 + 91 * 864e5;
+    slots.forEach(function (x) { var e = dnum(x.to || x.expires); if (e > end) end = e; });
+    var span = end - t0, pct = function (t) { return Math.max(0, Math.min(100, 100 * (t - t0) / span)); };
+    var ticks = '', d = new Date(t0); d.setUTCDate(1);
+    for (var i = 0; i < 8; i++) { d.setUTCMonth(d.getUTCMonth() + 1); var tp = pct(d.getTime()); if (tp >= 100) break; if (tp < 16) continue; ticks += '<span style="left:' + tp + '%">' + MON[d.getUTCMonth()] + '</span>'; }
+    return '<div class="mktl"><div class="mktl-ax"><span style="left:0">Today</span>' + ticks + '</div>' + slots.map(function (x, i) {
+      var a = pct(dnum(x.from)), z = pct(dnum(x.to || x.expires)), open = !x.to;
+      return '<div class="mktl-r' + (x.status === 'expired' ? ' off' : '') + '"><div class="mktl-h"><b>' + esc(x.ref) + '</b><span>' + [x.profile && x.profile.loc, x.scale ? cap1(x.scale) + ' scale' : ''].filter(Boolean).map(esc).join(' &middot; ') + '</span></div>' +
+        '<div class="mktl-t">' + ticks.replace(/<span style="left:([\d.]+)%">[A-Za-z]+<\/span>/g, '<i style="left:$1%"></i>') + '<div class="mktl-b' + (open ? ' open' : '') + '" style="left:' + a + '%;width:' + Math.max(3, z - a) + '%"></div></div>' +
+        '<p class="mktl-d">' + dshort(x.from) + ' &ndash; ' + (x.to ? dshort(x.to) : 'open') + '<span> &middot; on the board until ' + dshort(x.expires) + '</span></p>' +
+        '<p class="mktl-s">' + (x.capabilities || []).map(function (k) { return esc(lab('capabilities', k)); }).join(' &middot; ') + '</p>' +
+        (x.equipment ? '<p class="mktl-e">' + esc(x.equipment) + '</p>' : '') + (x.note ? '<p class="mktl-n">' + esc(x.note) + '</p>' : '') + row(x, i) + '</div>';
+    }).join('') + '</div>';
+  }
+  function slotRows(list) { return timeline(list, function (x, i) { return '<button type="button" class="mklink mkbr" data-i="' + i + '">Brief this capacity &rarr;</button>'; }); }
+  function shortHtml(r) {
+    var f = r.fields, o = $('#mkslo');
+    var facts = [['Sector', f.sector ? lab('sectors', f.sector) : 'Any'], ['Scale', f.scale ? f.scale.charAt(0).toUpperCase() + f.scale.slice(1) : 'Any'], ['Region', (f.regions || []).join(', ') || 'Anywhere']];
+    var max = r.profiles.length ? Math.max.apply(null, r.profiles.map(function (p) { return p.score; })) : 1;
+    var row = function (p, i) {
+      var have = p.matched || [], miss = (f.steps || []).filter(function (k) { return have.indexOf(k) < 0; }), w = p.why || [];
+      var ticks = have.map(function (k) { return '<li class="ok">' + esc(lab('capabilities', k)) + '</li>'; }).concat(miss.map(function (k) { return '<li class="no">' + esc(lab('capabilities', k)) + ' not listed</li>'; }));
+      if (w.indexOf('sector') >= 0) ticks.push('<li class="y">Works in this sector</li>');
+      if (f.scale) ticks.push(w.indexOf('scale') >= 0 ? '<li class="ok">' + esc(cap1(f.scale)) + ' scale</li>' : '<li class="no">' + esc(cap1(f.scale)) + ' scale not listed</li>');
+      if ((f.regions || []).length) ticks.push(w.indexOf('region') >= 0 ? '<li class="y">In your region</li>' : '<li class="n">Outside your region</li>');
+      if (w.indexOf('capacity') >= 0) ticks.push('<li class="cap">Has open capacity posted</li>');
+      var seg = Math.max(1, Math.round(5 * p.score / max));
+      return '<li class="mkrk"><span class="mkrk-n">' + (i < 9 ? '0' : '') + (i + 1) + '</span><div class="mkrk-b"><p class="mkrk-h"><b>' + esc(p.ref) + '</b><span>' + esc(p.loc) + '</span></p>' +
+        '<p class="mkrk-m"><span class="mkmeter5" aria-hidden="true">' + [1, 2, 3, 4, 5].map(function (k) { return '<i' + (k <= seg ? ' class="on"' : '') + '></i>'; }).join('') + '</span>' + esc(p.fit) + '</p>' +
+        '<ul class="mkrk-t">' + ticks.join('') + '</ul>' + ((p.certifications || []).length ? '<p class="mkrk-c">' + p.certifications.slice(0, 4).map(esc).join(' &middot; ') + '</p>' : '') + '</div></li>';
+    };
+    o.innerHTML = '<div class="mkslr"><div class="mkjob"><p class="mkjob-k">Your job, as we read it</p><p class="mkjob-p">' + esc(f.product || '') + '</p>' +
+      '<div class="mkjob-steps">' + (f.steps || []).map(function (k, i) { return (i ? '<span class="mkjob-ar">&rarr;</span>' : '') + '<span class="mkjob-st">' + esc(lab('capabilities', k)) + '</span>'; }).join('') + '</div>' +
+      '<dl class="mkjob-f">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
+      (r.profiles.length ? '<p class="mkslr-n"><b>' + r.count + '</b> profile' + (r.count === 1 ? '' : 's') + ' fit. Your best ' + r.profiles.length + ':</p><ol class="mkrank">' + r.profiles.map(row).join('') + '</ol>'
+        : '<p class="small">No profile fits all of that yet. Our list grows every day; a brief still reaches new firms as they join.</p>') +
+      ((r.questions || []).length ? '<div class="mkask"><p class="mkjob-k">Before you choose, ask them</p><ol>' + r.questions.map(function (q) { return '<li><p class="q">' + esc(q.q) + '</p><p class="w">' + esc(q.why) + '</p></li>'; }).join('') + '</ol></div>' : '') +
+      '<div class="mkcta"><button type="button" class="btn" id="mkslb">Send a brief to these manufacturers</button>' +
+      '<p class="small">Your brief goes to the best fits that have joined First Tonne' + (r.joined ? ' (' + r.joined + ' of these so far)' : '') + '. You see who they are once they say yes.</p></div></div>';
+    $('#mkslb').addEventListener('click', function () { toBrief({ product: f.product, sector: f.sector, steps: f.steps, scale: f.scale, regions: f.regions, notes: f.text }); });
+  }
+
   function stageLine(b) {
     if (b.status === 'held') return 'Being checked before it goes out';
     if (b.status === 'closed' || b.status === 'withdrawn') return 'Closed';
@@ -363,6 +431,7 @@
           return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mkst-t small">' + esc(st) + '</span></p>' +
             '<p class="small mute mb0">' + esc(x.id) + ' &middot; ' + esc(x.brief.scale || 'any') + ' scale &middot; ' + esc(x.brief.volume) + (x.open && (x.status === 'sent' || x.status === 'opened') ? ' &middot; reply by ' + esc(x.deadline) : '') + '</p></div>';
         }).join('') : '<p class="small mute">No briefs yet. They arrive here and by email when a buyer&rsquo;s brief fits your profile.</p>') +
+        capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
         '<h2 class="side-h">Your profile, as buyers see it</h2>' + f.firms.map(function (p) {
           return card(p) + '<details class="mkedit" data-ref="' + esc(p.ref) + '"><summary class="small">Update this profile</summary><form class="aform">' +
             '<p class="ail">Scale</p><div class="aroles mkz">' + ['lab', 'pilot', 'commercial'].map(function (z) { return '<button type="button" class="arole" data-k="' + z + '" aria-pressed="' + ((p.scale || []).indexOf(z) >= 0) + '">' + z + '</button>'; }).join('') + '</div>' +
@@ -380,8 +449,74 @@
             .then(function () { $('.mkso', d).textContent = 'Saved. Buyers see it now.'; setTimeout(firm, 900); }).catch(function (err) { $('.mkso', d).textContent = err.message; });
         });
       });
+      wireCap(f); funding(f);
     }).catch(oops);
   }
+  /* ---------- firm: open capacity ---------- */
+  function capHtml(f) {
+    var mineCaps = []; f.firms.forEach(function (p) { (p.capabilities || []).forEach(function (k) { if (mineCaps.indexOf(k) < 0) mineCaps.push(k); }); });
+    if (!mineCaps.length) mineCaps = Object.keys(T.taxonomy.capabilities);
+    var today = new Date().toISOString().slice(0, 10);
+    return '<h2 class="side-h">Open capacity</h2><p class="small mute">Free time on your lines? Post it and buyers see it on the board, under your reference code only. Each slot leaves the board at its end date or after 60 days; we remind you before then.</p>' +
+      (f.capacity.length ? timeline(f.capacity, function (x) { return '<p class="mktl-a"><span class="mktl-st">' + (x.status === 'open' ? 'On the board' : 'Ended') + '</span><button type="button" class="mklink mkcr" data-id="' + esc(x.id) + '">Renew</button><button type="button" class="mklink mkcx" data-id="' + esc(x.id) + '">Remove</button></p>'; }) : '') +
+      '<details class="mkcapf"' + (f.capacity.length ? '' : ' open') + '><summary class="small">Post open capacity</summary><form class="aform" id="mkcapf">' +
+      (f.firms.length > 1 ? '<label class="ail" for="mkcref">Profile</label><select id="mkcref">' + f.firms.map(function (p) { return '<option>' + esc(p.ref) + '</option>'; }).join('') + '</select>' : '') +
+      '<p class="ail">Process steps with free capacity *</p><div class="aroles mkcsel">' + mineCaps.map(function (k) { return '<button type="button" class="arole" data-k="' + k + '" aria-pressed="false">' + esc(lab('capabilities', k)) + '</button>'; }).join('') + '</div>' +
+      '<p class="ail">Scale</p><div class="aroles mkcz" data-one="1">' + ['lab', 'pilot', 'commercial'].map(function (z) { return '<button type="button" class="arole" data-k="' + z + '" aria-pressed="false">' + z + '</button>'; }).join('') + '</div>' +
+      '<div class="mkrow"><label class="aig"><span class="ail">Free from</span><input type="date" id="mkcfrom" value="' + today + '" min="' + today + '"></label><label class="aig"><span class="ail">Until (optional)</span><input type="date" id="mkcto" min="' + today + '"></label></div>' +
+      '<label class="ail" for="mkceq">Equipment</label><input id="mkceq" maxlength="200" placeholder="e.g. 2 x 2,000 L glass-lined reactors, spray dryer 50 kg/h">' +
+      '<label class="ail" for="mkcn">Note for buyers</label><textarea id="mkcn" rows="2" maxlength="400" placeholder="e.g. Suits campaigns of 4 to 8 weeks; solvent work welcome"></textarea>' +
+      '<p class="small mute">Please leave out your company name and contact details: buyers see your reference code only, and we remove them if they slip in.</p>' +
+      '<button class="btn sm" type="submit">Post to the board</button><p class="small" id="mkcapo" aria-live="polite"></p></form></details>';
+  }
+  function wireCap(f) {
+    $$('#mkcapf .arole').forEach(function (b) { b.addEventListener('click', function () {
+      var on = b.getAttribute('aria-pressed') !== 'true';
+      if (on && b.parentNode.dataset.one) $$('.arole', b.parentNode).forEach(function (o) { o.setAttribute('aria-pressed', 'false'); });
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); });
+    var fm = $('#mkcapf'); if (fm) fm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var on = function (s) { return $$(s + ' .arole[aria-pressed="true"]').map(function (b) { return b.dataset.k; }); };
+      call('/firm/capacity/save', { ref: $('#mkcref') ? $('#mkcref').value : f.firms[0].ref, capabilities: on('.mkcsel'), scale: on('.mkcz')[0] || '', from: $('#mkcfrom').value, to: $('#mkcto').value, equipment: $('#mkceq').value, note: $('#mkcn').value })
+        .then(function () { $('#mkcapo').textContent = 'Posted. Buyers see it on the board now.'; setTimeout(firm, 900); }).catch(function (err) { $('#mkcapo').textContent = err.message; });
+    });
+    $$('.mkcr').forEach(function (b) { b.addEventListener('click', function () { call('/firm/capacity/renew', { id: b.dataset.id }).then(function () { firm(); }).catch(function (err) { b.textContent = err.message; }); }); });
+    $$('.mkcx').forEach(function (b) { b.addEventListener('click', function () { call('/firm/capacity/remove', { id: b.dataset.id }).then(function () { firm(); }).catch(function (err) { b.textContent = err.message; }); }); });
+  }
+  /* ---------- firm: funding calls that fit its region and sectors (from the public /funding/ list) ---------- */
+  var ENERGY = ['batteries', 'hydrogen-energy', 'electrolysers-fuel-cells', 'carbon-capture', 'sustainable-fuels', 'critical-minerals', 'bulk-chemicals', 'catalysts-sorbents', 'chemical-recycling', 'membranes-water'];
+  var CSEC = { all: null, 'all-energy': ENERGY, hydrogen: ['hydrogen-energy', 'electrolysers-fuel-cells', 'sustainable-fuels'] };
+  function funding(f) {
+    var el = $('#mkfund'); if (!el) return;
+    var secs = [], ctry = [];
+    f.firms.forEach(function (p) { secs = secs.concat(p.sectors || []); ctry.push(p.country || ''); });
+    var any = function (list) { return ctry.some(function (x) { return list.indexOf(x) >= 0; }); };
+    var inRegion = function (c) {
+      if (/associated/i.test(c.region)) return any(EEA.concat(ASSOC));
+      if (/^EU\b/.test(c.region)) return any(EEA);
+      if (/United Kingdom/.test(c.region)) return any(['United Kingdom']);
+      if (/United States/.test(c.region)) return any(['United States']);
+      return true;
+    };
+    var today = new Date().toISOString().slice(0, 10);
+    fetch('/funding/calls.json').then(function (r) { return r.json(); }).then(function (d) {
+      var hit = (d.calls || []).filter(function (c) {
+        var next = (c.deadlines || []).filter(function (x) { return x >= today; })[0]; c._next = next;
+        if (!next && !c.rolling) return false;
+        var ok = (c.sectors || []).some(function (s) { var m = CSEC[s]; return m === null || (m || [s]).some(function (k) { return secs.indexOf(k) >= 0; }); });
+        return ok && inRegion(c);
+      });
+      el.innerHTML = '<p class="small mute">Some calls fund the manufacturer directly; many fund start-ups that will need a manufacturer, so a call in your field is also a lead. Always check the funder&rsquo;s own page before applying.</p>' +
+        (hit.length ? '<ul class="mkdl">' + hit.map(function (c) {
+          var days = c._next ? Math.round((dnum(c._next) - dnum(today)) / 864e5) : null;
+          return '<li><div class="mkdl-c' + (days != null && days <= 45 ? ' soon' : '') + '">' + (days == null ? '<b>Rolling</b><span>apply any time</span>' : '<b>' + days + '</b><span>days &middot; ' + dshort(c._next) + '</span>') + '</div>' +
+            '<div class="mkdl-b"><a href="' + esc(c.url) + '" rel="noopener" target="_blank">' + esc(c.title) + '</a><p>' + esc(c.funder) + '</p><p class="mkdl-m">' + esc(c.region) + ' &middot; ' + esc(c.amount) + '</p></div></li>';
+        }).join('') + '</ul>' : '<p class="small">No open call fits your region and sectors right now.</p>') +
+        '<p class="small"><a href="/funding/">All open funding calls</a></p>';
+    }).catch(function () { el.innerHTML = '<p class="small"><a href="/funding/">See open funding calls</a></p>'; });
+  }
+  var EEA = ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Czech Republic', 'Czechia', 'Denmark', 'Estonia', 'Finland', 'France', 'Germany', 'Greece', 'Hungary', 'Ireland', 'Italy', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Netherlands', 'Poland', 'Portugal', 'Romania', 'Slovakia', 'Slovenia', 'Spain', 'Sweden', 'Norway', 'Iceland', 'Liechtenstein'];
+  var ASSOC = ['United Kingdom', 'Switzerland', 'Israel', 'Turkey', 'Serbia', 'Ukraine'];
   function firmQs(x, ask) {
     var qs = x.qs || [], mine = qs.filter(function (q) { return q.mine; }).length;
     if (!qs.length && !ask) return '';
