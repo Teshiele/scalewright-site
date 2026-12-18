@@ -1,0 +1,536 @@
+{
+ "family": "polyurethanes-and-isocyanates",
+ "title": "Polyurethane systems and isocyanates",
+ "challenge": "Mix two fast-reacting streams at the right ratio and temperature, with isocyanate exposure and exotherm control around it.",
+ "industries": [
+  "chemicals",
+  "materials",
+  "mobility",
+  "construction",
+  "coatings and adhesives",
+  "furniture and bedding"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Every route on this page answers the same question: when do you let the isocyanate meet the thing that will react with it, and what is holding the heat when it does. Make the isocyanate and the question is where the phosgene and the solvent sit. Use the isocyanate and the question is whether the reaction happens on a moving belt, in a closed tool, in a prepolymer vessel, inside an extruder or in a solvent that will later be stripped away. The chemistry is close to identical across all of them; what differs is the inventory of the dangerous thing, the time available before the mixture stops being liquid, and who ends up handling the isocyanate. That last point is the one most teams miss, because it is a supply-chain decision disguised as a process choice: a thermoplastic pellet or a waterborne dispersion moves the exposure problem off the customer’s site, and that can be worth more than any property on the datasheet.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "liquid-phase-phosgenation",
+   "name": "Liquid-phase phosgenation of the diamine",
+   "summary": "The amine is dissolved in an inert solvent, usually chlorobenzene, and reacted with phosgene in two stages: a cold stage that makes the carbamoyl chloride and the amine hydrochloride, then a hot stage that cracks the carbamoyl chloride to the isocyanate and releases hydrogen chloride. Solvent, excess phosgene and hydrogen chloride are then separated and recycled.",
+   "unit_ops": [
+    "cold phosgenation reactor",
+    "hot phosgenation reactor or column",
+    "phosgene and HCl recovery",
+    "solvent distillation",
+    "product distillation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "This is the route essentially all of the world’s TDI and MDI was made by when the gas-phase route was filed against it. US 5,449,818 records the position plainly in its background: gas-phase phosgenation had been demonstrated for monoamines and cycloaliphatic diamines, while aromatic diamines were phosgenated in the liquid phase.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 5,
+    "note": "For a team buying isocyanate rather than making it, this route carries no novelty at all. It is listed because its cost structure, which is dominated by solvent circulation and phosgene inventory, is what every alternative is priced against."
+   },
+   "strengths": [
+    "The best understood isocyanate process in the industry, with decades of plant operating experience behind it",
+    "Solvent carries the heat and dissolves the intermediates, so solids handling is a nuisance rather than a stopper",
+    "Works for aromatic and aliphatic amines alike, so one plant design covers several products"
+   ],
+   "watch_outs": [
+    "Large circulating solvent inventory, which has to be dried, distilled and recovered, and which sets the energy bill",
+    "Phosgene hold-up in a liquid system is larger than in a gas-phase system, and hold-up is what a safety case is argued over",
+    "The amine hydrochloride formed in the cold stage is a solid, and its handling decides how long the plant runs between cleanouts"
+   ],
+   "failure_modes": [
+    "Carbamoyl chloride that does not fully crack, leaving chlorine in the product and attacking downstream equipment",
+    "Urea and polyurea formation where amine meets isocyanate instead of phosgene, which fouls and lowers yield",
+    "Wet feed or wet solvent, which hydrolyses phosgene to carbon dioxide and hydrogen chloride and corrodes the plant"
+   ],
+   "control": "Phosgene excess, the temperature split between the cold and hot stages, solvent water content, and the hydrolysable chlorine specification on the product. Hydrolysable chlorine is the number a customer will ask for, because it predicts how the isocyanate behaves in a formulation.",
+   "safety": "Phosgene. The plant is designed around inventory, detection and containment, not around the chemistry. The product itself is a respiratory sensitiser: NIOSH’s pocket guide gives an OSHA ceiling for toluene-2,4-diisocyanate of 0.02 ppm (0.14 mg/m3) and an immediately dangerous value of 2.5 ppm carrying a carcinogen designation, with skin sensitisation and occupational asthma among the listed effects.",
+   "patents": {
+    "note": "The route is long out of patent; what is cited here is a challenger’s description of it.",
+    "examples": [
+     {
+      "number": "US5449818A",
+      "title": "Process for the preparation of aromatic diisocyanates",
+      "assignee": "Bayer AG",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5449818A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure hydrolysable chlorine on your own material, not the supplier’s certificate, before you design a formulation around it",
+    "Run a water balance on the solvent loop: most yield problems in this route are moisture problems",
+    "Settle the phosgene question before the site question, because inventory decides the separation distance"
+   ],
+   "sources": [
+    "us5449818",
+    "niosh-tdi"
+   ]
+  },
+  {
+   "id": "gas-phase-phosgenation",
+   "name": "Gas-phase phosgenation in a tubular reactor",
+   "summary": "Diamine and phosgene are vaporised, heated separately and mixed in the gas phase in a tubular reactor, with no solvent in the reaction itself. The gas leaving the reactor is quenched into a solvent that absorbs the isocyanate while hydrogen chloride and excess phosgene pass on. The prize is a far smaller phosgene and solvent inventory.",
+   "unit_ops": [
+    "amine and phosgene vaporisers and superheaters",
+    "static or jet mixer",
+    "tubular reactor",
+    "quench condenser",
+    "phosgene and HCl recovery"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US 5,449,818 (Bayer, 1995) is the process patent that opened aromatic diamines to this route, and it prints a full window: both feeds heated to 200 to 600 degrees C, phosgene preferably 300 to 400; the reactor held at 200 to 600 degrees C, with example 1 using a 420 degrees C preheater and a 310 degrees C bath; 200 to 3000 mbar on the feed lines and 800 mbar at the reactor outlet in that example; mean contact time 0.5 to 5 seconds, preferably 1.0 to 3.7, with the deviation held under 6 per cent and preferably under 4; mixing finished within 0.1 to 0.3 seconds; plug flow with a Bodenstein number of at least 100 and preferably over 250; phosgene at 150 to 250 per cent of stoichiometric; and yields over 95 per cent, with examples at 99.3 and 99.1 per cent for TDI and 99.1 for the MDI case.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 3,
+    "note": "The two new steps are the vaporisation and superheating of an amine that would rather decompose, and the quench. Solids are marked true because the failure the patent is written against is a solid."
+   },
+   "strengths": [
+    "No reaction solvent, so the solvent circulation and its energy cost largely disappear",
+    "Much smaller phosgene hold-up for the same output, which is the argument that matters to a regulator and an insurer",
+    "Short residence time, so by-product chemistry has less opportunity to happen"
+   ],
+   "watch_outs": [
+    "The residence-time window is narrow on both sides, and the patent says why on each side",
+    "Mixing has to be finished in a few tenths of a second, so the mixer is the piece of equipment the process stands on",
+    "The amine has to survive vaporisation; a thermally fragile amine never reaches the reactor intact"
+   ],
+   "failure_modes": [
+    "TOO SHORT a reaction time gives amino hydrochlorides and polyurea dust; TOO LONG gives carbodiimides and isocyanurates. The patent attributes the historic blockages to both, which is the sharpest statement in this family of why one knob has two opposite failures",
+    "Deposits in the quench or the scrubbing column: the patent’s own comparative example 4 was stopped after ten minutes when solids blocked the scrubbing column",
+    "Backmixing, which widens the residence-time distribution and so produces both failures at once"
+   ],
+   "control": "Feed superheat, reactor temperature, contact time and its spread, phosgene excess and the quench temperature. The patent turns the control problem into two measurable numbers: the mean contact time and its deviation, and a dispersion criterion on the flow.",
+   "safety": "Phosgene again, but as a gas at low pressure and small inventory rather than dissolved in a large solvent hold-up, which is the whole commercial argument for the route. Hot amine vapour adds a thermal decomposition hazard the liquid route does not have.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US5449818A",
+      "title": "Process for the preparation of aromatic diisocyanates",
+      "assignee": "Bayer AG",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5449818A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Thermogravimetry on the amine at the superheat you intend, before any reactor work: if it decomposes in the vaporiser there is no process",
+    "Measure the residence-time distribution of the mixer and reactor cold, with a tracer, and report the deviation, not only the mean",
+    "Run the quench long enough to see whether solids appear: ten minutes was enough to stop the patent’s comparative example"
+   ],
+   "sources": [
+    "us5449818",
+    "niosh-tdi"
+   ]
+  },
+  {
+   "id": "continuous-slabstock-foam",
+   "name": "Continuous slabstock foam on a moving conveyor",
+   "summary": "Polyol, isocyanate, water, catalyst and surfactant are metered into a mixhead and laid down across a moving paper-lined conveyor, where the mixture rises into a continuous loaf that is later cut into blocks and then into shapes. The process is the cheapest way to make flexible foam and the hardest to make even.",
+   "unit_ops": [
+    "multi-stream metering",
+    "mixhead",
+    "lay-down and distribution plate",
+    "conveyor with side and bottom paper",
+    "cure tunnel",
+    "block cutting"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 6,036,898 (Hennecke, 2000) is a machine-builder’s patent on the lay-down itself, for belts 2.2 m wide and wider, with a distribution plate set at 20 to 60 degrees to the belt centreline and a wedge of roughly 120 to 150 degrees. Its background says the real difficulty plainly: spreading the liquid evenly across the width of the conveyor.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "waste_typical": 8,
+    "note": "Trim and crust are the waste, and they scale with how uneven the loaf is. No published figure was found for a scrap rate on this route, so the balance is an estimate."
+   },
+   "strengths": [
+    "The lowest cost per kilogram of any polyurethane process, because the mould is a moving belt and paper",
+    "Formulation changes are quick: the chemistry lives in the metering, not in tooling",
+    "Density and hardness are set by the recipe, so one line covers a wide product range"
+   ],
+   "watch_outs": [
+    "Everything in the product is decided in the first few seconds across a belt two metres or more wide",
+    "The older practice of drawing the foam into a channel under a laminating film leaves polyurethane stuck to the film, and coating the film with polyethylene or silicone only partly answers it",
+    "The block has to be cooled before it is cut, and a hot block is a fire risk"
+   ],
+   "failure_modes": [
+    "Uneven lay-down across the width, giving a crowned or hollow loaf and trim loss at the edges",
+    "Split or void in the core where the rise front collapses, usually a surfactant or catalyst balance problem",
+    "Exothermic scorch in the centre of a thick low-density block, which in the worst case self-ignites"
+   ],
+   "control": "Component temperatures, the water level that sets the blow, catalyst balance between gelling and blowing, and the geometry and angle of the lay-down. Line speed and lay-down rate together set the block profile.",
+   "safety": "Isocyanate aerosol at the mixhead and amine catalyst vapour over the rise, so local exhaust over the lay-down and the first metres of the conveyor. OSHA’s own overview names occupational asthma as the main effect of hazardous isocyanate exposure, with some isocyanates classified as potential human carcinogens. Stored blocks hold heat for hours: scorch and self-ignition are the route’s characteristic fire.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US6036898A",
+      "title": "Process for the continuous production of polyurethane slabstock foam",
+      "assignee": "Hennecke GmbH",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6036898/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cut a full block and measure density top to bottom and side to side before you argue about the recipe",
+    "Instrument the core temperature of your thickest, lowest-density block and watch it for six hours after lay-down",
+    "Run the same recipe on two belt speeds and see which defects move with speed and which do not"
+   ],
+   "sources": [
+    "us6036898",
+    "osha-iso"
+   ]
+  },
+  {
+   "id": "reaction-injection-moulding",
+   "name": "Reaction injection moulding of a two-stream system",
+   "summary": "Two low-viscosity streams, an isocyanate and an isocyanate-reactive blend, are metered at high pressure into an impingement mixhead and injected into a closed mould, where they react and are demoulded within a minute. It is the route for a large part with a skin that has to come off a tool quickly.",
+   "unit_ops": [
+    "high-pressure metering units",
+    "impingement mixhead",
+    "temperature-controlled mould",
+    "demould and trim"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,368,806 (Miles, now listed to Bayer, 1994) prints the window a RIM cell is actually run in: the mixture enters the mould at about 10 to 60 degrees C and preferably 20 to 50; the mould is at about 40 to 100 degrees C and preferably 50 to 70; parts are demoulded after 10 to 90 seconds and preferably 20 to 60; moulded density is 0.8 to 1.4 g/cm3 and preferably 0.9 to 1.2; and the isocyanate index is 70 to 130, preferably 90 to 110. Its test rig was a laboratory piston metering unit of 12 litres capacity.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "waste_typical": 7,
+    "note": "Sprue, flash and start-up shots are the waste. The one new step for most teams is the mixhead itself, which has no analogue in a batch laboratory."
+   },
+   "strengths": [
+    "Demould in under a minute, so one tool makes many parts a day",
+    "Low viscosity at injection, so a large thin part fills at modest clamp force compared with thermoplastic moulding",
+    "The part comes out with an integral skin, which is what the application usually wants"
+   ],
+   "watch_outs": [
+    "The index window is narrow and the metering has to hold it shot after shot",
+    "Mould temperature and melt temperature both move demould time, and they move it in opposite directions for skin quality",
+    "Amine-terminated systems cure so fast that fill has to be finished before the chemistry notices"
+   ],
+   "failure_modes": [
+    "Off-ratio shots at start-up or after a stop, giving soft or brittle parts that look normal",
+    "Short fill or a knit line where two fronts meet cold, which is where the part breaks in service",
+    "Blisters and surface porosity from air entrained at the impingement mixer or from wet filler"
+   ],
+   "control": "Component temperature, injection ratio and index, mould temperature and the demould clock. The ratio is the number to log on every shot, because an off-ratio part is not visibly different.",
+   "safety": "Isocyanate at high pressure in a cell people work in, so the mixhead and its interlocks are the safety case; a pinhole leak at hundreds of bar atomises the isocyanate. Mould release aerosol and demould fume add to the exposure a ventilation design has to carry.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed. The page lists a current assignee different from the filer, and both are recorded as printed.",
+    "examples": [
+     {
+      "number": "US5368806A",
+      "title": "Production of moldings by the reaction injection molding process",
+      "assignee": "Miles Inc (current assignee listed as Bayer Corp)",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/US5368806/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Log the ratio on every shot for a whole shift and plot it: the spread, not the setpoint, is what the part sees",
+    "Make the same part at the two ends of the mould temperature range and section it for skin thickness",
+    "Pull a part at 20 seconds and at 60 and test both, so the demould time is chosen on data rather than on the machine cycle"
+   ],
+   "sources": [
+    "us5368806",
+    "osha-iso"
+   ]
+  },
+  {
+   "id": "cast-elastomer-prepolymer",
+   "name": "Cast elastomer from an isocyanate-terminated prepolymer",
+   "summary": "A prepolymer is made first from the polyol and an excess of diisocyanate, degassed, and then mixed with a short chain extender and poured into a heated mould or onto a roll. The prepolymer step separates the exotherm from the shaping step, which is what makes thick sections possible.",
+   "unit_ops": [
+    "prepolymer reactor",
+    "degassing",
+    "metering and mixing",
+    "heated mould or roll",
+    "oven post-cure"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,470,935 (Bayer, 1995) prints the whole sequence for a glycol-extended cast elastomer: prepolymer NCO content about 2 to 15 weight per cent and preferably 4 to 10, molecular weight about 800 to 5,000 and preferably 1,000 to 2,200; index 90 to 110 and preferably 100 to 105, with the examples at 105; prepolymer warmed to about 90 degrees C and degassed before the extender goes in; mould at about 80 to 130 degrees C and preferably 90 to 110, the examples at about 120; gel in about ten minutes and demould after about thirty; and post-cure at about 110 degrees C for about twelve hours.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 4,
+    "note": "The prepolymer step is the added unit operation, and it is also where the hold time and the NCO assay live. Waste is runner and flash plus any batch that misses its NCO window."
+   },
+   "strengths": [
+    "Thick sections are possible, because the heat of the polyol-isocyanate reaction has already been taken out in the prepolymer step",
+    "The prepolymer can be made, assayed and stored, so the casting shop works to a known NCO figure rather than to a recipe",
+    "Property range is enormous: the patent’s own tables span Shore A 45 to 87, tensile from about 9 to 42 MPa and elongation at break from roughly 300 to 710 per cent"
+   ],
+   "watch_outs": [
+    "Twelve hours of post-cure is part of the cycle, and the property data that sells the part is measured after it",
+    "The extender choice changes more than hardness: the patent reports compression set of about 10 per cent against about 52 for the same part on 1,4-butanediol, and in one example the comparison reverses",
+    "Moisture in the polyol or the extender gives carbon dioxide, and carbon dioxide in a cast part is a void"
+   ],
+   "failure_modes": [
+    "NCO drift in the prepolymer during storage, so a batch cast on last month’s assay is off index",
+    "Voids and bubbles from inadequate degassing or wet extender, which in a thick section are invisible until the part is cut",
+    "Surface tack or soft skin where the mould was cooler than the specified range"
+   ],
+   "control": "Prepolymer NCO by titration on every batch, the index, mould temperature, gel time and the post-cure schedule. NCO assay is the control point: everything downstream is proportioned to it.",
+   "safety": "Free monomeric isocyanate in the prepolymer and in the headspace of a warm degassing vessel, so the degassing step is the exposure point rather than the pour. Aromatic diamine extenders bring their own toxicology, which is why a glycol extender is sometimes chosen for reasons other than properties.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed.",
+    "examples": [
+     {
+      "number": "US5470935A",
+      "title": "Preparation of cast elastomers using 2-methyl-1,3-propanediol as chain extender",
+      "assignee": "Bayer Corp",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5470935/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Titrate the NCO of your prepolymer fresh and again after four weeks at the storage temperature you actually have",
+    "Cast the thickest section you intend and cut it: voids and exotherm damage do not show on a test plaque",
+    "Measure compression set, not only hardness and tensile, because the extender comparison in this patent turns on it"
+   ],
+   "sources": [
+    "us5470935"
+   ]
+  },
+  {
+   "id": "tpu-reactive-extrusion",
+   "name": "Thermoplastic polyurethane by reactive extrusion",
+   "summary": "Polyol, diisocyanate and chain extender are metered continuously into a co-rotating twin-screw extruder and polymerised as they travel, coming out as a pelletisable thermoplastic. The whole polymerisation happens in minutes, inside a machine, with no solvent and no batch.",
+   "unit_ops": [
+    "continuous metering of three or more streams",
+    "co-rotating twin-screw extruder with zoned screw",
+    "melt filtration",
+    "strand die and pelletiser"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,621,024 (BASF Schwarzheide, 1997) prints an unusually complete window: barrel temperatures 80 to 280 degrees C, preferably 140 to 260; screw speed 120 to 450 rpm, preferably 170 to 300; residence time 0.3 to 5 minutes, preferably 0.5 to 3; an NCO to active-hydrogen molar ratio of 0.9 to 1.15 and preferably 0.95 to 1.05, with metering fluctuations held under 0.5 per cent; an L/D of 20 to 60; four named screw zones given as fractions of screw length, with the polymerisation zone deliberately carrying NO kneading elements; and examples running at about 10 to 12 kg/h.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 3,
+    "note": "The two new steps for a team coming from batch chemistry are continuous metering to better than half a per cent and melt filtration. Waste is start-up and shutdown purge plus filter changes."
+   },
+   "strengths": [
+    "No solvent, no batch and no reactor cleaning: the polymer is made and shaped in one machine",
+    "The product is a thermoplastic, so it can be re-melted, moulded and extruded by a customer who has no isocyanate handling at all",
+    "The patent reduces melt quality to a single computed criterion from torque, screw speed, barrel diameter and free volume, which it says is raised by catalyst dose, barrel temperature and throughput"
+   ],
+   "watch_outs": [
+    "Metering fluctuation under 0.5 per cent is a demand on pumps and feeders, not on chemistry",
+    "Screw design is the process: the patent specifies where each zone starts and ends as a fraction of length",
+    "Shear in the wrong place does the damage, which is the opposite of the usual compounding instinct"
+   ],
+   "failure_modes": [
+    "Hard-segment inhomogeneities caused by strongly shearing kneading elements while the melt is still low in viscosity, below about 10 Pa.s; the patent’s background says prior processes left more than 10 g of them per tonne of melt",
+    "Those inhomogeneities build as insoluble deposits, detach later and contaminate the melt, clogging melt filters and causing pressure swings, so the defect appears hours after its cause",
+    "Off-ratio feed, which shows up as molecular weight drift and a melt index that will not hold"
+   ],
+   "control": "Feeder accuracy and ratio, barrel temperature profile, screw speed, residence time and melt pressure after the filter. Rising filter pressure is the early warning for the inhomogeneity failure.",
+   "safety": "Isocyanate is metered as a liquid into a hot machine, so the exposure points are the feed system and any purge at the die, and a purge of a reacting melt can evolve isocyanate vapour. Mechanical and thermal hazards of a running twin-screw dominate the day-to-day risk.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed. The page lists a current assignee different from the filer, and both are recorded as printed. The abstract prints an L/D of \"20 to 6\", which the description contradicts with 20 to 60; the description figure is used and the discrepancy noted rather than silently corrected.",
+    "examples": [
+     {
+      "number": "US5621024A",
+      "title": "Preparation of thermoplastic polyurethanes",
+      "assignee": "BASF Schwarzheide GmbH (current assignee listed as BASF Schweiz AG)",
+      "year": 1997,
+      "url": "https://patents.google.com/patent/US5621024/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure your feeders’ actual fluctuation over an hour before you design the screw, because 0.5 per cent is the entry condition",
+    "Run the filter pressure as a recorded trend from the first trial, so the inhomogeneity failure is visible before it is a shutdown",
+    "Make the same grade twice at different screw speeds and compare melt index and filter life, not only mechanical properties"
+   ],
+   "sources": [
+    "us5621024"
+   ]
+  },
+  {
+   "id": "waterborne-pu-dispersion",
+   "name": "Waterborne polyurethane dispersion",
+   "summary": "A polyurethane is built with hydrophilic segments in the chain, dissolved in a water-miscible solvent such as acetone, and then dispersed by stirring water in until the emulsion inverts; the solvent is distilled off, leaving a purely aqueous dispersion with no added emulsifier. It is how polyurethane reaches a coating or adhesive customer who will never handle isocyanate.",
+   "unit_ops": [
+    "prepolymer or polymer reactor",
+    "solvent dilution",
+    "water addition with phase inversion",
+    "solvent distillation",
+    "filtration and let-down"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 3,905,929 (Bayer, 1975) is the patent behind the non-ionic version of this route. It gives the diisocyanate and polyol reaction at about 50 to 150 degrees C, cooling to about 60 degrees C before solvent dilution, a solution adjusted to roughly 1 to 50 per cent solids and preferably about 20 to 40, an example at 35 per cent solids before water addition yielding a dispersion at 40 per cent, and ethylene oxide chains of about 4 to 89 units with 20 to 70 preferred.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 94,
+    "waste_typical": 6,
+    "note": "The two new steps are the phase inversion and the solvent strip. Waste is the distilled solvent, which is recovered rather than lost, plus filter residue; no published scrap figure was found, so the balance is an estimate."
+   },
+   "strengths": [
+    "The customer buys a water-based product and never handles an isocyanate, which removes a whole exposure problem from the supply chain",
+    "Built-in hydrophilic segments replace an added emulsifier, and the patent’s background says why that matters: emulsifier-based latices give films with poor water resistance",
+    "Fine, stable particles, where the background says emulsifier-based particles are often too coarse and settle irreversibly"
+   ],
+   "watch_outs": [
+    "The inversion passes through a viscosity maximum, and a vessel sized for the dispersion will be undersized for that moment",
+    "Acetone or another water-miscible solvent is in the process even though it is not in the product, so there is a flammable distillation in the middle of a water-based process",
+    "Hydrophilic segments stay in the film, so the water resistance of the product is traded against the stability of the dispersion"
+   ],
+   "failure_modes": [
+    "Inversion that stalls at the viscosity maximum, leaving a thick water-in-oil paste that will not thin",
+    "Coarse particles that settle and cannot be redispersed",
+    "Chain extension by water itself, where the isocyanate meets water before it meets the intended extender"
+   ],
+   "control": "Hydrophile content, solids at dilution, the rate of water addition through the inversion, torque or viscosity as the inversion signal, and residual solvent after the strip. The viscosity trace through inversion is the process signature to record batch after batch.",
+   "safety": "Much lower isocyanate exposure than any other route in this family once the polymer is made, which is the point of it; the hazard moves to the flammable solvent and its distillation. The prepolymer step itself still handles neat isocyanate.",
+   "patents": {
+    "note": "Read on Google Patents; number, title, assignee and year as printed. The scanned text of this 1975 page is partly garbled: the example’s heating temperature and the stated weight per cent of side-chain polyethylene oxide could not be read reliably, so neither figure is quoted here.",
+    "examples": [
+     {
+      "number": "US3905929A",
+      "title": "Aqueous dispersions of polyurethane having side chain polyoxyethylene units",
+      "assignee": "Bayer AG",
+      "year": 1975,
+      "url": "https://patents.google.com/patent/US3905929A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Record viscosity or stirrer torque continuously through one inversion before you size the vessel",
+    "Measure particle size and then leave the dispersion for a month at the warmest temperature it will see in a warehouse",
+    "Test the film’s water resistance at the hydrophile level you need for stability, because that is the trade the route is built on"
+   ],
+   "sources": [
+    "us3905929"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need large volumes of a standard aromatic isocyanate and are not in the business of making it",
+   "prefer": "liquid-phase-phosgenation",
+   "why": "Essentially all commercial aromatic isocyanate is made this way; buy it, and spend the engineering on the hydrolysable chlorine specification instead."
+  },
+  {
+   "if": "You are building new isocyanate capacity and the phosgene inventory is what the permit turns on",
+   "prefer": "gas-phase-phosgenation",
+   "why": "It removes the reaction solvent and shrinks the phosgene hold-up for the same output, at the price of a narrow residence-time window and a mixer the process stands on."
+  },
+  {
+   "if": "Flexible foam in high volume, many grades, lowest cost per kilogram",
+   "prefer": "continuous-slabstock-foam",
+   "why": "The mould is a paper-lined belt, so the cost is in the recipe and the lay-down, not in tooling."
+  },
+  {
+   "if": "A large structural part with a skin, needed off the tool in under a minute",
+   "prefer": "reaction-injection-moulding",
+   "why": "Low injection viscosity fills a large thin part at modest clamp force, and the patent window puts demould at 20 to 60 seconds."
+  },
+  {
+   "if": "A thick elastomeric section, a roll covering or a part where exotherm would ruin a one-shot mix",
+   "prefer": "cast-elastomer-prepolymer",
+   "why": "The prepolymer step takes the heat out before the shaping step, and gives you an assayable NCO figure to cast against."
+  },
+  {
+   "if": "You want the customer to process the polyurethane themselves, on ordinary thermoplastic equipment",
+   "prefer": "tpu-reactive-extrusion",
+   "why": "A pellet carries no isocyanate, so the customer needs no isocyanate handling at all; the cost is continuous metering to better than half a per cent."
+  },
+  {
+   "if": "A coating or adhesive customer who cannot handle isocyanate or solvent",
+   "prefer": "waterborne-pu-dispersion",
+   "why": "The exposure problem is solved at your site rather than theirs, and the built-in hydrophile replaces an emulsifier that would spoil the film."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published scrap or trim figure for continuous slabstock foam",
+   "why_thin": "The machine patent on lay-down states the problem as spreading the liquid evenly across a belt of 2.2 m or more and gives geometry, but prints no scrap rate, and no other source found for this page gives one either; the rand balance on that route is therefore an estimate.",
+   "source": "us6036898"
+  },
+  {
+   "idea": "Gas-phase phosgenation of thermally fragile amines",
+   "why_thin": "The route’s own patent limits itself to amines that can be vaporised without decomposing, and says the historic failures with aromatic diamines were solids rather than conversion; nothing found states where the thermal limit actually sits.",
+   "source": "us5449818"
+  },
+  {
+   "idea": "An inhomogeneity count for reactive extrusion other than the one its challenger publishes",
+   "why_thin": "The BASF patent quantifies the prior art as more than 10 g of inhomogeneities per tonne of melt and offers a computed melt-quality criterion, but no independent figure was found, so the only number in the public record is the one printed by the party arguing against it.",
+   "source": "us5621024"
+  },
+  {
+   "idea": "Where the trade-off between dispersion stability and film water resistance actually sits",
+   "why_thin": "The non-ionic dispersion patent names emulsifier residues as the cause of poor water resistance and gives ethylene oxide chain lengths of 4 to 89 units, but the scanned page’s weight per cent figure is garbled and no later source found puts a number on the trade.",
+   "source": "us3905929"
+  }
+ ],
+ "source_list": {
+  "us5449818": {
+   "title": "Process for the preparation of aromatic diisocyanates",
+   "publisher": "US 5,449,818 (Bayer AG)",
+   "year": 1995,
+   "url": "https://patents.google.com/patent/US5449818A/en"
+  },
+  "us6036898": {
+   "title": "Process for the continuous production of polyurethane slabstock foam",
+   "publisher": "US 6,036,898 (Hennecke GmbH)",
+   "year": 2000,
+   "url": "https://patents.google.com/patent/US6036898/en"
+  },
+  "us5368806": {
+   "title": "Production of moldings by the reaction injection molding process",
+   "publisher": "US 5,368,806 (Miles Inc, now listed to Bayer Corp)",
+   "year": 1994,
+   "url": "https://patents.google.com/patent/US5368806/en"
+  },
+  "us5470935": {
+   "title": "Preparation of cast elastomers using 2-methyl-1,3-propanediol as chain extender",
+   "publisher": "US 5,470,935 (Bayer Corp)",
+   "year": 1995,
+   "url": "https://patents.google.com/patent/US5470935/en"
+  },
+  "us5621024": {
+   "title": "Preparation of thermoplastic polyurethanes",
+   "publisher": "US 5,621,024 (BASF Schwarzheide GmbH, now listed to BASF Schweiz AG)",
+   "year": 1997,
+   "url": "https://patents.google.com/patent/US5621024/en"
+  },
+  "us3905929": {
+   "title": "Aqueous dispersions of polyurethane having side chain polyoxyethylene units",
+   "publisher": "US 3,905,929 (Bayer AG)",
+   "year": 1975,
+   "url": "https://patents.google.com/patent/US3905929A/en"
+  },
+  "niosh-tdi": {
+   "title": "NIOSH Pocket Guide to Chemical Hazards: toluene-2,4-diisocyanate",
+   "publisher": "US National Institute for Occupational Safety and Health",
+   "year": 2026,
+   "url": "https://www.cdc.gov/niosh/npg/npgd0621.html"
+  },
+  "osha-iso": {
+   "title": "Isocyanates: safety and health topics",
+   "publisher": "US Occupational Safety and Health Administration",
+   "year": 2026,
+   "url": "https://www.osha.gov/isocyanates"
+  }
+ }
+}
