@@ -1,0 +1,112 @@
+{
+ "slug": "dow-polyolefin-carbon-fibre",
+ "title": "Dow's polyolefin carbon fibre: a route killed on levelised cost, not on properties",
+ "org": "The Dow Chemical Company, with Oak Ridge National Laboratory and Ford Motor Company",
+ "tech": "Carbon fibre from a polyolefin precursor by sulfonation and desulfonation",
+ "sector": "materials",
+ "country": "United States",
+ "years": "2010-2014",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "board",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Carbon fibre is expensive mostly because its precursor is: about two pounds of polyacrylonitrile go into a pound of fibre. Dow, ORNL and Ford took a DOE award to make the fibre from polyolefin instead, at roughly 1.4 pounds of precursor per pound of fibre, targeting about 20 per cent lower production cost and about half the manufacturing carbon dioxide. The programme reached ORNL's Carbon Fiber Technology Facility with a scale-up target of 4 kg an hour. In June 2013 Dow abandoned the sulfonation and desulfonation route because its levelised cost was too high against PAN-based fibre, recommended terminating the project, and DOE's Advanced Manufacturing Office agreed. The final report states the process could meet the modulus and strength targets.",
+ "timeline": [
+  [
+   "2010",
+   "Project starts; Dow's participation part-funded through Michigan's Centers of Energy Excellence."
+  ],
+  [
+   "October 2011",
+   "DOE's programme document sets the milestones, including scaling to more than five large tows of 24,000 or more filaments each and a design suitable for the ORNL Carbon Fiber Demonstration Facility."
+  ],
+  [
+   "1 June 2012",
+   "ORNL announces a USD 9m DOE award within a USD 13.5m total project, with Dow and Ford providing in-kind cost share."
+  ],
+  [
+   "June 2013",
+   "Dow decides to abandon the sulfonation and desulfonation process because its levelised cost is too high relative to PAN-based carbon fibre."
+  ],
+  [
+   "Final report",
+   "Dow recommends terminating the project and DOE's Advanced Manufacturing Office agrees; the report is filed as DOE-Dow-5760-FTR under award DE-EE0005760."
+  ]
+ ],
+ "lessons": [
+  "A route can meet its technical targets and still be killed: the report says the process could meet a 172 GPa modulus and 1.72 GPa strength, and the kill was on levelised cost.",
+  "Precursor mass ratio is not the whole cost. Going from about 2 lb of PAN to about 1.4 lb of polyolefin per pound of fibre did not survive the conversion steps it required.",
+  "Compare against where the incumbent will be, not where it is: PAN-based fibre was the benchmark and it did not stand still.",
+  "A kill decision taken at the pilot gate, before a demonstration line is built, is the cheap place to take it.",
+  "The title of a final report can describe the plan rather than the result: this one is called a high-volume commercial launch."
+ ],
+ "questions": [
+  "What is the levelised cost of our route against the incumbent's, at the scale we will actually reach?",
+  "If the properties are met and the cost is not, do we have a kill criterion written down?",
+  "Which conversion steps does our cheaper precursor add, and what do they cost?",
+  "Who decides to stop, and at which gate?"
+ ],
+ "lesson": "A route can hit every property target and still fail on levelised cost; decide that at the pilot gate, not after a line is built.",
+ "chapters": [
+  4,
+  8,
+  11
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "carbon fibre",
+  "polyolefin precursor",
+  "PAN",
+  "sulfonation",
+  "levelised cost",
+  "automotive composites",
+  "Oak Ridge",
+  "pilot decision",
+  "kill criteria",
+  "precursor cost"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Figures from the sources only. USD 9m from DOE's EERE Advanced Manufacturing Office within a stated total project cost of USD 13.5m, with Dow and Ford providing in-kind cost share and additional funding from the Michigan Economic Development Corporation; award DE-EE0005760, report DOE-Dow-5760-FTR, OSTI 1150721. Scale-up target 4 kg an hour of carbon fibre from polyolefin precursor; property targets 172 GPa modulus and 1.72 GPa strength, which the report says the process could meet, with no measured values given on the record read. Stated targets of about 20 per cent lower production cost and about 50 per cent lower manufacturing carbon dioxide, and a precursor ratio of about 1.4 lb of polyolefin per lb of fibre against about 2 lb of PAN. No cost per pound, no baseline PAN cost and no tonnes a year appear in the sources, so the levelised cost that decided the project is not in the public record. No plant cost is coded: the project was terminated at the pilot stage and no production facility was built."
+ },
+ "sources": [
+  {
+   "title": "Scale-up of Novel Low-Cost Carbon Fibers Leading to High-Volume Commercial Launch (DOE-Dow-5760-FTR, award DE-EE0005760)",
+   "publisher": "U.S. Department of Energy, Office of Scientific and Technical Information; The Dow Chemical Company",
+   "date": "2014-01-01",
+   "url": "https://www.osti.gov/biblio/1150721"
+  },
+  {
+   "title": "Development and Commercialization of Alternative Carbon Fiber Precursors and Conversion Technologies (DOE/EE-0505)",
+   "publisher": "U.S. Department of Energy, Industrial Technologies Program",
+   "date": "2011-10-01",
+   "url": "https://www.energy.gov/sites/prod/files/2013/11/f4/alternative_carbon_fiber.pdf"
+  },
+  {
+   "title": "Dow team including ORNL receives $9 million for carbon fiber R&D",
+   "publisher": "Oak Ridge National Laboratory",
+   "date": "2012-06-01",
+   "url": "https://www.ornl.gov/news/dow-team-including-ornl-receives-9-million-carbon-fiber-rd/"
+  }
+ ],
+ "checked": "2026-12-18"
+}
