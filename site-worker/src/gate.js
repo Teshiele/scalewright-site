@@ -15,7 +15,7 @@ const DAYS = 90; // the account service keeps sessions for 90 days
 
 // Paths anyone can open. A path is public if it is a root-level file (robots.txt, sitemap.xml, llms.txt,
 // favicon, search verification files) or starts with one of these.
-const PUBLIC = ['/about/', '/book/', '/privacy/', '/reference/', '/read/', '/library/', '/field-guide/',
+const PUBLIC = ['/about/', '/book/', '/privacy/', '/terms/', '/reference/', '/read/', '/library/', '/field-guide/',
   '/five-gates/', '/scorecard/', '/course/', '/me/', '/b/', '/auth/', '/makers/capabilities/', '/makers/for-manufacturers/'];
 // Inside /assets/, only the book companion downloads are locked; styles, scripts, fonts and images are not.
 const LOCKED_ASSETS = ['/assets/tools/'];
@@ -135,7 +135,7 @@ ${extra}
 <p class="gate-k">Sign in to read on</p>
 <p>The cases, Plant watch, the route library, the answers and the AI tools are open to everyone with a free account while First Tonne is in beta. The books stay free to read without one.</p>
 <p class="gate-act"><a class="btn" href="${esc(signin)}">Sign in free</a> <a class="btn ghost" href="/book/">Read the book</a></p>
-<p class="small mute mb0">Google or your email. No password and no card. <a href="/privacy/">How we use your account</a>.</p>
+<p class="small mute mb0">Google or your email. No password and no card. By signing in you agree to the <a href="/terms/">terms of use</a> and the <a href="/privacy/">privacy notice</a>.</p>
 </div>
 </div></section>
 <style>

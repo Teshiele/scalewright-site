@@ -153,7 +153,7 @@ const SIGN_IN = 'Please sign in to use this. It is free during the beta: firstto
 const reader = (env, request) => (ACC.on(env) ? ACC.user(env, request).catch(() => null) : Promise.resolve(null));
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).catch((e) => console.log('cron:', e && e.message))); },
+  async scheduled(event, env, ctx) { ctx.waitUntil(ACC.monthly(env).then(() => ACC.weekly(env)).then(() => MK.daily(env)).then(() => INS.purge(env)).then(() => METER.billed(env)).then(() => METER.budgetAlert(env)).catch((e) => console.log('cron:', e && e.message))); },
   async fetch(request, env, ctx) {
     const origin = allowedOrigin(request.headers.get('Origin'), env);
     if (request.method === 'OPTIONS') return reply(null, origin ? 204 : 403, origin);
@@ -230,7 +230,7 @@ export default {
       } catch (e) { console.log('outreach failed:', e && e.message); return fail('That did not work.', 500, origin); }
     }
     if (request.method === 'GET' && path === '/makers/counts') return env.APP ? reply(await MK.counts(env), 200, origin || '*') : fail('Not found.', 404, origin);
-    if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
+    if (request.method === 'GET' && path === '/features') return reply({ accounts: ACC.on(env), google: ACC.googleOn(env), google_client_id: ACC.googleOn(env) ? env.GOOGLE_CLIENT_ID : '', review: true, signin_ai: aiNeedsSignin(env) }, 200, origin || '*');
     // The whole-library downloads (CSV and JSON). Every case page stays open to everyone and to every crawler;
     // the bulk files are served from here behind a free sign-in, so the library cannot be collected wholesale by a bot.
     if (request.method === 'GET' && (path === '/dl/cases.csv' || path === '/dl/cases.json')) {
@@ -249,6 +249,12 @@ export default {
       return new Response(csv ? DL.csv : JSON.stringify(DL.index), { status: 200, headers: h });
     }
     // Google sign-in: browser redirects only (the site Worker sends readers here from its own /auth/google/ paths).
+    if (request.method === 'POST' && path === '/auth/google/token') {
+      if (!origin) return fail('Not allowed.', 403, origin);
+      let b = {}; try { b = await request.json(); } catch { /* empty */ }
+      try { const r = await ACC.googleToken(env, b); return r.error ? fail(r.error, r.status, origin) : reply(r, 200, origin); }
+      catch (e) { console.log('google token failed:', e && e.message); return fail('Google sign-in did not complete. Please try again.', 500, origin); }
+    }
     if (request.method === 'GET' && path === '/auth/google/start') return ACC.googleStart(env, url);
     if (request.method === 'GET' && path === '/auth/google/callback') {
       if (!env.APP) return fail('Not found.', 404, origin);
@@ -279,8 +285,10 @@ export default {
       if (!ok.ok) return fail('Thank you, that is enough notes from here today.', 429, origin);
       // kind says which box it came from: 'missing' (what they could not find) or 'wish'
       // (what they would want this to do). Anything else is recorded as a plain site note.
-      const kind = ['missing', 'wish', 'prompt'].includes(body.kind) ? body.kind : 'site';
-      const saved = await SIGNAL.note(env, { kind, rid: null, vote: null, page: body.page, note: body.note });
+      // 'page' is the one-tap feedback button on every page: a vote (up or down), with or without words.
+      const kind = ['missing', 'wish', 'prompt', 'page'].includes(body.kind) ? body.kind : 'site';
+      const vote = kind === 'page' && (body.vote === 'up' || body.vote === 'down') ? body.vote : null;
+      const saved = await SIGNAL.note(env, { kind, rid: null, vote, page: body.page, note: body.note || (vote === 'up' ? 'Useful' : vote === 'down' ? 'Not useful' : '') });
       return saved ? reply({ ok: true }, 200, origin) : fail('That note could not be saved.', 400, origin);
     }
     if (path === '/share' || path === '/unshare') {
@@ -299,7 +307,7 @@ export default {
       try {
         const u = await ACC.user(env, request);
         if (!u) return fail('Please sign in again.', 401, origin);
-        const F = { '/makers/meta': () => MK.meta(env), '/makers/search': () => MK.search(env, body),
+        const F = { '/makers/meta': () => MK.meta(env), '/makers/search': () => MK.search(env, body, u),
           '/brief/save': () => MK.briefSave(env, u, body, ctx), '/brief/draft': () => MK.briefDraft(env, u, body), '/brief/list': () => MK.briefList(env, u), '/brief/get': () => MK.briefGet(env, u, body),
           '/brief/decide': () => MK.briefDecide(env, u, body, ctx), '/brief/widen': () => MK.briefWiden(env, u, body, ctx),
           '/brief/close': () => MK.briefClose(env, u, body), '/brief/follow': () => MK.briefFollow(env, u, body), '/brief/answer': () => MK.briefAnswer(env, u, body, ctx),
@@ -475,7 +483,7 @@ export default {
         // Signed so that only answers written here can be turned into share links.
         const sig = await SHARE.sign(env, out), qsig = await SHARE.sign(env, { q: v.q });
         meter.done = true;
-        void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }));
+        void wu(ctx, METER.record(env, { kind: 'ask', model: params.model, usage, acct, rounds: working.length }).then(() => METER.budgetAlert(env)));
         if (ck && !(plan && plan.fresh)) void wu(ctx, env.APP.prepare('INSERT OR REPLACE INTO answer_cache (k, ts, hits, body) VALUES (?, ?, 0, ?)')
           .bind(ck, Date.now(), JSON.stringify(out)).run().catch(() => null));
         // What this briefing could and could not answer. The row id goes back to the page so that a

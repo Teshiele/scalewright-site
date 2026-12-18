@@ -236,3 +236,9 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 .mkrk-t li.ok:before{content:'\2713';color:var(--o)}
 .mkrk-t li.no{color:var(--mute)}.mkrk-t li.no:before{content:'\2013';color:var(--mute)}
 .mkrk-t li.cap{color:var(--o)}.mkrk-t li.cap:before{content:'\25CF';font-size:10px;top:3px}
+
+/* Brief consent tick before sending */
+.mkok{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;line-height:1.5;color:#C9D1DB;cursor:pointer}
+.mkok input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#3DDC97}
+.mkok a{color:#7FD6E8}
+#mksend:disabled{opacity:.55;cursor:not-allowed}

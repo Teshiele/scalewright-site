@@ -312,7 +312,7 @@
       (qs.length ? '<form class="aform mkq" id="mkq"><h2 class="side-h">Make it stronger</h2><p class="small mute">Answer any you can, then redraft. Skip them if you like.</p>' +
         qs.map(function (q, i) { return '<label class="ail" for="mkq' + i + '">' + esc(q.q) + '</label><p class="small mute mb0">' + esc(q.why) + '</p><textarea id="mkq' + i + '" rows="2" maxlength="400" data-q="' + esc(q.q) + '"></textarea>'; }).join('') +
         '<button class="btn sm ghost" type="submit">Redraft with my answers</button></form>' : '') +
-      '<div class="mkgo"><button class="btn" type="button" id="mksend">Approve and send</button><p class="small mute">It goes to the firms whose profile fits. Your name stays hidden until you accept one.</p><p class="small" id="mkso" aria-live="polite"></p></div>';
+      '<div class="mkgo"><label class="mkok small"><input type="checkbox" id="mkok"> <span>I agree that this brief is shared, without my name, with manufacturers chosen to fit it, and that if the first ones do not reply within one working day it may also go to others that fit. I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>.</span></label><button class="btn" type="button" id="mksend" disabled>Approve and send</button><p class="small mute">It goes to the firms whose profile fits. Your name stays hidden until you accept one.</p><p class="small" id="mkso" aria-live="polite"></p></div>';
     $('#mkre').addEventListener('click', function (e) { e.preventDefault(); form(); });
     var ed = $('#mked'); if (ed) ed.addEventListener('click', function () {
       var on = ed.getAttribute('aria-pressed') !== 'true'; ed.setAttribute('aria-pressed', on); ed.textContent = on ? 'Done editing' : 'Edit wording';
@@ -334,9 +334,11 @@
         d.notes = (d.notes + (ans.length ? '\n' + ans.map(function (a) { return a.a; }).join('\n') : '')).slice(0, 1500); review(d, r.doc, r.questions || []);
       }).catch(function (err) { bt.textContent = err.message; });
     });
+    $('#mkok').addEventListener('change', function () { $('#mksend').disabled = !this.checked; });
     $('#mksend').addEventListener('click', function () {
+      if (!$('#mkok').checked) { $('#mkso').textContent = 'Please tick the box first.'; return; }
       var bt = $('#mksend'); bt.disabled = true; $('#mkso').textContent = 'Sending…';
-      call('/brief/save', Object.assign({}, d, { doc: grab() })).then(function (r) {
+      call('/brief/save', Object.assign({}, d, { doc: grab(), consent: true })).then(function (r) {
         try { sessionStorage.removeItem(draftKey); } catch (e2) {}
         location.hash = 'b=' + r.id + (r.held ? '&held=1' : '');
       }).catch(function (err) { $('#mkso').textContent = err.message; bt.disabled = false; });
