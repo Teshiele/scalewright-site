@@ -47,7 +47,14 @@ async function search(cql, from = 1, to = 100) {
       const thr = r.headers.get('x-throttling-control') || '';
       const ra = +(r.headers.get('retry-after') || 0);
       console.log(`OPS refused: ${r.status}${why ? ' ' + why : ''}${thr ? ' | throttling: ' + thr : ''}${ra ? ' | retry-after ' + ra + 's' : ''}`);
-      if (/QuotaPer(Week|Day)/i.test(why)) throw new Error(`OPS quota exhausted (${why}): try again after it resets`);
+      // "black" in X-Throttling-Control means the service is blocked for this account, not merely busy, and the
+      // first live run came back with search=black:0 and a retry-after of 820,169 seconds - nine and a half days.
+      // Retrying into that wastes the whole run, so stop and say when it resets.
+      const blocked = /(search|retrieval)=black/i.test(thr);
+      if (/QuotaPer(Week|Day)/i.test(why) || /ThrottlingControlQuota/i.test(why) || blocked) {
+        const days = ra ? ` (resets in about ${Math.round(ra / 86400)} days)` : '';
+        throw new Error(`OPS quota exhausted (${why || 'throttling'}${thr ? '; ' + thr : ''})${days}: try again after it resets`);
+      }
       const wait = Math.min(Math.max(ra * 1000, 20000 * (attempt + 1)), 60000);
       if (wait >= left()) throw new OutOfTime(`out of time: ${Math.round(wait / 1000)}s back-off left to wait`);
       await sleep(wait);
