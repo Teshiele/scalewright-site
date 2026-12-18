@@ -1799,3 +1799,23 @@ a.pw-up-p{text-decoration:none}a.pw-up-p:hover{color:var(--o)!important}
 .fh-col ul{margin-bottom:16px}
 .fh-soon{margin-top:auto;height:96px;padding:10px 12px;border:1px dashed #263040;border-radius:10px;background:rgba(255,255,255,.015)}
 }
+
+/* ---- "Every answer is built from": the depth behind the engine, on the home page and /ask/ ---- */
+.fh-dwrap{padding:26px 0 0}
+.fh-depth{border:1px solid #1E2733;border-radius:16px;background:linear-gradient(180deg,rgba(46,233,255,.05),rgba(46,233,255,0));padding:16px 20px}
+.fh-dl{font:500 11px Plex,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--o);margin:0 0 10px}
+.fh-depth ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.3fr);gap:16px}
+.fh-depth li a{display:block;text-decoration:none;color:inherit}
+.fh-depth b{display:block;font:650 24px/1 Geist,system-ui,sans-serif;letter-spacing:-.02em;color:#EEF2F7}
+.fh-depth li a:hover b{color:var(--o)}
+.fh-depth span{display:block;font-size:12.5px;line-height:1.4;color:#8A93A6;margin-top:6px;text-wrap:pretty}
+.fh-depth .fh-dx span{margin-top:0;color:#AEB6C6;font-size:13px}
+.fh-depth-side{margin:0 0 22px;padding:14px 16px}
+.fh-depth-side ul{grid-template-columns:1fr 1fr;gap:14px}
+.fh-depth-side .fh-dx{grid-column:1/-1}
+.fh-depth-side b{font-size:22px}
+@media (max-width:1000px){.fh-depth ul{grid-template-columns:repeat(3,minmax(0,1fr))}.fh-depth .fh-dx{grid-column:1/-1}}
+@media (max-width:760px){.fh-depth ul{grid-template-columns:1fr 1fr}}
+/* /ask/ heading matches the home page */
+.ask-h{font:650 clamp(30px,3.2vw,42px)/1.12 Geist,system-ui,sans-serif!important;letter-spacing:-.025em}
+.ask-h em{font-family:SS4,Georgia,serif!important;font-style:italic;font-weight:400;color:var(--o)}

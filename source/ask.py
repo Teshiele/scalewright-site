@@ -15,6 +15,7 @@ import patents_build  # noqa: E402
 import scope_build  # noqa: E402
 import answers_build  # noqa: E402
 import watch_build  # noqa: E402
+import home_build  # noqa: E402
 gen.OUT = REAL_OUT
 OUT = REAL_OUT
 SITE = gen.SITE
@@ -221,8 +222,8 @@ body = f'''<section class="ask-top"><div class="wrap ask-w">
 <aside class="ask-side" id="aside0">
 <div id="ahist" hidden><h2 class="side-h">Your briefings</h2><ol class="ahl" id="ahl"></ol>
 <p class="small mute">Kept in this browser only, never sent anywhere. <button type="button" class="linkbtn" id="ahclr">Clear</button></p></div>
-<div id="ahow"><h2 class="side-h">How it answers</h2><ul class="ahw">
-<li>Reads the library first: {srcs}.</li>
+<div id="ahow">{home_build.depth_html(home_build.depth(), 'fh-depth fh-depth-side')}<h2 class="side-h">How it answers</h2><ul class="ahw">
+<li>Reads the library first, then cites every point it makes.</li>
 <li>Runs <a href="/calc/">published calculators</a> when a question needs a number, and shows the working.</li>
 <li>Checks the live web only when your question is newer than the library, and marks those sources.</li>
 <li>Says so when nothing fits. It gives no investment, legal or medical advice.</li></ul>

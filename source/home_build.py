@@ -32,6 +32,32 @@ def numbers(cases):
                 plants=len(plants), moving=st['building'] + st['commissioning'], written=written, nroutes=nroutes)
 
 
+def depth(cases=None):
+    """What every answer is built from, counted from the files. Shown on the home page and on /ask/ so the
+       depth behind the engine is visible before anyone types a question (Tesh, 18 Dec 2026)."""
+    if cases is None:
+        cases = [json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(HERE, 'cases', '*.json'))]
+    N = numbers(cases)
+    srcs = len({s['url'] for c in cases for s in c.get('sources', [])})
+    sect = len({c['sector'] for c in cases})
+    reports = len(json.load(open(os.path.join(HERE, 'reports.json'), encoding='utf-8'))['reports'])
+    ev = len(json.load(open(os.path.join(HERE, 'evidence.json'), encoding='utf-8'))['evidence'])
+    return [
+        (str(N['n']), f'scale-ups coded by gate, outcome and failure, in {sect} sectors', '/cases/'),
+        (str(srcs), 'dated public sources behind those cases', '/cases/method/'),
+        (str(N['nroutes']), f'process routes compared across {N["written"]} processes', '/routes/'),
+        (str(reports), 'government audit and safety reports, read in full text', '/evidence/'),
+        (str(ev), 'outside studies and benchmarks (RAND, AACE and others)', '/evidence/'),
+        (str(N['plants']), 'first-of-a-kind plants tracked on Plant watch', '/watch/'),
+    ]
+
+
+def depth_html(items, cls='fh-depth'):
+    return (f'<div class="{cls}"><p class="fh-dl">Every answer is built from</p><ul>' +
+            ''.join(f'<li><a href="{u}"><b>{n}</b><span>{esc(t)}</span></a></li>' for n, t, u in items) +
+            '<li class="fh-dx"><span>plus published calculators, gate checklists and four field guides, with every claim linked to its source</span></li></ul></div>')
+
+
 # The five jobs. Links go to pages that exist today; "soon" items are plain text, never a dead link.
 def jobs(N):
     d = N['delay']; d = int(d) if d == int(d) else d
@@ -160,7 +186,7 @@ def build(g, cases, page, head, has_ask, cases_css):
             '<p class="mute">The assistant is switched off on this copy of the site.</p>')
     body = f'''<section class="fh-top"><div class="wrap fh-w">
 <h1 class="fh-h1">Scale up new technology <em>on evidence,</em> and find who can make it.</h1>
-<p class="fh-sub">Manufacturers, tollers and pilot plants by process step, beside {N["n"]} coded scale-ups, {N["written"]} processes compared route by route and {N["plants"]} plants on watch.</p>
+<p class="fh-sub">Find who can make it, check what changes at scale, and decide on evidence. Free for the people building.</p>
 <div class="fh-tg">
 <div class="fh-door">
 <div class="fh-lbl"><span>What are you working on today?</span><span class="fh-tailor"><label for="fh-seat">Tailor for</label><select id="fh-seat">{opts}</select></span></div>
@@ -172,6 +198,7 @@ def build(g, cases, page, head, has_ask, cases_css):
 </div>
 </div></section>
 <section class="chome-a" id="ares" hidden><div class="wrap"><div id="aout"></div></div></section>
+<section class="fh-dwrap"><div class="wrap fh-w">{depth_html(depth(cases))}</div></section>
 <section class="fh-board"><div class="wrap fh-w">
 <div class="fh-bh"><div><h2>Five jobs, <em>one evidence base</em></h2><p>Everyone sees all five. Tailoring only highlights what your seat usually needs first. What is listed is free now; what is coming is marked.</p></div></div>
 <div class="fh-cols" id="fh-cols">{cols}</div>
