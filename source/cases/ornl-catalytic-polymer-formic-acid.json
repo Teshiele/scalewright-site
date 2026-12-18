@@ -1,0 +1,111 @@
+{
+ "slug": "ornl-catalytic-polymer-formic-acid",
+ "title": "ORNL's CO2-to-formic-acid polymer: the flow number that did not move in a year",
+ "org": "Oak Ridge National Laboratory, with the National Energy Technology Laboratory",
+ "tech": "A dual-function porous polymer of intrinsic microporosity carrying ruthenium, which adsorbs CO2 and hydrogenates it to formic acid in the same material",
+ "sector": "chemicals",
+ "country": "United States",
+ "years": "2021-2024",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A three-year national laboratory project to capture CO2 and convert it to formic acid in one porous polymer, so that a capture plant and a chemical plant become the same vessel. In batch the chemistry worked well and kept improving: turnover numbers rose from 1,088 to 1,289 and to 1,947 under pressure, with formic acid selectivity reported at 100 per cent. The continuous flow result was 5 per cent CO2 conversion and 25 grams of formic acid per gram of catalyst per day, and it was the same 5 per cent and the same 25 grams in the final year's deck as in the year before. The project's own models predicted 69 to 76 per cent conversion over the same catalyst. In the last year of three, the stability slide carried before-and-after photographs and no data.",
+ "timeline": [
+  [
+   "1 October 2021",
+   "Project begins at about USD 1 million a year for three years, to take the material from technology readiness level 2 to 4 and scale it about fifty-fold."
+  ],
+  [
+   "28 August 2023",
+   "Year-two results at the FECM and NETL Carbon Management Research Project Review: about 1 kg of polymer made, CO2 capacity 5.4 mmol/g at 40 bar and 7.2 at 54 bar, batch turnover number up to 1,947, and a first flow result of 5 per cent conversion at 25 g formic acid per g catalyst per day. The stability slide has a title and no data."
+  ],
+  [
+   "5 August 2024",
+   "Final-year results at the 2024 review: the same 5 per cent conversion and the same 25 g/g/day at the same single condition, best batch turnover number 1,289, model conversion of 69 and 76 per cent, and stability shown as before-and-after images with no cycle count and no ruthenium leaching figure."
+  ],
+  [
+   "30 September 2024",
+   "Period of performance ends with packed-bed flow validation, pellet or printed geometry, binder development and product separation all still listed as work to do."
+  ]
+ ],
+ "lessons": [
+  "A batch turnover number and a flow conversion are not the same claim, and only one of them is a process.",
+  "When a measured number is identical in two consecutive annual reviews, read it as a wall rather than as a stable result.",
+  "A simulation that predicts fourteen times the measured conversion is a question about the model, not evidence about the material.",
+  "A stability slide with no data in the final year of a three-year project is the finding, not an omission.",
+  "Combining capture and conversion in one material removes a vessel and adds a conflict: the pressure that suits the reaction need not suit the separation."
+ ],
+ "questions": [
+  "Is our headline performance figure from a batch vessel or from continuous flow?",
+  "Has our flow number improved since the last time we reported it, and if not, why not?",
+  "How many cycles has the material run, and how much of the active metal is left afterwards?",
+  "Does our model agree with our rig, and which one are we quoting to funders?",
+  "At what pressure do capture, reaction and product separation each want to run, and can one vessel serve all three?"
+ ],
+ "lesson": "A batch turnover number and a flow conversion are not the same claim, and only one of them is a process.",
+ "chapters": [
+  1,
+  4,
+  6
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "CO2 utilisation",
+  "formic acid",
+  "reactive capture",
+  "polymer of intrinsic microporosity",
+  "ruthenium catalyst",
+  "turnover number",
+  "packed bed",
+  "flow reactor",
+  "conversion",
+  "catalyst stability",
+  "Oak Ridge National Laboratory",
+  "offtake"
+ ],
+ "sources": [
+  {
+   "title": "Porous Catalytic Polymers for Simultaneous CO2 Capture and Conversion to Value-added Chemicals (project review presentation, FWP-FEAA421-FY23)",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2023-08-28",
+   "url": "https://netl.doe.gov/sites/default/files/netl-file/23CM_CC28_Kidder.pdf"
+  },
+  {
+   "title": "Porous Catalytic Polymers for Simultaneous CO2 Capture and Conversion to Value-Added Chemicals - Formic Acid (project review presentation)",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2024-08-05",
+   "url": "https://netl.doe.gov/sites/default/files/netl-file/24CM/24CM_CC_5_Kidder.pdf"
+  },
+  {
+   "title": "2023 FECM / NETL Carbon Management Research Project Review Meeting, Carbon Conversion proceedings",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2023-08-30",
+   "url": "https://netl.doe.gov/23CM-CC-proceedings"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A laboratory gate A result: the chemistry is real in batch, and the one continuous number the process depends on did not move between two annual reviews.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Funded at about USD 1 million a year from 1 October 2021 to 30 September 2024; no cost share is stated in either deck. Targets: technology readiness level 2 to 4, a roughly fifty-fold material scale-up from 20 g to about 1 kg, a move from batch to packed or fluidised bed, and a completed techno-economic and life-cycle assessment. Measured: about 1 kg of polymer made reproducibly; BET surface area 616 m2/g of which about 349 is micropore, pore volume 0.93 cm3/g; CO2 capacity 5.4 mmol/g at 40 bar and 25 C, 7.2 mmol/g at 54 bar and 30 C, and above 3.0 mmol/g at 11 weight per cent ruthenium; selectivity 26:1 over nitrogen and 20:1 over methane at 25 C; formic acid selectivity reported as 100 per cent; uptake within one to two minutes at an isosteric heat of about 28 kJ/mol, which is physisorption. Batch turnover numbers over 24 hours at 40 C: 1,088, 967 and 714 at 5 weight per cent ruthenium and 510, 654 and 376 at 13 per cent, with 1,160 at 30 C and 60 bar and 1,947 at 30 C and 100 bar, and a best of 1,289 reported in 2024. THE FLOW RESULT IS THE SAME IN BOTH YEARS: 5 per cent CO2 conversion and 25 g formic acid per g catalyst per day, in a quarter-inch by 125 mm tube holding 0.5 g of catalyst at 60 bar, 40 C and 1 mL/min, against Aspen and COMSOL predictions of 69 and 76 per cent over 5 g of catalyst and a computational fluid dynamics capture efficiency of 81.8, 67.35 and 49.64 per cent at three flow rates, short of a roughly 90 per cent target without reactor redesign. No stability, cycle-life, recyclability or ruthenium leaching data is reported in either year; the 2024 stability slide carries before-and-after images only. No techno-economic or life-cycle result is presented in either year: the economic case is a claimed value uplift of CO2 from USD 50 to USD 1,800 a tonne, over thirty-five fold, and a cost about 30 per cent below fossil-based synthesis, beside a stated 3,076 kg of CO2 emitted per tonne of fossil formic acid against about 100 kg for the hydrogenation route. No plant cost is coded: a laboratory award is not a plant cost."
+ }
+}
