@@ -1,0 +1,727 @@
+{
+  "family": "bricks-and-ceramic-building",
+  "title": "Bricks, tiles and heavy clay",
+  "challenge": "Fire clay products continuously, where drying cracks and kiln schedules decide the yield.",
+  "industries": [
+    "construction materials",
+    "heavy industry",
+    "ceramics",
+    "minerals"
+  ],
+  "updated": "2026-12-18",
+  "why_it_matters": "The chemistry in this family was settled before anyone wrote it down, and it is not where the money goes. What separates one route from another is a thermal schedule, and every route here is a different answer to the same question: how fast can water leave a body, and how fast can that body change temperature, without cracking. The answers span two orders of magnitude. A tile 8 mm thick on spray-dried granulate goes from green to fired in about 30 minutes; a brick takes 20 to 50 hours to dry, fire and cool; a thick split tile needs at least three hours in the fire alone, and the patent that says so has a comparative example that broke at two and a half. Two things follow. First, the plant is sized by its slowest thermal step and not by its forming machine, which is why dryers rather than presses are so often the bottleneck. Second, the routes that escape the problem escape it entirely rather than improving on it: autoclaved sand-lime and unfired pressed ash do not fire at all, and their risks move to green handling and to long-term durability, which are harder to measure and much slower to find out about. Across the whole family the by-product figures are published and worth reading before siting anything, because dry grinding dust and kiln fluorides, not carbon dioxide alone, are what a permit turns on.",
+  "evidence_ids": [
+    "rand-pioneer-cost",
+    "csb-dust-2006",
+    "iea-manufacturing-2023"
+  ],
+  "routes": [
+    {
+      "id": "stiff-mud-extrusion",
+      "name": "Stiff mud extrusion and tunnel kiln firing",
+      "summary": "Mix the clay to a stiff plastic body, pull the air out under vacuum, push it through a die as a continuous column and cut it with a wire, then dry and fire it on a car through a tunnel kiln. The route that makes most of the world's brick and all of its structural tile.",
+      "unit_ops": [
+        "open pit winning of surface clay and shale",
+        "primary crushing",
+        "dry pan, roller or hammermill grinding with screens",
+        "enclosed silo or pile storage",
+        "pug mill mixing to a stiff plastic body",
+        "vacuum de-airing chamber",
+        "die extrusion with an oiled column",
+        "wire cutting",
+        "drying",
+        "tunnel kiln firing",
+        "cooling and setting"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The dominant route. AP-42 11.3 names it for most brick and all structural tile, with the pug mill mixing to 14 to 18 per cent moisture, a vacuum chamber removing the air before the die, oil lubricating the column and a wire cutter making the individual bricks. Drying runs at about 400 degrees F, 204 degrees C, usually on waste heat from the kiln cooling zone, and the tunnel kiln is about 340 to 500 feet, 104 to 152 metres, long with preheat, firing and cooling zones and a firing zone maximum of about 2000 degrees F, 1090 degrees C.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 97,
+        "waste_typical": 5,
+        "note": "Nothing here is novel and everything is slow. The risk is not the chemistry but the thermal schedule: the same column is dried and fired over 20 to 50 hours, and the whole plant runs at the speed of its slowest zone."
+      },
+      "strengths": [
+        "The highest output per unit of labour of any clay route, because the column is continuous and the kiln never stops",
+        "Vacuum de-airing gives a dense, uniform body, which is what carries the strength",
+        "Drying runs on heat the kiln is throwing away anyway, which is most of the route's thermal efficiency",
+        "Die changes give a wide product range from one line, including hollow and perforated units"
+      ],
+      "watch_outs": [
+        "Moisture sits in a narrow band, 14 to 18 per cent: too wet and the column slumps, too dry and the die laminates it",
+        "The vacuum seal is the chronic nuisance and depends on the clay: US2628401's background says a plug of material at the chamber inlet is hard to maintain, easy to seal with on some clays and nearly impossible on others",
+        "Soluble sulphates come out as scum on the fired face, which is why barium carbonate is added to the body",
+        "The raw clay carries 0.01 to 0.06 per cent fluorine, and above 500 to 600 degrees C most of it leaves as hydrogen fluoride"
+      ],
+      "failure_modes": [
+        "Lamination from the die, which only shows up as a plane of weakness after firing",
+        "Drying cracks, the trade's classic loss, driven by the gradient rather than by the temperature",
+        "Black coring when the organic matter does not burn out before vitrification closes the pores",
+        "Scumming or lime popping from the raw material, visible only on the finished face",
+        "A kiln car derailment or a stall, which takes a whole schedule with it"
+      ],
+      "control": [
+        "Body moisture continuously at the pug mill, which is the route's master variable",
+        "Vacuum at the de-airing chamber",
+        "Dryer temperature and humidity profile, not just temperature",
+        "Kiln temperature profile by zone, and car push rate"
+      ],
+      "safety": [
+        "Silica dust at every dry grinding, screening and handling step: AP-42 gives 8.5 lb of filterable particulate per ton of raw material ground and screened at 4 per cent moisture, by far the largest factor in the section",
+        "Hydrogen fluoride and hydrogen chloride from the kiln, 0.37 and 0.17 lb per ton of fired brick uncontrolled",
+        "Hot kiln cars and a 1090 degrees C firing zone",
+        "Flashing practice introduces uncombusted fuel deliberately, and AP-42 reports zinc, used tyres and used motor oil among the materials used"
+      ],
+      "first_tests": [
+        "Fire the clay you will actually dig, from the depth you will dig it, because the seam varies more than the process",
+        "Measure the drying shrinkage and the critical moisture content before sizing any dryer",
+        "Test for soluble sulphates and decide the barium carbonate dose on data, not on habit",
+        "Run the vacuum seal on your own body consistency, since the patent literature says it is clay-specific"
+      ],
+      "patents": {
+        "note": "Clay extrusion is long out of patent; the filings that remain useful describe the vacuum chamber seal and the die, which is where the body quality is decided.",
+        "examples": [
+          {
+            "number": "US2628401A",
+            "title": "Apparatus for removing air from ceramic materials",
+            "assignee": "recorded as individual, inventor Clifford O. Fiedler",
+            "year": 1953,
+            "url": "https://patents.google.com/patent/US2628401"
+          }
+        ]
+      },
+      "sources": [
+        "epa-ap42-brick",
+        "us2628401"
+      ]
+    },
+    {
+      "id": "soft-mud-moulding",
+      "name": "Soft mud moulding",
+      "summary": "Mix the clay much wetter and press it into sanded or wetted moulds, the way bricks were made before extrusion. Slower and wetter, and the reason it survives is the face it produces.",
+      "unit_ops": [
+        "clay preparation and grinding",
+        "mixing to a soft plastic body",
+        "moulding, sand struck or water struck",
+        "demoulding onto pallets",
+        "drying",
+        "tunnel or periodic kiln firing"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "A real but narrower industrial route, kept alive by the appearance of the product. AP-42 11.3 records clay mixed to 15 to 28 per cent moisture, moulded and then dried before stacking, against 14 to 18 per cent for the stiff mud route.",
+      "rand": {
+        "new_steps_typical": 0,
+        "solids": true,
+        "balances_pct_typical": 93,
+        "waste_typical": 8,
+        "note": "Older, wetter and slower than extrusion, with more drying to do per brick. No technical novelty and no scale-up question, only a throughput and energy penalty."
+      },
+      "strengths": [
+        "Produces the irregular, textured face the extruded route cannot, which is the whole commercial case",
+        "No die, so no lamination and no column oiling",
+        "Tolerates a plastic clay that would be hard to extrude",
+        "Simple equipment with few wear parts"
+      ],
+      "watch_outs": [
+        "Up to 28 per cent moisture means far more water to evaporate, and drying is where the energy and the time go",
+        "Drying shrinkage rises with the water, so cracking risk rises with it",
+        "Output per hour is well below an extrusion line",
+        "Mould release, sand or water, carries into the product appearance and has to be controlled as a quality variable"
+      ],
+      "failure_modes": [
+        "Drying cracks, worse here than anywhere else in the family",
+        "Distortion during demoulding and handling at high moisture",
+        "Variable face texture, which is the product's selling point and so also its commonest complaint",
+        "Dryer capacity turning out to be the plant bottleneck after the kiln was sized first"
+      ],
+      "control": [
+        "Mixing moisture, in a wider band than extrusion but still a band",
+        "Drying rate, staged against the critical moisture content",
+        "Mould release application",
+        "Fired colour and face appearance, by eye and against a retained standard"
+      ],
+      "safety": [
+        "The same silica dust exposure at clay preparation",
+        "Manual handling at moulding and setting, which is where this route's injuries are",
+        "Kiln heat"
+      ],
+      "first_tests": [
+        "Measure the drying curve at your real moisture, because the whole economics sits in it",
+        "Check the fired face against the market the product is for, not against a specification",
+        "Size the dryer before the kiln",
+        "Run a full shift of moulding to find the handling losses, which a laboratory trial never shows"
+      ],
+      "patents": {
+        "note": "Soft mud moulding predates the patent system in anything that matters; current filings are about handling and automation rather than the forming method.",
+        "examples": []
+      },
+      "sources": [
+        "epa-ap42-brick"
+      ]
+    },
+    {
+      "id": "dry-press-brick",
+      "name": "Dry pressing of brick",
+      "summary": "Press nearly dry clay in a steel mould at high pressure, so there is almost no water to take out again. The route that skips the drying problem and, in the United States at least, appears to have skipped the market too.",
+      "unit_ops": [
+        "grinding and screening to a controlled size distribution",
+        "moisture adjustment to a few per cent",
+        "steel mould pressing",
+        "direct setting",
+        "firing"
+      ],
+      "maturity": "demo",
+      "commercial_examples": "AP-42 11.3 describes clay with a small amount of water pressed in steel moulds at 500 to 1,500 psi, 3.43 to 10.28 MPa, and then notes there may be no United States plants using the method now, which is why this is scored demo rather than commercial on United States evidence.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 90,
+        "waste_typical": 8,
+        "note": "The forming step is simple and the feed preparation is not: a press demands a size distribution and a moisture that a brickworks grinding room is not built to hold."
+      },
+      "strengths": [
+        "Almost no drying, which removes the family's biggest single loss and a large part of its energy",
+        "Sharp arrises and tight dimensional tolerance straight from the mould",
+        "No vacuum system, no die, no wire cutter",
+        "Green strength is high enough to set directly, so handling damage falls"
+      ],
+      "watch_outs": [
+        "Pressing pressure is high, 500 to 1,500 psi, so the press and the moulds are the capital",
+        "Feed size distribution and moisture have to be held tightly or the body laminates under pressure",
+        "Air trapped in the die is the enemy here as vacuum is in extrusion, and it comes out as a lamination",
+        "AP-42's remark that there may be no United States plants using it is the most important commercial fact on this route"
+      ],
+      "failure_modes": [
+        "Pressing laminations, which survive firing and fail in service",
+        "Density gradient through the thickness, giving differential shrinkage",
+        "Mould wear changing the dimension quietly over a campaign",
+        "Feed segregation in the hopper, which looks like a press fault and is not"
+      ],
+      "control": [
+        "Feed moisture, in a narrow band of a few per cent",
+        "Particle size distribution of the press feed",
+        "Pressing pressure and dwell, logged per cycle",
+        "Green density, sampled, since the fired dimension follows it"
+      ],
+      "safety": [
+        "Dust: dry pressing handles the driest material in the family",
+        "Press guarding and the stored energy in a hydraulic circuit at 10 MPa",
+        "The same kiln hazards as any fired route"
+      ],
+      "first_tests": [
+        "Establish the pressure at which your own body laminates, deliberately, before choosing a press",
+        "Hold feed moisture to a band and see what it costs to do so, because that is the hidden operating cost",
+        "Compare the saved drying energy against the press capital honestly",
+        "Find out why the method fell out of use in your market before committing to it"
+      ],
+      "patents": {
+        "note": "Dry pressing filings concentrate on die venting and on multi-stage pressing, both aimed at the trapped-air lamination that is this route's defining failure.",
+        "examples": []
+      },
+      "sources": [
+        "epa-ap42-brick"
+      ]
+    },
+    {
+      "id": "tile-fast-single-firing",
+      "name": "Spray-dried granulate, dry pressing and fast single firing",
+      "summary": "Wet mill the body, spray dry it to a free-flowing granulate, press the tile and fire it in about half an hour on a roller hearth kiln. The route that turned tile from a two-fire craft into a continuous industrial process.",
+      "unit_ops": [
+        "wet ball milling of the body",
+        "spray drying to granulate",
+        "dry or isostatic pressing with a binder",
+        "drying",
+        "single firing on a roller hearth kiln",
+        "glaze application by spray or dip where glazed",
+        "sorting and grading"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "The modern tile industry. AP-42 11.7 gives gas-fired spray dryers at 110 to 130 degrees C, binders at about 3 per cent by weight for dry forming and extrusion, and names the roller hearth kiln as the most common tunnel design, with glazes maturing between 600 and 1500 degrees C. US4009993, filed by Pietro Marazzi in 1974 and now held by Marazzi Ceramiche, describes a drying section of about 10 m and a firing assembly of 30 m or more, firing at 1050 to 1100 degrees C with a burner flame of roughly 1400 degrees C diluted with air, and puts the whole firing at the order of 30 minutes.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 95,
+        "waste_typical": 6,
+        "note": "Spray drying adds a unit operation and a large gas burner, and buys a granulate that flows into a die reproducibly. The scale-up question is the kiln's cross-kiln uniformity, not the chemistry."
+      },
+      "strengths": [
+        "About 30 minutes from green to fired, against 20 to 50 hours for brick, which is an order of magnitude in work in progress",
+        "Spray-dried granulate flows and fills a die reproducibly, which is what makes automatic pressing possible",
+        "Single firing removes the bisque fire and its handling",
+        "Hot air recovered from cooling is reused: US4527974 reports recovery air at about 150 to 250 degrees C"
+      ],
+      "watch_outs": [
+        "Cooling is where a roller kiln is won or lost. US4527974's background says large volumes of atmospheric cooling air create overpressure that pushes cold air back into the firing zone, raising fuel use and distorting the temperature profile, and that operators then cut the cooling air and accept a flatter cooling curve",
+        "Thermal shock on the cooling curve is the quality limit, and the same patent gives a worked profile: about 1170 degrees C at the firing zone outlet, about 800 after direct cooling, about 700 after the indirect exchanger, a linear fall to 250 at the forced cooling outlet, then down to 60 degrees C",
+        "Spray drying is a large gas burner and a large dust source in one",
+        "Glaze spray booths are the biggest particulate source in AP-42 11.7, 19 lb of particulate and 3.0 lb of lead per ton of glaze used uncontrolled, falling to 1.8 lb with a wet scrubber"
+      ],
+      "failure_modes": [
+        "Cooling cracks, the fast-fire route's signature defect",
+        "Size and flatness variation across the kiln width, which is why the patents talk about even treatment over the full width",
+        "Granulate segregation or moisture drift from the spray dryer, which shows up as pressing variation",
+        "Roller failure or deposit build-up, which marks every tile that passes"
+      ],
+      "control": [
+        "Granulate moisture and bulk density out of the spray dryer",
+        "Pressing pressure and green thickness",
+        "Kiln profile by zone, including the cooling curve as a controlled variable in its own right",
+        "Flatness, size and shade grading on every batch"
+      ],
+      "safety": [
+        "Spray dryer fire and dust explosion risk where an organic binder is present",
+        "Lead-bearing glazes, where used, in the spray booth",
+        "A 1200 degrees C kiln with burners above and below the ware",
+        "Silica dust at milling and granulate handling"
+      ],
+      "first_tests": [
+        "Prove the cooling curve on your own body before anything else, because that is the fast-fire limit",
+        "Measure cross-kiln uniformity with instrumented tiles, not with the control thermocouples",
+        "Check granulate flow and fill on the real press, not in a laboratory die",
+        "Price the spray dryer's gas against the bisque fire you are removing"
+      ],
+      "patents": {
+        "note": "Tile filings split between the kiln arrangement, which is about combustion and cooling, and the press and granulate, which is about die filling.",
+        "examples": [
+          {
+            "number": "US4009993A",
+            "title": "Automatic plant for the drying and fast single-phase firing of ceramic tiles",
+            "assignee": "Marazzi Ceramiche SpA, inventor Pietro Marazzi",
+            "year": 1977,
+            "url": "https://patents.google.com/patent/US4009993A"
+          },
+          {
+            "number": "US4527974A",
+            "title": "Ceramic roller-hearth kiln with controlled combustion and cooling",
+            "assignee": "recorded as individual, inventors Dario Carraroli and Giordano Giavelli",
+            "year": 1985,
+            "url": "https://patents.google.com/patent/US4527974"
+          }
+        ]
+      },
+      "sources": [
+        "epa-ap42-ceramic",
+        "us4009993",
+        "us4527974"
+      ]
+    },
+    {
+      "id": "slow-roller-firing-thick",
+      "name": "Slow roller kiln firing of thick and reduction-coloured ware",
+      "summary": "Run the same roller kiln far more slowly, in hours rather than half an hour, because a thick body or a reduction colour will not form in a fast-fire schedule. The route that shows the fast-fire limit from the other side.",
+      "unit_ops": [
+        "body preparation",
+        "forming, including split tile extrusion",
+        "drying",
+        "multi-layer setting on silicon carbide or mullite setters",
+        "slow roller kiln firing with a controlled atmosphere",
+        "splitting where split tiles are made"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "US5198164, held by Inax, describes a tunnel-shaped refractory body about 60 m long with horizontal rollers of reaction-sintered silicon carbide, ware stacked four layers deep on setters with spacers, and residence times of at least three hours, with six hours in its first example and four in its second. Its comparative example at 2.5 hours had, in its words, too high a heating rate, and broke some of the ware. The clay was about 75 per cent silica, 12 per cent alumina, 5 per cent iron oxide, 3 per cent alkali oxide and 5 per cent ignition loss, and the split tiles weighed 700 g before splitting at a thickness of at least 10 mm and up to 25 to 30 mm or more.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 93,
+        "waste_typical": 8,
+        "note": "Same equipment as the fast-fire route run at a fifth of the speed, with multi-layer setting to recover the output. The risk is handling and setter cost, not the kiln."
+      },
+      "strengths": [
+        "Makes what fast firing cannot: the patent's background says a conventional residence of about one to two hours suits only fast-firing body and glaze materials and is too short to produce a deep colour by reduction or oxidation",
+        "Thick sections, 10 mm and up to 25 to 30 mm or more, can be fired without breaking",
+        "Multi-layer setting on setters recovers much of the throughput lost to the slower schedule",
+        "Uses the same kiln, so a plant can run both schedules"
+      ],
+      "watch_outs": [
+        "Four layers of ware on setters is a lot of handling and a lot of setter mass to heat and cool",
+        "Silicon carbide rollers and setters are the consumable cost of this route",
+        "Residence time is a hard floor, not a target: the comparative example at 2.5 hours broke ware",
+        "A controlled atmosphere is described in the patent only as carefully controlled, with no figures, so the atmosphere has to be developed rather than copied"
+      ],
+      "failure_modes": [
+        "Breakage from too high a heating rate, demonstrated in the patent's own comparative example",
+        "Colour variation through the stack, since the layers do not see the same atmosphere",
+        "Setter and spacer marking on the ware",
+        "Setter failure, which takes a stack with it"
+      ],
+      "control": [
+        "Residence time and heating rate, which are the route's defining limits",
+        "Kiln atmosphere, developed for the colour wanted",
+        "Stack height and setter condition",
+        "Fired colour and thickness, layer by layer"
+      ],
+      "safety": [
+        "Heavy manual or robotic handling of loaded setters",
+        "Kiln heat and a reducing atmosphere, which means carbon monoxide",
+        "Silica dust at body preparation"
+      ],
+      "first_tests": [
+        "Find the heating rate at which your own thick section breaks, deliberately, as the patent did",
+        "Map colour against position in the stack before promising a shade",
+        "Count the setter cost per square metre fired, which is this route's hidden economics",
+        "Decide whether the market pays for the colour, because the throughput penalty is real"
+      ],
+      "patents": {
+        "note": "The filings here are about firing schedule and setting arrangement rather than the kiln hardware, which is shared with the fast-fire route.",
+        "examples": [
+          {
+            "number": "US5198164A",
+            "title": "Method of firing ceramic building materials",
+            "assignee": "Inax Corp",
+            "year": 1993,
+            "url": "https://patents.google.com/patent/US5198164"
+          }
+        ]
+      },
+      "sources": [
+        "us5198164"
+      ]
+    },
+    {
+      "id": "pore-former-porous",
+      "name": "Pore formers for porous and insulating fired bodies",
+      "summary": "Mix a combustible into the body, burn it out in the kiln and keep the holes. The route that makes an insulating brick, and whose quality depends less on the firing than on how evenly the pore former was mixed.",
+      "unit_ops": [
+        "pore former preparation and comminution",
+        "high shear mixing with the clay and water",
+        "forming",
+        "drying",
+        "burn-out of the pore former",
+        "high temperature firing"
+      ],
+      "maturity": "commercial-few",
+      "commercial_examples": "US4563432, held by Dr. C. Otto, works at refractory temperatures and is the clearest published window. It uses flake naphthalene, commercial flakes 0.3 to 2 mm thick and up to about 25 mm long, preferring 0.4 to 0.8 mm thick and up to about 10 mm, broken up during mixing in a high shear mixer. Starting compositions are 40 to 80 weight per cent naphthalene flakes, more narrowly 55 to 75, with 10 to 50 or 20 to 40 per cent refractory clay, up to 10 per cent lightweight chamotte and 10 to 25 per cent water, the example using 16. Firing was at 1400 degrees C, with the text preferring above 1200 degrees C for about 15 minutes to 24 hours. The flake example gives a bulk density of 0.56 g per cubic centimetre, a cold crushing strength of 7.0 N per square millimetre and a thermal conductivity of 0.43 W per metre kelvin at 1200 degrees C, with about 60 per cent of pores between 2 and 6 micrometres.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 65,
+        "waste_typical": 35,
+        "note": "A large fraction of the charge is there to be destroyed, so the mass balance looks terrible by design and the kiln has to handle the combustion products of 40 to 80 per cent of what it was fed."
+      },
+      "strengths": [
+        "Delivers a low density and a low thermal conductivity nothing else in this family reaches",
+        "The pore size distribution, not just the porosity, can be designed: the patent's flake form gives 60 per cent of pores between 2 and 6 micrometres against 2 to 20 for granular naphthalene",
+        "The same route works across clay bodies and chamotte additions",
+        "Strength and conductivity both improved on the comparison, 7.0 against 6.2 N per square millimetre and 0.43 against 0.52 W per metre kelvin at the same density"
+      ],
+      "watch_outs": [
+        "Even mixing is the whole problem. The background says pore formers are mostly ball-shaped or granular with wide size distributions and a low specific weight, so they mix unevenly, and that this inhomogeneity reduces both strength and thermal conductivity",
+        "Burning out most of the charge is a large combustion duty and a large emission duty",
+        "Naphthalene itself is a hazardous material at the tonnages this route implies",
+        "Firing above 1200 degrees C for anything from 15 minutes to 24 hours is a very wide published window, which means the schedule has to be developed rather than taken"
+      ],
+      "failure_modes": [
+        "Inhomogeneous pore distribution, the named failure, which shows as scattered strength",
+        "Incomplete burn-out leaving carbon in the core",
+        "Cracking during burn-out, when gas is being generated throughout the body",
+        "A pore former that segregates in the mixer, which looks like a firing problem"
+      ],
+      "control": [
+        "Pore former size and shape, treated as a specification and not a commodity",
+        "Mixing time and shear, which the patent gives as about 5 minutes dry then about 10 minutes wet",
+        "Burn-out rate, separate from the firing ramp",
+        "Bulk density, crushing strength, conductivity and pore size distribution on every campaign"
+      ],
+      "safety": [
+        "Naphthalene handling, storage and vapour: a combustible solid in bulk",
+        "A kiln burning out up to 80 per cent of its charge, with the off-gas duty that implies",
+        "Dust from comminution of the pore former",
+        "Refractory temperatures at 1400 degrees C"
+      ],
+      "first_tests": [
+        "Test mixing homogeneity directly, by sectioning green bodies, before firing anything",
+        "Measure pore size distribution and not just porosity, since the patent shows that is where the performance sits",
+        "Establish the burn-out ramp on your own section thickness",
+        "Cost the pore former per cubic metre of product, because it is most of the charge"
+      ],
+      "patents": {
+        "note": "Pore former filings are about the shape and size distribution of the former rather than the firing, which is a direct statement of where the difficulty lies.",
+        "examples": [
+          {
+            "number": "US4563432A",
+            "title": "Production of porous sintered ceramic material",
+            "assignee": "Dr. C. Otto & Co. GmbH, later Dr. Otto Feuerfest GmbH",
+            "year": 1986,
+            "url": "https://patents.google.com/patent/US4563432A/en"
+          }
+        ]
+      },
+      "sources": [
+        "us4563432"
+      ]
+    },
+    {
+      "id": "autoclaved-sand-lime",
+      "name": "Autoclaved sand-lime brick",
+      "summary": "Press damp sand with quicklime and cure it with steam instead of firing it. No kiln, no clay, and a different set of problems: the brick has to survive being handled before the autoclave has given it any strength.",
+      "unit_ops": [
+        "lime and sand proportioning",
+        "mixing and slaking",
+        "intermediate silo reaction hold",
+        "pressing or vibratory compaction",
+        "handling to the autoclave",
+        "steam curing",
+        "cooling and palletising"
+      ],
+      "maturity": "commercial-many",
+      "commercial_examples": "A long-established European route. US4229393, held by SICOWA, is a low density variant and gives mixes by weight of 10 per cent quicklime, 5 per cent water beyond slaking water, 81 per cent sand below 2 mm and 4 per cent quick-setting cement; and 7 per cent quicklime, 7 per cent water, 80 per cent sand, 6 per cent quick-setting cement plus 30 litres of foam agent per 100 kg. It holds the mix about 30 minutes in an intermediate silo before pressing, presses the first at about 10 kp per square centimetre, about a fifteenth of conventional pressure, and compacts the second by vibration at 150 Hz and 2 mm amplitude for 20 seconds with no concentrated load, claiming under 150 kp per square centimetre generally. Green strengths are about 1.6 and 1.2 kp per square centimetre at bulk densities of about 1.7 and 1.4 kg per cubic decimetre before hardening.",
+      "rand": {
+        "new_steps_typical": 1,
+        "solids": true,
+        "balances_pct_typical": 96,
+        "waste_typical": 4,
+        "note": "No firing at all, which removes the family's main energy cost and its main quality risk, and replaces them with a pressure vessel and a green handling problem."
+      },
+      "strengths": [
+        "No kiln: steam curing at a fraction of a firing temperature, which is most of this route's case",
+        "Dimensional accuracy is good, since the brick does not shrink in a fire",
+        "Sand is cheaper and more uniform than a clay seam",
+        "The patent's variant shows densities can be cut to about 1.4 kg per cubic decimetre with a foam agent"
+      ],
+      "watch_outs": [
+        "Green strength is the constraint and the patent states the trade plainly: lowering bulk density reduces green strength, transport stresses then damage the bricks, and earlier methods needed a high minimum compaction to get green strength, which works against low density",
+        "Autoclave steam pressure, temperature and time are not given in this patent, so they have to be sourced elsewhere or developed",
+        "Quicklime slaking is exothermic and has to be allowed to finish, which is what the 30 minute silo hold is for",
+        "A steam autoclave is a pressure vessel with its own inspection regime"
+      ],
+      "failure_modes": [
+        "Handling damage between pressing and the autoclave, the route's defining loss",
+        "Unslaked lime carrying through, which pops later in service",
+        "Density and strength drifting with sand grading",
+        "Autoclave cycle shortened for throughput, which shows up weeks later as strength"
+      ],
+      "control": [
+        "Lime content and slaking completion before pressing",
+        "Compaction pressure or vibration energy",
+        "Green strength, sampled, because it governs handling",
+        "Autoclave cycle pressure, temperature and time, logged per charge"
+      ],
+      "safety": [
+        "Quicklime: caustic, exothermic with water, and a serious eye hazard",
+        "A steam pressure vessel, with the stored energy that implies",
+        "Respirable crystalline silica at sand handling",
+        "Hot bricks and steam on discharge"
+      ],
+      "first_tests": [
+        "Measure green strength at the density you want, then test the actual handling route, because that is the published failure",
+        "Confirm slaking is complete at your silo hold time",
+        "Establish the autoclave cycle on your own mix, since the patent gives none",
+        "Check sand grading variability across the supply you can actually buy"
+      ],
+      "patents": {
+        "note": "Sand-lime filings are about compaction and green strength rather than the autoclave, because the curing is settled and the handling is not.",
+        "examples": [
+          {
+            "number": "US4229393A",
+            "title": "Method of producing sand-lime bricks with a low bulk density",
+            "assignee": "SICOWA Verfahrenstechnik fuer Baustoffe GmbH & Co",
+            "year": 1980,
+            "url": "https://patents.google.com/patent/US4229393"
+          }
+        ]
+      },
+      "sources": [
+        "us4229393"
+      ]
+    },
+    {
+      "id": "unfired-fly-ash",
+      "name": "Unfired pressed fly ash and alkali-activated blocks",
+      "summary": "Press a lime-bearing fly ash with water and let it cure wet at room temperature. No kiln and no autoclave, and the question is never strength on day 28 but whether the unit survives fifty freeze-thaw cycles.",
+      "unit_ops": [
+        "fly ash selection by lime content and loss on ignition",
+        "mixing with water and an air-entrainment agent",
+        "optional mould vibration",
+        "high pressure compaction",
+        "moist curing in a mist or steam chamber",
+        "extended ambient cure"
+      ],
+      "maturity": "demo",
+      "commercial_examples": "Published work rather than an established industry, which is why this is scored demo. US7998268, invented by Henry Liu and now held by Ecologic Tech, uses fly ash with at least about 15 per cent calcium oxide and no more than about 10 per cent loss on ignition, plus water and an air-entrainment agent well under 1 per cent of the ash weight. It tested Daravair-1400 at 0.1, 0.2 and 0.4 per cent of dry ash and found 0.1 per cent best. Fly ash to water ratio is roughly 7 for high grade ash and 4 for low grade, with a printed estimate of F/W = 7.104 minus 19.4 times the loss on ignition. Compaction is usually 1,000 to 4,000 psi, with one example at 1800 psi, and the patent says that below 1,000 psi quality control is hard. Curing is at room temperature in a mist or steam chamber, strength rising quickly in the first week and gains becoming insignificant after about 60 days, with warm steam or water curing allowed only after at least 24 hours of moist-air curing. Its example, high grade ash at 1800 psi cured 15 days with 0.1 per cent air entrainment, passed more than 70 freeze-thaw cycles.",
+      "rand": {
+        "new_steps_typical": 2,
+        "solids": true,
+        "balances_pct_typical": 92,
+        "waste_typical": 6,
+        "note": "The flowsheet is short and the feedstock is somebody else's waste, which varies more than any clay seam. The uncertainty is durability over years, which no pilot answers quickly."
+      },
+      "strengths": [
+        "No firing at all: the background prices the alternative plainly, kiln firing above 1,000 degrees C using fossil fuel and producing air pollution including carbon dioxide",
+        "Uses a waste stream with a disposal cost attached",
+        "Room temperature curing, so the plant is a mixer, a press and a damp room",
+        "Air entrainment at 0.1 per cent of ash weight is the cheapest intervention in this whole family and is what the freeze-thaw result rests on"
+      ],
+      "watch_outs": [
+        "Freeze-thaw is the whole question, not strength. The background records earlier work passing only about 8 cycles against the 50 required, and faults other patents for not testing it at all",
+        "Feedstock specification is strict, at least 15 per cent calcium oxide and under 10 per cent loss on ignition, which many ashes fail, and the ash supply is a by-product nobody is managing for you",
+        "Strength develops over 60 days, so the plant needs yard space and patience that a kiln route does not",
+        "Warm curing is allowed only after at least 24 hours of moist air curing, so the schedule cannot simply be accelerated"
+      ],
+      "failure_modes": [
+        "Freeze-thaw failure in service, years after the strength test passed",
+        "A change in the ash supply, in calcium oxide or loss on ignition, which changes everything downstream",
+        "Compaction below 1,000 psi, where the patent says quality control becomes hard",
+        "Curing cut short for yard space, which shows up as durability rather than as strength"
+      ],
+      "control": [
+        "Incoming ash calcium oxide and loss on ignition, as a release test on every delivery",
+        "Air entrainment dose, which the data says matters more than its size suggests",
+        "Compaction pressure",
+        "Freeze-thaw cycles on production samples, not just compressive strength"
+      ],
+      "safety": [
+        "Respirable fly ash dust, which may carry heavy metals depending on the source",
+        "Alkalinity of lime-bearing ash on skin and eyes",
+        "Press guarding at 1,000 to 4,000 psi",
+        "Leachate from the yard and from the product, which is a regulatory question in most markets"
+      ],
+      "first_tests": [
+        "Run freeze-thaw to failure first, not last, because that is where the route has historically failed",
+        "Characterise the variability of the ash supply over months, not a single delivery",
+        "Test leaching against the market's own standard before building anything",
+        "Establish how long the yard has to hold stock at your strength requirement"
+      ],
+      "patents": {
+        "note": "Filings here are about feedstock specification, air entrainment and compaction pressure, all aimed at durability rather than at strength.",
+        "examples": [
+          {
+            "number": "US7998268B2",
+            "title": "Method to produce durable non-vitrified fly ash bricks and blocks",
+            "assignee": "Ecologic Tech Co Inc, originally Freight Pipeline Company",
+            "year": 2011,
+            "url": "https://patents.google.com/patent/US7998268"
+          }
+        ]
+      },
+      "sources": [
+        "us7998268"
+      ]
+    }
+  ],
+  "decision_guide": [
+    {
+      "if": "Common brick or structural tile at volume",
+      "prefer": "stiff-mud-extrusion",
+      "why": "Continuous column, vacuum de-aired body and a tunnel kiln running on its own waste heat. Nothing else in the family competes on cost per thousand."
+    },
+    {
+      "if": "A textured facing brick where appearance is the product",
+      "prefer": "soft-mud-moulding",
+      "why": "It is the only route that gives the irregular face, and the penalty is drying energy and throughput rather than risk."
+    },
+    {
+      "if": "You want to avoid drying altogether",
+      "prefer": "dry-press-brick",
+      "why": "Nearly dry forming removes the family's biggest loss. Check first why the method fell out of use in your market, since AP-42 suggests it may have no United States plants left."
+    },
+    {
+      "if": "Wall and floor tile at industrial volume",
+      "prefer": "tile-fast-single-firing",
+      "why": "Spray-dried granulate plus a roller hearth kiln gets from green to fired in about 30 minutes. Develop the cooling curve before anything else."
+    },
+    {
+      "if": "A thick section or a reduction colour",
+      "prefer": "slow-roller-firing-thick",
+      "why": "Fast firing cannot form a deep reduction colour or carry 25 mm of section. Plan for at least three hours and for the setter cost."
+    },
+    {
+      "if": "An insulating or lightweight fired product",
+      "prefer": "pore-former-porous",
+      "why": "It reaches densities and conductivities nothing else here can. Spend the development effort on mixing homogeneity, not on the firing schedule."
+    },
+    {
+      "if": "No clay seam, or no appetite for a kiln",
+      "prefer": "autoclaved-sand-lime",
+      "why": "Sand, lime and steam, with good dimensional accuracy. The thing to prove is green strength through the handling route to the autoclave."
+    },
+    {
+      "if": "A waste ash with a disposal cost and a low-carbon requirement",
+      "prefer": "unfired-fly-ash",
+      "why": "No kiln and no autoclave. Run freeze-thaw to failure before believing the compressive strength, and specify the ash as tightly as the patent does."
+    }
+  ],
+  "unexplored": [
+    {
+      "idea": "Why dry pressing of brick died, written down",
+      "why_thin": "AP-42 describes the method, gives its pressure range and then remarks that there may be no United States plants using it now, and says nothing about why. A forming route that removes the family's largest loss and has been abandoned anyway is either a solved problem or an unsolved one, and the trade literature does not say which.",
+      "source": "epa-ap42-brick"
+    },
+    {
+      "idea": "Published autoclave schedules for sand-lime brick",
+      "why_thin": "The one detailed patent on this page gives mixes, compaction pressures, green strengths and densities and states no autoclave pressure, temperature or time at all. For a route whose entire differentiator is curing with steam instead of fire, that is a conspicuous silence, and it means every plant develops the cycle again.",
+      "source": "us4229393"
+    },
+    {
+      "idea": "Pore size distribution as a design variable in building brick",
+      "why_thin": "The refractory literature shows that the shape of the pore former, not just how much of it there is, moves strength and conductivity in the same direction at constant density, 7.0 against 6.2 N per square millimetre and 0.43 against 0.52 W per metre kelvin. Nobody appears to have carried that into the lightweight building block, where thermal conductivity is now a regulated property.",
+      "source": "us4563432"
+    },
+    {
+      "idea": "Freeze-thaw data on unfired blocks at production scale",
+      "why_thin": "One patent reports more than 70 cycles on a laboratory example and records earlier work failing at about 8 against a requirement of 50. Between those two numbers sits the whole commercial question for unfired masonry, and there is almost no published production-scale durability data to settle it.",
+      "source": "us7998268"
+    },
+    {
+      "idea": "Fluorine abatement economics across the family",
+      "why_thin": "Both EPA sections quantify it, raw clay carrying 0.01 to 0.06 per cent fluorine in brick and 0.01 to 0.2 per cent in ceramics, forming hydrogen fluoride at 500 to 600 degrees C, and give uncontrolled factors of 0.37 and 0.26 lb per ton. What a plant actually spends to control it, and how that compares with choosing a lower fluorine clay, is not published anywhere obvious, and it is now a siting question.",
+      "source": "epa-ap42-ceramic"
+    }
+  ],
+  "source_list": {
+    "epa-ap42-brick": {
+      "title": "AP-42 Section 11.3, Brick and Structural Clay Product Manufacturing",
+      "publisher": "United States Environmental Protection Agency, Compilation of Air Pollutant Emission Factors; the section is printed 8/97",
+      "year": 1997,
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c11s03.pdf"
+    },
+    "epa-ap42-ceramic": {
+      "title": "AP-42 Section 11.7, Ceramic Products Manufacturing",
+      "publisher": "United States Environmental Protection Agency, Compilation of Air Pollutant Emission Factors; the section is printed 5/25",
+      "year": 2025,
+      "url": "https://www.epa.gov/system/files/documents/2025-06/c11s07_2025_final.pdf"
+    },
+    "us4009993": {
+      "title": "Automatic plant for the drying and fast single-phase firing of ceramic tiles (US4009993A)",
+      "publisher": "United States Patent and Trademark Office, inventor Pietro Marazzi, current assignee Marazzi Ceramiche SpA; read on Google Patents",
+      "year": 1977,
+      "url": "https://patents.google.com/patent/US4009993A"
+    },
+    "us4527974": {
+      "title": "Ceramic roller-hearth kiln with controlled combustion and cooling (US4527974A)",
+      "publisher": "United States Patent and Trademark Office, inventors Dario Carraroli and Giordano Giavelli, assignee recorded as individual; read on Google Patents",
+      "year": 1985,
+      "url": "https://patents.google.com/patent/US4527974"
+    },
+    "us5198164": {
+      "title": "Method of firing ceramic building materials (US5198164A)",
+      "publisher": "United States Patent and Trademark Office, assignee Inax Corp; read on Google Patents",
+      "year": 1993,
+      "url": "https://patents.google.com/patent/US5198164"
+    },
+    "us4563432": {
+      "title": "Production of porous sintered ceramic material (US4563432A)",
+      "publisher": "United States Patent and Trademark Office, assignee Dr. C. Otto & Co. GmbH, later Dr. Otto Feuerfest GmbH; read on Google Patents",
+      "year": 1986,
+      "url": "https://patents.google.com/patent/US4563432A/en"
+    },
+    "us4229393": {
+      "title": "Method of producing sand-lime bricks with a low bulk density (US4229393A)",
+      "publisher": "United States Patent and Trademark Office, assignee SICOWA Verfahrenstechnik fuer Baustoffe GmbH & Co; read on Google Patents",
+      "year": 1980,
+      "url": "https://patents.google.com/patent/US4229393"
+    },
+    "us7998268": {
+      "title": "Method to produce durable non-vitrified fly ash bricks and blocks (US7998268B2)",
+      "publisher": "United States Patent and Trademark Office, inventor Henry Liu, assignee Ecologic Tech Co Inc, originally Freight Pipeline Company; read on Google Patents",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7998268"
+    },
+    "us2628401": {
+      "title": "Apparatus for removing air from ceramic materials (US2628401A)",
+      "publisher": "United States Patent and Trademark Office, inventor Clifford O. Fiedler, assignee recorded as individual; read on Google Patents",
+      "year": 1953,
+      "url": "https://patents.google.com/patent/US2628401"
+    }
+  }
+}
