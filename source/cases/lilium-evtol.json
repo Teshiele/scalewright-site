@@ -41,8 +41,20 @@
    "Builds prototypes and works towards certification; cash burn stays high."
   ],
   [
-   "October 2024",
-   "A German federal loan guarantee falls through; Lilium files for insolvency."
+   "30 June 2024",
+   "Interim accounts show an accumulated deficit of about €1,446.3 million and about €118.2 million of cash and other financial assets, and state that the company requires additional capital immediately."
+  ],
+  [
+   "17 October 2024",
+   "The German parliament's budget committee declines to approve a €50 million guarantee of a contemplated €100 million KfW convertible loan."
+  ],
+  [
+   "28 October 2024",
+   "Lilium GmbH and Lilium eAircraft GmbH file for insolvency in Germany and apply for self-administration, which the court approves."
+  ],
+  [
+   "4 November 2024",
+   "The parent states it is over-indebted, that proceedings could result in liquidation, and that shareholders are likely to lose the value of their investment; Nasdaq suspends trading from the opening on 6 November."
   ],
   [
    "February 2025",
@@ -99,9 +111,21 @@
    "publisher": "ch-aviation",
    "date": "2025-02",
    "url": "https://www.ch-aviation.com/news/150719-germanys-lilium-files-for-final-insolvency"
+  },
+  {
+   "title": "Form 6-K, report for the month of November 2024",
+   "publisher": "Lilium N.V., filed with the US Securities and Exchange Commission",
+   "date": "2024-11-04",
+   "url": "https://www.sec.gov/Archives/edgar/data/1855756/000110465924113694/tm2427387d1_6k.htm"
+  },
+  {
+   "title": "Unaudited condensed consolidated interim financial statements for the six months ended 30 June 2024",
+   "publisher": "Lilium N.V., filed with the US Securities and Exchange Commission",
+   "date": "2024-08-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1855756/000141057824001664/lilm-20240630xex99d2.htm"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "gate_note": "The company ran out of funding while still working through certification of its first aircraft.",
  "metrics": {
   "capital_raised_usd_m": 1000,
@@ -109,6 +133,7 @@
   "min": [
    "capital_raised_usd_m"
   ],
-  "note": "Spent over $1 billion before insolvency."
+  "note": "Spent over $1 billion before insolvency. The primary record is in euros and no dated conversion is published, so no euro figure is recoded in USD. The interim accounts to 30 June 2024 give an accumulated deficit of about EUR 1,446.3 million, cash and other financial assets of about EUR 118.2 million, and a net loss for the six months of EUR 86,949 thousand, with existing investors committed to about EUR 32 million and the plan dependent on a EUR 100 million government convertible loan in two tranches. The 6-K of 4 November 2024 records that the Bundestag budget committee declined on 17 October 2024 to approve a EUR 50 million guarantee of that loan, that no agreement in principle was reached with Bavaria on a guarantee of at least EUR 50 million, and that the two German operating companies filed for insolvency on 28 October 2024. Public money is recorded as no, because the guarantee was refused and the loan was never drawn. The filings state no certification date and no delivery date, so no delay is coded; first flight of MSN2 was expected in early 2025 and MSN4 production was planned for the first half of 2025.",
+  "public_money": "no"
  }
 }
