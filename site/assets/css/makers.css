@@ -161,3 +161,14 @@ section:has(#mkfind){padding-bottom:16px !important}section:has(> .wrap.mkcap){p
 .mkrep{display:grid;gap:6px;margin:8px 0}.mkrep div{display:grid;grid-template-columns:140px 1fr;gap:10px}.mkrep dt{color:#9AA4AD}.mkrep dd{margin:0}
 #mkyes .aroles{margin-bottom:10px}#mkyes #mkfn{margin-bottom:14px}#mkyes .mk2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){#mkyes .mk2{grid-template-columns:1fr}.mkrep div{grid-template-columns:1fr;gap:0}}
+/* open capacity board and the free shortlist */
+.mksl textarea{width:100%;margin:0 0 10px}
+.mkslr{margin:14px 0 6px}
+.mkfit{font:600 11px/1 Grotesk,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--o);border:1px solid var(--o);border-radius:999px;padding:4px 8px;margin-left:6px}
+.mkslq{font-size:17px;margin:18px 0 8px}
+.mkql{padding-left:20px;margin:0 0 14px}.mkql li{margin:0 0 10px}
+.mkslot .mkbr,.mkslbtn{margin:12px 0 0}
+.mkcapf{margin:6px 0 14px}.mkcapf summary{cursor:pointer;margin:0 0 10px}
+.mkrow{display:flex;gap:12px;flex-wrap:wrap}.mkrow .aig{flex:1 1 140px}
+.mkql li b{font-size:16px;font-weight:600;line-height:1.4}
+.mkslbtn .btn{width:auto;display:inline-block;padding:10px 20px}

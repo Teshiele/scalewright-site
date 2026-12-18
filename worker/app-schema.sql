@@ -71,6 +71,13 @@ CREATE TABLE IF NOT EXISTS brief_qs (id INTEGER PRIMARY KEY AUTOINCREMENT, brief
 CREATE INDEX IF NOT EXISTS brief_qs_b ON brief_qs (brief_id);
 -- The structured part of a manufacturer's "interested" reply (equipment fit, proposed next step, earliest start).
 CREATE TABLE IF NOT EXISTS brief_replies (brief_id TEXT NOT NULL, ref TEXT NOT NULL, body TEXT NOT NULL, PRIMARY KEY (brief_id, ref));
+-- Open capacity: a claimed firm posts a slot it can fill. A slot ends at its end date or 60 days after it was
+-- posted or renewed, whichever comes first, so the board never shows stale capacity.
+CREATE TABLE IF NOT EXISTS capacity (id TEXT PRIMARY KEY, ref TEXT NOT NULL, user_id TEXT NOT NULL, created TEXT NOT NULL, updated TEXT NOT NULL,
+  from_date TEXT NOT NULL, to_date TEXT, expires TEXT NOT NULL, scale TEXT, capabilities TEXT NOT NULL, equipment TEXT, note TEXT,
+  status TEXT NOT NULL DEFAULT 'open', reminded TEXT);
+CREATE INDEX IF NOT EXISTS capacity_ref ON capacity (ref);
+CREATE INDEX IF NOT EXISTS capacity_open ON capacity (status, expires);
 CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT);
 -- First contact with listed firms (claim-your-profile outreach) and the opt-out list. suppress.k is a domain or a ref.
 CREATE TABLE IF NOT EXISTS outreach (ref TEXT PRIMARY KEY, channel TEXT, status TEXT NOT NULL, updated TEXT NOT NULL, note TEXT);

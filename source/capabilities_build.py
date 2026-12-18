@@ -85,6 +85,9 @@ def build(gen, V, head, tail=''):
 <li>Many briefs show the growth path from this job to full scale, how the project is funded and when the buyer plans to decide.</li>
 <li>Briefs are screened before they go out. If one is not a real project, tap &ldquo;not a real project&rdquo; and we review the buyer.</li>
 <li>Every brief is non-binding on both sides until you agree terms directly.</li></ul>
+<h2>Free with your claimed profile</h2>
+<ul><li><b>Open capacity board.</b> Post free time on your lines: the process steps, scale, dates, equipment and a short note. Buyers browse the board under your reference code and can start a brief from your slot. Each slot leaves the board at its end date or after 60 days, with a reminder to renew, so buyers never see stale capacity.</li>
+<li><b>Funding calls in your field.</b> Your portal lists open grants and loans that fit your sectors and country, with the next deadline. Some fund manufacturers directly; many fund start-ups that will need one, so they are leads too.</li></ul>
 <h2>Your profile</h2>
 <p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
 <p>Profiles are never ranked by payment, and any sponsored placement will always be labelled.</p>
