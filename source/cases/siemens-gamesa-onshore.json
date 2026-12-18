@@ -1,97 +1,106 @@
 {
- "slug": "siemens-gamesa-onshore",
- "title": "Siemens Gamesa: new onshore turbines with component flaws",
- "org": "Siemens Gamesa (Siemens Energy)",
- "tech": "Large onshore wind turbine platforms",
- "sector": "solar-wind",
- "country": "Spain, Germany and worldwide",
- "years": "2020–2023",
- "stage": "plant-two",
- "gate": "E",
- "gates_at_risk": [],
- "outcome": "setbacks",
- "failures": [
-  "quality",
-  "ramp-up"
- ],
- "roles": [
-  "engineer",
-  "board",
-  "investor"
- ],
- "topics": [
-  "safety",
-  "customers"
- ],
- "summary": "Siemens Gamesa launched larger onshore wind turbine platforms to compete on cost. In 2023 its parent, Siemens Energy, said that some components, including parts of rotor blades and bearings, were wearing faster than expected, and estimated the cost of fixing them at well over a billion euros. It paused sales of some models while it worked on fixes, and Siemens Energy later needed government-backed guarantees.",
- "timeline": [
-  [
-   "2020–2022",
-   "New onshore platforms are launched and ramped up quickly to meet demand and cut cost."
+  "slug": "siemens-gamesa-onshore",
+  "title": "Siemens Gamesa: new onshore turbines with component flaws",
+  "org": "Siemens Gamesa (Siemens Energy)",
+  "tech": "Large onshore wind turbine platforms",
+  "sector": "solar-wind",
+  "country": "Spain, Germany and worldwide",
+  "years": "2020–2023",
+  "stage": "plant-two",
+  "gate": "E",
+  "gates_at_risk": [],
+  "outcome": "setbacks",
+  "failures": [
+    "quality",
+    "ramp-up"
   ],
-  [
-   "January 2023",
-   "Siemens Energy cuts guidance after charges at Siemens Gamesa."
+  "roles": [
+    "engineer",
+    "board",
+    "investor"
   ],
-  [
-   "June 2023",
-   "Reports higher failure rates in components of onshore turbines; shares fall sharply."
+  "topics": [
+    "safety",
+    "customers"
   ],
-  [
-   "2023",
-   "Quantifies charges for quality problems and ramp-up issues; pauses sales of some models."
-  ]
- ],
- "lessons": [
-  "Larger, cheaper products need longer validation, not shorter.",
-  "Suppliers ramping up with you can introduce quality drift.",
-  "Field failure data must reach engineering and the board fast."
- ],
- "questions": [
-  "How long has our newest design run in the field, compared with its design life?",
-  "Which supplier parts changed when volume went up?",
-  "How quickly does a field failure reach someone who can stop shipments?"
- ],
- "lesson": "Larger, cheaper products need longer validation, not shorter.",
- "chapters": [
-  19,
-  11,
-  12
- ],
- "tools": [
-  "checklists"
- ],
- "keywords": [
-  "wind turbines",
-  "onshore wind",
-  "Siemens Gamesa",
-  "Siemens Energy",
-  "quality",
-  "blades",
-  "bearings",
-  "field failures",
-  "warranty"
- ],
- "sources": [
-  {
-   "title": "Siemens Energy quantifies charges for ramp-up challenges at Siemens Gamesa",
-   "publisher": "Siemens Energy",
-   "date": "2023",
-   "url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-quantifies-charges-ramp-challenges-siemens-gamesa.html"
-  },
-  {
-   "title": "Wind turbine flaws put Siemens in a headwind",
-   "publisher": "Power Technology",
-   "date": "2023",
-   "url": "https://www.power-technology.com/features/wind-turbine-flaws-put-siemens-in-a-headwind/"
-  },
-  {
-   "title": "Quality issues could cost Siemens wind turbine division $1B to fix",
-   "publisher": "Renewable Energy World",
-   "date": "2023",
-   "url": "https://www.renewableenergyworld.com/wind-power/onshore/quality-issues-could-cost-siemens-wind-turbine-division-1b-to-fix/"
+  "summary": "Siemens Gamesa launched larger onshore wind turbine platforms to compete on cost. In 2023 its parent, Siemens Energy, said that some components, including parts of rotor blades and bearings, were wearing faster than expected, and estimated the cost of fixing them at well over a billion euros. It paused sales of some models while it worked on fixes, and Siemens Energy later needed government-backed guarantees.",
+  "timeline": [
+    [
+      "2020–2022",
+      "New onshore platforms are launched and ramped up quickly to meet demand and cut cost."
+    ],
+    [
+      "January 2023",
+      "Siemens Energy cuts guidance after charges at Siemens Gamesa."
+    ],
+    [
+      "June 2023",
+      "Reports higher failure rates in components of onshore turbines; shares fall sharply."
+    ],
+    [
+      "2023",
+      "Quantifies charges for quality problems and ramp-up issues; pauses sales of some models."
+    ]
+  ],
+  "lessons": [
+    "Larger, cheaper products need longer validation, not shorter.",
+    "Suppliers ramping up with you can introduce quality drift.",
+    "Field failure data must reach engineering and the board fast."
+  ],
+  "questions": [
+    "How long has our newest design run in the field, compared with its design life?",
+    "Which supplier parts changed when volume went up?",
+    "How quickly does a field failure reach someone who can stop shipments?"
+  ],
+  "lesson": "Larger, cheaper products need longer validation, not shorter.",
+  "chapters": [
+    19,
+    11,
+    12
+  ],
+  "tools": [
+    "checklists"
+  ],
+  "keywords": [
+    "wind turbines",
+    "onshore wind",
+    "Siemens Gamesa",
+    "Siemens Energy",
+    "quality",
+    "blades",
+    "bearings",
+    "field failures",
+    "warranty"
+  ],
+  "sources": [
+    {
+      "title": "Siemens Energy quantifies charges for ramp-up challenges at Siemens Gamesa",
+      "publisher": "Siemens Energy",
+      "date": "2023",
+      "url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-quantifies-charges-ramp-challenges-siemens-gamesa.html"
+    },
+    {
+      "title": "Wind turbine flaws put Siemens in a headwind",
+      "publisher": "Power Technology",
+      "date": "2023",
+      "url": "https://www.power-technology.com/features/wind-turbine-flaws-put-siemens-in-a-headwind/"
+    },
+    {
+      "title": "Quality issues could cost Siemens wind turbine division $1B to fix",
+      "publisher": "Renewable Energy World",
+      "date": "2023",
+      "url": "https://www.renewableenergyworld.com/wind-power/onshore/quality-issues-could-cost-siemens-wind-turbine-division-1b-to-fix/"
+    },
+    {
+      "title": "Siemens Energy quantifies charges for ramp-up challenges at Siemens Gamesa",
+      "publisher": "Siemens Energy",
+      "date": "2023-08-07",
+      "url": "https://www.siemens-energy.com/global/en/home/press-releases/siemens-energy-quantifies-charges-ramp-challenges-siemens-gamesa.html"
+    }
+  ],
+  "checked": "2026-12-15",
+  "gate_note": "At full production, a fast ramp of new, larger designs outran validation of their components.",
+  "metrics": {
+    "note": "No USD figure is coded because Siemens Energy published the charges in euros. Its press release of 7 August 2023 booked EUR 1.6 billion of charges in the third quarter for expected future expenses on the onshore 4.X and 5.X platform quality problems, with most of the repair spending falling in fiscal 2024 and 2025 and little cash out in fiscal 2023, plus a further EUR 600 million of charges at Siemens Gamesa for the offshore ramp-up, spread over several years. These are warranty and repair provisions for turbines already sold, not the cost of building a plant, so cost_plan and cost_final do not apply. Note that the siemens-energy.com press release URL now redirects to the group’s omterra.com domain."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "At full production, a fast ramp of new, larger designs outran validation of their components."
 }

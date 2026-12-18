@@ -1,0 +1,597 @@
+{
+ "family": "semiconductor-fab",
+ "title": "Semiconductor, compound semiconductor and photonics fabrication",
+ "challenge": "Reach yield on larger wafers and new materials (SiC, GaN, photonics) at fab cost.",
+ "industries": [
+  "semiconductors and electronics",
+  "advanced materials",
+  "solar and wind"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "In this family the route decides the defect density you will live with for the life of the plant, and defect density decides yield. The sourced numbers span four orders of magnitude for the same material: ammonothermal GaN reaches 1e4 dislocations per square centimetre, and as low as 1e2 on laterally grown material, hydride vapour phase epitaxy sits below 1e6, and metal-organic growth on a 200 mm engineered substrate sits at about 4e8 even after a generation of improvement. The cheap large wafer and the good crystal are different routes, and no plant gets both. Two further patterns run through the sources. First, the failure that costs yield is rarely the one the route is named for: on 200 mm GaN it was metal diffusing down threading dislocations and shorting the junction, with loss rising as contacts moved closer to the junction. Second, the scale-up problem is uniformity, not size: a silicon carbide boule's resistivity rose 26 per cent along 48 mm of growth, and the authors state plainly that radial and axial variation gets worse going from 150 to 200 mm. In photonics the commercial answer is already in: more than 8 million photonic integrated circuits with 32 million bonded lasers shipped in 2022 by wafer bonding, while micro-transfer printing and monolithic epitaxy, both technically attractive, have no published yield at all.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "pvt-sublimation-sic",
+   "name": "Physical vapour transport (sublimation) growth of SiC boules",
+   "summary": "Silicon carbide powder is sublimed at 2100 to 2300 degrees Celsius in a graphite crucible under low-pressure argon and recondenses on a cooled seed above it, growing a boule that is then sliced into wafers.",
+   "unit_ops": [
+    "source powder synthesis and loading",
+    "graphite crucible and insulation build",
+    "induction or resistance heating to above 2100 C",
+    "low-pressure argon and nitrogen dopant feed",
+    "seeded sublimation growth over days",
+    "boule cropping, grinding, slicing, lapping and polishing",
+    "crucible and insulation replacement"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Xuan et al. call PVT the only commercial method for growing n-type 4H-SiC crystals and report a 150 mm boule grown 48 mm long over about 155 hours. Coherent (formerly II-VI) holds granted apparatus patents written around large-diameter PVT crucibles.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 40,
+    "note": "The baseline route, so no new steps for an established wafer maker: the new steps appear when a plant moves from 150 mm to 200 mm. Balances are poor by chemical standards because much of the charge leaves as vapour or etches the crucible: Xuan et al. measured about 200 g of crucible loss in one run, an estimated 2.61 cm of etched thickness. The waste figure counts the boule's crown, tail and kerf, not just the charge."
+   },
+   "strengths": [
+    "The only route with multi-supplier commercial scale behind it for n-type 4H-SiC, so equipment, graphite and process know-how can be bought",
+    "Tolerates high doping: Xuan et al. report nitrogen at 1e18 to 8e18 per cubic centimetre, giving resistivity near 0.02 ohm centimetre",
+    "Growth is slow but steady, and process recipes transfer between furnaces of the same design"
+   ],
+   "watch_outs": [
+    "Resistivity drifts along the boule. Xuan et al. measured a rise from 0.0182 to 0.0248 ohm centimetre over 48 mm, about 26 per cent, rising fastest in the first 15 mm, so wafers from one boule are not interchangeable",
+    "Doping efficiency is about 0.001 on their numbers, so almost all the nitrogen fed is wasted and small feed changes move the result",
+    "The crucible is a consumable that changes the thermal field as it etches and graphitises, which means the furnace drifts run to run",
+    "Xuan et al. state plainly that radial and axial resistivity variation becomes more pronounced going from 150 mm to 200 mm: the 200 mm transition is a uniformity problem, not a size problem"
+   ],
+   "failure_modes": [
+    "Polytype switching to 3C-SiC when the growth front runs too cool, because less carbon sublimes",
+    "Stacking faults and other defects from excess nitrogen doping",
+    "Thermal field drift as the crucible erodes, moving the growth-front temperature and the carbon to silicon ratio",
+    "Micropipes and basal plane dislocations propagating from the seed into every wafer cut from the boule"
+   ],
+   "control": "Growth-front temperature and gradient, argon pressure, nitrogen flow, and the carbon to silicon ratio at the front, which Xuan et al. hold near 0.8 within 3 per cent. They found a temperature sensitivity test that moved the growth-front temperature by 3 K changed resistivity by only 0.4 per cent, so temperature alone does not explain the axial drift: the carbon to silicon ratio and the crucible's state do.",
+   "safety": "Above 2000 degrees Celsius in a graphite hot zone with induction heating: the hazards are hot-surface and arc-flash, carbon monoxide from graphite oxidation if air leaks in, and respirable silicon carbide and graphite dust at every crucible change and at slicing. Crucible openings after a run should be treated as a confined hot-work step, not a routine maintenance task.",
+   "patents": {
+    "note": "The crystal is old art. What is filed on is the hot zone: crucible aspect ratio, insulation inserts and heater placement that hold a flat enough growth front at 150 and 200 mm. Search the furnace geometry, not the crystal.",
+    "examples": [
+     {
+      "number": "US11035054B2",
+      "title": "Large diameter silicon carbide single crystals and apparatus and method of manufacture thereof",
+      "assignee": "Coherent Corp (originally II-VI Delaware)",
+      "year": "2021",
+      "url": "https://patents.google.com/patent/US11035054B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map resistivity along a whole boule, not on one wafer: if it moves more than about 25 per cent you are selling two different products from one run",
+    "Weigh the crucible before and after every run and plot the loss against boule quality; the number predicts when the thermal field has moved",
+    "Run the same recipe in two furnaces of the same build and compare the axial resistivity curves before believing any recipe transfer",
+    "Count micropipes and basal plane dislocations on the seed and the first wafer, so you know what the boule inherited"
+   ],
+   "sources": [
+    "xuan-2025",
+    "liang-2025"
+   ]
+  },
+  {
+   "id": "tssg-solution-sic",
+   "name": "Top-seeded solution growth of SiC from a silicon-based melt",
+   "summary": "A SiC seed is dipped into a molten silicon alloy saturated with carbon, held near 1820 degrees Celsius, and crystal grows at the seed from the solution rather than from vapour.",
+   "unit_ops": [
+    "solvent alloy make-up (Si with Cr, Al or both)",
+    "crucible and melt heating to 1600 to 1900 C",
+    "seed mounting, dipping and meniscus set-up",
+    "counter-rotation of seed and crucible",
+    "isothermal or slow-cooled growth over tens of hours",
+    "seed and ingot separation, solvent removal",
+    "slicing and polishing"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Liang et al. report 6-inch (150 mm) seeds grown in a Si-Cr-Al solvent at 1820 degrees Celsius for 30 hours at the Si face and the C face, and 30 hours on a spliced (10-1-2) faceted seed. We can source no merchant wafer supply from this route: it is a pilot-scale alternative to PVT, not a production one.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 30,
+    "note": "Four new steps for a PVT plant: solvent make-up, dipping and meniscus control, counter-rotation, and solvent removal from the grown face. Balances look better than PVT because the solvent is retained in the crucible, but solvent inclusions in the crystal and the material left at a spliced seed junction are losses Liang et al. observed directly."
+   },
+   "strengths": [
+    "Runs 300 to 600 degrees Celsius cooler than PVT: Liang et al. give 1600 to 1900 for solution growth against 2200 to 2400 for PVT, which eases crucible, insulation and heater life",
+    "Growth near equilibrium can convert defects rather than propagate them, which is why the route is pursued at all",
+    "Faceted (10-1-2) seeds gave the best crystal quality in their work: a rocking curve full width at half maximum of 71 arcseconds against 144 on the C face",
+    "Steps on the faceted plane were only tens of nanometres high, against macro-steps over 60 micrometres on the Si face"
+   ],
+   "watch_outs": [
+    "The seed plane decides the outcome more than the recipe does. On the Si face, spontaneous two-dimensional nucleation formed hillocks that converted to the 6H polytype and seeded trench defects",
+    "6-inch seeds had to be spliced from pieces for the faceted plane, and solution sat at the junction between them: seed supply is the bottleneck, not the furnace",
+    "Liang et al. report their faceted result from a single 30-hour run and say other growth planes still need study. Treat it as one data point",
+    "Aluminium in the solvent changes the wetting: they measured contact angles of about 137 degrees on the C face against 140 on the faceted plane at 1073 K, falling to 64 and 87 degrees at 1473 K, so the meniscus behaves differently on each face"
+   ],
+   "failure_modes": [
+    "Solvent inclusions trapped in the crystal, seen on C-face runs",
+    "Trench defects originating at hillocks from two-dimensional nucleation",
+    "Polytype conversion to 6H at hillock sites",
+    "Growth starting on the wrong plane where a seed is bonded to an ingot, which Liang et al. observed on the spliced seed",
+    "Hexagonal rather than circular crystal shape under aluminium doping, from anisotropic interfacial energy"
+   ],
+   "control": "Seed-face temperature (1820 degrees Celsius measured by infrared thermometer in their work), argon pressure at 50 kPa, solution height at 25 mm, and counter-rotation at 150 rpm seed against minus 20 rpm crucible. The solvent composition sets wetting and interfacial energy: they measured Si on the C face at 3.56 joules per square metre against 1.94 on the faceted plane at 1923 K.",
+   "safety": "A molten silicon-chromium-aluminium bath at about 1820 degrees Celsius: the hazards are molten-metal ejection on any water or moisture ingress, chromium fume, and hydrogen from aluminium and moisture. Dipping and withdrawal are the moments of highest risk because the seed assembly is moved over an open melt.",
+   "patents": {
+    "note": "We did not verify a patent for this route in this run. The filings to look for are solvent systems (Cr-Si, Si-Cr-Al) and seed-splicing or faceted-seed preparation, which is where Liang et al.'s result actually lives.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the same solvent and temperature on Si face, C face and a faceted seed before choosing a plane: the differences in their data are larger than any recipe effect",
+    "Section the crystal and count solvent inclusions; a clean surface can hide them",
+    "Measure the rocking curve full width at half maximum on every run, not the thickness, because thickness comes easily and quality does not",
+    "If seeds have to be spliced, photograph the junction after growth: solution collects there"
+   ],
+   "sources": [
+    "liang-2025"
+   ]
+  },
+  {
+   "id": "ammonothermal-gan",
+   "name": "Ammonothermal growth of bulk GaN",
+   "summary": "GaN crystallises from supercritical ammonia with a mineralizer in a thick-walled autoclave at 350 to 650 degrees Celsius and 1000 to 6000 atmospheres, growing slowly on seeds in a near-equilibrium bath.",
+   "unit_ops": [
+    "autoclave and liner preparation (silver, platinum or molybdenum)",
+    "mineralizer and nutrient charging",
+    "seed racking and baffle set-up",
+    "pressurisation with ammonia and ramp to 350 to 650 C",
+    "etch-back then growth over days to weeks",
+    "depressurisation, ammonia handling and crystal recovery",
+    "slicing, lapping and sub-surface damage removal"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Stoddard and Pimputkar record Kurimoto et al. reaching 60 by 60 mm crystals with dislocation density as low as 1e4 per square centimetre, Tomida et al. running a 60 mm inner-diameter silver-lined autoclave, and SixPoint producing several 2-inch wafers and one 4-inch wafer 1 to 3 mm thick by the near-equilibrium route. The review says cost and sales volumes for the route are hard to determine and gives no price.",
+   "rand": {
+    "new_steps_typical": 5,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 20,
+    "note": "Five new steps for anyone coming from vapour growth: high-pressure autoclave operation, liner selection, mineralizer handling, the etch-back to growth transition, and ammonia recovery. Balances are the route's strength, since nutrient stays in the vessel, but the review's main complaint is time, not yield."
+   },
+   "strengths": [
+    "The lowest dislocation densities in the sourced literature: 1e4 per square centimetre on acidic growth, and as low as 1e2 on laterally grown material in the two-stage IHPP process",
+    "Near-equilibrium growth on many seeds at once, so the vessel's productivity does not depend on a single boule",
+    "Acidic chemistry runs much faster than basic: up to 170 micrometres per side per day against the basic process's lower rates",
+    "Oxygen can be driven down: the review records a reduction from 2e19 to 7e18 atoms per cubic centimetre, and a silver liner halving aluminium contamination"
+   ],
+   "watch_outs": [
+    "Stoddard and Pimputkar name very long growth times as the main barrier to the pace of development: this is a route where a failed run costs weeks",
+    "Halide mineralizers attack autoclave metals, and platinum liners are expensive. Molybdenum autoclaves are discussed despite lower yield strength between 500 and 900 degrees Celsius",
+    "The transition from etch-back to growth is where seeds are lost: seed temperature can differ from the surrounding fluid by 20 to 70 K and takes 2 to 3 hours to settle after a 90-minute program",
+    "Seed tiling to reach larger area creates grain boundaries, and the review reports unstable convection raising dislocations near the baffle",
+    "p-type doping is weak: zinc at 1e20 atoms per cubic centimetre gave a hole concentration no higher than 4e15 per cubic centimetre with mobility of 3 square centimetres per volt second"
+   ],
+   "failure_modes": [
+    "Autoclave or liner corrosion by the mineralizer, which ends the run and the vessel",
+    "Parasitic growth in some autoclave zones during transitions, consuming nutrient",
+    "Seed-tiling grain boundaries propagating into the crystal",
+    "Stress-induced polarisation and raised dislocation density near the baffle from unstable convection",
+    "Sub-surface damage from wafer cutting, up to tens of micrometres deep, which has to be removed before epitaxy"
+   ],
+   "control": "Pressure and temperature in each zone, the 30 to 100 degrees Celsius gradient between nutrient and growth zones, mineralizer chemistry (basic against acidic), liner material, and the etch-back to growth program. Griffiths et al., cited in the review, give activation energies of 140 kilojoules per mole on the c plane and 190 on the m plane, so the plane changes the temperature sensitivity.",
+   "safety": "Supercritical ammonia at up to 6000 atmospheres. This is the most hazardous route in the family by a wide margin: stored energy in the vessel, a toxic and flammable gas, and corrosive mineralizers. Pressure vessel code, relief sizing, ammonia detection and remote operation are not optional, and vessel inspection history matters more than process recipes.",
+   "patents": {
+    "note": "Filings here cover the crystal itself (large area, low defect density) as well as the vessel and mineralizer. A granted claim on the product can block a route even where the process differs, so check crystal claims, not only apparatus claims.",
+    "examples": [
+     {
+      "number": "US10301745B2",
+      "title": "Large area, low-defect gallium-containing nitride crystals, method of making, and method of use",
+      "assignee": "SLT Technologies Inc",
+      "year": "2019",
+      "url": "https://patents.google.com/patent/US10301745B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Instrument the etch-back to growth transition before anything else: a 20 to 70 K seed-to-fluid difference decides whether seeds survive",
+    "Run one vessel with and without a silver liner and measure aluminium and oxygen in the crystal",
+    "Map dislocation density across the full crystal, not at the centre: the review's X-ray topography of a 5e3 per square centimetre wafer found 96.3 per cent mixed type, 3 per cent edge and 0.8 per cent screw",
+    "Measure sub-surface damage depth after slicing and prove it is removed, because epitaxy will find it"
+   ],
+   "sources": [
+    "stoddard-2023"
+   ]
+  },
+  {
+   "id": "hvpe-bulk-gan",
+   "name": "Hydride vapour phase epitaxy of thick GaN",
+   "summary": "Gallium chloride formed in situ reacts with ammonia at atmospheric pressure to deposit GaN on a seed or foreign substrate at 100 to 200 micrometres an hour, building a thick layer or a quasi-bulk boule.",
+   "unit_ops": [
+    "gallium boat and HCl feed to form gallium chloride",
+    "ammonia feed and mixing above the substrate",
+    "hot-wall reactor at atmospheric pressure",
+    "thick layer growth over hours",
+    "substrate removal or self-separation",
+    "slicing, grinding and polishing",
+    "chloride and ammonia scrubbing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Stoddard and Pimputkar describe HVPE as the incumbent for bulk GaN wafers, with dislocation densities below 1e6 per square centimetre, crystal curvature radius over 5 metres, and linear growth rates of about 100 to 200 micrometres an hour. They note a modest market in 2-inch wafers and say 4- to 6-inch high-quality wafers would be well received, which says the route has not reached the size the market wants.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 40,
+    "note": "Two new steps for a plant already running metal-organic vapour phase epitaxy: in-situ chloride generation and self-separation or substrate removal. Balances are limited by parasitic deposition on reactor walls and by the crown and kerf lost when a thick layer becomes wafers."
+   },
+   "strengths": [
+    "Fast by crystal-growth standards: 100 to 200 micrometres an hour against micrometres a day for ammonothermal basic growth",
+    "Runs at atmospheric pressure, so the vessel is a furnace rather than an autoclave, and the capital and safety case are far lighter than ammonothermal",
+    "Already supplies the GaN substrate market such as it is, so wafer specifications and customer qualification paths exist"
+   ],
+   "watch_outs": [
+    "The review calls HVPE's performance a plateau: thickness is capped by edge stress and by facet-driven area reduction, so growing longer does not give more wafers",
+    "Dislocation density below 1e6 per square centimetre is one to two orders worse than ammonothermal's best, which matters for vertical devices",
+    "Diameter is the commercial problem. A modest 2-inch market and an unmet 4- to 6-inch demand is a statement about scale-up failure, not about demand"
+   ],
+   "failure_modes": [
+    "Cracking or bowing of thick layers from stress at the edge",
+    "Loss of usable area as facets take over the growth front with thickness",
+    "Parasitic deposition and chloride attack on reactor hardware",
+    "Dislocation inheritance from a foreign substrate where no native seed is used"
+   ],
+   "control": "HCl and ammonia flows and their ratio, gallium boat temperature, substrate temperature, and the growth-front facet structure, which is what sets how much area survives as the layer thickens.",
+   "safety": "Hydrogen chloride and ammonia at temperature in the same reactor, with ammonium chloride forming in cool lines and blocking them. The routine hazards are line plugging and scrubber loading rather than stored pressure, but an ammonia release path exists at every change of cylinder.",
+   "patents": {
+    "note": "We did not verify an HVPE patent in this run. The art to search is seed separation and stress management in thick layers, since that is where the route's ceiling sits, and crystal-product claims of the kind granted to SLT Technologies can reach HVPE material as well.",
+    "examples": []
+   },
+   "first_tests": [
+    "Plot usable wafer area against layer thickness on your own reactor: the facet-driven loss is the economics of this route",
+    "Measure curvature radius as well as dislocation density, because a flat wafer with 1e6 defects may beat a curved one with fewer",
+    "Track ammonium chloride accumulation in the exhaust and schedule line cleaning before it decides your uptime"
+   ],
+   "sources": [
+    "stoddard-2023"
+   ]
+  },
+  {
+   "id": "mocvd-heteroepitaxy",
+   "name": "Metal-organic vapour phase epitaxy on a foreign or engineered substrate",
+   "summary": "Device layers are grown from metal-organic and hydride gases on a cheap large-diameter substrate (silicon, or an engineered substrate whose expansion matches the film), accepting mismatch defects in exchange for 200 mm wafer size and existing fab tooling.",
+   "unit_ops": [
+    "substrate clean and oxide desorption above 1000 C",
+    "nucleation and strain-management buffer stack",
+    "drift or active layer growth with in-situ doping",
+    "in-situ curvature and reflectance monitoring",
+    "wafer bow and crack inspection",
+    "defect mapping by X-ray or etch pit count",
+    "chamber clean and coating removal"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Goncalez Filho et al. grew 3 and 5 micrometre GaN drift layers on 200 mm QST engineered substrates (a polycrystalline AlN core with a silicon <111> top layer), total GaN stacks of 6.5 and 8.5 micrometres, and processed vertical devices on them. Hogg and Gerrard describe metal-organic growth as the production choice for phosphide materials and as ideal for monolithic indium phosphide integration.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 30,
+    "note": "One new step for a silicon fab: the buffer stack. That single step is where the route succeeds or fails, and the figures below show why the new-step count understates the risk."
+   },
+   "strengths": [
+    "200 mm wafers with silicon-fab handling, which no bulk route in this family reaches",
+    "Engineered substrates with matched expansion gave a 33 per cent reduction in total threading dislocation density and 53 per cent in screw type against the earlier generation on the same line",
+    "Electron mobility improved and became uniform: 641 square centimetres per volt second at centre and 648 at edge, against 471 and 227 before",
+    "Hogg and Gerrard note metal-organic growth is excellent for regrowth of distributed feedback lasers, buried heterostructures and butt-jointed waveguides, and handles selective area growth where molecular beam epitaxy deposits polycrystalline material on masks"
+   ],
+   "watch_outs": [
+    "Even the improved stack sits at about 4 to 4.5e8 threading dislocations per square centimetre, two to four orders above bulk routes. The question is not whether defects are there but what they do",
+    "Metal or silicon from the contact stack can diffuse along threading dislocations and short the junction. Yield loss grows with contact area, with dislocation density, and with contacts placed closer to the junction, 400 against 800 nanometres of p-GaN",
+    "Wafer bow has to stay under about 50 micrometres for 200 mm processing, and the authors say it needs ongoing tuning with 5 micrometre drift layers",
+    "The first generation stack cracked. Cracking is a buffer problem that appears at thickness, not at first growth",
+    "Breakdown stayed well short of the material limit: about 480 V at 3 micrometres and 605 V at 5, against a theoretical 2.5 megavolts per centimetre; their best averaged 750 V, about 80 per cent of the limit only in the best devices"
+   ],
+   "failure_modes": [
+    "Cracking and excessive bow in thick buffer and drift stacks",
+    "Metal or silicon diffusion down threading dislocations shorting the p to n junction",
+    "Lateral sidewall and mesa leakage below about 200 V, vertical leakage dominating above about 300 V",
+    "Bevel particles at the wafer edge, reduced by lowering buried n+ growth temperature but with no established root cause",
+    "Carbon and silicon background doping drifting the drift-layer resistivity"
+   ],
+   "control": "Buffer design and thickness, growth temperature per layer, in-situ doping (their Gen II drift layer ran silicon at 2e16 per cubic centimetre against 4e16 before, with background carbon under 1e16), and in-situ curvature control to hold bow. Hogg and Gerrard add that uniformity depends on temperature, gas injection, total flow, rotation and pressure together, not on any one of them.",
+   "safety": "Trimethylgallium and trimethylaluminium are pyrophoric, ammonia and hydrides are toxic, and the hot zone runs above 1000 degrees Celsius. Gas cabinet integrity, cross-purge assemblies and ammonia detection carry the risk; chamber cleaning exposes people to deposits and to the cleaning chemistry.",
+   "patents": {
+    "note": "The engineered substrate itself is the patented object in this route, not the growth recipe, so a plant can be blocked by its substrate supply rather than by its process. We did not verify an engineered-substrate patent in this run; the filings to search are polycrystalline-core substrates with matched expansion and the buffer stacks grown on them.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure bow and crack state at each buffer thickness before growing the drift layer: 50 micrometres on 200 mm is the handling limit in their work",
+    "Count screw-type dislocations separately from total: they are reported as the main leakage source",
+    "Build devices with two p-GaN thicknesses and two contact areas and plot yield, because this is how they found the diffusion failure",
+    "Hall-map mobility at centre and edge; a 471 to 227 spread is a uniformity failure that a centre-only measurement hides"
+   ],
+   "sources": [
+    "goncalez-filho-2023",
+    "hogg-2024"
+   ]
+  },
+  {
+   "id": "mbe-epitaxy",
+   "name": "Molecular beam epitaxy",
+   "summary": "Elemental sources are evaporated in ultra-high vacuum and condense on a rotating heated substrate about a third of a monolayer a second, giving abrupt interfaces and heavy in-situ monitoring at low growth rate.",
+   "unit_ops": [
+    "ultra-high vacuum chamber and load lock",
+    "effusion cells or valved crackers per element",
+    "substrate heating and rotation",
+    "in-situ reflection high-energy electron diffraction and other monitors",
+    "growth at about 0.1 nanometre a second",
+    "chamber bake-out and source recharge"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Hogg and Gerrard report molecular beam epitaxy as the growth method of choice for antimonide materials and often preferred for the base epitaxy of quantum dot and quantum cascade lasers, with quantum dot lasers extending wavelength options from about 1100 to about 1300 nanometres. They give no production throughput or cost figures for either route, and we found none in a public source.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 50,
+    "note": "Three new steps for a vapour-phase plant: ultra-high vacuum practice, source recharging, and bake-out scheduling. Material use is poor because most of the flux coats the chamber rather than the wafer, and the waste figure reflects chamber deposits, not off-spec product."
+   },
+   "strengths": [
+    "More in-situ monitoring options and more configurability than metal-organic growth, so the process can be watched rather than inferred",
+    "The method of choice for antimonides, where carbon incorporation in aluminium antimonide limits the metal-organic route",
+    "Preferred for quantum dot and quantum cascade laser base epitaxy, where abrupt interfaces matter more than throughput",
+    "No toxic hydride gas inventory of the metal-organic kind, since sources are solid elements"
+   ],
+   "watch_outs": [
+    "Growth is about a third of a monolayer a second. For a thick drift layer that is a different business entirely from a 100 micrometre an hour vapour route",
+    "For phosphorus materials the chamber clean-up is time-consuming, and Hogg and Gerrard say it may make short production runs unviable: this is a campaign tool, not a job-shop tool",
+    "Polycrystalline deposits form on dielectric masks, which makes selective area growth difficult and effectively rules the route out of regrowth steps",
+    "Antimonide growth needs low substrate temperatures and can suffer non-congruence at high temperature, narrowing the window"
+   ],
+   "failure_modes": [
+    "Oval defects and particles from source spitting",
+    "Chamber contamination after phosphorus campaigns carrying into the next product",
+    "Polycrystalline growth on masks where selective area growth is attempted",
+    "Flux drift as source cells deplete, moving composition through a run"
+   ],
+   "control": "Cell temperatures and the resulting fluxes, substrate temperature and rotation, and shutter timing. In-situ diffraction gives layer-by-layer feedback that the metal-organic route does not have, which is the main argument for using it.",
+   "safety": "Solid sources make the gas inventory small, but arsenic and phosphorus sources and the deposits they leave are the hazard. Chamber opening, source recharge and cleaning are the exposure points, and phosphorus deposits can self-heat in air.",
+   "patents": {
+    "note": "Equipment patents dominate here (cells, crackers, monitoring), and they are held by a small number of tool makers. For a fabless device company the patent question is usually about the device structure grown, not about the growth method.",
+    "examples": []
+   },
+   "first_tests": [
+    "Time a full phosphorus campaign clean-up on your own tool before committing a product to it: Hogg and Gerrard say it can make short runs unviable",
+    "Measure composition at the start and end of a long run to see flux drift",
+    "If any step needs regrowth or selective area growth, test it early: this is where the route fails against metal-organic growth",
+    "Compare interface abruptness against a metal-organic grown control, since that is what you are paying the throughput for"
+   ],
+   "sources": [
+    "hogg-2024"
+   ]
+  },
+  {
+   "id": "heterogeneous-wafer-bonding",
+   "name": "Heterogeneous wafer bonding of III-V to silicon photonics",
+   "summary": "Unpatterned III-V material is bonded across a processed silicon photonics wafer, the III-V substrate is removed, and lasers are then defined by the same lithography as the waveguides, so no active alignment is needed.",
+   "unit_ops": [
+    "silicon photonics wafer processing and surface preparation",
+    "direct, polymer or metal bonding of III-V material",
+    "III-V substrate removal",
+    "lithographic definition of lasers and amplifiers",
+    "passivation and dielectric facet protection",
+    "thermal path engineering and metallisation",
+    "wafer-level test"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Wan et al. report more than 8 million photonic integrated circuits shipped with 32 million bonded on-chip lasers in 2022, used in 100 to 400 gigabit per second transceivers. That is the largest shipped volume of any route in this family and the reason bonding is the default for silicon photonics lasers.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 40,
+    "note": "Two new steps for a silicon photonics fab: bonding and III-V substrate removal. Balances are set by how much of the bonded III-V ends up under a laser rather than being etched away, and that fraction is rarely published."
+   },
+   "strengths": [
+    "Wafer-scale with no active alignment, with placement accuracy set by the lithography rather than by a pick-and-place tool",
+    "Laser facets sit inside silicon and are protected by dielectric films, with coupling Wan et al. describe as almost lossless, though they give no decibel figure",
+    "Avoids the parasitics of wire-bonded hybrid assembly, which Wan et al. put at 0.5 to 1.0 nanohenries per millimetre, bandwidth under 30 gigahertz and energy above 5 picojoules per bit",
+    "Three bonding chemistries to choose from: polymer tolerates roughness, metal conducts heat better, direct bonding is the preferred option"
+   ],
+   "watch_outs": [
+    "Wan et al. name high-yield die bonding, III-V substrate removal and thermal-pathway engineering as the open problems, and give no yield figure for any of them",
+    "Metal bonding buys thermal conductance at the cost of optical loss and possible metal contamination, so the thermal fix and the optical requirement pull against each other",
+    "No wafer size or throughput figure is published for the route in the source, so a capacity plan cannot be built from the literature",
+    "Unpatterned III-V is bonded across the wafer and most of it is removed: cost scales with III-V area, not with laser count"
+   ],
+   "failure_modes": [
+    "Voids and unbonded area from particles or roughness at the bonding interface",
+    "Incomplete or damaging III-V substrate removal",
+    "Thermal crowding at the laser, since the buried oxide under a silicon photonics waveguide is a poor heat path",
+    "Metal contamination of the silicon fab from metal bonding layers"
+   ],
+   "control": "Surface preparation and particle control before bonding, bonding chemistry and anneal, substrate removal etch selectivity, and the thermal path design under each laser.",
+   "safety": "A conventional fab hazard set: bonding anneals, substrate-removal wet etches with hydrofluoric or similar chemistries, and III-V dust from grinding. The non-obvious control is cross-contamination, since III-V elements are a contaminant in a silicon line.",
+   "patents": {
+    "note": "The dense art here sits with the photonics integrators rather than the foundries, and it covers how die and layers are moved and bonded. Check the handling sequence, not the laser design.",
+    "examples": [
+     {
+      "number": "US11699677B2",
+      "title": "Die-to-wafer bonding utilizing micro-transfer printing",
+      "assignee": "OpenLight Photonics Inc (earlier Aurrion and Juniper Networks)",
+      "year": "2023",
+      "url": "https://patents.google.com/patent/US11699677B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure unbonded area by acoustic imaging on every wafer before believing a yield number",
+    "Pull one wafer through substrate removal and section it: this is the step the source names as unresolved",
+    "Measure laser junction temperature, not just output power, because the thermal path is the known weakness",
+    "Run a contamination audit on the silicon line before introducing III-V material"
+   ],
+   "sources": [
+    "wan-2025"
+   ]
+  },
+  {
+   "id": "micro-transfer-printing",
+   "name": "Micro-transfer printing of pre-tested III-V dies",
+   "summary": "A stamp lifts arrays of small, already-tested III-V devices from a source wafer and prints them onto a target photonics wafer, trading alignment accuracy for the ability to use only known-good material.",
+   "unit_ops": [
+    "III-V source wafer processing and release layer undercut",
+    "device test on the source wafer",
+    "elastomeric stamp pick-up of device arrays",
+    "alignment and printing onto the target wafer",
+    "adhesive or bonding layer cure",
+    "interconnect lithography",
+    "final test"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Wan et al. report whole arrays placed in about 45 seconds per cycle, with alignment under 50 nanometres achieved in research and production tools typically guaranteeing about 1 micrometre or better. They give no yield or coupling-loss figures for the route, and describe the trade as less alignment accuracy in exchange for material flexibility and pre-testability.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 15,
+    "note": "Three new steps: release-layer undercut, stamp printing, and known-good-die test before transfer. Material use is the best in the family because only device-sized pieces of III-V are moved, which is the route's strongest economic argument."
+   },
+   "strengths": [
+    "Only known-good devices are transferred, so III-V yield and photonics yield do not multiply",
+    "Array printing at about 45 seconds a cycle makes the step a batch operation rather than a per-die pick-and-place",
+    "Material flexibility: different III-V materials can be printed onto the same target wafer",
+    "Research alignment under 50 nanometres shows the physics is not the limit; the tool guarantee of about 1 micrometre is"
+   ],
+   "watch_outs": [
+    "About 1 micrometre of production alignment is far worse than lithographic bonding, so the coupling design must tolerate it",
+    "No published yield for the printing step itself in the source, which is the number a capacity plan needs",
+    "The release layer and undercut are the hidden process: they decide whether devices come off cleanly and are rarely discussed in the integration literature",
+    "The route is behind wafer bonding in shipped volume by orders of magnitude on the figures in the same review"
+   ],
+   "failure_modes": [
+    "Devices failing to release, or releasing with residue on the stamp",
+    "Misalignment beyond the coupling tolerance",
+    "Adhesive voids or outgassing under printed devices",
+    "Damage to the device during undercut or pick-up"
+   ],
+   "control": "Release-layer etch and undercut, stamp geometry and peel rate, print force and alignment, and the adhesive cure. Peel rate is what switches the stamp between picking up and releasing, so it is the variable to instrument first.",
+   "safety": "Standard fab wet-etch and lithography hazards, with the undercut etch chemistry the main one. The route moves small pieces of III-V rather than whole wafers, which lowers the dust exposure compared with substrate grinding.",
+   "patents": {
+    "note": "The granted art covers the transfer sequence itself, including printing via an intermediate handle wafer that is then bonded die-down and removed. A plant can own its laser design and still need a licence for how the die gets to the wafer.",
+    "examples": [
+     {
+      "number": "US11699677B2",
+      "title": "Die-to-wafer bonding utilizing micro-transfer printing",
+      "assignee": "OpenLight Photonics Inc (earlier Aurrion and Juniper Networks)",
+      "year": "2023",
+      "url": "https://patents.google.com/patent/US11699677B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure placement accuracy on your own tool across a full wafer, not at the centre, and design the coupler to that number",
+    "Count release failures per thousand devices and treat it as the route's yield",
+    "Print, remove and inspect the stamp to see what it kept",
+    "Compare the all-in cost per working laser against bonding using only III-V area consumed, since that is where this route wins"
+   ],
+   "sources": [
+    "wan-2025"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A power device wafer business selling n-type 4H-SiC today",
+   "prefer": "pvt-sublimation-sic",
+   "why": "The only route with multi-supplier commercial scale behind it. Plan the programme around axial resistivity control and crucible life rather than around growth rate, and treat the move to 200 mm as a uniformity project."
+  },
+  {
+   "if": "Chasing the lowest defect density for vertical GaN devices, with time and capital to spend",
+   "prefer": "ammonothermal-gan",
+   "why": "The only sourced route reaching 1e4 dislocations per square centimetre and below. Accept that growth takes weeks, that the autoclave is the asset, and that the etch-back transition is where seeds die."
+  },
+  {
+   "if": "Needing GaN substrates in volume now rather than the best ones",
+   "prefer": "hvpe-bulk-gan",
+   "why": "It already supplies the market at 100 to 200 micrometres an hour with dislocations below 1e6. Its ceiling is diameter, so size your product around 2-inch supply unless you intend to solve that yourself."
+  },
+  {
+   "if": "A silicon fab moving into GaN power devices on existing 200 mm tooling",
+   "prefer": "mocvd-heteroepitaxy",
+   "why": "The only route in the family that delivers 200 mm with silicon-fab handling. Budget the whole programme on the buffer stack and on contact-to-junction design, because that is what decided yield in the sourced work, not the epitaxy itself."
+  },
+  {
+   "if": "Antimonides, quantum dot or quantum cascade lasers",
+   "prefer": "mbe-epitaxy",
+   "why": "Hogg and Gerrard put it as the method of choice for antimonides, where carbon limits the metal-organic route, and as often preferred for those laser base layers. Do not plan short runs on it if phosphorus is in the product."
+  },
+  {
+   "if": "Lasers on a silicon photonics platform in volume",
+   "prefer": "heterogeneous-wafer-bonding",
+   "why": "It is the only route in the family with shipped volume at this scale, and it needs no active alignment. The work goes into bonding yield, substrate removal and the thermal path, which is exactly what the review names as unresolved."
+  },
+  {
+   "if": "A photonics product mixing several III-V materials, or where III-V yield is poor",
+   "prefer": "micro-transfer-printing",
+   "why": "Only known-good devices are moved, so the two yields stop multiplying, and array printing runs about 45 seconds a cycle. Design the coupler for about 1 micrometre of placement error and measure release failures as your yield."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Monolithic epitaxial growth of III-V lasers directly on patterned 300 mm silicon",
+   "why_thin": "Wan et al. report threading dislocation density of about 1e6 per square centimetre with asymmetric step-graded filters, up to 90 per cent of misfit dislocations removed by strained quantum-well trapping layers, antiphase domains removed by nano-patterned V-grooves or GaP-on-Si, and active-passive integration on 300 mm patterned wafers. They still call the route less mature than hybrid and heterogeneous integration and quantify no laser lifetime, no yield and no operating temperature limit. Whoever publishes a lifetime distribution on 300 mm has the number the field is missing.",
+   "source": "wan-2025"
+  },
+  {
+   "idea": "Any published yield figure for a compound semiconductor integration route",
+   "why_thin": "The silicon photonics review gives shipped volumes but no yield for wafer bonding, no yield for micro-transfer printing and no yield for monolithic epitaxy. The only yield-like figures anywhere in this family's sources are the 200 mm GaN work's observation that loss rises with contact area and dislocation density. A plant that measures and holds a yield number per route holds something the literature does not.",
+   "source": "wan-2025"
+  },
+  {
+   "idea": "High temperature chemical vapour deposition as a third silicon carbide boule route",
+   "why_thin": "Xuan et al. name physical vapour transport as the only commercial method for n-type 4H-SiC and give no figures for alternatives, and the solution-growth work compares only against physical vapour transport. We found no public source in this run with growth rates, diameters or defect densities for high temperature chemical vapour deposition, so it is named here rather than written up.",
+   "source": "xuan-2025"
+  },
+  {
+   "idea": "Cost per wafer by route",
+   "why_thin": "Stoddard and Pimputkar say outright that cost and sales volumes for ammonothermal GaN are hard to determine and give no dollar figure, and no other source in this family prices a wafer. Every route choice here is therefore being made on defect density and diameter, with cost argued rather than measured.",
+   "source": "stoddard-2023"
+  }
+ ],
+ "source_list": {
+  "xuan-2025": {
+   "title": "Analysis of axial resistivity during SiC crystal growth by the PVT method",
+   "publisher": "CrystEngComm, Royal Society of Chemistry (Xuan et al., Zhejiang University), doi 10.1039/d4ce01206b",
+   "year": 2025,
+   "url": "https://pubs.rsc.org/en/content/articlehtml/2025/ce/d4ce01206b"
+  },
+  "liang-2025": {
+   "title": "Surface Morphology of 6-Inch SiC Single Crystals in Solution Growth on Si-Face, C-Face and (10-1-2) Plane",
+   "publisher": "Crystals 15(5) 472, MDPI, open access (Liang, Kuang, Su and Liu), doi 10.3390/cryst15050472",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2073-4352/15/5/472"
+  },
+  "stoddard-2023": {
+   "title": "Progress in Ammonothermal Crystal Growth of Gallium Nitride from 2017-2023: Process, Defects and Devices",
+   "publisher": "Crystals 13(7) 1004, MDPI, open access (Stoddard and Pimputkar, Lehigh University), doi 10.3390/cryst13071004",
+   "year": 2023,
+   "url": "https://www.mdpi.com/2073-4352/13/7/1004/html"
+  },
+  "goncalez-filho-2023": {
+   "title": "Development and analysis of thick GaN drift layers on 200 mm CTE-matched substrate for vertical device processing",
+   "publisher": "Scientific Reports 13:15931, open access (Goncalez Filho et al., imec and partners), doi 10.1038/s41598-023-42747-1",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10517926/"
+  },
+  "wan-2025": {
+   "title": "Integrating silicon photonics with complementary metal-oxide-semiconductor technologies",
+   "publisher": "Nature Reviews Electrical Engineering (Wan, He, Jaussi, Liao, Pan, Bowers and Rong), doi 10.1038/s44287-025-00223-0",
+   "year": 2025,
+   "url": "https://doi.org/10.1038/s44287-025-00223-0"
+  },
+  "hogg-2024": {
+   "title": "Technology focus: Epitaxy - Comparison between MBE and MOCVD technologies",
+   "publisher": "semiconductorTODAY Compounds & Advanced Silicon 19(6), pages 68-71, trade publication (Hogg and Gerrard)",
+   "year": 2024,
+   "url": "https://semiconductor-today.com/features/PDF/semiconductor-today-jul-aug-2024-comparison.pdf"
+  }
+ }
+}

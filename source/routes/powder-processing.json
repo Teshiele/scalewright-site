@@ -1,0 +1,535 @@
+{
+ "family": "powder-processing",
+ "title": "Powder handling, milling, blending and granulation",
+ "challenge": "Keep powders flowing, blended and safe: the slow ramp-up risk RAND flagged in solids plants.",
+ "industries": [
+  "pharma",
+  "fine and specialty chemicals",
+  "food and ingredients",
+  "battery and advanced materials",
+  "detergents and agrochemicals",
+  "ceramics"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "RAND's study of pioneer process plants found that plants handling solids performed markedly worse than those handling only liquids and gases. Powder steps are where that penalty is paid: the equipment is familiar, so it is rarely treated as scale-up risk, and the failure is usually a slow one. A granulation end point that was a judgement call at 5 kg is a different judgement at 300 kg; a blend that passed uniformity in the blender fails at the press; a mill that hits its size target loses the flow the next step needed. None of these show up in a mass balance. They show up as a plant that runs at a fraction of nameplate for months.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "high-shear-wet-granulation",
+   "name": "Batch high-shear wet granulation, then fluid-bed or tray drying",
+   "summary": "Powders are mixed dry in a bowl with an impeller and chopper, binder liquid is added, the wet mass is kneaded to a growth end point, then wet-milled, dried and dry-milled.",
+   "unit_ops": [
+    "high-shear mixer granulator",
+    "wet mill",
+    "fluid-bed or tray dryer",
+    "dry mill",
+    "blender"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for tablets. Portier et al. (2021) report that over 70% of tablet formulations are granulated, 55% of them wet and 16% dry.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "No new steps in a plant that already runs a granulation train. The balance that bites is water in and water out: drying capacity, not the granulator, usually sets the rate.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Tolerates poorly flowing, low-dose and cohesive powders that cannot be compressed directly",
+    "One bowl does dry mixing, wetting and kneading, so the train is short",
+    "Every contract manufacturer and regulator knows it"
+   ],
+   "watch_outs": [
+    "The end point is a judgement on torque or power, and it moves with impeller tip speed, fill level and bowl geometry, so it does not transfer between sizes by rule",
+    "Drying is the hidden bottleneck: the granulator is minutes, the dryer is an hour or more",
+    "Over-wetting gives a single ball of wet mass with no recovery except reprocessing"
+   ],
+   "failure_modes": [
+    "Scale-up by geometric similarity changes the shear a granule sees and the size distribution moves off spec",
+    "Uneven drying leaves wet cores that fail dissolution weeks later",
+    "Segregation of the dried granules and the external phase on the way to the press"
+   ],
+   "control": "Impeller and chopper speed, binder addition rate, wet-massing time against torque or motor power, and loss-on-drying at the dryer end point. Near-infrared probes on the dryer are common; in-line size by focused-beam reflectance or imaging in the bowl is still rare at plant scale.",
+   "safety": "Solvent vapour where the binder is not water, and dust at charge and discharge. Kosar et al. (2024) measured Kst of 37 to 51 bar m/s and minimum ignition energies above 300 mJ on milled pepper powders, and found the 20 L sphere read about 0.5 bar higher in maximum pressure and 10 to 12 bar m/s higher in Kst than a 365 L chamber on the same dusts: test the dust you will actually handle, and know which vessel the number came from.",
+   "patents": {
+    "note": "The batch equipment is long out of patent. What is still claimed is the formulation and the granule structure, so search the product's own patents, not the mixer.",
+    "examples": []
+   },
+   "first_tests": [
+    "Binder requirement by a small wet-massing trial with torque recorded against liquid added",
+    "Drying curve on a wet sample, to size the dryer before the granulator",
+    "Wet and dry mill screens on real granules, not a placebo",
+    "Dust explosibility (Kst and minimum ignition energy) on the dried, milled product"
+   ],
+   "sources": [
+    "portier-2021",
+    "kosar-2024"
+   ]
+  },
+  {
+   "id": "fluid-bed-granulation",
+   "name": "Fluid-bed (top-spray) granulation and coating",
+   "summary": "Powder is fluidised in warm air while binder solution is sprayed in, so granules grow and dry in the same vessel; the bottom-spray (Wurster) arrangement coats particles instead of growing them.",
+   "unit_ops": [
+    "fluid-bed granulator",
+    "spray nozzle",
+    "filter bags or cartridges",
+    "exhaust air handling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard for granules, instant food powders, detergent and agrochemical formulations, and for coating pellets and crystals. Askarishahi et al. (2023) note the coating-process literature mostly concerns particles over 500 um.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Granulation and drying happen in one step, so the heat and mass balance is the process: air flow, inlet temperature and spray rate are not separable.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Growth and drying in one vessel, so no wet transfer",
+    "Porous, fast-dissolving granules that often flow and compress well",
+    "The same machine coats, which can replace a separate coater"
+   ],
+   "watch_outs": [
+    "The window between spraying too fast (wet quench and collapse of the bed) and too slow (spray drying the binder into fines) narrows at scale",
+    "Filter blinding and shaking cycles put fines back into the bed, so the size distribution depends on the filter regime, not just the spray",
+    "Askarishahi et al. (2023) find that continuous-film drying assumptions overpredict drying, and that no robust model exists for the modified solids rheology of a wet bed, so simulations do not yet substitute for trials"
+   ],
+   "failure_modes": [
+    "Bed defluidisation (wet quench) that stops the batch and leaves a set cake",
+    "Nozzle blockage part way through a spray, which gives two populations of granules",
+    "Attrition of coated particles at the Wurster gap, which breaks the coat the process just applied"
+   ],
+   "control": "Inlet air temperature and dew point, air volume, spray rate and atomising air, product temperature and bed pressure drop. Product temperature is the usual end-point signal, with near-infrared for moisture.",
+   "safety": "A fluid bed is a dust cloud by design, so explosion protection (venting, suppression or containment) and earthing are part of the design, not an add-on. Where the binder carries solvent, the vessel is also a flammable-atmosphere case.",
+   "patents": {
+    "note": "Core equipment is out of patent; nozzles, partition designs and process control schemes are still filed. Check the specific nozzle and the coating composition.",
+    "examples": []
+   },
+   "first_tests": [
+    "Minimum fluidisation velocity and bed expansion on the real powder, not a surrogate",
+    "A spray-rate ladder at fixed air volume to find the wet-quench edge",
+    "Filter shake frequency against granule size",
+    "Explosion characteristics of the bed material and of the fines in the filter"
+   ],
+   "sources": [
+    "askarishahi-2023",
+    "kosar-2024"
+   ]
+  },
+  {
+   "id": "roller-compaction-dry-granulation",
+   "name": "Roller compaction (dry granulation) and milling",
+   "summary": "Powder is fed between two counter-rotating rolls, compacted into a ribbon, then milled to granules. No liquid and no drying.",
+   "unit_ops": [
+    "feed screw",
+    "roll press",
+    "ribbon mill",
+    "sieve",
+    "blender"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Used wherever the compound is moisture or heat sensitive. Portier et al. (2021) put dry granulation at about 16% of granulated tablet formulations against 55% wet.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "The shortest granulation train: no water, no dryer, so the balance is almost a straight mass balance, with recycle of fines the only loop.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No water and no heat, so moisture and thermally labile actives survive",
+    "Continuous by nature, and the smallest footprint of the granulation routes",
+    "Few variables: roll force, gap, roll speed and feed rate"
+   ],
+   "watch_outs": [
+    "Fines are the recurring defect; Marinko et al. (2025) cite an earlier ibuprofen study using more than 20% fines as the threshold that matters",
+    "Ribbon density is the real control variable and is hard to measure: Marinko et al. could not reproducibly measure ribbon envelope density for their simvastatin mixture because the ribbons were non-uniform",
+    "Transfer between compactors is not direct; that study converted roll settings between a Mini-Pactor and an RCC 100x20 with an in-house regression, which adds uncertainty"
+   ],
+   "failure_modes": [
+    "Loss of tabletability after compaction: the powder is work-hardened once and bonds worse the second time",
+    "Underfeeding or ribbon failure leaves uncompacted powder mixed with granules, which Marinko et al. name as a likely cause of similar dissolution in the smallest fractions",
+    "Seal and roll wear that drifts the gap, so the ribbon changes without any setting changing"
+   ],
+   "control": "Specific compaction force, roll gap under control (hydraulic or gap-controlled), feed screw speed, and mill screen and speed. Compressibility data (density against pressure) is the way the ribbon target is set: Marinko et al. measured 0.79 to 1.37 g/cm3 over 12.5 to 250 MPa for one mixture and 1.01 to 1.41 g/cm3 for another, and fitted the Reynolds and slug models to within R2 0.93 and 0.97.",
+   "safety": "Dust at the mill and at discharge, and a nip point that must be interlocked. No solvent, which is one of the route's quiet advantages.",
+   "patents": {
+    "note": "Roll presses are old, but control schemes and twin-screw dry granulation routes are actively claimed.",
+    "examples": [
+     {
+      "number": "US10786459B2",
+      "title": "Twin-screw dry granulation for producing solid formulations",
+      "assignee": "University of Mississippi and RP Scherer Technologies (Google Patents also lists Ardena US LLC)",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10786459B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Compressibility curve (density against applied pressure) on the real blend, both API grades if there is a choice",
+    "Fines fraction and granule size after milling at three roll forces",
+    "Tabletability of the granules against the ungranulated blend, to size the loss",
+    "A dissolution check on the smallest size fraction, which is where uncompacted powder hides"
+   ],
+   "sources": [
+    "marinko-2025",
+    "portier-2021"
+   ]
+  },
+  {
+   "id": "twin-screw-continuous-granulation",
+   "name": "Continuous twin-screw granulation",
+   "summary": "Powder and binder liquid are fed continuously into a twin-screw barrel; kneading elements wet-mass the powder in seconds and granules leave without a die, into a continuous or semi-continuous dryer.",
+   "unit_ops": [
+    "loss-in-weight feeders",
+    "twin-screw granulator",
+    "continuous or semi-continuous dryer",
+    "mill",
+    "blender"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Running on commercial lines, but Portier et al. (2021) note that much of the published work comes from one vendor's line (GEA ConsiGma) and comparative equipment studies are lacking.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "The granulator is not the new step; continuous drying is. Portier et al. report that truly continuous drying has few published studies and most lines still use batch or semi-batch drying.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Residence time of about 5 to 20 s in the barrel, so the wet state is short and thermally mild",
+    "Scale by time, not by vessel: the same machine runs the clinical batch and the commercial campaign",
+    "Lower liquid-to-solid ratio than high-shear granulation, so less water to remove"
+   ],
+   "watch_outs": [
+    "Screw speed and throughput effects are inconsistent across published studies and look formulation-dependent, so there is no general setting rule",
+    "Higher throughput raises torque and can shut the process down; high liquid-to-solid ratios are limited by the dryer, not the barrel",
+    "Screw elements differ between manufacturers, which complicates method transfer; the stagger angle is mostly 60 degrees forward but that is a convention, not a standard"
+   ],
+   "failure_modes": [
+    "Feeder pulsation that writes a periodic defect into granule quality",
+    "Dead zones and residual material in long runs, which Portier et al. call poorly characterised",
+    "Barrel temperature unsuited to a thermosensitive active, with slow equilibration at high torque; barrel temperatures below 30 degrees C are advised against and the studied range is 30 to 90 degrees C"
+   ],
+   "control": "Loss-in-weight feeder accuracy, liquid-to-solid ratio, screw speed, barrel temperature zones and torque. Reported working ranges include liquid-to-solid 0.5 to 0.9 for an ibuprofen suspension with microcrystalline cellulose alone, and surfactant levels generally under 1%, which at 20 kg/h line throughput means feeding under 200 g/h and therefore a micro feeder.",
+   "safety": "Same dust and solvent cases as batch granulation, plus the hazard of a machine that keeps running: a continuous line needs an automatic diversion for off-spec material and a defined start-up and shut-down waste rule.",
+   "patents": {
+    "note": "The die-less continuous wet granulation arrangement is the patent that shaped this route; check it and its family before buying or building.",
+    "examples": [
+     {
+      "number": "US8231375B2",
+      "title": "Process and apparatus for continuous wet granulation of powder material",
+      "assignee": "Ghent University",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8231375B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Feeder trials on the actual powder, including the low-dose component, with pulsation measured",
+    "A liquid-to-solid ladder at fixed screw speed, then the reverse, to see which one your formulation answers to",
+    "A long run (hours, not minutes) with the barrel opened afterwards to look for dead zones",
+    "Dryer trial on the wet granules at line rate, since the dryer is the real constraint"
+   ],
+   "sources": [
+    "portier-2021"
+   ]
+  },
+  {
+   "id": "spray-drying-powder",
+   "name": "Spray drying to a powder",
+   "summary": "A solution, suspension or emulsion is atomised into hot gas; the droplets dry in seconds into particles whose size, shape and solid form are set by the drying path rather than by a crystalliser.",
+   "unit_ops": [
+    "feed preparation",
+    "atomiser (nozzle or rotary)",
+    "drying chamber",
+    "cyclone or bag filter",
+    "secondary drying or conditioning"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Routine in food, detergents, ceramics and pharma. Wahab et al. (2025) size the spray-drying market at 6 to 7 billion dollars by 2025, with pharma over 80% of market value and about 17% growth expected to 2028; those are market figures from the review, not plant performance.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "Where spray drying replaces crystallisation it is a new step for the team, and the product is usually amorphous, which brings a stability programme with it.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Drying in about 2 to 4 s, which lets heat-sensitive material through and fixes amorphous forms deliberately",
+    "Particle size, shape and density are engineered from the feed and the nozzle, so a difficult crystal habit can be bypassed",
+    "One step from liquid to a flowing powder, with no filtration"
+   ],
+   "watch_outs": [
+    "Yields on small equipment are poor and misleading: Wahab et al. cite about 65% for an inhalable chitosan, mannitol and leucine formulation, with encapsulation above 45% and drug loading 12 to 26%",
+    "Wall deposition and nozzle blockage are the two faults that end runs; the review names nozzle blockage and overheating as quality risks",
+    "Outlet temperature decides the solid form and the damage: the review associates a 90 to 157 degrees C outlet range with higher crystallinity and recommends 60 to 80 degrees C to limit protein denaturation"
+   ],
+   "failure_modes": [
+    "An amorphous powder that recrystallises on storage, so the product changes after the plant has signed it off",
+    "Scale change in the drying path: the Peclet number decides morphology (under 1 spherical, over 1 folded), and it moves with droplet size and gas temperature",
+    "Fines carryover that overloads the cyclone and shifts the particle size the customer receives"
+   ],
+   "control": "Feed solids and viscosity, atomising gas flow, inlet and outlet temperature. Wahab et al. give one worked case at 120 degrees C inlet, 46 to 59 degrees C outlet, 819 NL/h atomisation and 3.5 mL/min feed, and note droplets are generally under 100 um with a Biot number under 0.1. Inhalation work targets 1 to 5 um, with lactose carriers at 60 to 90 um.",
+   "safety": "A hot chamber full of fine organic powder: explosion protection and inert operation where the solvent is organic. Fines in the filter are the most explosible fraction in the plant.",
+   "patents": {
+    "note": "Chambers and nozzles are mature; what is claimed is the particle (amorphous solid dispersions, inhalable composites) and the specific drying recipe.",
+    "examples": []
+   },
+   "first_tests": [
+    "Single-droplet or small-scale drying to find the morphology regime before buying chamber time",
+    "Solid-form check (X-ray diffraction, differential scanning calorimetry) on the powder and after accelerated storage",
+    "Yield and wall-deposit mass recorded for every trial, not just product quality",
+    "Explosibility of the cyclone and filter fines"
+   ],
+   "sources": [
+    "wahab-2025",
+    "kosar-2024"
+   ]
+  },
+  {
+   "id": "milling-micronisation",
+   "name": "Milling and micronisation (jet, pin and media mills)",
+   "summary": "Particles are broken to a target size: a spiral or opposed jet mill uses the material against itself in compressed gas, a pin or hammer mill uses impact, a media mill grinds in a bead bed, usually wet.",
+   "unit_ops": [
+    "feeder",
+    "mill (jet, pin, hammer or media)",
+    "classifier",
+    "collection filter"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Jet milling is the standard route to inhalation-grade actives and to fine pigment and ceramic powders. Ribeiro et al. (2025) review comminution across the pharmaceutical industry, its drawbacks and its selection criteria.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Milling is usually an existing step, but it is where the solids penalty shows: losses to the filter, caking in the classifier and a size distribution that drifts with feed rate.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Jet milling reaches a few microns with no grinding media and no contamination from media wear",
+    "Classifier-based mills cut the top of the distribution rather than the whole curve",
+    "Media mills reach sub-micron wet, which dry milling cannot"
+   ],
+   "watch_outs": [
+    "Jet milling puts energy into the crystal surface, so partial amorphisation and later recrystallisation are routine, not exceptional",
+    "Fine powders lose flow: the product of a successful mill may not feed the next step",
+    "Yield falls as the target size falls, because the fine fraction follows the gas to the filter"
+   ],
+   "failure_modes": [
+    "A milled active that changes solid form in storage and fails dissolution",
+    "Mill fouling and incrustation that slowly shifts the cut size with no setting change",
+    "Static charging that makes the fine product unmanageable downstream"
+   ],
+   "control": "Feed rate against grinding gas pressure (the ratio, not either alone), nozzle and classifier settings, and product temperature. Measure the full distribution, not only d50; the top end is what blocks a nozzle or fails a content-uniformity test.",
+   "safety": "The most explosible dust in a plant is usually the one leaving a mill, and milling lowers both the minimum ignition energy and the particle size that drives Kst. Kosar et al. (2024) measured a dust-layer minimum ignition temperature of 320 to 340 degrees C on milled pepper powders, with worst-case explosion behaviour at 500 to 1500 g/m3.",
+   "patents": {
+    "note": "Nozzle and grinding-chamber geometry are actively patented, so the mill you buy may carry licence terms on the nozzle rather than the mill.",
+    "examples": [
+     {
+      "number": "US8387901B2",
+      "title": "Jet for use in a jet mill micronizer",
+      "assignee": "Tronox LLC",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8387901"
+     }
+    ]
+   },
+   "first_tests": [
+    "A feed-rate against gas-pressure matrix with yield recorded, not just size",
+    "Solid-form check before and after milling, and after accelerated storage",
+    "Flow measurement (shear cell, not angle of repose) on the milled product",
+    "Minimum ignition energy and Kst on the milled product, at the size you will actually make"
+   ],
+   "sources": [
+    "ribeiro-2025",
+    "kosar-2024"
+   ]
+  },
+  {
+   "id": "blending-segregation-control",
+   "name": "Blending and segregation control (tumble, ribbon, paddle and conical screw)",
+   "summary": "Several powders are brought to a uniform mixture and kept that way through transfer, storage and feeding. The mixer is only half the job; the other half is everything downstream that un-mixes it.",
+   "unit_ops": [
+    "tumble (V or bin) blender",
+    "ribbon, paddle or conical screw mixer",
+    "transfer and hopper",
+    "sampling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal. Lee et al. (2025) report that over 80% of pharmaceutical products are prepared as solid powders, and Jin and Shen (2024) that particulate materials account for about half of industrial products and three-quarters of raw materials in the chemical industry.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "No new step, but the step most often assumed to work. Uniformity achieved in a blender is not uniformity delivered at the press or the filler.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Cheap and well understood equipment with low energy use",
+    "Convective mixers (ribbon, paddle, conical screw) handle cohesive and widely different powders that a tumbler cannot",
+    "Simple interventions buy a lot: Jin and Shen cite a deflector plate raising the mixing rate 25-fold at 50% fill, and dual-axis rotation improving axial mixing by 70 to 90% over single-axis"
+   ],
+   "watch_outs": [
+    "Fill level and speed are not free parameters: segregation patterns in a drum change at roughly 7.5 rpm, 7.9 to 19 rpm and above 19.3 rpm at 50% capacity, and one study found circulation intensity at a minimum at 34% fill",
+    "Particle size ratio sets the limit, with one study well-mixed only up to a ratio of 4.45",
+    "Sampling is the weak evidence: most published work takes a few samples, while Muzzio et al. recommend at least 100 core samples per blend; Jin and Shen name this plainly as a limitation"
+   ],
+   "failure_modes": [
+    "Over-blending that de-mixes a blend that was uniform ten minutes earlier",
+    "Segregation in the transfer and hopper after a passing blend test, so content uniformity fails at the press",
+    "A simulation that agrees with a plant it does not represent: Lee et al. (2025) show coarse-grained discrete element models cutting runtime from 58 to 500 hours down to minutes with average mixing-index errors of 2.5 to 12.4% by mixer type, but their particles are spherical and non-cohesive and validation against experiment is left to future work"
+   ],
+   "control": "Fill level, speed, blend time and order of addition, with stratified sampling through the blender and, better, at the point of use. Near-infrared on the blender is now common; it measures the surface it can see, which is the point and the limitation.",
+   "safety": "Charging and discharging a blender is the classic dust-cloud and static case. Granular materials are opaque, which Jin and Shen name as the reason so few reliable measurement methods exist, so do not assume you can see a problem forming.",
+   "patents": {
+    "note": "Blender geometry is mature and largely out of patent; the live claims are in in-line monitoring and release-by-measurement schemes.",
+    "examples": []
+   },
+   "first_tests": [
+    "Size, shape and density ratios of every component against the free-flowing ones, before choosing a mixer",
+    "A segregation test on the finished blend (fluidisation and sifting), not only a blend uniformity test",
+    "Sampling plan with enough samples to see a trend, taken at the point of use as well as in the blender",
+    "A hold and transfer trial: blend, move, store, then re-test"
+   ],
+   "sources": [
+    "jin-2024",
+    "lee-2025",
+    "kosar-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Moisture or heat sensitive active, and the blend compacts at all",
+   "prefer": "roller-compaction-dry-granulation",
+   "why": "No water and no dryer, the shortest train, and the fewest variables to transfer between scales."
+  },
+  {
+   "if": "Cohesive or low-dose powder that will not compact dry, batch campaigns",
+   "prefer": "high-shear-wet-granulation",
+   "why": "Tolerates difficult powders, and every contract manufacturer already runs it. Size the dryer first."
+  },
+  {
+   "if": "Porous fast-dissolving granules wanted, or the same vessel must also coat",
+   "prefer": "fluid-bed-granulation",
+   "why": "Growth and drying in one step, with no wet transfer, at the cost of a narrower spray window."
+  },
+  {
+   "if": "One product, high volume, and a team willing to run and monitor a continuous line",
+   "prefer": "twin-screw-continuous-granulation",
+   "why": "Scales by time rather than vessel size, with a few seconds of wet state. The dryer, not the granulator, is the new step."
+  },
+  {
+   "if": "The particle itself must be engineered, or the compound will not crystallise usefully",
+   "prefer": "spray-drying-powder",
+   "why": "Size, shape and solid form come from the drying path. Budget for an amorphous stability programme."
+  },
+  {
+   "if": "A size specification below about 10 microns, especially for inhalation",
+   "prefer": "milling-micronisation",
+   "why": "Jet milling reaches it without media contamination. Expect amorphisation, poor flow and falling yield."
+  },
+  {
+   "if": "Content uniformity is the specification that is failing",
+   "prefer": "blending-segregation-control",
+   "why": "The defect is usually after the blender, not in it. Test segregation and sample at the point of use."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Truly continuous drying of wet granules",
+   "why_thin": "Portier et al. (2021) report few published studies on continuous drying; most continuous lines still dry in batch or semi-batch steps, which makes the dryer the real limit on continuous granulation.",
+   "source": "portier-2021"
+  },
+  {
+   "idea": "Long-run behaviour of continuous granulators: dead zones and residual material",
+   "why_thin": "Portier et al. call long-run performance, dead zones and residual material poorly characterised, and most published runs are short.",
+   "source": "portier-2021"
+  },
+  {
+   "idea": "Predicting drying in a wet fluidised bed",
+   "why_thin": "Askarishahi et al. (2023) find no robust model for the modified solids rheology of a wet bed, continuous-film assumptions that overpredict drying, and surface-area models that need fitting; one widely used encapsulation assumption was never validated.",
+   "source": "askarishahi-2023"
+  },
+  {
+   "idea": "Mixer design optimisation and tumblers other than rotating drums",
+   "why_thin": "Jin and Shen (2024) note that high experimental costs leave optimal mixer design largely unexplored, and that few experimental or simulation studies exist for tumbler mixers other than rotating drums.",
+   "source": "jin-2024"
+  },
+  {
+   "idea": "Coarse-grained discrete element models for cohesive, non-spherical powders",
+   "why_thin": "Lee et al. (2025) achieve large speed-ups but only with spherical, non-cohesive particles of identical properties; cohesion, angularity and experimental validation are left to future work.",
+   "source": "lee-2025"
+  },
+  {
+   "idea": "Machine learning for spray-dried particle attributes",
+   "why_thin": "Wahab et al. (2025) report prediction errors of 7.7 to 18.6% for particle size and note the models need large high-quality datasets, cannot evaluate new parameters and do not account for process uncertainty.",
+   "source": "wahab-2025"
+  },
+  {
+   "idea": "Dust explosion data that transfers between test vessels",
+   "why_thin": "Kosar et al. (2024) measured about 0.5 bar higher maximum pressure and 10 to 12 bar m/s higher Kst in a 20 L sphere than in a 365 L chamber on the same dusts, attributed it to the igniter cloud and dispersion, and did not resolve it.",
+   "source": "kosar-2024"
+  },
+  {
+   "idea": "Scale transfer of roller compaction between machines",
+   "why_thin": "Marinko et al. (2025) converted roll settings between two compactors with an in-house regression and name the added uncertainty; they also could not reproducibly measure ribbon envelope density for one of their two mixtures.",
+   "source": "marinko-2025"
+  }
+ ],
+ "source_list": {
+  "portier-2021": {
+   "title": "Continuous Twin Screw Granulation: A Review of Recent Progress and Opportunities in Formulation and Equipment Design",
+   "publisher": "Pharmaceutics 13(5) 668 (Portier, Vervaet and Vanhoorne), doi 10.3390/pharmaceutics13050668",
+   "year": 2021,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8148523/"
+  },
+  "marinko-2025": {
+   "title": "Effects of Roller Compaction on Dissolution of Granules and Tablets Captured in the Development of Two Real Pharmaceutical Formulations",
+   "publisher": "AAPS PharmSciTech 26, 225 (Marinko et al.), doi 10.1208/s12249-025-03217-1",
+   "year": 2025,
+   "url": "https://link.springer.com/article/10.1208/s12249-025-03217-1"
+  },
+  "askarishahi-2023": {
+   "title": "Challenges in the Simulation of Drying in Fluid Bed Granulation",
+   "publisher": "Processes 11, 569 (Askarishahi, Salehi and Radl), doi 10.3390/pr11020569",
+   "year": 2023,
+   "url": "https://www.mdpi.com/2227-9717/11/2/569"
+  },
+  "wahab-2025": {
+   "title": "Recent Developments in Pharmaceutical Spray Drying: Modeling, Process Optimization, and Emerging Trends with Machine Learning",
+   "publisher": "Pharmaceutics 17(12) 1605 (Wahab et al.), doi 10.3390/pharmaceutics17121605",
+   "year": 2025,
+   "url": "https://www.mdpi.com/1999-4923/17/12/1605"
+  },
+  "jin-2024": {
+   "title": "Current Progress of Experimental and Simulation Work of Mixing Processes in Particulate Systems",
+   "publisher": "KONA Powder and Particle Journal 41, 151-171 (Jin and Shen), doi 10.14356/kona.2024015",
+   "year": 2024,
+   "url": "https://www.jstage.jst.go.jp/article/kona/41/0/41_2024015/_html/-char/en"
+  },
+  "lee-2025": {
+   "title": "Comparative Study to Evaluate Mixing Efficiency of Very Fine Particles",
+   "publisher": "Applied Sciences 15, 8712 (Lee et al.), doi 10.3390/app15158712",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2076-3417/15/15/8712"
+  },
+  "kosar-2024": {
+   "title": "Study of the Safety Characteristics of Different Types of Pepper Powder (Capsicum L.)",
+   "publisher": "Fire 7, 229 (Kosar et al.), doi 10.3390/fire7070229",
+   "year": 2024,
+   "url": "https://www.mdpi.com/2571-6255/7/7/229"
+  },
+  "ribeiro-2025": {
+   "title": "Comminution technologies in the pharmaceutical industry: a comprehensive review with recent advances",
+   "publisher": "Reviews in Chemical Engineering 41(1) (Ribeiro et al.), doi 10.1515/revce-2024-0059",
+   "year": 2025,
+   "url": "https://www.degruyterbrill.com/document/doi/10.1515/revce-2024-0059/html?lang=en"
+  }
+ }
+}

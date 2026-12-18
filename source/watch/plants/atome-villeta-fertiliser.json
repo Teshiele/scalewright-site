@@ -1,0 +1,66 @@
+{
+ "slug": "atome-villeta-fertiliser",
+ "name": "Project Villeta green fertiliser plant",
+ "org": "ATOME PLC",
+ "tech": "Water electrolysis on hydropower, then ammonia and calcium ammonium nitrate",
+ "sector": "chemicals",
+ "country": "Paraguay",
+ "place": "Villeta",
+ "lat": -25.51,
+ "lon": -57.55,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "260,000 t/y of low-carbon calcium ammonium nitrate",
+ "target": "Full production by October 2029, with all output sold to Yara under a 10-year take-or-pay agreement",
+ "watch": [
+  "financing",
+  "timing",
+  "unit-economics",
+  "market"
+ ],
+ "why": "A first-of-a-kind industrial-scale green fertiliser plant that solved the problem most green ammonia projects die on: it has one buyer for 100 per cent of output for ten years, and hydropower instead of intermittent renewables.",
+ "updates": [
+  {
+   "date": "2026-04-24",
+   "status": "planned",
+   "text": "ATOME announced a final investment decision for Villeta, subject to shareholder approval expected in May 2026: USD 665 million in all, USD 420 million of debt led by IDB Invest and IFC and USD 245 million of equity led by Hy24, with IFC, Sudameris Bank and ATOME. Capacity was given as 260,000 t/y of calcium ammonium nitrate on hydroelectric baseload power, construction to begin shortly after approval and full production targeted for October 2029.",
+   "src": [
+    "uh-2026"
+   ]
+  },
+  {
+   "date": "2026-05-07",
+   "status": "planned",
+   "text": "The debt package was reported as IDB Group, IFC, the European Investment Bank, FMO and the Green Climate Fund, and the equity as Hy24 with IFC, KfW DEG, IFDK, an EU-backed guarantee, Sudameris Bank and ATOME. Yara International holds a 10-year take-or-pay agreement for 100 per cent of output. Construction was expected shortly; full production stays projected for October 2029.",
+   "src": [
+    "ae-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "uh-2026",
+   "title": "Atome prevé invertir USD 665 millones para planta en Villeta",
+   "publisher": "Última Hora",
+   "date": "2026-04-24",
+   "url": "https://www.ultimahora.com/atome-preve-invertir-usd-665-millones-para-planta-en-villeta"
+  },
+  {
+   "id": "ae-2026",
+   "title": "ATOME’s Paraguay project reaches FID",
+   "publisher": "Ammonia Energy Association",
+   "date": "2026-05-07",
+   "url": "https://ammoniaenergy.org/articles/atomes-paraguay-project-reaches-fid/"
+  }
+ ],
+ "vendor": "Capacity, cost and the 2029 production date come from the developer's announcements; the financing parties are named in both sources.",
+ "seats": {
+  "investor": "USD 665 million with USD 420 million of development-bank debt and a ten-year take-or-pay offtake for all output. The risk left is construction and start-up, not demand.",
+  "board": "FID in April 2026, full production targeted October 2029: three and a half years of spend before revenue. Check what the offtake says if start-up slips.",
+  "cto-founder": "Siting it on hydropower baseload removes the intermittency that forces oversized electrolysers and storage. The scarce input here was firm cheap power, not technology.",
+  "engineer": "Electrolysis into ammonia into CAN on one site. The interface to watch is turndown: an ammonia loop dislikes the swings an electrolyser passes on.",
+  "scientist": "Nothing here is novel chemistry. The novelty is the first time this chain runs at industrial scale on renewable power, so the data will be operating data.",
+  "policy": "Five public lenders and an EU guarantee are carrying the debt of a first-of-a-kind in a country with surplus hydropower. It is a test of whether that structure builds plants."
+ },
+ "checked": "2026-12-17"
+}

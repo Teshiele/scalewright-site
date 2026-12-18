@@ -1,0 +1,66 @@
+{
+ "slug": "nasarawa-lithium-plant",
+ "name": "Diamond New Energy lithium processing plant",
+ "org": "Jiuling Lithium and Canmax Technologies, with the Nasarawa State Government",
+ "tech": "Lithium ore mining and processing into concentrate",
+ "sector": "water-minerals",
+ "country": "Nigeria",
+ "place": "Nasarawa State",
+ "lat": 8.54,
+ "lon": 7.71,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "6,000 t/day of lithium ore, about 3 million t/y",
+ "target": "Keep more of the value of Nigerian lithium in the country, as a step towards battery materials",
+ "watch": [
+  "policy",
+  "market",
+  "feedstock",
+  "unit-economics"
+ ],
+ "why": "A first plant of its kind in a new region: Nigeria processing its own lithium ore rather than exporting it raw. What it does not yet do is make a battery material, so the value capture everyone is talking about is still a few steps away.",
+ "updates": [
+  {
+   "date": "2026-07-08",
+   "status": "operating",
+   "text": "The plant opened in Nasarawa State, built by the Chinese companies Jiuling and Canmax at a cost of USD 250 million, with a stated capacity of 3 million metric tons of lithium ore a year. Nigeria's solid minerals minister is cited that Chinese companies put about USD 1.3 billion into Nigerian lithium processing capacity between 2023 and 2025.",
+   "src": [
+    "sem-2026"
+   ]
+  },
+  {
+   "date": "2026-07-09",
+   "status": "operating",
+   "text": "The Diamond New Energy plant at Endo, Nasarawa Local Government Area, was inaugurated by Vice-President Kashim Shettima. Capacity was given as 6,000 tonnes of lithium ore a day, about 3 million tonnes a year, for USD 250 million. The reporting is explicit that the plant's immediate role is not producing finished batteries; the state government hopes it leads to solar panel and battery manufacturing.",
+   "src": [
+    "in-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "sem-2026",
+   "title": "Nigeria opens $250m lithium processing plant",
+   "publisher": "Semafor",
+   "date": "2026-07-08",
+   "url": "https://www.semafor.com/article/07/08/2026/nigeria-opens-250m-lithium-processing-plant"
+  },
+  {
+   "id": "in-2026",
+   "title": "Nigeria opens Chinese-built $250mn lithium plant, targets leading role in battery supply chain",
+   "publisher": "Intellinews",
+   "date": "2026-07-09",
+   "url": "https://www.intellinews.com/nigeria-opens-chinese-built-250mn-lithium-plant-targets-leading-role-in-battery-supply-chain-453719/"
+  }
+ ],
+ "vendor": "Capacity and cost come from the owners and the state government as reported; no production figures are published. The map dot is placed on Nasarawa State, as the sources name the local government area but not a site location.",
+ "seats": {
+  "investor": "USD 250 million buys ore processing, not battery material. Value capture stops at concentrate until a refinery follows, so model the margin on concentrate.",
+  "board": "Both sources date the opening to July 2026 and neither gives an output figure. Treat capacity as a design number until a shipment is reported.",
+  "cto-founder": "The owners built processing next to the resource and left refining for later. That sequencing keeps capital small and the offtake simple.",
+  "engineer": "6,000 t/day of ore is a concentrator duty: crushing, grinding and separation. Grade variability and water supply decide whether nameplate is real.",
+  "scientist": "Ore mineralogy drives recovery here. Nothing in these sources describes the flowsheet or the concentrate grade being achieved.",
+  "policy": "A government pushed for in-country processing and got a concentrator. The next policy question is whether a refinery follows or the value still leaves as concentrate."
+ },
+ "checked": "2026-12-17"
+}

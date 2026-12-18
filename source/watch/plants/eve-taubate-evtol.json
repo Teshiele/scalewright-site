@@ -1,0 +1,67 @@
+{
+ "slug": "eve-taubate-evtol",
+ "name": "Taubate eVTOL plant",
+ "org": "Eve Air Mobility, with Embraer",
+ "tech": "Series assembly of four-passenger electric vertical take-off and landing aircraft in modular production lines, inside an expanded existing Embraer unit",
+ "sector": "mobility",
+ "country": "Brazil",
+ "place": "Taubate, Sao Paulo state",
+ "lat": -23.03,
+ "lon": -45.56,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "An initial 120 aircraft a year, expandable in four independent modules to 480 a year depending on how the urban air mobility market develops (company, 2026)",
+ "target": "Bring the first module into commercial operation by the end of 2028",
+ "watch": [
+  "market",
+  "timing",
+  "financing",
+  "ramp-up",
+  "policy"
+ ],
+ "why": "A first production plant for a vehicle class that has no certified product and no operating market, and a clear record of what that does to a schedule: first production models were expected from 2026 when the site was announced in 2023, and the first line is now expected to begin commercial operation at the end of 2028. The modular design is an explicit admission that demand, not the plant, sets the pace.",
+ "updates": [
+  {
+   "date": "2023-07-26",
+   "status": "planned",
+   "text": "Embraer announced the plant for Taubate in Sao Paulo state, about 140 km from the city of Sao Paulo, to be built inside an existing Embraer unit that will be expanded, subject to final approval from Brazilian authorities. The schedule given was prototype assembly in 2023, flight testing from 2024 and first production models from 2026. The aircraft is designed to carry four passengers with a range of about 100 km, and Eve said it already held orders for almost 3,000 aircraft. No investment or capacity figure was given, and the Taubate city government spoke of skilled jobs without a count.",
+   "src": [
+    "ipea-2023"
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "status": "planned",
+   "text": "Eve set out a plant designed for an initial 120 aircraft a year, expandable in four independent modules to 480 a year, with commercial operation of the first line expected by the end of 2028 and the next three modules depending on the urban air mobility market developing. The company plans to supply the site entirely with renewable energy without yet saying how, with free-market contracts, self-generation or renewable certificates among the options. The report notes Eve spent R$1.07bn on research and development in 2025, which is company spending rather than plant capital cost.",
+   "src": [
+    "ce-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ipea-2023",
+   "title": "Embraer anuncia nova fabrica de carro voador no interior de Sao Paulo",
+   "publisher": "Centro de Pesquisa em Ciencia, Tecnologia e Sociedade, Ipea",
+   "date": "2023-07-26",
+   "url": "https://www.ipea.gov.br/cts/en/central-de-conteudo/noticias/noticias/369-embraer-anuncia-nova-fabrica-de-carro-voador-no-interior-de-sao-paulo"
+  },
+  {
+   "id": "ce-2026",
+   "title": "Eve projeta fabrica de eVTOLs em Taubate com energia 100% renovavel",
+   "publisher": "Cenario Energia",
+   "date": "2026-12-04",
+   "url": "https://cenarioenergia.com.br/2026/12/04/eve-projeta-fabrica-de-evtols-em-taubate-com-energia-100-renovavel/"
+  }
+ ],
+ "vendor": "The capacity figures, the order book of almost 3,000 aircraft, the renewable energy intention and the 2028 schedule are the company's own statements. No plant capital cost is published in either source.",
+ "seats": {
+  "investor": "Almost 3,000 orders were claimed in 2023 and the first line now opens at the end of 2028. Orders for an uncertified aircraft are intent, not revenue.",
+  "board": "Building inside an existing Embraer unit lowers the capital at risk and ties the schedule to a partner's site. Ask who controls the expansion decision.",
+  "cto-founder": "Four independent modules mean the plant can be right-sized after certification. That is the cheapest way to be wrong about demand.",
+  "engineer": "Assembly rate, not peak capacity, is the design driver: 120 aircraft a year is roughly one every two working days, which sets takt time and test capacity.",
+  "scientist": "Battery energy density and thermal management decide the 100 km range the aircraft is designed around, and both change what the line has to handle safely.",
+  "policy": "Certification by Brazil's regulator comes before any production rate. A plant with no certified product is a policy dependency as much as an industrial one."
+ },
+ "checked": "2026-12-17"
+}

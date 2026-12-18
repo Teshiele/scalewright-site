@@ -82,7 +82,7 @@ def load(sectors, fails, case_slugs):
 
 REGIONS = {  # order shown on the chips
  'North America': ['United States', 'Canada', 'Mexico'],
- 'Latin America': ['Brazil', 'Chile', 'Argentina', 'Colombia', 'Peru', 'Uruguay', 'Costa Rica'],
+ 'Latin America': ['Brazil', 'Chile', 'Argentina', 'Colombia', 'Peru', 'Uruguay', 'Paraguay', 'Costa Rica'],
  'Europe': ['Sweden', 'Iceland', 'Norway', 'Finland', 'Denmark', 'Germany', 'France', 'Netherlands', 'Belgium', 'Spain', 'Portugal', 'Italy', 'United Kingdom', 'Ireland', 'Austria', 'Switzerland', 'Poland', 'Czechia', 'Hungary', 'Romania', 'Greece', 'Slovakia', 'Estonia', 'Lithuania', 'Latvia'],
  'Africa': ['Namibia', 'South Africa', 'Morocco', 'Egypt', 'Kenya', 'Mauritania', 'Nigeria', 'Ghana', 'Tunisia', 'Ethiopia', 'Rwanda', 'Senegal'],
  'Asia': ['China', 'India', 'Japan', 'South Korea', 'Taiwan', 'Indonesia', 'Malaysia', 'Singapore', 'Thailand', 'Vietnam', 'Philippines', 'Kazakhstan', 'Uzbekistan', 'Pakistan', 'Bangladesh', 'Turkey', 'Israel', 'Jordan'],

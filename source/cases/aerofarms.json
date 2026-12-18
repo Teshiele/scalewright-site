@@ -1,103 +1,111 @@
 {
- "slug": "aerofarms",
- "title": "AeroFarms: vertical farming costs meet grocery prices",
- "org": "AeroFarms",
- "tech": "Indoor vertical farming of leafy greens with aeroponics and LED lighting",
- "sector": "food-ag",
- "country": "United States",
- "years": "2004–2023",
- "stage": "plant-two",
- "gate": "E",
- "gates_at_risk": [],
- "outcome": "setbacks",
- "failures": [
-  "unit-economics",
-  "financing"
- ],
- "roles": [
-  "investor",
-  "board",
-  "engineer",
-  "cto-founder"
- ],
- "topics": [
-  "money",
-  "customers"
- ],
- "summary": "AeroFarms grew leafy greens indoors under LED lights with a mist-based system and was one of the best-known vertical farming companies. A planned stock market listing through a SPAC was called off in 2022. With high energy and building costs against grocery prices for greens, it filed for Chapter 11 in June 2023, closed some sites and emerged later that year focused on its large farm in Danville, Virginia.",
- "timeline": [
-  [
-   "2004",
-   "Founded; later moves its headquarters and farms to Newark, New Jersey."
+  "slug": "aerofarms",
+  "title": "AeroFarms: vertical farming costs meet grocery prices",
+  "org": "AeroFarms",
+  "tech": "Indoor vertical farming of leafy greens with aeroponics and LED lighting",
+  "sector": "food-ag",
+  "country": "United States",
+  "years": "2004–2023",
+  "stage": "plant-two",
+  "gate": "E",
+  "gates_at_risk": [],
+  "outcome": "setbacks",
+  "failures": [
+    "unit-economics",
+    "financing"
   ],
-  [
-   "2021",
-   "Announces a SPAC listing and a large new farm in Danville, Virginia."
+  "roles": [
+    "investor",
+    "board",
+    "engineer",
+    "cto-founder"
   ],
-  [
-   "2022",
-   "The SPAC deal is terminated."
+  "topics": [
+    "money",
+    "customers"
   ],
-  [
-   "June 2023",
-   "Files for Chapter 11 and closes its Newark farm."
+  "summary": "AeroFarms grew leafy greens indoors under LED lights with a mist-based system and was one of the best-known vertical farming companies. A planned stock market listing through a SPAC was called off in 2022. With high energy and building costs against grocery prices for greens, it filed for Chapter 11 in June 2023, closed some sites and emerged later that year focused on its large farm in Danville, Virginia.",
+  "timeline": [
+    [
+      "2004",
+      "Founded; later moves its headquarters and farms to Newark, New Jersey."
+    ],
+    [
+      "2021",
+      "Announces a SPAC listing and a large new farm in Danville, Virginia."
+    ],
+    [
+      "2022",
+      "The SPAC deal is terminated."
+    ],
+    [
+      "June 2023",
+      "Files for Chapter 11 and closes its Newark farm."
+    ],
+    [
+      "2023",
+      "Emerges from bankruptcy with a new chief executive, focused on Danville."
+    ]
   ],
-  [
-   "2023",
-   "Emerges from bankruptcy with a new chief executive, focused on Danville."
-  ]
- ],
- "lessons": [
-  "Energy cost per kilogram is the number that decides indoor farming.",
-  "Premium positioning must survive the grocery shelf price.",
-  "Funding plans tied to a single listing route are fragile."
- ],
- "questions": [
-  "What is our energy cost per unit of product, and how does it move with power prices?",
-  "Will buyers pay our premium at the shelf, week after week?",
-  "What is our plan B if our main funding route closes?"
- ],
- "lesson": "Energy cost per kilogram decides indoor farming.",
- "chapters": [
-  17,
-  15,
-  11
- ],
- "tools": [
-  "tea"
- ],
- "keywords": [
-  "vertical farming",
-  "indoor farming",
-  "controlled environment agriculture",
-  "aeroponics",
-  "LED",
-  "leafy greens",
-  "energy cost",
-  "SPAC",
-  "bankruptcy"
- ],
- "sources": [
-  {
-   "title": "AeroFarms files for Chapter 11 bankruptcy protection",
-   "publisher": "Food Dive",
-   "date": "2023",
-   "url": "https://www.fooddive.com/news/aerofarms-files-chapter-11-bankruptcy-protection/652598/"
-  },
-  {
-   "title": "AeroFarms emerges from Ch. 11 with new CEO, focus on VA farm",
-   "publisher": "AgFunderNews",
-   "date": "2023",
-   "url": "https://agfundernews.com/aerofarms-emerges-from-ch-11-as-its-virginia-based-indoor-farm-nears-profitability"
-  },
-  {
-   "title": "AeroFarms bankruptcy filing illustrates trials of vertical farming industry",
-   "publisher": "CoStar",
-   "date": "2023",
-   "url": "https://costar.com/article/1859958548/aerofarms-bankruptcy-filing-illustrates-trials-of-vertical-farming-industry"
+  "lessons": [
+    "Energy cost per kilogram is the number that decides indoor farming.",
+    "Premium positioning must survive the grocery shelf price.",
+    "Funding plans tied to a single listing route are fragile."
+  ],
+  "questions": [
+    "What is our energy cost per unit of product, and how does it move with power prices?",
+    "Will buyers pay our premium at the shelf, week after week?",
+    "What is our plan B if our main funding route closes?"
+  ],
+  "lesson": "Energy cost per kilogram decides indoor farming.",
+  "chapters": [
+    17,
+    15,
+    11
+  ],
+  "tools": [
+    "tea"
+  ],
+  "keywords": [
+    "vertical farming",
+    "indoor farming",
+    "controlled environment agriculture",
+    "aeroponics",
+    "LED",
+    "leafy greens",
+    "energy cost",
+    "SPAC",
+    "bankruptcy"
+  ],
+  "sources": [
+    {
+      "title": "AeroFarms files for Chapter 11 bankruptcy protection",
+      "publisher": "Food Dive",
+      "date": "2023",
+      "url": "https://www.fooddive.com/news/aerofarms-files-chapter-11-bankruptcy-protection/652598/"
+    },
+    {
+      "title": "AeroFarms emerges from Ch. 11 with new CEO, focus on VA farm",
+      "publisher": "AgFunderNews",
+      "date": "2023",
+      "url": "https://agfundernews.com/aerofarms-emerges-from-ch-11-as-its-virginia-based-indoor-farm-nears-profitability"
+    },
+    {
+      "title": "AeroFarms bankruptcy filing illustrates trials of vertical farming industry",
+      "publisher": "CoStar",
+      "date": "2023",
+      "url": "https://costar.com/article/1859958548/aerofarms-bankruptcy-filing-illustrates-trials-of-vertical-farming-industry"
+    },
+    {
+      "title": "AeroFarms Emerges Fully Funded from Chapter 11",
+      "publisher": "AeroFarms, Inc. (GlobeNewswire press release)",
+      "date": "2023-09-18",
+      "url": "https://markets.financialcontent.com/concordmonitor/article/gnwcq-2023-9-18-aerofarms-emerges-fully-funded-from-chapter-11"
+    }
+  ],
+  "checked": "2026-12-15",
+  "gate_note": "At scale, the cost per kilogram did not meet the price buyers would pay.",
+  "metrics": {
+    "note": "No cost, capital or capacity figure is coded: the public record does not give them. AeroFarms’ own press release of 18 September 2023 on emerging from Chapter 11 (case 23-10737) names no dollar amount for the new money or the debt reduction, saying only that the balance sheet was substantially strengthened and that the investment was enough to reach profitability at its Danville, Virginia farm. The release states that Danville began shipping in September 2022, that an automation project had raised throughput, and that the ramp-up was targeted for completion by the end of 2023; it gives no throughput number, so ramp_months and nameplate are left out."
   }
- ],
- "checked": "2026-12-15",
- "gate_note": "At scale, the cost per kilogram did not meet the price buyers would pay.",
- "metrics": {}
 }

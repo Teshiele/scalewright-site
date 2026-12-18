@@ -1,0 +1,574 @@
+{
+ "family": "electrosynthesis-co2",
+ "title": "Electrosynthesis and CO2 electroreduction",
+ "challenge": "Keep current density, selectivity and electrode life at industrial area.",
+ "industries": [
+  "chemicals",
+  "carbon",
+  "fuels",
+  "hydrogen"
+ ],
+ "updated": "2026-12-17",
+ "why_it_matters": "This is the family where the lab result and the plant result diverge furthest, because almost every reported number comes from a cell of a few square centimetres. NREL's review of carbon corrosion in low-temperature CO2 electrolysis puts the whole low-temperature field at a technology readiness level of about 3 to 5, notes that most membrane electrode assembly studies report under 100 hours of operation while techno-economic models assume lifetimes above four years, and tabulates the largest demonstrated stacks as roughly 600 cm2 and 1 kg CO2/day (Det Norske Veritas), about 3,000 cm2 and about 10 kg CO2/day (Siemens with Evonik), against about 4,500 kg CO2/day for the Haldor Topsoe solid oxide route. The economics are electricity economics: in the air-to-syngas techno-economic study, electricity price drives about 45 to 46 per cent of syngas cost and the electrolysers are 28 to 30 per cent of installed capital, while the CO2 electrolyser's own technical parameters (faradaic efficiency, single-pass conversion, area) each move the answer far less. Two physical facts decide most route choices before any of that: carbonate formation carries more than half the feed CO2 to the anode in a conventional monopolar cell, and the gas diffusion electrode has a pressure window of about 40 to 80 mbar, which caps a flow-by cell at roughly 41 to 81 cm of height.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "mea-zero-gap-co",
+   "name": "Zero-gap membrane electrode assembly, CO2 to carbon monoxide",
+   "summary": "CO2 gas is fed to a silver-based cathode pressed directly against an anion-exchange membrane, with water or dilute anolyte on the other side; there is no liquid catholyte between gas and membrane, so the cell can be stacked like a fuel cell.",
+   "unit_ops": [
+    "CO2 clean-up and humidification",
+    "catalyst ink coating onto a gas diffusion layer",
+    "membrane electrode assembly build",
+    "stack assembly and compression",
+    "rectification and cell voltage control",
+    "cathode gas separation and CO2 recycle"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The architecture behind the only commercial-scale low-temperature plant. Twelve says its AirPlant One at Moses Lake, Washington opened on 10 June 2026 and is producing and selling on-spec E-Jet fuel and E-Naphtha, with Alaska Airlines and Microsoft as offtakers; the company publishes no capacity figure with units, calling it only commercial scale. NREL's survey tabulates Siemens with Evonik at about 3,000 cm2 of stack area and about 10 kg CO2/day.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "Three steps are genuinely new to almost every team that builds one: coating the cathode at web scale, holding the gas and liquid pressure balance across a large membrane, and recycling a cathode gas that is mostly unconverted CO2. The material balance is the weak point rather than the chemistry, because single-pass conversion in the published baseline is 27 per cent, so three quarters of the CO2 leaving the stack has to be separated and returned."
+   },
+   "strengths": [
+    "No liquid catholyte, so the flooding and pressure-window limit that caps flow-by cells does not apply in the same form and the membrane itself blocks electrolyte flooding",
+    "Stacks like a fuel cell, so the compression hardware, bipolar plates and rectifier practice transfer from a mature industry",
+    "The published baseline performance is genuinely industrial: 612 mA/cm2 total current density at about 90 per cent CO faradaic efficiency and 3.3 V, measured on a 100 cm2 cell"
+   ],
+   "watch_outs": [
+    "Carbonate crossover: in monopolar ion-exchange membrane systems more than half the feed CO2 is lost to the anode as (bi)carbonate and regenerated there, which is a CO2 recycle duty, not a rounding error",
+    "Cation crossover and (bi)carbonate accumulation can precipitate salts that block the gas channels; the cited solubility limits are 8.03 M for potassium carbonate and 3.62 M for potassium bicarbonate",
+    "Anode material is a hidden cost decision: a neutral-drifting anode needs platinum-group metal, and gigawatt-scale demand is described as prohibitive unless loading stays below 0.1 mg/cm2 or more than 90 per cent is recycled",
+    "Single-pass conversion of 27 per cent at baseline means the separation and recycle train, not the stack, sets much of the plant layout"
+   ],
+   "failure_modes": [
+    "Carbon corrosion at the anode when a carbon gas diffusion layer is used: measured mass loss per day of about 0.1 per cent at 1.0 V, 0.3 per cent at 1.2 V, 2.8 per cent at 1.6 V and 10.9 per cent at 2.0 V against Ag/AgCl, which is why industrial builders have moved to stainless steel or titanium anodes while most research still uses carbon",
+    "Salt crystallisation in the cathode flow field, starving part of the active area and shifting the current to hydrogen evolution",
+    "Membrane dry-out or local flooding making the current density uneven across a large plate, so cell voltage rises before efficiency visibly falls"
+   ],
+   "control": "Cell voltage and current density per cell, not per stack; cathode outlet composition by on-line gas chromatography so the CO:H2 ratio is a controlled variable rather than an outcome; differential pressure between gas and liquid compartments; anolyte conductivity and cation concentration as the salt-precipitation early warning; CO2 in the anode gas as the direct measure of carbonate loss.",
+   "safety": "Carbon monoxide is the product: odourless, toxic at low concentration and flammable, so the whole cathode side is a CO containment problem with fixed detection and a defined purge. Hydrogen is always a co-product at some faradaic efficiency, so the cathode gas is a flammable mixture by default. Dry catalyst powder handling at the ink stage, and stored electrical energy in a large rectifier.",
+   "patents": {
+    "note": "Crowded around the membrane electrode assembly itself and around plant-level control, with Twelve (formerly Opus 12) the most visible filer. Searching ionomer and membrane chemistry matters more than searching the stack geometry.",
+    "examples": [
+     {
+      "number": "US 11,124,886 B2",
+      "title": "Reactor with advanced architecture for the electrochemical reaction of CO2, CO, and other chemical compounds",
+      "assignee": "Opus 12 Inc, with University of California San Diego and Twelve Benefit Corp listed as current assignees; priority 2016, granted 2021",
+      "url": "https://patents.google.com/patent/US11124886"
+     },
+     {
+      "number": "US 11,512,403 B2",
+      "title": "System and method for carbon dioxide reactor control",
+      "assignee": "Twelve Benefit Corp (Opus 12 Incorporated as prior name); priority 2018, granted 2022",
+      "url": "https://patents.google.com/patent/US11512403"
+     },
+     {
+      "number": "WO 2024/097216 A3",
+      "title": "CO2 electrolysis plant",
+      "assignee": "Twelve Benefit Corp; priority 2022, status shown as ceased",
+      "url": "https://patents.google.com/patent/WO2024097216A3/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure CO2 in the anode gas and turn it into a mass balance: what fraction of feed CO2 is leaving as carbonate-derived CO2 before any claim about conversion is made",
+    "Run the same membrane electrode assembly at 50, 200 and 600 mA/cm2 and record how faradaic efficiency and cell voltage move together, because the lab number is almost always taken at the low end",
+    "Hold one cell at the design current density for 500 hours with the anolyte not replenished, and weigh the anode gas diffusion layer before and after",
+    "Build one cell at full plate area before any stack: current density uniformity across a large plate is the thing that does not scale from 5 cm2"
+   ],
+   "sources": [
+    "almajed-2023-ees",
+    "ferrell-2024-sef",
+    "li-2024-natcomm",
+    "twelve-airplant-2026",
+    "baumgartner-2022-acssce"
+   ]
+  },
+  {
+   "id": "flow-by-gde-co",
+   "name": "Flow-by cell with a liquid catholyte behind a gas diffusion electrode",
+   "summary": "CO2 is fed as gas to the back of a porous gas diffusion electrode while liquid electrolyte flows on the front face, so the reaction happens at a three-phase boundary inside the electrode and the product can be collected in either phase.",
+   "unit_ops": [
+    "CO2 humidification",
+    "gas diffusion electrode fabrication with a microporous layer",
+    "catholyte circulation and pressure balancing",
+    "anolyte circulation",
+    "product separation from the liquid or gas stream"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The standard research and pilot configuration, and the one most published performance comes from. Baumgartner and colleagues measured seven commercial gas diffusion layers, all at about 1 mg Ag/cm2, at 200 mA/cm2, which they describe as industrially relevant; NREL's survey tabulates Det Norske Veritas at about 600 cm2 and 1 kg CO2/day.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 3,
+    "note": "The flooding behaviour is the new step: a cell that works at 5 cm2 does not work at 50 cm of height, and the reason is hydrostatic, not chemical. Treat the pressure-control system as a second new step, because the window is narrower than ordinary industrial pressure control."
+   },
+   "strengths": [
+    "The catholyte lets the local pH and cation environment be set and measured independently of the membrane, which is why it remains the best diagnostic configuration",
+    "Liquid products stay in a liquid stream that can be sampled, so the selectivity measurement is direct",
+    "Cheap to build and to change: electrode, membrane and electrolyte can each be swapped without rebuilding a stack"
+   ],
+   "watch_outs": [
+    "The flow-by pressure window, the gap between liquid breakthrough and gas breakthrough, is about 40 to 80 mbar on most commercial gas diffusion layers, which limits a flow-by cell to roughly 41 to 81 cm of height before hydrostatic head floods or blows through it; 50 mbar is about 51 cm of aqueous electrolyte",
+    "Material variability of plus or minus 14 mbar and real pressure-control accuracy make the usable height smaller still",
+    "The materials with the best CO faradaic efficiency above 50 per cent at 200 mA/cm2 all had cracked microporous layers and poor flooding resistance, so selectivity and scalability pull in opposite directions",
+    "Cracks in the microporous layer shrink the pressure window by about an order of magnitude"
+   ],
+   "failure_modes": [
+    "Progressive flooding during operation rather than at start-up: the crack-free Freudenberg H23C6 began with a window above 200 cm, degraded in service and flooded the gas compartment at 200 mA/cm2",
+    "Gas breakthrough into the catholyte, which stops being an electrode and becomes a sparger",
+    "Electrolyte weeping through to the gas channel, dissolving carbonate and blocking flow downstream"
+   ],
+   "control": "Differential pressure across the electrode measured continuously, not set and forgotten; electrode height treated as a design variable derived from the measured window of the specific lot of material; catholyte conductivity and pH; liquid breakthrough and gas breakthrough pressure measured on every incoming lot of gas diffusion layer, since substrate thickness and pore distribution move the window by tens of millibars.",
+   "safety": "Carbon monoxide and hydrogen in the cathode gas, as in any low-temperature CO2 cell. The specific hazard here is that flooding or breakthrough mixes a flammable gas stream with circulating electrolyte and can push liquid into gas headers, so relief and liquid knock-out matter more than in a zero-gap stack.",
+   "patents": {
+    "note": "Thinner than the membrane electrode assembly space. Most of the useful art is in the gas diffusion layer and microporous layer construction, much of it filed by fuel cell material suppliers rather than by CO2 companies, so search material suppliers' portfolios.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the pressure window on the actual lot of gas diffusion layer to be used, then convert it to a maximum electrode height in centimetres before drawing the cell",
+    "Repeat the window measurement after 100 hours of electrolysis, not only when the electrode is new",
+    "Image the microporous layer for cracks, since cracking costs about an order of magnitude of window",
+    "Compare the same catalyst in a zero-gap membrane electrode assembly: if the selectivity holds, the flow-by configuration is a diagnostic tool and not the plant route"
+   ],
+   "sources": [
+    "baumgartner-2022-acssce",
+    "ferrell-2024-sef"
+   ]
+  },
+  {
+   "id": "soec-co-electrolysis",
+   "name": "High-temperature solid oxide electrolysis, dry CO2 or CO2 and steam co-electrolysis",
+   "summary": "CO2, or CO2 with steam, is reduced in a ceramic cell at 600 to 850 degrees C, producing CO or syngas with an H2:CO ratio set by the feed, with oxide ions carrying the charge through the electrolyte.",
+   "unit_ops": [
+    "feed clean-up, above all sulphur removal",
+    "pre-heat and steam generation",
+    "cell and stack manufacture, tape casting and sintering",
+    "stack operation under thermal management",
+    "product cooling and separation",
+    "oxygen venting from the anode"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The most industrially advanced of these routes. Hauch and colleagues report that as of early 2020 the largest operating solid oxide electrolysis demonstration plant was at Salzgitter, Germany at 40 Nm3 H2/h, with six modules of 48 stacks of 30 cells each, and that demonstration plants at 720 Nm3/h hydrogen and commercial plants at 96 Nm3/h CO were planned for the following two years. NREL tabulates the Haldor Topsoe solid oxide route at about 4,500 kg CO2/day, an order of magnitude above any low-temperature stack in the same table.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "Ceramic manufacture counts as solids handling: tape casting and sintering thousands of identical thin ceramic layers is the part that behaves differently at volume. Balances are better understood than in the low-temperature routes because there is no carbonate loss, but the thermal integration is a new step for most teams."
+   },
+   "strengths": [
+    "No liquid electrolyte and no carbonate chemistry, so the CO2 loss mechanism that dominates low-temperature cells does not exist",
+    "Much higher current density at the thermoneutral point: about 1.5 A/cm2 at 1.29 V, against about 0.5 A/cm2 at 1.47 V for a PEM cell, with stack-level current densities up to 3 A/cm2 reported on non-precious-metal cells",
+    "Durability has been demonstrated, not projected: most stack tests degrade below 1 per cent per 1000 h in steam, CO2 or co-electrolysis mode, cell tests have approached three years and stack lifetimes approaching 2.5 years have been shown",
+    "Dynamic: a stack followed a wind profile for 1200 h with no extra degradation, and stacks can ramp from zero to 80 per cent load in milliseconds",
+    "The H2:CO ratio can be set by the feed, which removes a downstream shift step for Fischer-Tropsch or methanol"
+   ],
+   "watch_outs": [
+    "Sulphur impurities are critical in CO2 and co-electrolysis, so feed clean-up is a process step and not a utility",
+    "Carbon deposition is a live concern in CO2 and co-electrolysis depending on operating conditions and impurities",
+    "Scale is in cells, not area: typical stacks are 30 to 100 cells of about 100 cm2, cells up to 550 cm2 have been made, and a stack of 550 cm2 cells at 3 A/cm2 with 350 cells producing 240 Nm3/h is described as hypothetical",
+    "A methanol plant needs roughly 10,000 Nm3/h of hydrogen, so the gap between a demonstrated stack and a chemical plant is counted in hundreds of stacks",
+    "Capital cost figures of about 2,000 EUR/kW now, falling to about 1,000 EUR/kW by 2030 and 530 EUR/kW by 2050, are literature projections and should be used as projections"
+   ],
+   "failure_modes": [
+    "Nickel migration: at a fuel-electrode overpotential of about 300 mV the nickel network near the electrolyte breaks down and nickel migrates away, an irreversible loss the review calls the key unresolved issue",
+    "Silica-containing glass phases blocking active sites on the fuel electrode, the main source of degradation",
+    "Oxygen bubble formation inside the electrolyte near LSM-based oxygen electrodes at high current, causing irreversible resistance growth",
+    "Thermal cycling: ceramic-supported cells withstand about 150 thermal cycles against more than 2500 for metal-supported cells, which makes restart frequency a design input",
+    "Balance of plant, not the stack: failures in compressors, heaters and power supplies now cause most system shutdowns"
+   ],
+   "control": "Fuel-electrode overpotential held below the nickel migration threshold rather than chasing maximum current; area-specific resistance tracked over time as the single best health indicator, with initial values having fallen from 0.71 to 0.27 ohm cm2 at 750 degrees C over about 15 years; sulphur at the inlet; temperature profile across the stack; number and rate of thermal cycles logged as a consumed-life counter.",
+   "safety": "High temperature and hot oxygen on the anode side. Carbon monoxide at temperature in the product stream. Carbon deposition is both a performance and a blockage hazard. Rapid load changes are possible electrically but put thermal stress into ceramics, so the safety case has to cover trip and restart, not only steady operation.",
+   "patents": {
+    "note": "Older and more institutional than the low-temperature space: cell and stack art sits with the established solid oxide companies and with universities, and the newer filings cover integration of the stack with downstream synthesis rather than the cell itself.",
+    "examples": [
+     {
+      "number": "US 10,336,944 B2",
+      "title": "Direct synthesis of hydrocarbons from co-electrolysis solid oxide cell",
+      "assignee": "University of South Carolina; priority 2016, filed 2017, status shown as active",
+      "url": "https://patents.google.com/patent/US10336944B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure sulphur in the real feed, not the specification feed, and prove the clean-up before any stack is committed",
+    "Run one stack through the number of thermal cycles the plant will actually impose, including unplanned trips, and compare with the roughly 150 cycles reported for ceramic-supported cells",
+    "Track area-specific resistance weekly and extrapolate: a degradation rate below 1 per cent per 1000 h still has to be measured on your own feed",
+    "Count the stacks needed for the real product rate before choosing this route, using the published 1 to 3 Nm3/h per typical stack"
+   ],
+   "sources": [
+    "hauch-2020-science",
+    "ferrell-2024-sef"
+   ]
+  },
+  {
+   "id": "co2-to-formate",
+   "name": "CO2 to formate or formic acid in a liquid-product cell",
+   "summary": "CO2 is reduced at a tin, bismuth or lead-based cathode to formate, which stays in the liquid stream and can be drawn off as a concentrated salt or acidified to formic acid, so no gas separation is needed on the product side.",
+   "unit_ops": [
+    "CO2 feed and humidification",
+    "gas diffusion electrode fabrication",
+    "cell or stack operation at ambient temperature and pressure",
+    "formate concentration",
+    "acidification or salt recovery",
+    "water removal"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "OCOchem announced on 3 June 2025 that it had commissioned a pilot making hydrogen formate and potassium formate from CO2 and water: a 4-cell stack with 1.5 m2 of gas diffusion electrode area per cell, 60 tons a year of formate, in a USD 5 million facility, operating at ambient temperature and pressure and installed in under six weeks after offsite fabrication. The company claims these are the world's largest CO2 electrolyser cells, about 20 times larger than current fuel cell and hydrogen electrolyser cells, with formate concentration above 35 per cent; those are company claims, and the 7.2 tons of CO2 removed or avoided per ton of formate is attributed to the analyst EcoEngineers without a published method.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 3,
+    "note": "The product concentration step is the new one. A dilute formate stream is cheap to make and expensive to finish, so the water removal and acidification duty is where the cost lands, and it is usually the part the lab never built."
+   },
+   "strengths": [
+    "The product leaves in the liquid phase, so there is no flammable cathode gas separation and the measurement of selectivity is a titration rather than a chromatograph",
+    "Ambient temperature and pressure operation, which keeps the containment ordinary",
+    "The largest demonstrated electrode area in the low-temperature field: 1.5 m2 a cell against the hundreds of square centimetres tabulated for CO routes",
+    "Formate and formic acid have existing markets and existing handling practice, so the offtake conversation is about price, not about qualification"
+   ],
+   "watch_outs": [
+    "Product concentration is the economics: a stream below a few tens of per cent formate carries a large water removal duty, which is why the company quotes concentration above 35 per cent as a headline",
+    "Carbonate chemistry applies here as in every alkaline or neutral low-temperature cell, so CO2 loss to the anode has to be measured",
+    "Cation crossover accumulates in the product, so the salt form and purity specification have to be agreed with the buyer before the cell chemistry is fixed",
+    "Cathode metals in this family, including lead-based catalysts, carry their own regulatory and worker exposure consequences"
+   ],
+   "failure_modes": [
+    "Faradaic efficiency drifting to hydrogen as the catholyte pH moves, with no visible change in cell voltage",
+    "Catalyst dissolution and redeposition at the cathode, contaminating the product stream rather than only reducing performance",
+    "Flooding of the gas diffusion electrode, which in a liquid-product cell shows up as a dilution rather than a pressure alarm"
+   ],
+   "control": "Formate concentration on line rather than by batch sample; faradaic efficiency computed every shift from charge passed against formate made, so a drift to hydrogen is caught as a number; catholyte pH and cation concentration; CO2 in the anode gas; cathode metal concentration in the product as the catalyst-loss indicator.",
+   "safety": "Formic acid is corrosive and the concentrated acid is a skin and eye hazard. Hydrogen evolution at the cathode means a flammable gas is present even when the product is liquid. Where lead or other toxic cathode metals are used, dissolution into the product is a product-safety as well as a worker-exposure question.",
+   "patents": {
+    "note": "Spread across catalyst composition, membrane and the downstream concentration and acidification train, with the concentration art often the more valuable half. Search the finishing steps, not only the cell.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the product concentration leaving the cell, then cost the water removal to the buyer's specification before believing any cost per tonne",
+    "Analyse the product for cathode metal and for crossed-over cations at the start and after 500 hours",
+    "Measure CO2 in the anode gas, because formate routes are as exposed to carbonate loss as CO routes",
+    "Run one full-area cell rather than four small ones: the 1.5 m2 claim is the interesting part of the pilot and the hardest to reproduce"
+   ],
+   "sources": [
+    "ocochem-2025-hp",
+    "li-2024-natcomm",
+    "ferrell-2024-sef"
+   ]
+  },
+  {
+   "id": "bipolar-acidic-cox",
+   "name": "Bipolar membrane or acidic cell to stop the carbonate loss",
+   "summary": "A bipolar membrane splits water inside the membrane, delivering protons to the cathode and hydroxide to the anode, so the anode stays alkaline enough for a non-precious anode while the cathode side converts (bi)carbonate back to usable CO2 instead of exporting it.",
+   "unit_ops": [
+    "CO2 feed",
+    "bipolar membrane electrode assembly build with a chosen ionomer",
+    "spacer or flow field design for local ionic transport",
+    "cell operation",
+    "cathode gas separation and recycle"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "No commercial example. The best-documented demonstration is Li, Lees, Ju, Burdyny and colleagues in Nature Communications in 2024, which reports a platinum-group-metal-free bipolar membrane electrode assembly reaching CO faradaic efficiency of 69.7 plus or minus 0.5 per cent at 50 mA/cm2 and 45.4 plus or minus 0.5 per cent at 200 mA/cm2 with 15 wt% Sustainion ionomer, against 53.5 plus or minus 4.2 per cent and 21.4 plus or minus 1.0 per cent with Nafion-based layers.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "Four new steps is not pessimism: the membrane, the ionomer, the local transport engineering and the recycle loop have each been demonstrated only at laboratory scale, and the published stability run already shows the selectivity falling. Treat any plan built on this route as research, not engineering."
+   },
+   "strengths": [
+    "It attacks the biggest material-balance loss in the family directly: more than half the feed CO2 lost as carbonate in a monopolar cell",
+    "It removes the platinum-group metal anode requirement, which matters because gigawatt-scale demand is described as prohibitive unless loading stays below 0.1 mg/cm2 or more than 90 per cent is recycled, and it allows nickel-based anodes",
+    "It avoids the alternative of replenishing potassium hydroxide at a rate comparable to the CO2 reduction rate, which is a consumable cost no plant wants",
+    "Reported CO2-to-CO utilisation of 80 to 90 per cent over 150 h with an unreplenished anolyte, with potassium crossover of about 0.21 per cent of ionic current and carbonate crossover under 0.774 per cent"
+   ],
+   "watch_outs": [
+    "Selectivity falls steeply with current density: 69.7 per cent CO at 50 mA/cm2 against 45.4 per cent at 200 mA/cm2 on the same assembly, which is the opposite of what a plant needs",
+    "Excess protons at the cathode promote hydrogen evolution, so the pH advantage and the selectivity penalty are the same mechanism seen from two sides",
+    "Acidic anolytes on their own, without a bipolar membrane, still need iridium-based anodes, so the platinum-group metal problem returns",
+    "The ionomer choice dominates: the CO limiting current density was about 41 mA/cm2 with Nafion and above 105 mA/cm2 with Sustainion, so the result belongs to the material, not to the architecture"
+   ],
+   "failure_modes": [
+    "Measured degradation of 0.36 per cent an hour over the published 150 h run at 100 mA/cm2, with CO faradaic efficiency falling from 73 to 30 per cent, so the cell ends the test making mostly hydrogen",
+    "Bipolar membrane delamination at the junction, after which water dissociation stops and the pH gradient collapses",
+    "Local transport losses when the spacer or flow field is changed: a hydrophilic spacer raised CO faradaic efficiency to 91 per cent at 50 mA/cm2 and 88 per cent at 100 mA/cm2, so the same membrane can look excellent or mediocre depending on what sits next to it"
+   ],
+   "control": "Faradaic efficiency measured as a time series, not as a single number, because the published degradation is in per cent an hour; CO2-to-CO utilisation computed from the anode gas; potassium and carbonate crossover quantified as a fraction of ionic current; cell voltage split across membrane and electrodes so that delamination is distinguishable from catalyst loss.",
+   "safety": "Carbon monoxide and hydrogen as in every low-temperature cell, with the added point that a degrading bipolar cell drifts towards hydrogen, so the flammability envelope of the cathode gas moves during the run and the detection set-point has to be chosen for the end of the run, not the start.",
+   "patents": {
+    "note": "Early and academic. Most of the art is in bipolar membrane construction and in ionomer chemistry, much of it held by membrane makers rather than by CO2 companies. Freedom to operate here is a question for a patent attorney, not for a process engineer.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the cell at the intended plant current density, not at 50 mA/cm2, and report the faradaic efficiency at the end of the run as well as the start",
+    "Repeat the test with a second ionomer, since the published difference between Nafion and Sustainion is larger than the difference between architectures",
+    "Measure carbonate and cation crossover directly rather than inferring them from the CO2 balance",
+    "Test the spacer and flow field as a variable in their own right, because they moved faradaic efficiency by more than twenty points"
+   ],
+   "sources": [
+    "li-2024-natcomm",
+    "almajed-2023-ees"
+   ]
+  },
+  {
+   "id": "tandem-co-to-c2",
+   "name": "Tandem route: CO2 to CO, then CO to ethylene, ethanol or acetate",
+   "summary": "The two reduction steps are separated: a first cell makes CO at high selectivity in a carbonate-free or recycled environment, and a second copper-based cell reduces the concentrated CO to two-carbon products, avoiding the carbonate loss and the competing pathways of direct CO2-to-C2 reduction.",
+   "unit_ops": [
+    "first-stage CO2 to CO cell",
+    "CO separation and drying",
+    "second-stage CO reduction cell with a copper catalyst",
+    "liquid and gas product separation",
+    "unreacted CO recycle"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "No plant. The industrial interest shows mainly in patents around turning electrolyser CO into a sellable molecule: Twelve's acetic acid patent describes making acetic acid from CO out of a CO2 electrolyser plus hydrogen from a water electrolyser, by way of methanol, with a heat integration loop.",
+   "rand": {
+    "new_steps_typical": 5,
+    "solids": false,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "Two electrochemical steps plus a CO separation between them is five new steps for almost any team, and the second cell is less proven than the first. The attraction is that each step can be optimised separately; the cost is that the plant has two of everything, including two failure modes for the same tonne of product."
+   },
+   "strengths": [
+    "The first stage can be run where CO selectivity is genuinely high, instead of compromising it to reach a two-carbon product in one cell",
+    "The second stage sees concentrated CO rather than dilute CO2, so the carbonate loss mechanism is absent from the step that is hardest to control",
+    "Products are higher value than CO, and the downstream chemistry to acetic acid or to fuels is already industrial",
+    "Each cell can be scaled and replaced on its own schedule"
+   ],
+   "watch_outs": [
+    "Two cells, two stacks, two rectifiers and a separation between them: the capital case has to beat a single cell by a wide margin, and electrolysers are already 28 to 30 per cent of installed cost in the published syngas analysis",
+    "Copper catalyst selectivity in the second stage is the least settled part of the whole family and no durable industrial number exists",
+    "The CO inventory between the two stages is a safety liability that the single-stage routes do not have",
+    "Any claim about this route at present rests on laboratory cells, so the RAND screen should be read as a warning rather than as a forecast"
+   ],
+   "failure_modes": [
+    "Second-stage selectivity drifting across a product slate, so the separation train designed for one product receives another",
+    "Copper restructuring under reduction conditions, changing selectivity without changing cell voltage",
+    "Carry-over of water or carbonate from the first stage poisoning the second"
+   ],
+   "control": "Full product slate by chromatography on the second stage, not just the target molecule; CO purity and water content between the stages; charge balance across both cells so that the overall faradaic efficiency to the sold product is a single reported number; copper surface characterisation before and after each long run.",
+   "safety": "A concentrated carbon monoxide inventory between the stages is the defining hazard: toxic, odourless and flammable, and present at a scale the single-stage routes avoid. Ethylene in the second-stage product is flammable with a wide range. Hydrogen is a co-product throughout.",
+   "patents": {
+    "note": "Most of the filing is downstream of the cell, on turning CO into a conventional product, rather than on the second reduction step itself. That is where a newcomer will meet existing art first.",
+    "examples": [
+     {
+      "number": "US 11,939,284 B2",
+      "title": "Acetic acid production",
+      "assignee": "Twelve Benefit Corp; priority 2022, granted 2024",
+      "url": "https://patents.google.com/patent/US11939284"
+     }
+    ]
+   },
+   "first_tests": [
+    "Prove the first stage alone at plant current density before building the second: a tandem plan built on an unproven first stage has two unknowns in series",
+    "Characterise the copper catalyst after 100 hours, because restructuring is the mechanism most likely to invalidate the selectivity case",
+    "Price the inter-stage CO separation and storage, including the safety case, against the capital saved by not forcing one cell to do both steps"
+   ],
+   "sources": [
+    "almajed-2023-ees",
+    "ferrell-2024-sef",
+    "li-2024-natcomm"
+   ]
+  },
+  {
+   "id": "cox-to-liquids-downstream",
+   "name": "Electrolyser plus conventional synthesis: CO or syngas into Fischer-Tropsch or methanol",
+   "summary": "The electrochemical step is deliberately kept to making syngas, and the molecule the customer buys is made in a proven thermocatalytic loop downstream, so the novelty is confined to one unit instead of being spread through the plant.",
+   "unit_ops": [
+    "CO2 capture and clean-up",
+    "electrolyser, low or high temperature, producing CO or syngas",
+    "H2:CO ratio adjustment",
+    "compression",
+    "Fischer-Tropsch or methanol synthesis loop",
+    "upgrading, fractionation and product finishing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "This is what the only commercial-scale plant actually is. Twelve says AirPlant One at Moses Lake, Washington opened on 10 June 2026, converting captured CO2, water and renewable electricity into E-Jet fuel meeting ASTM D7566 Annex A1 and into E-Naphtha; the company does not publish what the electrolysers output directly or the downstream steps, and the ASTM compliance, the up to 90 per cent lifecycle emissions reduction and the ten years of price predictability are company claims.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Confining the novelty to the electrolyser is the whole point of this route, and the RAND screen rewards it: the synthesis loop is proven, the balances are known from gas-to-liquids practice and the new steps are the electrolyser and the interface between a variable electrical feed and a loop that prefers steady state."
+   },
+   "strengths": [
+    "The product is specification-driven and the specification can be met by proven chemistry, which is why this route has a plant and the others do not",
+    "The H2:CO ratio becomes a controlled variable: in high-temperature co-electrolysis it is set by the feed, and in low-temperature cells it can be selected by reactor control rather than maximising CO",
+    "Capital and operating practice for the synthesis loop is public and bankable",
+    "An offtake conversation about a drop-in fuel needs no new qualification route"
+   ],
+   "watch_outs": [
+    "Electricity price dominates everything: about 45 to 46 per cent of syngas cost in the published analysis, with the future CO2 electrolysis case competing against reverse water gas shift only at roughly USD 28 to 42/MWh given USD 100/t capture cost and CO2 credits of USD 100 to 300/t",
+    "The honest comparator is not the incumbent fuel but reverse water gas shift with electrolytic hydrogen: at baseline the published syngas cost is about USD 1.09/kg for that route against about USD 1.25/kg for CO2 electrolysis, with a US reference syngas price of about USD 0.65/kg",
+    "Capture cost is a large and separate line: about USD 220/t at baseline, 24 to 30 per cent of syngas cost",
+    "A synthesis loop wants steady feed while renewable electricity does not, so either storage, grid firming or a turndown case has to be designed, not assumed",
+    "A cell voltage of about 2.00 V, roughly 73.5 per cent energy efficiency, is identified as what the electrolyser has to reach to compete, against 3.3 V in the published baseline"
+   ],
+   "failure_modes": [
+    "Syngas specification drift, above all inerts and oxygenates, poisoning the synthesis catalyst: the electrolyser is a new source of impurities the loop has never seen",
+    "Load following forcing the loop outside its window, so selectivity and catalyst life fall for reasons that originate two units upstream",
+    "The electrolyser's availability setting the plant's availability, since there is no second source of syngas"
+   ],
+   "control": "Syngas composition and impurity set measured continuously at the loop inlet, with a defined reject route; H2:CO ratio as a set point; electrolyser availability and ramp rate logged against loop upsets so the causal link is evidenced; electricity price as an operating variable, since it is the largest single term in the cost.",
+   "safety": "Conventional synthesis loop hazards at pressure and temperature, plus a carbon monoxide inventory upstream of them. The combination is well understood in gas-to-liquids practice; what is new is that the syngas source can trip in milliseconds, so the loop's response to a sudden loss of feed has to be designed for electrical, not thermal, dynamics.",
+   "patents": {
+    "note": "The art that matters is at the interface: plant-level control, integration of electrolyser with synthesis, and heat recovery between them. The synthesis chemistry itself is long out of patent.",
+    "examples": [
+     {
+      "number": "US 11,939,284 B2",
+      "title": "Acetic acid production",
+      "assignee": "Twelve Benefit Corp; priority 2022, granted 2024",
+      "url": "https://patents.google.com/patent/US11939284"
+     },
+     {
+      "number": "US 10,336,944 B2",
+      "title": "Direct synthesis of hydrocarbons from co-electrolysis solid oxide cell",
+      "assignee": "University of South Carolina; priority 2016, filed 2017",
+      "url": "https://patents.google.com/patent/US10336944B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the real electrolyser syngas, impurities included, over the synthesis catalyst for long enough to see poisoning, rather than testing the loop on bottled syngas",
+    "Model the plant at the electricity price the project will actually pay and compare against reverse water gas shift with electrolytic hydrogen, not against fossil product",
+    "Define the turndown and restart case for the synthesis loop against the electrolyser's real ramp behaviour",
+    "Treat the capture cost as a separate line in the model, since it is a quarter to a third of the answer"
+   ],
+   "sources": [
+    "almajed-2023-ees",
+    "twelve-airplant-2026",
+    "hauch-2020-science",
+    "nrel-co2u-electrochemical"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The product has to exist at commercial scale within a few years and must meet an existing specification",
+   "prefer": "cox-to-liquids-downstream",
+   "why": "It is the only configuration in this family with an operating commercial plant, because it confines the novelty to the electrolyser and buys the rest of the plant from proven practice."
+  },
+  {
+   "if": "Rate matters more than product variety and steady industrial duty is available",
+   "prefer": "soec-co-electrolysis",
+   "why": "It is an order of magnitude ahead on demonstrated throughput, about 4,500 kg CO2/day against about 10 kg/day for the largest low-temperature stack in the same survey, and it has no carbonate loss, but accept that scale is counted in stacks and that thermal cycling consumes cell life."
+  },
+  {
+   "if": "The target is carbon monoxide or syngas at low temperature and the team can own membrane and ionomer engineering",
+   "prefer": "mea-zero-gap-co",
+   "why": "The zero-gap architecture is the one that has reached a commercial plant at low temperature, and the membrane blocks the electrolyte flooding that limits flow-by cells, but the CO2 recycle duty from 27 per cent single-pass conversion has to be in the flowsheet from day one."
+  },
+  {
+   "if": "The work is still about catalyst and local environment rather than about a plant",
+   "prefer": "flow-by-gde-co",
+   "why": "The liquid catholyte lets pH and cation environment be set and measured independently, which makes it the best diagnostic cell, provided nobody mistakes it for the plant route: the pressure window caps the electrode at roughly half a metre of height."
+  },
+  {
+   "if": "A liquid product is acceptable and the buyer can take formate or formic acid",
+   "prefer": "co2-to-formate",
+   "why": "It removes the flammable product separation, runs at ambient conditions and has the largest demonstrated electrode area in the field at 1.5 m2 a cell, but the water removal to a saleable concentration is where the cost lands."
+  },
+  {
+   "if": "The project's economics fail on CO2 loss to the anode or on platinum-group metal",
+   "prefer": "bipolar-acidic-cox",
+   "why": "It is the route aimed squarely at both problems and it reports 80 to 90 per cent CO2-to-CO utilisation, but it is a laboratory result that lost more than half its selectivity in 150 hours, so fund it as research."
+  },
+  {
+   "if": "Two-carbon products are the goal",
+   "prefer": "tandem-co-to-c2",
+   "why": "Splitting the job into a proven CO step and a separate CO reduction step is the more controllable path, but with five new steps and no durable copper selectivity number it belongs in a laboratory programme with a staged decision, not in a plant schedule."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A gas diffusion electrode that is thin with a broad pore size distribution and a crack-free microporous layer, so selectivity and flooding resistance stop being a trade-off",
+   "why_thin": "Every commercial material measured gave either good CO faradaic efficiency above 50 per cent at 200 mA/cm2 with a cracked microporous layer and a pressure window below 50 mbar, or a better window with efficiency below 50 per cent. The authors propose the combined electrode as an ideal that might allow heights above 100 cm, and say the trade-off must be overcome before industrial electrolysers can be built.",
+   "source": "baumgartner-2022-acssce"
+  },
+  {
+   "idea": "Long-duration testing of low-temperature cells on the timescale the cost models assume",
+   "why_thin": "Most membrane electrode assembly studies report under 100 hours while techno-economic analyses assume lifetimes above four years, and carbon-based anodes are described as acceptable only for experiments under 100 hours. The gap between the measured and the assumed life is three and a half orders of magnitude.",
+   "source": "ferrell-2024-sef"
+  },
+  {
+   "idea": "Non-precious anodes that stay durable without replenishing alkali",
+   "why_thin": "Keeping a platinum-group-metal-free anode alkaline in a monopolar cell would require replenishing potassium hydroxide at a rate comparable to the CO2 reduction rate, and acidic anolytes still need iridium. The bipolar membrane answer works but degrades at 0.36 per cent an hour.",
+   "source": "li-2024-natcomm"
+  },
+  {
+   "idea": "Solving nickel migration in the solid oxide fuel electrode",
+   "why_thin": "At a fuel-electrode overpotential of about 300 mV the nickel network near the electrolyte breaks down and nickel migrates irreversibly. The review calls this the key unresolved issue, which means the highest-throughput route in the family has an unsolved life-limiting mechanism at exactly the overpotential a plant would like to use.",
+   "source": "hauch-2020-science"
+  },
+  {
+   "idea": "Published, audited mass and energy balances from an operating commercial plant",
+   "why_thin": "The one commercial-scale plant publishes no capacity figure with units and does not say what its electrolysers output directly; its emissions and price claims are company statements. Every number a newcomer can check still comes from a laboratory or a model.",
+   "source": "twelve-airplant-2026"
+  },
+  {
+   "idea": "Single-pass conversion high enough to shrink the recycle train",
+   "why_thin": "The published baseline is 27 per cent single-pass with a future scenario at 54 per cent, but the same analysis finds that faradaic efficiency, single-pass conversion and area each move the cost answer far less than electricity price does, so there is little pull on the parameter that most shapes the flowsheet.",
+   "source": "almajed-2023-ees"
+  }
+ ],
+ "source_list": {
+  "almajed-2023-ees": {
+   "title": "Evaluating the techno-economic potential of defossilized air-to-syngas pathways",
+   "publisher": "Energy & Environmental Science 16, 6127-6146 (Almajed, Guerra, Smith, Hodge and Somoza-Tornos), read as the NREL copy",
+   "year": 2023,
+   "url": "https://nrel.gov/docs/fy24osti/88273.pdf"
+  },
+  "ferrell-2024-sef": {
+   "title": "Carbon corrosion in low-temperature CO2 electrolysis systems",
+   "publisher": "Sustainable Energy & Fuels 8, 3266-3278 (Ferrell, Rasmussen and McNeary, National Renewable Energy Laboratory), read as the NREL copy",
+   "year": 2024,
+   "url": "https://nrel.gov/docs/fy24osti/90117.pdf"
+  },
+  "baumgartner-2022-acssce": {
+   "title": "Narrow Pressure Stability Window of Gas Diffusion Electrodes Limits the Scale-Up of CO2 Electrolyzers",
+   "publisher": "ACS Sustainable Chemistry & Engineering 10(14), 4683-4693 (Baumgartner, Koopman, Forner-Cuenca and Vermaas), read via PubMed Central",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9006256/"
+  },
+  "li-2024-natcomm": {
+   "title": "Local ionic transport enables selective PGM-free bipolar membrane electrode assembly",
+   "publisher": "Nature Communications 15, 8222 (Li, Lees, Ju and co-authors, Delft University of Technology), read via PubMed Central",
+   "year": 2024,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11413168"
+  },
+  "hauch-2020-science": {
+   "title": "Recent advances in solid oxide cell technology for electrolysis",
+   "publisher": "Science 370, eaba6118 (Hauch, Kungas, Blennow, Hansen, Hansen, Mathiesen and Mogensen), accepted version via DTU Orbit",
+   "year": 2020,
+   "url": "https://backend.orbit.dtu.dk/ws/files/222412294/Hauch_and_Kungas_et_al_Science_2020_Resubmission_file_20200717_PDF_1_.pdf"
+  },
+  "twelve-airplant-2026": {
+   "title": "AirPlant One opens in Moses Lake: America's first commercial E-Jet fuel plant begins operations",
+   "publisher": "Twelve, company announcement",
+   "year": 2026,
+   "url": "https://www.twelve.co/post/airplant-one-opens-in-moses-lake-america-s-first-commercial-e-jet-fuel-plant-begins-operations"
+  },
+  "ocochem-2025-hp": {
+   "title": "OCOchem commissions first pilot plant using multiple industrial scale cells to directly convert CO2 and water into organic molecules",
+   "publisher": "Hydrocarbon Processing, reporting OCOchem company statements",
+   "year": 2025,
+   "url": "https://hydrocarbonprocessing.com/news/2025/06/ocochem-commissions-first-pilot-plant-using-multiple-industrial-scale-cells-to-directly-convert-co2-and-water-into-organic-molecules/"
+  },
+  "nrel-co2u-electrochemical": {
+   "title": "Carbon Monoxide: electrochemical conversion pathway, CO2 utilization economics",
+   "publisher": "National Renewable Energy Laboratory",
+   "url": "https://www.nrel.gov/bioenergy/co2-utilization-economics/electrochemical-conversion-pathway"
+  }
+ }
+}

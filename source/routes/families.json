@@ -383,7 +383,7 @@
    "id": "perovskite-solar",
    "group": "forming",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Perovskite and tandem solar manufacturing",
    "challenge": "Turn record lab cells into modules that keep efficiency and pass durability tests.",
    "sectors": [
@@ -395,7 +395,7 @@
    "id": "semiconductor-fab",
    "group": "forming",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Semiconductor, compound semiconductor and photonics fabrication",
    "challenge": "Reach yield on larger wafers and new materials (SiC, GaN, photonics) at fab cost.",
    "sectors": [
@@ -406,7 +406,7 @@
    "id": "nanomaterials-carbon",
    "group": "particles",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Nanomaterials and advanced carbons (graphene, CNT, silicon anode, aerogels)",
    "challenge": "Make consistent material at tonnes, with dispersion, dust safety and a spec customers can qualify.",
    "sectors": [
@@ -418,7 +418,7 @@
    "id": "powder-processing",
    "group": "particles",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Powder handling, milling, blending and granulation",
    "challenge": "Keep powders flowing, blended and safe: the slow ramp-up risk RAND flagged in solids plants.",
    "sectors": [
@@ -446,7 +446,7 @@
    "id": "composites-ceramics",
    "group": "forming",
    "wave": 4,
-   "status": "queued",
+   "status": "deep",
    "title": "Composites, ceramics and solid electrolytes",
    "challenge": "Sinter or cure large, defect-free parts and films with tight dimensions.",
    "sectors": [
@@ -459,7 +459,7 @@
    "id": "nuclear-fuel-materials",
    "group": "minerals",
    "wave": 5,
-   "status": "queued",
+   "status": "deep",
    "title": "Advanced nuclear fuel and materials (HALEU, TRISO, molten salt)",
    "challenge": "Qualify fuel and materials under regulation, with a supply chain that barely exists.",
    "sectors": [
@@ -470,7 +470,7 @@
    "id": "direct-lithium-extraction",
    "group": "minerals",
    "wave": 5,
-   "status": "queued",
+   "status": "deep",
    "title": "Direct lithium extraction and brine processing",
    "challenge": "Turn a column result into a plant that keeps sorbent life and recovery with real brines.",
    "sectors": [
@@ -482,7 +482,7 @@
    "id": "medical-device-manufacturing",
    "group": "forming",
    "wave": 5,
-   "status": "queued",
+   "status": "deep",
    "title": "Medical device and diagnostics manufacturing",
    "challenge": "Move from prototypes to validated, high-yield production under quality-system rules.",
    "sectors": [
@@ -493,7 +493,7 @@
    "id": "fuel-cells-electrolyser-components",
    "group": "electro",
    "wave": 5,
-   "status": "queued",
+   "status": "deep",
    "title": "Fuel cell and electrolyser components (MEA, catalyst coating, stacks)",
    "challenge": "Coat and assemble membranes and catalysts with low defects and low platinum-group metal use.",
    "sectors": [
@@ -505,7 +505,7 @@
    "id": "electrosynthesis-co2",
    "group": "electro",
    "wave": 5,
-   "status": "queued",
+   "status": "deep",
    "title": "Electrosynthesis and CO2 electroreduction",
    "challenge": "Keep current density, selectivity and electrode life at industrial area.",
    "sectors": [
