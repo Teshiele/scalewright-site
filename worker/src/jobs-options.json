@@ -1,0 +1,39 @@
+{
+  "roles": {
+    "process": "Process engineering",
+    "scaleup": "Scale-up and tech transfer",
+    "rd": "R&D and process development",
+    "pilot": "Pilot plant and operations",
+    "manufacturing": "Manufacturing and plant operations",
+    "project": "Project and capital engineering",
+    "analytical": "Analytical and QC",
+    "quality": "Quality and regulatory",
+    "leadership": "Technical leadership"
+  },
+  "sectors": {
+    "pharma": "Pharma and biologics",
+    "biotech": "Industrial biotech and fermentation",
+    "food": "Food and nutrition ingredients",
+    "chemicals": "Fine and specialty chemicals",
+    "bulk": "Bulk chemicals and fuels",
+    "materials": "Polymers and advanced materials",
+    "batteries": "Batteries and energy storage",
+    "hydrogen": "Hydrogen, electrolysers and fuel cells",
+    "carbon": "Carbon capture and sustainable fuels",
+    "minerals": "Critical minerals and recycling",
+    "semis": "Semiconductors, electronics and photonics",
+    "medtech": "Medical devices and diagnostics",
+    "consumer": "Consumer goods and personal care",
+    "other": "Other deep tech"
+  },
+  "seniority": {
+    "early": "Early career (0-3 years)",
+    "mid": "Mid level (3-7 years)",
+    "senior": "Senior (7+ years)",
+    "lead": "Lead or principal",
+    "exec": "Head, director or executive"
+  },
+  "work": { "onsite": "On site", "hybrid": "Hybrid", "remote": "Remote" },
+  "type": { "full-time": "Full time", "part-time": "Part time", "contract": "Contract", "fixed-term": "Fixed term" },
+  "regions": ["North America", "Latin America", "Europe", "Africa", "Asia", "Oceania"]
+}
