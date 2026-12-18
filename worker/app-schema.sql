@@ -92,3 +92,29 @@ CREATE TABLE IF NOT EXISTS answer_cache (k TEXT PRIMARY KEY, ts INTEGER NOT NULL
 CREATE TABLE IF NOT EXISTS brief_dibs (brief_id TEXT PRIMARY KEY, ref TEXT NOT NULL, until TEXT NOT NULL, extended INTEGER NOT NULL DEFAULT 0,
   widen INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS brief_dibs_ref ON brief_dibs (ref);
+
+-- Scale-up jobs board (worker/src/jobs.js). Posts by claimed firms; pub is the public copy the site renders.
+-- status pending | live | rejected | closed. A post is live for 30 days (expires), then closed; deleted 12 months after closing.
+CREATE TABLE IF NOT EXISTS jobs (id TEXT PRIMARY KEY, ref TEXT NOT NULL, user_id TEXT, created TEXT NOT NULL, updated TEXT NOT NULL, status TEXT NOT NULL,
+  posted TEXT, expires TEXT, closed TEXT, body TEXT NOT NULL, pub TEXT NOT NULL, hide INTEGER NOT NULL DEFAULT 0, chk TEXT,
+  views INTEGER NOT NULL DEFAULT 0, clicks INTEGER NOT NULL DEFAULT 0, note TEXT, fb TEXT, fb_asked TEXT);
+CREATE INDEX IF NOT EXISTS jobs_ref ON jobs (ref);
+CREATE INDEX IF NOT EXISTS jobs_status ON jobs (status, expires);
+-- A candidate's job profile: the fields they checked (body), alerts and the separate "employers may ask" tick.
+-- Deleted 24 months after they were last active, or at once on request.
+CREATE TABLE IF NOT EXISTS job_profiles (user_id TEXT PRIMARY KEY, created TEXT NOT NULL, updated TEXT NOT NULL, active TEXT NOT NULL, body TEXT NOT NULL,
+  alerts INTEGER NOT NULL DEFAULT 0, share INTEGER NOT NULL DEFAULT 0, cv_key TEXT, last_alert TEXT, warned TEXT);
+-- CV files in the private R2 bucket. An old version stays only while an application still points at it.
+CREATE TABLE IF NOT EXISTS job_files (key TEXT PRIMARY KEY, user_id TEXT NOT NULL, name TEXT, size INTEGER NOT NULL, created TEXT NOT NULL, current INTEGER NOT NULL DEFAULT 1);
+CREATE INDEX IF NOT EXISTS job_files_user ON job_files (user_id);
+CREATE TABLE IF NOT EXISTS job_apps (id TEXT PRIMARY KEY, job_id TEXT NOT NULL, user_id TEXT NOT NULL, created TEXT NOT NULL, file_key TEXT, note TEXT,
+  name TEXT, email TEXT, status TEXT NOT NULL DEFAULT 'new', opened TEXT, gone TEXT);
+CREATE INDEX IF NOT EXISTS job_apps_job ON job_apps (job_id);
+CREATE INDEX IF NOT EXISTS job_apps_user ON job_apps (user_id);
+-- Who opened a candidate's CV, and when: shown to the candidate.
+CREATE TABLE IF NOT EXISTS job_log (id INTEGER PRIMARY KEY AUTOINCREMENT, ts TEXT NOT NULL, user_id TEXT NOT NULL, job_id TEXT, ref TEXT, what TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS job_log_user ON job_log (user_id);
+-- An employer's request to see an opted-in candidate's profile; the candidate says yes or no.
+CREATE TABLE IF NOT EXISTS job_intros (job_id TEXT NOT NULL, user_id TEXT NOT NULL, created TEXT NOT NULL, status TEXT NOT NULL, answered TEXT, PRIMARY KEY (job_id, user_id));
+-- Job page views by day and where they came from (google, linkedin, direct, site, other). Counts only.
+CREATE TABLE IF NOT EXISTS job_stats (day TEXT NOT NULL, kind TEXT NOT NULL, src TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, src));
