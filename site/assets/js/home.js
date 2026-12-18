@@ -46,7 +46,7 @@
       var on0 = $$('.fh-job[aria-pressed="true"]').map(function (b) { return b.textContent; });
       try { sessionStorage.setItem('ft-ask-go', '1'); sessionStorage.setItem('ft-ask',ta.value.trim() + (on0.length ? '\n\nHelp me most with: ' + on0.join(', ') + '.' : '')); } catch (x) {}
       var role = (D.seats[sel.value] || {}).role;
-      location.href = '/me/?next=' + encodeURIComponent('/ask/' + (role ? '?role=' + role : ''));
+      location.href = '/me/?next=' + encodeURIComponent('/' + (sel.value && sel.value !== 'all' ? '#' + sel.value : ''));
       return;
     }
     var on = $$('.fh-job[aria-pressed="true"]').map(function (b) { return b.textContent; });
@@ -60,4 +60,14 @@
   var k = location.hash.slice(1);
   if (!D.seats[k]) { try { k = localStorage.getItem('ft-seat') || 'all'; } catch (e) { k = 'all'; } }
   show(k, false);
+
+  /* Back from signing in: run the question they asked here, on this page. */
+  try {
+    if (sessionStorage.getItem('ft-ask-go') && signedIn() && F) {
+      var q0 = sessionStorage.getItem('ft-ask') || '';
+      sessionStorage.removeItem('ft-ask-go'); sessionStorage.removeItem('ft-ask');
+      var ta0 = $('#aq', F);
+      if (ta0 && q0) { ta0.value = q0; pending = ''; pressRole(D.seats[k] && D.seats[k].role); setTimeout(function () { F.requestSubmit(); }, 300); }
+    }
+  } catch (e) {}
 })();

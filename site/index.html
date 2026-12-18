@@ -82,7 +82,7 @@ f.addEventListener('submit',function(e){e.preventDefault();var t=document.getEle
 if(!t.value.trim())return;var u=f.dataset.api.replace(/\/ask$/,'')+'/note';
 var send=function(k,v){if(v.trim())fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({note:v,kind:k,page:location.pathname})}).catch(function(){})};
 send('site',t.value);
-f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=9" defer></script><script src="/assets/js/home.js?v=3" defer></script>
+f.querySelectorAll('textarea,label.ftl,button').forEach(function(x){x.hidden=true});f.querySelector('.ftnote-ok').hidden=false})}})();</script><script src="/assets/js/motion.js?v=9" defer></script><script src="/assets/js/home.js?v=4" defer></script>
 <script src="/assets/js/dock.js?v=23" defer></script>
 </body>
 </html>
