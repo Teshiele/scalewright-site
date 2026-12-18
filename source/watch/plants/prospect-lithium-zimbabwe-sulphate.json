@@ -1,0 +1,67 @@
+{
+ "slug": "prospect-lithium-zimbabwe-sulphate",
+ "name": "Arcadia lithium sulphate plant",
+ "org": "Prospect Lithium Zimbabwe (Huayou Cobalt)",
+ "tech": "Processing of spodumene and petalite concentrate into lithium sulphate at the mine, rather than exporting concentrate",
+ "sector": "water-minerals",
+ "country": "Zimbabwe",
+ "place": "Arcadia lithium mine, east of Harare",
+ "lat": -17.92,
+ "lon": 31.33,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "Company claim: neither source gives a tonnes a year figure for the plant",
+ "target": "Lithium carbonate plant to follow, date not stated",
+ "case": "",
+ "watch": [
+  "unit-economics",
+  "market",
+  "scale-physics"
+ ],
+ "why": "Zimbabwe's first lithium processing plant, and the test of whether an export ban can force value addition to happen in the country that holds the ore rather than in China.",
+ "updates": [
+  {
+   "date": "2025-09-23",
+   "status": "building",
+   "text": "Huayou Cobalt, through its subsidiaries Acardia Technology Zimbabwe and Prospect Lithium Zimbabwe, was reported to be putting about US$400 million into a lithium sulphate processing plant at the Arcadia lithium mine, expected to be completed in 2026. No capacity figure was given.",
+   "src": [
+    "nd-2025-09"
+   ]
+  },
+  {
+   "date": "2026-07-29",
+   "status": "ramping",
+   "text": "The US$400 million lithium sulphate plant just outside Harare was reported as fully operational, described as Zimbabwe's first lithium processing plant. The government had frozen raw mineral exports months earlier, ahead of a complete ban, and PLZ said it also plans a lithium carbonate plant in the country. No capacity or output figure was published.",
+   "src": [
+    "sem-2026-07"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nd-2025-09",
+   "title": "Huayou sinks US$400m in new lithium sulphate processing plant",
+   "publisher": "NewsDay",
+   "date": "2025-09-23",
+   "url": "https://www.newsday.co.zw/business/article/200046347/huayou-sinks-us400m-in-new-lithium-sulphate-processing-plant"
+  },
+  {
+   "id": "sem-2026-07",
+   "title": "Zimbabwe gets its first lithium processing plant",
+   "publisher": "Semafor Africa",
+   "date": "2026-07-29",
+   "url": "https://semafor.com/article/07/29/2026/zimbabwe-gets-its-first-lithium-processing-plant"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-18",
+ "note": "Coordinates are the Arcadia mine area east of Harare, which is as precisely as the two sources place the plant: Semafor says only 'just outside Harare' and NewsDay says the Arcadia lithium mine. Neither gives a capacity, an output figure or a completion date more exact than 2026.",
+ "seats": {
+  "investor": "A live test of resource nationalism as an investment case: an export ban, not a price signal, is what pulled US$400m of processing into the country. Watch whether the carbonate plant follows.",
+  "board": "If a host government bans the export of your raw product, the plant gets built where the ore is. Ask what your own licence depends on before the rule changes, not after.",
+  "cto-founder": "Shows a staged route to value addition: concentrate, then sulphate, then carbonate. Each step is a separate plant and a separate decision, not one leap.",
+  "engineer": "Sulphate from spodumene and petalite means roasting, acid leaching and purification on site, with acid handling and residue to manage in a country with little such plant.",
+  "scientist": "Petalite as well as spodumene feed is unusual at this scale; how the flowsheet handles both is the technical question the public record does not yet answer.",
+  "policy": "The clearest case yet of an export ban followed by a plant. Zimbabwe froze raw mineral exports before a full ban; whether refining and jobs actually stay is the thing to measure."
+ }
+}
