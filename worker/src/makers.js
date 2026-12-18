@@ -65,14 +65,17 @@ export async function load(env, body) {
   // are kept under the run's id (one small write a part); the last part removes every firm the run did not name.
   // Its claims and briefs stay, so nothing a buyer or firm wrote is lost.
   const key = 'sync:' + run, seen = ((await kv(env, key)) || []).concat(list.map((p) => p && p.ref).filter(Boolean));
+  // Profiles checked on the firm's own site carry the Verified tag, like claimed ones (beta rule, 18 Dec 2026).
+  const ckey = 'synck:' + run, checked = ((await kv(env, ckey)) || []).concat(list.filter((p) => p && p.checked && p.ref).map((p) => p.ref));
   let dropped = 0;
   if (body.last) {
     if (seen.length >= 50) {
       const r = await env.APP.prepare('DELETE FROM firms WHERE ref NOT IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(seen)).run();
       dropped = (r && r.meta && r.meta.changes) || 0;
     }
-    await env.APP.prepare("DELETE FROM kv WHERE k LIKE 'sync:%'").run();
-  } else await kv(env, key, seen);
+    if (seen.length >= 50) await kv(env, 'checked', checked);
+    await env.APP.prepare("DELETE FROM kv WHERE k LIKE 'sync:%' OR k LIKE 'synck:%'").run();
+  } else { await kv(env, key, seen); await kv(env, ckey, checked); }
   return { ok: true, loaded: rows.length, written, dropped };
 }
 
@@ -93,7 +96,10 @@ async function editsFor(env, refs) {
   // json_each keeps it to one bound value: D1 allows at most 100, and a full match can pass thousands of refs.
   const r = await env.APP.prepare('SELECT ref, body FROM firm_edits WHERE ref IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(refs)).all();
   const m = {}; (r.results || []).forEach((x) => { m[x.ref] = { ...J(x.body, {}), verified: true }; });
-  // Beta rule (Tesh, 18 Dec 2026): buyers see every listed profile unmarked; only a claimed profile carries the Verified tag.
+  // Beta rule (Tesh, 18 Dec 2026): buyers see every listed profile; only profiles checked on the firm's own site,
+  // or claimed by the firm, carry the Verified tag. Nothing is ever labelled unverified.
+  const ck = new Set((await kv(env, 'checked')) || []);
+  refs.forEach((r) => { if (ck.has(r)) m[r] = { ...(m[r] || {}), verified: true }; });
   const c = await env.APP.prepare("SELECT DISTINCT ref FROM firm_users WHERE status = 'active' AND ref IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(refs)).all();
   (c.results || []).forEach((x) => { m[x.ref] = { ...(m[x.ref] || {}), verified: true }; });
   return m;

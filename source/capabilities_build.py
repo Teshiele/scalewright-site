@@ -33,7 +33,7 @@ def build(gen, V, head, tail=''):
 <div class="mkfind-f" id="mkff" hidden><select id="mksc" aria-label="Scale"><option value="">Any scale</option><option value="lab">Lab and kilo</option><option value="pilot">Pilot and demo</option><option value="commercial">Commercial</option></select><select id="mkrg" aria-label="Region"><option value="">Anywhere</option></select></div>
 <p class="small mute" id="mkcn" aria-live="polite"></p></div></div></section>
 <section class="tight"><div class="wrap prose mkcap">{groups}<p class="mknone" id="mknone" hidden>No process step matches that. Try another word, or <a href="/makers/#new">send a brief</a> and describe it in your own words.</p>
-<p class="rnote">Counts are of anonymous capability profiles, built from public sources such as each firm&rsquo;s own website and industry directories. Profiles marked Verified have been confirmed by the firm itself. A firm&rsquo;s name is shared only when it says yes to a buyer&rsquo;s brief. Firms are never ranked by payment.</p>
+<p class="rnote">Counts are of anonymous capability profiles, built from public sources such as each firm&rsquo;s own website and industry directories. Profiles marked Verified have been checked against the firm&rsquo;s own website or confirmed by the firm. A firm&rsquo;s name is shared only when it says yes to a buyer&rsquo;s brief. Firms are never ranked by payment.</p>
 <div class="mkbtns"><a class="btn" href="/makers/#new">Send a brief</a></div></div></section>'''
     api = json.load(open(os.path.join(HERE, 'cases_config.json'))).get('matcher_api', '')
     gen.page('/makers/capabilities/', 'Contract manufacturers by process step: capability directory',
@@ -53,7 +53,7 @@ def build(gen, V, head, tail=''):
 <h2>What to put in your brief</h2><ul>{brief}</ul>
 <p>One brief goes to every firm whose profile fits. Firms see it without your name; the ones with capacity say so, and you choose whom to meet. It is free.</p>
 {f"<h2>Process routes that use it</h2><ul>{routes}</ul>" if routes else ""}
-<p class="rnote">Counts are of anonymous capability profiles, built from public sources such as each firm&rsquo;s own website and industry directories. Profiles marked Verified have been confirmed by the firm itself. Names are shared only when a firm says yes to a brief.</p>
+<p class="rnote">Counts are of anonymous capability profiles, built from public sources such as each firm&rsquo;s own website and industry directories. Profiles marked Verified have been checked against the firm&rsquo;s own website or confirmed by the firm. Names are shared only when a firm says yes to a brief.</p>
 <div class="mkbtns"><a class="btn" href="/makers/?cap={k}#new">Send a brief</a><a class="btn ghost" href="/makers/capabilities/">All capabilities</a></div></div></section>'''
         gen.page(f'/makers/capabilities/{k}/', f'{it["name"]}: contract manufacturers and CDMOs',
                  f'Contract manufacturers for {it["name"].lower()}: what the work involves, what to put in a brief, and how many firms on First Tonne list it, by scale and region.',
