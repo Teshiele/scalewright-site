@@ -568,7 +568,7 @@
     return '<div class="ablk anext"><p class="kk">Recommended next steps</p><h3 class="anext-h">De-risk and <em>accelerate</em> your scale-up</h3>' +
       '<p class="small mute">Outside partners who can take on the risks above. Brief them from here in a few clicks, without your name, and choose who to talk to.</p><ol class="anxl">' +
       N.map(function (x, i) { var k = NXK[x.partner];
-        return '<li><p class="anx-p"><span class="anx-t">' + k.n + '</span><span class="anx-w">' + k.w + '</span><span class="anx-c" data-i="' + i + '"></span></p>' +
+        return '<li><p class="anx-p"><span class="anx-t">' + k.n + '</span><span class="anx-c" data-i="' + i + '"></span></p>' +
           '<p class="anx-a">' + inline(x.action, j.sources) + '</p>' +
           (x.derisks ? '<p class="anx-r"><b>De-risks:</b> ' + inline(x.derisks, j.sources) + '</p>' : '') +
           (x.speeds ? '<p class="anx-r"><b>Speeds up:</b> ' + inline(x.speeds, j.sources) + '</p>' : '') +
@@ -582,7 +582,7 @@
     var capsOf = function (x) { var k = NXK[x.partner], c = (k.caps || []).slice(); B.caps(x.action + ' ' + (state.q || '') + ' ' + j.title).concat(base).forEach(function (y) { if (c.length < 3 && c.indexOf(y) < 0) c.push(y); }); return c; };
     $$('.anx-go').forEach(function (b) { b.addEventListener('click', function () { var x = N[+b.dataset.i], k = NXK[x.partner];
       B.go({ product: state.q || j.title, notes: 'From a First Tonne briefing (' + (j.verdict || {}).headline + '). Next step: ' + plainText(x.action) + (x.derisks ? ' This de-risks: ' + plainText(x.derisks) : ''),
-        steps: capsOf(x), sector: sector, scale: scale, title: j.title, from: 'briefing', scope: k.scope, trial: !!k.trial }); }); });
+        steps: capsOf(x), sector: sector, scale: scale, title: j.title, from: 'briefing', scope: k.scope, trial: !!k.trial, partner: x.partner === 'contract-manufacturer' ? 'manufacturer' : x.partner }); }); });
     B.counts(function (v) { if (!v) return; $$('.anx-c').forEach(function (el) { var n = B.best(v, capsOf(N[+el.dataset.i]));
       if (n >= 3) el.textContent = n + ' profiles on First Tonne'; }); });
   }

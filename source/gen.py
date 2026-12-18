@@ -26,7 +26,7 @@ CFG=dict(
 )
 AUTHOR='Teshiele Devprasad'
 V_DOCK = '23'
-ASK_V = '51'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
+ASK_V = '52'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
 V_HOME = '6'   # bump when source/home.js changes
 UPDATED='2026-12-17'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'

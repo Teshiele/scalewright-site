@@ -72,7 +72,7 @@
   function go(p) {
     var d = { product: String(p.product || '').slice(0, 300), notes: String(p.notes || '').slice(0, 1500), steps: p.steps || caps((p.product || '') + ' ' + (p.notes || '')),
       sector: p.sector || '', scale: p.scale || '', title: String(p.title || '').slice(0, 100), from: p.from || '',
-      scope: p.scope || [], trial: !!p.trial };
+      scope: p.scope || [], trial: !!p.trial, partner: p.partner || '' };
     try { sessionStorage.setItem('ft-brief', JSON.stringify(d)); localStorage.setItem('ft-brief-next', JSON.stringify(d)); } catch (e) {}
     location.href = '/makers/#new';
   }
