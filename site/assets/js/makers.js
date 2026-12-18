@@ -37,7 +37,7 @@
     Promise.all([meta(), call('/brief/list')]).then(function (r) {
       var m = r[0], L = r[1], lim = L.limits;
       M.innerHTML =
-        '<div class="mkhead"><p class="mkn"><b>' + m.profiles.toLocaleString() + '</b> capability profiles from <b>' + m.listed.toLocaleString() + '</b> firms checked so far, and growing every day.</p>' +
+        '<div class="mkhead"><p class="mkn"><b>' + m.profiles.toLocaleString() + '</b> manufacturer profiles listed so far, and growing every day.</p>' +
         '<a class="btn btn-brief" href="#new">Write a brief</a></div>' +
         '<section class="mksl"><h2 class="side-h">Find who can make it</h2><p class="small mute">Describe the job in your own words. You get the best-fit profiles, why each one fits, and what to ask them. Free.</p>' +
         '<form id="mksl" class="aform"><textarea id="mkslt" rows="3" maxlength="1500" aria-label="Describe the job" placeholder="e.g. About 500 kg of an enzyme powder for customer trials: microbial fermentation, then spray drying. Europe preferred, start in the spring."></textarea>' +
@@ -136,7 +136,7 @@
     return b.matched + ' profiles match; waiting for firms to join';
   }
   function card(p) {
-    return '<div class="mkcard"><p class="mkref"><b>' + esc(p.ref) + '</b>' + (p.verified ? ' <span class="mkv">Updated by the firm</span>' : '') + '<span class="small mute"> ' + esc(p.loc) + '</span></p>' +
+    return '<div class="mkcard"><p class="mkref"><b>' + esc(p.ref) + '</b>' + (p.verified ? ' <span class="mkv">Verified</span>' : '') + '<span class="small mute"> ' + esc(p.loc) + '</span></p>' +
       '<p class="small mb0">' + (p.types || []).map(function (t) { return esc(lab('types', t)); }).join(', ') + (p.scale && p.scale.length ? ' &middot; ' + p.scale.map(function (s) { return esc(s); }).join(', ') + ' scale' : '') + '</p>' +
       '<div class="mkcs">' + chips((p.capabilities || []).slice(0, 8), 'capabilities') + ((p.capabilities || []).length > 8 ? '<span class="mkc mute">+' + (p.capabilities.length - 8) + '</span>' : '') + '</div>' +
       ((p.certifications || []).length ? '<p class="small mute mb0">' + p.certifications.map(esc).join(' &middot; ') + '</p>' : '') + '</div>';
@@ -402,7 +402,7 @@
   function tcard(c) {
     var st = { matched: 'Not yet on First Tonne', sent: 'Sent', opened: 'Opened', interested: 'Interested', accepted: 'Introduced', rejected: 'You passed' }[c.status] || c.status;
     var h = '<div class="mkcard' + (c.status === 'interested' || c.status === 'accepted' ? ' mkyes' : '') + '"><p class="mkref"><b>' + esc(c.name || c.ref) + '</b>' + (c.name ? '<span class="small mute"> ' + esc(c.ref) + '</span>' : '') +
-      '<span class="mkst-t small">' + esc(st) + '</span></p><p class="small mb0">' + esc(c.fit) + ' &middot; ' + esc(c.loc || '') + (c.verified ? ' &middot; <span class="mkv">Updated by the firm</span>' : '') + '</p>' +
+      '<span class="mkst-t small">' + esc(st) + '</span></p><p class="small mb0">' + esc(c.fit) + ' &middot; ' + esc(c.loc || '') + (c.verified ? ' &middot; <span class="mkv">Verified</span>' : '') + '</p>' +
       '<div class="mkcs">' + chips(c.caps, 'capabilities') + '</div>';
     if (c.status === 'interested') h += (c.note ? '<blockquote class="small">' + esc(c.note) + '</blockquote>' : '') + replyHtml(c.reply, c.capacity_date) + (c.website ? '<p class="small"><a href="' + esc(c.website) + '" target="_blank" rel="noopener">' + esc(c.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')) + '</a></p>' : '') +
       '<div class="mrow"><button type="button" class="btn sm" data-acc="1" data-ref="' + esc(c.ref) + '">Introduce us</button><button type="button" class="btn sm ghost" data-acc="0" data-ref="' + esc(c.ref) + '">No thanks</button></div><p class="small mute mb0">Introducing shares your email with this firm, and theirs with you.</p>';

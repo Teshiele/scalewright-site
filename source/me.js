@@ -271,7 +271,8 @@
       var unc = Object.keys(byBrief).map(function (id) {
         return '<div class="row"><p><b>Brief ' + esc(id) + '</b> <a class="small" href="/makers/#b=' + esc(id) + '">open</a></p><ul class="small">' + byBrief[id].slice(0, 8).map(function (x) {
           var c = x.contact || {};
-          return '<li>' + esc(x.ref) + ' · <a href="' + esc(x.website) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' + (c.email ? ' · ' + esc(c.email) : '') + (c.form ? ' · <a href="' + esc(c.form) + '" target="_blank" rel="noopener">form</a>' : '') + '</li>';
+          return '<li>' + esc(x.ref) + ' · <a href="' + esc(x.website) + '" target="_blank" rel="noopener">' + esc(x.name) + '</a>' + (c.email ? ' · ' + esc(c.email) : '') + (c.form ? ' · <a href="' + esc(c.form) + '" target="_blank" rel="noopener">form</a>' : '') +
+            (x.pick && String(x.pick).indexOf('pick:') === 0 ? '<br><b>Shortlisted</b> · ' + esc(String(x.pick).slice(5)) : '') + '</li>';
         }).join('') + '</ul></div>';
       }).join('');
       var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; });
