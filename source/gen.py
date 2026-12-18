@@ -31,7 +31,7 @@ BETA_ANON = True
 # Firm plans and introduction fees on public pages (for-manufacturers, terms, llms). Keep False until the Worker's
 # FIRM_PRICING_ON is "1" and payments are set up (worker/FIRM-PAYMENTS.md). Tesh, 18 Dec 2026: not live any time soon.
 FIRM_PRICING_PUBLIC = False
-ASK_V = '74'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
+ASK_V = '92'   # cache version of ask.js/ask.css; ask.py uses it, and the dock loads ask.js with it
 V_HOME = '6'   # bump when source/home.js changes
 UPDATED='2026-12-18'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'

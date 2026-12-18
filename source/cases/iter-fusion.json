@@ -44,17 +44,28 @@
   [
    "2024",
    "New baseline: research operations from 2034, full deuterium–tritium operation later; about €5 billion more."
+  ],
+  [
+   "June and July 2024",
+   "Revised baselines proposed: assembly phase to 2035 and project end to 2059 (the European Court of Auditors gives both dates for the proposal)."
+  ],
+  [
+   "End 2024",
+   "Estimate at completion EUR 25.8 billion, against EUR 21.2 billion a year earlier."
   ]
  ],
  "lessons": [
   "In-kind contributions from many partners make integration and quality control the hardest job.",
   "One design authority must own the interfaces.",
-  "Schedules for unique science machines should carry large, explicit contingency."
+  "Schedules for unique science machines should carry large, explicit contingency.",
+  "A rebaselining is where a first-of-a-kind project's real schedule appears: the auditors record the end date moving from 2042 to 2059, seventeen years, in one revision.",
+  "An auditor's finding about the risk register is worth more than the cost number beside it: the European Court of Auditors says the new baselines raise risks that the joint undertaking's own register does not adequately reflect."
  ],
  "questions": [
   "Who owns the interfaces between parts made by different partners?",
   "Do all our suppliers work to one quality standard, checked by us?",
-  "How much contingency is in our schedule, and who controls it?"
+  "How much contingency is in our schedule, and who controls it?",
+  "When our schedule moves, does our risk register move with it, or does it still describe the plan we have abandoned?"
  ],
  "lesson": "With many partners supplying parts, integration and quality control are the hardest job.",
  "chapters": [
@@ -77,6 +88,12 @@
   "science facility"
  ],
  "sources": [
+  {
+   "title": "Annual report on EU joint undertakings for the 2024 financial year",
+   "publisher": "European Court of Auditors",
+   "date": "2025-11-27",
+   "url": "https://www.eca.europa.eu/ECAPublications/SAR-JUS-2024/SAR-JUS-2024_EN.pdf"
+  },
   {
    "title": "ITER fusion reactor hit by massive decade-long delay and €5bn price hike",
    "publisher": "Physics World",
@@ -101,6 +118,7 @@
  "metrics": {
   "public_money": "yes",
   "nameplate": "not-built",
-  "note": "About €5 billion added in the 2024 baseline."
+  "delay_years": 17,
+  "note": "Figures from the European Court of Auditors' annual report on EU joint undertakings for 2024, auditing Fusion for Energy. The EU's total outlay was estimated in 2017 at EUR 18.2 billion in 2017 values covering obligations to 2035, of which a Euratom budget of EUR 15 billion and EUR 3.2 billion from France and other member states. The estimate at completion rose from EUR 21.2 billion at the end of 2023, EUR 21.6 billion in 2024 values, to EUR 25.8 billion at the end of 2024, with about EUR 4.2 billion more in contributions from Euratom and France; EUR 246 million of the increase in 2008 values is attributed to COVID-19 and Russia's invasion of Ukraine. The 2024 payments budget was EUR 0.7 billion against EUR 0.6 billion in 2023, and staff 442 against 426. The revised plan postpones the end of the assembly phase from 2025, first plasma, to 2035, operational start, and the end of the whole project from 2042 to 2059, which the auditors describe as 17 years later than the current end date; delay_years is coded on that stated 17 years for the project end, not on a single milestone. The baselines had not been formally adopted by the ITER Council when the report was written, and the auditors say the new baselines raise sustainability, legal, technical, economic and financial risks that are not adequately reflected in the joint undertaking's risk register. No source converts any of these euro figures to US dollars, so no cost field is coded."
  }
 }

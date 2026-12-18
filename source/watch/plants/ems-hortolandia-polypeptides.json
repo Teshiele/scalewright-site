@@ -1,0 +1,67 @@
+{
+ "slug": "ems-hortolandia-polypeptides",
+ "name": "EMS synthetic polypeptide plant, Hortolandia",
+ "org": "EMS S.A.",
+ "tech": "Solid-phase synthesis of polypeptide active ingredients, liraglutide first and semaglutide planned, with fill into injection pens",
+ "sector": "pharma",
+ "country": "Brazil",
+ "place": "Hortolandia, Sao Paulo state",
+ "lat": -22.86,
+ "lon": -47.22,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "About 2,500 square metres of built area. The government release gives 20 million pens a year, a figure it calls diagnostic pens and does not reconcile with the medicines described, so treat it as unconfirmed.",
+ "target": "Produce synthetic liraglutide and then semaglutide in Brazil for the domestic market and for export, under the health industrial complex programme",
+ "watch": [
+  "quality",
+  "policy",
+  "market",
+  "ramp-up",
+  "unit-economics"
+ ],
+ "why": "Reported as the first plant in Brazil able to produce and sell the liraglutide and semaglutide molecules worldwide, which makes it a first commercial plant for that process in the country rather than a new capacity line. Peptide manufacture is one of the hardest processes to localise, because the synthesis, the purification and the regulatory file all have to be built at once, and this plant was inaugurated before its first product was registered - the registration was still in a priority queue at Anvisa on the day. It is a clear case of a plant whose gate is regulatory rather than technical.",
+ "updates": [
+  {
+   "date": "2024-08-23",
+   "status": "operating",
+   "text": "President Lula inaugurated the plant at Hortolandia, Sao Paulo. The government release describes it as the first in Brazil able to produce and commercialise the liraglutide and semaglutide molecules for the whole world, on about 2,500 square metres of built area, with R$ 70 million invested with credit from BNDES and Finep, 150 new direct jobs and about a thousand indirect. Research behind the products began in 2003 with Finep support. The release uses the future tense throughout and gives no production start date, and its capacity figure of 20 million pens a year is written as diagnostic pens, which it does not explain.",
+   "src": [
+    "agov-ems"
+   ]
+  },
+  {
+   "date": "2024-08-26",
+   "status": "operating",
+   "text": "Coverage of the inauguration with the Ministry of Health present put the investment at R$ 60 million, against the R$ 70 million in the government release, and about 100 new jobs rather than 150. It reported that synthetic liraglutide had been filed with Anvisa and was in a priority evaluation queue, not approved, and that semaglutide was also filed, with the patent running to March 2026. The plant sits under the health economic-industrial complex programme, whose national strategy of September 2023 carries R$ 57.4 billion planned for 2023 to 2026.",
+   "src": [
+    "cs-polipeptidos"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "agov-ems",
+   "title": "Fabrica de medicamento pioneiro tem DNA do Governo, destaca lider da EMS",
+   "publisher": "Agencia Gov, Brazilian federal government",
+   "date": "2024-08-23",
+   "url": "https://agenciagov.ebc.com.br/noticias/202408/fabrica-medicamento-pioneiro-dna-governo-destaca-ems"
+  },
+  {
+   "id": "cs-polipeptidos",
+   "title": "Primera planta de polipeptidos sinteticos de Brasil impulsara fabricacion de tratamientos para la diabetes",
+   "publisher": "ConsultorSalud",
+   "date": "2024-08-26",
+   "url": "https://consultorsalud.com/planta-polipeptidos-sinteticos-brasil-diabetes"
+  }
+ ],
+ "vendor": "The first-in-Brazil claim, the worldwide commercialisation claim and both investment figures come from the inauguration coverage and the company; no independent verification of the first claim was published. The two sources disagree on the investment (R$ 70 million against R$ 60 million) and on the jobs (150 against about 100).",
+ "seats": {
+  "investor": "Two sources on the same inauguration disagree on the investment, R$ 70m against R$ 60m, and on the jobs. Treat every figure here as announcement-grade until a filing confirms it.",
+  "board": "The plant opened before its first product was registered: liraglutide was still in a priority queue at Anvisa on the day. Opening ahead of approval moves the risk from build to regulator.",
+  "cto-founder": "Localising peptide manufacture means building synthesis, purification and the regulatory file at once. The research behind it started in 2003, which is the real timeline of a first-in-country process.",
+  "engineer": "About 2,500 square metres and a capacity the government release states as 20 million pens a year, written as diagnostic pens and unexplained. Confirm what the line actually fills before planning against it.",
+  "scientist": "Synthetic semaglutide and liraglutide made to a reference product's specification: the work is impurity profile and comparability, not yield.",
+  "policy": "It sits inside Brazil's health economic-industrial complex programme, with R$ 57.4 billion planned for 2023 to 2026 and BNDES and Finep credit behind this plant, so it is a test of that policy as much as of the company."
+ },
+ "checked": "2026-12-18"
+}

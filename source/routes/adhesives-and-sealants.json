@@ -1,0 +1,550 @@
+{
+ "family": "adhesives-and-sealants",
+ "title": "Adhesives and sealants",
+ "challenge": "Mix, react and pack a product whose shelf life, cure and bond strength are the specification.",
+ "industries": [
+  "chemicals",
+  "advanced materials",
+  "automotive and mobility",
+  "packaging and labels",
+  "construction and glazing",
+  "electronics assembly",
+  "medical devices"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "An adhesive is the only product in this library that is sold unfinished. It leaves the plant as a metastable liquid or melt and the customer completes the reaction, so the specification is not one property but three that pull against each other: it must stay unreacted in the pail or the cartridge for months, react in seconds to minutes on the line, and then hold load for years. Every route in this family is a different answer to the question of where the reaction energy is stored and what keeps it from going off early, and the differences show up in the plant rather than in the datasheet. A solvent or water carrier means a drying oven and an emissions or effluent problem; a hot melt means a compounding extruder and a melt-stability limit; a moisture-cured prepolymer means a dry plant, a vacuum reactor and a free-isocyanate number; a cyanoacrylate means a distillation under inhibitor control where the product polymerises in the column if the inhibitor boils at the wrong temperature. Scale-up here breaks on three things in particular. Shelf life is tested by waiting, so it is the one specification a pilot cannot compress. The mixing step is the process in the two-part and filled-sealant routes, because dispersion of a reinforcing filler and exclusion of moisture are what set both viscosity and cure. And the test that releases the product, a lap shear or a peel on a clean coupon, is rarely the test the application imposes, which is an oily substrate, a cold morning or a thick bead that cures from the outside in.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "solvent-borne-solution",
+   "name": "Solvent-borne polymer solution",
+   "summary": "Dissolve or masticate an elastomer and a tackifier in an organic solvent, filter, coat or pack the solution, and drive the solvent off in an oven or let the user flash it off.",
+   "unit_ops": [
+    "elastomer mastication or dissolution",
+    "tackifier and additive addition",
+    "filtration",
+    "solution coating or filling",
+    "oven drying and solvent recovery",
+    "winding or packing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Still the baseline in tapes, footwear and contact adhesives. Avery Dennison's 2019 patent benchmarks its own emulsion adhesives against solvent adhesives on peel, static shear, SAFT and opacity, which is a measure of how far solvent product remains the reference.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "No new unit operation anywhere: this is the reference process that the other carriers are judged against. The cost and the risk sit in solvent inventory, recovery and permitting rather than in the chemistry.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Highest formulation freedom: almost any elastomer, tackifier or resin can be put into solution and coated",
+    "Wets low-energy and rough substrates well, because the solvent carries the polymer into the surface",
+    "Needs no reactive chemistry and no dry plant, so a small maker can start with a mixer, a filter and a coater"
+   ],
+   "watch_outs": [
+    "3M's own solventless-process patent states the case against it plainly: solvent processing has low production rates and emits large amounts of potentially hazardous solvents",
+    "Drying capacity, not mixing capacity, sets the line speed, and recovery or abatement is a second plant bolted to the first",
+    "Solvent inventory brings flammable-liquids classification, which changes the building, not just the equipment"
+   ],
+   "failure_modes": [
+    "The permit, not the process, caps throughput, so the plant is built for a line speed the oven and abatement cannot support",
+    "Solvent retained in a thick coat shows up weeks later as blistering, odour or a bond that creeps",
+    "A solvent substitution forced by regulation changes the solution viscosity and the coating window, and the whole process has to be re-qualified"
+   ],
+   "control": "Control solids and solution viscosity at the mixer, then control the dryer by residual solvent in the coated film rather than by oven temperature, because the two diverge as coat weight rises.",
+   "safety": "Flammable liquid handling throughout: classified areas, inerting or ventilation on mixers and coaters, static control on winding, and solvent-vapour monitoring in the dryer. Occupational exposure limits drive the ventilation design, and solvent recovery or thermal oxidation is normally required.",
+   "patents": {
+    "note": "The route itself is far out of patent; what is protected is formulation. Read the solventless patents instead, because their background sections are the clearest published statement of what the solvent route costs.",
+    "examples": [
+     {
+      "number": "WO1994011175A1",
+      "title": "Process for solventless compounding and coating of pressure sensitive adhesive",
+      "assignee": "Minnesota Mining and Manufacturing Company",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/WO1994011175A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure residual solvent in the coated film at the thickest coat weight the product will be sold at, not at the test coat weight",
+    "Get the solvent inventory and abatement duty priced before the coater, because that is what sets the plant's permitted ceiling",
+    "Run the adhesive against the oily or dusty substrate the customer actually has"
+   ],
+   "sources": [
+    "wo1994011175",
+    "us10287464"
+   ]
+  },
+  {
+   "id": "waterborne-emulsion",
+   "name": "Waterborne acrylic emulsion",
+   "summary": "Polymerise acrylate monomers in water as a semi-batch emulsion, neutralise, add tackifier and crosslinker, then coat and dry off the water.",
+   "unit_ops": [
+    "monomer pre-emulsion preparation",
+    "seed or mini-emulsion step",
+    "semi-batch monomer feed polymerisation",
+    "hold for conversion",
+    "neutralisation",
+    "crosslinker addition and filtration",
+    "coating and oven drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The dominant route for labels and packaging tapes. Avery Dennison's US 10,287,464 B2 (granted 2019) reports an emulsion adhesive it compares directly with solvent adhesives, at about 45 to 63 per cent solids, with superior 24-hour peel to HDPE and comparable static shear, SAFT and opacity.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "note": "The reactor is conventional but the recipe is not: a seed or mini-emulsion step and a reactive surfactant are each a new step for a maker coming from solution blending, and conversion is the balance that has to close.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "No solvent inventory and no flammable-liquids classification, so the plant is cheaper to permit than a solvent line",
+    "High solids, about 45 to 63 per cent in Avery Dennison's examples, so less water to evaporate than the solids figure suggests",
+    "Molecular weight and crosslink density can be designed into the particle: the same patent reports polymers at about 150,000 g/mol with a low polydispersity, with aziridine or trifunctional amine crosslinkers matched to acid or ketone functionality"
+   ],
+   "watch_outs": [
+    "Avery Dennison states the structural problem of the route in its own words: emulsion adhesives struggle to form coherent films because of their particle nature, and molecular structure, chain length between crosslinks and entanglement are hard to control",
+    "Non-reactive surfactants migrate to the film interfaces and form weak boundary layers that cut peel strength; reactive surfactants fix that and incorporate slowly, needing extra hold time at temperature",
+    "Reaching above 98 per cent conversion takes longer or extra initiator shots when a RAFT agent or a reactive surfactant is used, and residual monomer is both an odour and a regulatory issue"
+   ],
+   "failure_modes": [
+    "Coagulum in the reactor on scale-up, from a feed rate or an agitator tip speed that worked at laboratory scale",
+    "Water sensitivity shows up only in the application: the patent tracks delta opacity after an hour in 65 degree water, and under 2 per cent is the demanding embodiment",
+    "Wet adhesion and ultimate shear plateau below the solvent reference, which is why the patent claims comparable rather than superior shear"
+   ],
+   "control": "Control conversion, not time: track solids and residual monomer through the feed, hold at temperature until the reactive surfactant and the last monomer are incorporated, then control particle size and pH, neutralised to about 7.5 to 9.5 with ammonia in the examples. Dry and cure to a fixed schedule, 120 degrees for 5 minutes in the patent.",
+   "safety": "Monomer handling is the hazard, not the water: acrylate monomers are flammable, inhibited for storage and need inhibitor and oxygen management, and an emulsion polymerisation is strongly exothermic with a real runaway case. Size the cooling and the emergency relief for the worst accumulation, and treat a feed-stop as a hazard scenario rather than a nuisance.",
+   "patents": {
+    "note": "Active and crowded: particle architecture, reactive surfactants and crosslinker pairings are all being filed on. Verify freedom to operate on the surfactant and crosslinker before the recipe is frozen.",
+    "examples": [
+     {
+      "number": "US10287464B2",
+      "title": "Acrylic emulsion adhesives",
+      "assignee": "Avery Dennison Corporation",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/US10287464B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the full semi-batch feed at pilot scale and measure conversion and coagulum, because both are scale-dependent and neither is visible in a flask",
+    "Coat and dry at the customer's line speed and measure peel to the lowest-energy substrate on the list, typically HDPE",
+    "Soak the finished laminate: hot-water opacity and wet shear are where emulsion product fails against solvent product"
+   ],
+   "sources": [
+    "us10287464",
+    "wo1994011175"
+   ]
+  },
+  {
+   "id": "hot-melt-compounding",
+   "name": "Solventless hot-melt compounding on a twin-screw",
+   "summary": "Feed elastomer, tackifier and oil into a co-rotating twin-screw extruder, masticate and mix in the melt, then pump the hot adhesive through a filter and a die straight onto the web.",
+   "unit_ops": [
+    "pelletised elastomer feed",
+    "mastication in the melt",
+    "tackifier addition downstream",
+    "liquid oil injection",
+    "melt pump and filter",
+    "contact or slot die coating",
+    "optional in-line electron-beam crosslinking"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for tapes, labels, hygiene and packaging hot melts. 3M's WO 1994/011175 (priority 1992) runs the process on a Werner-Pfleiderer ZSK-30 in sixteen examples and a ZSK-90 in three more, which is the scale-up step published in one document.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Two steps are genuinely new for a solution house: compounding in the melt and coating a 500 to 5,000 poise melt through a die. Pelletised and talc-dusted solids feed is the balance that breaks first.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "No solvent and no drying oven, so the line is shorter, faster and cheaper to permit than either carrier route",
+    "Compounding and coating in one pass: 3M's Example 1 feeds elastomer at 68.0 g/min and tackifier blend at 36.7 g/min and meters 46.2 g/min of adhesive to the die",
+    "Thin coats are reachable: about 1.65 mil, 41 micrometres, onto creped paper at 30 ft/min in that example, where the patent says calendering is only economical above about 2 mil"
+   ],
+   "watch_outs": [
+    "Zone design is the process: a nine-zone screw with odd zones conveying and even zones mixing, elastomer into zone 1 kept partly full, tackifier into zone 5 on a loss-in-weight feeder and oil pumped in at zone 7 or 9",
+    "Melt temperature window is narrow, about 140 to 165 degrees in the examples with the adhesive processed at 100 to 200 degrees, and degradation and viscosity drift are both temperature-driven",
+    "3M notes that plasticising aids ease processing but detract from the finished adhesive's ability to sustain a load, which is the compounder's permanent trade"
+   ],
+   "failure_modes": [
+    "Mastication reduces molecular weight more than intended, so cohesive strength falls while the adhesive coats beautifully",
+    "A loss-in-weight feeder drifts and the tackifier ratio moves, which changes tack and shear without changing anything an operator can see",
+    "Gels and chars accumulate at the filter and die, so coating defects appear hours into a run rather than at start-up"
+   ],
+   "control": "Control the inherent viscosity through the screw, not just the output: 3M samples at zone 5 and reports 2.68 dl/g. Then hold melt temperature, screw speed (400 rpm in Example 1) and the three feed rates, and measure coat weight and peel continuously, because this route couples compounding and coating with no buffer between them.",
+   "safety": "Hot polymer at 140 to 200 degrees under pressure: burn and spray hazards at the die and the filter change, and a melt-pump deadhead is a real pressure case. Pelletised feed and talc dusting bring dust handling, and an electron-beam crosslinker, if used, is a radiation enclosure with its own regime.",
+   "patents": {
+    "note": "Equipment configurations and screw designs are patented alongside formulations, and the 3M family is the clearest published process description. Read it before designing a screw, because the zone map is the invention.",
+    "examples": [
+     {
+      "number": "WO1994011175A1",
+      "title": "Process for solventless compounding and coating of pressure sensitive adhesive",
+      "assignee": "Minnesota Mining and Manufacturing Company",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/WO1994011175A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the intended formulation on a small twin-screw and measure inherent viscosity at the mastication zone and at the die, to see how much molecular weight the screw is taking",
+    "Coat at the target thickness and line speed, then hold the run for several hours to find the gel and char rate",
+    "Check load-bearing properties, not just tack, at every level of processing aid"
+   ],
+   "sources": [
+    "wo1994011175"
+   ]
+  },
+  {
+   "id": "reactive-pu-hot-melt",
+   "name": "Moisture-cured reactive polyurethane hot melt",
+   "summary": "Dehydrate the polyols under vacuum, react them with MDI to an isocyanate-terminated prepolymer, then pack the melt dry so the customer's bond line cures it with airborne moisture.",
+   "unit_ops": [
+    "polyol dehydration under vacuum",
+    "prepolymer reaction with MDI under vacuum",
+    "free-NCO titration to end point",
+    "optional catalyst addition",
+    "hot filling into moisture-proof containers",
+    "customer-side melt application and moisture cure"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard in bookbinding, footwear, panel lamination and automotive glazing. Henkel's US 5,599,895 (granted 1997) is a worked recipe: polyester glycols blended so their glass transitions differ by at least 10 and preferably 30 degrees, with MDI at 15 to 35 weight per cent.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "note": "A dry plant, a vacuum reaction step and a titration-controlled end point are each new for a blending house, and the product cannot be reworked once it has reacted. The balance that breaks is water: every ingredient and every vessel is a moisture source.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Highest strength of any hot melt, because the bond crosslinks after it is made: Henkel reports mature peel of about 2.5 to 7.1 kg/cm on leather and SBR against about 0.4 to 5 kg/cm after five minutes",
+    "No solvent, no water and no drying: the whole carrier problem disappears",
+    "Open time and green strength can be dialled in by the polyester blend and the polypropylene glycol fraction, which the patent says changes initial strength, creep resistance and flow"
+   ],
+   "watch_outs": [
+    "The reaction is run and held dry: polyols dehydrated under vacuum at 110 to 130 degrees for about an hour, cooled to about 90 degrees, MDI added and the batch reheated and reacted about an hour under vacuum until hydroxyl is essentially consumed",
+    "The product is finished by a number, not by time: free NCO at 0.5 to 3 g per 100 g by titration, preferably 1.0 to 2.0, with melt viscosity 10 to 300 Pa.s at 130 degrees",
+    "Trifunctional isocyanate above about 10 per cent is stated to cause unwanted crosslinking in production and in use, which is a gelled reactor, not a quality deviation"
+   ],
+   "failure_modes": [
+    "Wet polyol or a wet vessel consumes isocyanate and raises viscosity, and the batch finishes off-specification with no route back",
+    "Melt stability fails on the customer's tank: the patent's own limit is that viscosity should stay within a third, preferably a fifth, of its initial value over four hours at about 170 degrees",
+    "Cure stalls in dry air: at a relative humidity no higher than 25 per cent at 20 degrees cure takes at least 24 hours, and humidity below about 10 per cent prevents full cure in three to seven days"
+   ],
+   "control": "Titrate free NCO on every batch and release on NCO and melt viscosity together. Control dew point in the plant and in the packaging line, and hold monomeric MDI below 2.0 per cent, preferably below 1.0, because that number is a labelling and exposure question as much as a quality one.",
+   "safety": "Monomeric diisocyanate is the controlling hazard: respiratory sensitisation, strict exposure limits, and in the European Union mandatory training for industrial use. Hot reactive melt adds burns, and any water ingress into a drum of isocyanate-terminated prepolymer generates carbon dioxide, so overpressure of sealed containers is a real scenario.",
+   "patents": {
+    "note": "The chemistry is long published but formulation space is still filed on heavily, particularly low-monomer grades. The monomeric-MDI limit is now as much a regulatory driver as a patent one.",
+    "examples": [
+     {
+      "number": "US5599895A",
+      "title": "Moisture-curing polyurethane hot-melt adhesive",
+      "assignee": "Henkel AG and Co. KGaA",
+      "year": 1997,
+      "url": "https://patents.google.com/patent/US5599895A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a full batch with the plant's real polyol moisture and measure free NCO against the predicted value, to size the dehydration step",
+    "Hold the melt at application temperature for four hours and plot viscosity, because that is the test the customer's tank performs",
+    "Cure a bond line in the driest air the product will meet and record time to full strength"
+   ],
+   "sources": [
+    "us5599895"
+   ]
+  },
+  {
+   "id": "two-part-epoxy",
+   "name": "Two-part epoxy structural adhesive",
+   "summary": "Compound a filled epoxy resin side and an amine or toughener side separately, pack them in a fixed ratio cartridge or drum pair, and let the customer meter, mix and cure the bond.",
+   "unit_ops": [
+    "resin side dispersion of fumed silica, toughener and latent hardener",
+    "amine side compounding",
+    "degassing",
+    "filling at the fixed ratio",
+    "static mixing at the customer",
+    "heat cure or accelerated ambient cure"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The structural adhesive of vehicle body shops and general assembly. Dow's US 7,951,456 B2 gives mix ratios of 10:1 and 2:1 by weight, lap shear of 18 to 30 MPa and impact peel of 19 to 42 N/mm after a 180 degree, 30 minute cure.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "Dispersion of fumed silica and tougheners under vacuum is the one genuinely new step for a liquid blender; the rest is metering and filling. The mix ratio makes the filling accuracy part of the product specification.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Highest structural strength in the family and the only route that bonds oily steel: the patent reports comparable results on oily and degreased steel",
+    "Nothing has to evaporate or diffuse in, so thick bond lines and sealed joints cure as well as thin ones",
+    "Open time in the pail is long: up to about four weeks at 23 degrees and 50 per cent relative humidity in the patent's examples"
+   ],
+   "watch_outs": [
+    "Once mixed it must be applied within about 10 to 20 minutes before viscosity builds, so the customer's metering and mixing equipment is part of the process",
+    "Strength depends on a heat cure: at least about 120 degrees and preferably above 140 degrees for 10 to 20 minutes, and no more than about 200",
+    "Without heat or an accelerator the uncured strength stays very low for weeks: 1.9 MPa at 28 days in one example, against 7.1 MPa at 7 days and 14.6 at 14 with a tertiary-amine accelerator"
+   ],
+   "failure_modes": [
+    "Off-ratio dispensing from a blocked or starved cartridge side, which cures soft and is invisible until the joint is loaded",
+    "Induction pre-curing alone does not build strength: 30 seconds at 130 or 140 degrees gave only 0.3 and 1.4 MPa in the patent",
+    "Wash-off before cure, which is why the amine level is tuned to build wash-off resistance in about an hour to 24 hours"
+   ],
+   "control": "Control the ratio and the cure, in that order: verify dispensed ratio and shot weight on the line, then verify the cure by glass transition (90 and 81 degrees for two of the patent's pairings) rather than by oven setpoint. Release on lap shear and impact peel together, because a stiff joint that fails brittle passes the first test and fails the second.",
+   "safety": "Epoxy resins and amine hardeners are skin sensitisers and the amines are corrosive; glove and splash protection are the baseline, and sensitisation is the occupational issue that ends careers in this trade. Calcium oxide as a moisture scavenger reacts exothermically with water. A heat cure oven on an assembled body brings its own volatile and thermal case.",
+   "patents": {
+    "note": "Toughener chemistry is the live field, not the epoxy: nitrile-rubber-modified epoxies, core-shell rubbers and blocked-amine adducts are where the filings are.",
+    "examples": [
+     {
+      "number": "US7951456B2",
+      "title": "Two-component epoxy adhesive composition",
+      "assignee": "Dow Global Technologies LLC",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7951456B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Dispense through the customer's own static mixer and check the ratio at the nozzle, then test joints from that material rather than from hand-mixed laboratory batches",
+    "Cure at the lowest temperature and shortest time the line can actually deliver, not the datasheet schedule",
+    "Test impact peel on the substrate in its production condition, oil film and all"
+   ],
+   "sources": [
+    "us7951456"
+   ]
+  },
+  {
+   "id": "alkoxy-silicone-rtv",
+   "name": "One-part alkoxy silicone sealant",
+   "summary": "Treat reinforcing silica into a polysiloxane in a heavy-duty mixer under vacuum and heat, convert the polymer ends to trialkoxysilyl groups, then add crosslinker and titanate catalyst in the dry and pack in sealed cartridges.",
+   "unit_ops": [
+    "silica in-situ treatment in a sigma-blade mixer",
+    "heating to about 175 degrees under nitrogen with vacuum to strip moisture and volatiles",
+    "end-group conversion with silane and platinum catalyst",
+    "crosslinker and chain extender addition",
+    "titanate catalyst addition, anhydrous",
+    "cooling under vacuum and cartridge filling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Construction, glazing, electronics potting and solar module sealing. Dow Corning's EP 0 240 163 B1, filed 1987 and granted 1991, is the classic recipe: 5 to 100 parts reinforcing silica of about 50 to 400 m2/g into 100 parts polysiloxane of 0.5 to 500 Pa.s.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "Three new steps at once for most makers: high-temperature filler treatment under vacuum, a catalysed end-group conversion, and an anhydrous addition and filling train. Fumed silica at high loading is the hardest solids-handling job in this family.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Service life and temperature range no organic sealant matches, with movement capability that suits building joints and glazing",
+    "Neutral alkoxy cure releases alcohol rather than acid, so it can go on sensitive substrates and electronics",
+    "Cure speed is adjustable by titanate level, with tetrabutyl titanate preferred at 0.2 to 2.0 parts, above which the patent says there is no further benefit"
+   ],
+   "watch_outs": [
+    "Everything after the filler treatment is done dry: cooling under vacuum and packing in sealed tubes, with the crosslinker, methyltrimethoxysilane at about 6 parts in the example, doubling as the storage moisture scavenger",
+    "The end-group conversion has its own window: silane at 1 to 3 mol per mol of vinyl, platinum at 1 to 50 ppm, 30 to 60 minutes at 65 to 125 degrees, and at least 0.75 mol of silicon hydride per mol of vinyl",
+    "Trimethoxysilane boils near 84 degrees, so the conversion needs a low temperature or reduced pressure and a longer hold; a 1:2 silane ratio leaves about 15 per cent by-product, falling to about 5 per cent at 1:4"
+   ],
+   "failure_modes": [
+    "The sealant loses the ability to cure during long storage, which is the failure the patent was written against and which appears only after months on a shelf",
+    "Moisture ingress during the catalyst addition or filling gels the batch in the vessel or the cartridge",
+    "Filler dispersion falls short, so the sealant meets its durometer and fails its tear strength, tested to ASTM D2240, D412 and D624"
+   ],
+   "control": "Control water everywhere after treatment: nitrogen blanket, vacuum cooling, dried cartridges and a dew-point record for the filling line. Then control the conversion by by-product level, and release on tack-free time plus the ASTM mechanical set, with a real-time shelf-life study running continuously because accelerated ageing does not reproduce this failure.",
+   "safety": "High-temperature mixing of a loaded silicone paste, with fumed silica dust at the charging point and a nitrogen-purged vessel, which is an asphyxiation and confined-space case. Silazane treating agents release ammonia; alkoxysilane crosslinkers release methanol on cure, which is both a toxicity and a flammability question in a closed filling room.",
+   "patents": {
+    "note": "The foundational alkoxy and titanate filings are expired, and the live field is adhesion promoters, scavengers and silyl-terminated polyether hybrids rather than the base cure.",
+    "examples": [
+     {
+      "number": "EP0240163B1",
+      "title": "Moisture-cured one-part silicone sealant",
+      "assignee": "Dow Corning Corporation (now Dow Silicones Corporation)",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/EP0240163B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the filler treatment at full batch size and measure by-product and volatiles, because the strip is both the bottleneck and the quality step",
+    "Start a real-time storage trial on day one at several catalyst levels, since shelf life is the specification a pilot cannot compress",
+    "Test tack-free time and the full ASTM mechanical set on material taken from a production cartridge, not from the mixer"
+   ],
+   "sources": [
+    "ep0240163"
+   ]
+  },
+  {
+   "id": "cyanoacrylate-monomer",
+   "name": "Cyanoacrylate monomer manufacture and stabilised packing",
+   "summary": "Condense a cyanoacetate with formaldehyde to a polymer, crack it back to monomer under vacuum, then distil the monomer under tight inhibitor control and pack it with acid and radical stabilisers.",
+   "unit_ops": [
+    "Knoevenagel condensation in solvent with a basic catalyst",
+    "depolymerisation under reduced pressure and high temperature with inhibitor",
+    "fractional distillation in a packed or plate column",
+    "stabiliser addition",
+    "moisture-free filling into small containers"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Instant adhesives for consumer, industrial and medical use. Toagosei's US 7,709,676 B2, filed 2004 and granted 2010, is the published purification route: distillation at preferably 1 to 10 mmHg and 50 to 100 degrees, with a 60 to 70 per cent purified fraction of ethyl 2-cyanoacrylate in the examples.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "note": "Four steps that exist nowhere else in this family: a cracking step, a vacuum distillation whose product polymerises if control is lost, an inhibitor system matched by boiling point, and a filling line that must exclude moisture at the millilitre scale. The lowest yield in the family.",
+    "waste_typical": 30
+   },
+   "strengths": [
+    "Cure in seconds on almost any substrate from trace surface moisture, with no mixing, no heat and no equipment at the point of use",
+    "Sold in grams at a high value per kilogram, so a small plant can be economic",
+    "The purification route is published in enough detail to be reproduced: reflux ratio 3, vessel at 70 to 80 degrees, 80 to 90 for the isopropyl and isobutyl esters, first 10 per cent of distillate discarded"
+   ],
+   "watch_outs": [
+    "The inhibitor must boil near the monomer: the patent found polymer deposits in the distillate system when the inhibitor's normal-pressure boiling point was more than 12 degrees above or below the monomer's",
+    "Too heavy an inhibitor stays in the vessel and never reaches the vapour; too light and it separates early and leaves the system, so the column runs unprotected",
+    "Vessel stabilisers in the examples are hydroquinone at 0.5 per cent and diphosphorus pentoxide at 0.1 per cent, with the carried inhibitor at 1 to 1,000 ppm and preferably 10 to 100"
+   ],
+   "failure_modes": [
+    "The column polymerises: the product sets inside the equipment, which is the characteristic catastrophic failure of this route and the reason the patent exists",
+    "Yield sits at 60 to 70 per cent of a purified fraction, so the economics turn on recovery rather than on reaction chemistry",
+    "The patent judges polymer presence by visual inspection only, so a process built on it has no quantitative early-warning signal of its own"
+   ],
+   "control": "Choose the inhibitor on boiling point first and chemistry second, then control reflux ratio, vessel temperature and absolute pressure, and discard the first fraction as a rule. Build an instrumented measure of incipient polymerisation, because the published method has none. Control moisture at the filling line to the point of obsession.",
+   "safety": "The monomer polymerises exothermically on contact with water, alcohols and skin, bonds skin and eyelids in seconds, and gives off irritating vapour. A polymerising column or vessel is a blockage and overpressure case rather than a fire. The patent notes that acid-gas stabilisation methods using sulfur dioxide, boron trifluoride, hydrogen fluoride or carbon dioxide need degassing and exhaust treatment, which is the hazard set this route avoids by choosing a different inhibitor.",
+   "patents": {
+    "note": "Purification, stabiliser systems and sterilisation of medical grades are all actively filed. The sterilisation families matter for any medical application, because a cyanoacrylate cannot be autoclaved.",
+    "examples": [
+     {
+      "number": "US7709676B2",
+      "title": "Method for producing purified 2-cyanoacrylate",
+      "assignee": "Toagosei Co., Ltd.",
+      "year": 2010,
+      "url": "https://patents.google.com/patent/US7709676B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Pair candidate inhibitors with the target ester by normal-pressure boiling point before any distillation trial, and keep the difference inside about 12 degrees",
+    "Run the column long enough to see the deposit rate, not just a single batch yield",
+    "Fill, seal and store at the humidity and temperature of the worst distribution case, then test set time against fresh product"
+   ],
+   "sources": [
+    "us7709676"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Labels, tapes or packaging at volume, and a new plant to permit",
+   "prefer": "waterborne-emulsion",
+   "why": "No solvent inventory, no flammable-liquids classification, and Avery Dennison's own comparison shows emulsion product now matching solvent product on shear and beating it on peel to HDPE."
+  },
+  {
+   "if": "A tape or label line where drying capacity or an emissions permit is the constraint",
+   "prefer": "hot-melt-compounding",
+   "why": "Compounding and coating in one pass with no oven at all; 3M's own patent gives the process against the solvent route it replaces."
+  },
+  {
+   "if": "A thick coat, an exotic elastomer, or a substrate nothing else wets",
+   "prefer": "solvent-borne-solution",
+   "why": "Formulation freedom and substrate wetting are still unbeaten; accept the oven, the recovery and the permit as the price."
+  },
+  {
+   "if": "A bond that must hold structural load, on oily steel, in a body shop with an oven",
+   "prefer": "two-part-epoxy",
+   "why": "18 to 30 MPa lap shear with comparable results on oily and degreased steel, and a four-week open time in the pail."
+  },
+  {
+   "if": "Lamination, bookbinding or panel assembly needing high strength with no oven and no mixing at the customer",
+   "prefer": "reactive-pu-hot-melt",
+   "why": "Crosslinks after application for mature strength several times its green strength, at the cost of a dry plant and a free-NCO release test."
+  },
+  {
+   "if": "A building joint, a glazing line or an electronics assembly needing decades of service and a neutral cure",
+   "prefer": "alkoxy-silicone-rtv",
+   "why": "Nothing organic matches silicone's service life and movement capability, and the alkoxy cure releases alcohol rather than acid."
+  },
+  {
+   "if": "Instant fixturing in seconds with no equipment at the point of use",
+   "prefer": "cyanoacrylate-monomer",
+   "why": "The only route that cures in seconds from ambient moisture; buy the monomer unless the volume genuinely justifies a distillation plant."
+  },
+  {
+   "if": "Shelf life, not strength, is the specification that worries the customer",
+   "prefer": "two-part-epoxy",
+   "why": "Keeping the reactive halves apart is the only route whose storage stability does not depend on excluding moisture from the plant and the package."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Radiation-cured adhesives as a route in their own right, ultraviolet or electron beam",
+   "why_thin": "3M's process patent mentions in-line electron-beam crosslinking only as an option to raise cohesive strength after coating, with no dose, line speed or property data, and no source read here treats radiation cure as a manufacturing route with its own numbers.",
+   "source": "wo1994011175"
+  },
+  {
+   "idea": "A published figure for what the solvent route actually costs against the solventless one",
+   "why_thin": "3M states that solvent processing has low production rates and emits large amounts of potentially hazardous solvents, and gives no numeric comparison of either; the patent is qualitative on exactly the point that decides the capital.",
+   "source": "wo1994011175"
+  },
+  {
+   "idea": "Open time as a measured quantity in reactive hot melts",
+   "why_thin": "Henkel's patent gives melt viscosity, free NCO, creep and peel at five minutes and seven days, and for open time says only that there is sufficient time for relative positioning before solidification.",
+   "source": "us5599895"
+  },
+  {
+   "idea": "Shelf life of a moisture-cured sealant as a predictable number",
+   "why_thin": "The Dow Corning patent was written against sealants that lost the ability to cure in long storage, and gives no shelf-life figure, no tack-free time and only a one-week ageing step before testing. The family's defining specification is the one its own literature will not quantify.",
+   "source": "ep0240163"
+  },
+  {
+   "idea": "A quantitative early indicator of polymerisation in a cyanoacrylate column",
+   "why_thin": "Toagosei judges polymer formation by visual inspection and reports it as large or small amount; no instrumented measure is published, although the failure it detects is the one that destroys the plant.",
+   "source": "us7709676"
+  },
+  {
+   "idea": "Bond strength on the substrate as received rather than as prepared",
+   "why_thin": "Only the Dow epoxy patent reports a dirty substrate at all, saying oily and degreased steel gave comparable results. Every other source read tests clean coupons, and surface condition is the commonest cause of a field failure.",
+   "source": "us7951456"
+  }
+ ],
+ "source_list": {
+  "wo1994011175": {
+   "title": "Process for solventless compounding and coating of pressure sensitive adhesive (WO 1994/011175 A1)",
+   "publisher": "World Intellectual Property Organization, applicant Minnesota Mining and Manufacturing Company",
+   "year": 1994,
+   "url": "https://patents.google.com/patent/WO1994011175A1/en"
+  },
+  "us10287464": {
+   "title": "Acrylic emulsion adhesives (US 10,287,464 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Avery Dennison Corporation",
+   "year": 2019,
+   "url": "https://patents.google.com/patent/US10287464B2/en"
+  },
+  "us5599895": {
+   "title": "Moisture-curing polyurethane hot-melt adhesive (US 5,599,895)",
+   "publisher": "United States Patent and Trademark Office, assignee Henkel AG and Co. KGaA",
+   "year": 1997,
+   "url": "https://patents.google.com/patent/US5599895A/en"
+  },
+  "us7951456": {
+   "title": "Two-component epoxy adhesive composition (US 7,951,456 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Dow Global Technologies LLC",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7951456B2/en"
+  },
+  "ep0240163": {
+   "title": "Moisture-cured one-part silicone sealant (EP 0 240 163 B1)",
+   "publisher": "European Patent Office, assignee Dow Corning Corporation",
+   "year": 1991,
+   "url": "https://patents.google.com/patent/EP0240163B1/en"
+  },
+  "us7709676": {
+   "title": "Method for producing purified 2-cyanoacrylate (US 7,709,676 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Toagosei Co., Ltd.",
+   "year": 2010,
+   "url": "https://patents.google.com/patent/US7709676B2/en"
+  }
+ }
+}

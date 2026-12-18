@@ -16,6 +16,14 @@ const OPS = 'https://ops.epo.org/3.2';
 const KEY = process.env.EPO_OPS_KEY, SECRET = process.env.EPO_OPS_SECRET;
 if (!KEY || !SECRET) { console.log('EPO_OPS_KEY / EPO_OPS_SECRET not set: nothing to do.'); process.exit(0); }
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A run has to end on its own: OPS refuses far more often than it answers, and four retries with a
+// growing back-off per call once left a run stuck for two and a half hours until GitHub killed it.
+// Everything below is bounded - a wall-clock budget, fewer retries, a shorter back-off, fewer counts
+// and a smaller document sample - so a run either writes its files or says why it stopped.
+const MINUTES = +process.env.PATENT_WATCH_MINUTES || 18;
+const DEADLINE = Date.now() + MINUTES * 60 * 1000;
+const left = () => DEADLINE - Date.now();
+class OutOfTime extends Error {}
 
 let token = null, tokenAt = 0;
 async function auth() {
@@ -25,12 +33,33 @@ async function auth() {
   token = (await r.json()).access_token; tokenAt = Date.now(); return token;
 }
 async function search(cql, from = 1, to = 100) {
-  for (let attempt = 0; attempt < 4; attempt++) {
-    await sleep(1500);
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (left() <= 0) throw new OutOfTime(`out of time after ${MINUTES} minutes`);
+    await sleep(to - from > 1 ? 6000 : 1500);  // a 100-document page costs far more than a count
     const r = await fetch(`${OPS}/rest-services/published-data/search/biblio?q=${encodeURIComponent(cql)}&Range=${from}-${to}`,
       { headers: { Authorization: 'Bearer ' + (await auth()), Accept: 'application/json', 'X-OPS-Range': `${from}-${to}` } });
     if (r.status === 404) return { total: 0, docs: [] };        // OPS answers 404 when nothing matches
-    if (r.status === 403 || r.status === 429 || r.status >= 500) { await sleep(10000 * (attempt + 1)); continue; }
+    if (r.status === 403 || r.status === 429 || r.status >= 500) {
+      // OPS states why it refused in X-Rejection-Reason (IndividualQuotaPerHour, RegisteredQuotaPerWeek,
+      // AnonymousQuotaPerDay) and how long to wait in X-Throttling-Control or Retry-After. Without printing
+      // them a quota refusal looks like an outage, so say which one it was before backing off.
+      const why = r.headers.get('x-rejection-reason') || '';
+      const thr = r.headers.get('x-throttling-control') || '';
+      const ra = +(r.headers.get('retry-after') || 0);
+      console.log(`OPS refused: ${r.status}${why ? ' ' + why : ''}${thr ? ' | throttling: ' + thr : ''}${ra ? ' | retry-after ' + ra + 's' : ''}`);
+      // "black" in X-Throttling-Control means the service is blocked for this account, not merely busy, and the
+      // first live run came back with search=black:0 and a retry-after of 820,169 seconds - nine and a half days.
+      // Retrying into that wastes the whole run, so stop and say when it resets.
+      const blocked = /(search|retrieval)=black/i.test(thr);
+      if (/QuotaPer(Week|Day)/i.test(why) || /ThrottlingControlQuota/i.test(why) || blocked) {
+        const days = ra ? ` (resets in about ${Math.round(ra / 86400)} days)` : '';
+        throw new Error(`OPS quota exhausted (${why || 'throttling'}${thr ? '; ' + thr : ''})${days}: try again after it resets`);
+      }
+      const wait = Math.min(Math.max(ra * 1000, 20000 * (attempt + 1)), 60000);
+      if (wait >= left()) throw new OutOfTime(`out of time: ${Math.round(wait / 1000)}s back-off left to wait`);
+      await sleep(wait);
+      continue;
+    }
     if (!r.ok) throw new Error(`OPS search failed: ${r.status} ${(await r.text()).slice(0, 300)}`);
     const j = await r.json();
     const bs = j['ops:world-patent-data']['ops:biblio-search'];
@@ -62,7 +91,7 @@ const academic = (n) => /UNIV|INSTITUT|INST |ACAD|COLLEGE|SCHOOL|CNRS|FRAUNHOFER
 const cpcQ = (cpc) => '(' + cpc.map((c) => `cpc=${c}`).join(' or ') + ')';
 const ymd = (d) => d.toISOString().slice(0, 10).replace(/-/g, '');
 
-async function harvest(base, from, to, cap = 1000) {
+async function harvest(base, from, to, cap = 200) {
   const out = []; let total = 0;
   for (let i = 1; i <= cap; i += 100) {
     const { total: t, docs } = await search(`${base} and pd within "${from} ${to}"`, i, i + 99);
@@ -94,12 +123,14 @@ async function code(fam, routes, docs) {
 
 const now = new Date(), yr = now.getUTCFullYear();
 for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && !x.endsWith('.trend.json'))) {
+  if (left() <= 0) { console.log('out of time: stopping before', f); break; }
+  try {
   const fam = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
   const routes = JSON.parse(fs.readFileSync(path.join(ROOT, 'source', 'routes', fam.family + '.json'), 'utf8')).routes;
   const base = cpcQ(fam.scope.cpc);
   console.log('family', fam.family, base);
   const years = [];
-  for (let y = yr - 10; y <= yr; y++) years.push({ year: y, n: (await search(`${base} and pd within "${y}0101 ${y}1231"`, 1, 1)).total });
+  for (let y = yr - 5; y <= yr; y++) years.push({ year: y, n: (await search(`${base} and pd within "${y}0101 ${y}1231"`, 1, 1)).total });
   const last = new Date(now); last.setUTCFullYear(yr - 1);
   const before = new Date(last); before.setUTCFullYear(yr - 4);
   const recent = await harvest(base, ymd(last), ymd(now));
@@ -116,8 +147,15 @@ for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.json') && !x.ends
     route: (coded[d.number] || {}).route || null, covers: (coded[d.number] || {}).covers || null }));
   const out = { family: fam.family, built: now.toISOString().slice(0, 10), source: 'EPO Open Patent Services (published documents worldwide)', cpc: fam.scope.cpc,
     years, sample: { recent: recent.docs.length, recent_total: recent.total, prior: prior.docs.length, prior_total: prior.total },
-    note: 'Counts are published documents, not inventions: one invention filed in several countries counts several times. New filers are those in the last 12 months not seen in the sampled three years before; samples are capped at 1,000 documents.',
+    note: 'Counts are published documents, not inventions: one invention filed in several countries counts several times. New filers are those in the last 12 months not seen in the sampled three years before; samples are capped at 200 documents.',
     top, new: nw };
   fs.writeFileSync(path.join(DIR, fam.family + '.trend.json'), JSON.stringify(out, null, 1) + '\n');
   console.log(' years', years.map((y) => `${y.year}:${y.n}`).join(' '), '| top', top.slice(0, 3).map((t) => t.name).join(', '), '| new', nw.length);
+  } catch (e) {
+    // One family that cannot be harvested must not cost the others their run, and a quota refusal or a
+    // time-out is a result worth printing rather than a failed workflow.
+    console.log(' skipped', f, '-', e.message);
+    if (e instanceof OutOfTime || /quota exhausted/i.test(e.message)) break;
+  }
 }
+console.log(`done with ${Math.round(left() / 1000)}s of the ${MINUTES}-minute budget left`);

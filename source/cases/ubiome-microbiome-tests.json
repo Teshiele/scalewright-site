@@ -1,0 +1,110 @@
+{
+ "slug": "ubiome-microbiome-tests",
+ "title": "uBiome: a microbiome test whose market was manufactured",
+ "org": "uBiome, Inc.",
+ "tech": "Sequencing-based gut microbiome tests sold as clinical diagnostics",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2012-2019",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "misrepresentation",
+  "market",
+  "leadership"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "uBiome sequenced gut bacteria and sold the result first as a consumer kit and then as a clinical test. What it told investors it had was a proven business model with a strong record of health insurance reimbursement. The Securities and Exchange Commission alleges that record was built by inducing doctors to order unnecessary tests and by sending insurers backdated and misleading medical records, and that the chief executive and chief scientific officer each sold their own shares in the round that raised about USD 60m on that story. When the practice unravelled the company suspended its medical test business and went into bankruptcy. The regulator's own order is notable for what it does not allege: nothing about the sequencing itself.",
+ "timeline": [
+  [
+   "2012",
+   "Company founded in San Francisco around consumer microbiome sequencing."
+  ],
+  [
+   "to 2019",
+   "Clinical tests sold and billed to health insurers; reimbursement presented to investors as the proof of the model."
+  ],
+  [
+   "2019",
+   "Medical test business suspended; the company enters bankruptcy."
+  ],
+  [
+   "18 March 2021",
+   "SEC files a complaint in the Northern District of California against the two co-founders; the US Attorney announces a parallel criminal case."
+  ],
+  [
+   "19 March 2021",
+   "SEC litigation release 25056 published."
+  ]
+ ],
+ "lessons": [
+  "A reimbursement record is a claim about customers, not about the technology; diligence has to test how the bills were generated.",
+  "Where the buyer is an insurer rather than a user, the gate A question becomes whether the payer has accepted the test on its merits.",
+  "A regulator alleging commercial fraud is not saying the science failed, and reading it as a technology failure misses the lesson."
+ ],
+ "questions": [
+  "Who actually pays for this, and have they accepted it on the evidence rather than on a billing practice?",
+  "If our revenue came from a channel we built ourselves, what happens to it under audit?",
+  "Is the thing being validated the test, or the business model around it?"
+ ],
+ "lesson": "A reimbursement record is a claim about customers, not about the technology.",
+ "chapters": [
+  16,
+  17,
+  18,
+  20
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "microbiome",
+  "diagnostics",
+  "sequencing",
+  "reimbursement",
+  "insurance billing",
+  "SEC",
+  "securities fraud",
+  "clinical test",
+  "consumer genomics",
+  "bankruptcy"
+ ],
+ "metrics": {
+  "capital_raised_usd_m": 60,
+  "public_money": "no",
+  "nameplate": "not-built",
+  "approx": [
+   "capital_raised_usd_m"
+  ],
+  "note": "The SEC's litigation release of 19 March 2021 describes a USD 60m fraud on investors and states that millions of dollars of the money raised went to the two co-founders, who each sold their own shares during that round. It gives NO amount for any individual round and NO company valuation, so no further capital figure is coded. It also says nothing about the tests' accuracy, analytical or clinical validation, sensitivity or specificity: the alleged falsity is about revenue, reimbursement and concealment, not about whether the sequencing worked. Charges were brought under Section 17(a) of the Securities Act and Section 10(b) and Rule 10b-5 of the Exchange Act, with officer and director bars, disgorgement and civil penalties sought. nameplate is coded not-built because the case turns on a clinical service, not on a plant."
+ },
+ "sources": [
+  {
+   "title": "SEC Charges Co-Founders of San Francisco Biotech Company with $60 Million Fraud (Litigation Release No. 25056)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2021-03-19",
+   "url": "https://www.sec.gov/litigation/litreleases/lr-25056"
+  },
+  {
+   "title": "SEC Charges Co-Founders of Biotech Company with Fraud (Press Release 2021-49)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2021-03-18",
+   "url": "https://www.sec.gov/news/press-release/2021-49"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "The gate A question here was whether a payer had accepted the test on its merits; the answer was manufactured rather than earned."
+}

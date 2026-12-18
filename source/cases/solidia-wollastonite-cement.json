@@ -1,0 +1,116 @@
+{
+ "slug": "solidia-wollastonite-cement",
+ "title": "Solidia: the mineral that worked in the lab could not be bought in tonnes",
+ "org": "Solidia Technologies, with Rutgers University and US Department of Energy funding",
+ "tech": "A low-lime calcium silicate cement cured by carbonation with CO2 instead of hydration with water, so the concrete stores carbon dioxide as it hardens",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "2010–2016",
+ "stage": "pilot",
+ "gate": "A",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "feedstock",
+  "scale-physics",
+  "what-went-right",
+  "quality"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "cto-founder",
+  "investor"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "The chemistry was proved on a mineral that cannot be bought in the quantities a cement business needs. The final report to the Department of Energy on award DE-FE0004222 records that the early work used mined wollastonite, that only about 100,000 tonnes a year of it is mined in North America, and that the countertop market alone would take about 600,000 tonnes, so the project switched to a synthetic calcium silicate cement made in a kiln. The substitute was mostly amorphous and gave lower carbonation yields and lower strength than the mineral it replaced, which is the plainest statement of a gate A finding in this library: the honest list of what changes with scale began with the raw material and not with the reactor. The work carried on anyway and got a long way, making the synthetic cement in research rotary kilns and then at a LafargeHolcim plant at Whitehall, Pennsylvania, and converting about ten per cent of a paver and block plant's curing capacity for a commercial trial, with pavers, blocks, railroad ties, hollow-core slabs and aerated concrete all made and tested to ASTM methods. Along the way the report records uneven pre-cure drying giving an unacceptable spread of block strengths until the chamber airflow was redesigned, and nano-milled powder giving unexpectedly low yields that it attributes to an unidentified hydrated phase.",
+ "timeline": [
+  [
+   "1 October 2010",
+   "The Department of Energy project starts under award DE-FE0004222."
+  ],
+  [
+   "Early work",
+   "Mined wollastonite powder and 25 mm pressed pellets are carbonated in autoclaves; pellets reach about 150 MPa at about 35 per cent carbonation, with the reaction needing about 20 hours to plateau."
+  ],
+  [
+   "Mid project",
+   "Mineral wollastonite is found to be unavailable at the volumes needed and the project switches to synthetic Solidia Cement, which carbonates less well and is weaker."
+  ],
+  [
+   "Later",
+   "Synthetic cement is made in research rotary kilns and then at a LafargeHolcim plant at Whitehall, Pennsylvania."
+  ],
+  [
+   "Commercial trial",
+   "A paver and block manufacturer converts about ten per cent of its curing capacity; uneven pre-cure drying gives an unacceptable strength range until the chamber airflow is changed."
+  ],
+  [
+   "15 November 2015",
+   "The project period ends."
+  ],
+  [
+   "27 June 2016",
+   "The final report is submitted."
+  ]
+ ],
+ "lessons": [
+  "A gate A review has to ask where the raw material comes from at volume, not only whether the chemistry works: the whole programme had to change material because about 100,000 tonnes a year of mined wollastonite exists in North America and one unrelated market would take six times that.",
+  "A synthetic substitute for a natural mineral is a new material, not the same material made differently. This one was mostly amorphous and gave lower carbonation yields and lower strength, and every number measured on the mineral had to be measured again.",
+  "The process window is narrow and it is a temperature: the reaction needs 70 to 90 degrees Celsius and rates fall sharply at 50 and below, which decides what a curing chamber costs long before anyone argues about cement chemistry.",
+  "Drying is the hidden variable in a carbonation cure. Uneven pre-cure drying gave an unacceptable spread of block strengths and was fixed by redesigning chamber airflow, which is an equipment problem produced by a chemistry decision.",
+  "Finer is not better: nano-milled powder gave unexpectedly low yields that the report attributes to an unidentified hydrated phase, and it says so rather than leaving the result out."
+ ],
+ "questions": [
+  "How much of our key raw material is produced in the world each year, who else buys it, and what happens to our cost if we take a tenth of that market?",
+  "If we have to substitute a synthetic for a natural material, which of our measured numbers survive the substitution, and which must be measured again?",
+  "What is the temperature and humidity window the reaction needs, and what does holding it cost at the size of a real curing chamber or reactor?",
+  "Has a customer made and tested our product on their own line, to their own specification and to a published standard?",
+  "Which of our results do we not understand, and are they written down as such?"
+ ],
+ "lesson": "The chemistry worked on a mineral nobody could supply in tonnes, and the synthetic substitute carbonated less and was weaker.",
+ "chapters": [
+  3,
+  7,
+  10
+ ],
+ "keywords": [
+  "cement",
+  "concrete",
+  "carbonation curing",
+  "wollastonite",
+  "calcium silicate",
+  "Solidia",
+  "CO2 utilisation",
+  "feedstock availability",
+  "precast",
+  "pavers",
+  "raw material supply",
+  "ASTM"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "yes",
+  "note": "The final report on award DE-FE0004222 covers 1 October 2010 to 15 November 2015 and was submitted on 27 June 2016; the visible text states no DOE or cost-share amount, so no funding figure is coded. The figures are the report's own: Portland clinker about 816 kg CO2 a tonne against Solidia clinker about 570, about 30 per cent less limestone and coal, about 183 kg of CO2 stored per tonne of cement in pavers and a combined reduction of about 430 kg a tonne; wollastonite's theoretical uptake up to about 40 per cent of its weight, about 250 kg of CO2 a tonne used; lab pellets about 150 MPa at about 35 per cent carbonation with the reaction plateauing in about 20 hours; a railroad tie fully cured in about 15 hours; paver diffusivity about 2.3e-8 m2/s at 70 C against block about 2.0e-9 at 50 C; and about 100,000 tonnes a year of mineral wollastonite mined in North America against about 600,000 for the countertop market alone. The projected 10,000 tonnes a year at a first plant, 8.6 million across US precast and 43 million across all US concrete are PROJECTIONS, not production. Nameplate is recorded as partly because a commercial trial ran on about ten per cent of one plant's curing capacity and no plant ran at a design rate. Cost and production-rate detail sits in sections past the reader's limit, so no cost figure is coded."
+ },
+ "sources": [
+  {
+   "title": "Utilization of CO2 in high performance building and infrastructure products, final report (award DE-FE0004222)",
+   "publisher": "Solidia Technologies, for the US Department of Energy (OSTI 1301860)",
+   "date": "2016-06-27",
+   "url": "https://www.osti.gov/servlets/purl/1301860"
+  },
+  {
+   "title": "Fossil energy extramural research project final report list",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2026-12-18",
+   "url": "https://netl.doe.gov/projects/project-Final-Report-List.aspx"
+  }
+ ],
+ "checked": "2026-12-18"
+}

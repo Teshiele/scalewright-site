@@ -1,0 +1,104 @@
+{
+ "slug": "seawater-uranium-adsorbents",
+ "title": "Uranium from seawater: a hundred and forty grams in the beaker, five in the sea",
+ "org": "US Department of Energy Seawater Uranium Recovery programme, with Oak Ridge and Pacific Northwest National Laboratories",
+ "tech": "Amidoxime-functionalised polymer fibres that adsorb dissolved uranium from flowing seawater, later stripped to recover it",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2011-2016",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "feedstock",
+  "unit-economics",
+  "scale-physics"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The ocean holds more uranium than every ore body on land, which is why the Department of Energy restarted work on extracting it in 2011. The chemistry is real: braided polymer fibres carrying amidoxime groups pick uranium out of water, and in a laboratory brine the best fibres took up 146.8 grams of uranium per kilogram of adsorbent in a day. The gap is the feedstock. Run the same fibres in filtered natural seawater at Sequim Bay, where uranium sits at parts per billion against the brine's parts per million and every other ion in the sea competes for the same site, and 56 days of exposure gave 5.0 to 6.6 grams per kilogram. The two laboratories' own cost analysis put recovered uranium at about $370 to $860 per kilogram against $100 to $335 per kilogram from conventional terrestrial resources, and said that figure still depends on degradation during reuse and biofouling, for which better data were needed. The programme's own words for the best adsorbents were competitive with the best available alternatives, which is not the same as competitive with a mine.",
+ "timeline": [
+  [
+   "2011",
+   "DOE initiates the Seawater Uranium Recovery programme under the Office of Nuclear Energy."
+  ],
+  [
+   "2015",
+   "A braid of polyethylene fibres reaches 5.2 grams of uranium per kilogram of adsorbent after 49 days in natural seawater."
+  ],
+  [
+   "30 March 2016",
+   "ORNL and PNNL report new fibres at 5.0 to 6.6 g U/kg after 56 days in seawater, against up to 146.8 g/kg in laboratory brine, and cost estimates of about $370 to $860 per kg of uranium."
+  ],
+  [
+   "21 April 2016",
+   "The laboratories publish the result, saying the adsorbents cut the cost of extraction by a factor of three to four."
+  ]
+ ],
+ "lessons": [
+  "A capacity measured in a concentrated surrogate says almost nothing about the same material in the real feed: the surrogate held parts per million of uranium, the sea holds parts per billion, and the gap was a factor of about thirty.",
+  "When the feedstock is free and dilute, the cost sits in contact time and in how many times the adsorbent survives being reused, not in the chemistry.",
+  "A cost reduction of three to four times is worth reporting and still leaves you above the incumbent price: quote both numbers together.",
+  "Say which unknowns the cost range depends on, as these laboratories did with degradation and biofouling, so nobody reads the lower bound as the answer."
+ ],
+ "questions": [
+  "What concentration did we test at, and what is the concentration of the real feed?",
+  "Which competing species in the real feed use the same binding site as our product?",
+  "How many cycles does our material survive, and what does the cost look like at the worst credible number?",
+  "Is our cost figure below the incumbent, or only below the last estimate of ourselves?"
+ ],
+ "lesson": "A capacity measured in a concentrated surrogate is not a capacity: test in the real feed before anyone sizes a plant.",
+ "chapters": [
+  1,
+  6,
+  9
+ ],
+ "tools": [
+  "tea",
+  "checklists"
+ ],
+ "keywords": [
+  "uranium from seawater",
+  "amidoxime adsorbent",
+  "dilute feedstock",
+  "marine testing",
+  "Sequim Bay",
+  "Oak Ridge National Laboratory",
+  "Pacific Northwest National Laboratory",
+  "techno-economic analysis",
+  "biofouling",
+  "nuclear fuel cycle",
+  "surrogate testing"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "From the ORNL and PNNL report of 30 March 2016 and PNNL's account of 21 April 2016. Laboratory screening in a sodium brine at 8 ppm uranium, 24-hour contact, gave up to 146.8 g U/kg adsorbent, with fibres above 150 g/kg in brine selected for seawater tests. In filtered natural seawater at about 20 degrees Celsius and 250 to 300 mL/min: 5.00 plus or minus 0.15 g U/kg after 56 days for the best RIGP adsorbent, 3.86 g U/kg for the conventional comparison, and 6.56 plus or minus 0.33 g U/kg for an ATRP fibre; an earlier braid reached 5.2 g U/kg after 49 days. Cost of recovered uranium about $420 to $860 per kg with current procedures and about $370 to $760 per kg with the proposed catalyst and in-house fibre, against $100 to $335 per kg for conventional terrestrial resources; the substitution the lower figure assumes was not proven experimentally. No plant was built and no programme cost is given in these sources, so no cost figure is coded."
+ },
+ "sources": [
+  {
+   "title": "New Fiber Materials with Sorption Capacity at 5.0 g-U/kg Adsorbent under Marine Testing Conditions (FCRD-2016-M2FT-16OR030201031)",
+   "publisher": "Oak Ridge National Laboratory and Pacific Northwest National Laboratory, for the US Department of Energy Fuel Cycle Research and Development programme",
+   "date": "2016-03-30",
+   "url": "https://info.ornl.gov/sites/publications/files/Pub62098.pdf"
+  },
+  {
+   "title": "Mining Uranium from Seawater",
+   "publisher": "Pacific Northwest National Laboratory",
+   "date": "2016-04-21",
+   "url": "https://www.pnnl.gov/news-media/mining-uranium-seawater"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "Gate A with the chemistry proved and the feed unproved: the capacity that matters is the one measured in real seawater."
+}

@@ -1,32 +1,14 @@
 {
- "note": "Coverage list for Plant watch: every deep tech first-of-a-kind plant that should be on the map. 'added' = slug of the plant file once written. Each candidate needs 2+ dated sources before it is added. Excluded: anything in the UAE or GCC or led by UAE/GCC developers, Sasol, Unilever, Nexeon, VentureOne.",
+ "note": "Coverage list for Plant watch: every deep tech first-of-a-kind plant that should be on the map. 'added' = slug of the plant file once written. Each candidate needs 2+ dated sources before it is added. Excluded: anything in the UAE or GCC or led by UAE/GCC developers, Sasol, Unilever, Nexeon, VentureOne. SWEEP NOTE 18 Dec 2026 (evening run): a press-phrase sweep of the thinnest sectors (medtech 2, mobility 2, geothermal 2 after a duplicate merge, solar-wind 3) returned PRODUCT launches rather than plants - India's hydrogen train, enhanced-geothermal milestones at Fervo's Cape Station, which is already held. Phrase searches are exhausted as a finder for these sectors; the next run should work the structured trackers named in the task (IEA hydrogen and CCUS databases, GEM, DOE OCED and LPO lists, EU Innovation Fund winners) one sector at a time instead. Two candidates were removed this run as scope verdicts already recorded against them (EGA Paarl, Trelleborg Costa Rica) and one was written as a plant (EMS Hortolandia).",
  "items": [
-  {
-   "name": "Richmond biomanufacturing plant",
-   "org": "Liberation Labs",
-   "country": "United States",
-   "sector": "food-ag",
-   "why": "Purpose-built commercial precision fermentation plant for contract production; still open, and a US plant would push North America above 30 per cent of the map",
-   "source": "https://www.foodnavigator.com/Article/2023/04/14/liberation-labs-moves-closer-to-easing-precision-fermentation-bottlenecks-with-30m-in-equipment-funding/",
-   "added": "liberation-richmond-fermentation"
-  },
   {
    "name": "Gennova mRNA vaccine manufacturing facility",
    "org": "Gennova Biopharmaceuticals",
    "country": "India",
    "sector": "pharma",
-   "why": "India's first mRNA vaccine production site; needs two dated sources with site, capacity and status before it can be added Checked 17 Dec 2026: the DBT/PIB release of 24 Aug 2021 and the CDSCO approvals cover the vaccine, not the site, and give no capacity, investment or construction facts, so there is still no plant-level source pair.",
+   "why": "India's first mRNA vaccine production site; needs two dated sources with site, capacity and status before it can be added Checked 17 Dec 2026: the DBT/PIB release of 24 Aug 2021 and the CDSCO approvals cover the vaccine, not the site, and give no capacity, investment or construction facts, so there is still no plant-level source pair. 18 Dec 2026: the Shaastra article held as its source is from May 2021 and gives NO site, status, approval date or first-in-India claim, only a capacity of 100 million doses after approval. It is not usable as one of the two sources. Go to the PIB release and the CDSCO approval directly.",
    "source": "https://shaastramag.iitm.ac.in/lead-story/messengers-life-saving-mission",
    "added": ""
-  },
-  {
-   "name": "ATLab Indianapolis",
-   "org": "Orano Med",
-   "country": "United States",
-   "sector": "pharma",
-   "why": "Sister plant to ATLab Valenciennes for lead-212 alpha therapies, reported as being commissioned; needs two dated sources with status",
-   "source": "https://manufacturingchemist.com/orano-med-europe-first-industrial-scale-lead-212-radioligand",
-   "added": "orano-med-atlab-indianapolis"
   },
   {
    "name": "3D-printed orthopaedic implant line, AMTZ",
@@ -38,142 +20,13 @@
    "added": "medi-mold-amtz-implant-line"
   },
   {
-   "name": "Dholera semiconductor fab",
-   "org": "Tata Electronics with PSMC",
-   "country": "India",
-   "sector": "semis",
-   "why": "India's first commercial wafer fab.",
-   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2010135",
-   "added": "tata-dholera-fab"
-  },
-  {
    "name": "Serang plastic pyrolysis oil plant",
    "org": "Pan Era Group",
    "country": "Indonesia",
    "sector": "chemicals",
-   "why": "Described by its project engineer as the first company in Indonesia producing plastic pyrolysis oils at mass scale; commissioned November 2026 at 2,000 t/y rising to 16,000 t/y. Checked 17 Dec 2026: only one dated source found, the S&P Global interview; a second is needed before it can be added. Checked 18 Dec 2026: the S&P Global piece of 4 December 2026 is solid (Serang in Banten, 2,000 mt/year, commissioned, announced 12 November 2026, expansion to 16,000 mt/year in 2028-2029, the company claiming Indonesia's first mass-scale plastic pyrolysis oil production), but no SECOND dated source was found, so it stays a candidate. Searches return national pyrolysis policy pieces and unrelated Cilegon petrochemical plants. Checked 18 Dec 2026: S&P Global of 4 Dec 2026 is a good dated source (commissioned, announced 12 Nov 2026, 2,000 t/y in Serang, Banten, expansion to 16,000 t/y in 2028-2029), but no second dated source names this plant - the Argus piece of 15 Nov 2023 is about recycled polypropylene supply and the Efactor3 item is a different, mechanical plant at Cikande and prints no date. Needs one more dated source naming Serang.",
+   "why": "Described by its project engineer as the first company in Indonesia producing plastic pyrolysis oils at mass scale; commissioned November 2026 at 2,000 t/y rising to 16,000 t/y. Checked 17 Dec 2026: only one dated source found, the S&P Global interview; a second is needed before it can be added. Checked 18 Dec 2026: the S&P Global piece of 4 December 2026 is solid (Serang in Banten, 2,000 mt/year, commissioned, announced 12 November 2026, expansion to 16,000 mt/year in 2028-2029, the company claiming Indonesia's first mass-scale plastic pyrolysis oil production), but no SECOND dated source was found, so it stays a candidate. Searches return national pyrolysis policy pieces and unrelated Cilegon petrochemical plants. Checked 18 Dec 2026: S&P Global of 4 Dec 2026 is a good dated source (commissioned, announced 12 Nov 2026, 2,000 t/y in Serang, Banten, expansion to 16,000 t/y in 2028-2029), but no second dated source names this plant - the Argus piece of 15 Nov 2023 is about recycled polypropylene supply and the Efactor3 item is a different, mechanical plant at Cikande and prints no date. Needs one more dated source naming Serang. BLOCKED 18 Dec 2026: a second dated source could not be found. A search returned only the same S&P Global Platts piece of 4 Dec 2026 plus unrelated Indonesian pyrolysis stories, so the plant has one source and cannot be added. Try the company's own site or Indonesian business press (Bisnis, Kontan, Jakarta Post) next.",
    "source": "https://www.spglobal.com/energy/en/news-research/latest-news/chemicals/120426-pan-era-commissions-indonesia-chemical-recycling-plant-plans-eightfold-expansion",
    "added": ""
-  },
-  {
-   "name": "Zimbabwe lithium processing plant",
-   "org": "Reported Chinese-owned developers",
-   "country": "Zimbabwe",
-   "sector": "water-minerals",
-   "why": "Reported as Zimbabwe's first lithium processing plant, ahead of the January 2027 concentrate export ban; needs two dated sources and the owner confirmed. Zimbabwe must be added to REGIONS. Added 18 Dec 2026 as prospect-lithium-zimbabwe-sulphate on two dated sources (NewsDay 23 Sep 2025 under construction, Semafor 29 Jul 2026 fully operational); owner is Huayou Cobalt through Prospect Lithium Zimbabwe, and neither source gives a capacity.",
-   "source": "https://semafor.com/article/07/29/2026/zimbabwe-gets-its-first-lithium-processing-plant",
-   "added": "prospect-lithium-zimbabwe-sulphate"
-  },
-  {
-   "name": "Vietnam's first chip fabrication plant",
-   "org": "Viettel",
-   "country": "Vietnam",
-   "sector": "semis",
-   "why": "Construction began January 2026, trial run targeted end-2027; a first commercial fab for the country. Needs a second dated source with site and capacity.",
-   "source": "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/01/17/viettel-begins-construction-of-vietnam039s-first-chip-plant-trial-run-targeted-by-end2027",
-   "added": "viettel-hoa-lac-fab"
-  },
-  {
-   "name": "Danang chip packaging and testing plant",
-   "org": "FPT Group",
-   "country": "Vietnam",
-   "sector": "semis",
-   "why": "First phase of a USD 68 million chip packaging and test facility opened in Danang in December 2026; needs a second dated source. Checked 17 Dec 2026: the plant that actually opened is at Yen Phong II-C, Bac Ninh, not Da Nang; added under fpt-bac-ninh-chip-test.",
-   "source": "https://technode.global/2026/12/15/vietnam-opens-first-phase-of-68m-chip-packaging-lab-in-danang-city/",
-   "added": "fpt-bac-ninh-chip-test"
-  },
-  {
-   "name": "Tokuyama polysilicon plant",
-   "org": "Tokuyama",
-   "country": "Vietnam",
-   "sector": "semis",
-   "why": "Japanese polysilicon maker opened a plant in Vietnam in August 2026, reported as a first for the country; needs capacity, status and a second dated source. Could not be read 18 Dec 2026: pv-magazine.com answers https with a 302 to the same URL on http, so the fetch loops and nothing is retrieved. Needs a different source.",
-   "source": "https://www.pv-magazine.com/2026/08/26/japans-tokuyama-opens-polysilicon-factory-in-vietnam/",
-   "added": "tokuyama-vietnam-polysilicon"
-  },
-  {
-   "name": "Aclara rare earth demonstration plant",
-   "org": "Aclara Resources",
-   "country": "Chile",
-   "sector": "materials",
-   "why": "Rare earth metals demonstration plant launched in Chile; check whether it is demonstration or commercial scale, and find two dated sources.",
-   "source": "https://www.indianchemicalnews.com/chemical/aclara-launches-rare-earth-metals-demonstration-plant-in-chile-32230",
-   "added": "aclara-huachipato-ree-metals"
-  },
-  {
-   "name": "EGA solar panel plant, Paarl",
-   "org": "EGA",
-   "country": "South Africa",
-   "sector": "solar-wind",
-   "why": "Solar panel plant commissioned at Paarl in May 2026; solar-wind is the thinnest sector on the map. Needs capacity and a second dated source. Checked 17 Dec 2026: Engineering News of 22 May 2026 gives 150 MW a year nameplate on three shifts, 550 W PERC modules and about 30 staff, but does NOT describe the plant as a first of any kind, and module assembly from bought-in cells copies a proven design. On the scope rules it does not qualify, so it is left here rather than added. Checked 18 Dec 2026 and NOT added: on two dated sources (Engineering News 4 May 2026 via its Solar Now repost, and Green Building Africa 6 May 2026) this is a 150 MW a year module ASSEMBLY line running one shift with about 30 staff, and neither source calls it a first of any kind; Green Building Africa says plainly that none of the upstream components are made in South Africa. A module assembly line copying a proven design does not meet the scope rules. Revisit only if cell or wafer making is added. Checked 18 Dec 2026: two dated sources exist (Business Day 30 Aug 2024, R135m plant opened in Paarl; Engineering News 22 May 2026, commissioned with 150 MW a year nameplate on three shifts, one shift and about 30 staff today, 550 W monocrystalline PERC modules), and the 2026 piece says EGA has a second Paarl facility, so the two reports may be different plants. LEFT OUT ON SCOPE, not on sources: all cells, glass, frames, encapsulant and backsheets are imported because none are made in South Africa, so this is module assembly, not a first of a kind.",
-   "source": "https://www.engineeringnews.co.za/print-version/ega-commissions-its-solar-panel-plant-in-paarl-2026-05-04",
-   "added": ""
-  },
-  {
-   "name": "Aircapture direct air capture unit at AIZAWA Concrete's Fukushima R&D Center",
-   "org": "Aircapture with AIZAWA Concrete Corporation",
-   "country": "Japan",
-   "sector": "carbon",
-   "why": "Reported as the first commercial direct air capture facility in Japan, with the carbon dioxide mineralised in concrete on site. Checked 18 Dec 2026: Carbon Capture Magazine of 1 October 2025 names the partner and the site but gives NO capacity, no city and no commissioning date, and a second dated source was not found, so it stays a candidate.",
-   "source": "https://carboncapturemagazine.com/articles/aircapture-launches-first-commercial-dac-facility-in-japan",
-   "added": "aircapture-aizawa-fukushima-dac"
-  },
-  {
-   "name": "Kawasaki Heavy direct air capture pilot",
-   "org": "Kawasaki Heavy Industries",
-   "country": "Japan",
-   "sector": "carbon",
-   "why": "Reported as Japan's largest air carbon removal pilot, with a megatonne system planned by 2030. Not yet checked: needs confirming that it is commercial or near-commercial scale rather than a pilot, and two dated sources.",
-   "source": "https://www.eco-business.com/news/kawasaki-heavy-unveils-japans-biggest-air-carbon-removal-pilot-plans-megatonne-system-by-2030",
-   "added": "kawasaki-kobe-kcc-demonstration"
-  },
-  {
-   "name": "Trelleborg medical device plant, Costa Rica",
-   "org": "Trelleborg Medical Solutions",
-   "country": "Costa Rica",
-   "sector": "medtech",
-   "why": "Reported as the firm's first medical device manufacturing plant in Central America, which would make it a first for the region rather than a first of its kind. Thin sectors to fill: medtech holds one plant and Latin America almost none. Needs two dated sources, a status and a capacity before it is added, and the region-first test applied honestly: a plant assembling to a proven design qualifies only as a regional first.",
-   "source": "https://www.mddionline.com/manufacturing/trelleborg-opens-medical-device-manufacturing-facility-in-central-america"
-  },
-  {
-   "name": "Solesis biomaterials plant, Costa Rica",
-   "org": "Solesis",
-   "country": "Costa Rica",
-   "sector": "medtech",
-   "why": "Reported as the first plant in Costa Rica dedicated to manufacturing biomaterials for the medical industry. Regional first for a materials process rather than assembly, so a better fit for the map than a device assembly line. Needs two dated sources, ideally one in English and one the company published.",
-   "source": "https://revistasumma.com/solesis-inaugura-la-primera-planta-en-costa-rica-dedicada-a-la-manufactura-de-biomateriales-para-la-industria-medica/"
-  },
-  {
-   "name": "Brazil's first synthetic polypeptide plant",
-   "org": "to be confirmed",
-   "country": "Brazil",
-   "sector": "pharma",
-   "why": "Reported as Brazil's first synthetic polypeptide plant, for diabetes and obesity treatments, which is a first commercial plant for that process in the country. The operator must be confirmed from a primary source before it is written; Brazilian local-production announcements have been made by more than one firm and by the health ministry.",
-   "source": "https://consultorsalud.com/planta-polipeptidos-sinteticos-brasil-diabetes"
-  },
-  {
-   "name": "Samsara Eco enzymatic recycling plant",
-   "org": "Samsara Eco",
-   "country": "Australia",
-   "sector": "chemicals",
-   "why": "Reported as the company's first enzymatic plastic recycling plant, an enzymatic depolymerisation route at commercial or near-commercial scale. Oceania is thin on the map and chemical recycling is barely represented. Needs the capacity, the status and two dated sources.",
-   "source": "https://www.environmentenergyleader.com/stories/samsara-eco-opens-first-enzymatic-recycling-plant,91072"
-  },
-  {
-   "name": "QUT Mackay BioPilot precision fermentation facility",
-   "org": "Queensland University of Technology",
-   "country": "Australia",
-   "sector": "synbio",
-   "why": "Reported as gaining gene technology clearance, opening pilot-scale precision fermentation in Australia. Check the scope test before spending a run: an open-access pilot facility is not a first-of-a-kind plant unless it is the first of its kind for the region or process, and this may belong in the contract manufacturer directory as an open pilot instead.",
-   "source": "https://vegconomist.com/manufacturing-technology/quts-mackay-biopilot-gains-gene-technology-clearance-opening-pilot-scale-precision-fermentation-industry/"
-  },
-  {
-   "name": "Faba food-grade precision fermentation facility",
-   "org": "Faba",
-   "country": "Australia",
-   "sector": "food-ag",
-   "why": "Reported as the first food-grade pilot-scale facility of its kind in the country. Same scope test as the QUT BioPilot: confirm it makes product for sale rather than offering access, and find a second dated source.",
-   "source": "https://www.foodanddrinkbusiness.com.au/news/faba-launches-first-food-grade-pilot-scale-facility"
   }
  ]
 }
