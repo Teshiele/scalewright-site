@@ -289,8 +289,8 @@
           '<div class="acts"><a class="btn sm ghost" href="/makers/#b=' + esc(x.id) + '">Read it</a><button class="btn sm" data-k="release">Release to manufacturers</button><button class="btn sm ghost" data-k="reject">Reject</button></div></div>';
       }).join('');
       var claims = (q.claims || []).map(function (x) {
-        return '<div class="row" data-u="' + esc(x.user_id) + '" data-w="' + esc(x.website) + '"><p><b>' + esc(x.website) + '</b></p><p class="small mute">' + esc(String(x.since).slice(0, 10)) + ' · signed in as ' + esc(x.email) + '</p>' +
-          '<div class="acts"><input class="cq" aria-label="Search the list" placeholder="Name or website" value="' + esc(String(x.website).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '"><button class="btn sm ghost" data-k="find">Find profile</button><button class="btn sm ghost" data-k="drop-claim">Drop</button></div><div class="found small"></div></div>';
+        return '<div class="row" data-u="' + esc(x.user_id) + '" data-w="' + esc(x.website) + '"><p><b>' + esc(x.website) + '</b></p><p class="small mute">' + esc(String(x.since).slice(0, 10)) + ' · signed in as ' + esc(x.email) + (x.role ? ' · ' + esc(x.role) : '') + (x.hint ? ' · from the claim link for <b>' + esc(x.hint) + '</b>' : '') + '</p>' +
+          '<div class="acts"><input class="cq" aria-label="Search the list" placeholder="Name, website or FT- reference" value="' + esc(x.hint || String(x.website).replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '"><button class="btn sm ghost" data-k="find">Find profile</button><button class="btn sm ghost" data-k="drop-claim">Drop</button></div><div class="found small"></div></div>';
       }).join('');
       var byBrief = {}; (q.unclaimed || []).forEach(function (x) { (byBrief[x.brief_id] = byBrief[x.brief_id] || []).push(x); });
       var unc = Object.keys(byBrief).map(function (id) {
@@ -300,11 +300,11 @@
             (x.pick && String(x.pick).indexOf('pick:') === 0 ? '<br><b>Shortlisted</b> · ' + esc(String(x.pick).slice(5)) : '') + '</li>';
         }).join('') + '</ul></div>';
       }).join('');
-      var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; });
+      var st = {}; (o.rows || []).forEach(function (x) { var k = x.channel; st[k] = st[k] || {}; st[k][x.status] = (st[k][x.status] || 0) + 1; if (x.stage === 'followup') st[k].fu = (st[k].fu || 0) + 1; });
       var CH = { email: 'By email', form: 'By contact form', none: 'No contact route' };
       var out = Object.keys(CH).filter(function (k) { return st[k]; }).map(function (k) {
         var t = st[k], n = Object.keys(t).reduce(function (a, s) { return a + t[s]; }, 0);
-        return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0)) + '</td></tr>';
+        return '<tr><td>' + CH[k] + '</td><td class="n">' + n + '</td><td class="n">' + (t['new'] || 0) + '</td><td class="n">' + ((t.sent || 0) + (t['form-sent'] || 0) + (t['followup-sent'] || 0) + (t['followup-form-sent'] || 0)) + '</td><td class="n">' + (t.fu || 0) + '</td></tr>';
       }).join('');
       M.innerHTML = '<div class="mins madm"><p class="small mtabs"><a href="#insights">Beta insights</a><b>Admin</b></p>' +
         '<div class="kpis">' + kpi((q.held || []).length, 'Briefs held') + kpi((q.claims || []).length, 'Claims waiting') + kpi(f.claimed, 'Claimed profiles') + kpi(f.briefs, 'Briefs') +
@@ -312,8 +312,8 @@
         spend + '<h2>Briefs held by the screen</h2><div id="ah">' + (held || none) + '</div>' +
         '<h2>Firms asking to claim a profile</h2><p class="small mute">Their sign-in email did not match the firm&rsquo;s website, so check before approving.</p><div id="ac">' + (claims || none) + '</div>' +
         '<h2>Good matches not yet claimed</h2><p class="small mute">Briefs only go to claimed profiles. These could be invited by hand.</p>' + (unc || none) +
-        '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p>' +
-        (out ? '<table><tr><th>Route</th><th class="n">Firms</th><th class="n">Not contacted</th><th class="n">Contacted</th></tr>' + out + '</table>' : none) +
+        '<h2>Outreach</h2><p class="hold small">On hold until you decide the site is ready. Nothing is sent from here.</p><p class="small mute">Each firm gets one first message, then at most one follow-up, and only when a buyer&rsquo;s brief matches it.</p>' +
+        (out ? '<table><tr><th>Route</th><th class="n">Firms</th><th class="n">Not contacted</th><th class="n">Contacted</th><th class="n">Follow-up due</th></tr>' + out + '</table>' : none) +
         '<p class="small mute" style="margin-top:28px"><a href="#" id="madout">Forget the key on this device</a></p></div>';
       $('#madout').addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('ft-admin'); } catch (x) {} location.hash = '#insights'; });
       $$('#ah .row').forEach(function (row) { $$('button', row).forEach(function (b) { b.addEventListener('click', function () {

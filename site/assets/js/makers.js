@@ -4,7 +4,8 @@
    Buyers never see a firm's name here until that firm says yes; firms never see the buyer until the buyer accepts. */
 (function () {
   var cfg = document.getElementById('ftacc'), M = document.getElementById('mk'); if (!cfg || !M) return;
-  var BASE = cfg.dataset.api;
+  var BASE = cfg.dataset.api, TO = null;
+  function getJSON(path) { return fetch(BASE + path).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'Not found'); return j; }); }); }
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var sess = function () { try { return localStorage.getItem('ft-sess') || ''; } catch (e) { return ''; } };
@@ -18,6 +19,7 @@
   var DECLINE = { 'no-capacity': 'No capacity then', 'not-our-process': 'Not our process', 'scale-mismatch': 'Wrong scale for us', region: 'Too far away', 'too-early': 'Too early to quote', 'not-a-real-project': 'Not a real project', other: 'Other' };
   var OUT14 = { yes: 'Yes, they replied', no: 'No reply yet' };
   var OUT60 = { quote: 'A quote', 'site-visit': 'A site visit', trial: 'A trial order', contract: 'A contract', 'no-fit': 'No fit', 'too-early': 'Too early to say' };
+  var qp = function (k) { var m = new RegExp('[?&]' + k + '=([^&#]+)').exec(location.search); return m ? decodeURIComponent(m[1]) : ''; };
   var short = function (s) { return String(s || '').split(/[:(]/)[0].trim(); };
   var T = null;
   function meta() { return T ? Promise.resolve(T) : call('/makers/meta').then(function (m) { T = m; return m; }); }
@@ -53,7 +55,7 @@
         '<select id="mks-r" aria-label="Region"><option value="">Anywhere</option>' + REGIONS.map(function (x) { return '<option>' + x + '</option>'; }).join('') + '</select></form>' +
         '<div id="mkr" aria-live="polite"></div>' +
         '<p class="small mute mkwhy">Why codes, not names? Names are released with each firm&rsquo;s consent, once it confirms interest and capacity for your brief. It keeps every firm&rsquo;s pipeline private, and it is how we stay free for you.</p>' +
-        '<p class="small mkfirm">Run a contract manufacturer, toller or pilot plant? <a href="#firm">Manage your firm&rsquo;s profile</a>.</p>';
+        '<p class="small mkfirm">Run a contract manufacturer, R&amp;D house, lab, pilot plant or supply business? <a href="#firm">Manage your firm&rsquo;s profile</a>.</p>';
       var go = function () {
         $('#mkr').innerHTML = '<p class="small mute">Searching&hellip;</p>';
         call('/makers/search', { sector: $('#mks-s').value, capability: $('#mks-c').value, scale: $('#mks-z').value, region: $('#mks-r').value }).then(function (s) {
@@ -143,7 +145,7 @@
   }
 
   /* ---------- the brief document: one renderer for the buyer's preview, the tracker, the firm and the PDF ---------- */
-  var UNITS = ['t/yr', 'kg/yr', 'L/yr', 'm3/yr', 'units/yr', 'batches/yr', 'm2/yr', 'kg/batch', 'L/batch'];
+  var UNITS = ['t/yr', 'kg/yr', 'L/yr', 'm3/yr', 'units/yr', 'batches/yr', 'm2/yr', 'kg/batch', 'L/batch', 'samples', 'samples/month', 'trial runs', 'campaign days'];
   var MAT = { lab: 'Proven in the lab', pilot: 'Proven at pilot scale', 'running-elsewhere': 'Running elsewhere today', 'development-needed': 'Needs development' };
   var SCOPE = { 'process-development': 'Process development', 'tech-transfer': 'Tech transfer', production: 'Production runs', 'analytical-testing': 'Analytical testing', packaging: 'Packaging', 'regulatory-support': 'Regulatory support', samples: 'Samples for customers' };
   var MATS = { 'buyer-supplies': 'The buyer supplies them', 'firm-sources': 'The manufacturer sources them', either: 'Either way, to agree' };
@@ -225,8 +227,10 @@
       // From a capability page: /makers/?cap=<step>#new starts the brief with that step picked.
       var qcap = (location.search.match(/[?&]cap=([a-z0-9-]+)/) || [])[1];
       if (qcap && !(draft.steps || []).length) { draft.steps = [qcap]; draft.from = 'capability'; }
+      // From a firm's own brief link: /makers/?to=<ref>#new sends the brief to that firm first.
+      var qto = qp('to').toUpperCase();
       var rrow = function (st, ph) { return '<div class="mkramp-r" data-st="' + st + '"><span class="small">' + RSTAGE[st] + '</span><input class="mkr-q" type="number" min="0" step="any" inputmode="decimal" placeholder="' + ph + '" aria-label="' + RSTAGE[st] + ' quantity"><input class="mkr-w" maxlength="12" placeholder="When" aria-label="' + RSTAGE[st] + ' when"></div>'; };
-      M.innerHTML = back('#', 'Your briefs') + '<form class="aform mkform" id="mkb">' +
+      M.innerHTML = back('#', 'Your briefs') + (qto ? '<div class="mkto" id="mkto" hidden></div>' : '') + '<form class="aform mkform" id="mkb">' +
         '<p class="small mute mkstep">Step 1 of 2 &middot; The facts. Next, our editor turns them into a brief you approve.</p>' +
         '<label class="ail" for="b-title">A short title</label><input id="b-title" maxlength="100" placeholder="e.g. First 500 L pilot batch">' +
         '<label class="ail" for="b-prod">What needs making or processing? *</label><textarea id="b-prod" rows="2" maxlength="300" placeholder="The product or step, in a line or two. Leave out anything confidential."></textarea>' +
@@ -298,8 +302,17 @@
           [!!$('#b-unit').value, 'a unit for the volumes'], [d.ramp.some(function (p) { return p.stage === 'this-brief'; }), 'the quantity for this brief']].filter(function (x) { return !x[0]; }).map(function (x) { return x[1]; });
         if (miss.length) { out.textContent = 'Please add ' + (miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]) + '.'; return; }
         btn.disabled = true; out.textContent = 'The editor is drafting your brief. This takes about half a minute…';
+        if (TO) { d.to = TO.ref; d.widen = !$('#mkto-only') || !$('#mkto-only').checked; }
         call('/brief/draft', d).then(function (r) { review(d, r.doc, r.questions || []); }).catch(function (err) { out.textContent = err.message; btn.disabled = false; });
       });
+      TO = null;
+      if (qto) getJSON('/makers/link?ref=' + encodeURIComponent(qto)).then(function (l) {
+        TO = l; var el = $('#mkto'); el.hidden = false;
+        el.innerHTML = '<p class="mkto-k">Brief sent first to</p><p class="mkto-n"><b>' + esc(l.name) + '</b> <span class="mkv">Verified</span></p>' +
+          '<p class="small">' + esc(l.label) + (l.loc ? ' &middot; ' + esc(l.loc) : '') + '. Your brief goes to them only. They have about one working day to say yes, ask you a question or pass. It is free for you and for them.</p>' +
+          '<label class="mkchk small"><input type="checkbox" id="mkto-only"> Keep it with ' + esc(l.name) + ' only. Otherwise, if they pass or the day runs out, we send it to the handful of other firms whose profile fits.</label>';
+        if (l.partner && $('#b-partner') && !draft.partner) $('#b-partner').value = l.partner;
+      }).catch(function () { var el = $('#mkto'); el.hidden = false; el.innerHTML = '<p class="small">That firm&rsquo;s brief link is not active any more. Your brief will go to the firms whose profile fits.</p>'; });
     }).catch(oops);
   }
   function review(d, doc, qs) {
@@ -312,7 +325,7 @@
       (qs.length ? '<form class="aform mkq" id="mkq"><h2 class="side-h">Make it stronger</h2><p class="small mute">Answer any you can, then redraft. Skip them if you like.</p>' +
         qs.map(function (q, i) { return '<label class="ail" for="mkq' + i + '">' + esc(q.q) + '</label><p class="small mute mb0">' + esc(q.why) + '</p><textarea id="mkq' + i + '" rows="2" maxlength="400" data-q="' + esc(q.q) + '"></textarea>'; }).join('') +
         '<button class="btn sm ghost" type="submit">Redraft with my answers</button></form>' : '') +
-      '<div class="mkgo"><label class="mkok small"><input type="checkbox" id="mkok"> <span>I agree that this brief is shared, without my name, with manufacturers chosen to fit it, and that if the first ones do not reply within one working day it may also go to others that fit. I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>.</span></label><button class="btn" type="button" id="mksend" disabled>Approve and send</button><p class="small mute">It goes to the firms whose profile fits. Your name stays hidden until you accept one.</p><p class="small" id="mkso" aria-live="polite"></p></div>';
+      '<div class="mkgo"><label class="mkok small"><input type="checkbox" id="mkok"> <span>' + (d.to && TO ? 'I agree that this brief is shared with ' + esc(TO.name) + (d.widen ? ', and, if they pass or do not reply within about one working day, without my name with other firms chosen to fit it' : '') + '.' : 'I agree that this brief is shared, without my name, with firms chosen to fit it, and that if the first ones do not reply within one working day it may also go to others that fit.') + ' I agree to the <a href="/terms/" target="_blank" rel="noopener">terms of use</a>.</span></label><button class="btn btn-brief" type="button" id="mksend" disabled>' + (d.to && TO ? 'Approve and send to ' + esc(TO.name) : 'Approve and send') + '</button><p class="small mute">' + (d.to && TO ? 'It goes to ' + esc(TO.name) + ' first. ' + (d.widen ? 'If they pass or do not reply within about a working day, it goes to the other firms whose profile fits, without your name.' : 'It stays with them only, unless you widen it later.') : 'It goes to the firms whose profile fits. Your name stays hidden until you accept one.') + '</p><p class="small" id="mkso" aria-live="polite"></p></div>';
     $('#mkre').addEventListener('click', function (e) { e.preventDefault(); form(); });
     var ed = $('#mked'); if (ed) ed.addEventListener('click', function () {
       var on = ed.getAttribute('aria-pressed') !== 'true'; ed.setAttribute('aria-pressed', on); ed.textContent = on ? 'Done editing' : 'Edit wording';
@@ -345,8 +358,15 @@
     });
   }
 
+  var until = function (iso) { var d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+  function dibsLine(g) {
+    var d = g.dibs; if (!d) return '';
+    var n = esc(d.name || d.ref);
+    return '<p class="small mkdib">' + ({ open: 'Sent through ' + n + '&rsquo;s own link. ' + (d.widen ? 'If they pass or the time runs out, it goes to the other firms that fit, without your name.' : 'It stays with them unless you widen it below.'),
+      kept: n + ' said yes to your brief.', released: n + ' passed, or you widened the brief' + (d.widen ? '; it has gone to the other firms that fit.' : '.'), lapsed: n + ' did not reply in time' + (d.widen ? '; the brief has gone to the other firms that fit. They can still reply.' : '. They can still reply.') }[d.status] || '') + '</p>';
+  }
   /* ---------- buyer: track a brief ---------- */
-  var FIT = { 'as-is': 'Fits our equipment as it is', 'with-changes': 'Fits with small changes', 'to-check': 'We need to check' };
+  var FIT = { 'as-is': 'Fits what we have today', 'with-changes': 'Fits with small changes', 'to-check': 'We need to check' };
   var NEXTS = { call: 'Introductory call', samples: 'Send samples', 'site-visit': 'Site visit', trial: 'Trial run', proposal: 'Written proposal' };
   var picked = function (sel) { var b = $(sel + ' .arole[aria-pressed="true"]'); return b ? b.dataset.k : ''; };
   var wireOne = function (sel) { $$(sel + ' .arole').forEach(function (b) { b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; $$(sel + ' .arole').forEach(function (o) { o.setAttribute('aria-pressed', 'false'); }); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); }); };
@@ -377,6 +397,7 @@
         : g.status !== 'open' ? 'This brief is closed.'
         : g.introduced ? 'You have been introduced by email. In two weeks we will ask whether they replied.'
         : g.interested ? 'A firm said yes. See who it is below, and accept to be introduced.'
+        : g.dibs && g.dibs.status === 'open' ? esc(g.dibs.name || g.dibs.ref) + ' has it first, until ' + esc(until(g.dibs.until)) + '. You get an email when they answer.'
         : g.sent ? 'Firms reply by ' + esc(g.deadline) + '. A firm that has not opened it in 3 days gets a reminder; after 7 days the next best profile gets it.'
         : g.matched ? g.matched + ' profiles fit, but none of these firms has joined First Tonne yet. We are inviting them now; you will get an email when one answers.'
         : 'No profiles fit yet. Widen the brief below, or wait: new firms are added every day.';
@@ -384,15 +405,16 @@
       var live = cards.filter(function (c) { return c.status !== 'matched'; }), wait = cards.filter(function (c) { return c.status === 'matched'; });
       M.innerHTML = back('#', 'Your briefs') + '<p class="kick mb0">' + esc(g.id) + ' &middot; ' + esc(g.created.slice(0, 10)) + '</p><h2 class="mkt">' + esc(b.title || b.product) + '</h2>' +
         '<ol class="mkst">' + STAGES.map(function (s, i) { return '<li class="' + (i < cur ? 'done' : i === cur ? 'now' : '') + '"><span></span>' + s[1] + '</li>'; }).join('') + '</ol>' +
-        '<p class="mknext"><b>Next:</b> ' + next + '</p>' +
+        '<p class="mknext"><b>Next:</b> ' + next + '</p>' + dibsLine(g) +
         '<p class="small mute">' + g.matched + ' matched &middot; ' + g.sent + ' sent &middot; ' + g.opened + ' opened' + (g.declined ? ' &middot; ' + g.declined + ' declined' : '') + (g.lapsed ? ' &middot; ' + g.lapsed + ' did not reply' : '') + '</p>' +
         (g.status === 'open' && !g.interested && (g.sent || !g.matched) ? '<div class="mkwid"><p class="small"><b>Widen the brief</b> to reach more firms:</p><div class="aroles">' +
+          (g.dibs && g.matched <= 1 ? '<button type="button" class="arole" data-w="others">Send to other firms that fit</button>' : '') +
           (b.scale ? '<button type="button" class="arole" data-w="scale">Any scale</button>' : '') + ((b.regions || []).length ? '<button type="button" class="arole" data-w="region">Anywhere</button>' : '') +
           (b.timing !== 'later' ? '<button type="button" class="arole" data-w="timing">Later start</button>' : '') + '</div></div>' : '') +
         buyerQs(g) + '<h2 class="side-h">Matching profiles</h2>' + (live.length ? live.map(tcard).join('') : '') + (wait.length ? '<p class="small mute">' + (live.length ? wait.length + ' more profile' + (wait.length === 1 ? ' fits' : 's fit') : wait.length + ' profile' + (wait.length === 1 ? ' fits' : 's fit')) + ' but ' + (wait.length === 1 ? 'is' : 'are') + ' not on First Tonne yet. We invite them, and the brief goes out as they join.</p><div class="mkcs">' + wait.map(function (c) { return '<span class="mkc">' + esc(c.ref) + ' &middot; ' + esc(c.fit) + '</span>'; }).join('') + '</div>' : '') + (!cards.length ? '<p class="small mute">None yet.</p>' : '') +
         '<h2 class="side-h">Your brief</h2>' + docHtml(b, { id: g.id, date: g.created.slice(0, 10) }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
         (g.status === 'open' || g.status === 'held' ? '<p class="small mute"><button type="button" class="linkbtn small" id="mkclose">Close this brief</button> when you have what you need.</p>' : '');
-      $$('[data-w]').forEach(function (x) { x.addEventListener('click', function () { var o = {}; o[x.dataset.w] = x.dataset.w === 'timing' ? 'later' : 'any'; x.disabled = true; call('/brief/widen', Object.assign({ id: id }, o)).then(function () { track(id); }).catch(oops); }); });
+      $$('[data-w]').forEach(function (x) { x.addEventListener('click', function () { var o = {}; if (x.dataset.w !== 'others') o[x.dataset.w] = x.dataset.w === 'timing' ? 'later' : 'any'; x.disabled = true; call('/brief/widen', Object.assign({ id: id }, o)).then(function () { track(id); }).catch(oops); }); });
       $$('[data-acc]').forEach(function (x) { x.addEventListener('click', function () { x.disabled = true; call('/brief/decide', { id: id, ref: x.dataset.ref, accept: x.dataset.acc === '1' }).then(function () { track(id); }).catch(oops); }); });
       $$('.mkans').forEach(function (f) { f.addEventListener('submit', function (e) { e.preventDefault(); var bt = $('button', f); bt.disabled = true;
         call('/brief/answer', { id: id, qid: +f.dataset.q, a: $('textarea', f).value, shared: $('input', f).checked }).then(function () { track(id); }).catch(function (err) { bt.disabled = false; $('.mkao', f).textContent = err.message; }); }); });
@@ -423,24 +445,31 @@
     Promise.all([meta(), call('/firm/me')]).then(function (r) {
       var f = r[1];
       if (!f.firms.length) {
-        M.innerHTML = back('#', 'Contract manufacturers') + '<h2 class="mkt">Your firm on First Tonne</h2>' +
-          '<p>Buyers on First Tonne send short briefs for things they need made. If your firm is on our list, briefs that fit your profile reach you here and by email, without the buyer&rsquo;s name until you say yes and they accept. It is free during the beta.</p>' +
-          (f.pending.length ? '<p class="mknext">We are checking your claim for <b>' + esc(f.pending[0].website) + '</b>. You will get an email when it is done.</p>'
-            : (f.free_mail ? '<p class="small">Signed in as ' + esc(f.email) + '. If you sign in with an email on your company&rsquo;s own domain, your profile opens at once.</p>' : '<p class="small">We did not find a profile for ' + esc(f.email.split('@')[1]) + '. Your firm may not be listed yet.</p>') +
-              '<form class="aform" id="mkcl"><label class="ail" for="mkw">Your company website</label><input id="mkw" maxlength="200" placeholder="example.com" required><button class="btn sm" type="submit">Claim our profile</button><p class="small" id="mkclo" aria-live="polite"></p></form>');
-        var cl = $('#mkcl'); if (cl) cl.addEventListener('submit', function (e) { e.preventDefault(); call('/firm/claim', { website: $('#mkw').value }).then(function () { firm(); }).catch(function (err) { $('#mkclo').textContent = err.message; }); });
+        var qc = qp('claim');
+        M.innerHTML = back('#', 'Partners') + '<h2 class="mkt">' + (qc ? 'Claim profile ' + esc(qc) : 'Your firm on First Tonne') + '</h2>' +
+          '<p>Buyers on First Tonne send short briefs for work they need done: making, developing, testing, piloting or supplying. If your firm is on our list, briefs that fit your profile reach you here and by email, without the buyer&rsquo;s name until you say yes and they accept. It is free during the beta.</p>' +
+          (f.pending.length ? '<p class="mknext">We are checking your claim for <b>' + esc(f.pending[0].website) + '</b>, usually within one working day. You will get an email when your profile is yours.</p>'
+            : (f.free_mail ? '<p class="small">Signed in as ' + esc(f.email) + ', a personal address. Sign in with your work email instead and the profile opens at once, or ask us to check your claim below.</p>' : '<p class="small">Your email domain, ' + esc(f.email.split('@')[1]) + ', does not match the website on ' + (qc ? 'this profile' : 'any profile we list') + '. Tell us your company website and we will check it by hand.</p>') +
+              '<form class="aform" id="mkcl"><label class="ail" for="mkw">Your company website</label><input id="mkw" maxlength="200" placeholder="example.com" required>' +
+              '<label class="ail" for="mkrole">Your role</label><input id="mkrole" maxlength="80" placeholder="e.g. Business development manager">' +
+              '<button class="btn sm" type="submit">Ask to claim this profile</button><p class="small mute">We check that you work there, usually within one working day.</p><p class="small" id="mkclo" aria-live="polite"></p></form>');
+        var cl = $('#mkcl'); if (cl) cl.addEventListener('submit', function (e) { e.preventDefault(); call('/firm/claim', { website: $('#mkw').value, ref: qc, role: $('#mkrole').value }).then(function () { firm(); }).catch(function (err) { $('#mkclo').textContent = err.message; }); });
         return;
       }
       var s = f.stats || {}, open = f.inbox.filter(function (x) { return x.open && (x.status === 'sent' || x.status === 'opened'); });
-      M.innerHTML = back('#', 'Contract manufacturers') + '<h2 class="mkt">' + f.firms.map(function (x) { return esc(x.name); }).join(', ') + '</h2>' +
+      M.innerHTML = back('#', 'Partners') + '<h2 class="mkt">' + f.firms.map(function (x) { return esc(x.name); }).join(', ') + '</h2>' +
+        '<p class="small mb0"><span class="mkv">Verified</span> ' + f.firms.map(function (x) { return esc(x.words.label) + ' &middot; ' + esc(x.ref); }).join(', ') + '</p>' +
         '<p class="small mute">' + (s.matched || 0) + ' brief' + (s.matched === 1 ? '' : 's') + ' matched your profile &middot; ' + (s.sent || 0) + ' sent to you &middot; ' + (s.introduced || 0) + ' introductions</p>' +
         '<h2 class="side-h">Briefs for you' + (open.length ? ' <span class="mkbadge">' + open.length + ' to answer</span>' : '') + '</h2>' +
         (f.inbox.length ? f.inbox.map(function (x) {
-          var st = { sent: 'New', opened: 'To answer', interested: 'You said yes', accepted: 'Introduced', declined: 'Declined', lapsed: 'Expired', rejected: 'Buyer passed' }[x.status] || x.status;
-          return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mkst-t small">' + esc(st) + '</span></p>' +
+          // Each status has its own coloured tag (Tesh, 18 Dec 2026): green new, red declined, and so on.
+          var st = { sent: 'New', opened: 'To answer', interested: 'You said yes', accepted: 'Introduced', declined: 'Declined', lapsed: 'Expired', rejected: 'Buyer passed' }[x.status] || x.status, tone = x.status;
+          if (x.dibs && x.dibs.status === 'open' && (x.status === 'sent' || x.status === 'opened')) { st = 'Yours first until ' + until(x.dibs.until); tone = 'dibs'; }
+          else if (x.direct && (x.status === 'sent' || x.status === 'opened')) { st = 'Via your link'; tone = 'link'; }
+          return '<div class="mkcard"><p class="mkref"><a href="#f=' + esc(x.id) + '&r=' + esc(x.ref) + '"><b>' + esc(x.brief.title || x.brief.product) + '</b></a><span class="mktag mktag-' + esc(tone) + '">' + esc(st) + '</span></p>' +
             '<p class="small mute mb0">' + esc(x.id) + ' &middot; ' + esc(x.brief.scale || 'any') + ' scale &middot; ' + esc(x.brief.volume) + (x.open && (x.status === 'sent' || x.status === 'opened') ? ' &middot; reply by ' + esc(x.deadline) : '') + '</p></div>';
         }).join('') : '<p class="small mute">No briefs yet. They arrive here and by email when a buyer&rsquo;s brief fits your profile.</p>') +
-        capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
+        linkHtml(f) + capHtml(f) + '<h2 class="side-h">Funding calls in your sectors</h2><div id="mkfund"><p class="small mute">Loading&hellip;</p></div>' +
         '<h2 class="side-h">Your profile, as buyers see it</h2>' + f.firms.map(function (p) {
           return card(p) + '<details class="mkedit" data-ref="' + esc(p.ref) + '"><summary class="small">Update this profile</summary><form class="aform">' +
             '<p class="ail">Scale</p><div class="aroles mkz">' + ['lab', 'pilot', 'commercial'].map(function (z) { return '<button type="button" class="arole" data-k="' + z + '" aria-pressed="' + ((p.scale || []).indexOf(z) >= 0) + '">' + z + '</button>'; }).join('') + '</div>' +
@@ -458,8 +487,23 @@
             .then(function () { $('.mkso', d).textContent = 'Saved. Buyers see it now.'; setTimeout(firm, 900); }).catch(function (err) { $('.mkso', d).textContent = err.message; });
         });
       });
-      wireCap(f); funding(f);
+      wireCap(f); funding(f); wireLink();
     }).catch(oops);
+  }
+  /* ---------- firm: its own brief link and Verified badge (Tesh, 18 Dec 2026) ---------- */
+  function linkHtml(f) {
+    return '<h2 class="side-h">Your brief link</h2><p class="small mute">Put this link on your website, in email signatures and in replies to enquiries. A brief sent through it comes to you first and only, and it is always free to you: no other firm sees it for about one working day, or longer if you say yes. Buyers get a clear, structured brief instead of a vague enquiry.</p>' +
+      f.firms.map(function (p) {
+        var badge = '<a href="' + p.link + '" title="Send us a brief on First Tonne"><img src="' + location.origin + '/assets/img/ft-verified-badge.svg" alt="Verified on First Tonne: send us a brief" width="200" height="48"></a>';
+        return '<div class="mklink-box"><p class="small mb0"><b>' + esc(p.ref) + '</b></p><div class="mkcopy"><input readonly value="' + esc(p.link) + '" aria-label="Your brief link"><button type="button" class="btn sm ghost" data-copy="' + esc(p.link) + '">Copy link</button></div>' +
+          '<details class="small"><summary>Add the Verified badge to your website</summary><p><img src="/assets/img/ft-verified-badge.svg" alt="Verified on First Tonne" width="200" height="48"></p><div class="mkcopy"><input readonly value="' + esc(badge) + '" aria-label="Badge code"><button type="button" class="btn sm ghost" data-copy="' + esc(badge) + '">Copy code</button></div></details></div>';
+      }).join('');
+  }
+  function wireLink() {
+    $$('[data-copy]').forEach(function (b) { b.addEventListener('click', function () {
+      var t = b.dataset.copy, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = /^<a/.test(t) ? 'Copy code' : 'Copy link'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function () { b.previousSibling.select(); });
+      else { b.previousSibling.select(); try { document.execCommand('copy'); done(); } catch (e) {} } }); });
   }
   /* ---------- firm: open capacity ---------- */
   function capHtml(f) {
@@ -542,19 +586,26 @@
       if (!x) { M.innerHTML = back('#firm', 'Your briefs') + '<p>That brief was not found.</p>'; return; }
       if (x.status === 'sent') call('/firm/open', { id: id, ref: ref }).catch(function () {});
       var b = x.brief, can = x.open && (x.status === 'sent' || x.status === 'opened'), ask = x.open && (can || x.status === 'interested');
+      var me = r[1].firms.filter(function (p) { return p.ref === ref; })[0], W = (me && me.words) || { yes: 'Can you take it on?', kit: 'Your equipment', kitPh: 'Optional: which equipment', lead: 'Time to first batch', leadPh: 'e.g. 6 weeks from go-ahead' };
+      var dib = x.dibs && x.dibs.status === 'open' && can ? '<div class="mkto"><p class="mkto-k">Sent to you first, through your own link</p><p class="small">No other firm sees this brief until <b>' + esc(until(x.dibs.until)) + '</b>. Say yes to keep it, or pass so the buyer can look elsewhere. It is free to you, always.</p>' +
+        (x.dibs.extended ? '' : '<button type="button" class="btn sm ghost" id="mkext">Ask for one more working day</button>') + '<p class="small" id="mkexto" aria-live="polite"></p></div>' : '';
       M.innerHTML = back('#firm', 'Your briefs') + '<p class="kick mb0">For ' + esc(ref) + ' &middot; matched on your ' + (x.caps || []).map(function (c) { return esc(lab('capabilities', c)); }).join(', ') + '</p>' +
-        docHtml(b, { id: id, date: (b.created || x.sent || '').slice(0, 10), hideNotes: b.confidential }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
+        dib + (can ? '<div class="mkact"><p class="mkact-q">' + esc(W.yes) + '</p><p class="small">Read the brief below, then answer. The buyer sees your name only if you say yes.</p><div class="mkact-b">' +
+          '<a class="btn btn-brief" href="#mkyes" data-go="mkyes">Yes, we are interested</a>' + (ask ? '<a class="btn ghost" href="#mkask" data-go="mkask">Ask the buyer a question</a>' : '') +
+          '<a class="btn mkno-b" href="#mkno" data-go="mkno">Not for us</a></div></div>' : '') + docHtml(b, { id: id, date: (b.created || x.sent || '').slice(0, 10), hideNotes: b.confidential }) + '<p class="mkpdf">' + pdfBtn() + '</p>' +
         firmQs(x, ask) +
-        (can ? '<form class="aform" id="mkyes"><h2 class="side-h">Can you take it on?</h2>' +
-          '<p class="ail">Your equipment</p>' + chipset('mkfit', FIT, true) + '<input id="mkfn" maxlength="300" placeholder="Optional: which equipment, e.g. 2,000 L glass-lined reactor" aria-label="Which equipment">' +
-          '<div class="mk2"><label class="aig"><span class="ail">Earliest start</span><input id="mkd" type="date"></label><label class="aig"><span class="ail">Time to first batch</span><input id="mkl" maxlength="60" placeholder="e.g. 6 weeks from go-ahead"></label></div>' +
+        (can ? '<form class="aform mkyesf" id="mkyes"><p class="mkto-k">Say yes</p><h2 class="side-h">' + esc(W.yes) + '</h2>' +
+          '<p class="ail">' + esc(W.kit) + '</p>' + chipset('mkfit', FIT, true) + '<input id="mkfn" maxlength="300" placeholder="' + esc(W.kitPh) + '" aria-label="' + esc(W.kit) + '">' +
+          '<div class="mk2"><label class="aig"><span class="ail">Earliest start</span><input id="mkd" type="date"></label><label class="aig"><span class="ail">' + esc(W.lead) + '</span><input id="mkl" maxlength="60" placeholder="' + esc(W.leadPh) + '"></label></div>' +
           '<p class="ail">Proposed next step</p>' + chipset('mknx', NEXTS, true) +
           '<label class="ail" for="mkn">A note for the buyer</label><textarea id="mkn" rows="3" maxlength="600" placeholder="Why you fit, similar work you have done, what you would need from them"></textarea>' +
-          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p><div class="mrow"><button class="btn sm" type="submit">Yes, we are interested</button></div>' +
+          '<p class="small mute">Please leave prices out for now. They come once you have talked.</p><div class="mrow"><button class="btn btn-brief mkyes-go" type="submit">Yes, we are interested</button></div>' +
           '<p class="small mute">The buyer then sees your name, website and this reply, and chooses whether to be introduced.</p></form>' +
-          '<p class="small"><b>Or decline</b> (the buyer only sees a count):</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div>'
+          '<div class="mkno" id="mkno"><p class="mkno-k">Not for us</p><p class="small">Pick the reason and the brief closes for you. The buyer only sees a count of declines, never your name.</p><div class="aroles">' + Object.keys(DECLINE).map(function (k) { return '<button type="button" class="arole" data-d="' + k + '">' + DECLINE[k] + '</button>'; }).join('') + '</div></div>'
           : '<p class="mknext">' + ({ interested: 'You said yes. The buyer is deciding.', accepted: 'You have been introduced by email.', declined: 'You declined this brief.', lapsed: 'This brief expired.', rejected: 'The buyer went another way.' }[x.status] || 'This brief is closed.') + '</p>');
       wireOne('.mkfit'); wireOne('.mknx');
+      $$('[data-go]').forEach(function (a) { a.addEventListener('click', function (e) { var t = document.getElementById(a.dataset.go); if (!t) return; e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); var f = t.querySelector('textarea, input, button'); if (f && a.dataset.go !== 'mkno') setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (x) {} }, 400); }); });
+      var ex = $('#mkext'); if (ex) ex.addEventListener('click', function () { ex.disabled = true; call('/firm/dibs/extend', { id: id, ref: ref }).then(function (o) { $('#mkexto').textContent = 'Done. It is yours until ' + until(o.until) + '.'; ex.remove(); }).catch(function (err) { $('#mkexto').textContent = err.message; ex.disabled = false; }); });
       var y = $('#mkyes'); if (y) y.addEventListener('submit', function (e) { e.preventDefault(); call('/firm/respond', { id: id, ref: ref, action: 'interest', note: $('#mkn').value, capacity_date: $('#mkd').value, fit: picked('.mkfit'), fit_note: $('#mkfn').value, next: picked('.mknx'), lead: $('#mkl').value }).then(function () { fbrief(id, ref); }).catch(oops); });
       var aq = $('#mkask'); if (aq) aq.addEventListener('submit', function (e) { e.preventDefault(); var bt = $('button', aq); bt.disabled = true;
         call('/firm/ask', { id: id, ref: ref, q: $('#mkaq').value }).then(function () { fbrief(id, ref); }).catch(function (err) { bt.disabled = false; $('#mkaqo').textContent = err.message; }); });
@@ -563,8 +614,29 @@
     }).catch(oops);
   }
 
+  // The page hero speaks to buyers; on the firm's own views it speaks to the firm instead (claim links land here).
+  var HERO = null;
+  function hero(firmSide) {
+    var k = $('.hero .kick'), h1 = $('.hero h1'), l = $('.hero .lede'); if (!k || !h1 || !l) return;
+    if (!HERO) HERO = [k.innerHTML, h1.innerHTML, l.innerHTML];
+    var t = firmSide ? ['For firms &middot; Beta &middot; Free', 'Real projects, <em>sent to you</em>', 'Briefs from start-ups and scale-ups that fit what you do: making, developing, testing, piloting or supplying. You see the whole brief; the buyer sees your name only when you say yes.'] : HERO;
+    k.innerHTML = t[0]; h1.innerHTML = t[1]; l.innerHTML = t[2];
+  }
   function route() {
-    if (!sess()) { M.innerHTML = '<p>Please <a href="/me/?next=' + encodeURIComponent('/makers/' + location.hash) + '">sign in</a> to use this page.</p>'; return; }
+    hero(/^#(firm|f=)/.test(location.hash) || !!qp('claim'));
+    if (!sess()) {
+      // Keep ?claim= and ?to= through sign-in, so a claim link or a firm's brief link lands where it should.
+      var nx = '/me/?next=' + encodeURIComponent('/makers/' + location.search + location.hash), qc = qp('claim'), qt = qp('to');
+      if (qt) {
+        M.innerHTML = '<div class="mkto"><p class="mkto-k">Send a brief</p><p class="mkto-n" id="mktn"><b>Loading&hellip;</b></p><p class="small" id="mktl"></p></div><p><a class="btn btn-brief" href="' + nx + '">Sign in free to write your brief</a></p><p class="small mute">First Tonne turns a few facts into a clear brief: what is to be made, how much, when and where. The firm reads it and answers, usually within a working day.</p>';
+        getJSON('/makers/link?ref=' + encodeURIComponent(qt)).then(function (l) { $('#mktn').innerHTML = '<b>' + esc(l.name) + '</b> <span class="mkv">Verified</span>'; $('#mktl').textContent = l.label + (l.loc ? ' · ' + l.loc : '') + '. Your brief goes to them first.'; })
+          .catch(function () { $('#mktn').innerHTML = '<b>Firms that fit your project</b>'; $('#mktl').textContent = 'That firm’s link is not active any more, but your brief still reaches the firms whose profile fits.'; });
+        return;
+      }
+      M.innerHTML = qc ? '<h2 class="mkt">Claim your verified profile</h2><p>Profile <b>' + esc(qc) + '</b> is waiting for you. Sign in with your work email: an address at your company&rsquo;s own domain opens the profile straight away.</p><p><a class="btn" href="' + nx + '">Sign in to claim it</a></p><p class="small mute">Free. No password: we email you a sign-in link, or use Google.</p>'
+        : '<p>Please <a href="' + nx + '">sign in</a> to use this page.</p>';
+      return;
+    }
     var h = location.hash.replace(/^#/, ''), q = {}; h.split('&').forEach(function (kv) { var a = kv.split('='); if (a[0]) q[a[0]] = decodeURIComponent(a[1] || ''); });
     window.scrollTo(0, 0);
     if (h === 'new') return form();

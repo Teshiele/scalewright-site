@@ -85,3 +85,10 @@ CREATE TABLE IF NOT EXISTS suppress (k TEXT PRIMARY KEY, since TEXT NOT NULL, re
 
 -- Saved briefings: the same question, facts, seat and page answered again from here for 30 days, at no AI cost.
 CREATE TABLE IF NOT EXISTS answer_cache (k TEXT PRIMARY KEY, ts INTEGER NOT NULL, hits INTEGER NOT NULL DEFAULT 0, body TEXT NOT NULL);
+
+-- A brief sent through a firm's own link (/makers/?to=<ref>): first dibs for that firm until `until` (about one
+-- working day; one extension). status open | kept (the firm said yes) | released (declined, or the buyer widened) |
+-- lapsed (no answer in time). widen = 1: the buyer agreed it may then go to other firms that fit.
+CREATE TABLE IF NOT EXISTS brief_dibs (brief_id TEXT PRIMARY KEY, ref TEXT NOT NULL, until TEXT NOT NULL, extended INTEGER NOT NULL DEFAULT 0,
+  widen INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS brief_dibs_ref ON brief_dibs (ref);

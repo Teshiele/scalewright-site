@@ -10,7 +10,7 @@ def esc(x): return html.escape(str(x), quote=True)
 # The sub-menu shared by every page in the Manufacturers section (Tesh, 17 Dec 2026: capability pages sit in their
 # own sub-menu so the main menu stays uncluttered).
 def subnav(cur):
-    items = [('/makers/', 'Briefs'), ('/makers/capabilities/', 'Directory'), ('/makers/for-manufacturers/', 'For manufacturers')]
+    items = [('/makers/', 'Briefs'), ('/makers/capabilities/', 'Directory'), ('/makers/for-manufacturers/', 'For firms')]
     return '<nav class="mksub" aria-label="Manufacturers">' + ''.join(
         f'<a href="{h}"' + (' aria-current="page"' if h == cur else '') + f'>{t}</a>' for h, t in items) + '</nav>'
 
@@ -59,42 +59,55 @@ def build(gen, V, head, tail=''):
                  f'Contract manufacturers for {it["name"].lower()}: what the work involves, what to put in a brief, and how many firms on First Tonne list it, by scale and region.',
                  body, cur='/makers/', head=head, tail=tail)
         urls.append(f'/makers/capabilities/{k}/')
-    # For manufacturers: how it works, what buyers see, and what it costs. Linked from every brief email.
-    # The brief itself never mentions cost (Tesh, 17 Dec 2026); this page is where a manufacturer reads it.
+    # For firms (Tesh, 18 Dec 2026: manufacturers, R&D houses, labs, pilot facilities and suppliers): how it works, what
+    # buyers see, the firm's own brief link, and what it costs. Linked from every brief and outreach email.
+    # The brief itself never mentions cost (Tesh, 17 Dec 2026); this page is where a firm reads it.
+    kinds = [
+        ('Contract manufacturers, CDMOs, tollers and co-packers', 'Trial runs, scale-up batches and supply, with volumes, growth path and timing stated up front.'),
+        ('R&amp;D and process development houses', 'Development work: taking a process or formulation from the bench towards pilot, with the data a manufacturer will need.'),
+        ('Analytical and testing labs', 'Characterisation, impurities, stability, release testing and method development, with sample types and turnaround.'),
+        ('Pilot plants and scale-up facilities', 'Campaigns on real equipment to prove a step at scale before anyone builds a plant, including open-access and public facilities.'),
+        ('Materials and equipment suppliers', 'Coming next: requests for the materials, equipment and consumables a scale-up needs. Claim your profile now and you are ready when it opens.'),
+    ]
+    kl = ''.join(f'<li><b>{t}.</b> {d}</li>' for t, d in kinds)
     steps = [
-        ('Your capability profile', 'We build an anonymous capability profile from your public website: process steps, scales, sectors, certifications and region. Buyers see it under a reference code, never your name. Claim it by signing in with an email address at your company&rsquo;s own domain.'),
-        ('A brief arrives when a project fits', 'When a buyer&rsquo;s brief matches your profile, we email it to the people who claimed your profile. You read the whole brief: what is to be made, volumes and growth path, timing, quality, and where the project stands.'),
-        ('Ask, then answer', 'If something is unclear, ask the buyer a question on the brief; neither side sees who the other is. Then say you are interested, with how it fits your equipment, your earliest start and the next step you propose, or decline with a reason. Please answer within a few days; a brief nobody answers passes to the next manufacturer that fits.'),
+        ('Your profile', 'We build an anonymous profile from your public website: what you do (process steps, services or methods), scales, sectors, certifications and region. Buyers see it under a reference code, never your name. Claim it free by signing in with an email address at your company&rsquo;s own domain; it is yours at once and carries the Verified tag.'),
+        ('A brief arrives when a project fits', 'When a buyer&rsquo;s brief fits your profile, we email it to the people who manage your profile. Each brief goes to a small handful of firms, not a crowd. You read the whole brief: what is needed, quantities and growth path, timing, quality, and where the project stands.'),
+        ('Ask, then answer', 'If something is unclear, ask the buyer a question on the brief; neither side sees who the other is. Then say you are interested, with how it fits, your earliest start and the next step you propose, or pass with a reason in one tap. Please answer within a few days; a brief nobody answers passes to the next firm that fits.'),
         ('The buyer chooses whom to meet', 'When you say you are interested, the buyer sees your name and profile. If they choose you, both sides are introduced by email and you take it from there.'),
         ('A short check later', 'A couple of weeks and a couple of months after an introduction, we ask both sides one or two questions, so briefs keep getting better matched.'),
     ]
     ol = ''.join(f'<li><b>{t}.</b> {d}</li>' for t, d in steps)
     body = f'''<section class="hero lib-hero"><div class="wrap">{subnav('/makers/for-manufacturers/')}
-<p class="kick">For manufacturers</p>
+<p class="kick">For manufacturers, R&amp;D houses, labs and pilot plants</p>
 <h1 class="display" style="font-size:clamp(36px,5.5vw,64px)">Real projects, <em>sent to you</em></h1>
-<p class="lede w">First Tonne helps deep tech companies find contract manufacturers, tollers and open pilot plants. Buyers describe what they need once, in a structured brief, and we send it to the manufacturers whose capabilities fit.</p>
-<div class="mkbtns"><a class="btn" href="/makers/#firm">Manage your profile</a></div></div></section>
+<p class="lede w">First Tonne helps start-ups and scale-ups de-risk and accelerate their scale-up. Buyers describe what they need once, in a clear, structured brief, and we send it to the handful of firms whose capabilities, scale and region fit.</p>
+<div class="mkbtns"><a class="btn" href="/makers/#firm">Claim or manage your profile</a></div></div></section>
 <section class="tight"><div class="wrap prose">
+<h2>Who receives briefs</h2><ul>{kl}</ul>
 <h2>How it works</h2><ol>{ol}</ol>
+<h2>Your own brief link, always free</h2>
+<p>Every claimed profile gets its own brief link and a Verified badge for your website, email signature and replies to enquiries. A brief sent through your link comes to you first and only. Nobody else sees it for about one working day, or for as long as you are talking, once you say you are interested. You can ask once for one more day, and passing releases it straight away. If you pass or let the time run out, the buyer may send it to other firms that fit. Briefs through your own link are free to you, during the beta and after it.</p>
+<p>Why it helps you: the buyer&rsquo;s vague enquiry becomes a usable brief, with quantities, steps, materials, hazards and timing, before it reaches your inbox. Questions and answers stay structured on the brief, and you can see how many enquiries your link brings.</p>
 <h2>What it costs</h2>
-<p>Receiving briefs, reading them and saying you are interested are free, and always will be.</p>
-<p>During the beta, introductions are free too. After the beta, a modest fee will apply only when a buyer chooses to meet you and you receive their contact details. Prices will be published here well in advance, you can pay by card or by invoice and purchase order, and nothing is ever charged without your agreement first.</p>
+<p>Claiming your profile, receiving briefs, reading them, asking questions and saying you are interested are free, and always will be.</p>
+<p>During the beta, introductions are free too. After the beta, a modest fee will apply only when a buyer chooses to meet you through a brief we matched, and you receive their contact details. Briefs through your own link stay free. Prices will be published here well in advance, you can pay by card or by invoice and purchase order, and nothing is ever charged without your agreement first.</p>
 <h2>What makes a brief worth reading</h2>
-<ul><li>Every brief states what is to be made, the quantity with its unit, the scale, the timing and the region before it can be sent.</li>
+<ul><li>Every brief states what is needed, the quantity with its unit, the scale, the timing and the region before it can be sent.</li>
 <li>Our editor turns the buyer&rsquo;s facts into a clear, plain brief, and the buyer approves every word. Numbers come only from the buyer.</li>
 <li>Many briefs show the growth path from this job to full scale, how the project is funded and when the buyer plans to decide.</li>
 <li>Briefs are screened before they go out. If one is not a real project, tap &ldquo;not a real project&rdquo; and we review the buyer.</li>
 <li>Every brief is non-binding on both sides until you agree terms directly.</li></ul>
 <h2>Free with your claimed profile</h2>
-<ul><li><b>Open capacity board.</b> Post free time on your lines: the process steps, scale, dates, equipment and a short note. Buyers browse the board under your reference code and can start a brief from your slot. Each slot leaves the board at its end date or after 60 days, with a reminder to renew, so buyers never see stale capacity.</li>
-<li><b>Funding calls in your field.</b> Your portal lists open grants and loans that fit your sectors and country, with the next deadline. Some fund manufacturers directly; many fund start-ups that will need one, so they are leads too.</li></ul>
+<ul><li><b>Open capacity board.</b> Post free time on your lines, pilot units, instruments or team: the steps, scale, dates, equipment and a short note. Buyers browse the board under your reference code and can start a brief from your slot. Each slot leaves the board at its end date or after 60 days, with a reminder to renew, so buyers never see stale capacity.</li>
+<li><b>Funding calls in your field.</b> Your portal lists open grants and loans that fit your sectors and country, with the next deadline. Some fund firms like yours directly; many fund start-ups that will need you, so they are leads too.</li></ul>
 <h2>Your profile</h2>
-<p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
+<p>Once you have claimed your profile you can correct it, add capacity and certifications, and choose where briefs are sent. If your sign-in email is not at your company&rsquo;s own domain, we check your claim by hand, usually within one working day. To have your profile removed, email <a href="mailto:hello@firsttonne.com">hello@firsttonne.com</a> and we take it down.</p>
 <p>Profiles are never ranked by payment, and any sponsored placement will always be labelled.</p>
-<div class="mkbtns"><a class="btn" href="/makers/#firm">Manage your profile</a><a class="btn ghost" href="/makers/capabilities/">See the capability directory</a></div>
+<div class="mkbtns"><a class="btn" href="/makers/#firm">Claim or manage your profile</a><a class="btn ghost" href="/makers/capabilities/">See the capability directory</a></div>
 </div></section>'''
-    gen.page('/makers/for-manufacturers/', 'For manufacturers: how First Tonne briefs work',
-             'How First Tonne sends contract manufacturers, CDMOs and tollers structured briefs from deep tech companies: what buyers see, how introductions work, and what it costs.',
+    gen.page('/makers/for-manufacturers/', 'For manufacturers, R&D houses, labs and pilot plants: how First Tonne briefs work',
+             'How First Tonne sends contract manufacturers, CDMOs, R&D houses, analytical labs and pilot plants structured briefs from start-ups and scale-ups: your own free brief link, how introductions work, and what it costs.',
              body, cur='/makers/', head=head, tail=tail)
     urls.append('/makers/for-manufacturers/')
     return urls

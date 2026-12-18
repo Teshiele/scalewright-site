@@ -64,7 +64,7 @@ MAIL_REPLY_TO = "hello@firsttonne.com"
 
 # The monthly check-in: runs daily at 06:00 UTC and writes to readers whose last check-in was 28+ days ago.
 [triggers]
-crons = ["0 6 * * *"]
+crons = ["0 6 * * *", "17 * * * *"]
 
 [[durable_objects.bindings]]
 name = "LIMITER"
