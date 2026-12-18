@@ -1,0 +1,67 @@
+{
+ "slug": "solesis-greenpark-biomaterials",
+ "name": "Solesis biomaterials plant, Greenpark Free Zone",
+ "org": "Solesis",
+ "tech": "Custom manufacture of implantable biomedical textiles, polymer components and single-use technologies for medical device makers",
+ "sector": "medtech",
+ "country": "Costa Rica",
+ "place": "Zona Franca Greenpark, El Coyol de Alajuela, Alajuela",
+ "lat": 9.99,
+ "lon": -84.22,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Not published. The company said in February 2024 that the site would employ about 100 people when fully staffed, and it has cleanrooms; no floor area, line count or unit capacity has been given",
+ "target": "Build qualified production of implantable textile components, polymer-based devices and single-use technologies for device customers in Central America, with site qualification for ISO 13485:2016 run through 2025",
+ "watch": [
+  "quality",
+  "ramp-up",
+  "timing",
+  "market",
+  "unit-economics"
+ ],
+ "why": "The first plant in Costa Rica dedicated to making biomaterials for the medical industry, which its own announcement and the local coverage both state in those words. Costa Rica has a large medical device assembly industry, so a plant that makes the implantable textile and polymer material itself, rather than assembling finished devices, is a step up the supply chain rather than another assembly site. It is also a contract manufacturer's plant, so the capacity is there for other companies' products, and it shows the slower reality of qualifying a regulated materials site: announced in February 2024 for a spring 2025 start, qualified through 2025, and inaugurated in March 2026.",
+ "updates": [
+  {
+   "date": "2024-02-01",
+   "status": "planned",
+   "text": "Solesis announced its first manufacturing site in Costa Rica, in the Greenpark Free Trade Zone, to make implantable textile components, polymer-based devices and components, and single-use technologies, with cleanrooms on site. The company said it would employ about 100 people when fully staffed, with recruitment from the second half of 2024, and that operations were scheduled to begin in the spring of 2025. No investment figure and no floor area were published.",
+   "src": [
+    "procomer-announce"
+   ]
+  },
+  {
+   "date": "2026-03-11",
+   "status": "operating",
+   "text": "Solesis inaugurated the plant at Zona Franca Greenpark in El Coyol de Alajuela, reported as the first plant in the country dedicated to making biomaterials for the medical industry and the first company in Costa Rica making advanced biomedical textiles and polymers. The coverage says 2025 was spent hiring and training staff and running site qualification for ISO 13485:2016, and describes cleanrooms and controlled spaces. No floor area, headcount, cleanroom class or investment was published, and the ISO 13485 qualification is described as a process rather than a completed certification.",
+   "src": [
+    "summa-inaugura"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "procomer-announce",
+   "title": "Solesis to open first manufacturing site in Costa Rica dedicated to custom polymer and textile healthcare solutions",
+   "publisher": "Procomer (Costa Rican Foreign Trade Promotion Agency)",
+   "date": "2024-02-01",
+   "url": "https://procomer.com/news/solesis-to-open-first-manufacturing-site-in-costa-rica-dedicated-to-custom-polymer-and-textile-healthcare-solutions/?lang=en"
+  },
+  {
+   "id": "summa-inaugura",
+   "title": "Solesis inaugura la primera planta en Costa Rica dedicada a la manufactura de biomateriales para la industria medica",
+   "publisher": "Revista Summa",
+   "date": "2026-03-11",
+   "url": "https://revistasumma.com/solesis-inaugura-la-primera-planta-en-costa-rica-dedicada-a-la-manufactura-de-biomateriales-para-la-industria-medica/"
+  }
+ ],
+ "vendor": "The roughly 100 jobs when fully staffed, the spring 2025 start and the first-in-Costa-Rica description are the company's own claims, carried by the national trade promotion agency and the local press. The ISO 13485:2016 work is reported as site qualification, not as a certificate held. No capacity, floor area, cleanroom class or investment figure has been published by anyone.",
+ "seats": {
+  "investor": "A contract materials plant with no published capacity, floor area or investment. The only hard numbers are about 100 jobs when fully staffed and a two-year gap between announcement and opening.",
+  "board": "Announced February 2024 for a spring 2025 start and inaugurated March 2026. A regulated materials site slips on qualification, not on construction; plan the calendar from the audit, not the ribbon.",
+  "cto-founder": "Implantable textiles and polymers made in the region rather than imported. If your device needs a biomaterial qualified to ISO 13485, a nearer supplier shortens every design iteration.",
+  "engineer": "Cleanrooms and controlled spaces are named and no class, floor area or line count is. Ask for the class, the particle data and which processes sit in which room before you design a part around it.",
+  "scientist": "Biomaterials here means natural-origin components designed for contact with the human body, made from textiles and polymers. Material qualification, not throughput, is what 2025 was spent on.",
+  "policy": "Costa Rica assembles medical devices at scale; this is the first plant making the material itself, which is how a country moves up a supply chain rather than along it."
+ },
+ "checked": "2026-12-18"
+}
