@@ -77,12 +77,14 @@ export async function load(env, body) {
 }
 
 // ---------- what a buyer may see of a firm ----------
+// A list field, even when a data run stored it as {"name": true}.
+const A = (v) => (Array.isArray(v) ? v : v && typeof v === 'object' ? Object.keys(v).filter((k) => v[k]) : []);
 function profile(row, edits) {
   const e = edits || {};
   return {
-    ref: row.ref, loc: row.loc, types: J(row.types, []), sectors: J(row.sectors, []),
-    scale: e.scale || J(row.scale, []), capabilities: e.capabilities || J(row.capabilities, []),
-    certifications: e.certifications || J(row.certifications, []), volume: e.volume != null ? e.volume : row.volume,
+    ref: row.ref, loc: row.loc, types: A(J(row.types, [])), sectors: A(J(row.sectors, [])),
+    scale: A(e.scale || J(row.scale, [])), capabilities: A(e.capabilities || J(row.capabilities, [])),
+    certifications: A(e.certifications || J(row.certifications, [])), volume: e.volume != null ? e.volume : row.volume,
     site_regions: J(row.site_regions, []), verified: !!e.verified,
   };
 }
