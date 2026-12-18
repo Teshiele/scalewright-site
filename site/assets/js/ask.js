@@ -559,20 +559,21 @@
   // manufacturing brief, with the count of contract manufacturer profiles that can do the work.
   // "De-risk and accelerate your scale-up": the engine's partner moves, each tied to a risk in the briefing,
   // each with a brief prefilled for that kind of partner. Advice first; the brief is the means, not the pitch.
-  var NXK = { 'contract-manufacturer': { n: 'Contract manufacturer', w: 'trial runs on real equipment', scope: ['production'], trial: true },
-    'process-development': { n: 'Process development house', w: 'develop and prove the step', scope: ['process-development'], caps: ['process-development'] },
-    'analytical-lab': { n: 'Analytical lab', w: 'methods, impurities, characterisation', scope: ['analytical-testing'], caps: ['analytical-qc'] },
-    'pilot-plant': { n: 'Pilot or scale-up facility', w: 'run the unit operation at scale', scope: ['process-development'], trial: true } };
+  var NXK = { 'contract-manufacturer': { n: 'Contract manufacturer', w: 'trial runs on real equipment', scope: ['production'], trial: true, b: 'Brief contract manufacturers to run this trial' },
+    'process-development': { n: 'Process development house', w: 'develop and prove the step', scope: ['process-development'], caps: ['process-development'], b: 'Brief process development houses on this step' },
+    'analytical-lab': { n: 'Analytical lab', w: 'methods, impurities, characterisation', scope: ['analytical-testing'], caps: ['analytical-qc'], b: 'Brief analytical labs to test this' },
+    'pilot-plant': { n: 'Pilot or scale-up facility', w: 'run the unit operation at scale', scope: ['process-development'], trial: true, b: 'Brief pilot facilities to run this step' } };
   function nextCard(j) {
     var N = (j.next_steps || []).filter(function (x) { return NXK[x.partner]; }); if (!N.length) return '';
     return '<div class="ablk anext"><p class="kk">Recommended next steps</p><h3 class="anext-h">De-risk and <em>accelerate</em> your scale-up</h3>' +
-      '<p class="small mute">Moves that bring in the right outside partner for the risks above. Each one can become a short brief that matching partners read without your name; you choose whom to meet.</p><ol class="anxl">' +
+      '<p class="small mute">Outside partners who can take on the risks above. Brief them from here in a few clicks, without your name, and choose who to talk to.</p><ol class="anxl">' +
       N.map(function (x, i) { var k = NXK[x.partner];
         return '<li><p class="anx-p"><span class="anx-t">' + k.n + '</span><span class="anx-w">' + k.w + '</span><span class="anx-c" data-i="' + i + '"></span></p>' +
           '<p class="anx-a">' + inline(x.action, j.sources) + '</p>' +
           (x.derisks ? '<p class="anx-r"><b>De-risks:</b> ' + inline(x.derisks, j.sources) + '</p>' : '') +
           (x.speeds ? '<p class="anx-r"><b>Speeds up:</b> ' + inline(x.speeds, j.sources) + '</p>' : '') +
-          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">Draft a brief for this step</button>') + '</li>';
+          (j.shared ? '' : '<button type="button" class="btn sm ghost anx-go" data-i="' + i + '">' + k.b + '</button>' +
+            '<p class="anx-n">Becomes a short outsourcing brief, filled in from this briefing. About two minutes, free. Partners see it without your name; you choose who to talk to.</p>') + '</li>';
       }).join('') + '</ol></div>';
   }
   function nextWire(j) {
