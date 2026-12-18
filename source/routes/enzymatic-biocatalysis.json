@@ -1,7 +1,7 @@
 {
  "family": "enzymatic-biocatalysis",
  "title": "Enzymatic biocatalysis",
- "challenge": "Replace a chemical step with an enzyme, then keep the enzyme alive, recovered and cheap enough at tonnes.",
+ "challenge": "Replace a chemical step with an enzyme, then keep the enzyme alive, recovered and cheap enough at tonnes. It also has to survive the vessel: shear in the stirred tank, not the chemistry, is what takes activity off some of these steps.",
  "industries": [
   "pharmaceuticals",
   "fine chemicals",
@@ -11,7 +11,7 @@
   "flavours and fragrances"
  ],
  "updated": "2026-12-18",
- "why_it_matters": "A biocatalytic step is usually chosen because it removes chemistry, and it is usually lost because of everything around the chemistry. The selectivity arrives for free: the published enantiomeric excesses in this family run from 95 to above 99.9 per cent, which no resolution reaches without discarding half the material. What has to be earned is concentration, life and recovery. Concentration, because enzyme cost per kilogram of product falls as substrate loading rises and enzyme life falls with it, and because the co-solvent needed to get the substrate into water is usually what inactivates the enzyme. Life, because an enzyme is a consumable with a half-life, and the number that prices it - space-time yield, or total turnover number for a cofactor - is almost never in the public record. Recovery, because an enzyme in solution leaves with the product and an enzyme on a carrier leaches, and the published leaching figures run from ten per cent to over sixty-five per cent of the charge in eight to five reuse cycles. And in three of the five records read here the decisive variable turned out to sit outside the reactor altogether: a by-product that has to be sparged out, a sacrificial alcohol that has to stay in solution, a feedstock that has to be stored cold.",
+ "why_it_matters": "A biocatalytic step is usually chosen because it removes chemistry, and it is usually lost because of everything around the chemistry. The selectivity arrives for free: the published enantiomeric excesses in this family run from 95 to above 99.9 per cent, which no resolution reaches without discarding half the material. What has to be earned is concentration, life and recovery. Concentration, because enzyme cost per kilogram of product falls as substrate loading rises and enzyme life falls with it, and because the co-solvent needed to get the substrate into water is usually what inactivates the enzyme. Life, because an enzyme is a consumable with a half-life, and the number that prices it - space-time yield, or total turnover number for a cofactor - is almost never in the public record. Recovery, because an enzyme in solution leaves with the product and an enzyme on a carrier leaches, and the published leaching figures run from ten per cent to over sixty-five per cent of the charge in eight to five reuse cycles. And in three of the five records read here the decisive variable turned out to sit outside the reactor altogether: a by-product that has to be sparged out, a sacrificial alcohol that has to stay in solution, a feedstock that has to be stored cold. One loss shows up before any of the economics and is routinely misread: an enzyme that loses activity under shear in a lab stirrer is telling you about the vessel it will run in, because a plant agitator delivers far more power per unit volume and far more local energy dissipation at the blade tip than a bench stirrer, so the agitation duty has to be designed down to what the step needs for mass transfer rather than copied up from the flask.",
  "evidence_ids": [
   "rand-pioneer-cost"
  ],
@@ -382,7 +382,8 @@
     "Raising substrate concentration raises the co-solvent fraction, and the co-solvent is usually what kills the enzyme, so the two moves pull against each other.",
     "A loading that works for a fresh enzyme lot leaves no margin for a weak one; at 0.75 g/L a twenty per cent activity shortfall is a failed batch.",
     "Neither patent reports a reaction time, so neither gives space-time yield, which is the number a plant is actually costed on.",
-    "Published ranges are claim ranges. They describe what the applicant wanted to cover, not what the applicant ran, and the examples are usually at one point inside them."
+    "Published ranges are claim ranges. They describe what the applicant wanted to cover, not what the applicant ran, and the examples are usually at one point inside them.",
+    "Activity lost to shear in a lab stirrer is a warning about the agitator, not about the enzyme: a plant vessel reaches a far higher impeller power per unit volume and a much higher local energy dissipation at the blade tip than a magnetic follower or a small overhead stirrer, so a protein that frays in a bench flask will fray faster in the tank unless the agitation duty is designed down to what the step needs for mass transfer and no more."
    ],
    "failure_modes": [
     "A bench process that is uneconomic at the loading it needs, discovered after the route is committed.",
@@ -413,7 +414,8 @@
     "Run a three-point substrate ladder and record enzyme activity at the end of each, not just conversion.",
     "Compute space-time yield at each rung and cost it, before choosing the enzyme.",
     "Test the lowest enzyme loading with a deliberately weakened lot, to size the margin you actually need.",
-    "Hold substrate constant and vary co-solvent, to separate the two effects the ladder confounds."
+    "Hold substrate constant and vary co-solvent, to separate the two effects the ladder confounds.",
+    "Run the same conversion at two agitation rates in the same vessel and plot activity loss against impeller power per unit volume, so that the plant vessel can be specified on a measured sensitivity rather than on a lab observation."
    ],
    "sources": [
     "enz-transaminase-msd",
