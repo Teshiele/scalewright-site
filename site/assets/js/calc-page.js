@@ -1,5 +1,5 @@
 // /calc/: the same calculators the scale-up assistant runs, as plain forms. Nothing is sent anywhere.
-import { TOOLS, runTool } from '/assets/js/calc.js?v=168';
+import { TOOLS, runTool } from '/assets/js/calc.js?v=169';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const LAB = (k) => k.replace(/_/g, ' ').replace(/\busd\b/g, 'USD').replace(/\bpct\b/g, '%').replace(/^./, (c) => c.toUpperCase());
 const VAL = (v) => typeof v === 'number' ? v.toLocaleString('en-GB') : typeof v === 'boolean' ? (v ? 'yes' : 'no') : String(v);
