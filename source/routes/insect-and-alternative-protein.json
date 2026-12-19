@@ -1,0 +1,484 @@
+{
+ "family": "insect-and-alternative-protein",
+ "title": "Insect and alternative protein production",
+ "challenge": "Rear, process and dry a living feedstock to a protein specification, where the biology rather than the plant sets the rate.",
+ "industries": [
+  "animal feed and aquafeed",
+  "pet food",
+  "food ingredients",
+  "organic residue valorisation",
+  "agricultural biotechnology"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This is the only family in this library whose feedstock is born, fed and killed on site, so the plant is a husbandry operation at one end and a separation works at the other, and the two halves do not share a single published number. **THE RULING OF THE FAMILY IS THAT THE REARING RECORDS PUBLISH DIMENSIONS WITHOUT BIOLOGY AND THE PROCESSING RECORDS PUBLISH BIOLOGY WITHOUT CAPACITY: the layout patent gives stack heights, pallet counts and a land productivity figure and states no temperature, no humidity and no density at all, while the separation patents give residence times, pH windows and G numbers and state no throughput, no equipment size and no fraction recovery.** A plant can be laid out from one half of this family and operated from the other, and nothing joins them. **AND THE ONE REPRODUCIBILITY CHECK ANYWHERE IN THE FAMILY FAILED, PUBLISHED BY THE INVENTORS AGAINST THEMSELVES: a mating success of 61.9 per cent reported under sunlight came back at 51 per cent in their own hands, with two named lamps producing no mating whatever.** Read that before buying any equipment on any published biological rate here. Four of the five documents read are ceased; the only active one covers the reproduction cage, which is the part of the plant a new entrant is least likely to design around.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "synchronised-crate-unit-rearing",
+   "name": "Synchronised crate units: rear in blocks of one maturity on pallet-height stacks",
+   "summary": "Larvae are kept in crates grouped into an elementary unit in which at least 80 per cent of the animals share one maturity, the unit is handled, fed, cleaned and harvested as a single object on pallet-height stacks, and every operation is addressed to the unit rather than to a crate.",
+   "unit_ops": [
+    "egg or neonate dosing",
+    "crate filling with substrate",
+    "stacking into an elementary unit",
+    "de-palletising in groups of four to six",
+    "density dilution into further crates",
+    "periodic feeding",
+    "crate cleaning",
+    "larval calibration",
+    "harvest by whole unit"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The vertical-farm layout that most European mealworm and black soldier fly plants are built on. **THE DOCUMENT THAT DESCRIBES IT IS CEASED**, so the layout is in the public domain and the equipment is where the money goes.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 55,
+    "waste_typical": 12,
+    "note": "**THE ONE PUBLISHED LAND COMPARISON IN THE FAMILY IS THE WHOLE INVESTMENT CASE AND IT IS A FACTOR OF TWO THOUSAND: shelving twelve metres high is stated to give up to 10,000 tonnes of protein meal per hectare per year, against 1 to 5 tonnes per hectare for soybeans.** Everything else in the record is a dimension rather than a rate. A unit is 8 to 100 crates in one to four or more stacks; a stack is 160 to 230 cm tall, typically about 200, on a Europe pallet or half-pallet; de-palletising runs in groups of four to six. The maturity tolerance is the definition: at least 80 per cent of one unit at the same maturity, preferably 90. Density is halved at each dilution, or the contents of one crate are spread into three or four. The worked plant is a small workshop making at least one tonne of larvae a day, storing 50 tonnes across 500 pallets and handling 100 to 200 pallets daily, with commercial build-out named as 50 to 100 times that - **which is a multiplier, not a design.** Duration: production about 6 to 14 weeks, reproduction about 10 to 24 weeks, egg-laying about one week. Feeding once or twice a week, cleaning about every two weeks, calibration once or twice per production run. **NO TEMPERATURE, NO HUMIDITY, NO SUBSTRATE QUANTITY, NO LARVAL DENSITY AND NO PROTEIN OR FAT CONTENT ANYWHERE IN THE FIRST 100,000 CHARACTERS**, so the record specifies the warehouse and says nothing about the biology inside it."
+   },
+   "strengths": [
+    "Every operation is addressed to a unit of uniform maturity, so one decision covers hundreds of crates and the plant is run by schedule rather than by inspection",
+    "Harvest is per unit, which is what makes automation possible: the record states that harvest is carried out per elementary unit",
+    "Pallet-height stacks on standard pallets mean ordinary warehouse handling equipment, not custom machinery",
+    "The land productivity claim is the strongest published argument for vertical rearing and it is stated with its comparison"
+   ],
+   "watch_outs": [
+    "The 80 per cent maturity tolerance is the specification and nothing in the record says how it is measured or what happens at 70 per cent",
+    "**NO TEMPERATURE OR HUMIDITY WINDOW IS PUBLISHED**, although both decide whether the animals grow at all, so a plant built from this record has a layout and no environmental brief",
+    "Density halving is stated as a rule with no starting density, so the first dilution has no number to halve",
+    "A unit that goes wrong goes wrong whole: uniformity is the operating premise and also the concentration of risk"
+   ],
+   "failure_modes": [
+    "Maturity spread widens across a unit until feeding and harvest suit neither end of it, and the unit is harvested at the wrong size",
+    "Density left too high depresses growth across a whole stack before anyone opens a crate near the middle",
+    "Cleaning every two weeks is a frequency rather than a condition, so frass accumulates on the schedule the plant was designed around",
+    "Handling damage during de-palletising releases animals into the building, which is a hygiene matter and a count the plant has lost"
+   ],
+   "control": "Maturity fraction per unit, density after each dilution, and harvested mass per unit. Treat harvested mass per unit as the only number the record actually commits to - everything upstream is a frequency.",
+   "safety": "A warehouse of stacked loads being handled many times a day, with organic dust and allergen exposure as the dominant occupational hazard. Insect protein is a recognised respiratory sensitiser and the record says nothing about it.",
+   "first_tests": [
+    "Measure maturity spread across one unit at harvest, because the whole layout rests on a tolerance nobody publishes a method for",
+    "Find your own temperature and humidity window before buying shelving: this record will not give you one",
+    "Weigh frass and larvae separately out of one crate for a full production run, since the mass balance is not published anywhere"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration 2017-10-13, so the layout can be copied. The page read is in French. Freedom to operate on the equipment is a separate question from the method.",
+    "examples": [
+     {
+      "number": "WO 2016/166465 A9",
+      "title": "Method for insect breeding",
+      "assignee": "Ynsect SAS",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/WO2016166465A9"
+     }
+    ]
+   },
+   "sources": [
+    "wo2016166465"
+   ]
+  },
+  {
+   "id": "contained-mating-chamber-reproduction",
+   "name": "Contained mating chamber: light the cage so the flies breed without anyone going in",
+   "summary": "Adult black soldier flies are held in a sealed chamber with artificial lighting, controlled humidity and external access ports, so eggs are collected from cardboard strips without a worker entering the cage.",
+   "unit_ops": [
+    "pupation tote with drawers",
+    "adult emergence into the chamber",
+    "artificial lighting to elicit mating",
+    "hourly hydration spray",
+    "oviposition onto corrugated strips",
+    "egg collection through a port",
+    "transfer to incubation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The reproduction end of every black soldier fly plant that does not sit under a greenhouse roof. **THIS IS THE ONLY ACTIVE PATENT IN THE FAMILY** - adjusted expiration 2033-07-06 - so it is the one route here with a live freedom-to-operate question.",
+   "rand": {
+    "new_steps_typical": 5,
+    "solids": false,
+    "balances_pct_typical": 40,
+    "waste_typical": 20,
+    "note": "**THE BEST FINDING IN THE WHOLE FAMILY IS A REPRODUCIBILITY FAILURE THE INVENTORS PUBLISH AGAINST THEMSELVES: a published mating success of 61.9 per cent under sunlight was reproduced by these inventors at 51 per cent.** They also name two lamps that \"were each reported to be unsuccessful in eliciting mating behavior\", and their own best result came from a 300 W quartz-iodine lamp plus a 50 W halogen - a combination, not a single source. **A PLANT THAT BUYS ONE LAMP ON ONE PAPER'S NUMBER IS BUYING THE 51 PER CENT, NOT THE 61.9.** The windows: chamber about 1.3 cubic metres, height about 3 m or less, upper wall about 1.5 m high and 0.9 m across, zipper about 90 cm, access openings about 0.15 m. About 29 C and about 70 per cent relative humidity, with survival and mating stated between 22 and 35 C and 30 to 90 per cent; hydration spray 12 to 16 seconds hourly. Light intensity at the targets under 400 micromol per square metre per second with an optimum of 200 to 400, ultraviolet under 100 microwatt per square centimetre per second with an optimum of 50 to 100; fixtures about 30 cm from centre, angled 15 degrees; 9 hours of light from 0800 to 1700 and 15 dark. The reference lamp in the literature gave 160 micromol at 50 cm. Pupation tote about 2 by 1.5 by 1.5 feet with eight drawers, 60 to 95 per cent humidity (example 80 to 90) and 25 to 35 C (example 28 to 30). Oviposition flutes about 3 by 3 mm, strips about 3 by 10 cm, holes 2 to 4 mm, eggs collected within 0 to 24 hours, laying 24 to 72 hours after mating. Life history: adults about 7 to 10 days (6 to 15), eggs hatch in 48 to 72 hours, larval period 12 to 18 days (12 to 30), pupae 7 to 10 days (9 to 20), and limited feeding can stretch the larval period to four months. Females about 55.2 per cent of colonies. **80 PER CENT OF CLUTCHES WERE DEPOSITED ABOVE 60 PER CENT HUMIDITY**, which is the only published dose-response in the family. The egg yield tables in Example 1 sit beyond the first 100,000 characters and were not read."
+   },
+   "strengths": [
+    "The cage is operated from outside: the record states plainly that \"Requiring human workers to enter and exit the cage is disruptive because it allows flies to escape\"",
+    "Humidity has a published dose-response - 80 per cent of clutches above 60 per cent relative humidity - which almost nothing else in this family has",
+    "Artificial light frees reproduction from latitude and season, which is the whole reason the route exists",
+    "Life-history durations are published with ranges, so a plant can lay out a reproduction schedule from this one document"
+   ],
+   "watch_outs": [
+    "**THE LIGHTING RECIPE IS THE RISKY PART AND THE DOCUMENT SAYS SO**: two named lamps elicited no mating at all, and the inventors reproduced a published success rate at 51 per cent against 61.9",
+    "Gravid females prefer to lay out of direct light, so the lighting that drives mating works against the lighting the laying sites need",
+    "Adults live about 7 to 10 days, so the whole route is a population that has to be replaced every week and a half",
+    "Egg yield per chamber was not readable, so the record sizes the cage and not the output"
+   ],
+   "failure_modes": [
+    "Mating does not start at all under a lamp chosen on specification rather than on trial, and the colony runs out within a fortnight",
+    "Humidity drifts below 60 per cent and clutch deposition falls away before any count shows it",
+    "Flies escape at every human entry, so a cage that has to be opened loses population continuously",
+    "Eggs left beyond 24 hours on the strips begin hatching in the collection area rather than in incubation"
+   ],
+   "control": "Chamber temperature and relative humidity, light intensity and ultraviolet at the laying targets, clutch count per strip, and adult age. Clutch count is the only output measurement - everything else is an input setting.",
+   "safety": "A warm, humid, densely populated chamber: allergen and bioaerosol exposure, high-wattage lamps in a wet environment, and the hygiene consequences of escape. The record treats escape as an operating nuisance rather than a hazard.",
+   "first_tests": [
+    "Trial your actual lamp for mating before buying any fixture, because this record names lamps that failed and reproduces a published rate at four fifths of it",
+    "Count clutches at 55, 65 and 75 per cent relative humidity, since humidity is the one variable with a published response",
+    "Measure how much population you lose per cage opening, because the document's central claim is about not opening it"
+   ],
+   "patents": {
+    "note": "Active, adjusted expiration 2033-07-06. Current assignees include Avrio Subordinated Debt III LP and Industrious Nature Technologies Inc. alongside Enterra Feed Corporation. **THIS IS THE ONE ROUTE IN THE FAMILY WHERE FREEDOM TO OPERATE IS A LIVE QUESTION** and the claims cover the contained habitat itself, not only the lighting.",
+    "examples": [
+     {
+      "number": "US 9,510,572 B2",
+      "title": "Contained systems to provide reproductive habitat for Hermetia illucens",
+      "assignee": "Enterra Feed Corporation",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9510572B2"
+     }
+    ]
+   },
+   "sources": [
+    "us9510572"
+   ]
+  },
+  {
+   "id": "delayed-metamorphosis-strain",
+   "name": "Delayed metamorphosis: edit the animal so the larval phase runs longer",
+   "summary": "A gene-edited black soldier fly line pupates several days later than the wild type, so the larva stays in its linear growth phase for longer and is harvested heavier at the same husbandry.",
+   "unit_ops": [
+    "strain construction by targeted deletion",
+    "colony maintenance",
+    "egg incubation",
+    "conventional crate rearing",
+    "extended larval period",
+    "harvest at a later day"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "**NO PLANT.** The record is a strain description with figure-level data; it names no facility and no production run.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 10,
+    "note": "**THE ROUTE PUTS ITS GAIN IN THE ANIMAL RATHER THAN IN THE BUILDING, AND THE PUBLISHED GAIN IS ABOUT A THIRD: mean 280 mg against 210 mg at harvest, n = 30.** Wild type is about 5 mg at hatch and about 200 mg at the end of linear growth, stopping at about 16 days after hatching; the edited line reaches about 350 mg or more, with a stated range of 210 to 340 mg, and goes on growing to day 16 after hatching. Industrial harvest is given as about 150 to 180 mg wild type against 250 to 300 mg edited. Adults follow: 91.5 mg against 56.1 mg. Claimed envelopes: at least 10 to 65 per cent more weight, preferred 40 to 60; metamorphosis delayed 1 to 5 days; feed conversion improved about 10 to 50 per cent, preferred 15 to 25. Rearing as published is 27 to 30 C, 55 to 70 per cent humidity, 50,000 larvae per square metre, on chicken feed at 19 per cent protein at 28 C, with eggs incubated at 30 C for 3 to 4 days. The edit is a 50,987 bp deletion inside a 499,683 bp region. **THE FEED CONVERSION IMPROVEMENT IS A CLAIM RANGE AND NOT A MEASUREMENT, AND NO SUBSTRATE QUANTITY, FEED RATE OR YIELD PER TRAY IS PUBLISHED ANYWHERE** - so the one number a feed plant buys on is the one number the record does not measure. The protein and fat figures, 30 to 45 and 25 to 40 per cent of dry weight, are claim language rather than results for the edited line. The comparison the document itself offers is instructive: an earlier hormone mutant delayed metamorphosis \"from 4-5 days to more than 85 days\", which is a laboratory curiosity rather than a husbandry change."
+   },
+   "strengths": [
+    "The gain needs no new building: the same crates, the same density and the same substrate produce a heavier animal",
+    "A third more weight at harvest, measured on thirty animals, is a larger single-variable gain than any process change in this family",
+    "A longer larval phase also widens the harvest window, which eases the uniformity problem the crate route is built around",
+    "The strain is a one-off construction cost rather than a recurring one"
+   ],
+   "watch_outs": [
+    "**THE FEED CONVERSION BENEFIT IS CLAIMED, NOT SHOWN** - 15 to 25 per cent is claim language with no worked trial behind it, and feed is the dominant input",
+    "A longer larval phase is more days of occupancy per crate, and no record read values that against the extra mass",
+    "Regulatory treatment of a gene-edited animal in feed differs by jurisdiction and the document does not address it at all",
+    "The record is ceased with anticipated expiration 2025-09-02, which says more about the filing than about the biology"
+   ],
+   "failure_modes": [
+    "Extra days in the crate consume the throughput that the extra weight was supposed to earn",
+    "A delayed line that keeps feeding without growing converts substrate into respiration rather than into mass",
+    "Colony fitness falls over generations in a way a single-generation weight figure cannot show",
+    "Market or regulatory refusal of an edited organism makes the whole gain unsellable regardless of performance"
+   ],
+   "control": "Larval mass against day since hatch, days to pupation, and substrate consumed per kilogram harvested. The third of these is the one the record omits and the one that decides whether the route pays.",
+   "safety": "Conventional rearing hazards plus containment of a modified line. The document states \"no or negligible deleterious effects associated with the modification\" and offers that as the whole of its risk assessment.",
+   "first_tests": [
+    "Weigh substrate in and larvae out for the edited and wild lines side by side, because the feed conversion claim has no measurement behind it",
+    "Run the line for several generations before costing it, since every published figure is one generation deep",
+    "Settle the regulatory position for your market before any husbandry work: this is not a process question"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration 2025-09-02. The claims are to the strain and to methods of producing it, so a plant buying larvae rather than making them is in a different position from one maintaining the line.",
+    "examples": [
+     {
+      "number": "WO 2024/180553 A1",
+      "title": "High-weight black soldier fly larvae, methods of producing same and use thereof",
+      "assignee": "Freezem Cryogenics Ltd",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/WO2024180553A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2024180553"
+   ]
+  },
+  {
+   "id": "eighty-second-pulp-pasteurisation",
+   "name": "Eighty-second pulp hold: heat the puree briefly so the fat does not get trapped",
+   "summary": "Harvested larvae are pureed and the pulp is held for 50 to 100 seconds at 60 to 95 degrees, instead of the five to thirty minutes conventional practice uses, so protein clusters stay small enough for the fat to be separated afterwards.",
+   "unit_ops": [
+    "harvest and wash",
+    "pureeing",
+    "short thermal hold in a heat exchanger",
+    "decanting into phases",
+    "optional frozen storage of puree"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Filed by an operating insect producer rather than an equipment builder, which is why the number is a residence time and not a machine specification. **CEASED**, anticipated expiration 2022-03-17.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 6,
+    "note": "**THIS IS THE SHARPEST SINGLE NUMBER IN THE FAMILY AND IT IS A REDUCTION OF TWENTY TO ONE: about 80 seconds at about 90 C against a prior practice the document itself puts at \"at least 5 minutes and even 30 minutes\".** The claimed window is 50 to 100 seconds at 60 to 95 C, narrowing to 75 to 85 s at 90 C plus or minus 2, with outer bounds longer than 40 s and shorter than 300 s. **AND THE MECHANISM IS PUBLISHED, WHICH IS RARE HERE: hold it too long and \"fat is entrapped inside the relatively large protein pulp clusters\" - so the thermal hold is not a kill but a particle-size control on which the whole downstream separation depends.** The lower bound has its own defect: a \"higher peroxide value is observed for heating duration of less than 50 seconds\", so the window is bounded by rancidity below and by fat entrapment above, which is as clean a process window as this library holds. Remaining particles are specified at 10 to 500 micron, average d3,2 in the same range. Larval age at harvest 12 to 30 days, preferably 14 to 28, taken 12 hours to 3 days before prepupation. The resulting fraction carries 50 weight per cent or more dry matter; puree is supplied frozen at minus 20 C. **NO PRESS PRESSURE, NO DECANTER SETTING, NO THROUGHPUT, NO ENERGY FIGURE AND NO DRYING WINDOW**, and no peroxide value is printed although rancidity is what sets the lower bound. The page also never names a time limit between killing and heating."
+   },
+   "strengths": [
+    "The window is bounded on both sides by a named defect - rancidity below 50 seconds, fat entrapment above - which is a complete process window rather than a setpoint",
+    "Eighty seconds instead of five to thirty minutes shrinks the hold vessel by more than an order of magnitude and takes thermal load out with it",
+    "The mechanism is published, so the number can be transferred to another geometry by reasoning rather than by trial",
+    "Particle size is specified as a measurable outcome, which gives the plant a real acceptance test"
+   ],
+   "watch_outs": [
+    "**THE PEROXIDE VALUE THAT DEFINES THE LOWER BOUND IS NEVER PRINTED**, so the rancidity limit is stated and not quantified",
+    "No time limit from killing to heating is given anywhere, although a warm insect pulp begins degrading immediately",
+    "The fat, protein and ash tables sit beyond the readable part of the page, so the composition the route delivers was not read",
+    "No drying window at all, although the fraction leaves at 50 per cent dry matter and has to reach a meal specification"
+   ],
+   "failure_modes": [
+    "Hold a few seconds short and the oil goes rancid, which is a shelf-life defect that appears after the plant has shipped",
+    "Hold a minute long and the fat is locked inside protein clusters and the decanter cannot recover it",
+    "Particle size drifts above 500 micron and the separation that the whole route exists to enable stops working",
+    "Puree sits warm between pureeing and the heat exchanger, a gap the record does not bound"
+   ],
+   "control": "Residence time and outlet temperature across the hold, and particle size distribution of the pulp. Peroxide value on the oil is the acceptance test the document implies and never specifies.",
+   "safety": "Hot pulp at up to 95 degrees in a closed exchanger. The dominant risks are scald and biological: a warm protein slurry is a growth medium between every two operations.",
+   "first_tests": [
+    "Measure peroxide value at 40, 60, 80 and 120 seconds, since the lower bound is stated without a number",
+    "Measure particle size against hold time on your own puree before sizing a decanter",
+    "Time the gap between killing and the exchanger on your line, because the record sets no limit and the biology does"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration 2022-03-17. Priority is also claimed from two Netherlands filings of 2020-05-11. The thermal window itself is therefore readable and usable; the hydrolysate composition claims are a separate matter.",
+    "examples": [
+     {
+      "number": "WO 2021/054823 A1",
+      "title": "Method for the conversion of insects into nutrient streams and products resulting therefrom",
+      "assignee": "Protix BV",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/WO2021054823A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2021054823"
+   ]
+  },
+  {
+   "id": "enzyme-hydrolysed-protein-fraction",
+   "name": "Enzyme hydrolysis: cut the protein down before separating it",
+   "summary": "The puree is held with a protease for one to two hours at 40 to 70 degrees before the thermal hold, producing a fraction with a large share of low molecular weight peptides rather than intact protein.",
+   "unit_ops": [
+    "pureeing",
+    "protease dosing",
+    "hydrolysis hold",
+    "thermal arrest",
+    "decanting",
+    "fraction recovery"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The same filing's second route, aimed at a peptide product rather than a meal. No plant is named.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 8,
+    "note": "**THE ROUTE CHANGES WHAT IS BEING SOLD RATHER THAN HOW MUCH OF IT COMES OUT, AND THE PUBLISHED DIFFERENCE IS FOURFOLD: at least 24 per cent of the protein under 1000 daltons after hydrolysis against at least 6 per cent without it.** Dose and window: 0.1 or 0.5 weight per cent of a commercial protease on puree weight, 0.5 to 3 hours (such as 1 to 2) at 40 to 70 C, preferably 45 to 65, with the worked run at one hour at 50 C plus or minus 2. The free amino acid comparison given is fish meal 2.2 per cent and chicken meal 1.1. One protein concentration is reported at 45.5 per cent. The product characterisation is biochemical rather than nutritional: DPPH half-maximal 0.18 mg/ml at 60 minutes, an ABTS maximum effect of 89 per cent, a neutrophil maximum of 59.57 per cent at 0.15 mg/ml, with assay absorbances read at 517 and 734 nm. A 133-day salmonid feeding trial is described - 113 days at 1.4 per cent of body weight then 20 at 1.1, after a four-week settling period at 1.6, in water at 13 C plus or minus 1 at 8 litres a minute with dissolved oxygen 7.6 to 8.7 mg/l, at inclusion levels of 0, 25, 50 and 100 per cent against fish meal at 20.6 per cent or a reference at 32 - **but the trial's growth results were not readable, so the record proves the chemistry and not the feeding outcome.** No enzyme cost, no recovered mass, no throughput and no energy figure anywhere."
+   },
+   "strengths": [
+    "A fourfold shift in the peptide fraction is a product change, not an efficiency gain, and it is measured rather than claimed",
+    "One hour at 50 degrees is a mild hold that needs no pressure vessel and no unusual material of construction",
+    "The enzyme dose is stated as a weight fraction of puree, so it scales directly without a correlation",
+    "The same filing puts the hydrolysis and the thermal hold in one process, so the two windows are known to be compatible"
+   ],
+   "watch_outs": [
+    "**THE FEEDING TRIAL'S RESULTS WERE NOT READABLE**, so the nutritional case for the hydrolysate rests on laboratory chemistry and a trial design",
+    "Enzyme is a recurring input and no price, dose optimisation or recovery is published",
+    "A one to two hour warm hold is a biological hold: the record says nothing about microbial control during it",
+    "Half-maximal and maximum-effect figures describe an antioxidant property, which is not the property a feed buyer specifies"
+   ],
+   "failure_modes": [
+    "Hydrolysis runs past its window and the peptides fall below the molecular weight the product specification needs",
+    "The warm hold becomes a microbial incubation, and the defect appears as a count rather than as a composition",
+    "Enzyme dose drifts and the peptide fraction moves outside specification with no in-line measurement to catch it",
+    "The product is characterised on properties no customer pays for, and the route delivers chemistry nobody ordered"
+   ],
+   "control": "Hydrolysis time and temperature, enzyme dose as a fraction of puree, and the mass fraction of protein below 1000 daltons. The last of these is the specification; everything else is a setting.",
+   "safety": "A warm protein slurry held for hours. Microbial growth is the dominant concern, and enzyme dust is a respiratory sensitiser in its own right.",
+   "first_tests": [
+    "Measure the sub-1000 dalton fraction against hold time on your own puree, because that fraction is the product",
+    "Run microbial counts across the hydrolysis hold before designing it, since the record is silent on them",
+    "Price the enzyme against the price difference between meal and hydrolysate before anything else: that comparison decides the route"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration 2022-03-17. Composition claims to the hydrolysate are part of the same filing as the thermal window, so a plant using one has read the other.",
+    "examples": [
+     {
+      "number": "WO 2021/054823 A1",
+      "title": "Method for the conversion of insects into nutrient streams and products resulting therefrom",
+      "assignee": "Protix BV",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/WO2021054823A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2021054823"
+   ]
+  },
+  {
+   "id": "acid-malaxation-three-phase-decanting",
+   "name": "Acid malaxation: drop the pH and churn, then decant into three phases",
+   "summary": "Killed larvae are comminuted, acidified to pH 2 to 4.5 within minutes, malaxed for at least 45 minutes at 85 to 95 degrees, and separated in a decanter at 3500 G or more into fat, water and a protein-rich solid phase.",
+   "unit_ops": [
+    "hot water kill",
+    "comminution below 2 mm",
+    "rapid acid dosing",
+    "malaxation",
+    "hot fractionation",
+    "decanting at 3500 G",
+    "optional neutralisation"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Filed by a separation equipment builder, which is why this is the one route in the family with a machine setting in it. **CEASED**, anticipated expiration 2021-01-11.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 65,
+    "waste_typical": 15,
+    "note": "**THE RECORD'S CENTRAL INSTRUCTION IS A CLOCK ON A CHEMICAL ADDITION, AND IT IS TIGHTER THAN ANYTHING ELSE IN THE FAMILY: acid dosing begins within less than 10 minutes, preferably less than 5, of comminution, and is completed within less than 5 minutes.** Native larval pH is about 8.0 for the black soldier fly and 7.3 for the Mediterranean fruit fly; the pH is driven below 6.5, preferably to 2 to 4.5 and particularly 2 to 3, with dilute hydrochloric acid at 0.001 to 0.5 mol/l. Kill is in a water bath above 60 C, preferably 75 to 100, **with no kill time stated at all.** Comminution to below 2 mm, preferably 1 to 2. Malaxation at least 45 minutes by claim and at least 55 in the description, preferably 60 to 130 and particularly 90 to 120, up to 3 hours, at 60 to 100 C and particularly 85 to 95. Fractionation at the same temperature, decanter at at least 3500 G; the bench separation was run at 4800 g for 1 to 2 minutes on crushed flour beetle larvae. **THE PERFORMANCE CLAIMS ARE BOTH RELATIVE AND NEITHER IS ABSOLUTE: residual fat reduced by more than 25 per cent against untreated pulp, and separation more than 20 per cent better than one named earlier filing.** The solid phase is specified at residual oil below 15 weight per cent and protein above 50, preferably above 90 and particularly above 95. **NO FRACTION YIELDS, NO THROUGHPUT, NO ENERGY, NO EQUIPMENT SIZE, NO DRYING WINDOW AND NO WATER OR BASE QUANTITIES**, and the figure table carrying the actual separation results is not reproduced in the text - so the machine builder publishes a G number and withholds the capacity."
+   },
+   "strengths": [
+    "The only route in the family with a real machine setting: a decanter at 3500 G or more, and a bench equivalent at 4800 g",
+    "Three phases out of one operation - fat, water and a protein-rich solid - so the route is a separation plant rather than a sequence",
+    "A protein phase above 90 per cent is a far higher specification than any meal route here publishes",
+    "The acid clock is explicit, which means the failure it prevents is at least acknowledged"
+   ],
+   "watch_outs": [
+    "**BOTH PERFORMANCE CLAIMS ARE RELATIVE - 25 per cent less residual fat than untreated pulp, 20 per cent better than a named filing - and neither gives an absolute recovery**",
+    "The kill is specified by temperature with no time, so the one operation that has to be complete is the one with no duration",
+    "A plant must now handle dilute hydrochloric acid hot, at up to 95 degrees, which changes every material of construction downstream",
+    "No throughput and no equipment size from the equipment maker's own filing, so a line cannot be sized from it"
+   ],
+   "failure_modes": [
+    "Acid arrives late and the pulp has already set into a structure the churn cannot open, which is exactly what the ten-minute clock exists to prevent",
+    "Malaxation is cut short of 45 minutes and the fat stays bound in the protein phase",
+    "Hot acid finds the wrong alloy and the decanter becomes the plant's corrosion problem rather than its separator",
+    "Residual oil in the solid phase drifts above 15 per cent and the meal goes out of specification with no in-line reading to catch it"
+   ],
+   "control": "Time from comminution to acid dosing, pH after dosing, malaxation duration and temperature, decanter G, and residual oil in the solid phase. The clock is the control the document insists on.",
+   "safety": "Hot dilute mineral acid in a churning vessel at up to 95 degrees, with a high-speed decanter downstream. Acid handling and hot splash are the dominant hazards, and neutralisation with dilute caustic adds a second chemical to the plant.",
+   "first_tests": [
+    "Test the acid clock directly: dose at 3, 8 and 20 minutes after comminution and measure residual oil in the solid phase",
+    "Establish a kill time for your own species, because the document gives a temperature and no duration",
+    "Run the material of construction question before the process question: hot dilute hydrochloric acid decides the whole equipment list"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration 2021-01-11. Claims are to the method including the centrifugal fractionation and to the solid phase itself, so both the process and the product were claimed and both are now open.",
+    "examples": [
+     {
+      "number": "WO 2020/011903 A1",
+      "title": "Method for obtaining products for the food industry and/or feed industry from insects, and solid phase obtained from insects",
+      "assignee": "GEA Mechanical Equipment GmbH",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/WO2020011903A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2020011903"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are laying out a rearing building and need a basis for the shelving and handling",
+   "prefer": "synchronised-crate-unit-rearing",
+   "why": "It is the only record that gives stack heights, pallet handling rates and a land productivity comparison, and it is ceased so the layout can be copied. Expect to establish your own temperature, humidity and density windows, because this document publishes none of them."
+  },
+  {
+   "if": "You need eggs year round away from a warm climate",
+   "prefer": "contained-mating-chamber-reproduction",
+   "why": "It is the only reproduction record read and the only one with a published humidity dose-response. It is also the one active patent in the family, so settle freedom to operate before building. Trial your own lamp: the document names lamps that failed and reproduces a published mating rate at four fifths of it."
+  },
+  {
+   "if": "You are separating fat from protein and want the cleanest published window",
+   "prefer": "eighty-second-pulp-pasteurisation",
+   "why": "Eighty seconds at ninety degrees against a prior practice of five to thirty minutes, bounded below by rancidity and above by fat being locked into protein clusters. It is the only process window in this family with a named defect on both sides and a published mechanism, so it transfers to another geometry by reasoning rather than by trial."
+  },
+  {
+   "if": "You want the highest protein purity and can handle hot acid",
+   "prefer": "acid-malaxation-three-phase-decanting",
+   "why": "A solid phase above ninety per cent protein and below fifteen per cent residual oil, with a real decanter setting. The price is hot dilute hydrochloric acid, which rewrites your equipment list, and a ten-minute clock from comminution to dosing. Size the line from the vendor: the equipment maker's own filing publishes no throughput."
+  },
+  {
+   "if": "Your gain has to come without a bigger building",
+   "prefer": "delayed-metamorphosis-strain",
+   "why": "About a third more mass at harvest at the same density and substrate, measured on thirty animals. Treat the feed conversion improvement as unproven - it is claim language with no trial behind it - and settle the regulatory position for an edited organism in feed before any husbandry work."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Substrate composition and feed rate for any route in the family",
+   "why_thin": "**NOT ONE OF THE FIVE DOCUMENTS READ PUBLISHES A SUBSTRATE RECIPE, A FEED RATE PER ANIMAL OR A SUBSTRATE QUANTITY PER CRATE.** The layout patent states feeding once or twice a week and no amount; the strain patent names chicken feed at 19 per cent protein and no rate; the processing patents begin at the puree. Feed is the dominant operating input in insect rearing and the family's whole premise is converting a low-value residue, yet the conversion itself has no published numerator or denominator anywhere.",
+   "source": "wo2016166465"
+  },
+  {
+   "idea": "A drying window for insect meal",
+   "why_thin": "**THE FAMILY'S OWN CHALLENGE NAMES DRYING AND NO DOCUMENT READ PUBLISHES A SINGLE DRYING TEMPERATURE, TIME OR MOISTURE TARGET.** The separation routes hand over a solid phase at 50 weight per cent dry matter or better and stop there; the meal specification a feed buyer actually purchases is reached in an operation none of these records describes. This is the clearest hole in the family and it sits between the last published operation and the product.",
+   "source": "wo2021054823"
+  },
+  {
+   "idea": "Throughput or capacity for any processing route",
+   "why_thin": "**THE SEPARATION EQUIPMENT BUILDER'S OWN FILING PUBLISHES A DECANTER SETTING OF 3500 G AND NO CAPACITY, NO EQUIPMENT SIZE AND NO FRACTION YIELD**, and the bench work that produced its results is reported on crushed flour beetle larvae at 4800 g for one to two minutes. The producer's filing beside it publishes a residence time and no rate. A plant cannot size a kill bath, a malaxer or a decanter from any document read.",
+   "source": "wo2020011903"
+  },
+  {
+   "idea": "Energy per tonne of protein, the eleventh family running with this hole",
+   "why_thin": "Nothing read gives an energy figure, and here the omission is pointed: the family holds a heated building kept at 27 to 30 degrees year round, a hot water kill, a malaxation of up to three hours at 85 to 95 degrees, a decanter, and a drying operation nobody describes. One filing claims energy savings from its shorter thermal hold and quantifies none of them.",
+   "source": "wo2021054823"
+  },
+  {
+   "idea": "What a batch of animals that fails costs",
+   "why_thin": "The layout route is built on units of uniform maturity, so its risk is concentrated by design: a unit that goes wrong goes wrong whole. No document read states a mortality rate, a rejection rate or what happens to a unit that misses its maturity tolerance. The reproduction record comes closest, with adults living seven to ten days, which bounds how long a failed colony can be left before it has to be rebuilt.",
+   "source": "us9510572"
+  }
+ ],
+ "source_list": {
+  "wo2016166465": {
+   "title": "Method for insect breeding (WO 2016/166465 A9)",
+   "publisher": "Ynsect SAS, via Google Patents",
+   "year": 2016,
+   "date": "2016-10-20",
+   "url": "https://patents.google.com/patent/WO2016166465A9"
+  },
+  "us9510572": {
+   "title": "Contained systems to provide reproductive habitat for Hermetia illucens (US 9,510,572 B2)",
+   "publisher": "Enterra Feed Corporation, via Google Patents",
+   "year": 2016,
+   "date": "2016-12-06",
+   "url": "https://patents.google.com/patent/US9510572B2"
+  },
+  "wo2021054823": {
+   "title": "Method for the conversion of insects into nutrient streams and products resulting therefrom (WO 2021/054823 A1)",
+   "publisher": "Protix BV, via Google Patents",
+   "year": 2021,
+   "date": "2021-03-25",
+   "url": "https://patents.google.com/patent/WO2021054823A1"
+  },
+  "wo2020011903": {
+   "title": "Method for obtaining products for the food industry and/or feed industry from insects, and solid phase obtained from insects (WO 2020/011903 A1)",
+   "publisher": "GEA Mechanical Equipment GmbH, via Google Patents",
+   "year": 2020,
+   "date": "2020-01-16",
+   "url": "https://patents.google.com/patent/WO2020011903A1"
+  },
+  "wo2024180553": {
+   "title": "High-weight black soldier fly larvae, methods of producing same and use thereof (WO 2024/180553 A1)",
+   "publisher": "Freezem Cryogenics Ltd, via Google Patents",
+   "year": 2024,
+   "date": "2024-09-06",
+   "url": "https://patents.google.com/patent/WO2024180553A1"
+  }
+ }
+}
