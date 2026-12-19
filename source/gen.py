@@ -28,7 +28,7 @@ AUTHOR='Teshiele Devprasad'
 V_DOCK = '24'
 # Beta (Tesh, 18 Dec 2026): the About page and footer carry no founder name or photo.
 BETA_ANON = True
-ASK_V = "195"
+ASK_V = "196"
 V_HOME = '6'   # bump when source/home.js changes
 UPDATED='2026-12-18'   # bump when content changes; used for the visible "Updated" line, schema dateModified and sitemap lastmod
 BOOK_TITLE='First of a Kind: Scaling Deep Tech from Pilot Plant to Profit'
