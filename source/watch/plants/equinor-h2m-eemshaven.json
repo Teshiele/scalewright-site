@@ -1,0 +1,67 @@
+{
+ "slug": "equinor-h2m-eemshaven",
+ "name": "H2M Eemshaven low-carbon hydrogen plant",
+ "org": "Equinor, in a joint venture with Linde",
+ "tech": "Autothermal reforming of natural gas with carbon capture, with the captured CO2 sent to offshore storage off the Norwegian coast",
+ "sector": "hydrogen",
+ "country": "Netherlands",
+ "place": "Eemshaven, Groningen",
+ "lat": 53.44,
+ "lon": 6.84,
+ "status": "stopped",
+ "gate": "C",
+ "capacity": "About 210,000 tonnes a year of hydrogen, with about 95 per cent of the CO2 captured, as reported by Argus and Nitrogen+Syngas. No electrolyser or reformer train count, no capital cost and no land area were published.",
+ "target": "Production from 2029 was the plan reported in March 2026. The project is no longer being pursued, so there is no target.",
+ "watch": [
+  "market",
+  "policy",
+  "financing",
+  "partner",
+  "unit-economics"
+ ],
+ "why": "A gigawatt-scale low-carbon hydrogen plant with a named site, a signed European Innovation Fund grant of about 162 million euro and a named partner, abandoned before a final investment decision. It qualifies because a stopped plant with a named site is as instructive as a built one, and this one failed for a reason that has nothing to do with the process: the reforming and capture technology was never the question. Eemshaven had no local hydrogen infrastructure, so the developer could not sign offtake, and policy did not settle whether the hydrogen would earn credits under the European Union's RED III directive. The first plant was killed by the absence of a market and a rule, not by the plant.",
+ "updates": [
+  {
+   "date": "2026-02-19",
+   "status": "stopped",
+   "text": "Argus reported that Equinor had halted its plan to make hydrogen from natural gas with carbon capture at Eemshaven, citing policy uncertainty and lack of funding. It gives the plant as about 210,000 tonnes a year of hydrogen using autothermal reforming with about 95 per cent of emissions captured, announced with Linde in early 2024, with an open season for offtakers later in 2024 and a European Innovation Fund grant of 162.1 million euro. The Belgian H2BE project at Ghent with Engie remains in place.",
+   "src": [
+    "argus-h2m-2026"
+   ]
+  },
+  {
+   "date": "2026-03-17",
+   "status": "stopped",
+   "text": "Nitrogen+Syngas reported that Equinor is no longer pursuing the project, with 210,000 tonnes a year planned from 2029 and about 95 per cent of the CO2 destined for offshore storage near the Norwegian coast. It names three reasons: policy uncertainty including whether the project would earn carbon credits under RED III, insufficient funding, and a lack of local hydrogen infrastructure at Eemshaven that meant offtake agreements could not be secured. It records the 162 million euro Innovation Fund grant as received the previous summer.",
+   "src": [
+    "bcinsight-h2m-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "argus-h2m-2026",
+   "title": "Equinor halts Dutch CCS-H2 plans, Belgian site still on",
+   "publisher": "Argus Media",
+   "date": "2026-02-19",
+   "url": "https://www.argusmedia.com/news-and-insights/latest-market-news/2790457-equinor-halts-dutch-ccs-h2-plans-belgian-site-still-on"
+  },
+  {
+   "id": "bcinsight-h2m-2026",
+   "title": "Equinor backs out of blue hydrogen project",
+   "publisher": "Nitrogen+Syngas 400, BCInsight (CRU Group)",
+   "date": "2026-03-17",
+   "url": "https://www.bcinsight.crugroup.com/2026/03/17/equinor-backs-out-of-blue-hydrogen-project/"
+  }
+ ],
+ "vendor": "The capacity, the capture rate and the 2029 start date are the developer's own figures as reported by the trade press. The grant is reported as 162.1 million euro by Argus and about 162 million euro by Nitrogen+Syngas; neither states whether any of it was drawn. No capital cost was ever published.",
+ "seats": {
+  "investor": "A signed 162 million euro grant did not make the project financeable. Offtake, not subsidy, was the binding constraint, and it was missing because the pipe was not there.",
+  "board": "Announced in early 2024, open season later that year, abandoned by February 2026. Two years from announcement to no project, with no final investment decision in between.",
+  "cto-founder": "Nothing in the process failed. Read this as the cost of siting a first plant where the product cannot be moved to a customer.",
+  "engineer": "Autothermal reforming at about 210,000 tonnes a year with about 95 per cent capture was the design. No train count, reformer size or capture duty was ever published.",
+  "scientist": "A reminder that a demonstrated capture rate is not a project: the 95 per cent figure was never the thing in doubt.",
+  "policy": "Policy is named as a cause twice: uncertainty over RED III credits, and no local hydrogen infrastructure. A grant without a pipeline and a rule bought nothing."
+ },
+ "checked": "2026-12-19"
+}

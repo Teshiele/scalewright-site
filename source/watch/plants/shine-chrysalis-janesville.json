@@ -1,0 +1,67 @@
+{
+ "slug": "shine-chrysalis-janesville",
+ "name": "SHINE Chrysalis medical isotope plant",
+ "org": "SHINE Technologies, through SHINE Chrysalis LLC",
+ "tech": "Deuterium-tritium fusion neutron generators driving a subcritical fission reaction in an aqueous low-enriched uranium target to make molybdenum-99, avoiding a reactor and avoiding highly enriched uranium",
+ "sector": "medtech",
+ "country": "United States",
+ "place": "Janesville, Wisconsin",
+ "lat": 42.68,
+ "lon": -89.02,
+ "status": "building",
+ "gate": "D",
+ "capacity": "Up to 8,200 six-day curies of molybdenum-99 a week, from eight irradiation units, in a building reported at 43,000 square feet. The target is an aqueous low-enriched uranium solution at 19.75 per cent U-235. No cost of the plant as a whole is published.",
+ "target": "Commercial molybdenum-99 production from early 2027, with the first of four phases substantially complete in 2027 and all four by 2029; the fourth phase adds xenon and iodine production",
+ "watch": [
+  "scale-physics",
+  "timing",
+  "financing",
+  "ramp-up",
+  "quality"
+ ],
+ "why": "A first-of-a-kind plant by the company's own account, and the clearest medtech example on this map of a first plant whose schedule, not its science, is the story. Molybdenum-99 for more than 40,000 United States medical procedures a day has been made in ageing research reactors, several of them abroad; this plant makes it without a reactor, using fusion neutron generators to drive a subcritical reaction in a liquid target. It qualifies as the first commercial plant of a new company's process. The thing to read is the delay: groundbreaking in 2019 on an original 2022 completion target, about 75 per cent complete in April 2026, and the regulator's completion deadline extended to the end of 2029.",
+ "updates": [
+  {
+   "date": "2026-04-09",
+   "status": "building",
+   "text": "The American Nuclear Society reported a conditional commitment of up to 263 million US dollars from the Department of Energy's Office of Energy Dominance Financing to complete the Chrysalis isotope production facility at Janesville, Wisconsin, with the plant about 75 per cent complete per the Department. It gives capacity as up to 8,200 six-day curies of molybdenum-99 a week from eight deuterium-tritium fusion neutron generators driving a subcritical fission reaction in an aqueous target at 19.75 per cent U-235, a construction permit issued in February 2016, groundbreaking in May 2019 on a 43,000 square foot building, an original completion target of 2022, and a regulator-approved extension in December 2025 to 31 December 2029. The company attributes the delay to the first-of-a-kind nature of the facility.",
+   "src": [
+    "ans-shine-2026"
+   ]
+  },
+  {
+   "date": "2026-04-20",
+   "status": "building",
+   "text": "Nuclear Engineering International reported the same conditional loan of up to 263 million US dollars, the plant under construction and about 75 per cent complete, and the company planning to begin commercial molybdenum-99 production in early 2027. It records the expectation that once operational the facility would meet more than one third of world demand for molybdenum-99 and be the largest medical isotope facility in the world, and states no capacity figure and no completion date for the full plant.",
+   "src": [
+    "nei-shine-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "ans-shine-2026",
+   "title": "Shine receives $263M conditional DOE loan to complete isotope facility",
+   "publisher": "American Nuclear Society (Nuclear Newswire)",
+   "date": "2026-04-09",
+   "url": "https://www.ans.org/news/2026-04-09/article-7924/shine-receives-263m-conditional-doe-loan-to-complete-isotope-facility/"
+  },
+  {
+   "id": "nei-shine-2026",
+   "title": "DOE backs Shine isotope facility",
+   "publisher": "Nuclear Engineering International",
+   "date": "2026-04-20",
+   "url": "https://www.neimagazine.com/news/doe-backs-shine-isotope-facility/"
+  }
+ ],
+ "vendor": "The 8,200 six-day curies a week, the more than one third of world demand, the largest in the world claim and the early 2027 production date are the company's own, reported by the trade press. The 75 per cent complete figure is attributed to a Department of Energy official. The 263 million dollars is a conditional commitment, not drawn funds, and both sources say so.",
+ "seats": {
+  "investor": "A conditional 263 million dollar commitment on a plant about 75 per cent complete, seven years after groundbreaking. The conditions, not the headline, are the investment case.",
+  "board": "Construction permit 2016, groundbreaking 2019, original completion 2022, deadline now end of 2029. Four phases, with commercial production claimed from early 2027.",
+  "cto-founder": "The company names first-of-a-kind design as the cause of its own delay. That is the most honest schedule statement on this map.",
+  "engineer": "Eight irradiation units, each a fusion neutron generator driving a subcritical liquid target. Capacity is built by replicating units, so the ramp is a unit count.",
+  "scientist": "An aqueous low-enriched uranium target at 19.75 per cent U-235 removes the highly enriched uranium problem and introduces a solution chemistry problem instead.",
+  "policy": "A domestic molybdenum-99 supply for more than 40,000 procedures a day, funded conditionally, still three years from the regulator's own completion deadline."
+ },
+ "checked": "2026-12-19"
+}

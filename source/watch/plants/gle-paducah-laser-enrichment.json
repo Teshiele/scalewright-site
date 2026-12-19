@@ -1,0 +1,75 @@
+{
+ "slug": "gle-paducah-laser-enrichment",
+ "name": "Paducah Laser Enrichment Facility",
+ "org": "Global Laser Enrichment, owned 51 per cent by Silex Systems and 49 per cent by Cameco",
+ "tech": "Laser uranium enrichment using the SILEX process, re-enriching depleted uranium tails and enriching natural-grade uranium hexafluoride",
+ "sector": "nuclear",
+ "country": "United States",
+ "place": "Paducah, McCracken County, Kentucky, at the Department of Energy Paducah Site",
+ "lat": 37.1,
+ "lon": -88.81,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "World Nuclear News gives up to 2,000 metric tonnes of uranium a year of natural uranium hexafluoride and up to 6 million units of enrichment. The licence scope as reported by the American Nuclear Society covers re-enriching about 200,000 metric tonnes of depleted uranium hexafluoride tails to about 0.7 per cent U-235 and enriching natural-grade material up to 8 per cent U-235. The two accounts describe the plant differently and neither reconciles with the other.",
+ "target": "Production expected to begin in 2030, subject to a final investment decision that had not been taken when the licence was issued",
+ "watch": [
+  "financing",
+  "timing",
+  "policy",
+  "scale-physics",
+  "unit-economics"
+ ],
+ "why": "The first commercial laser uranium enrichment facility anywhere, and the first authorisation the United States regulator has given a new commercial enrichment facility in over a decade. It is on the map because the licence is a public, dated milestone on a first-of-a-kind process that has existed as a demonstration for years and has never been built at commercial scale. The thing to watch is the gap between a licence and a plant: site preparation has started, the final investment decision has not been taken, and the owners' own expected licence date was 2027, so the regulator moved faster than the project.",
+ "updates": [
+  {
+   "date": "2026-11-30",
+   "status": "planned",
+   "text": "The United States Nuclear Regulatory Commission announced that it had licensed Global Laser Enrichment to build and operate the Paducah Laser Enrichment Facility in McCracken County, Kentucky, at the Department of Energy's Paducah Site. The facility would use lasers to recover usable uranium from depleted uranium stockpiles and to enrich uranium for nuclear fuel, with construction and operation subject to licence conditions and Commission inspection. The release states no capacity figure and no licence duration.",
+   "src": [
+    "nrc-26-085"
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "status": "planned",
+   "text": "The American Nuclear Society reported the licence as covering re-enrichment of about 200,000 metric tonnes of depleted uranium hexafluoride tails to about 0.7 per cent U-235 and enrichment of natural-grade material up to 8 per cent U-235, with production expected to begin in 2030 and the owners split 51 per cent Silex Systems and 49 per cent Cameco. The Commission announced the licence on 30 November, two months ahead of schedule, where Silex had expected it in 2027. World Nuclear News, the same day, gave up to 2,000 metric tonnes of uranium a year and up to 6 million units of enrichment, and reported that construction is subject to a final investment decision with site preparation already started.",
+   "src": [
+    "ans-gle-2026",
+    "wnn-gle-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nrc-26-085",
+   "title": "NRC Licenses World's First Commercial Laser Uranium Enrichment Plant",
+   "publisher": "United States Nuclear Regulatory Commission (news release 26-085)",
+   "date": "2026-11-30",
+   "url": "https://www.nrc.gov/about-nrc/news-releases/2026/26-085"
+  },
+  {
+   "id": "ans-gle-2026",
+   "title": "NRC licenses GLE's Paducah Laser Enrichment Facility",
+   "publisher": "American Nuclear Society (Nuclear Newswire)",
+   "date": "2026-12-01",
+   "url": "https://www.ans.org/news/2026-12-01/article-8626/nrc-licenses-gles-paducah-laser-enrichment-facility/"
+  },
+  {
+   "id": "wnn-gle-2026",
+   "title": "NRC issues licence for world's first commercial laser enrichment plant",
+   "publisher": "World Nuclear News",
+   "date": "2026-12-01",
+   "url": "https://www.world-nuclear-news.org/articles/nrc-issues-licence-for-worlds-first-commercial-laser-enrichment-plant"
+  }
+ ],
+ "vendor": "The 2030 production date and the capacity figures come from the owners through the trade press; the regulator's own release carries no capacity figure at all. The two trade reports describe the plant's output in incompatible terms - annual tonnes and units of enrichment on one side, a total tails inventory and an enrichment ceiling on the other - and that disagreement is recorded here rather than resolved.",
+ "seats": {
+  "investor": "A licence is not a project. The final investment decision had not been taken when the licence was issued, and production is not expected before 2030.",
+  "board": "The regulator moved two months ahead of its own schedule and about a year ahead of the owners' expectation. The schedule risk now sits entirely inside the company.",
+  "cto-founder": "A process that has been a demonstration for years now has permission to be a plant. Everything unproven about it is still unproven.",
+  "engineer": "Two different duties on one site: re-enriching about 200,000 tonnes of tails to about 0.7 per cent, and enriching natural material up to 8 per cent U-235.",
+  "scientist": "Laser isotope separation at commercial throughput has never been run. No separative work figure appears in the regulator's own release.",
+  "policy": "The first new commercial enrichment authorisation in the United States in over a decade, on a Department of Energy site holding the tails it would consume."
+ },
+ "checked": "2026-12-19"
+}
