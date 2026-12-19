@@ -1,0 +1,113 @@
+{
+ "slug": "doe-carbon-nanotube-storage-no-go",
+ "title": "Carbon nanotubes for hydrogen storage: results that ranged from nothing to six per cent, and nobody could say why",
+ "org": "US Department of Energy Hydrogen Program, with the National Renewable Energy Laboratory as the measuring laboratory",
+ "tech": "Pure, undoped single-walled carbon nanotubes as a hydrogen storage material for vehicles, storing hydrogen by physical adsorption on the tube surface",
+ "sector": "materials",
+ "country": "United States",
+ "years": "2004-2006",
+ "stage": "pilot-decision",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "quality",
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "investor",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Carbon nanotubes were, for a while, the most exciting hydrogen storage material anybody had: early reports put the uptake above six per cent by weight at room temperature, which was the number the Department of Energy wanted. The 2004 merit review scheduled a decision point on reaching six per cent by weight in 2006, and on 30 October 2006 the programme published its answer. Pure, undoped single-walled nanotubes reached about 0.6 per cent by weight excess uptake at room temperature as the highest figure reported anywhere. The National Renewable Energy Laboratory measured at most three per cent, and only at 77 kelvin and about 20 bar. The decisive finding was not the shortfall but the spread: published results ranged from about zero to over six per cent by weight, the differences could not be tied to synthesis method or structure, and the most promising early results could not be repeated. Early reports of more than two hydrogen atoms per carbon were judged to be measurement error or impurity. Applied research funding on the pure material was discontinued; hybrid and metal-doped work continued, low-temperature work was to be reassessed at the end of FY 2009, and basic research moved to the Office of Science. In the same year the programme's own annual report noted that none of the systems then known met the combined gravimetric, volumetric and system cost requirements for either 2010 or 2015.",
+ "timeline": [
+  [
+   "2004",
+   "The FY 2004 merit review records a decision point on carbon nanotubes based on achieving six per cent by weight, scheduled for 2006."
+  ],
+  [
+   "FY 2006",
+   "The programme's annual report states that none of the systems then known meets the combined gravimetric, volumetric and system cost requirements for 2010 or 2015."
+  ],
+  [
+   "30 October 2006",
+   "The go/no-go decision is published: no-go for applied research on pure, undoped single-walled nanotubes for vehicular hydrogen storage; go for hybrid approaches, for 77 kelvin research and for using the tubes as model materials."
+  ],
+  [
+   "End of FY 2009",
+   "Date set for reassessing the low-temperature research, with room temperature remaining the goal."
+  ],
+  [
+   "FY 2011",
+   "Date set by the energy efficiency office for a further reassessment."
+  ]
+ ],
+ "lessons": [
+  "The spread in the published literature is the result. When reported values run from nothing to above target and nobody can attribute the difference to synthesis or structure, the field has a measurement problem rather than a materials problem.",
+  "Check what the target is a target OF. Six per cent by weight was a system requirement including the tank and the balance of plant, and the nanotube results were on a materials basis, so the material had to beat the number by a wide margin to hit it.",
+  "An early result that cannot be repeated is worse than a negative result, because it funds years of work before it is retired.",
+  "A no-go can be partial and still be decisive: the pure material was stopped while hybrids, low-temperature work and model-material use were explicitly continued."
+ ],
+ "questions": [
+  "What is the full range of published values for our key property, and can we explain the spread?",
+  "Is our headline number on a materials basis or on a system basis, and who converted between them?",
+  "Which of our results has been reproduced by somebody who did not make the sample?",
+  "If our best case were true, would it beat the incumbent on the combined requirement rather than on one axis?"
+ ],
+ "chapters": [
+  1,
+  5,
+  6
+ ],
+ "sources": [
+  {
+   "title": "Go/No-Go Decision: Pure, Undoped Single Walled Carbon Nanotubes for Vehicular Hydrogen Storage",
+   "publisher": "US Department of Energy Hydrogen Program (Hydrogen, Fuel Cells and Infrastructure Technologies)",
+   "date": "2006-10-30",
+   "url": "https://www.energy.gov/sites/prod/files/2018/02/f49/fcto_2006_go_nogo_nanotubes_h2_storage.pdf"
+  },
+  {
+   "title": "FY 2006 Annual Progress Report, IV.1 Hydrogen Storage Sub-Program Overview",
+   "publisher": "US Department of Energy Hydrogen Program",
+   "date": "2006-10-01",
+   "url": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/progress-06/iv_1_introduction.pdf"
+  },
+  {
+   "title": "FY 2004 Merit Review and Peer Evaluation Report, Hydrogen Storage Sub-Program",
+   "publisher": "US Department of Energy Hydrogen Program",
+   "date": "2004-10-01",
+   "url": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/merit04/st_section.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "carbon nanotubes",
+  "hydrogen storage",
+  "go/no-go decision",
+  "reproducibility",
+  "physisorption",
+  "National Renewable Energy Laboratory",
+  "metal-organic frameworks",
+  "materials basis",
+  "system target",
+  "Department of Energy",
+  "measurement error"
+ ],
+ "lesson": "When published values for the same material run from nothing to above target and nobody can say why, the spread is the finding.",
+ "tools": [
+  "decision-paper",
+  "checklists"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "All figures from the go/no-go document of 30 October 2006 unless stated. Requirement: six per cent by weight at near room temperature, on a materials basis. Pure, undoped single-walled nanotubes: about 0.6 per cent by weight excess uptake at room temperature, the highest reported anywhere; the National Renewable Energy Laboratory measured at most three per cent, at 77 kelvin and about 20 bar. Other results at 77 kelvin cited in the document: six per cent at 2 bar (Penn State) and 4.6 per cent at 1 bar (University of Quebec). Metal-doped nanotubes: three per cent reproducibly at room temperature with 60 to 80 per cent metal content, and a four per cent result at 77 kelvin that was not externally verified. The comparison given for the state of the art at 77 kelvin is about seven per cent by weight and over 30 g/L, from metal-organic frameworks. Target binding energy about 10 to 20 kJ/mol. NO VOLUMETRIC VALUE IS CODED FOR THE NANOTUBES: the document says volumetric capacity matters and reports no figure for them. THE SYSTEM REQUIREMENTS ARE FROM THE FY 2006 ANNUAL PROGRESS REPORT AND ARE A DIFFERENT KIND OF NUMBER: 2 kWh/kg (six per cent by weight), 1.5 kWh/L (45 g/L) and $4/kWh by 2010, and 3 kWh/kg (nine per cent), 2.7 kWh/L (81 g/L) and $2/kWh by 2015, all measured at system level including the storage medium, the tank and the balance of plant. No programme funding total is coded: the merit review's dollar figures are reviewer comments about individual projects rather than programme totals, and none was treated as a programme number."
+ }
+}
