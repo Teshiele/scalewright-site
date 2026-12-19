@@ -1,0 +1,672 @@
+{
+ "family": "high-pressure-processing",
+ "title": "High pressure processing",
+ "challenge": "Pressure is the one processing variable that arrives everywhere in the product at the same instant. There is no gradient from the surface inwards, no boundary layer and no conduction lag, which is why it can do in minutes what heat needs an hour for - and why the whole family is limited not by the physics but by the vessel. A pressure vessel is a batch, so every route here is either an acceptance of that batch (and a search for the pack format and fill efficiency that make it pay), or an attempt to escape it: stagger several vessels, run product through a tube, or throttle it through an orifice and take the inactivation on the way past. Cutting across that is a second branch: pressure alone kills vegetative cells and not spores, so sterilisation needs heat as well, and the cheapest heat is the product's own adiabatic rise under compression.",
+ "industries": [
+  "food-ag",
+  "pharma",
+  "chemicals",
+  "medtech"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A first high pressure plant usually buys a vessel and discovers it bought a cycle. The published record is unusually good on conditions and almost silent on the two things that decide whether the plant pays: how much product fits in the vessel, and how long a full cycle takes including loading and unloading. Not one of the eight routes here states a throughput, a vessel volume or a basket fill efficiency, and the commercial route - cold processing of sealed retail packs - has no patent of its own at all. What the record does carry is two of the most transferable numbers in this library: the adiabatic rise is a property of the product and varies by a factor of two between water and an oil, and the same organism in the same machine can differ by almost six logs depending only on what it is suspended in.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "cold-hpp-packaged-batch",
+   "name": "Cold high pressure processing of finished packs",
+   "summary": "Finished, sealed retail packs are loaded into a basket, lowered into a water-filled vessel and pressurised to roughly 600 megapascals for a few minutes at chill or ambient temperature, then decompressed and unloaded. It is the only route in this family that is commercial at scale, it kills vegetative cells and not spores, and it has no patent of its own.",
+   "unit_ops": [
+    "Fill and seal the retail pack, with the headspace controlled",
+    "Load packs into a carrier basket",
+    "Load the basket into the horizontal vessel and close the plug",
+    "Fill with water and pressurise to the set pressure",
+    "Hold for the set time at chill or ambient temperature",
+    "Decompress, unload, dry and date-code"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "No record in this family claims this route. The shellfish patent describes the same machine for a narrower purpose, and the thermal patents describe it only as the cold process they are trying to beat."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The pressure range and hold time for this route appear in the record only through adjacent patents: 20,000 to 50,000 psi for 1 to 15 minutes in the shellfish record, with the explicit trade that higher pressure needs less time, and a temperature rise of about 3 C per 14,500 psi so the process is near-isothermal. Nothing published in this family states a vessel volume, a basket capacity, a cycle time including load and unload, or a throughput for the commercial route."
+   },
+   "strengths": [
+    "The pack is already sealed, so there is no post-process recontamination route at all",
+    "Near-isothermal, so colour, flavour and vitamins survive in a way no thermal route matches",
+    "Kills vegetative pathogens including Listeria and the vibrios, which is what most of the market buys it for",
+    "Mass balance is essentially perfect: nothing is added and nothing leaves"
+   ],
+   "watch_outs": [
+    "IT DOES NOT KILL SPORES, so the product still needs refrigeration and a short shelf life - every other route in this family exists to fix that",
+    "Pack format is a hard constraint: rigid containers with a gas headspace crush, so the pack must be flexible and nearly air-free",
+    "Vessel fill efficiency decides the cost per kilogramme and no record in this family publishes it",
+    "Decompression is fast and can damage texture in delicate product"
+   ],
+   "failure_modes": [
+    "Pack seal failure under compression, found as a leaker after decompression",
+    "Spore outgrowth in an under-refrigerated chain, because the route never addressed spores",
+    "Headspace crush that deforms or bursts a rigid pack",
+    "Throughput collapse when a pack change cuts basket fill"
+   ],
+   "control": "On pressure and hold time, both set from microbiological validation rather than from any published window. The honest control adds a vessel temperature reading, because the adiabatic rise is small but not zero.",
+   "safety": "A vessel holding several hundred megapascals of stored energy beside operators on every cycle. Nothing in this family's published record discusses closure interlocks, relief paths or exclusion zones - the shellfish record's only structural figure is a concrete wall or cavity of twelve inches or more.",
+   "first_tests": [
+    "Pressurise your actual pack, full and part-full, and look for leakers and deformation before testing any microbiology",
+    "Measure basket fill efficiency with your real pack shape, because it sets the cost per kilogramme",
+    "Challenge the product with the specific pathogen you are claiming against, not with a generic indicator"
+   ],
+   "patents": {
+    "note": "THE INCUMBENT HAS NO PATENT. Cold high pressure processing of packaged food is reached only through the backgrounds of the routes that extend or replace it - the seventh time this library has met that pattern, after solvent lamination, sponge-and-dough, lysine conjugation, roll refining, shell moulding and conventional aseptic filling.",
+    "examples": []
+   },
+   "sources": [
+    "us6217435",
+    "us6086936"
+   ]
+  },
+  {
+   "id": "hpp-shellfish-shucking",
+   "name": "High pressure shucking and vibrio control in shellfish",
+   "summary": "Live molluscs are pressurised at ambient temperature, which kills Vibrio vulnificus and, as a side effect, detaches the adductor muscle so the shell opens on its own. It is the only route in this family whose published record states a measured kill for a named pathogen, and the only one where the mechanical effect pays for the microbiological one.",
+   "unit_ops": [
+    "Receive and grade live shellfish",
+    "Load into the vessel in baskets",
+    "Pressurise at ambient temperature",
+    "Hold for the set time",
+    "Decompress and separate meat from shell",
+    "Chill and hold at 32 to 36 F"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "The record's assignment history runs from the inventor through Innovatit Seafood Systems, Motivatit Seafoods and Avure Technologies to JBT Marel, which is the machine line and one named processor."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "THE ONLY MEASURED PATHOGEN KILL IN THE FAMILY: 50,000 psi for 5 minutes took seeded Vibrio vulnificus from 24,000 MPN per gramme to zero. The working window is 20,000 to 50,000 psi for 1 to 15 minutes, higher pressure needing less time, with about 45,000 psi preferred and the patent saying results may fail below it. SHUCKING ALONE NEEDS FAR LESS: about 20,000 psi for 15 minutes. Temperature is ambient, rising about 3 C per 14,500 psi; product is then held at 32 to 36 F. The vessel wall or cavity is twelve inches or more of concrete. AND THE RECORD CONTRADICTS ITSELF ON ITS OWN RANGE - the summary says 20,000 to 80,000 psi where the claims and description say 20,000 to 50,000."
+   },
+   "strengths": [
+    "Two products from one cycle: a pathogen kill that satisfies a regulator and a shucking yield that pays for the machine",
+    "A measured kill against a named organism from a named starting count, which nothing else here publishes",
+    "No heat, so the product is still sold and eaten raw",
+    "Shucking by hand is slow, skilled and injurious, and this removes it"
+   ],
+   "watch_outs": [
+    "The pressure that shucks is not the pressure that kills - 20,000 psi for 15 minutes opens the shell and the patent says the kill may fail below about 45,000",
+    "Only one organism is quantified; no log reduction is published for V. parahaemolyticus or V. cholerae although both are named",
+    "No yield, no throughput and no vessel volume anywhere in the record, so the economics cannot be read from it",
+    "The product is still raw and still needs the cold chain the patent specifies at 32 to 36 F"
+   ],
+   "failure_modes": [
+    "A kill that passes on the seeded challenge and fails on naturally contaminated stock",
+    "Meat quality loss or shrink at the higher pressures needed for the kill",
+    "Mortality and spoilage in live stock held before the cycle",
+    "Shell fragments carried into shucked meat"
+   ],
+   "control": "On pressure and hold time, chosen from the kill rather than from the shucking, with post-process temperature held at 32 to 36 F. The two purposes have different setpoints and the kill setpoint governs.",
+   "safety": "Stored energy at up to 50,000 psi, with the record's only mitigation being a concrete wall or cavity of twelve inches or more. No interlock, relief or exclusion-zone requirement is stated.",
+   "first_tests": [
+    "Run the kill challenge on naturally contaminated stock as well as seeded stock, because the record only proves the seeded case",
+    "Weigh meat yield at the shucking pressure and at the kill pressure and compare - the gap is the real cost of the kill",
+    "Measure the temperature rise on your own load and check it against about 3 C per 14,500 psi"
+   ],
+   "patents": {
+    "note": "One record, expired, and it is the family's only measured pathogen kill. Its assignment history alone is worth reading: individual inventor to two seafood businesses to two machine builders.",
+    "examples": [
+     {
+      "number": "US 6,217,435 B1",
+      "title": "Process of elimination of bacteria in shellfish, of shucking shellfish and an apparatus therefor",
+      "assignee": "Ernest A. Voisin (no corporate assignee on the record read; later Innovatit Seafood Systems, Motivatit Seafoods, Avure Technologies, JBT Marel)",
+      "year": 2001,
+      "status": "Expired, lifetime; anticipated expiration 2018-07-24",
+      "url": "https://patents.google.com/patent/US6217435",
+      "what": "Ambient-temperature high hydrostatic pressure on raw molluscs at 20,000 to 50,000 psi for 1 to 15 minutes, taking seeded Vibrio vulnificus from 24,000 MPN/g to zero at 50,000 psi for 5 minutes, with shucking alone at about 20,000 psi for 15 minutes."
+     }
+    ]
+   },
+   "sources": [
+    "us6217435"
+   ]
+  },
+  {
+   "id": "pressure-assisted-thermal-sterilisation",
+   "name": "Pressure-assisted thermal sterilisation",
+   "summary": "The product is preheated, then pressurised so that adiabatic compression carries it the rest of the way to sterilisation temperature, held, and decompressed, which cools it almost instantly. The heat arrives and leaves with the pressure, so the product spends far less time hot than in a retort - and it is the route that finally reaches spores.",
+   "unit_ops": [
+    "Fill and seal pouches with controlled headspace",
+    "Preheat the load and the pressure medium",
+    "Load and pressurise in steps to the target",
+    "Hold at peak pressure and peak temperature",
+    "Decompress, which drops the temperature with the pressure",
+    "Cool and unload"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "The record is a pet-food company's patent and names no commercial line; its examples are pouches of 30 and 50 grammes."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 2,
+    "note": "THE FAMILY'S BEST-DOCUMENTED RECORD AND IT IS WHERE ITS CENTRAL NUMBER COMES FROM: THE ADIABATIC RISE IS ABOUT 20 C FOR WATER AND ABOUT 40 C FOR CASTOR OIL AT 100,000 PSI, AND 27 C IN A MODEL WET PET FOOD AT 90,000 PSI - SO WHAT YOU GET FOR YOUR PRESSURE DEPENDS ON WHAT THE PRODUCT IS MADE OF, BY A FACTOR OF TWO. Claimed 50,000 to 250,000 psi, preferred 70,000 to 130,000, most preferred above 125,000; pre-pressurisation 75 to 105 C, preferred 80 to 95; peak temperature under pressure claimed 100 to 160 C, preferred 120 to 140, with measured product peaks of about 110 to 129 C. Holds of 1, 5 and 30 minutes; come-up in 10,000 psi steps over roughly 6 to 12 minutes; decompression about 25 seconds. Kills: 10 or more logs claimed for B. subtilis, C. sporogenes and B. stearothermophilus; measured 3 to 7 logs per gramme on a meat emulsion, 6 to 11 logs in Example 5, best case 9 logs of B. subtilis and 11 of B. stearothermophilus at 98 C and 90,000 psi for 30 minutes. AND 100,000 PSI AT 100 C FOR ONE MINUTE DID NOT REACH SIX LOGS, WHERE 120,000 PSI AT AT LEAST 80 C FOR ONE MINUTE GAVE TOTAL INACTIVATION - the pressure matters more than the temperature at that point."
+   },
+   "strengths": [
+    "Reaches spores, which cold high pressure processing cannot",
+    "Decompression cools the product as fast as compression heated it, so the thermal load is a fraction of a retort's",
+    "The come-up heating is volumetric, so there is no thermal gradient from the pack surface inwards",
+    "The published window is unusually complete: pressures, temperatures, holds, come-up steps and measured log reductions"
+   ],
+   "watch_outs": [
+    "The adiabatic rise is a product property, not a machine setting - about 20 C for water, 40 for castor oil, 27 for a model wet pet food at similar pressures",
+    "Come-up of 6 to 12 minutes is itself a thermal process and the product is accumulating lethality during it",
+    "The record's own thermocouples malfunctioned in Example 5, so its best log reductions sit beside an admitted temperature-measurement failure",
+    "No vessel volume, no pressure-transmitting fluid specification beyond a preheated medium, and no cooling-trough method"
+   ],
+   "failure_modes": [
+    "Preheat non-uniformity that leaves part of the load below the temperature the compression was meant to top up",
+    "Pack failure at 125,000 psi and above, which is well past the cold route's range",
+    "Spore survival at a condition that looked adequate because the temperature was right and the pressure was not",
+    "Loss of temperature measurement under pressure, which the record itself suffered"
+   ],
+   "control": "On preheat temperature, peak pressure, peak product temperature and hold time together - none of the four alone defines the process. The record's own example shows that holding temperature and raising pressure changes a failed kill into a total one.",
+   "safety": "Pressures to 250,000 psi claimed and above 125,000 preferred, with preheated medium at 75 to 105 C. The record states nothing about relief, closure or containment at any of these conditions.",
+   "first_tests": [
+    "Measure the adiabatic rise on your own formulation rather than assuming water's 20 C",
+    "Instrument the come-up and integrate the lethality accumulated before the hold even starts",
+    "Repeat the condition that failed in the record - 100,000 psi at 100 C for one minute - to locate your own pressure threshold"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, from a pet-food company. It is the most complete published window in the family and it also admits a measurement failure in its own best experiment.",
+    "examples": [
+     {
+      "number": "US 6,086,936 A",
+      "title": "High temperature/ultra-high pressure sterilization of foods",
+      "assignee": "Kal Kan Foods Inc (current assignee Mars Inc)",
+      "year": 2000,
+      "status": "Expired, fee related; anticipated expiration 2015-12-14",
+      "url": "https://patents.google.com/patent/US6086936",
+      "what": "Preheat to 75-105 C then pressurise to 70,000-130,000 psi so compression carries the product to 120-140 C, holding 1 to 30 minutes, with measured spore reductions from 3 to 11 logs and an adiabatic rise that varies with the product."
+     }
+    ]
+   },
+   "sources": [
+    "us6086936"
+   ]
+  },
+  {
+   "id": "multi-cycle-pressure-sterilisation",
+   "name": "Multi-cycle pressure sterilisation",
+   "summary": "Rather than one long hold, the product is pressurised, released and pressurised again, on the argument that the pressure transition itself does the work and a second cycle finishes what the first began. The whole process is designed to be over in about a minute, which is the shortest claimed sterilisation in this library.",
+   "unit_ops": [
+    "Preheat the sealed packs above 70 C, preferably 90 to 100",
+    "Pressurise over about 90 seconds",
+    "Hold for the cycle time",
+    "Release over about 10 seconds",
+    "Pause, then repeat the cycle once",
+    "Cool and unload"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "No commercial line is named. The record is an individual inventor's, with the current assignee listed as JCR Technologies LLC."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 2,
+    "note": "THE SHORTEST CLAIMED STERILISATION IN THIS LIBRARY AND IT SETS ITS TARGET IN THE OLD UNITS: a two 12D process, twice the FDA minimum, against an Fo of 6.0 as the reference. Preheat above 70 C, preferably at least 85, more preferably 90 to 100. Pressure 50,000 to 140,000 psi per cycle, preferably 60,000 to 120,000, most preferably 80,000 to 100,000. Hold per cycle from under a second to 200 minutes, preferably 10 seconds to 10 minutes, most preferably 1 to 5 minutes. Pause between cycles from instantaneous to over 5 minutes, preferably 1 second to under 5 minutes. TWO CYCLES, with more described as encompassed but not believed necessary. Total duration under 30 minutes, preferably under 5, MOST PREFERABLY ONE MINUTE OR LESS INCLUDING ABOUT TWO MINUTES OF RAMP - which is internally impossible as written and is recorded rather than resolved. One worked example is 210 F at 100,000 psi for 22 seconds. Adiabatic rise roughly 20 to 35 C. Samples 100 g a bag, 10 to 12 bags a run, inoculated at 3.1e5 spores/g in macaroni cheese and 1.4e5 in beef and rice, with C. sporogenes PA 3679 as the surrogate."
+   },
+   "strengths": [
+    "If two cycles really substitute for a long hold, the thermal exposure is a fraction of anything else here",
+    "It states its lethality target explicitly, as a two 12D process against an Fo of 6.0 - the only route in this family that names a reference standard",
+    "Worked examples at 210 F and 100,000 psi for 22 seconds, which is a specification tight enough to test",
+    "A named surrogate organism, C. sporogenes PA 3679, so the challenge is reproducible"
+   ],
+   "watch_outs": [
+    "THE RECORD CONTRADICTS ITSELF ON ITS HEADLINE CLAIM: a total duration of one minute or less that includes about two minutes of ramp cannot both be true",
+    "Two cycles is asserted rather than demonstrated against one - no side-by-side cycle-count comparison is published",
+    "Every quantity is a nested preference rather than a worked condition, so the real process is a point inside a very wide box",
+    "Load is 10 to 12 bags of 100 g, which is a bench run, and no vessel volume or dimension is given beyond walls several inches thick"
+   ],
+   "failure_modes": [
+    "Spore survival because the second cycle did not add what the record assumes it adds",
+    "Pack fatigue across repeated compression and release",
+    "Temperature falling between cycles so the second cycle starts colder than the first",
+    "A process validated on a surrogate that behaves differently from the target organism"
+   ],
+   "control": "On preheat, peak pressure, hold per cycle, pause length and cycle count, against a stated two 12D target. Five variables for a process claimed to take a minute is itself the warning.",
+   "safety": "Repeated cycling to 140,000 psi with product preheated to 90 to 100 C, in a vessel described only as having walls several inches thick with an inch of fibreglass insulation.",
+   "first_tests": [
+    "Run one cycle against two at the same total hold time, because that comparison is the whole patent and it is not in the record",
+    "Time your own ramp and release and see whether a one-minute total is reachable at all",
+    "Challenge with the target organism as well as with C. sporogenes PA 3679"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, filed by an individual inventor from a provisional application. Its filing and grant dates are not printed on the page read, so none is recorded.",
+    "examples": [
+     {
+      "number": "US 6,017,572 A",
+      "title": "Ultra high pressure, high temperature food preservation process",
+      "assignee": "Richard S. Meyer (no corporate assignee on the record read; current assignee listed as JCR Technologies LLC)",
+      "year": 2000,
+      "status": "Expired, fee related; expiration date not printed on the page read",
+      "url": "https://patents.google.com/patent/US6017572",
+      "what": "Two pressure cycles at 80,000 to 100,000 psi on product preheated to 90 to 100 C, targeting a two 12D process against an Fo of 6.0, with one example at 210 F and 100,000 psi for 22 seconds."
+     }
+    ]
+   },
+   "sources": [
+    "us6017572"
+   ]
+  },
+  {
+   "id": "semi-continuous-multivessel-bulk",
+   "name": "Semi-continuous bulk treatment in staggered vessels",
+   "summary": "Three or more pressure vessels are run out of phase, so one is filling while another is pressurised and a third is emptying, and the product is handled in bulk rather than in packs. It turns the family's fundamental batch cycle into something a continuous plant can feed, at the cost of needing an aseptic filler downstream.",
+   "unit_ops": [
+    "Pump bulk liquid product into the first vessel",
+    "Close and pressurise it while the second vessel fills",
+    "Hold under pressure",
+    "Discharge through a sterilising filter while the third vessel pressurises",
+    "Repeat out of phase across the vessels",
+    "Fill aseptically into the final pack"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Kobe Steel is the assignee of this record and of the pressure-shift freezing record in the freezing family; it names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "**THIS RECORD PRINTS ITS PRESSURE RANGE WITH NO UNIT AT ALL - \"2-4,000\" above atmospheric, and nowhere on the page does it say of what.** Its prior-art section mentions 1,000 kgf/cm2 for a different technique, which is the only unit-bearing pressure on the page and does not belong to the invention. Hold time is 5 to 20 minutes. At least three pressure containers, with three shown. A membrane filter sits on the pressure-pump outlet and ITS PORE SIZE IS NOT STATED. No temperature, no flow rate, no pump capacity, no throughput, no vessel volume and no numeric cycle time - the cycle is described only as shortened."
+   },
+   "strengths": [
+    "The only route here that addresses the family's real limit, which is that a batch vessel cannot feed a continuous plant",
+    "Bulk handling removes the pack-format constraint and the basket fill-efficiency problem together",
+    "Staggering vessels converts dead cycle time into useful time without making any vessel faster",
+    "A filter on the pump outlet keeps the pressure medium from being the contamination route"
+   ],
+   "watch_outs": [
+    "The published pressure range has no unit, so the route's central specification cannot be read from its own record",
+    "It needs an aseptic filler downstream, which is a second sterile process with its own cost and its own failure modes",
+    "Bulk product is a single pool, so one failed vessel contaminates everything it is blended into",
+    "No throughput figure, which is the only reason to choose this route over a batch one"
+   ],
+   "failure_modes": [
+    "Cross-contamination between vessels through shared pump or discharge lines",
+    "A filter breakthrough on the pressure-medium side",
+    "Phase drift between vessels that stalls the whole train on the slowest one",
+    "Loss of sterility between the vessel discharge and the aseptic filler"
+   ],
+   "control": "On pressure and hold per vessel and on the phase offset between them. The record gives a hold time of 5 to 20 minutes and a pressure range with no unit, so the pressure has to be set from somewhere else entirely.",
+   "safety": "Three or more pressure vessels cycling continuously with shared pumps and lines, so an isolation failure is a cross-connection between a pressurised and an open vessel. The record discusses none of this.",
+   "first_tests": [
+    "Establish your own pressure specification from first principles, because the record's range has no unit",
+    "Measure the real phase offset achievable with your pump, not the ideal one",
+    "Validate the aseptic filler as a separate process before blaming the vessels for anything"
+   ],
+   "patents": {
+    "note": "One record, expired, a divisional of the application that became US 5,228,394. It is a reminder that an apparatus patent can be granted on a scheduling idea while declining to state what pressure it works at.",
+    "examples": [
+     {
+      "number": "US 5,439,703 A",
+      "title": "Pressure processing method for food materials",
+      "assignee": "Kobe Steel Ltd",
+      "year": 1995,
+      "status": "Expired, lifetime; anticipated expiration 2012-08-08",
+      "url": "https://patents.google.com/patent/US5439703",
+      "what": "At least three pressure containers run out of phase for semi-continuous bulk treatment, holding 5 to 20 minutes, with the pressure range printed as \"2-4,000\" above atmospheric and no unit given anywhere on the page."
+     }
+    ]
+   },
+   "sources": [
+    "us5439703"
+   ]
+  },
+  {
+   "id": "continuous-tube-with-steam-injection",
+   "name": "Continuous tube pressurisation with steam injection",
+   "summary": "Product moves through a long pressurised tube rather than sitting in a vessel, with steam injected to carry the temperature, so the pressure hold becomes a residence time instead of a cycle. It is the most ambitious route in this family and the one whose record states least about what it actually does.",
+   "unit_ops": [
+    "Pump product into the pressurised tube",
+    "Inject steam",
+    "Carry the product along the tube at pressure",
+    "Repeat the cycle for the whole product stream",
+    "Discharge and cool",
+    "Fill"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "Framatome, a nuclear engineering company, is the original assignee, with Areva NP listed as current. No food user is named anywhere on the record."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 3,
+    "note": "THE EMPTIEST RECORD IN THE FAMILY. Its ONLY number is a pressure of 5,000 to 8,000 bar per volume, with its background citing \"the order of 8,000 bar\". Steam is injected and NO STEAM TEMPERATURE IS STATED. No hold time, no cycle count (the cycle repeats \"for the entire product\" with no number), no log reduction, no target organism, no chamber volume or dimension - the tube length is described as variable with no figure - and no throughput or production rate. A continuous process whose record states no residence time and no flow."
+   },
+   "strengths": [
+    "Continuous rather than batch, which is the structural answer to this family's cost problem",
+    "5,000 to 8,000 bar is well above anything the batch routes claim, so the inactivation argument is at least plausible",
+    "Steam injection carries temperature without a separate preheat stage",
+    "A nuclear engineering company's pressure experience is not nothing on a vessel problem"
+   ],
+   "watch_outs": [
+    "There is no residence time, no flow rate and no temperature in the record, so nothing about this route can be designed from it",
+    "It lapsed for non-payment four years after grant, which is a commercial judgement in itself",
+    "No log reduction and no organism, so there is no evidence the process does what it is for",
+    "Steam injection dilutes the product and the record does not say by how much"
+   ],
+   "failure_modes": [
+    "Pressure drop along the tube, so the outlet is treated less than the inlet",
+    "Fouling or blockage in a tube at 8,000 bar, with no stated cleaning route",
+    "Dilution and composition drift from the injected steam",
+    "Seal and fitting failure at pressures far above the batch routes"
+   ],
+   "control": "Nothing in the record supports a control scheme. Pressure is the only stated quantity and even the cycle count is given as a word rather than a number.",
+   "safety": "5,000 to 8,000 bar in a continuous tube with live steam injection. The record says nothing at all about containment, relief or isolation, which at this pressure is the most serious documentary gap in the family.",
+   "first_tests": [
+    "Measure the pressure profile along the tube before anything else, because the treatment is only as good as the outlet",
+    "Establish a residence time distribution; the record gives you no starting point",
+    "Quantify steam dilution on your own product and decide whether the formulation survives it"
+   ],
+   "patents": {
+    "note": "One record, lapsed for non-payment of maintenance fees in 2003, four years after grant, from a nuclear engineering company. Its legal history is the clearest signal on the page.",
+    "examples": [
+     {
+      "number": "US 5,948,356 A",
+      "title": "Process for high-pressure sterilization of products",
+      "assignee": "Framatome SA (current assignee Areva NP SAS)",
+      "year": 1999,
+      "status": "Expired, fee related; lapsed 2003-09-07 for non-payment of maintenance fees, anticipated expiration 2016-02-12",
+      "url": "https://patents.google.com/patent/US5948356",
+      "what": "Continuous high-pressure sterilisation in a tube at 5,000 to 8,000 bar with steam injection, stating no temperature, no hold time, no cycle count, no organism and no throughput."
+     }
+    ]
+   },
+   "sources": [
+    "us5948356"
+   ]
+  },
+  {
+   "id": "high-pressure-throttling-dynamic",
+   "name": "High pressure throttling and dynamic high pressure",
+   "summary": "Instead of holding product at pressure, the product is pumped to a few hundred megapascals and then forced through a narrow orifice, so the inactivation comes from shear, cavitation and a fraction of a second of heating on the way through. It is continuous by construction and it is the only route here whose record publishes flow rates, residence times and cooling times together.",
+   "unit_ops": [
+    "Pump the fluid to the working pressure",
+    "Throttle it through a micrometering orifice to atmospheric",
+    "Carry it through a short high-pressure dwell section",
+    "Hold briefly above 80 C if an extended hold is wanted",
+    "Cool rapidly in a jacketed coil",
+    "Collect or fill"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "A university research foundation's patent, worked on two named devices, one of them a Microfluidizer. No commercial line is named."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "THE RICHEST RECORD IN THE FAMILY AND THE ONLY ONE THAT GIVES A RESIDENCE TIME. Pressure at least 200 MPa, examples at 310 MPa, orifice range 200 to 400 MPa down to 0.1; minimum pressure between strokes about 151 MPa on one device and about 220 on the other. Entrance at 4 C and about 85 C straight after throttling, cooled below 40 C, with a bath at 0 C or a water jacket at 12 C. HIGH-PRESSURE DWELL OF ABOUT 0.3 SECONDS IN 7.6 CM OF TUBING OR ABOUT 1 SECOND IN 176.5 CM; cooling from 85 to 40 C in 4.4 seconds on one device and 3.4 on the other. Flow 5.4 mL/s and 9.2 mL/s. Fully open orifice 1.5748 mm; high-pressure tubing 0.635 cm outside by 0.15875 cm inside; 250 cm cooling coil and a 460 cm holding tube. Kills: 2.5 to 4 logs of native milk microflora, more than 8 logs of L. sake unwashed on one device against about 4 on the other, 2.16 logs washed and 4.06 re-acidified, about 2.6 logs of Z. bailii. **AND THE SAME ORGANISM GIVES 8 LOGS UNWASHED AND 2.16 WASHED - THE SUSPENDING MEDIUM IS WORTH ALMOST SIX LOGS.**"
+   },
+   "strengths": [
+    "Continuous, with flow rates of 5.4 and 9.2 mL/s published rather than implied",
+    "Sub-second treatment: a 0.3 second dwell and cooling from 85 to 40 C in under 4.5 seconds",
+    "Published log reductions on two different devices for the same organisms, so the device effect is visible",
+    "Every dimension that matters is given - orifice, tubing bore, coil and holding tube length"
+   ],
+   "watch_outs": [
+    "**THE SUSPENDING MEDIUM IS WORTH ALMOST SIX LOGS ON THE SAME ORGANISM** - more than 8 logs of L. sake unwashed against 2.16 washed, so a kill measured in one matrix says little about another",
+    "Flow is millilitres a second: these are bench devices and no commercial throughput is stated",
+    "The two devices differ by more than four logs on the same organism, so the result is device-specific",
+    "The product reaches 85 C in the throttle whatever the entrance temperature, so it is not a cold process"
+   ],
+   "failure_modes": [
+    "Orifice wear or partial blockage, which changes the pressure drop and so the treatment",
+    "Carry-over of untreated product past a worn seal",
+    "Heat damage from the 85 C excursion in a product chosen for its heat sensitivity",
+    "A validation done in a favourable matrix that fails in the real one"
+   ],
+   "control": "On upstream pressure, orifice setting and outlet temperature, with the dwell and cooling times fixed by tubing length. The record's own figures show the orifice and the matrix matter more than the nominal pressure.",
+   "safety": "200 to 400 MPa in a pumped system with a throttling valve, and an 85 C discharge. The energy is dissipated rather than stored, which makes it a safer shape than a vessel, and the record does not discuss it either way.",
+   "first_tests": [
+    "Repeat the washed-versus-unwashed comparison on your own matrix, because that is the biggest single effect in the record",
+    "Measure the discharge temperature and decide whether your product survives 85 C for a second",
+    "Check orifice wear against treatment over a long run, not over a single pass"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, from a university research foundation - and the government or university pattern holds again: it publishes its comparisons in the open where a company patent would not.",
+    "examples": [
+     {
+      "number": "US 6,120,732 A",
+      "title": "Microbial inactivation by high-pressure throttling",
+      "assignee": "University of Georgia Research Foundation Inc",
+      "year": 2000,
+      "status": "Expired, fee related; anticipated expiration 2018-06-23",
+      "url": "https://patents.google.com/patent/US6120732A/en",
+      "what": "Pump to at least 200 MPa and throttle through a 1.5748 mm micrometering orifice, reaching about 85 C for a dwell of 0.3 to 1 second at 5.4 to 9.2 mL/s, with published log reductions that differ by almost six logs on the same organism depending on its suspending medium."
+     }
+    ]
+   },
+   "sources": [
+    "us6120732"
+   ]
+  },
+  {
+   "id": "pressure-shift-freezing",
+   "name": "Pressure-shift freezing",
+   "summary": "The product is cooled under pressure high enough to depress the freezing point well below zero, held liquid at a temperature that would normally freeze it, and then decompressed, so the whole mass nucleates at once instead of growing ice from the outside in. It belongs to this family and to freezing, and it is the only route here whose purpose is the texture rather than the kill.",
+   "unit_ops": [
+    "Load the product into the pressure vessel on trays",
+    "Pressurise and cool under pressure",
+    "Hold while the core falls below the atmospheric freezing point without freezing",
+    "Release pressure within about a minute, so the whole mass nucleates together",
+    "Transfer to atmospheric freezing to finish",
+    "Store"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "Kobe Steel again, the same assignee as the semi-continuous route. No user is named."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "The richest conditions in the freezing family and the smallest scale in this one. 1,500 kgf/cm2 (about 147 MPa) for soybean curd, 2,000 (about 196 MPa) for juice, 1,000 (about 98 MPa) in a comparison; pressurise and depressurise within one minute each. The freezing point of water falls to about -15 C at 1,500 kgf/cm2; the curd enters at 5 C, rises to 7 C on pressurisation, reaches about -8 C at the centre, returns to about 0 C on release and is then frozen to -20 C at atmospheric pressure. **AND THE PRESSURE MEDIUM IS WORTH A FACTOR OF THREE AND A HALF ON CYCLE TIME: at least 25 minutes with ice alone against 7 minutes with a eutectic potassium chloride solution at the same pressure.** Vessel 140 mm internal diameter with a 25 mm wall and ten tiers of trays."
+   },
+   "strengths": [
+    "The whole mass nucleates together, so ice crystals are small and uniform and the cell damage of slow freezing is avoided",
+    "It is the only route in this family bought for product quality rather than for a kill",
+    "The conditions are fully published, including a measured comparison against the prior pressure method",
+    "Pressures are a tenth of the sterilisation routes', so the vessel is a far smaller problem"
+   ],
+   "watch_outs": [
+    "It does not sterilise anything: at 147 MPa and below zero it is a texture process and nothing else",
+    "Cycle time depends on the pressure medium by a factor of three and a half, which almost nobody designing a first vessel would expect",
+    "The product still has to be frozen conventionally afterwards, so this is a nucleation step and not a freezing route",
+    "Vessel is 140 mm internal diameter with ten tiers of trays - a bench machine with no scale-up data"
+   ],
+   "failure_modes": [
+    "Decompression too slow, so the product freezes conventionally from the surface after all",
+    "Partial nucleation leaving a mixed structure across the piece",
+    "Pressure medium choice silently tripling the cycle time",
+    "Thermal gradient across ten tiers of trays in a 140 mm vessel"
+   ],
+   "control": "On pressure, core temperature under pressure and the speed of release - the release is the process step and the hold merely prepares for it. The pressure medium is a design decision with a measured effect on cycle time.",
+   "safety": "1,000 to 2,000 kgf/cm2 in a 140 mm vessel with a 25 mm wall, and a eutectic potassium chloride solution as the medium in the faster case.",
+   "first_tests": [
+    "Compare ice and a eutectic solution as the pressure medium on your own product and time both",
+    "Measure the core temperature under pressure, because the whole process depends on how far below the atmospheric freezing point it gets",
+    "Section the frozen product and look at crystal size against a conventionally frozen control"
+   ],
+   "patents": {
+    "note": "One record, expired, read for the freezing family and carried here because the route sits in both. Pressures here are an order of magnitude below the sterilisation routes in this family.",
+    "examples": [
+     {
+      "number": "US 5,475,983 A",
+      "title": "Method and apparatus for treating material under pressure",
+      "assignee": "Kobe Steel Ltd.",
+      "year": 1995,
+      "status": "Expired, lifetime; anticipated expiration 2014-06-27",
+      "url": "https://patents.google.com/patent/US5475983",
+      "what": "Cool under 1,000 to 2,000 kgf/cm2 and release within a minute so the whole mass nucleates at once, with cycle time falling from at least 25 minutes to 7 when the pressure medium changes from ice to a eutectic potassium chloride solution."
+     }
+    ]
+   },
+   "sources": [
+    "us5475983"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You want extended chilled shelf life on a finished retail pack and the product is already sold refrigerated",
+   "prefer": "cold-hpp-packaged-batch",
+   "why": "It is the only commercial route in the family and the pack is sealed before treatment, so there is no recontamination path. It will not touch spores, so the cold chain and the short shelf life stay."
+  },
+  {
+   "if": "You process raw molluscs and have both a vibrio problem and a shucking cost",
+   "prefer": "hpp-shellfish-shucking",
+   "why": "One cycle solves both, and it is the only published measured kill in the family - 50,000 psi for 5 minutes took seeded Vibrio vulnificus from 24,000 MPN/g to zero. Note that the shucking pressure is less than half the kill pressure."
+  },
+  {
+   "if": "You need a shelf-stable low-acid product without a retort's thermal damage",
+   "prefer": "pressure-assisted-thermal-sterilisation",
+   "why": "It is the only route here with a complete published window and measured spore reductions to 11 logs. Measure your own product's adiabatic rise first: it is 20 C for water, 40 for castor oil and 27 for a model wet pet food at similar pressures."
+  },
+  {
+   "if": "Your product cannot tolerate even a short hold at sterilisation temperature",
+   "prefer": "multi-cycle-pressure-sterilisation",
+   "why": "It claims a two 12D process in about a minute by cycling rather than holding. The claim is untested against a single cycle anywhere in the record, and the record contradicts itself on its own total duration, so treat it as a hypothesis to test."
+  },
+  {
+   "if": "You run a continuous plant and a batch vessel will not feed it",
+   "prefer": "semi-continuous-multivessel-bulk",
+   "why": "Staggering three or more vessels converts dead cycle time into useful time. You will need an aseptic filler downstream, and you will need to set your own pressure specification, because the record prints its range with no unit."
+  },
+  {
+   "if": "You are considering a genuinely continuous pressurised tube",
+   "prefer": "continuous-tube-with-steam-injection",
+   "why": "Know first that nothing can be designed from its record: one pressure range, no temperature, no residence time, no flow, no organism, no throughput, and it lapsed for fees four years after grant. Treat it as a direction, not a route."
+  },
+  {
+   "if": "Your product is a pumpable fluid and you can accept a brief 85 C excursion",
+   "prefer": "high-pressure-throttling-dynamic",
+   "why": "It is continuous by construction and the only route here with a published residence time, 0.3 to 1 second, and published flow rates. Repeat its washed-versus-unwashed comparison on your own matrix: that effect is worth almost six logs."
+  },
+  {
+   "if": "You want the texture of fast freezing rather than any microbiological effect",
+   "prefer": "pressure-shift-freezing",
+   "why": "Releasing the pressure nucleates the whole mass at once instead of growing ice inwards. It sterilises nothing, the product still needs conventional freezing afterwards, and your choice of pressure medium is worth a factor of three and a half on cycle time."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Throughput, vessel volume or basket fill efficiency, for any route in this family",
+   "why_thin": "**NOT ONE OF THE EIGHT ROUTES STATES ANY OF THE THREE**, although together they are the entire economics of a high pressure plant. The thermal record gives pouch weights of 30 and 50 grammes, the multi-cycle record gives 10 to 12 bags of 100 g, the throttling record gives 5.4 and 9.2 mL/s, and the shellfish record gives a concrete wall thickness. A family whose cost per kilogramme is decided by how much product fits in the vessel publishes no vessel volume anywhere.",
+   "source": "us6086936"
+  },
+  {
+   "idea": "Specific energy per tonne treated",
+   "why_thin": "THE ELEVENTH FAMILY RUNNING WITH AN ENERGY HOLE, after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate, drying, freezing and sterile fill and finish. Here it should be the easiest figure in the library to publish, because the work done on the pressure medium is a calculable quantity, and no record states it or the pump duty behind it.",
+   "source": "us5439703"
+  },
+  {
+   "idea": "Full cycle time including loading, decompression and unloading",
+   "why_thin": "Every record gives a hold time and none gives a cycle. The thermal record comes closest, with a come-up of 6 to 12 minutes in 10,000 psi steps and decompression in about 25 seconds, but says nothing about loading or unloading; the semi-continuous record exists entirely to shorten the cycle and DESCRIBES THE SAVING AS \"SHORTENED\" WITH NO NUMBER.",
+   "source": "us5439703"
+  },
+  {
+   "idea": "Pack performance under pressure: seal integrity, deformation and headspace limits",
+   "why_thin": "The pack is the binding constraint on the commercial route and no record in the family states a film specification, a seal strength, a maximum headspace or a leaker rate. The thermal record names pouches of 30 and 50 grammes and declines to describe them; the cold route has no record at all.",
+   "source": "us6086936"
+  },
+  {
+   "idea": "Pressure medium: what it is, what it costs and what it does to the cycle",
+   "why_thin": "The one record that measures it shows the choice is worth A FACTOR OF THREE AND A HALF on cycle time - at least 25 minutes with ice against 7 with a eutectic potassium chloride solution at the same pressure. Everything else in the family says only \"preheated medium\" or \"water\", and the thermal record's own adiabatic data shows castor oil rising twice as far as water, which makes the medium a design variable nobody else states.",
+   "source": "us5475983"
+  },
+  {
+   "idea": "Spore inactivation kinetics as a function of pressure and temperature together",
+   "why_thin": "The thermal record contains the single most useful data point in the family - 100,000 psi at 100 C for one minute did NOT reach six logs where 120,000 psi at at least 80 C for one minute gave total inactivation - and then stops. Nobody publishes a surface or even a second pair of points, so the pressure-temperature trade at the spore boundary is known to exist and not described.",
+   "source": "us6086936"
+  },
+  {
+   "idea": "Matrix effect on inactivation, stated as a design rule",
+   "why_thin": "The throttling record shows the same organism in the same machine differing by ALMOST SIX LOGS - more than 8 logs unwashed against 2.16 washed - and treats it as an experimental detail rather than the governing variable. No other record in the family varies the matrix at all, so a kill validated in one product carries no weight in another and nothing says so.",
+   "source": "us6120732"
+  },
+  {
+   "idea": "Containment, relief and exclusion for a vessel holding this much stored energy",
+   "why_thin": "**THE LARGEST DOCUMENTARY GAP IN THE FAMILY.** The only structural figure anywhere is twelve inches or more of concrete in the shellfish record and \"walls several inches thick\" in the multi-cycle one. The continuous tube record runs at 5,000 to 8,000 bar and says nothing whatever about containment. A family built entirely on stored pressure energy publishes almost nothing about what happens when it is released the wrong way.",
+   "source": "us5948356"
+  }
+ ],
+ "source_list": {
+  "us6086936": {
+   "title": "High temperature/ultra-high pressure sterilization of foods (US 6,086,936 A)",
+   "publisher": "Kal Kan Foods Inc (current assignee Mars Inc), via Google Patents",
+   "year": 2000,
+   "date": "2000-07-11",
+   "url": "https://patents.google.com/patent/US6086936"
+  },
+  "us6017572": {
+   "title": "Ultra high pressure, high temperature food preservation process (US 6,017,572 A)",
+   "publisher": "Richard S. Meyer (no corporate assignee on the record read; current assignee listed as JCR Technologies LLC), via Google Patents",
+   "year": 2000,
+   "date": "2000-01-25",
+   "url": "https://patents.google.com/patent/US6017572"
+  },
+  "us6217435": {
+   "title": "Process of elimination of bacteria in shellfish, of shucking shellfish and an apparatus therefor (US 6,217,435 B1)",
+   "publisher": "Ernest A. Voisin (no corporate assignee on the record read; later assigned to Innovatit Seafood Systems, Motivatit Seafoods and Avure Technologies), via Google Patents",
+   "year": 2001,
+   "date": "2001-04-17",
+   "url": "https://patents.google.com/patent/US6217435"
+  },
+  "us5439703": {
+   "title": "Pressure processing method for food materials (US 5,439,703 A)",
+   "publisher": "Kobe Steel Ltd, via Google Patents",
+   "year": 1995,
+   "date": "1995-08-08",
+   "url": "https://patents.google.com/patent/US5439703"
+  },
+  "us5948356": {
+   "title": "Process for high-pressure sterilization of products (US 5,948,356 A)",
+   "publisher": "Framatome SA (current assignee Areva NP SAS), via Google Patents",
+   "year": 1999,
+   "date": "1999-09-07",
+   "url": "https://patents.google.com/patent/US5948356"
+  },
+  "us6120732": {
+   "title": "Microbial inactivation by high-pressure throttling (US 6,120,732 A)",
+   "publisher": "University of Georgia Research Foundation Inc, via Google Patents",
+   "year": 2000,
+   "date": "2000-09-19",
+   "url": "https://patents.google.com/patent/US6120732A/en"
+  },
+  "us5475983": {
+   "title": "Method and apparatus for treating material under pressure (US 5,475,983 A)",
+   "publisher": "Kobe Steel Ltd., via Google Patents",
+   "year": 1995,
+   "date": "1995-12-19",
+   "url": "https://patents.google.com/patent/US5475983"
+  }
+ }
+}
