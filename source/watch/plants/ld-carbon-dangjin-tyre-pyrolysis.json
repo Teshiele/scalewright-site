@@ -1,0 +1,60 @@
+{
+ "slug": "ld-carbon-dangjin-tyre-pyrolysis",
+ "name": "Dangjin end-of-life tyre pyrolysis plant",
+ "org": "LD Carbon",
+ "tech": "Pyrolysis of end-of-life tyre chips into recovered carbon black and tyre pyrolysis oil",
+ "sector": "chemicals",
+ "country": "South Korea",
+ "place": "Dangjin Hapdeok General Industrial Complex, Dangjin",
+ "lat": 36.89,
+ "lon": 126.63,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "50,000 tonnes a year of tyre chips derived from end-of-life tyres, on a site of 29,800 square metres, against the company's existing 7,000 tonne a year pilot plant at Gimcheon. Projected outputs about 20,000 tonnes a year of recovered carbon black and about 24,000 tonnes a year of pyrolysis oil. THE OUTPUT FIGURES ARE PROJECTIONS AT FULL OPERATION, NOT MEASURED PRODUCTION.",
+ "target": "Full-scale operation expected to begin in the month after the April 2025 inauguration; overseas plants and Asian market entry stated as an intention with no site and no date",
+ "watch": [
+  "ramp-up",
+  "feedstock",
+  "quality",
+  "unit-economics",
+  "partner"
+ ],
+ "why": "The clearest published scale step on the map in tyre pyrolysis: a 7,000 tonne a year pilot at Gimcheon to a 50,000 tonne a year plant at Dangjin, a factor of about seven in one move, with the pyrolysis oil already under a ten-year offtake agreement before the plant has published a measured yield. The second tyre pyrolysis plant on the map after Circtec Delfzijl, and the two together show the same pattern: the output is sold before any product tonnage is measured.",
+ "updates": [
+  {
+   "date": "2025-04-29",
+   "status": "operating",
+   "text": "The plant is inaugurated at the Dangjin Hapdeok General Industrial Complex and described as Korea's first and largest tyre pyrolysis plant, designed to process 50,000 tonnes a year of tyre chips on 29,800 square metres, with about 20,000 tonnes a year of recovered carbon black and 24,000 tonnes a year of pyrolysis oil projected. Full-scale operation is expected to begin the following month. SK Incheon Petrochem holds a ten-year offtake agreement for the pyrolysis oil, and the company's pilot plant at Gimcheon runs at 7,000 tonnes a year. Neither source states an investment figure, an employment figure or a measured yield.",
+   "src": [
+    "erj",
+    "tyretrends"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "erj",
+   "title": "LD Carbon opens Korea's first and largest tyre pyrolysis plant",
+   "publisher": "European Rubber Journal",
+   "date": "2025-04-29",
+   "url": "https://www.european-rubber-journal.com/article/2097312/ld-carbon-opens-koreas-first-and-largest-tire-pyrolysis-plant"
+  },
+  {
+   "id": "tyretrends",
+   "title": "LD Carbon Opens Korea's First And Largest Tyre Pyrolysis Plant",
+   "publisher": "Tyre Trends",
+   "date": "2025-04-29",
+   "url": "https://tyre-trends.com/materials/ld-carbon-opens-koreas-first-and-largest-tyre-pyrolysis-plant"
+  }
+ ],
+ "vendor": "THE TWO SOURCES CONTRADICT EACH OTHER ON WHERE DANGJIN IS: one places the plant 'to the east of the country' and Dangjin Hapdeok is on the west coast, so only the named industrial complex is recorded and no direction is carried. THE 20,000 AND 24,000 TONNE OUTPUTS ARE PROJECTIONS, not production. 'Korea's first and largest' is a company framing repeated in both trade reports. NO INVESTMENT FIGURE, NO EMPLOYMENT FIGURE, NO CARBON BLACK SPECIFICATION, NO YIELD AND NO PRICE is published in either source, and the value of the SK Incheon Petrochem offtake is not stated. Two undated trade copies of the same story were read and could not be cited.",
+ "seats": {
+  "investor": "A ten-year offtake on the oil is signed and no capital cost is published, so the return on the plant cannot be estimated from the public record at all.",
+  "board": "The company states an intention to build overseas plants and enter the Asian market before this plant has published a measured yield from its first full year.",
+  "cto-founder": "A factor of seven from a 7,000 tonne pilot to a 50,000 tonne plant in one step, with the oil contracted for a decade. Recovered carbon black specification at rate is the exposure.",
+  "engineer": "50,000 tonnes of tyre chips in, about 44,000 tonnes of named product projected out, and no mass balance published, so the gap cannot be checked from outside. Chip consistency is the first thing to instrument.",
+  "scientist": "No reaction conditions, no residence time and no carbon black properties appear in either source. The only numbers are a feed rate and two projected product rates.",
+  "policy": "Korea's first commercial tyre pyrolysis plant carries no named grant in either source, so it is a test of whether tyre circularity clears on private capital and an offtake alone."
+ },
+ "checked": "2026-12-19"
+}
