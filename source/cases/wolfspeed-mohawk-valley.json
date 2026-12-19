@@ -105,9 +105,21 @@
    "publisher": "Office of the Governor of New York",
    "date": "2022-04-25",
    "url": "https://www.governor.ny.gov/news/governor-hochul-announces-grand-opening-wolfspeeds-1-billon-state-art-silicon-carbide"
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended 29 June 2025",
+   "publisher": "Wolfspeed, Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2025-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/895419/000089541925000110/wolf-20250629.htm"
+  },
+  {
+   "title": "Quarterly Report on Form 10-Q for the quarter ended 28 September 2025",
+   "publisher": "Wolfspeed, Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2025-09-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/895419/000089541925000132/wolf-20250928.htm"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The first fab ramped slowly while debt and demand assumptions were set for a fast one.",
  "metrics": {
   "cost_final_usd_m": 1000,
@@ -115,6 +127,6 @@
   "approx": [
    "cost_final_usd_m"
   ],
-  "note": "About US$1 billion fab, opened 25 April 2022; New York State's Empire State Development offered up to US$500 million in performance-based capital grants plus US$1 million in Excelsior Jobs Tax Credits (Governor of New York, April 2022)."
+  "note": "About US$1 billion fab, opened 25 April 2022; New York State's Empire State Development offered up to US$500 million in performance-based capital grants plus US$1 million in Excelsior Jobs Tax Credits (Governor of New York, April 2022). MERGED FROM A DUPLICATE RECORD CREATED 19 DEC 2026 AND DELETED THE SAME DAY. NO NAMEPLATE CODING IS POSSIBLE AND THAT IS THE CASE'S CENTRAL FINDING: neither the annual report for the year of the Chapter 11 filing nor the first quarterly report after emergence states Mohawk Valley's utilisation, its capacity in wafers or devices, or the capital spent on it, and the same is true of Siler City. A fab that has been in revenue production since late financial 2023 is described in its owner's own filings only by its certifications - LEED Silver, ISO 9001 and IATF 16949, with ISO 14001 and 45001 in progress. The figures that are stated are company-wide: revenue of $196.8m and a net loss of $643.6m for the quarter ended 28 September 2025, $104.0m of purchases of property and equipment in that quarter, 3,434 employees at 29 June 2025, and total debt reduced by about 70 per cent on emergence, with NO DOLLAR AMOUNT GIVEN for the debt reduced or equitised. Public money is coded yes on $189.1m of cash tax refunds received in financial 2025 under the Advanced Manufacturing Investment Credit, a CHIPS Act credit; a non-binding preliminary memorandum of terms with the Department of Commerce is mentioned with no amount. No cost_plan or cost_final is coded because no plant-level capital figure exists in either filing, and a company-wide capital spend is not a plant cost. The annual report quantifies neither impairment nor restructuring charges in the sections read, and names no headcount reduction figure."
  }
 }

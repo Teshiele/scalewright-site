@@ -1,0 +1,109 @@
+{
+ "slug": "bolt-projects-b-silk",
+ "title": "Bolt Projects: one product written off entirely, the other sold a tonne and a half a year out of somebody else's single plant",
+ "org": "Bolt Projects Holdings, formerly Bolt Threads, with Laurus Bio Private Limited as sole manufacturing partner",
+ "tech": "Precision fermentation of b-silk, a recombinant silk protein for cosmetics, and Mylo, a mycelium-grown leather alternative",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2023–2024",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "financing",
+  "unit-economics",
+  "partner",
+  "market",
+  "what-went-right"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Two filings, a quarterly and an annual, record what happened to a company that ran two fermentation products at once and kept one. The quarterly report for the three months to 30 September 2024 states that Mylo production was discontinued in April 2023 after several financing initiatives failed, that the assets had no alternative use and no expected resale value, and that they were fully impaired: USD 10.2 million of impairment expense in the first nine months of 2023. The annual report for the year ended 31 December 2024 shows what the surviving product amounts to. More than 1,700 kilograms of b-silk were sold in 2024, all of it made by Laurus Bio Private Limited, described as the sole manufacturing partner operating a single facility in Bangalore, India. A second supplier is being validated and a third evaluated, and the partner is building a third facility expected to add substantial capacity in the second half of 2026. Against that, the net loss was USD 65.4 million in 2024 and USD 57.7 million in 2023, the accumulated deficit USD 461.8 million, about 88 per cent of 2024 revenue came from one customer, and the filing states substantial doubt about the company's ability to continue as a going concern. The company owns no production plant in either document.",
+ "timeline": [
+  [
+   "April 2023",
+   "Mylo production is discontinued after several financing initiatives fail; the assets are stated to have no alternative use and no expected resale value."
+  ],
+  [
+   "Nine months to 30 September 2023",
+   "USD 10.2 million of impairment expense is recorded; the impairment in the third quarter of 2023 alone is nil."
+  ],
+  [
+   "Year to 31 December 2023",
+   "Net loss of USD 57.7 million."
+  ],
+  [
+   "Year to 31 December 2024",
+   "More than 1,700 kilograms of b-silk are sold, all made by the sole manufacturing partner at a single facility in Bangalore; net loss USD 65.4 million; accumulated deficit USD 461.8 million; about 88 per cent of revenue from one customer; substantial doubt about going concern."
+  ],
+  [
+   "Second half of 2026",
+   "A third facility being built by the manufacturing partner is expected to add substantial capacity."
+  ]
+ ],
+ "lessons": [
+  "A product can be killed by the financing round rather than by the process. The filing names several failed financing initiatives as the reason Mylo production stopped, and names no technical cause.",
+  "Assets with no alternative use and no expected resale value are the honest end state of a dedicated process plant. The write-off was total, not partial, and it was USD 10.2 million.",
+  "Outsourcing the plant does not remove the plant from the risk register. One partner, one facility and one country is a single point of failure, and the company says so itself while validating a second supplier.",
+  "Volume is the number that makes the scale argument concrete. More than 1,700 kilograms in a year is a real, paid-for, customer-qualified output and it is also a figure a single fermenter can carry, which is what gate B looks like from inside.",
+  "When about 88 per cent of revenue comes from one customer and the only plant belongs to one partner, concentration sits on both sides of the business at once."
+ ],
+ "questions": [
+  "If our financing round fails, which of our product lines stops, and would we write its assets down to nothing?",
+  "What volume did we actually sell last year, in kilograms, and how many fermenters does that represent?",
+  "How many manufacturing partners, facilities and countries stand between us and zero output, and what is the qualification time for a second?",
+  "What share of revenue comes from our largest customer, and what happens to the plant plan if they stop buying?",
+  "When our partner adds capacity, who owns it, who has first call on it, and what does that do to our cost?"
+ ],
+ "chapters": [
+  6,
+  10,
+  13
+ ],
+ "sources": [
+  {
+   "title": "Form 10-Q for the quarterly period ended September 30, 2024",
+   "publisher": "Bolt Projects Holdings, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2024-11",
+   "url": "https://www.sec.gov/Archives/edgar/data/1841125/000121390024097668/ea0220630-10q_bolt.htm"
+  },
+  {
+   "title": "Form 10-K for the fiscal year ended December 31, 2024",
+   "publisher": "Bolt Projects Holdings, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2025-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1841125/000184112525000017/bslk-20241231.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "precision fermentation",
+  "b-silk",
+  "Mylo",
+  "mycelium leather",
+  "Bolt Threads",
+  "Bolt Projects Holdings",
+  "Laurus Bio",
+  "contract fermentation",
+  "impairment",
+  "going concern"
+ ],
+ "lesson": "One product was written down to nothing after the financing failed, and the other sold a tonne and a half a year out of a single plant the company does not own.",
+ "gate_note": "Coded at gate B and stage pilot because the company owns no production facility in either filing: the material is customer-qualified and sold, and every kilogram of it comes from a partner's plant.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "no",
+  "note": "Every figure is from the company's own filings. The Form 10-Q for the quarter ended 30 September 2024 states that Mylo production was discontinued in April 2023 after several financing initiatives failed, that the related assets had no alternative use and no expected resale value and were fully impaired, with impairment expense of nil in the third quarter of 2023 and USD 10.2 million in the nine months to 30 September 2023; it names no contract manufacturer and no plant for Mylo and states no Mylo capacity. For b-silk it states that the company relies on a single manufacturing partner and facility, states no production volume, and reports revenue of USD 5 thousand in the quarter and USD 80 thousand in the nine months to 30 September 2024 against USD 1,289 thousand and USD 2,032 thousand in the same periods of 2023, net income of USD 6,392 thousand in the quarter and a net loss of USD 59,134 thousand for the nine months, cash and cash equivalents of USD 6,505 thousand at 30 September 2024, and substantial doubt about going concern with cash described as insufficient for the next twelve months. The Form 10-K for the year ended 31 December 2024 names the manufacturing partner as Laurus Bio Private Limited with a single facility in Bangalore, India, states that MORE THAN 1,700 KILOGRAMS of b-silk were sold in 2024, that a second supplier is being validated and a third evaluated, and that the partner is building a third facility expected to add substantial capacity in the second half of 2026. It reports a net loss of USD 65.4 million for 2024 and USD 57.7 million for 2023, an accumulated deficit of USD 461.8 million at 31 December 2024, about 88 per cent of 2024 revenue from one customer, estimated principal due within twelve months of nil and estimated interest of USD 1.1 million, and substantial doubt about going concern. NO PLANT CAPACITY, NO TITRE, NO YIELD, NO COST PER KILOGRAM AND NO PLANT COST appears in either filing, and nameplate is coded not-built because the company has no plant of its own to measure. public_money is coded no on the absence of any grant, loan or guarantee in either filing, which is weak evidence of the same kind recorded for CPH2."
+ }
+}
