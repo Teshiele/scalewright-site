@@ -72,6 +72,12 @@
  ],
  "sources": [
   {
+   "title": "Form 10-Q for the quarterly period ended June 30, 2015",
+   "publisher": "SunEdison, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2015-06-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/945436/000094543615000216/suned-630201510q.htm"
+  },
+  {
    "title": "SunEdison files for bankruptcy after buying spree sours",
    "publisher": "Bloomberg",
    "date": "2016-04-21",
@@ -96,9 +102,9 @@
    "url": "https://fortune.com/2016/04/21/sunedison-files-bankruptcy-protection/"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "Scale came from financial structures rather than from the economics of the projects themselves.",
  "metrics": {
-  "note": "No plant cost, capacity or ramp figure is coded, because SunEdison's failure was financial rather than physical and the public record of the filing is a balance sheet. Reuters, published by Fortune on 21 April 2016, reports the Chapter 11 petition as listing assets of $20.7bn and liabilities of $16.1bn as of 30 September, and describes the company as having struggled with \"$12 billion in debt\"; the terminated Vivint Solar deal was \"worth $2.2 billion\" when agreed in July 2015, and TerraForm Global alleged that SunEdison had misappropriated $231m of its cash. The article names no capacity or project count beyond \"dozens of projects\". These are petition figures as reported, not figures read from the docket."
+  "note": "THE COMPANY'S OWN FILING, NOT THE BANKRUPTCY REPORTING, IS WHERE THE FAILURE IS LEGIBLE. SunEdison's Form 10-Q for the quarter ended 30 June 2015, filed with the SEC, reports total assets of 17,557 million dollars against total liabilities of 14,249 million, total debt outstanding of 10,722 million of which 1,551 million was current, cash and cash equivalents of 1,294 million, an accumulated deficit of 1,983 million, and a net loss of 256 million for the quarter and 680 million for the six months. In the same document the company records the operating capacity it had just bought - 521 MW of wind from Atlantic Power, 149 MW from Honiton, 500 MW of wind and 21 MW of solar from First Wind, 336 MW of solar from SRP - with First Wind described as bringing 1.6 GW of pipeline and backlog and more than 6.4 GW of development opportunities, and one project, the 183 MW CSolar facility, under construction for completion in 2016. THE SHAPE TO QUOTE IS EIGHT DOLLARS OF DEBT FOR EVERY DOLLAR OF CASH NINE MONTHS BEFORE THE PETITION, while the company was still acquiring. No going-concern doubt is stated in the filing; Note 1 says only that the company was evaluating the impact of the going-concern disclosure standard. No plant cost, capacity or ramp figure is coded, because the failure was financial rather than physical. Reuters, published by Fortune on 21 April 2016, reports the Chapter 11 petition as listing assets of 20.7bn dollars and liabilities of 16.1bn as of 30 September, and describes the company as having struggled with 12 billion dollars in debt; the terminated Vivint Solar deal was worth 2.2 billion dollars when agreed in July 2015, and TerraForm Global alleged that SunEdison had misappropriated 231m dollars of its cash. Those are petition figures as reported, not figures read from the docket."
  }
 }
