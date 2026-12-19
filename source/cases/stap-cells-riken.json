@@ -38,6 +38,10 @@
    "Nature retracts both papers."
   ],
   [
+   "26 December 2014",
+   "RIKEN's second report traces the STAP stem cell lines to existing embryonic stem cell lines."
+  ],
+  [
    "December 2014",
    "RIKEN ends the verification programme early; the replication attempts failed."
   ]
@@ -95,11 +99,17 @@
    "publisher": "The Japan Times",
    "date": "2014-12-19",
    "url": "https://www.japantimes.co.jp/news/2014/12/19/national/riken-says-obokata-failed-to-replicate-method-for-creating-stem-cells/"
+  },
+  {
+   "title": "Summary Report on STAP Cell Research Paper Investigation II",
+   "publisher": "RIKEN, Investigative Committee chaired by Isao Katsura",
+   "date": "2014-12-26",
+   "url": "https://www3.riken.jp/stap/e/c13document5.pdf"
   }
  ],
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "gate_note": "The claim died at the bench: an institutional verification programme could not reproduce it.",
  "metrics": {
-  "note": "The primary record of the replication attempt is the Nature paper of 24 September 2015 by De Los Angeles and co-authors, seven laboratories across Boston, Cambridge, Guangzhou, Rotterdam, Rehovot, Stanford, Beijing and Massachusetts General. Neonatal lung cells on the Brigham and Women's protocol, spleen cells on the RIKEN protocol and mouse embryonic fibroblasts at pH 5.4 and 5.6 were put through low-pH treatment with trituration and suspension culture, in mice carrying the GOF18-Oct4-delta-PE-GFP reporter. None reached embryonic-stem-cell levels of Oct4, Sox2 or Nanog messenger RNA; the GFP signal was autofluorescence and the antibody staining non-specific; no teratomas formed across eight injection sessions and 21 injection sites; spheres did not incorporate into host inner cell masses in 20 attempts; and of 17 implanted embryos only two were recovered, both abnormal, with no donor-cell chimaerism. Re-analysis of the original sequencing data found the sex and genetic background of donor and converted cells did not match, one reported STAP line was a mixture that included trophoblast stem cells, and the FI-SC lines were about 10 per cent trophoblast stem cell material. The paper states no total count of attempts, no duration and no cost."
+  "note": "The primary record of the replication attempt is the Nature paper of 24 September 2015 by De Los Angeles and co-authors, seven laboratories across Boston, Cambridge, Guangzhou, Rotterdam, Rehovot, Stanford, Beijing and Massachusetts General. Neonatal lung cells on the Brigham and Women's protocol, spleen cells on the RIKEN protocol and mouse embryonic fibroblasts at pH 5.4 and 5.6 were put through low-pH treatment with trituration and suspension culture, in mice carrying the GOF18-Oct4-delta-PE-GFP reporter. None reached embryonic-stem-cell levels of Oct4, Sox2 or Nanog messenger RNA; the GFP signal was autofluorescence and the antibody staining non-specific; no teratomas formed across eight injection sessions and 21 injection sites; spheres did not incorporate into host inner cell masses in 20 attempts; and of 17 implanted embryos only two were recovered, both abnormal, with no donor-cell chimaerism. Re-analysis of the original sequencing data found the sex and genetic background of donor and converted cells did not match, one reported STAP line was a mixture that included trophoblast stem cells, and the FI-SC lines were about 10 per cent trophoblast stem cell material. The paper states no total count of attempts, no duration and no cost. RIKEN's second investigation report adds the forensic half that the replication paper could not supply: the STAP stem cell lines FLS, GLS and AC129 derive from the embryonic stem cell lines FES1, GOF-ES and 129B6F1-ES1, the FI stem cell line CTS from FES1, and the chimeric mice and teratomas attributed to STAP cells most probably from FES1. The committee made two findings of research misconduct, both fabrication, both against the lead author, over a growth curve drawn without cell counts and a methylation figure built from selected data. IT JUDGED ACCIDENTAL CONTAMINATION UNLIKELY, SUSPECTED ARTIFICIAL CONTAMINATION AND COULD NOT CONFIRM IT, SO IT MADE NO MISCONDUCT FINDING ON THE ONE ACT THAT WOULD EXPLAIN EVERYTHING - a committee can refute every conclusion of a paper and still not name how the cells got there."
  }
 }
