@@ -1,0 +1,66 @@
+{
+ "slug": "heliene-caelux-mountain-iron-tandem",
+ "name": "Mountain Iron four-terminal perovskite tandem module line",
+ "org": "Heliene, with Caelux supplying the perovskite Energy Producing Glass",
+ "tech": "Four-terminal perovskite-silicon tandem modules: a perovskite layer made separately on glass, laid over a conventional n-type silicon module, each layer wired as its own electrical device",
+ "sector": "solar-wind",
+ "country": "United States",
+ "place": "Mountain Iron, Minnesota",
+ "lat": 47.53,
+ "lon": -92.62,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "NO NAMEPLATE CAPACITY IS STATED IN EITHER SOURCE for the tandem line. The only figure attached to the product is an efficiency: up to 27 per cent and more, stated by the companies and not independently verified, against a target above 29 per cent by 2028.",
+ "target": "Commercial-scale production has started; industrial-scale commercial deliveries are expected in 2027, under what one source calls a multi-year gigawatt-scale agreement",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "partner",
+  "market"
+ ],
+ "why": "The first commercial-scale production in the United States of a four-terminal perovskite-silicon tandem module, and the second tandem module route on this map after Tandem PV's Fremont line. Making the perovskite separately on glass means the two absorbers never share a process step, so a perovskite yield loss does not scrap a silicon cell.",
+ "updates": [
+  {
+   "date": "2026-11-10",
+   "status": "operating",
+   "text": "Commercial-scale production of the hybrid tandem module begins at Heliene's module assembly plant in Minnesota, using Caelux's perovskite Energy Producing Glass over n-type silicon cells. Up to 27 per cent and more conversion efficiency is stated by the companies, with a target above 29 per cent by 2028 and industrial-scale deliveries from 2027. No nameplate capacity, no module power, no investment figure and no first-of-a-kind claim appears.",
+   "src": [
+    "pvtech"
+   ]
+  },
+  {
+   "date": "2026-11-13",
+   "status": "operating",
+   "text": "The plant is named as Heliene's facility at Mountain Iron, Minnesota, and the design is described as four-terminal: the perovskite layer is made separately on glass and each layer operates as its own electrical device with separate contacts, unlike a two-terminal design where the perovskite is deposited directly onto the silicon cell. Commercial deliveries are again put at 2027, under a multi-year gigawatt agreement. Still no capacity and no module power.",
+   "src": [
+    "taiyang"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "pvtech",
+   "title": "Heliene, Caelux launch US-made perovskite glass tandem module",
+   "publisher": "PV Tech",
+   "date": "2026-11-10",
+   "url": "https://www.pv-tech.org/heliene-caelux-launch-us-made-perovskite-glass-tandem-module/"
+  },
+  {
+   "id": "taiyang",
+   "title": "Heliene And Caelux Begin US Production Of 4T Tandem Modules",
+   "publisher": "TaiyangNews",
+   "date": "2026-11-13",
+   "url": "https://taiyangnews.info/technology/heliene-and-caelux-begin-us-production-of-4t-tandem-modules"
+  }
+ ],
+ "vendor": "THE 27 PER CENT AND MORE EFFICIENCY IS A COMPANY STATEMENT, not a certified measurement, and neither source says it has been independently verified; the above-29-per-cent figure is a 2028 TARGET and not a result. The multi-year gigawatt agreement is named in one source with no counterparty, no volume and no value. NEITHER SOURCE GIVES A NAMEPLATE CAPACITY, A MODULE POWER IN WATTS, AN INVESTMENT FIGURE, A HEADCOUNT, A COST PER WATT OR ANY DEGRADATION OR LIFETIME DATA - which is the same silence Tandem PV's Fremont record carries, now twice over for perovskite tandems.",
+ "seats": {
+  "investor": "Production has started and commercial deliveries are 2027, so there is a year between the line running and the line earning. No capacity and no capital cost is published.",
+  "board": "The efficiency is the company's own number and the 29 per cent is a 2028 target. Ask for a certified module measurement and a degradation dataset.",
+  "cto-founder": "The four-terminal split means a perovskite yield loss does not scrap a silicon cell. It costs more wiring and more glass.",
+  "engineer": "The perovskite arrives as finished glass, so this line's scale-up question is lamination and interconnection of two electrical devices in one laminate, not perovskite deposition.",
+  "scientist": "Up to 27 per cent and more is stated by the companies and not independently verified; no degradation or lifetime data for the tandem stack is published.",
+  "policy": "The second US perovskite tandem production route on this map, both started in 2026, and neither publishes a capacity."
+ },
+ "checked": "2026-12-19"
+}
