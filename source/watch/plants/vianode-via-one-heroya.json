@@ -1,0 +1,66 @@
+{
+ "slug": "vianode-via-one-heroya",
+ "name": "Via ONE anode graphite plant, Herøya",
+ "org": "Vianode",
+ "country": "Norway",
+ "lat": 59.13,
+ "lon": 9.65,
+ "sector": "materials",
+ "tech": "Synthetic anode graphite for lithium-ion batteries, made in four full-size furnaces",
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "2,000 tonnes a year at full ramp-up, stated by the operator as enough for about 30,000 electric vehicles a year",
+ "target": "Ramp to 2,000 t/y and qualify the material with automotive customers",
+ "why": "The first full-scale synthetic anode graphite plant in Europe, in a material almost entirely made in China today. It is a first for the region and for the operator's process at this scale, not a copy of a proven European design.",
+ "checked": "2026-12-19",
+ "watch": [
+  "quality",
+  "ramp-up",
+  "market",
+  "unit-economics"
+ ],
+ "vendor": "The 90 per cent lower CO2 footprint than conventional production, the description of the plant as the world's most sustainable anode graphite plant and the world-leading sustainability metrics are all the operator's own claims, carried in its release and in trade reporting; no independent figure is published. The investment of about NOK 2 billion, given in one source as about EUR 195 million, is in kroner and euros and is not converted to US dollars here. No customer is named, no cost per tonne is published, and the later phases of the stated multi-billion dollar programme carry no capacity or location.",
+ "sources": [
+  {
+   "id": "vianode-opening",
+   "title": "Vianode inaugurates Via ONE, the world's most sustainable anode graphite plant for batteries",
+   "publisher": "Vianode, via Cision",
+   "date": "2024-10-15",
+   "url": "https://news.cision.com/vianode/r/vianode-inaugurates-via-one-the-world-s-most-sustainable-anode-graphite-plant-for-batteries,c4051108"
+  },
+  {
+   "id": "electrive-opening",
+   "title": "Vianode opens graphite production plant in Norway",
+   "publisher": "electrive.com",
+   "date": "2024-10-16",
+   "url": "https://www.electrive.com/2024/10/16/vianode-opens-graphite-production-plant-in-norway"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2024-10-15",
+   "status": "ramping",
+   "src": [
+    "vianode-opening"
+   ],
+   "text": "The plant is officially opened with production ramping up. Four full-size furnaces, 2,000 tonnes a year at full ramp-up, which the operator states is enough for about 30,000 electric vehicles a year. No customer is named and the operator describes the plant as essential for customer qualification. It is part of a phased multi-billion US dollar investment programme, with no figure given for Via ONE itself."
+  },
+  {
+   "date": "2024-10-16",
+   "status": "ramping",
+   "src": [
+    "electrive-opening"
+   ],
+   "text": "Trade reporting puts the investment at about NOK 2 billion, roughly EUR 195 million, with a EUR 30 million Norwegian government grant under the Battery IPCEI, and states that the plant will employ more than 100 people. No emissions figure is given in this source and no capacity or location for the later phases."
+  }
+ ],
+ "seats": {
+  "investor": "About NOK 2 billion for 2,000 tonnes a year, with a EUR 30 million state grant and no named offtake. The qualification result, not the ramp, is what decides whether this plant has a customer.",
+  "board": "The plant's own purpose is stated as customer qualification. Treat it as a qualification asset first and a revenue asset second, and ask when the first automotive approval is expected.",
+  "cto-founder": "Four full-size furnaces rather than one, so the design risk is furnace-to-furnace consistency rather than scale-up of a single unit. That is a different problem from the usual first plant.",
+  "engineer": "Synthetic graphite quality is set in the furnace, and nothing about residence time, temperature profile or yield is published. The ramp to 2,000 tonnes is a furnace commissioning exercise.",
+  "scientist": "A 90 per cent lower CO2 footprint is claimed against conventional production and no boundary, method or reference is published with it. Ask what is inside the comparison before using the number.",
+  "policy": "Europe's first full-scale plant for a material that is otherwise almost entirely imported, supported by a EUR 30 million grant under the Battery IPCEI. It is the test of whether the anode step can be onshored at all."
+ },
+ "place": "Herøya, Porsgrunn"
+}
