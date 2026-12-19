@@ -1,6 +1,6 @@
 // /estimate/: score a cost estimate and its schedule against the published guides.
 // Everything runs here in the browser. Nothing you type is sent anywhere.
-import { estimateScore } from '/assets/js/calc.js?v=127';
+import { estimateScore } from '/assets/js/calc.js?v=128';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const root = document.getElementById('escore');

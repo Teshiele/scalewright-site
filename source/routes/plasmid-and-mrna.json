@@ -1,0 +1,577 @@
+{
+ "family": "plasmid-and-mrna",
+ "title": "Plasmid DNA and mRNA manufacture",
+ "challenge": "Making a nucleic acid to a parenteral specification means running a biological process whose yield and whose quality move in opposite directions, then a chemical process whose setpoint has to be determined for every molecule, then a formulation step that is decided in milliseconds and cannot be corrected. The published record gives the conditions for all three and almost none of the outcomes.",
+ "industries": [
+  "Vaccines",
+  "Gene therapy",
+  "Cell therapy",
+  "Nucleic acid therapeutics",
+  "Contract development and manufacturing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This is the supply chain behind every mRNA product and every DNA-based therapy, and it is four processes in a trench coat: a fermentation, a purification, a biochemical reaction and a nanoparticle formulation, each with a different failure mode and a different kind of operator. The reason programmes stall here is rarely that a step does not work. It is that the step's controlled outcome - specific plasmid yield, supercoiled fraction, capping efficiency, double-stranded RNA, polydispersity - is not the thing the step's published literature reports. A team can reproduce every condition in the record and still not know whether its product is any good.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "ecoli-fed-batch-plasmid-fermentation",
+   "name": "E. coli fed-batch fermentation for plasmid DNA",
+   "summary": "The route that makes almost all plasmid DNA in the world. A plasmid-bearing E. coli strain is grown in a defined or semi-defined medium in a stirred tank, with the carbon source fed rather than batched so that the specific growth rate is held low enough for the cell to keep making plasmid instead of only biomass. The whole argument of the route is that plasmid yield per gram of cells and biomass per litre pull in opposite directions, and the feed profile is where that argument is settled.",
+   "unit_ops": [
+    "working cell bank thaw",
+    "shake-flask pre-culture",
+    "batch phase on a defined medium",
+    "exponential or exponential-plus-linear carbon feed",
+    "dissolved-oxygen control by agitation and oxygen enrichment",
+    "pH control with ammonia",
+    "harvest by centrifugation or cross-flow concentration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Plasmid contract manufacturers supplying DNA vaccine, gene therapy and mRNA template programmes",
+    "The template supply chain behind every approved mRNA product"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "The Boehringer Ingelheim patent is the most completely numbered fermentation record in this library. A 20 litre stirred tank with 7 litres of batch medium, 37 degrees Celsius, pH 7.0 plus or minus 0.2 on 25 per cent ammonium hydroxide, dissolved oxygen held at 30 per cent by agitation from 500 to 1000 rpm with oxygen enrichment, aeration 1 vvm, 0.35 bar back pressure. Batch phase about 10 hours until glucose is exhausted, then a fed phase at a specific growth rate of about 0.1 per hour against a general range of 0.03 to 1.5 and a preferred 0.05 to 0.15. Glucose 10 to 30 g/l in the batch and 300 g/l in the feed. Final optical density 81 to 87 and dry cell weight 21.7 to 23.0 g/l, about 30 g/l on the exponential-plus-linear feed. Volumetric plasmid yield about 590 mg/l at the end of the worked example and 500 to 800 mg/l on the combined feed; specific yield peaks at 44 to 45 mg per gram dry cells at 20 hours and FALLS TO 15 LATER, which is the single most important number in the family."
+   },
+   "strengths": [
+    "The only route with a published yield ladder from shake flask to manufacturing scale, so a programme can be costed against real precedent",
+    "Plasmid homogeneity above 90 per cent covalently closed circular is reported as achievable in a defined medium, which is the specification purification has to preserve",
+    "Adding isoleucine to the medium raised volumetric yield from 398 to 633 mg/l and the specific formation rate from 2.4 to 8.4 mg per gram dry cells per hour, so a medium change can be worth more than a scale change"
+   ],
+   "watch_outs": [
+    "Specific yield peaks and then declines, so running the fermenter longer makes more cells and less plasmid per cell",
+    "Acetate has to be kept below 0.5 g/l to 40 hours; the feed profile is as much an acetate control as a growth control",
+    "Every figure in the published record is at 20 litres, and the record contains no statement of what the same profile does at manufacturing volume despite the patent's title"
+   ],
+   "failure_modes": [
+    "Running to maximum biomass and discovering the plasmid per cell has halved",
+    "Oxygen transfer limiting at scale, so the fed profile that worked at 20 litres cannot be reproduced",
+    "Loss of supercoiled fraction during the long tail of the fermentation, which purification cannot recover"
+   ],
+   "control": "The controlled variable is the specific growth rate, set through the feed rate, and the controlled outcome is specific plasmid yield in milligrammes per gram of dry cells. The published prior-art ladder is the benchmark: shake flasks 1.5 to 7 mg/l, batch fermentation 3.5 to 50, feedback-controlled fed-batch 100 to 230, exponential fed-batch 18 to 220. A process that cannot beat 230 mg/l has not justified the fed-batch equipment.",
+   "safety": "Contained biological work at GMO containment level appropriate to the host and insert. Antibiotic selection raises a residue and an environmental question that antibiotic-free selection systems exist to avoid. Concentrated ammonia and sulphuric acid for pH control.",
+   "patents": {
+    "note": "The fermentation patents publish their own numbers and also publish the prior art's, which is unusual and makes this family cheap to benchmark.",
+    "examples": [
+     {
+      "number": "US 9,969,969 B2",
+      "title": "Fed-batch fermentation process and culture medium for the production of plasmid DNA in E. coli on a manufacturing scale",
+      "assignee": "Boehringer Ingelheim RCV GmbH and Co KG",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/US9969969B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure specific plasmid yield in mg per gram dry cell weight at three time points, not volumetric yield at harvest only",
+    "Measure the covalently closed circular percentage at the same three points, because it moves",
+    "Run one fermentation to the point where specific yield declines, so you know where your own peak is rather than taking 20 hours from a patent",
+    "Ask a contract fermentation site for its specific yield on a plasmid of your size, not its best volumetric number"
+   ],
+   "sources": [
+    "us9969969",
+    "us6503738"
+   ]
+  },
+  {
+   "id": "alkaline-lysis-and-anion-exchange-purification",
+   "name": "Alkaline lysis with anion-exchange capture and polishing",
+   "summary": "The standard downstream route for plasmid DNA. Cells are resuspended, lysed with sodium hydroxide and SDS at a pH high enough to denature chromosomal DNA and protein but low enough that the plasmid renatures, neutralised with potassium acetate, clarified, then captured and polished on anion-exchange media and sized out by gel filtration. Everything in the route turns on one number, and that number is different for every plasmid.",
+   "unit_ops": [
+    "cell resuspension to a defined optical density or wet-weight loading",
+    "alkaline lysis with controlled pH",
+    "neutralisation with potassium acetate",
+    "clarification by bag and depth filtration or centrifugation",
+    "conductivity adjustment",
+    "fluidised-bed or packed-bed anion-exchange capture",
+    "anion-exchange polishing",
+    "gel filtration",
+    "concentration and sterile filtration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Plasmid contract manufacturers worldwide",
+    "Research-grade kit chemistry, which is the same reaction at a thousandth of the scale"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 3,
+    "note": "The Cobra Therapeutics patent is the richest process record in the family and its central claim is a control specification, not a recipe: the lysis pH must be held within PLUS OR MINUS 0.05 pH UNITS, set at 0.1 to 0.2 units BELOW the pH at which that particular plasmid irreversibly denatures, which has to be found by titrating in 0.1-unit steps. For one worked plasmid that denaturation pH is about 12.4, so lysis runs at 12.2 or 12.3. Lysis buffer 0.075 M sodium hydroxide with 1 per cent SDS brought to about pH 11.9 and then adjusted dropwise with 5 M sodium hydroxide; added hydroxide typically 0.1 to 0.2 M; two volumes of lysis buffer to one of cell suspension; 10 minutes, up to 30 without harm; neutralisation with one volume of 3 M potassium acetate at pH 5.5. Cell suspension at optical density 30 to 40 or 150 g wet weight per litre. Capture on fluidised-bed DEAE at 50 to 100 micrograms of plasmid per millilitre of gel, RNA washed off at 0.5 M sodium chloride and plasmid eluted at 0.75 to 1.0 M."
+   },
+   "strengths": [
+    "Publishes real product quality: 99.2 per cent covalently closed circular, RNA at or below 0.2 per cent by weight, protein undetectable by gel, chromosomal DNA below 1 per cent",
+    "Endotoxin at 3.5 EU/mg against a limit of 100, where caesium chloride purified DNA is reported above 2,500 EU/mg - the route exists because density-gradient purification cannot meet a parenteral specification",
+    "Works on large plasmids, where the patent states prior-art recovery falls off above about 8 to 10 kilobases"
+   ],
+   "watch_outs": [
+    "The pH setpoint is a property of your plasmid, not of the process, and must be measured before the first engineering batch",
+    "Prior-art lysis is described as prone to overshooting pH 13, which degrades the product irreversibly",
+    "A lysate is a shear-sensitive, viscous, solids-laden stream and the published record gives filter ratings and no shear limit"
+   ],
+   "failure_modes": [
+    "Transferring a lysis recipe from one plasmid to another and losing the supercoiled fraction",
+    "Scaling mixing by impeller speed instead of by pH uniformity, so part of the vessel goes past the denaturation point",
+    "Carrying RNA through capture because conductivity drifted, then discovering it at polishing"
+   ],
+   "control": "The controlled variable is lysis pH to within 0.05 units, referenced to the plasmid's own irreversible denaturation pH; the controlled outcome is the percentage of plasmid that fails to renature, with the design target stated as 90 to 95 per cent denaturation of the unwanted species at 0.17 to 0.20 pH units below the threshold. This is the only route in the library whose setpoint has to be determined experimentally for each product before the process is even defined.",
+   "safety": "Strong caustic at working strength, SDS dust, and large volumes of a lysate that is biologically active until neutralised. Endotoxin exposure is a product risk rather than an operator risk and is controlled by the process, not by protective equipment.",
+   "patents": {
+    "note": "The purification patents are mostly expired, which makes them a free and detailed description of the method and a barrier to nobody. Check status before reading one as a competitive fact.",
+    "examples": [
+     {
+      "number": "US 6,503,738 B1",
+      "title": "Method of plasmid DNA production and purification",
+      "assignee": "Cobra Therapeutics Ltd",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/US6503738B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Titrate your own plasmid's irreversible denaturation pH in 0.1-unit steps before anything else",
+    "Measure pH uniformity, not impeller speed, when you scale the lysis vessel",
+    "Run the covalently closed circular assay on the lysate as well as on the final product",
+    "Measure endotoxin on your own material rather than taking a contract site's typical figure"
+   ],
+   "sources": [
+    "us6503738"
+   ]
+  },
+  {
+   "id": "cell-free-enzymatic-closed-linear-dna",
+   "name": "Cell-free enzymatic amplification to closed linear DNA",
+   "summary": "A template route with no cells in it. A small amount of circular template is amplified by a strand-displacing polymerase with random primers into a long concatamer, then cut and capped at each end by a protelomerase into closed linear DNA carrying only the sequence between the telomeric arms. It exists because it leaves behind the bacterial origin, the antibiotic resistance marker, the unmethylated CpG motifs and the endotoxin risk that come with a fermented plasmid.",
+   "unit_ops": [
+    "template annealing with random primers",
+    "heat denaturation and controlled cooling",
+    "rolling-circle amplification with a strand-displacing polymerase and pyrophosphatase",
+    "protelomerase processing",
+    "digestion of residual open species",
+    "purification"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Supplied as a template and vector product for nucleic acid programmes rather than as an established manufacturing platform"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 1,
+    "note": "The whole published record is at microlitre scale. The worked example is a 10 microlitre annealing mix plus a 10 microlitre reaction mix, 18 hours at 30 degrees Celsius, 10 units of phi29 polymerase, 0.002 units of pyrophosphatase, 20 micromolar random hexamers and a template input of 40 picogrammes to 200 nanogrammes. Against that, the patent states its industrial scale as 'at least 1, 10, 20, 50 or 100 mg' of amplified DNA. Concatamers of at least 5 to 70 kilobases with 10 to 1000 units each; cooling at about 1 degree per second; pH 7.5 in the examples."
+   },
+   "strengths": [
+    "Removes a whole class of product impurity by removing the cell, rather than purifying it away",
+    "Makes the dangerous sequence absent instead of controlled: no resistance marker to justify to a regulator",
+    "An enzymatic reaction has no growth-rate trade-off, so there is no equivalent of the plasmid-per-cell decline"
+   ],
+   "watch_outs": [
+    "The published record contains NO fold-amplification figure, NO proportion of correct product and NO cost comparison with fermentation, so the economics cannot be read off the patent at all",
+    "A 20 microlitre reaction and a 100 milligramme claim are five orders of magnitude apart with nothing in between",
+    "The patent's own sizing data disagree with its predicted sizes, 2.8 to 3.0 kilobases against 2.4 predicted, and that discrepancy is in the record unexplained"
+   ],
+   "failure_modes": [
+    "Scaling an enzymatic reaction by volume and finding mixing or oxygen or heat removal is the limit, which no example addresses",
+    "Carrying residual open or concatameric species that the protelomerase did not resolve",
+    "Buying a template route on purity and then needing a yield nobody has published"
+   ],
+   "control": "The controlled variables are the amplification time and the enzyme loading; the controlled outcome is the proportion of correctly processed closed linear product. The record gives the inputs and never the outcome, so a buyer has to generate the proportion-correct figure themselves.",
+   "safety": "Benign by comparison with fermentation: no containment, no caustic, no endotoxin stream. The risk moves to raw material supply, because the route is wholly dependent on two purified enzymes.",
+   "patents": {
+    "note": "Note the assignment history: the record was filed by an individual inventor and is now held by the company that commercialised it.",
+    "examples": [
+     {
+      "number": "US 9,109,250 B2",
+      "title": "Production of closed linear DNA",
+      "assignee": "Touchlight Genetics Ltd and Touchlight IP Ltd",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9109250B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Ask the supplier for the fold amplification and the proportion of correct product, because the patent gives neither",
+    "Run the route on your own sequence, not a model plasmid, since inverted repeats and secondary structure are sequence-specific",
+    "Price the two enzymes per gramme of product before comparing the route with fermentation",
+    "Sequence the product ends, because the telomeric arms are part of what you are buying"
+   ],
+   "sources": [
+    "us9109250"
+   ]
+  },
+  {
+   "id": "ivt-cotranscriptional-capping",
+   "name": "In vitro transcription with co-transcriptional capping",
+   "summary": "The route that makes the mRNA in every approved product. A linearised DNA template, T7 RNA polymerase, the four nucleotide triphosphates and a cap analogue are reacted in one pot, so that the cap is installed on the first nucleotide as the transcript starts rather than added afterwards. One reaction, one enzyme, no second capping step, and a set of concentration ratios that decide whether the product is usable.",
+   "unit_ops": [
+    "template linearisation and purification",
+    "transcription reaction with cap analogue",
+    "DNase digestion of the template",
+    "tangential-flow or chromatographic purification",
+    "buffer exchange",
+    "sterile filtration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The drug substance step of licensed mRNA vaccines",
+    "Contract manufacturers running mRNA drug substance at litre to tens-of-litre scale"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "The BioNTech application is the clearest statement of the route's own ratios and states almost nothing else. Cap analogue to GTP from about 2:1 to 20:1, with about 4:1 preferred. UTP against CTP or ATP deliberately SKEWED rather than equimolar, from about 1:1.5 to about 1:15. Bioreactor volume at least 0.5 litre with examples to 50 litres or more. Transcript length 200 to 20,000 nucleotides, narrowing to 800 to 2,000. Room temperature stated as about 18 to 30 degrees Celsius. It publishes NO absolute nucleotide concentration, NO magnesium level, NO polymerase loading, NO reaction time and NO yield."
+   },
+   "strengths": [
+    "One reaction instead of two: the cap arrives with the transcript, so there is no second enzyme, no second hold and no second purification",
+    "Deliberately unequal nucleotide feeds are reported to reduce double-stranded RNA by-product, so a by-product problem is addressed by a concentration change rather than a new unit operation",
+    "Scales as a liquid-phase reaction, with the published range already spanning half a litre to tens of litres"
+   ],
+   "watch_outs": [
+    "The published ratios are ratios: no absolute concentration, no magnesium, no time and no yield appear anywhere in the record",
+    "Capping efficiency is the product's most important attribute and no figure for it is published",
+    "An uncapped transcript is not a yield loss, it is an immunogenic impurity, so the batch can be full and still fail"
+   ],
+   "failure_modes": [
+    "Optimising for RNA mass and shipping a poorly capped batch",
+    "Double-stranded RNA by-product that only shows up in the immunogenicity assay",
+    "Template carry-over, because the DNase step is the only thing standing between the product and residual DNA"
+   ],
+   "control": "The controlled variables are the cap-to-GTP ratio and the nucleotide ratios; the controlled outcomes are capping efficiency, integrity and double-stranded RNA content. The published record gives the inputs and not one of the three outcomes, which is the single largest gap in this family's literature.",
+   "safety": "Ordinary biochemical handling. The real exposures are commercial rather than physical: the cap analogue is a single-source, high-value raw material and the enzyme supply is concentrated.",
+   "patents": {
+    "note": "The modern mRNA filings are mostly pending rather than granted. Treat a pending application as a disclosure of method and not as a competitive fact.",
+    "examples": [
+     {
+      "number": "US 2024/0110214 A1",
+      "title": "RNA manufacturing",
+      "assignee": "BioNTech SE",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/US20240110214A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure capping efficiency on every development batch, not mass alone",
+    "Measure double-stranded RNA by immunoblot or an equivalent, because it will not show on an integrity trace",
+    "Price the cap analogue per gramme of product before choosing between this route and enzymatic capping",
+    "Run one reaction at equimolar nucleotides as your own control, because the comparison in the literature is qualitative"
+   ],
+   "sources": [
+    "us2024110214",
+    "wo2022248565"
+   ]
+  },
+  {
+   "id": "ivt-high-magnesium-dsrna-suppression",
+   "name": "In vitro transcription at elevated magnesium to suppress double-stranded RNA",
+   "summary": "The same transcription reaction run at roughly double the usual magnesium, on the published finding that the main immunogenic by-product falls by about two thirds without costing yield or integrity. It is the one route in this family where a single reagent concentration is reported, with a measured number, to fix the product's hardest impurity.",
+   "unit_ops": [
+    "template linearisation",
+    "transcription at elevated magnesium with pyrophosphatase",
+    "chelation stop",
+    "DNase digestion",
+    "purification and buffer exchange"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "Described in a now-ceased application rather than as a named commercial process"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Magnesium at least about 35 millimolar against a conventional 19, with 40 to 100 preferred, 45 to 75 more preferred and about 55 most preferred. The measured comparison is 55 against 24 millimolar and the result is an average 62 PER CENT REDUCTION in total double-stranded RNA, with more than 50 per cent reduction already at 35. Pyrophosphatase about 0.01 to 40 units per millilitre, preferably about 5. Chelator 10 to 50 millimolar, about 24 preferred, used to stop the reaction. A background example gives 10 millimolar of each nucleotide with 75 millimolar magnesium as optimal for yield, with 5 millimolar 'half as good' and 20 'too much'. Yield and integrity are stated as not compromised, with no figure."
+   },
+   "strengths": [
+    "A measured 62 per cent reduction in the by-product that drives innate immune activation, from one reagent concentration",
+    "No new unit operation, no new enzyme and no new hold step - the cheapest kind of process change there is",
+    "Names the mechanism: run-off transcripts folding or pairing, antisense hybridisation, and random pairing of abortive transcripts"
+   ],
+   "watch_outs": [
+    "Magnesium and nucleotide concentrations are coupled, and the record's own background says 20 millimolar of each nucleotide is 'too much' - so this cannot be changed alone",
+    "The patent is CEASED, which makes it a free method and no barrier, and also means nobody is maintaining it",
+    "Reaction temperature, time, template amount and capping efficiency are all absent from the record"
+   ],
+   "failure_modes": [
+    "Raising magnesium without re-balancing nucleotides and losing yield",
+    "Assuming a by-product reduction measured on one construct transfers to a different sequence",
+    "Treating double-stranded RNA as a release test rather than a process parameter"
+   ],
+   "control": "The controlled variable is magnesium concentration; the controlled outcome is double-stranded RNA content measured by anti-double-stranded-RNA immunoblot. This is the only route in the family where the published record states both the input and the measured outcome.",
+   "safety": "As for the base transcription route. Elevated magnesium raises a precipitation and compatibility question with phosphate-containing buffers that the record does not address.",
+   "patents": {
+    "note": "The detailed record is again in a ceased application, the fourth family in this library where the abandoned or ceased document is the detailed one.",
+    "examples": [
+     {
+      "number": "WO 2022/248565 A1",
+      "title": "Method to reduce double stranded RNA by-product formation",
+      "assignee": "Etherna Immunotherapies NV",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/WO2022248565A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Titrate magnesium on your own construct between 24 and 75 millimolar and measure double-stranded RNA at each point",
+    "Measure yield and integrity at the same points, because the claim that they are uncompromised carries no figure",
+    "Check buffer compatibility at elevated magnesium before scaling",
+    "Confirm the reduction on a long construct as well as a short one"
+   ],
+   "sources": [
+    "wo2022248565",
+    "us2024110214"
+   ]
+  },
+  {
+   "id": "lnp-encapsulation-by-controlled-impingement",
+   "name": "Lipid nanoparticle encapsulation by controlled mixing of lipid and RNA streams",
+   "summary": "The step that turns mRNA into a medicine. A lipid solution in ethanol and an RNA solution in acidic buffer are brought together under controlled flow, so that the lipids precipitate around the nucleic acid as the solvent is diluted, then the ethanol is removed and the particles are concentrated and sterile filtered. Particle size and encapsulation efficiency are set in the few milliseconds of mixing and cannot be corrected afterwards.",
+   "unit_ops": [
+    "lipid dissolution in ethanol",
+    "RNA dilution into acidic citrate buffer",
+    "controlled-flow mixing with pulse-less pumps",
+    "in-line dilution",
+    "tangential-flow filtration for ethanol removal and buffer exchange",
+    "concentration",
+    "sterile filtration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The drug product step of licensed mRNA vaccines",
+    "Contract fill sites running lipid nanoparticle formulation beside aseptic filling"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 2,
+    "note": "The Translate Bio patent is the only source in the family that states flow rates for a manufacturing-scale mixer. RNA solution about 150 to 5000 ml/min, lipid solution about 25 to 1000, citrate buffer about 100 to 6000, with a buffer-to-RNA-stock flow ratio of at least 1 to 20 times. Pulse-less pumps specified - gear, peristaltic or centrifugal - with no pump settings given. Citrate buffer about 10 millimolar with 150 millimolar sodium chloride at pH about 4.5, and the buffer pH stated as no greater than 4.5. Mixing temperature 25 to 70 degrees Celsius, about 65 in one embodiment. Lipid solution in pure ethanol, diluted into a formulation solution of about 10 to 40 per cent ethanol. Working RNA 0.01 to 1.0 mg/ml. Encapsulation efficiency greater than about 80 to 99 per cent, RNA recovery greater than about 60 to 99, and more than 50 to 99 per cent of particles under 100 nanometres."
+   },
+   "strengths": [
+    "The only step in the family with published manufacturing flow rates, so a mixer can be specified from the literature",
+    "Encapsulation efficiency and recovery are both published as ranges, which almost nothing else here is",
+    "Pulse-less pumping is called out explicitly, which tells a scale-up team where the variability comes from"
+   ],
+   "watch_outs": [
+    "No polydispersity figure anywhere, only the word 'homogeneous', although polydispersity is a release attribute",
+    "No process volume or batch size, so the flow rates cannot be turned into a campaign without assumptions",
+    "Mixing at about 65 degrees sits uncomfortably close to the thermal stability limit of a long transcript and the record says nothing about hold time at temperature"
+   ],
+   "failure_modes": [
+    "A pump pulsation that produces a bimodal particle distribution nobody can explain",
+    "Ethanol removal that is too slow, so particles ripen during the filtration step",
+    "Scaling by total flow and losing the flow-rate ratio, which is what actually sets the particle"
+   ],
+   "control": "The controlled variables are the stream flow-rate ratios and the mixing temperature; the controlled outcomes are particle size distribution, encapsulation efficiency and recovery. The record publishes all three outcomes as ranges, which makes this the best-specified step in the family and still leaves polydispersity unstated.",
+   "safety": "Large volumes of ethanol at the mixing step, which makes this the one genuinely flammable operation in an otherwise aqueous family: area classification, inerting and solvent recovery all belong here. Hot ethanol at 65 degrees Celsius narrows the margin further.",
+   "patents": {
+    "note": "This is the only patent in the family that has already changed hands between a start-up and an acquirer, which is worth noting when reading the assignee field.",
+    "examples": [
+     {
+      "number": "US 9,668,980 B2",
+      "title": "Encapsulation of messenger RNA",
+      "assignee": "RaNA Therapeutics Inc, now Translate Bio Inc",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9668980B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure polydispersity, not mean size, because the record does not give one",
+    "Hold a transcript at your intended mixing temperature for the intended time and assay integrity afterwards",
+    "Fix the flow-rate ratio and change total flow, then do the opposite, so you know which one the particle follows",
+    "Classify the area for ethanol before the equipment is specified, not after"
+   ],
+   "sources": [
+    "us9668980"
+   ]
+  },
+  {
+   "id": "linear-template-preparation-by-restriction-and-digestion",
+   "name": "Linear template preparation from plasmid by restriction and DNase finishing",
+   "summary": "The quiet step between the two halves of the family. A purified plasmid is cut once by a restriction enzyme to give a linear template that ends where the transcript should end, the enzyme and buffer are removed, and after transcription the same template is destroyed by DNase so that it does not reach the product. It carries no glamour and two of the family's hardest specifications: run-on transcripts and residual DNA.",
+   "unit_ops": [
+    "restriction digestion to completion",
+    "enzyme and buffer removal",
+    "template concentration determination",
+    "transcription",
+    "DNase digestion of the template",
+    "removal of digested fragments"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Universal in mRNA drug substance manufacture, as the template step ahead of transcription"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "This route is characterised almost entirely by what the sources do NOT state. The plasmid record gives plasmid sizes of 5 to 50 kilobases, a preferred 15 to 50, vector backbones of 1 to 3 and a final product at 0.1 to 1.0 mg/ml through a 0.22 or 0.45 micrometre filter, and says nothing about linearisation. The closed-linear-DNA patent names the sequence motifs that define an end - perfect inverted repeats of 14, 22, 24, 42 and 90 base pairs and telomeric arms of 28 - because its whole method is about ends. No source read states a digestion completeness specification, a residual DNA limit or a run-on transcript level."
+   },
+   "strengths": [
+    "Uses only standard enzymes and standard buffers, so it adds no new supply risk",
+    "The end of the transcript is defined by a sequence, which is auditable, rather than by a process condition",
+    "Destroying the template with DNase is a chemical removal rather than a separation, which scales trivially"
+   ],
+   "watch_outs": [
+    "An incomplete digest produces circular template, which produces run-on transcripts, which look like a product rather than an impurity",
+    "Residual DNA is a regulatory specification and no source in this family states a limit or an assay",
+    "The closed linear DNA route exists partly to remove this step altogether, which is a judgement on how fragile it is"
+   ],
+   "failure_modes": [
+    "Digesting to ninety-nine per cent and shipping one per cent of a transcript nobody characterised",
+    "A star-activity cut at a second site, giving a short template and a truncated product",
+    "Carrying DNase into the drug substance"
+   ],
+   "control": "The controlled variable is digestion completeness; the controlled outcomes are run-on transcript content and residual template DNA. No source read publishes a specification for either, so both have to be set from a regulatory expectation rather than from the process literature.",
+   "safety": "Negligible physical hazard. The risk is entirely product quality and it lands two steps downstream of where it is created.",
+   "patents": {
+    "note": "No patent in this family claims linearisation as an invention, which is itself the finding: the step everybody does is the step nobody has published numbers for.",
+    "examples": [
+     {
+      "number": "US 9,109,250 B2",
+      "title": "Production of closed linear DNA",
+      "assignee": "Touchlight Genetics Ltd and Touchlight IP Ltd",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US9109250B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Assay digestion completeness as a release test on the template, not as an in-process observation",
+    "Look for run-on transcripts specifically, because an integrity trace will not separate them from the product",
+    "Set your residual DNA limit and assay before the first engineering batch, since the literature will not give you one",
+    "Compare the cost of this step plus its two specifications against buying a cell-free template"
+   ],
+   "sources": [
+    "us9109250",
+    "us6503738"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The template has to carry no antibiotic resistance marker and no bacterial sequence",
+   "prefer": "cell-free-enzymatic-closed-linear-dna",
+   "why": "It makes the unwanted sequence absent rather than controlled. But ask for the fold amplification and the proportion of correct product first: the patent gives neither, and its worked examples are 20 microlitre reactions against a stated industrial scale of 100 milligrammes."
+  },
+  {
+   "if": "You need kilogramme-scale plasmid at a known cost",
+   "prefer": "ecoli-fed-batch-plasmid-fermentation",
+   "why": "It is the only route with a published yield ladder - shake flask 1.5 to 7 mg/l, batch 3.5 to 50, fed-batch 100 to 230, and 500 to 800 on the best published profile - so a budget can be built against precedent rather than hope."
+  },
+  {
+   "if": "You are transferring a plasmid process to a new product",
+   "prefer": "alkaline-lysis-and-anion-exchange-purification",
+   "why": "Transfer it as a method and not as a recipe. The lysis pH is set 0.1 to 0.2 units below your own plasmid's irreversible denaturation pH, held within 0.05 units, and that threshold has to be titrated for each molecule in 0.1-unit steps."
+  },
+  {
+   "if": "Double-stranded RNA is driving your innate immune signal",
+   "prefer": "ivt-high-magnesium-dsrna-suppression",
+   "why": "A measured 62 per cent reduction from one reagent concentration, 55 millimolar magnesium against 24, with no new unit operation. Re-balance the nucleotides at the same time: the same record calls 20 millimolar of each 'too much'."
+  },
+  {
+   "if": "Cap analogue cost dominates your drug substance cost",
+   "prefer": "ivt-cotranscriptional-capping",
+   "why": "The cap-to-GTP ratio is the lever, published at about 2:1 to 20:1 with 4:1 preferred - but measure capping efficiency at each ratio yourself, because no source in this family publishes one."
+  },
+  {
+   "if": "Your particle size distribution is bimodal and nobody can say why",
+   "prefer": "lnp-encapsulation-by-controlled-impingement",
+   "why": "Start with the pumps. The record specifies pulse-less gear, peristaltic or centrifugal pumps explicitly, and then gives no pump settings, which places the variability exactly where it names it."
+  },
+  {
+   "if": "You are choosing between making the template and buying it",
+   "prefer": "linear-template-preparation-by-restriction-and-digestion",
+   "why": "Cost the step with its two unpublished specifications attached - digestion completeness and residual DNA - because both land in the drug substance and neither has a limit in the process literature."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "What a fed-batch plasmid fermentation actually does above 20 litres",
+   "why_thin": "The patent is titled 'on a manufacturing scale' and every number in it is from a 20 litre stirred tank with 7 litres of batch medium, with 1 litre screening fermenters beside it. Oxygen transfer, mixing time and the acetate limit all change with vessel size and the record says nothing about any of them.",
+   "source": "us9969969"
+  },
+  {
+   "idea": "Capping efficiency, for any transcription route",
+   "why_thin": "It is the most important attribute of an mRNA drug substance and not one of the three transcription records read states a value, a method or a specification. The cap-to-GTP ratio is published to a preferred 4:1 and what that ratio achieves is not.",
+   "source": "us2024110214"
+  },
+  {
+   "idea": "Fold amplification and proportion of correct product for the cell-free route",
+   "why_thin": "The patent publishes template inputs down to 40 picogrammes and an industrial output of at least 100 milligrammes and never connects the two. Without a fold figure the route cannot be costed against a fermentation at all.",
+   "source": "us9109250"
+  },
+  {
+   "idea": "Polydispersity index for lipid nanoparticle formulation",
+   "why_thin": "The formulation patent gives particle size distributions, encapsulation efficiency and recovery as numeric ranges and describes polydispersity only as 'homogeneous', although it is a release attribute on every approved product in this class.",
+   "source": "us9668980"
+  },
+  {
+   "idea": "Specific energy, or any energy figure, per gramme of nucleic acid",
+   "why_thin": "Sixth family running with this hole, after detergents, lubricants, glass, flexible packaging and botanical extraction. Nothing in this family publishes an energy figure for a fermentation, a chromatography train, a transcription reaction or an ethanol removal step.",
+   "source": "us6503738"
+  },
+  {
+   "idea": "A residual DNA or run-on transcript specification",
+   "why_thin": "Both are consequences of the linearisation step and both are release attributes, and no source read states a limit, an assay or a typical value for either. The plasmid patent does publish chromosomal DNA below 1 per cent and RNA at 0.2 per cent, so the vocabulary exists; it has simply not been applied to the mRNA side.",
+   "source": "us6503738"
+  },
+  {
+   "idea": "Cost per gramme, anywhere in the family",
+   "why_thin": "The cell-free patent calls the fermentation route more costly and gives no figure. No other source mentions cost at all, in a family whose raw materials include two concentrated enzymes and a single-source cap analogue.",
+   "source": "us9109250"
+  }
+ ],
+ "source_list": {
+  "us9969969": {
+   "title": "Fed-batch fermentation process and culture medium for the production of plasmid DNA in E. coli on a manufacturing scale (US 9,969,969 B2)",
+   "publisher": "Boehringer Ingelheim RCV GmbH and Co KG, via Google Patents",
+   "date": "2018-05-15",
+   "url": "https://patents.google.com/patent/US9969969B2/en"
+  },
+  "us6503738": {
+   "title": "Method of plasmid DNA production and purification (US 6,503,738 B1)",
+   "publisher": "Cobra Therapeutics Ltd, via Google Patents",
+   "date": "2003-01-07",
+   "url": "https://patents.google.com/patent/US6503738B1/en"
+  },
+  "us9109250": {
+   "title": "Production of closed linear DNA (US 9,109,250 B2)",
+   "publisher": "Touchlight Genetics Ltd and Touchlight IP Ltd, via Google Patents",
+   "date": "2015-08-18",
+   "url": "https://patents.google.com/patent/US9109250B2/en"
+  },
+  "us2024110214": {
+   "title": "RNA manufacturing (US 2024/0110214 A1)",
+   "publisher": "BioNTech SE, via Google Patents",
+   "date": "2024-04-04",
+   "url": "https://patents.google.com/patent/US20240110214A1/en"
+  },
+  "wo2022248565": {
+   "title": "Method to reduce double stranded RNA by-product formation (WO 2022/248565 A1)",
+   "publisher": "Etherna Immunotherapies NV, via Google Patents",
+   "date": "2022-12-01",
+   "url": "https://patents.google.com/patent/WO2022248565A1/en"
+  },
+  "us9668980": {
+   "title": "Encapsulation of messenger RNA (US 9,668,980 B2)",
+   "publisher": "RaNA Therapeutics Inc, now Translate Bio Inc, via Google Patents",
+   "date": "2017-06-06",
+   "url": "https://patents.google.com/patent/US9668980B2/en"
+  }
+ }
+}
