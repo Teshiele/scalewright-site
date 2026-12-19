@@ -1,0 +1,127 @@
+{
+ "slug": "motif-foodworks-hemami",
+ "title": "Motif FoodWorks: a fermentation ingredient business that raised 345 million dollars and was closed by a patent, not by a process",
+ "org": "Motif FoodWorks, Inc., spun out of Ginkgo Bioworks, and Impossible Foods Inc. as plaintiff",
+ "tech": "HEMAMI, a bovine myoglobin heme ingredient produced by fermentation from a modified strain of Pichia pastoris, sold to other brands as a plant-based meat flavour ingredient",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2022–2024",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "market",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "ip",
+  "money",
+  "customers"
+ ],
+ "summary": "Two court records bracket this one. The first is the complaint Impossible Foods filed in the United States District Court for the District of Delaware on 9 March 2022, case 1:22-cv-00311-UNA, asserting US Patent 10,863,761, \"Methods and Compositions for Consumables\", issued 15 December 2020. The complaint names an \"Infringing Burger\" containing Motif's HEMAMI ingredient, and it builds its manufacturing allegation out of Motif's own regulatory filing: the GRAS notice of April 2021 states that the myoglobin is \"produced by fermentation from a modified strain of Pichia pastoris\", and the complaint alleges on information and belief that HEMAMI contains that preparation. The asserted claim covers a muscle replica containing 0.1 to 5 per cent heme-containing protein, which is a composition range rather than a method, so a competitor cannot design around it by changing how the molecule is made. The second record is the Federal Circuit's order of 29 October 2024 in appeals 2024-2217 and 2024-2267, from Patent Trial and Appeal Board proceeding IPR2023-00206, which dismisses the appeal and cross-appeal by agreement of the parties under Rule 42(b), each side bearing its own costs. Between those two dates the business ended. A trade report of 9 September 2024 states that Motif told employees it was winding down with a skeleton staff, that it sold its heme business to Impossible Foods, and that it had secured 345 million dollars including a 226 million dollar Series B. So the appellate paperwork closing the dispute was entered about seven weeks after the company that was defending it had already decided to stop.",
+ "timeline": [
+  [
+   "15 December 2020",
+   "US Patent 10,863,761, \"Methods and Compositions for Consumables\", issues to Impossible Foods."
+  ],
+  [
+   "Early 2019",
+   "Motif FoodWorks is spun out of Ginkgo Bioworks in Boston, per the complaint."
+  ],
+  [
+   "April 2021",
+   "Motif submits a GRAS notice stating that its myoglobin is produced by fermentation from a modified strain of Pichia pastoris."
+  ],
+  [
+   "December 2021",
+   "Motif shows product at the Plant-Based World Expo in New York, which the complaint cites as a public use of the accused ingredient."
+  ],
+  [
+   "9 March 2022",
+   "Impossible Foods files its complaint in the District of Delaware, case 1:22-cv-00311-UNA, asserting at least the 761 patent against an imitation burger containing HEMAMI."
+  ],
+  [
+   "2023",
+   "Patent Trial and Appeal Board proceeding IPR2023-00206 is instituted on the asserted patent, per the Federal Circuit's later order."
+  ],
+  [
+   "Early September 2024",
+   "A settlement is announced; a trade report of 9 September 2024 states that Motif has told employees the business is winding down and has sold its heme business to Impossible Foods."
+  ],
+  [
+   "29 October 2024",
+   "The Federal Circuit dismisses appeals 2024-2217 and 2024-2267 from IPR2023-00206 by agreement of the parties, each side bearing its own costs, in a nonprecedential order."
+  ]
+ ],
+ "lessons": [
+  "A composition claim is a different kind of obstacle from a method claim. The asserted claim covers a replica containing 0.1 to 5 per cent heme-containing protein, so a different organism, a different fermentation and a different purification all still land inside it. Read whether the claim in your way is about what the product contains or about how you make it, because only one of those can be engineered around.",
+  "The regulatory filing that lets you sell is also a sworn public description of how you make it. Impossible's manufacturing allegation rests on Motif's own GRAS notice naming a modified strain of Pichia pastoris. Anything you must disclose to a regulator is available to a plaintiff.",
+  "Three hundred and forty-five million dollars of capital did not buy a path through one patent. Scale-up risk registers are full of process and plant risk and often carry freedom to operate as a line item with a lawyer's name beside it; here it was the only thing that mattered.",
+  "The litigation outlived the company by seven weeks. The appellate order dismissing the appeals by agreement is dated 29 October 2024, and the wind-down had been reported on 9 September. A case ends on the docket long after it has ended in the business, so dates on a docket are a poor measure of when a programme stopped.",
+  "An ingredient sold to other brands has two sets of buyers to lose at once. The complaint names a restaurant partnership and a trade-show launch, and a customer that has to defend a supplier's patent position is a customer that can leave cheaply."
+ ],
+ "questions": [
+  "Is the claim that stands in our way a composition claim or a method claim, and have we had that answered in writing rather than assumed?",
+  "What have we told a regulator about how we make this, and would we be content for a plaintiff to read it?",
+  "If our only route past a blocking patent is a licence, what is our plan if the holder is also our largest potential competitor?",
+  "Which of our customers would have to take a position in a dispute between us and an incumbent, and have we asked them what they would do?",
+  "What fraction of our raised capital is reserved for defending the right to sell at all, as against building the ability to make at all?"
+ ],
+ "chapters": [
+  12,
+  16,
+  17
+ ],
+ "sources": [
+  {
+   "title": "Complaint, Impossible Foods Inc. v. Motif FoodWorks, Inc., case 1:22-cv-00311-UNA",
+   "publisher": "United States District Court for the District of Delaware",
+   "date": "2022-03-09",
+   "url": "https://news.justia.com/wp-content/uploads/2022/03/Impossible-Foods-Inc.-v.-Motif-Foodworks-Inc.-Complaint.pdf"
+  },
+  {
+   "title": "Order dismissing appeals 2024-2217 and 2024-2267, Impossible Foods Inc. v. Motif Foodworks, Inc., from IPR2023-00206",
+   "publisher": "United States Court of Appeals for the Federal Circuit",
+   "date": "2024-10-29",
+   "url": "https://cafc.uscourts.gov/opinions-orders/24-2217.ORDER.10-29-2024_2410624.pdf"
+  },
+  {
+   "title": "Days after settling Impossible Foods lawsuit, Hemami maker Motif FoodWorks is shutting down",
+   "publisher": "Green Queen",
+   "date": "2024-09-09",
+   "url": "https://www.greenqueen.com.hk/motif-foodworks-shuts-down-impossible-foods-lawsuit-hemami/"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "Motif FoodWorks",
+  "HEMAMI",
+  "Impossible Foods",
+  "heme",
+  "myoglobin",
+  "Pichia pastoris",
+  "Ginkgo Bioworks",
+  "patent infringement",
+  "freedom to operate",
+  "GRAS notice",
+  "inter partes review",
+  "precision fermentation"
+ ],
+ "lesson": "A composition claim covering 0.1 to 5 per cent heme protein could not be designed around, and 345 million dollars of capital ended in a wind-down seven weeks before the appeal was formally dismissed.",
+ "metrics": {
+  "nameplate": "not-built",
+  "capital_raised_usd_m": 345,
+  "public_money": "no",
+  "note": "THE COURT RECORDS CARRY THE DATES AND THE CLAIM SCOPE; NEITHER CARRIES A PRODUCTION FIGURE. The complaint of 9 March 2022 (District of Delaware, case 1:22-cv-00311-UNA) asserts US 10,863,761, issued 15 December 2020, and the asserted claim covers a muscle replica containing 0.1 to 5 per cent heme-containing protein. It names no capacity, no titre, no plant and no cost: the only quantities in it are the claim range, a reference to \"hundreds of millions of dollars\" invested by the plaintiff, and quoted third-party remarks about \"tens of millions\" needed to build the technology and a \"$2 billion company\". The Federal Circuit order of 29 October 2024 carries no figure at all beyond its own appeal numbers and the direction that each side bear its own costs. capital_raised_usd_m 345 and the 226 million dollar Series B inside it come from the trade report of 9 September 2024 and are therefore the weakest number here; the same report gives NO HEADCOUNT and names NO MANUFACTURING PARTNER, and attributes its account to an anonymous source rather than to a company statement, so nothing about the wind-down is coded beyond the outcome itself. public_money is coded no on the ABSENCE of any grant or award in all three sources, which is weak evidence of the same kind recorded on CPH2 and Bolt Projects. NO CAPACITY, NO TITRE, NO YIELD, NO COST PER KILOGRAM AND NO PLANT COST EXISTS ANYWHERE IN THE PUBLIC RECORD READ, which is itself the point: the company's whole technical performance is undocumented and its legal position is documented to the page. The GRAS notice named in the complaint was not fetched; it is cited here only as the complaint describes it."
+ }
+}
