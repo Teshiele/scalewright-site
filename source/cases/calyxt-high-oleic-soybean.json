@@ -1,0 +1,110 @@
+{
+ "slug": "calyxt-high-oleic-soybean",
+ "title": "Calyxt: a gene-edited soybean that launched, then gave up the supply chain it was sold on",
+ "org": "Calyxt, Inc.",
+ "tech": "Gene-edited high oleic soybean grown under contract and sold as oil and meal",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "2019-2022",
+ "stage": "first-plant",
+ "gate": "D",
+ "outcome": "pivoted",
+ "failures": [
+  "unit-economics",
+  "feedstock",
+  "market",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "summary": "Calyxt launched the first gene-edited food crop sold in the United States, a high oleic soybean, in the first quarter of 2019, under a vertically integrated model in which it contracted the acres, had the grain processed and sold the oil and meal itself. In August 2020, eighteen months after launch, it announced it was winding down that vertically integrated line, and the wind-down ended in late 2021 with a final sale of grain to a large soybean processor. The science reached the market; the supply chain did not pay for itself.",
+ "timeline": [
+  [
+   "Q1 2019",
+   "First commercial sales of the high oleic soybean, under a vertically integrated and licensing model."
+  ],
+  [
+   "August 2020",
+   "Announces the wind-down of the vertically integrated soybean product line."
+  ],
+  [
+   "Q3 2021",
+   "Enters a research collaboration with an Asian food ingredient manufacturer on a soybean producing a palm oil alternative."
+  ],
+  [
+   "Late 2021",
+   "Wind-down completed with final soybean grain sales to a large soybean processor."
+  ],
+  [
+   "Q4 2022",
+   "First $100 thousand milestone achieved on the ingredient collaboration."
+  ],
+  [
+   "31 December 2022",
+   "Cash and equivalents $3.4 million; net loss for the year $16.9 million; 48 employees."
+  ],
+  [
+   "31 January 2023",
+   "28 full-time employees."
+  ],
+  [
+   "March 2023",
+   "Form 10-K states substantial doubt about the ability to continue as a going concern."
+  ]
+ ],
+ "lessons": [
+  "Launching first is not the same as being able to supply: Calyxt reached the market ahead of everyone and withdrew from its own supply chain eighteen months later.",
+  "A vertically integrated model for a crop means contracting acres, paying for processing and finding buyers, three businesses added to the one you set out to run.",
+  "Withdrawing to licensing is a different company with different economics, not a smaller version of the same one. Calyxt stated it would not invest further in its other soybean candidates until licensee customers were contracted.",
+  "Count the headcount as well as the cash: 48 employees at the end of December became 28 at the end of January."
+ ],
+ "questions": [
+  "If we integrate forward, which of the added businesses are we actually equipped to run?",
+  "What would make us withdraw from our own supply chain, and would we know early enough to do it cheaply?",
+  "Is our fallback a licensing business, and have we tested whether anyone will pay the licence?",
+  "Does our plan assume processing capacity we neither own nor have contracted?"
+ ],
+ "chapters": [
+  5,
+  9,
+  13
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "note": "Read from the company's own Form 10-K for 2022 (filed March 2023). **NO PLANT COST IS CODED BECAUSE THERE WAS NO PLANT: the model was vertically integrated through contracted acres and third-party processing, and the filing states no processing facility of its own.** The figures it does state for the year: cash and equivalents $3.4 million at 31 December 2022, net loss $16.9 million, operating cash used $19.4 million, 48 employees at 31 December 2022 of whom 30 in research and development, and 28 full-time employees a month later at 31 January 2023. **THE DATES ARE THE CASE: commercial launch in the first quarter of 2019, the wind-down announced in August 2020, completed in late 2021 with a final grain sale to a large soybean processor.** Eighteen months from first sale to the decision to stop. The filing states NO contracted acreage, NO processed or sold volumes beyond that final sale, NO impairment or write-off amount for the wind-down and NO government funding, so public_money is left out rather than coded no. The going-concern conclusion is tied to the Cibus transactions not completing and no alternative financing being secured; the company states it believed it had cash through the end of the second quarter of 2023 including interim funding from Cibus. The two $100 thousand milestones on the ingredient collaboration are the only revenue figures in the record and are too small to code as capital. CIK 1705843."
+ },
+ "sources": [
+  {
+   "title": "Form 10-K for the fiscal year ended December 31, 2022",
+   "publisher": "Calyxt, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2023-03",
+   "url": "https://www.sec.gov/Archives/edgar/data/1705843/000119312523058346/d425657d10k.htm"
+  },
+  {
+   "title": "Calyno High Oleic Soybean Oil is the first ever gene-edited food product commercially available in the US (Exhibit 99.1)",
+   "publisher": "Calyxt, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2019",
+   "url": "https://www.sec.gov/Archives/edgar/data/1705843/000115752319001130/a51981253_ex991.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "gene editing",
+  "soybean",
+  "high oleic",
+  "vertical integration",
+  "licensing",
+  "food ingredients",
+  "going concern",
+  "supply chain"
+ ],
+ "lesson": "Launching first is not the same as being able to supply, and withdrawing to licensing is a different company rather than a smaller one.",
+ "topics": [
+  "money",
+  "customers"
+ ]
+}
