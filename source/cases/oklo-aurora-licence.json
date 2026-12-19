@@ -1,41 +1,110 @@
 {
  "slug": "oklo-aurora-licence",
- "title": "Oklo Aurora: a licence application denied for missing information",
- "org": "Oklo Power",
- "tech": "Aurora compact fast reactor",
+ "title": "Oklo Aurora: a licence application denied for missing information, not for being unsafe",
+ "org": "Oklo Power LLC, a subsidiary of Oklo Inc.",
+ "tech": "Aurora compact fast reactor, a microreactor proposed for Idaho National Laboratory",
  "sector": "nuclear",
  "country": "United States",
- "years": "2020–2022",
+ "years": "2020\u20132022",
  "stage": "pilot-decision",
  "gate": "C",
- "gates_at_risk": ["B", "C"],
+ "gates_at_risk": [
+  "C"
+ ],
  "outcome": "too-early",
- "failures": ["policy"],
- "roles": ["policy", "cto-founder", "board", "engineer"],
- "topics": [],
- "summary": "Oklo Power applied to the US Nuclear Regulatory Commission for a combined licence for its Aurora compact fast reactor in Idaho, the first such application for a non-light-water reactor of its kind. On 6 January 2022 the NRC denied the application without prejudice for lack of information, making no safety findings either way. The regulator named significant information gaps in the description of Aurora's potential accidents and in the classification of safety systems and components. The company was told it may reapply in the future.",
+ "failures": [
+  "policy",
+  "timing"
+ ],
+ "roles": [
+  "scientist",
+  "cto-founder",
+  "engineer",
+  "investor",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Oklo Power submitted a custom combined licence application to the US Nuclear Regulatory Commission on 11 March 2020 to build and operate one Aurora microreactor at Idaho National Laboratory, the first such application for a compact fast reactor. On 6 January 2022 the NRC denied it, without prejudice, under the rule covering denial of an application for failure to supply information. The regulator made no safety findings about the design. The reason was that Oklo had repeatedly failed to provide the information needed to complete even the first step of the review of its maximum credible accident analysis and its safety classification of structures, systems and components. Responses filed in October 2020 lacked sufficient technical detail, and two topical reports submitted in 2021 were judged conceptual in nature and did not adequately describe Oklo's methodologies, leaving the staff unable even to set a schedule for a detailed technical review. The NRC's director of nuclear reactor regulation said the gaps prevented further review activities. Oklo was free to resubmit with additional information.",
  "timeline": [
-  ["2020", "Combined licence application filed for the Aurora reactor in Idaho."],
-  ["6 January 2022", "NRC denies the application without prejudice for lack of information (News Release 22-002)."]
+  [
+   "11 March 2020",
+   "Oklo Power submits a custom combined licence application for one Aurora reactor at Idaho National Laboratory (docket 52-049)."
+  ],
+  [
+   "30 October 2020",
+   "Oklo's responses to the NRC's requests for additional information are found to lack sufficient technical detail."
+  ],
+  [
+   "2021",
+   "Two topical reports are submitted; the NRC finds them conceptual and insufficient to describe the methodologies."
+  ],
+  [
+   "6 January 2022",
+   "The NRC denies the application without prejudice for failure to supply information, making no safety findings on the design."
+  ],
+  [
+   "11 January 2022",
+   "The denial is published in the Federal Register, with a deadline of 10 February 2022 for any hearing request."
+  ]
  ],
  "lessons": [
-  "A regulator can stop a project without ever reaching a view on whether the technology is safe.",
-  "Accident analysis and safety classification are deliverables with a format, not a narrative you write at the end.",
-  "Being first through a regulatory route means you also pay to define it."
+  "A regulator can stop a project without ever judging the technology. Oklo was not told its reactor was unsafe; it was told the application was incomplete.",
+  "Being first through a regulatory route means you are also writing the methodology, and a conceptual description of a method is not a method.",
+  "Repeated requests for additional information are a schedule risk and a signal. Two years passed without the first review step being completed.",
+  "Denial without prejudice is a reset, not an ending, but it is paid for in time, which is the one input a first-of-a-kind project cannot buy back."
  ],
  "questions": [
-  "Has anyone taken this exact regulatory route before, and if not, who is paying for the learning?",
-  "Does our accident analysis cover every sequence the regulator will ask about, in the form they expect it?",
-  "Which safety systems and components have we classified, and on what written basis?"
+  "Does our submission answer the regulator's questions, or restate our concept in more detail?",
+  "Can we show a worked accident analysis and a safety classification, with the method behind each, rather than an approach to producing them?",
+  "How many rounds of requests for additional information have we had, and is the gap closing?",
+  "What does a two-year regulatory reset do to our funding runway and our team?"
  ],
- "lesson": "A regulator can stop a project without ever reaching a view on whether the technology is safe.",
- "chapters": [10, 20, 16],
- "tools": ["checklists", "decision-paper"],
- "keywords": ["NRC", "combined licence", "advanced reactor", "accident analysis", "safety classification", "regulatory", "first of a kind licensing"],
+ "lesson": "A regulator can stop you for an incomplete application without ever judging whether your technology works.",
+ "chapters": [
+  12,
+  13,
+  16
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "Oklo",
+  "Aurora",
+  "NRC",
+  "combined licence application",
+  "microreactor",
+  "fast reactor",
+  "Idaho National Laboratory",
+  "maximum credible accident",
+  "regulatory denial",
+  "advanced nuclear"
+ ],
  "sources": [
-  {"title": "NRC Denies Oklo Combined License Application for Lack of Information; Company May Reapply in the Future", "publisher": "US Nuclear Regulatory Commission", "date": "2022-01-06", "url": "https://www.nrc.gov/docs/ML2200/ML22006A267.pdf"},
-  {"title": "NRC denies Oklo licence application", "publisher": "World Nuclear News", "date": "2022-01-07", "url": "https://world-nuclear-news.org/Articles/NRC-denies-Oklo-licence-application"}
+  {
+   "title": "NRC Denies Oklo Combined License Application (NRC News No. 22-002)",
+   "publisher": "US Nuclear Regulatory Commission",
+   "date": "2022-01-06",
+   "url": "https://www.nrc.gov/docs/ML2200/ML22006A267.pdf"
+  },
+  {
+   "title": "Oklo Power LLC, a subsidiary of Oklo Inc.; Oklo Aurora Combined License Application Idaho National Laboratory (87 FR 1441)",
+   "publisher": "US Federal Register, Nuclear Regulatory Commission",
+   "date": "2022-01-11",
+   "url": "https://regulations.justia.com/regulations/fedreg/2022/01/11/2022-00339.html"
+  },
+  {
+   "title": "NRC denies Oklo licence application",
+   "publisher": "World Nuclear News",
+   "date": "2022-01-07",
+   "url": "https://world-nuclear-news.org/Articles/NRC-denies-Oklo-licence-application"
+  }
  ],
- "checked": "2026-12-16",
- "gate_note": "The decision was made on the completeness of the application, not on the reactor."
+ "checked": "2026-12-19",
+ "metrics": {
+  "note": "NO COST, NO CAPACITY AND NO OUTPUT FIGURE EXISTS FOR THIS PROJECT, because nothing was built: the application was denied before construction. The only quantities the primary record states are CLOCK FIGURES, and they are the useful ones. NRC News Release 22-002 of 6 January 2022: the combined licence application was submitted on 11 March 2020 and accepted for review on 5 June 2020; Oklo submitted reports in July 2021 and supplemented them in October 2021; the denial came 'almost 22 months' after submission. The NRC states it issued 'MULTIPLE' requests for additional information AND GIVES NO COUNT, and states no review hours and no fee. The two information gaps are named and not quantified: a description of Aurora's potential accidents, and the classification of safety systems and components. The release says the denial 'is based on Oklo's failure to provide information on several key topics' and that 'the NRC's action makes no safety findings regarding the Aurora design'. MERGED FROM A DUPLICATE RECORD (oklo-aurora-nrc-denial) CREATED 16 DEC 2026 AND DELETED 19 DEC 2026: the two records described the same application and the same denial with different gates (C and B) and different summaries."
+ }
 }
