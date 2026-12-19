@@ -1,0 +1,100 @@
+{
+ "slug": "sizewell-c-replica",
+ "title": "Sizewell C: a second plant bought as a replica of the first",
+ "org": "Sizewell C Ltd, UK Government, EDF",
+ "tech": "Two EPR reactors replicating Hinkley Point C",
+ "sector": "nuclear",
+ "country": "United Kingdom",
+ "years": "2020–2026",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "financing",
+  "policy"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "tools": [
+  "decision-paper",
+  "tea"
+ ],
+ "summary": "Britain took a final investment decision on Sizewell C in July 2025 and bought it explicitly as a copy. The government's own business case puts more than 80 per cent of the project's scope cost as replicated from Hinkley Point C, keeps the same supply chain and manufacturing partners, and cites one measured number from the first plant as the evidence that copying works: key activities on Hinkley Point C Unit 2 were delivered 30 per cent faster than on Unit 1. The announcement claims the second plant is around 20 per cent cheaper than the first. What the public record does not contain is a construction duration, a first-power year, or a quantified saving attributable to replication - only a statement that it should significantly reduce the risk of cost and schedule overruns.",
+ "timeline": [
+  [
+   "2020–2022",
+   "The Sizewell C deal is structured and the Nuclear Energy (Financing) Act puts a regulated asset base model in place, which is what lets consumers pay during construction."
+  ],
+  [
+   "22 July 2025",
+   "Final investment decision announced. Target construction cost around GBP 38 billion in 2024 prices, government taking an initial 44.9 per cent stake, with La Caisse 20, Centrica 15, EDF 12.5 and Amber Infrastructure an initial 7.6 per cent."
+  ],
+  [
+   "January 2026",
+   "The first domestic consumer contribution is collected through the nuclear Regulated Asset Base levy, during construction rather than after it."
+  ],
+  [
+   "February 2026",
+   "The summary business case is published, stating that more than 80 per cent of scope cost is replicated from Hinkley Point C and that Unit 2 key activities there ran 30 per cent faster than Unit 1."
+  ]
+ ],
+ "lessons": [
+  "A second plant's case is made of measurements from the first. The one number carried across here is Unit 2 running 30 per cent faster than Unit 1 on key activities.",
+  "Replication is a scope decision before it is a cost decision: the business case counts the share of scope cost replicated, not the share of drawings reused.",
+  "Keeping the first plant's supply chain and manufacturing partners is part of the copy. A replica built by different hands is not a replica.",
+  "A claimed saving and a justified saving are different things. The announcement says around 20 per cent cheaper; the business case quantifies no saving at all and argues only that risk is reduced.",
+  "Who carries the overrun is settled before the first concrete. Here it is split by thresholds, with investor returns cut between them and a government package above the top one."
+ ],
+ "questions": [
+  "What share of our second plant's scope cost is genuinely replicated, and who measured it?",
+  "Which activities ran faster the second time at our first plant, and by how much?",
+  "Are the same suppliers and the same factories building the second one?",
+  "What is our overrun mechanism, and at what cost does each party start to lose?",
+  "What are we claiming as a saving that we cannot yet justify?"
+ ],
+ "lesson": "A replica is only as good as the measurements taken on the original.",
+ "chapters": [
+  10,
+  11
+ ],
+ "keywords": [
+  "Sizewell C",
+  "Hinkley Point C",
+  "EPR",
+  "replication",
+  "regulated asset base",
+  "second plant",
+  "nuclear"
+ ],
+ "gate_note": "Gate E asks whether the first plant has taught you enough to build the second. This is the rare case where a government published the answer: more than 80 per cent of scope cost replicated, the same supply chain retained, and a measured 30 per cent speed-up between Unit 1 and Unit 2 at the first plant. It is also where the limits of that answer are visible, because no construction duration and no first-power year is stated and the replication saving is not quantified anywhere in the business case.",
+ "sources": [
+  {
+   "title": "Sizewell C gets green light with final investment decision",
+   "publisher": "Department for Energy Security and Net Zero, GOV.UK",
+   "date": "2025-07-22",
+   "url": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision"
+  },
+  {
+   "title": "Sizewell C Project: summary business case",
+   "publisher": "Department for Energy Security and Net Zero, GOV.UK",
+   "date": "2026-02-01",
+   "url": "https://assets.publishing.service.gov.uk/media/699c31f48eef11b95e49bfed/summary-business-case-sizewell-c.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Money is in pounds and NOT converted, so no USD metric is coded. Target construction cost around GBP 38 billion in 2024 prices, with total equity and debt available stated as exceeding that figure as a taxpayer safeguard. Equity at FID: government 44.9 per cent initially, La Caisse 20, Centrica 15 (GBP 1.3 billion), EDF 12.5, Amber Infrastructure an initial 7.6, a proposed GBP 5 billion debt guarantee from Bpifrance Assurance Export and most of the debt from the National Wealth Fund. Capacity up to 3.2 GW, with 6.5 GW cited for Sizewell C and Hinkley Point C together; the announcement gives no MW at all and expresses output as the equivalent of 6 million homes. Consumers pay about GBP 1 a month on a typical bill during construction, starting January 2026, and the announcement separately estimates system savings of about GBP 2 billion a year once operational, which is a system figure and not a bill. Jobs: 10,000 directly at peak construction, 1,500 apprenticeships, 70 per cent of construction value to British businesses, about 3,500 UK companies in the supply chain. THE REPLICATION NUMBERS ARE THE POINT: more than 80 per cent of scope cost replicated from Hinkley Point C, the same supply chain and manufacturing partners retained, and HPC Unit 2 key activities delivered 30 per cent faster than Unit 1. The announcement's 'around 20 per cent cheaper than Hinkley Point C' is NOT quantified or justified in the business case, which says only that replication should significantly reduce the risk of cost and schedule overruns. NO construction duration, NO first-power year beyond the mid-to-late 2030s, and no contingency figure are published, although contingency is stated to have been informed by Monte Carlo analysis, scenario-based modelling, estimating uncertainty and quantitative schedule risk analysis. No delay or cost growth is coded because the plant is not built."
+ }
+}
