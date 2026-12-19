@@ -43,6 +43,9 @@ export function search(q, k1 = 1.4, b = 0.75) {
   return [...sc.entries()].sort((a, b2) => b2[1] - a[1]);
 }
 
+// How many passages of one book chapter may take a seat in the book quota.
+const BOOK_PER_CHAPTER = 1;
+
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
 export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
@@ -97,7 +100,7 @@ export function retrieve(query, context, routeJob, seat) {
     if (pins.length) for (const [i] of pins) push(i);
     else CH.forEach((c, i) => { if (c.kind === 'patent' && c.family === fam && c.url.includes('#') && forSeat(c) && picked.length < 28) push(i); });
   }
-  const used = {};
+  const used = {}, perPage = {};
   // Plant and patent passages are long and narrow: take them from the general ranking only when they rank
   // near the top, so a question about dust explosions does not spend its budget on an electrolyser.
   const rankOf = new Map(ranked.map(([i], k) => [i, k]));
@@ -108,6 +111,14 @@ export function retrieve(query, context, routeJob, seat) {
     if (kind === 'scope' && seat && CH[i].seat !== seat) continue;
     if (kind === 'patent' && !forSeat(CH[i])) continue;
     if ((used[kind] || 0) >= (quota[kind] || 0)) continue;
+    // Spread the book seats across chapters. Several chunks of one chapter used to take several seats,
+    // which pushed the chapter that answered the question out of the quota and made the ranking turn on
+    // ties a fraction of a per cent apart, so adding an unrelated page anywhere in the library moved it.
+    if (kind === 'book') {
+      const page = CH[i].url.split('#')[0];
+      if ((perPage[page] || 0) >= BOOK_PER_CHAPTER) continue;
+      perPage[page] = (perPage[page] || 0) + 1;
+    }
     used[kind] = (used[kind] || 0) + 1; push(i);
     if (picked.length >= 32) break; // the 48k character budget below still caps the total
   }
