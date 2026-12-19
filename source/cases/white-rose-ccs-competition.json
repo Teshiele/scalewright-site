@@ -1,0 +1,120 @@
+{
+ "slug": "white-rose-ccs-competition",
+ "title": "White Rose: the carbon capture plant whose funder says the technology was fine",
+ "org": "Capture Power Limited (Alstom Power, Drax and BOC) with National Grid, under the UK Department of Energy and Climate Change's CCS Commercialisation Programme",
+ "tech": "Oxyfuel combustion in a purpose-built supercritical coal unit, with CO2 piped 165 km and injected into a saline formation under the North Sea",
+ "sector": "chemicals",
+ "country": "United Kingdom",
+ "years": "2012-2016",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "B",
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "policy",
+  "partner",
+  "timing"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "White Rose was to be a 448 MW gross coal unit at Selby in North Yorkshire capturing about 2 million tonnes of CO2 a year by oxyfuel combustion, with National Grid building a 165 km pipeline and an offshore injection platform into a new saline store. Eight bids went in during July 2012; White Rose was picked as a preferred project in March 2013 and signed its front-end engineering design contract in December 2013. In November 2015, one month before final bids were due, HM Treasury withdrew the one billion pounds of capital, and the project said it would not proceed. The interesting part is what the two primary records say afterwards. The National Audit Office reported that White Rose had found no partner willing to carry the storage risks, could not agree how to share cross-chain risk with the other parties, and could not find lenders or investors who would accept the risk allocation the Department had written, so that it could not have bid on the original basis and was unlikely to reach construction. Four months later the Department's own Permanent Secretary told the Public Accounts Committee that the competition was ended by a funding decision and not by the projects not being viable. Both statements are on the public record and they cannot both be the whole story.",
+ "timeline": [
+  [
+   "July 2012",
+   "Eight bids are submitted into the second CCS competition, launched that year."
+  ],
+  [
+   "March 2013",
+   "White Rose is selected as a preferred project."
+  ],
+  [
+   "December 2013",
+   "The front-end engineering design contract is signed, with pre-development support of up to 55.5 million pounds at 75 per cent of costs."
+  ],
+  [
+   "November 2015",
+   "HM Treasury withdraws the one billion pounds of capital at the spending review, a month before final bids are due; White Rose says it will not proceed."
+  ],
+  [
+   "January 2016",
+   "The Department formally closes the competition."
+  ],
+  [
+   "20 January 2017",
+   "The National Audit Office reports that White Rose could not place the storage and cross-chain risks and was unlikely to reach construction."
+  ],
+  [
+   "30 March 2017",
+   "The Department tells the Public Accounts Committee that the competition was ended by a funding decision, not by the projects not being viable."
+  ]
+ ],
+ "lessons": [
+  "Read the funder's audit and the funder's evidence together: here one says the project could not have bid and the other says the projects were viable, and only one of them is the version a board will be told.",
+  "A first plant is a chain, not a plant. White Rose was stopped by the terms on a store and a pipeline it did not own, and no amount of capture engineering would have changed that.",
+  "Front-end engineering design money is not an option on a project: 52 million pounds of it bought drawings and no right to build.",
+  "A capital commitment that can be withdrawn a month before bids are due is a schedule risk, whatever the technology does."
+ ],
+ "questions": [
+  "Which risks in our project belong to a party we do not control, and has anyone agreed in writing to carry them?",
+  "If the headline funding disappeared tomorrow, at what point in the programme would we be standing?",
+  "Who has actually said they will lend against this risk allocation, and on what terms?",
+  "What will the public record say went wrong, and is it the same as what we would say?"
+ ],
+ "chapters": [
+  10,
+  19,
+  22
+ ],
+ "sources": [
+  {
+   "title": "Carbon Capture and Storage: the second competition for government support (HC 950, Session 2016-17)",
+   "publisher": "National Audit Office",
+   "date": "2017-01-20",
+   "url": "https://www.nao.org.uk/wp-content/uploads/2017/01/Carbon-Capture-and-Storage-the-second-competition-for-government-support.pdf"
+  },
+  {
+   "title": "Oral evidence: Carbon Capture and Storage, HC 1036",
+   "publisher": "House of Commons Committee of Public Accounts",
+   "date": "2017-03-30",
+   "url": "https://committees.parliament.uk/oralevidence/6895/html"
+  },
+  {
+   "title": "Sixty-fourth Report: Carbon Capture and Storage (HC 1036, Session 2016-17)",
+   "publisher": "House of Commons Committee of Public Accounts",
+   "date": "2017-04-28",
+   "url": "https://api.parliament.uk/committees/publications/14655"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "carbon capture",
+  "oxyfuel",
+  "White Rose",
+  "Drax",
+  "Selby",
+  "CCS competition",
+  "front-end engineering design",
+  "cross-chain risk",
+  "storage liability",
+  "National Audit Office",
+  "Public Accounts Committee",
+  "final investment decision"
+ ],
+ "lesson": "A first plant that depends on a pipeline and a store it does not own is only as fundable as the worst term in the chain.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Money is left in pounds sterling because neither primary record gives an exchange date, so no US dollar figure is coded and the first cost estimate field is not used. From the National Audit Office report of 20 January 2017: 448 MW gross, about 2 million tonnes of CO2 a year, a 165 km pipeline, a store of about 520 million tonnes capacity, an indicative construction cost of 2 to 2.5 billion pounds and commissioning expected in 2020. Pre-development support was up to 55.5 million pounds at 75 per cent of costs and White Rose received 52 million, including 1.3 million of extra costs because its work was unfinished when the competition closed, in 2015-16 prices. The two records disagree on the engineering spend: the Department told the Public Accounts Committee on 30 March 2017 that 100 million pounds was spent on the second competition of which 29 million went into front-end engineering design, against the Audit Office's 52 million to White Rose alone, and the two figures are not reconciled in either document. The Chair put the two competitions at 168 million pounds of taxpayers' money, 68 million on the first and 100 million on the second. No construction cost, no capture rate achieved, no tonne of CO2 and no commissioning date exist, because nothing was built. Peterhead was the other bidder in the same competition and is not covered here."
+ }
+}

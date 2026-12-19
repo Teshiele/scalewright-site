@@ -1,0 +1,109 @@
+{
+ "slug": "doe-hydrogen-storage-engineering-center",
+ "title": "The tank, not the powder: what the US Department of Energy's hydrogen storage engineering centre measured",
+ "org": "US Department of Energy Hydrogen Storage Engineering Center of Excellence, directed from Savannah River National Laboratory",
+ "tech": "Complete on-board hydrogen storage systems built around metal hydride, chemical and adsorbent materials, with the heat exchangers, vessels, valves and balance of plant each material needs",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2009-2015",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "timing"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "policy",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Two sister programmes spent six years looking for a hydrogen storage material. This one spent the same six years asking what a complete system built around each material would weigh, how much space it would take and what it would cost, which is the question a vehicle maker has to answer. It ran from 1 February 2009 to 31 December 2015 on 35.275 million dollars of federal money and 3.322 million of cost share, directed by Donald Anton at Savannah River National Laboratory with eleven partners including General Motors, Ford, BASF, three other national laboratories and the Jet Propulsion Laboratory. Its final table is the most useful thing either family of programmes produced, because it puts every candidate on the same axes. The best system reached 4.6 per cent hydrogen by mass of the whole system and 41 grams per litre at 16.5 dollars per kilowatt hour, against 2020 targets of 5.5 per cent, 40 grams per litre and 10 dollars. The material inside that system holds 13 to 16 per cent by its own weight. Nothing met the mass target and nothing met the cost target, and the adsorbent system the centre selected in 2013 beat a plain 700 bar carbon fibre tank by 3.2 per cent against 2.6.",
+ "timeline": [
+  [
+   "1 February 2009",
+   "The centre starts, under funding opportunity DE-PS36-08GO98006."
+  ],
+  [
+   "March 2013",
+   "After phase two the centre selects adsorbent systems, built on MOF-5 at 100 bar and 80 to 160 K, for phase three."
+  ],
+  [
+   "30 June 2015",
+   "Hexagon Lincoln's pressure vessel sub-project ends; its full-scale designs would not meet the volumetric goals."
+  ],
+  [
+   "31 December 2015",
+   "The centre ends, 99 per cent complete as of 1 March 2016."
+  ],
+  [
+   "29 April 2016",
+   "The pressure vessel final report is published: 304 litres for the HexCell design and 264 for MATI, to hold 5.6 kg of usable hydrogen."
+  ],
+  [
+   "9 June 2016",
+   "The closing review presents the system table for all six configurations against the 2020 targets."
+  ]
+ ],
+ "lessons": [
+  "A material's own capacity and the capacity of a system built around it are different claims: 13 to 16 per cent by material weight became 4.6 per cent by system weight, and the system number is the one a customer buys.",
+  "Compare every candidate with the incumbent on the same axes. A sodium alanate system came out at 457 kg and 43 dollars per kilowatt hour against a plain high pressure tank at 212 kg and 14.8, and only a table shows that.",
+  "The cheapest system in the programme still cost 1.46 times the target, and no candidate was within half of the mass target, so the gap was structural rather than a matter of one more year.",
+  "Thirty-eight million dollars of engineering produced a complete and honest answer that the route did not close. That is a result worth paying for, provided somebody acts on it."
+ ],
+ "questions": [
+  "What does a complete system around our material weigh and cost, including everything that is not the material?",
+  "How does that system compare with the incumbent our customer already uses, on the customer's own axes?",
+  "Which of our numbers are measured on a full-scale unit and which are scaled from a small one?",
+  "If we are a factor of two from the target on the system, what in the design could close it, and has anyone costed that?"
+ ],
+ "chapters": [
+  1,
+  6,
+  14
+ ],
+ "sources": [
+  {
+   "title": "Hydrogen Storage Engineering Center of Excellence, Project ID ST004, closing review",
+   "publisher": "Savannah River National Laboratory for the US Department of Energy Hydrogen Program",
+   "date": "2016-06-09",
+   "url": "https://www.hydrogen.energy.gov/pdfs/review16/st004_anton_2016_o.pdf"
+  },
+  {
+   "title": "Development of Improved Composite Pressure Vessels for Hydrogen Storage, Final Report (award DE-FC36-09GO19004)",
+   "publisher": "Hexagon Lincoln for the US Department of Energy Fuel Cell Technologies Office",
+   "date": "2016-04-29",
+   "url": "https://www.osti.gov/servlets/purl/1249338"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "hydrogen storage",
+  "system engineering",
+  "metal hydride",
+  "adsorbent",
+  "MOF-5",
+  "pressure vessel",
+  "balance of plant",
+  "Savannah River National Laboratory",
+  "Department of Energy",
+  "technical targets",
+  "gravimetric capacity",
+  "cost per kilowatt hour"
+ ],
+ "lesson": "Weigh the whole system, not the powder: the material's number and the customer's number are two different numbers.",
+ "metrics": {
+  "capital_raised_usd_m": 38.6,
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Funding is 35.275 million dollars of federal share plus 3.322 million of cost share, coded as capital raised because no plant was built; FY2015 was 895,000 dollars and FY2016 150,000. From the closing review of 9 June 2016, each configuration as mass, volume, system mass fraction, system volumetric density and cost: HexCell with MOF-5 174 kg, 296 litres, 3.2 per cent, 18.9 g/L, 14.6 dollars per kWh; MATI with MOF-5 178 kg, 267 litres, 3.1 per cent, 21.0 g/L, 15.5; a type 4 tank at 700 bar 212 kg, 278.6 litres, 2.6 per cent, 20.1 g/L, 14.8; ammonia borane 122 kg, 136 litres, 4.6 per cent, 41.0 g/L, 16.5; aluminium hydride 164 kg, 151 litres, 3.4 per cent, 37.0 g/L, 22.2; sodium alanate with titanium 457 kg, 489 litres, 1.2 per cent, 11.5 g/L, 43.0. The 2020 targets on the same page are 5.5 per cent, 40.0 g/L and 10.0 dollars per kWh, and the review notes the targets changed during the project. No final system fill time is given: the nearest figures are about 30 minutes to charge a 2 litre HexCell test unit at 100 standard litres a minute against a scaled 3 minute target. The review states no system meets all the 2020 targets and does not say which lines were stopped. The pressure vessel report of 29 April 2016 gives 304 litres for HexCell and 264 for MATI to hold 5.6 kg of usable hydrogen and states that the full-scale designs would not meet the volumetric goals. Neither source gives a durability, a cycle count or a cost breakdown between the material and the rest of the system."
+ }
+}
