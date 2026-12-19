@@ -1,0 +1,64 @@
+{
+ "slug": "hybrit-malmberget-sponge-iron",
+ "name": "HYBRIT fossil-free sponge iron demonstration plant",
+ "org": "LKAB (HYBRIT initiative with SSAB and Vattenfall)",
+ "tech": "Hydrogen direct reduction of iron ore pellets to sponge iron (direct reduced iron), using hydrogen made by electrolysis",
+ "sector": "heavy-industry",
+ "country": "Sweden",
+ "place": "Malmberget, Gallivare",
+ "lat": 67.17,
+ "lon": 20.68,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "1.3 million tonnes of fossil-free sponge iron a year in the 2021 announcement; the 2026 permit reporting says up to 1.5 million tonnes a year. The two figures are not reconciled in any source read.",
+ "target": "Environmental permit granted June 2026, subject to appeal. An investment decision was still pending at that date. The 2021 announcement said the demonstration plant would be ready in 2026 and a full industrial scale of 2.7 million tonnes by 2030.",
+ "watch": [
+  "financing",
+  "policy",
+  "timing"
+ ],
+ "why": "The first production plant for sponge iron made with hydrogen rather than coke. SSAB's and Stegra's green steel both depend on a supply of this material, and this is the plant meant to prove it can be made at a million tonnes a year rather than in a pilot shaft.",
+ "updates": [
+  {
+   "date": "2021-03-24",
+   "status": "planned",
+   "text": "LKAB, SSAB and Vattenfall announced the industrialisation of HYBRIT with a first production plant for fossil-free sponge iron at Gallivare, for 1.3 million tonnes a year, to expand to 2.7 million tonnes by 2030. The demonstration plant was said to be ready in 2026. No construction start date, no investment figure, no electricity demand and no electrolyser capacity were given.",
+   "src": [
+    "vattenfall-2021-03"
+   ]
+  },
+  {
+   "date": "2026-06-16",
+   "status": "planned",
+   "text": "The Swedish Land and Environment Court granted an environmental permit for the plant at Malmberget, for up to 1.5 million tonnes of sponge iron a year. The ruling is subject to appeal and an investment decision was still pending. No investment figure and no construction timetable were published with the permit.",
+   "src": [
+    "gmk-2026-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "vattenfall-2021-03",
+   "title": "HYBRIT: SSAB, LKAB and Vattenfall to begin industrialization of future fossil-free steelmaking by establishing the world's first production plant for fossil-free sponge iron in Gallivare",
+   "publisher": "Vattenfall",
+   "date": "2021-03-24",
+   "url": "https://group.vattenfall.com/press-and-media/pressreleases/2021/hybrit-ssab-lkab-and-vattenfall-to-begin-industrialization-of-future-fossil-free-steelmaking-by-establishing-the-worlds-first-production-plant-for-fossil-free-sponge-iron-in-gallivare"
+  },
+  {
+   "id": "gmk-2026-06",
+   "title": "LKAB has received a permit to build a sponge iron plant",
+   "publisher": "GMK Center",
+   "date": "2026-06-16",
+   "url": "https://gmk.center/en/news/lkab-has-received-a-permit-to-build-a-sponge-iron-plant/"
+  }
+ ],
+ "seats": {
+  "investor": "A permit is not an investment decision, and LKAB says the decision is still pending five years after the announcement. Support comes through the Swedish Energy Agency's Industriklivet, amount not published.",
+  "board": "The 2021 release promised the plant ready in 2026. In June 2026 it had a permit and no construction. Treat the 2030 date for 2.7 million tonnes as the schedule to test.",
+  "cto-founder": "The announcement and the permit disagree on capacity, 1.3 against up to 1.5 million tonnes a year. Ask which number the process design is actually built around.",
+  "engineer": "No electrolyser capacity, no electricity demand and no hydrogen storage volume are published for a plant whose whole cost sits in those three numbers.",
+  "scientist": "Direct reduction with pure hydrogen has been run in the Lulea pilot shaft. This is the first time the reduction chemistry is asked to hold at a million tonnes a year.",
+  "policy": "A court granted the permit in June 2026 and it can still be appealed. The permit, not the technology, has been the slowest step in this plant's history so far."
+ },
+ "checked": "2026-12-19"
+}
