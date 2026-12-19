@@ -1,0 +1,725 @@
+{
+ "family": "confectionery-and-chocolate",
+ "title": "Chocolate and confectionery processing",
+ "challenge": "Chocolate is a suspension of sugar and cocoa solids in fat, and almost every decision in the plant is about one of three things: how small you grind the solids, how much of the fat you crystallise in the right form, and how long you are willing to hold the mass while flavour develops. The routes differ by days of residence time and by half the material through the depositor, and the trade publishes almost nothing about the ones it actually runs.",
+ "industries": [
+  "food and drink",
+  "confectionery",
+  "contract manufacturing and co-packing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "THE TWO ROUTES THAT MAKE MOST OF THE WORLD'S CHOCOLATE HAVE NO PATENT AND NO PUBLISHED NUMBERS. Roll refining with batch conching, and shell moulding by overfill and shake, are each known only through the background sections of the patents that replace them: 24 to 72 hours of conching, and a mould filled with at least twice what the finished shell needs. Everything precise in this family belongs to a challenger. So a plant planning its first chocolate line can read, in detail, every route it is not going to use, and must take the one it will use from a vendor.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "roll-refining-and-batch-conching",
+   "name": "Five-roll refining and batch conching",
+   "summary": "The industry standard and the only route here with no patent of its own. Dry ingredients are mixed, refined between chilled rolls to a target particle size, then worked in a conche for one to three days: first dry, to drive off water and volatile acids, then liquid, with cocoa butter and lecithin added to set the flow. Every other route in this family is measured against it.",
+   "unit_ops": [
+    "dry mixing of sugar, cocoa liquor and milk solids",
+    "two-roll pre-refiner",
+    "five-roll refiner to final particle size",
+    "dry conching",
+    "liquid conching with added cocoa butter and lecithin",
+    "hold tank"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Almost every moulded bar and couverture made at scale",
+    "Any plant whose process description names a conche by batch tonnage"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "Nothing in the route is new and nothing about it is published by the people who run it. The only figures that exist for it are in the background sections of the patents that replace it: conching of 24 to 72 hours, described as 'several tens of hours' for large batches, a break in an otherwise continuous line, and considerable energy use. A reference paste in the same record measured 10 poise and a 50 dyn/cm2 yield stress. NO ENERGY PER TONNE, NO THROUGHPUT AND NO FAT LOSS FIGURE EXISTS ANYWHERE FOR THE ROUTE THAT MAKES MOST OF THE WORLD'S CHOCOLATE."
+   },
+   "strengths": [
+    "Known by every operator and every equipment vendor in the trade, so neither staff nor spares are a risk",
+    "The long conche is a wide tolerance band: it absorbs variation in bean lot, moisture and sugar grind that a short route cannot",
+    "Flavour development and rheology are set in one vessel, so one operator controls both",
+    "Recipe changes need no new hardware"
+   ],
+   "watch_outs": [
+    "The conche is a batch in a line that is otherwise continuous, so the plant's rate is set by the slowest conche turnaround",
+    "Two to three days of hold time means a quality fault is discovered two to three days after it was made",
+    "Allergen or recipe changeover empties and re-fills a vessel measured in tonnes",
+    "The roll refiner's gap is the particle-size control and nothing on the finished mass measures it directly"
+   ],
+   "failure_modes": [
+    "A plant sized on steady-state conche capacity and short of it in practice because changeovers were counted as production",
+    "Milk chocolate scorched above about 70 C, giving burnt notes and agglomerates over 30 microns",
+    "A fat content set for the refiner that the conche then cannot thin to the moulding viscosity, met by adding cocoa butter, the most expensive ingredient in the recipe"
+   ],
+   "control": "Particle size by micrometer on the refined flake, then viscosity and yield stress on the conched mass. The honest statement is that the route's defining variable, how much of the conche time the flavour actually needs, is set by tasting and not by a measurement, and no source in this family states it as a number.",
+   "safety": "Combustible dust in the sugar grind and the dry mix, and a hot-oil or steam jacket on a vessel full of fat. The dust hazard is the one this library has seen kill people at a plant far past its first tonne: see the Imperial Sugar case, where enclosing an existing conveyor created the hazard that killed fourteen.",
+   "first_tests": [
+    "Measure the conche's turnaround, not its batch size, and recompute the line rate",
+    "Split one conche batch and pull samples hourly for flavour, to find where the curve flattens",
+    "Run your worst bean lot and your best through the same conche programme and compare the finished viscosity"
+   ],
+   "patents": {
+    "note": "THERE IS NO PATENT CLAIMING ROLL REFINING AND BATCH CONCHING. The route is reached only through the background sections of the records that replace it, the same pattern this library found in sponge-and-dough baking, solvent-based lamination and lysine conjugation. The 24 to 72 hour figure is Clextral's description of the incumbent, not the incumbent's own.",
+    "examples": []
+   },
+   "sources": [
+    "us4713256",
+    "us5156878"
+   ]
+  },
+  {
+   "id": "extrusion-conching-continuous",
+   "name": "Continuous conching in a twin-screw extruder",
+   "summary": "The conche is replaced by a co-rotating twin-screw extruder with heating and cooling zones along the barrel: dry conching at the hot end, liquefaction and cocoa butter addition at the cool end, and the mass leaves through dies. The published example reaches the reference paste's rheology in minutes rather than days.",
+   "unit_ops": [
+    "refined paste feed",
+    "heated barrel zone for dry conching",
+    "shear and kneading elements",
+    "cocoa butter and lecithin injection",
+    "cooled liquefaction zone",
+    "die"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "No plant is named in the record read"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "THE NUMBER THAT CARRIES THE ROUTE IS FIVE MINUTES OF LIQUID CONCHING AGAINST 24 TO 72 HOURS, and the record publishes the rheology to back it: 11 poise and 100 dyn/cm2 after one pass, 9 poise and 60 dyn/cm2 after two, against a reference conventional paste at 10 poise and 50 dyn/cm2. SO TWO PASSES BEAT THE INCUMBENT ON VISCOSITY AND STILL DO NOT REACH IT ON YIELD STRESS. The example ran 30 kg/h at 80 rpm through two 6 mm dies, with the barrel capped at 115 C by a sleeve at 70 to 80 C, on a machine under 2 m long. NO ENERGY FIGURE, NO SHEAR RATE AND NO DURATION FOR THE DRY CONCHING STEP ITSELF."
+   },
+   "strengths": [
+    "Turns the one batch step in the line into a continuous one, which is the whole commercial argument",
+    "Minutes of residence instead of days means a fault is seen in minutes",
+    "Small footprint: the published example is a machine under two metres long",
+    "Temperature along the barrel is zoned, so dry and liquid conching have separate set points instead of one vessel's programme"
+   ],
+   "watch_outs": [
+    "Milk chocolate must stay below about 70 C in the liquefaction zone and the record caps conching at about 70 C for it against about 90 C for plain, so the route is tighter on the product that sells most",
+    "Plain chocolate must not exceed about 120 C and the example ran at 115, five degrees of margin on a machine whose barrel is heated by a sleeve",
+    "Yield stress after one pass is twice the reference, so the route may need a second pass and the second pass is a second machine or a second run",
+    "Overheating milk chocolate gives burnt taste and agglomerates above 30 microns, which is a particle-size failure caused by a temperature fault"
+   ],
+   "failure_modes": [
+    "A line bought on the five-minute figure and run at the throughput the extruder can feed rather than the throughput the refiner upstream can supply",
+    "A recipe qualified on plain chocolate and transferred to milk, where the temperature ceiling is 50 degrees lower",
+    "A single-pass product that meets viscosity, fails yield stress and will not hold a moulded edge"
+   ],
+   "control": "Outlet temperature, screw speed and die pressure, with viscosity and yield stress on the discharged mass. THE ROUTE'S OWN RECORD MEASURES SUCCESS BY RHEOLOGY AND NOT BY FLAVOUR, and conching exists to develop flavour: nothing in the source states what the five minutes does to the aroma that twenty-four hours develops.",
+   "safety": "A heated barrel at up to 120 C with a fat-rich mass, and a die discharging hot paste. Ordinary extrusion guarding, plus the dust hazard of the refined feed.",
+   "first_tests": [
+    "Run the same refined paste through the extruder and through your conche and put both in a blind tasting, because the published comparison is rheological only",
+    "Measure yield stress, not viscosity, on the extruded mass: that is where the single pass falls short",
+    "Make the milk recipe first, not the plain one, because it carries the tighter ceiling"
+   ],
+   "patents": {
+    "note": "One record, expired, and it is the detailed one. Clextral's patent states the incumbent's 24 to 72 hours, its own 5 minute liquid conching and the rheology of both, which is more than the incumbent publishes about itself.",
+    "examples": [
+     {
+      "number": "US 4,713,256 A",
+      "title": "Process for preparing a chocolate paste",
+      "assignee": "Clextral SAS",
+      "year": 1987,
+      "status": "Expired, fee related, per the page read",
+      "url": "https://patents.google.com/patent/US4713256A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4713256"
+   ]
+  },
+  {
+   "id": "ball-mill-liquor-grinding",
+   "name": "Ball mill grinding with recirculation",
+   "summary": "Refining in a stirred ball mill instead of between rolls: the mass is pumped round a loop through the mill until the particle size comes down, with a pre-grind ahead of it. It is the standard route for compound coatings and for small plants, and its published record is almost empty of numbers.",
+   "unit_ops": [
+    "pre-mixing with the fat phase",
+    "coarse pre-grind",
+    "recirculating ball mill loop",
+    "in-loop mixing and temperature control",
+    "hold tank"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Compound coatings and fillings at most tonnages",
+    "Small and mid-size chocolate plants that never installed a roll refiner"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "THE ONLY NUMBER IN THE WHOLE RECORD IS THE STARTING PARTICLE SIZE: grinding in the cycle may begin at about 80 microns. NO FINAL TARGET SIZE, NO TEMPERATURE, NO TIME, NO PRESSURE, NO ENERGY INPUT AND NO THROUGHPUT, although the claims ask for temperature and pressure to be controlled. The patent's whole argument, that viscosity and flow point are better than ball-mill-only grinding, is stated qualitatively with no figure on either side."
+   },
+   "strengths": [
+    "Needs less fat in the grind than a roll refiner, because the mill works a pumpable mass rather than a flake",
+    "Capital cost and footprint well below a five-roll line, which is why it dominates below a few tonnes an hour",
+    "A loop is easy to sample: take the particle size without stopping the mill",
+    "Handles recipes a roll refiner struggles with, including high-fat and non-dairy"
+   ],
+   "watch_outs": [
+    "The route grinds and does not conche, so flavour development has to come from somewhere else or be given up",
+    "Particle size in a recirculating loop is a distribution with a tail, and the tail is what the mouth notices",
+    "Media wear puts metal into food: a magnet and a sieve are not optional",
+    "No published final size means every plant sets its own endpoint and no two agree"
+   ],
+   "failure_modes": [
+    "A compound recipe transferred to real chocolate and found flat, because the mill never conched it",
+    "An endpoint set on mean particle size with a coarse tail that reads gritty",
+    "A loop sized on mill capacity and limited in practice by the pump's ability to move a thickening mass"
+   ],
+   "control": "Particle size on a loop sample and viscosity on the discharged mass. The record names temperature and pressure as things to control and states neither, so a buyer takes the control strategy from the vendor and not from the patent.",
+   "safety": "Combustible dust in the pre-grind, a high-energy rotating mill, and grinding media as a foreign-body hazard. The mill's own heat rise is the temperature risk for a milk recipe.",
+   "first_tests": [
+    "Measure the full particle-size distribution, not the mean, and look at the coarse tail",
+    "Run the loop to your intended endpoint and taste against a conched reference of the same recipe",
+    "Check the magnet and sieve catch over a full campaign, because media wear is cumulative"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, and notable for how little it states. The method is claimed with a starting particle size and nothing else numeric.",
+    "examples": [
+     {
+      "number": "US 5,156,878 A",
+      "title": "Method for processing chocolate mass",
+      "assignee": "Wiener & Co Apparatenbouw BV",
+      "year": 1992,
+      "status": "Expired, fee related, per the page read",
+      "url": "https://patents.google.com/patent/US5156878A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5156878"
+   ]
+  },
+  {
+   "id": "continuous-shear-tempering",
+   "name": "Continuous shear tempering, cool then reheat",
+   "summary": "The mass is cooled under high shear until a controlled fraction of stable beta crystal has formed, then reheated to melt the unstable forms back out, and leaves at a temperature a degree or two above what a batch temperer gives. It is the route that makes gloss and snap repeatable, and it is the best-numbered control problem in the family.",
+   "unit_ops": [
+    "melt feed at about 43 to 50 C",
+    "sheared cooling zone against surfaces at 16 to 22 C",
+    "crystal formation hold",
+    "reheat zone at about 31.5 to 33 C",
+    "outlet to depositor or enrober"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Moulding and enrobing lines at every scale",
+    "Any plant whose temper is read with a temper meter rather than judged on a knife"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 2,
+    "note": "THE NUMBER TO CARRY OUT OF THIS FAMILY IS FOUR TO FIVE PER CENT. That is the stable beta crystal fraction the route aims for: everything else in the vessel is liquid, and the gloss, snap, contraction and shelf life of the finished product are set by those few per cent. The window around it: shear gradient 500 to 4,000 per second, 500 to 1,000 for viscous masses and 2,000 to 4,000 for fluid ones; cooling surfaces above 16 C, preferably 16 to 22; mass down to 28 to 29 C, then out at 31.5 to 32.5; 2.5 minutes in cooling and 2.5 in heating; stable crystals forming around 29 to 34 C and unstable ones around 24 to 29. The incumbent batch route is named at 26 to 28 C out for light chocolate and 29 to 30 for dark, so THE INVENTION'S WHOLE CLAIM IS ABOUT TWO DEGREES. NO THROUGHPUT, NO IMPELLER SPEED, NO COOLING RATE AND NO PUMP CAPACITY ANYWHERE."
+   },
+   "strengths": [
+    "The outlet temperature is about two degrees higher than a batch temperer gives, which means a less viscous mass at the depositor for the same temper",
+    "Five minutes of residence in total, so the temperer is not the line's bottleneck",
+    "Shear is an explicit set point rather than a consequence of an agitator, so the route can be tuned for a viscous or a fluid recipe",
+    "Unstable crystal forms are melted out deliberately instead of being left to bloom later"
+   ],
+   "watch_outs": [
+    "The 16 to 22 C floor on the cooling medium is a hard lower bound: colder surfaces make unstable crystal and the reheat zone cannot remove all of it",
+    "A two-degree claim needs instrumentation better than two degrees, and the record gives no sensor placement",
+    "The stable and unstable crystal windows overlap at 29 C, so a sensor error of one degree changes which form you are making",
+    "The circulated cooling medium swings 2 to 3 C across its own volume, which is most of the control band"
+   ],
+   "failure_modes": [
+    "Bloom in the warehouse weeks after a campaign that passed every line check, because unstable crystal survived the reheat",
+    "A recipe change from fluid to viscous run at the old shear gradient, with the crystal fraction off and nobody able to see it",
+    "A temperer judged on outlet temperature alone, which cannot distinguish four per cent stable crystal from one"
+   ],
+   "control": "A temper meter on the outlet, reading the cooling curve of a sample, plus outlet temperature and the cooling medium's own temperature. THE DEFINING VARIABLE, THE CRYSTAL FRACTION, IS NEVER MEASURED DIRECTLY ON THE LINE: it is inferred from a cooling curve, and the inference is what the whole product's appearance rests on.",
+   "safety": "Low-hazard by this library's standards: warm fat, chilled water, and a sheared vessel. The real exposure is commercial, not physical.",
+   "first_tests": [
+    "Put a temper meter on the outlet before you believe any temperature reading",
+    "Map your cooling medium's temperature across its circulated volume, because the record says it swings 2 to 3 C",
+    "Hold a sample of each campaign for eight weeks at warehouse temperature and look for bloom, not at the line but at the end of the shelf life"
+   ],
+   "patents": {
+    "note": "Two records, both expired, from the two machine lineages in this trade. Sollich's states the window; Aasted's claims a zoned cooling-surface arrangement and STATES NO TEMPERATURE, TIME, SEED FRACTION, COOLING RATE OR THROUGHPUT AT ALL, giving only the ratio of cooling areas between zones. An apparatus patent can be granted on geometry with none of the process the geometry exists to deliver.",
+    "examples": [
+     {
+      "number": "US 4,859,483 A",
+      "title": "Method for continuous processing of substances containing cocoa butter or similar fats",
+      "assignee": "Sollich KG",
+      "year": 1989,
+      "status": "Expired, lifetime, per the page read",
+      "url": "https://patents.google.com/patent/US4859483A/en"
+     },
+     {
+      "number": "US 5,514,390 A",
+      "title": "Method and an apparatus for continuous tempering of chocolate-like masses",
+      "assignee": "Aasted Mikroverk ApS",
+      "year": 1996,
+      "status": "Expired, lifetime, per the page read",
+      "url": "https://patents.google.com/patent/US5514390A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4859483",
+    "us5514390"
+   ]
+  },
+  {
+   "id": "shell-moulding-shake-and-invert",
+   "name": "Shell moulding by overfill, shake and invert",
+   "summary": "The traditional way to make a filled praline: fill the mould cavity with far more chocolate than the shell needs, shake it while the shell solidifies inward against the cold wall, invert and shake the excess back out, then cut the edge when the shell is leather-like. Like batch conching, it has no patent of its own and exists in the record only as the thing a later route replaces.",
+   "unit_ops": [
+    "mould cooling",
+    "overfill with tempered chocolate",
+    "shaking while the shell sets inward",
+    "inversion and recovery of excess",
+    "edge scraping",
+    "centre filling",
+    "bottoming and demoulding"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Filled pralines and shelled bars on most moulding lines",
+    "Any line with a chocolate return loop from the moulding station"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "THE ONE NUMBER THE RECORD GIVES FOR THIS ROUTE IS ALSO ITS WHOLE PROBLEM: THE MOULD IS FILLED WITH AT LEAST TWICE THE AMOUNT NEEDED FOR THE FINISHED SHELL. Everything over one times is shaken out, recovered, re-tempered and run again, so half of what passes the depositor is recirculated rather than sold. Tempering is at 27 to 32 C. NO SHAKING DURATION, NO SHELL THICKNESS TOLERANCE, NO SCRAP RATE AND NO FIGURE FOR WHAT THE RECIRCULATION COSTS IN TEMPER OR IN QUALITY."
+   },
+   "strengths": [
+    "No specialised tooling: a cooled mould, a depositor and a shaker",
+    "Shell thickness can be changed by changing the shake, with no change of part",
+    "The recovered chocolate is not lost, only recirculated, so the waste is energy and temper rather than material",
+    "Every mould shape works, including undercuts a stamp cannot enter"
+   ],
+   "watch_outs": [
+    "Twice the fill means twice the mass through the depositor for the same sold weight, which sets the depositor and the temperer, not the product",
+    "Shell thickness varies across the cavity and the record states no tolerance for it, so a thin corner is found by a leaking filling",
+    "Chocolate round the loop is tempered twice or more and the record says nothing about what that does to it",
+    "The edge is cut when the shell is leather-like, which is an operator's judgement and not a measurement"
+   ],
+   "failure_modes": [
+    "A line sized on sold weight and short of depositor and temperer capacity because half the throughput goes round the loop",
+    "Filling leaking through a thin shell wall weeks later in distribution",
+    "A recirculation loop that slowly drifts out of temper over a shift, seen as dull product rather than as a loop problem"
+   ],
+   "control": "Shell weight and, where it is measured at all, shell thickness by section. The route's defining variable, how uniform the wall is, is the one the record declines to put a number on from either side of the comparison.",
+   "safety": "Warm chocolate and a mechanical shaker. Low physical hazard; the exposure is a foreign-body one through a recirculation loop that re-enters the product stream.",
+   "first_tests": [
+    "Weigh what the depositor puts out against what the line sells, over a shift, and you have the real fill ratio",
+    "Section ten shells from across one mould and measure the wall at the thinnest point, not the average",
+    "Sample the recirculation loop's temper at the start and the end of a shift"
+   ],
+   "patents": {
+    "note": "NO PATENT CLAIMS THIS ROUTE. Its only published figures, the two-times fill and the 27 to 32 C tempering band, are in the background section of Aasted's cold-stamp patent. This is the fourth family in this library where the incumbent exists only in its replacement's background.",
+    "examples": []
+   },
+   "sources": [
+    "us5705217"
+   ]
+  },
+  {
+   "id": "frozen-stamp-shell-moulding",
+   "name": "Shell moulding with a frozen stamp",
+   "summary": "Instead of shaking the shell out of an overfill, a cooling member chilled well below zero is pressed into the filled cavity for a few seconds: chocolate freezes against it, the stamp withdraws and the shell is formed in one action. The fill is about ten per cent over the finished shell instead of a hundred.",
+   "unit_ops": [
+    "mould cooling to about 15 to 25 C",
+    "deposit of tempered chocolate at 27 to 32 C",
+    "immersion of a cooling member at -15 to -30 C for 1 to 10 s",
+    "withdrawal",
+    "centre filling",
+    "bottoming and demoulding"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "No plant is named in the record read; the patent describes it as a production system"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 91,
+    "waste_typical": 1,
+    "note": "THE RULING NUMBER IS THE FILL: ABOUT TEN PER CENT MORE THAN THE FINISHED SHELL VOLUME, AGAINST AT LEAST TWICE FOR THE ROUTE IT REPLACES. That is the material through the depositor cut by roughly half for the same sold weight. The window: mass tempered 27 to 32 C, mould cavity lower than the mass and preferably about 15 to 25 C, cooling member below 0 C and preferably -15 to -30, the test at -25; residence typically 2 to 3 s, claimed 1 to 10. Three worked shells: a conical one at 17 g and 5 mm in 3 s, a flat rectangular one at 9 g and 4 mm in 2 s, a praline shell at 2 g and 2 mm in 2 s. THE PATENT CLAIMS COMPLETELY UNIFORM THICKNESS AND STATES NO TOLERANCE, so the advantage it exists for is the one figure it withholds."
+   },
+   "strengths": [
+    "Cuts the chocolate going round the recirculation loop by roughly half, which resizes the depositor and the temperer, not just the scrap bin",
+    "A shell formed in two to three seconds instead of a shake-and-set cycle, so the moulding station stops being the slow step",
+    "Thickness is set by the stamp's geometry and dwell rather than by how the mould was shaken, which is a machine setting instead of an operator's",
+    "Less recirculated chocolate means less chocolate tempered twice"
+   ],
+   "watch_outs": [
+    "A stamp at -25 C in a plant handling a hygroscopic product: frost on the tool is a defect and a maintenance problem the record does not address",
+    "Dwell is 2 to 3 seconds in a 1 to 10 second band, so the process sits near the bottom of its own range and a second of drift is a large relative change",
+    "Every shape needs its own stamp, so the flexibility the shake route gets free is bought here in tooling",
+    "The claim of uniform thickness carries no tolerance, so there is nothing in the record to qualify against"
+   ],
+   "failure_modes": [
+    "Product released with a thin wall at a feature the stamp could not reach, which the shake route would have filled",
+    "A tool iced up through a shift, giving a surface defect that reads as a tempering fault",
+    "A line bought on the fill saving and limited by stamp changeover time on a multi-product plant"
+   ],
+   "control": "Shell weight and shell wall thickness by section, plus stamp temperature and dwell. Both this route and the one it replaces are judged on wall uniformity and NEITHER SIDE OF THE COMPARISON PUBLISHES A TOLERANCE FOR IT.",
+   "safety": "A cryogenically cooled tool moving into a mould on a cycle, and the pinch point that implies. Cold surfaces and condensate in a food area.",
+   "first_tests": [
+    "Section shells from every cavity position and measure the thinnest wall, because that is the claim",
+    "Run a full shift and watch the stamp for frost, which the record never mentions",
+    "Time a product changeover with stamp replacement against your current shake-route changeover"
+   ],
+   "patents": {
+    "note": "One record, expired, and it is the only source in the family that puts a number on either shell-moulding route. It states its own ten per cent fill and the incumbent's two times in the same document.",
+    "examples": [
+     {
+      "number": "US 5,705,217 A",
+      "title": "Method and a system for the production of chocolate articles",
+      "assignee": "Aasted Mikroverk ApS",
+      "year": 1998,
+      "status": "Expired, lifetime, per the page read",
+      "url": "https://patents.google.com/patent/US5705217A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5705217"
+   ]
+  },
+  {
+   "id": "aqueous-pressure-alkalisation",
+   "name": "Alkalisation of cocoa in aqueous phase under pressure",
+   "summary": "Potassium carbonate and water are worked into cocoa liquor or meal in a closed vessel above atmospheric pressure, below 110 C, then the water is evaporated off. It gives the deep red powder the trade wants at lower temperature and in less time than either the hot steam-injection route or the long open wet process, and it is by a distance the best-documented step in this family.",
+   "unit_ops": [
+    "mixing of liquor or meal with alkali solution",
+    "closed-vessel alkalisation under 1 to 3 atmospheres at 60 to 100 C",
+    "evaporation at 70 to 120 C",
+    "drying to about 2 per cent moisture",
+    "optional short roast"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "No plant is named in the record read"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "THE FULLEST WINDOW IN THE FAMILY AND THE ONLY ONE WITH A MEASURED PRODUCT PROPERTY ON BOTH SIDES. Alkalisation below 110 C, preferred 60 to 100, examples at 100 and 80; 1 to 3 atmospheres; 30 minutes to 4 hours, examples at 3 h and 2 h against 6 h for the same process without pressure. Potassium carbonate 1 to 3 per cent of cocoa, preferred 2 to 2.5. Water 10 to 50 per cent on liquor, preferred 10 to 25; 10 to 100 per cent on meal, preferred 60 to 80. Drying to 2 per cent or less: 2 h at 120 C in one example, 1.5 to 2 h at 80 C then 20 min at 120 in another. Finished pH 6.8 to 8.5. THE COLOUR IS THE PRODUCT AND IT IS MEASURED: optical density at 490 nm of 0.6 to 1.3 for the red powder against 0.2 to 0.5 for an ordinary brown one, and in one example 1.09 against 0.27, rising to 1.44 against 0.47 when read at 70 C."
+   },
+   "strengths": [
+    "Pressure cuts the alkalisation from six hours to two or three at a lower temperature, so the colour is bought with time rather than heat",
+    "The product property is an instrument reading, not a panel score: optical density at 490 nm separates the route from the incumbent by a factor of four",
+    "Works on liquor and on meal, at different water loadings, so it fits either side of the press",
+    "Lower temperature than the steam-injection route, whose high temperature the patent names as its drawback"
+   ],
+   "watch_outs": [
+    "A pressure vessel enters a cocoa plant that previously had none, which is a different inspection and a different operator competence",
+    "Water added deliberately has to be evaporated deliberately, and the evaporation is the energy cost the route does not state",
+    "Final pH ranges from 6.8 to 8.5, which is a wide band for a property that drives both colour and flavour",
+    "The 30 per cent cocoa saving is a confectioner's estimate in a worked example, not a measurement of the process"
+   ],
+   "failure_modes": [
+    "A colour target met in the vessel and lost in the dryer, because the last of the water is driven off hotter than the alkalisation ever ran",
+    "A plant costed on alkalisation time and not on the evaporation duty that the added water creates",
+    "Alkali dosed at the top of the 1 to 3 per cent band for colour, pushing pH past 8.5 and the flavour with it"
+   ],
+   "control": "Optical density of a 1 per cent extract at 490 nm, pH of the finished powder, and moisture at or below 2 per cent. Unusually for this family, every one of the three is an instrument reading and all three are published with values on both sides of the comparison.",
+   "safety": "A closed vessel at up to 3 atmospheres containing an alkali slurry at up to 110 C, which is the only genuine pressure hazard in the family. Potassium carbonate is a caustic dust in handling. Dryer exhaust carries the volatiles the alkalisation drives off.",
+   "first_tests": [
+    "Read the optical density at 490 nm on your current powder before anything else, so you know what you are trying to beat",
+    "Measure the evaporation duty for the water you intend to add, because it is the route's unstated cost",
+    "Make the colour at 80 C and at 100 C and compare both the density and the flavour, since the patent's own examples differ"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, and the richest in the family. It also states its competitors' windows: a steam-injection prior art at 30 to 80 seconds and at least 120 C, and an open wet process at about 75 per cent water, 4 to 24 hours and 65 to 90 C, with the long time and energy use named as the drawback.",
+    "examples": [
+     {
+      "number": "US 4,784,866 A",
+      "title": "Process of alkalization of cocoa in aqueous phase",
+      "assignee": "Nestec SA",
+      "year": 1988,
+      "status": "Expired, fee related, per the page read",
+      "url": "https://patents.google.com/patent/US4784866A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4784866"
+   ]
+  },
+  {
+   "id": "hard-panning-humidity-controlled",
+   "name": "Hard panning with humidity-triggered spraying",
+   "summary": "Sugar or polyol syrup is sprayed onto tumbling cores and dried, fifty to sixty times over, until the coating is half the finished weight. The published advance is to stop drying to full dryness and instead trigger the next spray a few humidity points above a baseline, which cuts the batch from nearly five hours to two and a half.",
+   "unit_ops": [
+    "core loading",
+    "sealing syrup applications",
+    "coating syrup spray",
+    "warm and cold air drying alternation",
+    "outlet humidity monitoring",
+    "polishing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Coated gum and dragee lines generally",
+    "Any pan line whose cycle is driven by an outlet-humidity reading rather than a timer"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "THE BEST-NUMBERED BATCH IN THE FAMILY. Fifty to sixty coating cycles for chewing gum, usually about sixty, up to a hundred or more; 50 per cent weight gain in every example; sealing layers until a 10 to 30 per cent increase. Sealing syrup 72 per cent dry substance, coating syrup 74; xylitol 40 to 80 per cent and gum 1 to 20 in the general range. Conventional air and bed at 20 to 25 C; the invention's inlet air up to 75 C, preferably 30 to 65, examples from 22 to 68; bed 30 to 40 C, up to 45. Syrup sprayed at 40 to 80 C, typically about 50. Pan at 8 to 10 rpm; air 4,500 or 1,000 cubic metres an hour at a minus 2 hPa pressure difference. Drying sequence 2 to 3 minutes, warm and cold air alternating 1 to 2 minutes each. AND THE WHOLE ARGUMENT IN ONE LINE: 292 MINUTES STANDARD AGAINST 150, 177, 188, 202 AND 213 FOR THE INVENTION'S BATCHES, ABOUT FORTY PER CENT OFF. Batches of 350, 60 and 10 kg. Spray duration per cycle, syrup amount per cycle and pause length are absent."
+   },
+   "strengths": [
+    "The endpoint of each drying step is a measurement, an outlet humidity a few points above baseline, instead of a plateau or a clock",
+    "About forty per cent off the batch time with no change to the coating composition",
+    "Runs warm, 30 to 45 C in the bed against a conventional 20 to 25, so the dryer does more of the work",
+    "Demonstrated at 350 kg and at 10 kg in the same document, which is a rare scale span in a published record"
+   ],
+   "watch_outs": [
+    "Sixty cycles means sixty chances to get a spray wrong, and the record gives no spray duration or amount per cycle",
+    "Triggering on humidity means the process depends on the inlet air's dew point, which the examples vary from about -10 to +7 and which a plant's air handling may not control",
+    "A warm bed suits a polyol coating and may not suit a chocolate-cored or heat-sensitive one",
+    "Baseline humidity is about 12 per cent in the worked example and the trigger band is 1 to 10 points above it, so the control signal is a few per cent of relative humidity"
+   ],
+   "failure_modes": [
+    "A forty per cent time saving on a trial rig that disappears in a plant whose inlet air dew point is not controlled",
+    "Coating cracking or a soft layer because the next spray went on before the last one was dry enough, which is exactly what the method deliberately risks",
+    "A batch time quoted from the best run, 150 minutes, where the examples span 150 to 213"
+   ],
+   "control": "Outlet air relative humidity against its own baseline, bed temperature, and weight gain. THIS IS THE ONLY ROUTE IN THE FAMILY WHOSE CENTRAL SPECIFICATION IS A CONTINUOUS MEASUREMENT RATHER THAN A CLOCK OR A TEMPERATURE, which is the same distinction high-energy dough development earned in the bakery family.",
+   "safety": "Sugar and polyol dust in a tumbling pan with a warm air stream, which is the family's clearest combustible-dust duty. The Imperial Sugar case in this library is the reason to classify it rather than assume granulated material is safe.",
+   "first_tests": [
+    "Instrument the outlet air for humidity before changing anything, and record a full conventional batch",
+    "Measure your inlet air dew point across a day, because the method's trigger depends on it",
+    "Run the shortest and the longest published variants on the same cores and compare coating strength, not just time"
+   ],
+   "patents": {
+    "note": "One record, expired for fees, and the fullest batch description in the family. It states the conventional route's 20 to 25 C and 50 to 60 cycles as well as its own.",
+    "examples": [
+     {
+      "number": "US 6,821,535 B2",
+      "title": "Process for hard panning of chewable cores and cores produced by the process",
+      "assignee": "Xyrofin Oy",
+      "year": 2004,
+      "status": "Expired, fee related, per the page read",
+      "url": "https://patents.google.com/patent/US6821535B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us6821535"
+   ]
+  },
+  {
+   "id": "microemulsion-heat-resistant-chocolate",
+   "name": "Heat resistance by added water microemulsion",
+   "summary": "A thermodynamically stable water-in-oil microemulsion, 15 to 25 per cent water in droplets measured in angstroms, is stirred into tempered chocolate at a ratio between one in five and one in fifty. The water builds a sugar network that holds the shape above the fat's melting point, so the bar keeps its form at 35 to 40 C.",
+   "unit_ops": [
+    "microemulsion preparation",
+    "addition to tempered chocolate at 29 to 40 C",
+    "mixing",
+    "moulding",
+    "solidification at 8 to 10 C",
+    "conditioning for about a week"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "No plant or product is named in the record read"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "THE WINDOW: water 15, 20 or 25 per cent of the microemulsion depending on the example, against the at-least-about-1-per-cent total water that conventional emulsions and foams need; microemulsion to chocolate 1:5 to 1:50, preferred 1:10 to 1:50; droplets 10 to 1,000 angstroms against about 0.1 to 100 microns in an ordinary emulsion, which is three to four orders of magnitude; mixed at 29 to 40 C, solidified at 8 to 10 C in most examples and 20 in one, tested after about a week. Shape held above 35 C for an hour, at 35 C for 1 to 3 h, or at 40 C for 1 to 3 h, where the reference chocolate lost its shape under the same conditions. A REGULATORY CEILING SITS INSIDE THE RECIPE: Sweden caps total emulsifier at 2 per cent and lecithin up to 0.5 is already in, so the added emulsifier has 1.5 per cent to work in. NO VISCOSITY FIGURE, NO HUMIDITY, NO SUGAR PARTICLE SIZE, AND THE PAGE READ DOES NOT PRINT A GRANT YEAR."
+   },
+   "strengths": [
+    "Adds water to chocolate deliberately, which is the one thing the rest of the family spends days removing, and gets a property no fat change delivers",
+    "A microemulsion is thermodynamically stable, so it does not need the mechanical energy or the stabilising protein that an emulsion or a foam does",
+    "Droplets three orders of magnitude smaller than an ordinary emulsion's, which is why the texture survives",
+    "Holds shape at 40 C for an hour or more against a reference that does not, which is a measured pass-fail and not a claim"
+   ],
+   "watch_outs": [
+    "Water in chocolate is a microbiological question the record does not address at all, and water activity is never stated",
+    "Chocolate should melt in the mouth at about 35 C and this product is designed not to lose shape at 35 to 40, so the eating quality is the thing being traded",
+    "The emulsifier headroom is 1.5 per cent under one country's rule, which makes the formulation jurisdiction-dependent before it is a process",
+    "Testing is after about a week of storage, so the property is a conditioned one and nothing says what it is on day zero"
+   ],
+   "failure_modes": [
+    "A bar that passes the heat test and fails the panel, because shape retention above 35 C and mouth melt at 35 C pull against each other",
+    "A microemulsion that is stable in the laboratory and sheared or diluted out of its stability window on a plant mixer",
+    "A formulation qualified under one emulsifier limit and illegal under another market's"
+   ],
+   "control": "Shape retention at a stated temperature and time against an untreated reference, plus droplet size in the microemulsion. The property that would decide whether the product is safe, water activity, is not measured anywhere in the record.",
+   "safety": "Introducing free water into a product the trade treats as water-free changes the microbiological case for the whole line, including shared equipment downstream. That is a hazard analysis, not a formulation detail, and no source here performs one.",
+   "first_tests": [
+    "Measure water activity in the finished bar before any sensory or heat work",
+    "Shear the microemulsion on your plant mixer, not a laboratory stirrer, and check the droplet size afterwards",
+    "Put the heat-resistant bar and a normal one in front of the same panel, because the record never compares eating quality"
+   ],
+   "patents": {
+    "note": "One record, lapsed for non-payment in 2004. The page read does not print a grant year, so none is recorded here. Its background names the approaches it argues past, water-in-oil emulsions and protein-stabilised foams, as needing mechanical energy, being thermodynamically unstable and forming water domains too large for good texture.",
+    "examples": [
+     {
+      "number": "US 5,486,376 A",
+      "title": "Heat-resistant chocolate composition and process for the preparation thereof",
+      "assignee": "Karlshamns Oils & Fats AB",
+      "year": 1991,
+      "status": "Expired, non-payment of maintenance fees, lapsed 2004-01-23, per the page read. Year shown is the Swedish priority year; the page read prints no grant year.",
+      "url": "https://patents.google.com/patent/US5486376A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5486376"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are sizing a depositor and a temperer for a filled praline line",
+   "prefer": "frozen-stamp-shell-moulding",
+   "why": "The fill is about ten per cent over the shell instead of at least twice it. On the shake route half of everything through the depositor goes round the recirculation loop, so the traditional route sizes the two most expensive items on the line for material you do not sell."
+  },
+  {
+   "if": "Your product blooms in the warehouse although every line check passed",
+   "prefer": "continuous-shear-tempering",
+   "why": "Bloom is unstable crystal that survived. The route exists to melt it back out in a reheat zone, and its target is four to five per cent stable beta crystal, which an outlet temperature alone cannot distinguish from one per cent. Put a temper meter on before you change anything else."
+  },
+  {
+   "if": "You need colour in a cocoa powder and are costing the step",
+   "prefer": "aqueous-pressure-alkalisation",
+   "why": "It is the only step in this family whose product property is published as an instrument reading on both sides: optical density at 490 nm of 0.6 to 1.3 against 0.2 to 0.5. Nothing else here lets you specify the outcome before you build."
+  },
+  {
+   "if": "The conche is the bottleneck in an otherwise continuous line",
+   "prefer": "extrusion-conching-continuous",
+   "why": "It turns the only batch step into a continuous one and the published liquid conching is five minutes against 24 to 72 hours. But run the milk recipe first: its ceiling is about 70 C against about 90 for plain, and taste it, because the comparison in the record is rheological and not sensory."
+  },
+  {
+   "if": "You are below a few tonnes an hour and choosing a refiner",
+   "prefer": "ball-mill-liquor-grinding",
+   "why": "Capital and footprint well below a five-roll line, and it needs less fat in the grind. Accept that it grinds and does not conche, and that its published record contains exactly one number, an 80 micron start, so the control strategy comes from the vendor."
+  },
+  {
+   "if": "You are shortening a pan coating cycle",
+   "prefer": "hard-panning-humidity-controlled",
+   "why": "Stop drying to a plateau and trigger the next spray a few humidity points above baseline: 292 minutes becomes 150 to 213. It is the only route in the family whose central specification is a continuous measurement rather than a clock, and it needs your inlet air dew point under control."
+  },
+  {
+   "if": "A customer wants a bar that survives a hot supply chain",
+   "prefer": "microemulsion-heat-resistant-chocolate",
+   "why": "It is the only route on file that holds shape at 40 C, and it is a laboratory record. Measure water activity before anything else: the route adds 15 to 25 per cent water in a microemulsion to a product the rest of the plant treats as water-free, and no source here does the hazard analysis that implies."
+  },
+  {
+   "if": "You are writing the capital case and need the incumbent's numbers",
+   "prefer": "roll-refining-and-batch-conching",
+   "why": "You will not find them. Read the challengers' background sections instead and say in the paper that the incumbent's energy, throughput and fat loss are not public, rather than filling them with a vendor's figure."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Energy per tonne of finished chocolate",
+   "why_thin": "THE SEVENTH FAMILY RUNNING WITH THIS HOLE, after detergents, lubricants, glass, flexible packaging, botanical extraction and bakery. Not one source states energy for any route, although the incumbent's chief stated drawback is 'considerable energy use' over 24 to 72 hours and the challenger's chief claim is that it avoids it. The one energy-adjacent number anywhere is a pan line's air flow in cubic metres an hour.",
+   "source": "us4713256"
+  },
+  {
+   "idea": "What a shortened conche does to flavour",
+   "why_thin": "Conching exists to develop aroma and drive off volatile acids, aldehydes and ketones. The continuous route is justified entirely on viscosity and yield stress, and states no sensory comparison at all. The whole reason for the step is the one thing the replacement does not measure.",
+   "source": "us4713256"
+  },
+  {
+   "idea": "Shell wall thickness tolerance",
+   "why_thin": "Both shell-moulding routes are judged on wall uniformity and neither side publishes a tolerance. The challenger claims 'completely uniform' thickness and gives three worked shells with nominal thicknesses and no variation figure; the incumbent's variation is described only as the problem.",
+   "source": "us5705217"
+  },
+  {
+   "idea": "What recirculated chocolate costs in temper or quality",
+   "why_thin": "On the shake route half of what passes the depositor is recovered, re-tempered and run again, in some cases repeatedly. No source states what multiple tempering does to the mass, and the saving claimed by the frozen-stamp route is stated as a fill volume rather than as a quality effect.",
+   "source": "us5705217"
+  },
+  {
+   "idea": "Waste per product changeover",
+   "why_thin": "The fourth family in a row with this hole. A confectionery plant loses its money at start-up and at every mould, flavour or allergen change, and not one record here states a changeover loss, although the shake route recirculates at 50 per cent and the pan route runs 60 cycles a batch.",
+   "source": "us6821535"
+  },
+  {
+   "idea": "Water activity in a water-containing chocolate",
+   "why_thin": "The heat-resistant route adds 15 to 25 per cent water in a microemulsion to a product the trade treats as water-free, and names no water activity, no microbiological specification and no shelf-life test beyond about a week of storage before a heat test.",
+   "source": "us5486376"
+  },
+  {
+   "idea": "Throughput for any continuous route",
+   "why_thin": "The extrusion route gives 30 kg/h in a worked example and a 20 kg/h claim for a machine under two metres; both tempering records give none at all, one of them stating no temperature either. Every continuous machine in the family is described without the rate it runs at.",
+   "source": "us5514390"
+  }
+ ],
+ "source_list": {
+  "us4713256": {
+   "title": "Process for preparing a chocolate paste (US 4,713,256 A)",
+   "publisher": "Clextral SAS, via Google Patents",
+   "year": 1987,
+   "date": "1987-12-15",
+   "url": "https://patents.google.com/patent/US4713256A/en"
+  },
+  "us5156878": {
+   "title": "Method for processing chocolate mass (US 5,156,878 A)",
+   "publisher": "Wiener & Co Apparatenbouw BV, via Google Patents",
+   "year": 1992,
+   "date": "1992-10-20",
+   "url": "https://patents.google.com/patent/US5156878A/en"
+  },
+  "us4859483": {
+   "title": "Method for continuous processing of substances containing cocoa butter or similar fats (US 4,859,483 A)",
+   "publisher": "Sollich KG, via Google Patents",
+   "year": 1989,
+   "date": "1989-08-22",
+   "url": "https://patents.google.com/patent/US4859483A/en"
+  },
+  "us5514390": {
+   "title": "Method and an apparatus for continuous tempering of chocolate-like masses (US 5,514,390 A)",
+   "publisher": "Aasted Mikroverk ApS, via Google Patents",
+   "year": 1996,
+   "date": "1996-05-07",
+   "url": "https://patents.google.com/patent/US5514390A/en"
+  },
+  "us5705217": {
+   "title": "Method and a system for the production of chocolate articles (US 5,705,217 A)",
+   "publisher": "Aasted Mikroverk ApS, via Google Patents",
+   "year": 1998,
+   "date": "1998-01-06",
+   "url": "https://patents.google.com/patent/US5705217A/en"
+  },
+  "us4784866": {
+   "title": "Process of alkalization of cocoa in aqueous phase (US 4,784,866 A)",
+   "publisher": "Nestec SA, via Google Patents",
+   "year": 1988,
+   "date": "1988-11-15",
+   "url": "https://patents.google.com/patent/US4784866A/en"
+  },
+  "us6821535": {
+   "title": "Process for hard panning of chewable cores and cores produced by the process (US 6,821,535 B2)",
+   "publisher": "Xyrofin Oy, via Google Patents",
+   "year": 2004,
+   "date": "2004-11-23",
+   "url": "https://patents.google.com/patent/US6821535B2/en"
+  },
+  "us5486376": {
+   "title": "Heat-resistant chocolate composition and process for the preparation thereof (US 5,486,376 A)",
+   "publisher": "Karlshamns Oils & Fats AB, via Google Patents",
+   "year": 1991,
+   "date": "1991-12-20",
+   "url": "https://patents.google.com/patent/US5486376A/en"
+  }
+ }
+}
