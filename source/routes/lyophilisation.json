@@ -1,0 +1,655 @@
+{
+ "family": "lyophilisation",
+ "title": "Freeze drying and lyophilisation",
+ "challenge": "Water has to leave a frozen product without the product ever melting, and the step that decides how fast that happens - how the ice nucleates - is the one step a conventional dryer does not control. Every route in this family is an attempt to take control of it, or to escape the batch dryer altogether.",
+ "industries": [
+  "pharma-dosage",
+  "biologics",
+  "food-ingredients",
+  "diagnostics",
+  "nutraceuticals"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Lyophilisation is where a stable product is made and where the money goes. A batch total of 40 to 300 hours, with the gaps between batches adding another 20 to 50 per cent on top, means the dryer is almost always the capacity constraint of a sterile plant - and the thing that sets the drying time is not a set point. Each vial nucleates on its own, anywhere from one to thirty degrees below its freezing point, and the ice crystals that result fix that vial's pore structure and therefore its resistance to vapour. The consequence is measurable: on the same dryer, a batch nucleated under control dried in about 86 hours of primary drying against over 118 uncontrolled, and its residual moisture spread was less than half as wide. Everything else in this family - annealing the cycle, seeding with fog, moving to a line, heating with microwaves, leaving the vacuum behind - is a different answer to the same question, and each answer has to be read against a conventional baseline that each author gets to choose.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "conventional-batch-shelf-cycle",
+   "name": "Conventional batch shelf cycle with stochastic nucleation",
+   "summary": "Fill vials, load them on cooled shelves, freeze to about -40 to -45 C, pull vacuum, hold the shelves warm enough to sublime without collapsing the cake, then warm for secondary drying and stopper in the chamber. Every vial nucleates when it happens to nucleate, which is anywhere from a degree to twenty degrees below the freezing point, and the ice crystals that result set each vial's drying resistance.",
+   "unit_ops": [
+    "vial filling and partial stoppering",
+    "shelf loading",
+    "shelf freezing to -40 to -45 C",
+    "evacuation and condenser cooling",
+    "primary drying at a held shelf temperature",
+    "secondary drying ramp",
+    "in-chamber stoppering",
+    "crimping"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Essentially every lyophilised injectable made today. No source in this family claims the route; it appears only as the baseline that the other seven are measured against."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The baseline numbers come from the patents that replace it. Stochastic nucleation is stated at about -7 to -20 C or lower against a thermodynamic freezing point of about 0 C, and up to about 30 C of supercooling is named as possible. Measured against a controlled-nucleation run on the same dryer, the stochastic cycle took over 118 hours of primary drying against about 86, and its residual moisture carried an absolute standard deviation of about 4.6 per cent against about 2.1. Nothing in the family states the route's own throughput, batch size or energy, and the only vial counts anywhere are the handfuls used in the examples - 3, 6, 20, 24 and 95 - beside one background mention of industrial dryers holding over 100,000 vials."
+   },
+   "strengths": [
+    "It is what every regulator, every validation package and every contract filler already knows, so there is no new equipment and no new process risk.",
+    "Stoppering inside the chamber means the product is never exposed between drying and sealing.",
+    "Any dryer in the world can run it, so a transfer between sites is a transfer of a recipe rather than of a machine."
+   ],
+   "watch_outs": [
+    "The thing that sets drying time is the one thing the route does not control. Each vial picks its own nucleation temperature, so the batch is a population of cakes with different pore sizes and different resistances.",
+    "Edge vials and centre vials of the same batch differ by about 5 C in product temperature, and the chamber pressure itself varies by 1 to 2 Pa or more across a shelf.",
+    "Published total batch cycles for this route run from 40 to 300 hours, and the breaks between batches - load, leak test, clean, unload - are 20 to 50 per cent of that time again."
+   ],
+   "failure_modes": [
+    "Collapse, where the cake loses structure because the product temperature went above its collapse temperature. Freeze-drying microscopy puts collapse for the proteins in one study at about -18 to -15 C, which is only a few degrees above a typical primary drying product temperature.",
+    "A batch that passes on average and fails on the tails: residual moisture across one set of deviation cycles ranged 1.2 to 4.5 per cent where the controls gave 0 to 2.",
+    "Choked flow, where the vapour leaving the batch exceeds what the condenser or the duct can take, so the chamber pressure rises and the whole shelf warms."
+   ],
+   "control": "The three levers are shelf temperature, chamber pressure and time, and none of them measures the product. Practitioners infer the end of primary drying from comparative pressure measurement or from the point where thermocouple vials converge on the shelf temperature; the thermocouple itself seeds nucleation in the vial it sits in, so the instrumented vials are not representative of the batch. Nothing in the published record of this family states an in-process measurement of cake resistance.",
+   "safety": "The hazards are mechanical and thermal rather than chemical: a chamber under deep vacuum with a door interlock, a condenser at -50 to -80 C, and silicone heat transfer fluid in the shelves at temperatures from -45 to +40 C. Defrosting the condenser puts steam into a vessel that was at high vacuum minutes before. Sterile work adds the whole aseptic burden, for which the sterile fill and finish family is the relevant record.",
+   "first_tests": [
+    "Run freeze-drying microscopy and modulated DSC on the formulation to get the collapse and glass transition temperatures before designing any cycle; a cycle designed without them is a guess.",
+    "Instrument edge and centre vials in the same run and record the difference, because that difference is the batch's real variance and it will not shrink at scale.",
+    "Measure residual moisture on a map of positions, not on a pooled sample, so the tails are visible."
+   ],
+   "patents": {
+    "note": "THE INCUMBENT HAS NO PATENT IN THIS FAMILY. Conventional shelf lyophilisation is reached only through the background and comparison sections of the seven routes that extend or replace it - the eighth time this library has met that pattern, after solvent lamination, sponge and dough, lysine conjugation, roll refining, shell moulding, cold high pressure processing and open-cleanroom aseptic filling.",
+    "examples": []
+   },
+   "sources": [
+    "us8240065",
+    "us20090324586",
+    "us20200158431"
+   ]
+  },
+  {
+   "id": "annealing-and-aggressive-cycle",
+   "name": "Annealing and the deliberately aggressive cycle",
+   "summary": "Keep the conventional equipment and move the cycle itself. Hold the frozen batch above its glass transition for a period so small ice crystals ripen into larger ones, then run primary drying warmer and faster than the conservative design - in the limit, run the whole drying at the secondary drying set point - and accept a product temperature several degrees above the optimised control.",
+   "unit_ops": [
+    "shelf freezing",
+    "annealing hold above the frozen glass transition",
+    "evacuation",
+    "aggressive primary drying at or near the secondary drying set point",
+    "secondary drying",
+    "stoppering"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Claimed as a robustness and cycle-design strategy for nine protein molecules in one applicant's own programme; no plant, product or volume is named."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The aggressive cycle in the record raises the shelf to the secondary drying set point and runs all drying at 25 to 30 C, giving a product temperature about 5 to 7 C above the control, and the method's stated design range is 4 to 10 C above the control product temperature. It used 100 mTorr, and the worst-case model added a 20 mTorr deviation on top. Residual moisture came out at 1.2 to 4.5 per cent against the control's 0 to 2. NO PRIMARY OR SECONDARY DRYING TIME IS STATED ANYWHERE IN THE RECORD, which is the one number an aggressive cycle exists to change."
+   },
+   "strengths": [
+    "It needs no capital at all. The dryer, the trays, the stoppers and the validated cleaning are all unchanged.",
+    "It deliberately produces the failure in-house: two deviation-driven cycles are run on purpose to find where the product breaks, instead of waiting for a plant excursion to find it.",
+    "Because the stress cases are run early, the design space can be defined on fewer than nine total cycles rather than on a full factorial."
+   ],
+   "watch_outs": [
+    "The strategy's own deviation cycles produced residual moisture up to about 4.5 per cent, so a product whose stability depends on being dry has less margin than the headline suggests.",
+    "Annealing adds hours to the cycle before drying starts, and the record states no annealing temperature or hold at all.",
+    "The whole case rests on stability being comparable after 4 weeks at 50 C, or 3 months at 40 C for two of the nine molecules. That is an accelerated result, not a shelf life."
+   ],
+   "failure_modes": [
+    "Collapse, because the aggressive cycle's entire premise is running closer to the collapse temperature - and the frozen glass transitions in the same record sit at about -28 to -25 C and about -12 to -8 C, so there is more than one boundary to cross.",
+    "A cake that reconstitutes slowly or incompletely after annealing has coarsened the structure more than intended.",
+    "Crystallisation of an excipient that was meant to stay amorphous, or the reverse, during the annealing hold."
+   ],
+   "control": "The control variables are the same three as the conventional cycle; what changes is where the set points sit relative to the product's own thermal map. The method is explicitly defined against a measured control cycle, so it cannot be run on a formulation whose optimised cycle has not been established first.",
+   "safety": "As the conventional cycle. The only added hazard is thermal: shelves run at 25 to 30 C during drying rather than well below zero, so a vacuum loss puts a warm, wet product into a chamber rather than a frozen one.",
+   "first_tests": [
+    "Establish the optimised control cycle first, because the whole method is expressed as an offset from it.",
+    "Run one deviation cycle at the stated 4 to 10 C above control product temperature and measure moisture by position, not pooled.",
+    "Put the deviation-cycle material on real-time stability as well as accelerated, since the published case is accelerated only."
+   ],
+   "patents": {
+    "note": "One document, and it is ABANDONED - the ninth time in this library that the fullest process description in a family belongs to a document that is no barrier to anyone. It is also the only record here that publishes collapse and glass transition temperatures for real formulations.",
+    "examples": [
+     {
+      "number": "US 2009/0324586 A1",
+      "title": "Lyophilization cycle robustness strategy",
+      "assignee": "Wyeth LLC",
+      "year": 2009,
+      "url": "https://patents.google.com/patent/US20090324586A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20090324586"
+   ]
+  },
+  {
+   "id": "pressure-induced-nucleation",
+   "name": "Pressure-induced nucleation",
+   "summary": "Pressurise the chamber with an inert gas while the vials sit supercooled on the shelf, then depressurise fast. The pressure drop nucleates every vial in the batch within seconds at the same temperature, so every cake has the same pore structure. The rest of the cycle is unchanged.",
+   "unit_ops": [
+    "shelf cooling to a held supercooled temperature",
+    "chamber pressurisation with argon or nitrogen",
+    "equilibration hold",
+    "rapid depressurisation",
+    "completion of freezing to -40 to -45 C",
+    "conventional primary and secondary drying"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Sold as a controlled-nucleation option on commercial freeze dryers by the current assignee. No named plant, product or batch size appears in either document."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Pressurise to about 14 psig in the worked examples, with a stated preferred range of about 7 to 50 psig or more and a regulator set about 50 to 100 psig; depressurise in under 5 seconds in the examples, tested out to about 42 seconds, with preferred limits of 40, 20 or 10 seconds or less and a time-based window of about 0.5 to 20 seconds. Nucleation at about -1 to -6 C in the equilibrated examples and -6.8 to -9.9 C under dynamic cooling, against a stated working range of 0 to -10 C and a preference for 3 to 10 C of supercooling. The pressure drop must exceed about 7 psi. One warning is specific and easy to miss: DO NOT GO TO ABOUT 10 mTORR OR LESS DURING NUCLEATION."
+   },
+   "strengths": [
+    "It is the only route in this family with a measured drying-time comparison on the same dryer: about 86 hours of primary drying against over 118, a reduction of more than 20 per cent.",
+    "It narrows the batch, not just the mean. Residual moisture standard deviation for mannitol came out at about 2.1 per cent against about 4.6.",
+    "It is a retrofit. The cycle, the vials, the stoppers and the validated cleaning all stay; what changes is a gas supply, a valve and fifteen minutes of hold."
+   ],
+   "watch_outs": [
+    "It needs a chamber rated for positive pressure, and the preferred supply pressure is 50 to 100 psig - a freeze dryer designed only for vacuum is not a pressure vessel.",
+    "The depressurisation valve and its delay are part of the process. The examples depend on getting the pressure out in seconds, and the record itself tests the method out to 42 seconds without saying where it stops working.",
+    "Warmer nucleation helps: about -3 C against about -8 C gave roughly 4 hours shorter primary drying. The pore-size reason for that is stated only qualitatively, as substantially larger."
+   ],
+   "failure_modes": [
+    "Nucleating under too deep a vacuum, which the record warns against explicitly at about 10 mTorr or less.",
+    "A vial that does not nucleate with the rest, which puts a conventional stochastic cake back into an otherwise uniform batch and is the hardest kind of outlier to find.",
+    "Gas entrainment or product disturbance in large-fill containers; the examples run from 3 mL vials up to a 1,000 mL bulk tray in an 1,800 mL vessel."
+   ],
+   "control": "The controlled variables are the hold temperature, the pressurisation set point and the depressurisation time, and all three are measurable in the chamber rather than inferred from the product. That is the route's real advantage over the conventional cycle: the freezing step becomes an instrument reading instead of a statistical outcome.",
+   "safety": "The chamber alternates between about 50 psig and deep vacuum in the same cycle, so it is a pressure vessel and a vacuum vessel on the same shift, with the relief and interlock duties of both. Argon is an asphyxiant and the rapid vent discharges the full chamber volume.",
+   "first_tests": [
+    "Confirm the chamber's positive-pressure rating and its relief sizing before anything else; this is the step that stops a retrofit.",
+    "Measure the depressurisation time your own valve actually achieves, and compare it with the examples' under 5 seconds.",
+    "Nucleate at two temperatures about 5 C apart and measure primary drying time at each, because the published gain from warmer nucleation is about 4 hours."
+   ],
+   "patents": {
+    "note": "Two documents from the same original assignee, and BOTH ARE IN FORCE - the liveliest pair in the family. The earlier one carries the measured comparison, the later one the pressure and timing ranges.",
+    "examples": [
+     {
+      "number": "US 8,240,065 B2",
+      "title": "Freeze-dryer and method of controlling the same",
+      "assignee": "Praxair Technology Inc, now SP Industries Inc",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8240065B2/en"
+     },
+     {
+      "number": "US 8,793,895 B2",
+      "title": "Lyophilization system and method",
+      "assignee": "Praxair Technology Inc, now SP Industries Inc",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8793895B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8240065",
+    "us8793895"
+   ]
+  },
+  {
+   "id": "ice-fog-nucleation",
+   "name": "Ice fog nucleation",
+   "summary": "Cool the vials to a few degrees below freezing, then let a fog of fine ice crystals into the chamber so that each vial's surface takes a seed from the gas. The fog is made by condensing frost in the condenser and then pushing it into the product chamber on a pressure difference, rather than by injecting liquid nitrogen or chilled gas from outside.",
+   "unit_ops": [
+    "shelf cooling to the nucleation temperature",
+    "probe equilibration to within 0.5 C of the shelf",
+    "frost formation on the condenser",
+    "condenser backfill to atmospheric",
+    "pressure-driven fog transfer into the product chamber",
+    "completion of freezing",
+    "conventional drying"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "Offered as a controlled-nucleation feature on the assignee's own laboratory and pilot dryers. No production plant, product or batch is named."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Cool the shelf to -5 C in the worked example, hold until the probes are within 0.5 C of the shelf, then hold another 10 to 20 minutes. Pump the product chamber down to about 50 Torr, which is deliberately above the vapour pressure of water at product temperature. Condenser at a stated maximum low of -53 C or -85 C, backfilled to atmospheric with ambient air at 50 to 80 per cent humidity. Nucleation is said to finish within a few seconds. THE VOLUME OF FOG IS NEVER QUANTIFIED - it is a predetermined volume throughout - and the record states no vial count, no batch size and no distribution time in measured units."
+   },
+   "strengths": [
+    "It needs no external cryogen. The water it uses is frost the dryer has already made on its own condenser, and the carrier is the chamber's own air.",
+    "Nucleation takes seconds rather than the minutes the record attributes to earlier fog methods.",
+    "The product chamber stays above water's vapour pressure during the step, so nothing is subliming while the fog is distributed."
+   ],
+   "watch_outs": [
+    "The fog has to reach the vials, and the record never says how far or how evenly it travels. A laboratory shelf and a 100,000-vial production shelf are not the same distribution problem.",
+    "A fog of ice crystals entering an aseptic chamber is a particulate and a sterility question that the record does not address.",
+    "The backfill gas is ambient air at 50 to 80 per cent humidity, so the step imports whatever the room is carrying."
+   ],
+   "failure_modes": [
+    "Uneven nucleation across the shelf, which reintroduces exactly the batch variance the route exists to remove.",
+    "Condensation or frost on the product surface heavy enough to change the fill, rather than only to seed it.",
+    "Premature sublimation if the chamber is pumped below the product's vapour pressure before the fog arrives."
+   ],
+   "control": "The step is triggered on probe temperature converging on shelf temperature within 0.5 C, then a fixed hold, then the pressure transfer. Everything about the fog itself - how much, how fast, how evenly - is uninstrumented.",
+   "safety": "Lower hazard than the pressure route, since the chamber never goes above atmospheric. The condenser at -53 to -85 C and the vacuum chamber carry the usual duties. Earlier liquid-nitrogen fog methods, cited at -196 C, bring a cryogenic and asphyxiation hazard this one avoids.",
+   "first_tests": [
+    "Map nucleation across the full shelf, not a tray, and count the vials that did not nucleate with the rest.",
+    "Run the particulate and sterility case for the backfill air before considering it for an aseptic product.",
+    "Compare primary drying time against your own stochastic baseline, because the record states none."
+   ],
+   "patents": {
+    "note": "One document, IN FORCE, and it is the clearest example in this family of a route whose entire claim is uniformity and whose record contains no uniformity measurement at all.",
+    "examples": [
+     {
+      "number": "US 8,839,528 B2",
+      "title": "Controlled nucleation during freezing step of freeze drying cycle using pressure differential ice fog distribution",
+      "assignee": "Millrock Technology Inc",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8839528B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8839528"
+   ]
+  },
+  {
+   "id": "continuous-vial-lyophilisation",
+   "name": "Continuous vial lyophilisation",
+   "summary": "Break the batch into a line. Vials move one at a time or in small groups through freezing, drying and stoppering modules, each held at its own condition, with heat supplied by radiation rather than through a shelf. Every vial sees the same history because every vial travels the same path.",
+   "unit_ops": [
+    "filling",
+    "forced-convection or spin freezing in a moving stream",
+    "transfer into a vacuum drying module",
+    "radiative primary drying",
+    "radiative secondary drying",
+    "stoppering",
+    "module-to-module transfer under vacuum"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Published as a designed system with a worked throughput case by two academic assignees. No plant is named, and the comparison runs are laboratory scale."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "Design throughput 300 vessels an hour, with a system range of 10 to 1,000 and a per-module rate of 10 to 100, typically 50; about 200,000 vessels a week. Fill 1 to 90 per cent of vial capacity, preferably 10 to 50, with experiments at 3 mL. Vial travel 0.01 to 2 m/h. Freezing air velocity 0 to 10 m/s, heat transfer coefficient 5 to 80 W/m2K, nucleation near -8 C, pore sizes 20 to 100 micron. Radiative heating works below 1 mbar; condenser surface minimum about -80 C. Chamber volume 12 to 15 times smaller than a batch dryer of equal output. NO SPIN SPEED, NO FREEZING RATE IN DEGREES PER MINUTE, NO SHELF OR RADIATOR SET POINT AND NO CONTINUOUS-MODE PRESSURE SET POINT ARE STATED."
+   },
+   "strengths": [
+    "The measured drying comparison is 14 hours continuous against 22 hours batch, and the design claim is a total cycle 3 to 5 times shorter against a batch total of 40 to 300 hours.",
+    "It removes the batch's dead time, which the same record puts at 20 to 50 per cent of the cycle: no load, leak test and unload between every lot.",
+    "It removes position as a variable. The batch's 4 to 5 C edge-to-centre gradient and its 1 to 2 Pa pressure spread across a shelf have no equivalent when each vial travels alone."
+   ],
+   "watch_outs": [
+    "The pore structure it produces is coarser than the batch's - 70 micron against 44 in one run, 40 against 20 in another - which is why it dries faster and is also a product-quality change that has to be justified, not just reported.",
+    "The continuous run in the comparison held product at -20 C against the batch's -16 C, so part of the gain is a colder, safer product temperature rather than a faster one.",
+    "It is many vacuum interfaces in series. Every module-to-module transfer under vacuum is a seal, a valve and a sterility boundary that a batch dryer does not have."
+   ],
+   "failure_modes": [
+    "A stall anywhere in the line strands product mid-cycle, and a vial held part-dried has no defined state.",
+    "Radiative heating depends on emissivity and geometry, so a change of vial or of coating changes the heat input without changing any set point.",
+    "Carry-over of moisture between modules if the inter-module pressure is not held."
+   ],
+   "control": "Each module holds one condition, so control is by module rather than by ramp, and residence time replaces hold time. The record defines residual moisture and shows it in a figure without stating a value, so the end point is not quantified in the published text.",
+   "safety": "A line of vacuum modules with transfers between them, a condenser surface near -80 C and moving mechanisms inside a sterile boundary. The mechanical complexity is the hazard the batch dryer does not have.",
+   "first_tests": [
+    "Measure pore size and reconstitution time against your batch product before anything else, because the route changes the cake it makes.",
+    "Run the line to a deliberate stall and define what happens to the product in each module.",
+    "Establish the radiative heat input for your own vial and coating, since emissivity is now a process variable."
+   ],
+   "patents": {
+    "note": "One family, GRANTED and running to 2038 on the adjusted term - the longest-lived document in this family. It is also the only record here that publishes a designed throughput.",
+    "examples": [
+     {
+      "number": "US 11,340,014 B2",
+      "title": "Freeze-drying methods and related products",
+      "assignee": "Politecnico di Torino and Massachusetts Institute of Technology",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11340014/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20200158431"
+   ]
+  },
+  {
+   "id": "atmospheric-freeze-drying-turbo-tray",
+   "name": "Atmospheric freeze drying in a turbo tray dryer",
+   "summary": "Sublime the ice at essentially atmospheric pressure instead of under vacuum. Product sits on stacked rotating trays inside an insulated tower held below freezing, dry gas is circulated through it, and the material is wiped from tray to tray down the stack as it dries. No vacuum chamber, no condenser, no batch.",
+   "unit_ops": [
+    "feed sizing",
+    "loading onto the top tray",
+    "below-freezing gas circulation",
+    "tray-to-tray wiping and descent",
+    "sublimation into the circulating gas",
+    "moisture removal from the gas",
+    "discharge"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Built on the assignee's existing turbo tray dryer platform, which is sold commercially for evaporative drying. The document names no lyophilisation installation, product or capacity."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "Chamber pressure about plus or minus 0.10 inches of water relative to atmospheric, preferably plus or minus 0.05 - which is the whole point of the route and is the only pressure it ever states. Environment below 32 F, preferred about 20 to 30 F. Feed about 8 to 200 mesh. Multiple processing zones, one per tray. NO BELT OR TRAY SPEED, NO LAYER THICKNESS, NO RESIDENCE TIME, NO THROUGHPUT, NO CONDENSER TEMPERATURE AND NO TRAY OR ZONE COUNT ARE STATED, and the document's comparison is against EVAPORATIVE drying, not against batch lyophilisation."
+   },
+   "strengths": [
+    "No vacuum vessel and no condenser, which removes the two most expensive items in a freeze-drying plant and the leak-rate test with them.",
+    "It is continuous by construction, so the 20 to 50 per cent dead time of a batch dryer does not exist.",
+    "The product is handled as a flowing solid rather than as sealed containers, so the route suits a bulk powder rather than a filled vial."
+   ],
+   "watch_outs": [
+    "Sublimation at atmospheric pressure is driven by the gas's water partial pressure, not by vacuum, so the whole rate depends on drying the circulating gas - and the document gives no gas flow, no dew point and no inlet temperature.",
+    "It cannot make a stoppered sterile vial. The product leaves as a powder and has to be filled afterwards, which puts the sterile fill and finish problem back in front of you.",
+    "The only pressure specification is a band of a tenth of an inch of water. Holding a tower that tight against ambient is itself a control problem."
+   ],
+   "failure_modes": [
+    "Melting on a tray, where the local gas humidity rises enough that the surface passes above the ice point and the bed cakes.",
+    "Attrition and dust from wiping a dry, friable cake from tray to tray, which both loses product and makes a combustible dust question nobody in this family asks.",
+    "Short-circuiting of the circulating gas so that some trays see dry gas and others see wet."
+   ],
+   "control": "The stated controlled variables are the tower temperature, below 32 F and preferably 20 to 30, and the differential pressure band. Everything that would set the rate - gas flow, humidity, residence time - is unspecified in the record.",
+   "safety": "No vacuum and no cryogen, so the hazards are mechanical and particulate: a tall tower of rotating trays with internal wipers, and a dry friable powder being disturbed continuously. The combustible dust case is the one this record never raises.",
+   "first_tests": [
+    "Measure the circulating gas's dew point and the sublimation rate it supports, because the route's rate is entirely a gas-drying duty.",
+    "Run a dust explosibility screen on the dried material; nothing in this family's record does.",
+    "Compare the product against vacuum-dried material on reconstitution and structure, not only on moisture."
+   ],
+   "patents": {
+    "note": "One document, IN FORCE to 2031. It is the only route in the family that escapes the vacuum chamber, and the only one whose published comparison is against a different unit operation altogether.",
+    "examples": [
+     {
+      "number": "US 8,528,225 B2",
+      "title": "Apparatus and method for continuous lyophilization",
+      "assignee": "Wyssmont Co Inc, now Komline-Sanderson Corporation",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8528225"
+     }
+    ]
+   },
+   "sources": [
+    "us8528225"
+   ]
+  },
+  {
+   "id": "bulk-tray-lyophilisation",
+   "name": "Bulk tray lyophilisation with layered freezing",
+   "summary": "Dry the active in trays rather than in its final container. Freeze a shallow pool - or build it up in layers, freezing each before the next is poured - then run a multi-step warming programme over two to three days, and take the dried material out as a cake that goes on to filling.",
+   "unit_ops": [
+    "tray filling to a shallow pool",
+    "prechill and freezing below -30 to -40 C",
+    "optional layered build-up with a freeze between layers",
+    "evacuation",
+    "multi-step primary drying",
+    "stepped secondary drying to +40 C",
+    "tray discharge"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Claimed for bulk pharmaceutical actives by a large manufacturer. No plant, product name or annual quantity appears in the document."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "A liquid pool about 2.1 cm high in every worked example. Freeze below about -35 C in one example and below -30 in another, with a prechill at about -40 C or below and a minimum two-hour hold, plus a further two hours after each layer. Drying below 400 microns Hg absolute in the one example that states a pressure, the others saying only full vacuum. Two published programmes, both totalling 56 hours: -5 C for 32 h then +20 for 12 then +40 for 12; or -10 C for 30 h then +10 for 10, +20 for 10 and +40 for 6. NO FILL MASS PER TRAY, NO BATCH SIZE IN KILOGRAMMES, NO CONDENSER TEMPERATURE AND NO RESIDUAL MOISTURE ARE STATED, so the route cannot be sized from its own record."
+   },
+   "strengths": [
+    "It separates drying from filling, so the dryer is sized by kilogrammes of active rather than by units of finished product.",
+    "The claim is that it both shortens drying and eliminates a milling step, which is two cost lines at once.",
+    "Layered freezing gives a way to build depth without freezing a deep pool slowly from one side."
+   ],
+   "watch_outs": [
+    "The route's own claim of shorter drying and no milling is made with NO FIGURE AGAINST VIAL LYOPHILISATION ANYWHERE. It is an assertion in a patent, not a measurement.",
+    "Every example is a 2.1 cm pool, and a bulk tray dryer's economics are decided by depth. The record never says what happens at 4 cm.",
+    "The dried bulk has to be handled, subdivided and filled afterwards, in an environment that matches the product's requirements - the step the vial route avoids entirely."
+   ],
+   "failure_modes": [
+    "A dry layer that insulates the wet layer beneath it, so the pool dries from the top and the bottom never reaches the end point.",
+    "Meltback at the tray wall, where heat conducts in faster than sublimation can take it away.",
+    "Loss and exposure during discharge, since the product is now an open bulk powder."
+   ],
+   "control": "The published control is a timed temperature programme - four steps in one example - against a stated vacuum ceiling. There is no in-process measurement of the product in the record, and with a 2.1 cm pool the top and bottom of the bed are not at the same condition.",
+   "safety": "Vacuum chamber and cold shelves as elsewhere, plus the open handling of a dried bulk active: containment, operator exposure and dust. A potent compound makes that handling step the dominant hazard of the route.",
+   "first_tests": [
+    "Measure the drying time against pool depth over at least three depths, because 2.1 cm is the only depth the record supports.",
+    "Measure residual moisture through the depth of the cake, not at the surface.",
+    "Design the discharge and filling containment before the dryer, since that is where this route's risk actually sits."
+   ],
+   "patents": {
+    "note": "One document, EXPIRED for fees in 1999. It is the oldest record in the family and the only one that treats the dried material as an intermediate rather than as a finished unit.",
+    "examples": [
+     {
+      "number": "US 5,031,336 A",
+      "title": "Lyophilization of bulk pharmaceuticals",
+      "assignee": "Abbott Laboratories",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US5031336A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5031336"
+   ]
+  },
+  {
+   "id": "microwave-assisted-lyophilisation",
+   "name": "Microwave-assisted lyophilisation",
+   "summary": "Put the heat of sublimation into the ice directly with microwaves instead of conducting it through the shelf and the glass, so the drying front is driven from within the cake rather than from one face of it.",
+   "unit_ops": [
+    "filling and loading",
+    "freezing",
+    "evacuation",
+    "microwave-assisted primary drying with discharge monitoring",
+    "secondary drying",
+    "stoppering"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "None named. The document is an apparatus and method description from a freeze-dryer builder and names no installation, product or trial."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "THIS IS THE EMPTIEST RECORD IN THE FAMILY AND THE GAP IS THE FINDING. The chamber is specified to withstand pressures as low as or lower than 1 mm Hg and up to several psi absolute, and temperatures from above room temperature to below 0 C. The time claim is the whole of its argument: conventional freeze drying takes a week or more, this takes less than a day and in many cases several hours. NO MICROWAVE FREQUENCY, NO POWER, NO SHELF OR PRODUCT SET POINT, NO BATCH SIZE, NO RESIDUAL MOISTURE AND NO NUMERIC ARCING OR PLASMA THRESHOLD ARE STATED - in a method whose central risk is electrical discharge in a vacuum."
+   },
+   "strengths": [
+    "The heat goes where the ice is, so drying is not limited by conduction through the shelf, the tray and the vial base.",
+    "The time claim, if it held, would be the largest in the family: hours against a week.",
+    "It needs no change to the container or the formulation."
+   ],
+   "watch_outs": [
+    "Low pressure is where gases break down. A microwave field in a chamber at around 1 mm Hg is a corona and plasma problem, and the record handles it with sensors and arc-inhibiting surfaces rather than with a stated limit.",
+    "Microwave fields are not uniform. A vial at a field node and a vial at an antinode receive different power, which is the batch-variance problem the nucleation routes were trying to solve, reintroduced through the heating.",
+    "The time comparison is made against a week or more. Several of the routes in this family report conventional primary drying at 86 to 118 hours, so the baseline the claim is measured against is already generous."
+   ],
+   "failure_modes": [
+    "Arcing or corona in the chamber, which can damage the product, the container and the dryer.",
+    "Thermal runaway in a local hot spot, since dry material absorbs differently from ice and the drier a region gets the more it may heat.",
+    "Meltback at a field maximum while another part of the batch is still fully frozen."
+   ],
+   "control": "Control is by reflected power and by discharge sensors - optical, thermal, electric field - that cut power when a discharge is starting. That is protection rather than process control: nothing in the record measures the energy actually delivered to the product.",
+   "safety": "A microwave source and a vacuum chamber together, with corona discharge as a designed-for event rather than an excluded one. Microwave leakage, interlocks and the ignition risk of a discharge in a low-pressure chamber are the controlling hazards.",
+   "first_tests": [
+    "Map the field in the loaded chamber before any product work; the uniformity of the field is the uniformity of the batch.",
+    "Establish the pressure window where discharge does not occur for your own gas and geometry, since the record gives none.",
+    "Measure drying time against your own conventional cycle, not against the week the document cites."
+   ],
+   "patents": {
+    "note": "One document, ABANDONED for failure to respond to an office action in 2006. Unusually for this library the abandoned document is the EMPTY one: the pattern that ceased and abandoned records carry the fullest process windows does not hold here.",
+    "examples": [
+     {
+      "number": "US 2002/0174562 A1",
+      "title": "Microwave lyophilization method",
+      "assignee": "Hull Corp",
+      "year": 2002,
+      "url": "https://patents.google.com/patent/US20020174562"
+     }
+    ]
+   },
+   "sources": [
+    "us20020174562"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making a lyophilised injectable and have no reason to change anything",
+   "prefer": "conventional-batch-shelf-cycle",
+   "why": "It is what every regulator, contract filler and validation package already knows. Accept that your drying time and your batch variance are both set by an uncontrolled freezing step, and measure them so you know what they are."
+  },
+  {
+   "if": "Primary drying is your bottleneck and you own the dryer",
+   "prefer": "pressure-induced-nucleation",
+   "why": "It is the only route in this family with a measured comparison on the same machine: about 86 hours of primary drying against over 118, and residual moisture standard deviation about 2.1 per cent against 4.6. Check the chamber's positive-pressure rating first, because that is what stops the retrofit."
+  },
+  {
+   "if": "You want controlled nucleation but your chamber cannot take positive pressure",
+   "prefer": "ice-fog-nucleation",
+   "why": "It never goes above atmospheric and needs no cryogen, using frost the dryer already makes. You will have to measure the uniformity yourself, because its record contains no uniformity figure at all."
+  },
+  {
+   "if": "You cannot buy capital and need the cycle shorter this year",
+   "prefer": "annealing-and-aggressive-cycle",
+   "why": "It changes only set points. Get the collapse and glass transition temperatures measured first, and run the deviation cycles deliberately rather than discovering them in production."
+  },
+  {
+   "if": "You are designing a new facility for a high-volume product",
+   "prefer": "continuous-vial-lyophilisation",
+   "why": "14 hours of drying against 22 in the published comparison, no batch dead time, and a chamber 12 to 15 times smaller for the same output. Expect to justify a coarser cake - 70 micron against 44 - as a quality change, not just as a faster one."
+  },
+  {
+   "if": "Your product is a bulk active, not a unit dose",
+   "prefer": "bulk-tray-lyophilisation",
+   "why": "The dryer is then sized in kilogrammes rather than in vials, and a milling step may go. Design the containment for discharging an open dried active before you design the dryer."
+  },
+  {
+   "if": "Your product is a flowing powder and you want no vacuum vessel at all",
+   "prefer": "atmospheric-freeze-drying-turbo-tray",
+   "why": "No chamber, no condenser and no batch. You take on a gas-drying duty the record never quantifies, a combustible dust question nobody in this family asks, and the fact that you cannot make a stoppered sterile vial this way."
+  },
+  {
+   "if": "Somebody has shown you a microwave freeze-drying proposal",
+   "prefer": "microwave-assisted-lyophilisation",
+   "why": "Only to understand it. Its one published record states no frequency, no power and no arcing limit, and measures its hours-against-a-week claim against a baseline more generous than the 86 to 118 hours the rest of this family reports."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Specific energy per kilogramme of water removed, for any route in this family",
+   "why_thin": "**NOT ONE OF THE EIGHT SOURCES STATES IT, AND THIS IS NOW THE EIGHTH FAMILY RUNNING WITH THAT HOLE** - after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery and chocolate. It is sharper here than in any of them: lyophilisation is the most energy-intensive unit operation in pharmaceutical manufacture, the routes differ by a factor of two to five in drying time, and the shelf fluid, the condenser and the vacuum pump all run for every one of those hours. Three routes argue explicitly on time and none converts time into energy.",
+   "source": "us20200158431"
+  },
+  {
+   "idea": "Cake resistance as a measured quantity",
+   "why_thin": "Every controlled-nucleation route in this family exists to change the pore structure and therefore the resistance of the cake, and NOT ONE STATES A RESISTANCE VALUE. The pressure route says pores are substantially larger and gives no number; the ice fog route gives no structural measurement at all; the continuous route gives pore sizes in micron and no resistance. The quantity the whole argument turns on is never measured.",
+   "source": "us8240065"
+  },
+  {
+   "idea": "What a controlled-nucleation step costs to retrofit",
+   "why_thin": "Both controlled-nucleation records are sold as retrofits to existing dryers, and neither states a price, a downtime or a requalification scope. The one hard requirement that can be read off the record is that the chamber must take about 50 to 100 psig, which is a pressure-vessel question for a machine bought as a vacuum vessel, and the record never says how many installed dryers can meet it.",
+   "source": "us8793895"
+  },
+  {
+   "idea": "Uniformity across a production shelf rather than across a handful of vials",
+   "why_thin": "The vial counts in the whole family are 3, 6, 20, 24 and 95, against one background mention of industrial dryers holding over 100,000 vials. Controlled nucleation is a distribution problem - gas has to reach every vial - and the largest published test is under a hundred. A route whose only claim is batch uniformity has never been published at batch scale.",
+   "source": "us8839528"
+  },
+  {
+   "idea": "Dust explosibility for any dry freeze-dried powder",
+   "why_thin": "Two routes in this family produce a loose dried powder - the atmospheric tray route by wiping a friable cake from tray to tray, the bulk tray route by discharging an open cake - and NEITHER RECORD MENTIONS COMBUSTIBLE DUST. The library has now met the same silence in botanical extraction and in bakery, and the Imperial Sugar case in the case library is what it costs.",
+   "source": "us8528225"
+  },
+  {
+   "idea": "The effect of fill depth on drying time",
+   "why_thin": "Every bulk example in the family is a 2.1 cm pool and every vial example is 3 mL or a fill fraction of 10 to 50 per cent. Depth is the single biggest lever on sublimation time and nothing in the record varies it. A plant choosing between a deeper tray and a second dryer has no published basis for the choice.",
+   "source": "us5031336"
+  },
+  {
+   "idea": "Residual moisture as an in-process end point",
+   "why_thin": "Residual moisture is the release test for a lyophilised product and NO ROUTE IN THIS FAMILY MEASURES IT IN PROCESS. The continuous record defines it and shows it only in a figure; the pressure route reports its standard deviation and not its value; the microwave record speaks only of a predetermined moisture content. Primary drying is ended by inference - a pressure comparison, or thermocouples converging on the shelf - in every route here.",
+   "source": "us20200158431"
+  },
+  {
+   "idea": "Why the published conventional baseline keeps moving",
+   "why_thin": "The same incumbent is described as taking 40 to 300 hours in one record, over 118 hours of primary drying in another, and a week or more in a third. THE BASELINE A ROUTE IS MEASURED AGAINST IS CHOSEN BY THE ROUTE'S OWN AUTHOR, and nothing in the family fixes it. Any time claim in this family should be re-measured against the reader's own cycle before it is believed.",
+   "source": "us20020174562"
+  }
+ ],
+ "source_list": {
+  "us8793895": {
+   "title": "Lyophilization system and method (US 8,793,895 B2)",
+   "publisher": "Praxair Technology Inc, current assignee SP Industries Inc, via Google Patents",
+   "year": 2014,
+   "date": "2014-08-05",
+   "url": "https://patents.google.com/patent/US8793895B2/en"
+  },
+  "us8240065": {
+   "title": "Freeze-dryer and method of controlling the same (US 8,240,065 B2)",
+   "publisher": "Praxair Technology Inc, current assignee SP Industries Inc, via Google Patents",
+   "year": 2012,
+   "date": "2012-08-14",
+   "url": "https://patents.google.com/patent/US8240065B2/en"
+  },
+  "us8839528": {
+   "title": "Controlled nucleation during freezing step of freeze drying cycle using pressure differential ice fog distribution (US 8,839,528 B2)",
+   "publisher": "Millrock Technology Inc, via Google Patents",
+   "year": 2014,
+   "date": "2014-09-23",
+   "url": "https://patents.google.com/patent/US8839528B2/en"
+  },
+  "us20200158431": {
+   "title": "Freeze-drying methods and related products (US 2020/0158431 A1, granted US 11,340,014 B2)",
+   "publisher": "Politecnico di Torino and Massachusetts Institute of Technology, via Google Patents",
+   "year": 2020,
+   "date": "2020-05-21",
+   "url": "https://patents.google.com/patent/US20200158431A1/en"
+  },
+  "us20020174562": {
+   "title": "Microwave lyophilization method (US 2002/0174562 A1)",
+   "publisher": "Hull Corp, via Google Patents",
+   "year": 2002,
+   "date": "2002-11-28",
+   "url": "https://patents.google.com/patent/US20020174562"
+  },
+  "us8528225": {
+   "title": "Apparatus and method for continuous lyophilization (US 8,528,225 B2)",
+   "publisher": "Wyssmont Co Inc, current assignee Komline-Sanderson Corporation, via Google Patents",
+   "year": 2013,
+   "date": "2013-09-10",
+   "url": "https://patents.google.com/patent/US8528225"
+  },
+  "us20090324586": {
+   "title": "Lyophilization cycle robustness strategy (US 2009/0324586 A1)",
+   "publisher": "Wyeth LLC, via Google Patents",
+   "year": 2009,
+   "date": "2009-12-31",
+   "url": "https://patents.google.com/patent/US20090324586A1/en"
+  },
+  "us5031336": {
+   "title": "Lyophilization of bulk pharmaceuticals (US 5,031,336 A)",
+   "publisher": "Abbott Laboratories, via Google Patents",
+   "year": 1991,
+   "date": "1991-07-16",
+   "url": "https://patents.google.com/patent/US5031336A/en"
+  }
+ }
+}
