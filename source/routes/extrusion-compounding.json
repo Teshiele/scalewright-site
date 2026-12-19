@@ -1,0 +1,582 @@
+{
+ "family": "extrusion-compounding",
+ "title": "Extrusion and compounding",
+ "challenge": "Mix a recipe into a polymer continuously, without cooking it, and have the machine that made the laboratory sample predict the machine that will make the tonnes.",
+ "industries": [
+  "polymer compounding and masterbatch",
+  "rigid profile and sheet",
+  "rubber and cable compounds",
+  "pharmaceutical solid dispersions",
+  "chemical recycling and upcycling"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Almost every solid product that contains a polymer passes through one of these machines, and the move from a laboratory shaft to a production shaft is where recipes die. The reason is published and still not widely acted on: two different laws govern the move, one from geometry and one from heat, and they differ by a factor of three on a doubling of diameter. A recipe that needs no heat through the barrel wall follows the cube of the diameter ratio. A recipe that does follow the square. Nobody can tell which one applies by looking at the formula, and the usual practice of carrying set points across from the small machine answers neither.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "co-rotating-twin-screw",
+   "name": "Co-rotating twin screw compounding",
+   "summary": "Two intermeshing shafts turning the same way, built up from conveying, kneading and mixing elements chosen for the recipe, fed short of capacity so the fill fraction and therefore the shear history are set by the feeder rather than by the screw.",
+   "unit_ops": [
+    "loss-in-weight feeding",
+    "melting in a kneading block",
+    "dispersive mixing",
+    "distributive mixing",
+    "side feeding of filler",
+    "vacuum devolatilisation",
+    "melt pumping and pelletising"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default machine for masterbatch, filled and reinforced thermoplastic compounds, wood plastic composites and pharmaceutical hot melt extrusion. Leistritz, Coperion, Berstorff, Steer and Thermo Fisher all publish machine ranges from a 16 mm laboratory unit to shafts above 130 mm.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "The recipe is rarely new; what is new is the screw build and the feed rate. Losses are start-up purge, the transition pellets at a recipe change and the fines lost at the vacuum port.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Starve feeding separates throughput from shaft speed, so the shear a given kilogram receives can be tuned without changing the formula",
+    "The screw is modular, so a dispersion problem is answered by changing elements rather than by changing machines",
+    "Side feeding lets a fragile filler enter after the polymer has melted, which is the single most common fix for fibre breakage",
+    "Vacuum ports remove moisture, monomer and reaction by-products in the same pass"
+   ],
+   "watch_outs": [
+    "The two published rules for moving a recipe to a bigger machine disagree, and the disagreement is the whole problem. Patil and co-workers give the adiabatic or cubic law, in which output rises with the cube of the diameter ratio, and the heat transfer law, in which output rises only with the square, and they state that where the material needs heat put in or taken out through the barrel wall the move up in size 'will entirely be dependent on the heat transfer'. Between the square and the cube is a factor of three on a doubling of diameter.",
+    "Patil and co-workers state flatly that 'the optimized parameters from a laboratory scale are not transferrable to larger scales'. A set point carried across unchanged is the most common failure in this family.",
+    "A bigger shaft at the same revolutions per minute has a higher tip velocity, so the material meets 'a higher peak shear' even though the average appears unchanged. Shear-sensitive polymers and coated fillers fail on peak, not average.",
+    "Torque is the hard ceiling and it is published. Leistritz rate the ZSE 18 HP-PH at 71 Nm, the ZSE 27 HP-PH at 268 Nm and the ZSE 50 HP-PH at 1570 Nm, with maximum shaft speeds from 400 to 1200 revolutions per minute, and Patil and co-workers warn that 'changing the screw speed or feed rate can cause machine overload'.",
+    "Residence time depends on the degree of fill, which the feeder sets, so two plants running the same recipe at the same shaft speed and different feed rates give different thermal histories."
+   ],
+   "failure_modes": [
+    "Overload trip when the feed rate is raised without re-cutting the screw",
+    "Fibre or flake broken to powder because the filler went in at the throat instead of a side feeder",
+    "Colour or additive streaking from too little distributive length after the dispersive block",
+    "Degradation at the kneading block on a heat-sensitive polymer, seen as yellowing or molecular weight loss and not as a process alarm",
+    "Surging and pellet weight variation traced to a feeder, not to the extruder"
+   ],
+   "control": "Specific mechanical energy, defined by Patil and co-workers as torque multiplied by shaft speed and divided by feed rate, is the variable that carries across machine sizes better than any set point. Record it on the small machine and target it on the large one, then confirm melt temperature and pressure at the die.",
+   "safety": "The heat is in the barrel and the hazard is at the die. Molten polymer at the die face is the burn risk, a plugged die is the pressure risk and a vacuum port is where a volatile reaches the room. Reactive and flame-retardant recipes add a chemical hazard: Vahabi and co-workers note that high temperature or high shear reactions 'usually result in the emission of volatile organic compounds'.",
+   "patents": {
+    "note": "The dispersive element art on which this and the single screw route both draw is expired. The two Rauwendaal patents below share a 1997 priority and are long out of force, which is why every builder now offers a comparable element.",
+    "examples": [
+     {
+      "number": "US5932159A",
+      "title": "Screw extruder with improved dispersive mixing",
+      "assignee": "Rauwendaal Extrusion Engineering Inc",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5932159A/en"
+     },
+     {
+      "number": "US6136246A",
+      "title": "Screw extruder with improved dispersive mixing elements",
+      "assignee": "Rauwendaal Extrusion Engineering Inc",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6136246A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure specific mechanical energy on the small machine across a feed rate sweep before fixing any set point",
+    "Run the same recipe at two fill fractions at one shaft speed and measure the property that matters, to see whether the recipe is shear limited or heat limited",
+    "Check whether the recipe needs heat through the wall; if it does, plan on the square law and not the cube law",
+    "Put the filler in at the throat and at a side feeder and measure fibre length or particle size in both"
+   ],
+   "sources": [
+    "patil-2024",
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "counter-rotating-twin-screw",
+   "name": "Counter-rotating twin screw compounding",
+   "summary": "Two intermeshing shafts turning in opposite directions, so material is carried forward in closed chambers by positive displacement rather than dragged along a barrel wall, with little energy put in by friction.",
+   "maturity": "commercial-few",
+   "unit_ops": [
+    "metered feeding",
+    "positive displacement conveying",
+    "shearing elements",
+    "calibrated melt delivery to a profile die"
+   ],
+   "commercial_examples": "The standard machine for rigid polyvinyl chloride pipe, window profile and sheet, where the polymer must not be heated by friction. Lewandowski and Wilczynski state the machines are used 'mainly for thermally sensitive profiles such as PVC'.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "Dry blend in, profile out, with the trim recycled in most plants. Losses are start-up and die change.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Positive displacement means the output is set by shaft speed and barely by the material, which is why the route survives for profile where dimension is the product",
+    "Lewandowski and Wilczynski record that there is 'no drag flow here so the energy dissipation is insignificant', which is what protects a polymer that degrades on heat",
+    "The same authors report that it feeds powders better than the co-rotating machine and gives a shorter residence time with less spread in it",
+    "They judge it 'the most stable process' with lower pulsation than either single screw or co-rotating extrusion"
+   ],
+   "watch_outs": [
+    "Dispersive power is low by design. A recipe that needs agglomerates broken down is in the wrong machine, and adding shearing elements reintroduces the heat the route exists to avoid.",
+    "Lewandowski and Wilczynski state plainly that 'the counter-rotating extrusion process has not yet been discussed from the point of view optimization and scaling-up'. The published method for moving a recipe up in size does not exist for this route the way it does for the co-rotating machine.",
+    "Nastaj and Wilczynski's simulated optima show how narrow the usable window is: their best sets land at 227.5, 152.5, 240 and 96.3 revolutions per minute against outputs of 65.63, 62.50, 9.38 and 12.50 kilograms an hour, so a near-doubling of shaft speed does not predict the output.",
+    "Their simulated runs also show the screws only '10-30% filled outside the final section before the die' for polypropylene at 100 revolutions per minute and 10 kilograms an hour. Most of the machine is nearly empty, so most of the length is doing nothing for mixing.",
+    "Bearing life limits shaft speed and therefore output, because the two shafts push apart against each other in the intermeshing zone."
+   ],
+   "failure_modes": [
+    "A compound leaving the die unmixed because the route was chosen for its gentleness and the recipe needed dispersion",
+    "Dimension drift on a profile traced to melt temperature rather than to the die",
+    "Attempting a filled or reinforced recipe and finding no element set that disperses without degrading",
+    "Wear at the intermeshing flanks, which changes the chamber volume and therefore the output"
+   ],
+   "control": "Melt temperature at the die is the controlled variable and shaft speed is the handle. Nastaj and Wilczynski's optima put the melt between about 175.75 and 206.42 degrees Celsius at the die outlet, and they argue that 'minimizing the temperature means minimizing power consumption', so temperature is the economic variable as well as the quality one.",
+   "safety": "Polyvinyl chloride is the usual polymer and hydrogen chloride on a thermal excursion is the usual hazard, so the interlock that matters is the one that empties the barrel on a stop rather than letting it sit hot.",
+   "patents": {
+    "note": "No live patent estate was found on the hardware for this route. The geometry is long published and the machine builders compete on metallurgy, torque rating and service rather than on exclusivity.",
+    "examples": []
+   },
+   "first_tests": [
+    "Decide first whether the recipe needs dispersion; if it does, stop and look at the co-rotating route",
+    "Measure the melt temperature at the die across the shaft speed range and find the window before fixing a rate",
+    "Check the degree of fill against the length actually available for mixing",
+    "Measure chamber wear on a used screw set before taking a published output as achievable"
+   ],
+   "sources": [
+    "lewandowski-2022",
+    "nastaj-2023"
+   ]
+  },
+  {
+   "id": "single-screw-with-mixing-section",
+   "name": "Single screw with a dispersive mixing section",
+   "summary": "One shaft in one bore, with a barrier flight or a dedicated mixing element cut into it that squeezes the melt through a narrowing gap against the barrel wall to break down agglomerates.",
+   "maturity": "commercial-many",
+   "unit_ops": [
+    "flood feeding",
+    "solid bed melting",
+    "dispersive mixing section",
+    "distributive pin or cavity section",
+    "pumping to a die"
+   ],
+   "commercial_examples": "Film, sheet, pipe and wire coating lines everywhere, and in-line compounding of simple recipes such as colour at low loading. The Rauwendaal patents below set out the element geometry that most builders now offer.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "The simplest route here. Nothing is added and nothing is taken away but trim.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Cheapest machine for a given output and the easiest to staff",
+    "The Rauwendaal work set out to give a single shaft 'mixing comparable to multi-screw extruders, at lower cost' while keeping the pressure drop low so output is not reduced",
+    "One shaft, one bearing, one gearbox: the maintenance burden is a fraction of a twin screw",
+    "Flood feeding means no feeder to surge"
+   ],
+   "watch_outs": [
+    "Flood feeding ties throughput to shaft speed, so shear history and output cannot be set independently. This is the inverse of the co-rotating machine's main advantage.",
+    "There is no side feeder, so a fragile filler must pass through the melting zone with the polymer.",
+    "There is no vacuum port on most builds, so a wet or volatile-bearing feed must be dried beforehand.",
+    "Dispersive capability is a property of the one element that was cut into the shaft years ago. Changing it means a new shaft, not a new element."
+   ],
+   "failure_modes": [
+    "Gel and agglomerate carried through to the film or sheet because the mixing section was sized for a different recipe",
+    "Output falling when the mixing section raises the pressure drop, which is the trade the Rauwendaal patents were written to avoid",
+    "Moisture streaks on an undried feed",
+    "Melt temperature rising with output, because the two cannot be separated"
+   ],
+   "control": "Melt temperature and head pressure at a given shaft speed. There is no fill fraction to adjust, so the recipe has to suit the machine rather than the other way around.",
+   "safety": "Head pressure is the hazard. A blocked screen pack or die on a flood-fed machine raises pressure until the rupture disc or the shear bolt acts, and both have to be proved rather than assumed.",
+   "patents": {
+    "note": "The two patents below are the clearest published statement of the dispersive element idea and both are long expired, sharing a 1997 priority. A third patent read for this family, Krupp Werner and Pfleiderer's single-flight kneading disk work now assigned to Coperion GmbH, printed no grant date on the page read and so is named here without a year.",
+    "examples": [
+     {
+      "number": "US5932159A",
+      "title": "Screw extruder with improved dispersive mixing",
+      "assignee": "Rauwendaal Extrusion Engineering Inc",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5932159A/en"
+     },
+     {
+      "number": "US6136246A",
+      "title": "Screw extruder with improved dispersive mixing elements",
+      "assignee": "Rauwendaal Extrusion Engineering Inc",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6136246A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the gel or agglomerate count on the finished part, not on the pellet",
+    "Run an output sweep and record melt temperature, to find where the two stop being compatible",
+    "Compare the part against the same recipe compounded on a twin screw before deciding the machine is adequate"
+   ],
+   "sources": [
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "continuous-internal-mixer",
+   "name": "Continuous internal mixer with a discharge pump",
+   "summary": "A short, large-volume mixing chamber with non-intermeshing rotors, fed continuously and discharged by a gear pump or a short single shaft underneath, so mixing volume and pumping duty are separated into two machines.",
+   "maturity": "commercial-few",
+   "unit_ops": [
+    "continuous feeding",
+    "high-volume rotor mixing",
+    "temperature-controlled chamber",
+    "gear pump or discharge shaft",
+    "pelletising or sheeting"
+   ],
+   "commercial_examples": "Heavily filled compounds, rubber and cable compounds, and recipes where the filler loading is high enough that a twin screw runs out of free volume before it runs out of torque.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "Two machines in series means two hold-ups and two purge volumes at a recipe change.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Free volume is large, so loadings that fill a twin screw can be carried",
+    "Mixing intensity and discharge pressure are decoupled, so a pressure demand at the die does not change the shear history",
+    "Residence time can be long without the length a twin screw would need for it"
+   ],
+   "watch_outs": [
+    "Two machines mean two control loops, and the chamber fill level is not measured directly on most builds.",
+    "The published literature on this route is thin. All three reviews read for this family cover single screw, co-rotating twin screw and counter-rotating twin screw, and none gives a throughput or a specific energy for a continuous mixer.",
+    "Hold-up in the chamber is large, so a recipe change is expensive in material and in time.",
+    "Discharge pump wear on a filled compound is the real maintenance cost and it is not visible until the output drifts."
+   ],
+   "failure_modes": [
+    "Chamber running part full and delivering a different mix than the trial, with no instrument to show it",
+    "Discharge pump starved, so the die sees a pulsing feed",
+    "Recipe change contaminating hundreds of kilograms",
+    "Rotor and chamber wear on an abrasive filler changing the clearance that does the mixing"
+   ],
+   "control": "Chamber temperature and discharge pressure, with power draw as the proxy for what is happening inside. Because fill is not measured, the only honest control is to hold feed rate steady and watch power.",
+   "safety": "The chamber is large and hot and holds a lot of material. A chamber emptied by hand on a stop is the injury that this route produces, so the discharge route on a trip has to be designed.",
+   "patents": {
+    "note": "No live patent estate was found on the hardware for this route. The geometry is long published and the machine builders compete on metallurgy, torque rating and service rather than on exclusivity.",
+    "examples": []
+   },
+   "first_tests": [
+    "Establish the hold-up volume by a step change in colour and time the washout",
+    "Run a recipe change and cost the purge before the machine is chosen",
+    "Measure filler loading at the limit of a twin screw first, to confirm the route is actually needed"
+   ],
+   "sources": [
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "batch-internal-mixer-and-sheet-line",
+   "name": "Batch internal mixer with a sheeting line",
+   "summary": "A closed mixer with a ram, charged by weight, mixed to a power or temperature end point and dumped onto a mill or a short shaft that sheets or pelletises the batch.",
+   "maturity": "commercial-many",
+   "unit_ops": [
+    "weigh-up of the charge",
+    "ram-assisted mixing to an end point",
+    "dump to a mill or sheeting shaft",
+    "cooling and dicing",
+    "batch release testing"
+   ],
+   "commercial_examples": "Rubber compounding worldwide, polyvinyl chloride dry blend, and any recipe where the customer buys a batch with a certificate rather than a continuous stream.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "A weighed charge in, a weighed batch out, which is why this route keeps the best mass accounting of any in the family.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Every batch has an identity, which is what a regulated or warranty-bearing product needs",
+    "The end point can be a measured quantity, power integral or dump temperature, rather than a set of machine settings",
+    "A failed batch is one batch, not a shift",
+    "Charge weight is the recipe, so a formula change needs no hardware change"
+   ],
+   "watch_outs": [
+    "Batch-to-batch variation replaces the continuous route's drift, and it is harder to see because each batch passes its own test.",
+    "Moving to a bigger mixer changes the surface-to-volume ratio of the chamber, so the same mixing energy arrives with a different amount of cooling. This is the heat transfer limit again, in a batch form.",
+    "Throughput is cycle time multiplied by batch weight, so the number that matters is the dump-to-charge time and not the mixer's rating.",
+    "The sheeting or dicing line downstream is usually the bottleneck and is usually specified last."
+   ],
+   "failure_modes": [
+    "Mixing to a time rather than to an end point and getting a different compound in winter and summer",
+    "Ram pressure set too low so the charge rides above the rotors",
+    "Cooling capacity of the bigger chamber not keeping up, so dump temperature climbs batch by batch",
+    "Downstream line unable to take the batch, so the mixer waits"
+   ],
+   "control": "Integrated power to a dump temperature. That pair is the end point, and it transfers across chamber sizes better than any set of times and speeds.",
+   "safety": "The ram and the dump door are the two places people are hurt. Both are interlocked on a well-run plant, and the interlock is bypassed on a badly run one. Dust during charging is the other exposure, and a powder end of the room needs its own extract.",
+   "patents": {
+    "note": "No live patent estate was found on the hardware for this route. The geometry is long published and the machine builders compete on metallurgy, torque rating and service rather than on exclusivity.",
+    "examples": []
+   },
+   "first_tests": [
+    "Fix the end point before the machine, and prove it on two chamber sizes",
+    "Measure dump temperature across a shift and look for a trend, not a mean",
+    "Time the full cycle, not the mix, before taking a throughput figure"
+   ],
+   "sources": [
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "planetary-roller-extruder",
+   "name": "Planetary roller section on a single shaft",
+   "summary": "A central spindle surrounded by several helical satellite spindles running inside a toothed barrel, so the melt is rolled in thin films between many meshes at once, giving a very large surface for heat removal.",
+   "maturity": "commercial-few",
+   "unit_ops": [
+    "single screw plastication",
+    "planetary roller mixing section",
+    "degassing between sections",
+    "melt pump to a die or pelletiser"
+   ],
+   "commercial_examples": "Rigid polyvinyl chloride sheet and calendering feed, and thermally sensitive filled recipes where the heat put in by mixing has to be taken straight back out.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "Hold-up is low and the surface is large, so purge is small but the machine is intolerant of a recipe that sticks to it.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Very large heat exchange surface for the volume held, which is the opposite of the twin screw's problem",
+    "Thin film mixing gives good distributive performance at low shear",
+    "Short residence time, so a degrading polymer spends little time hot",
+    "Sections can be added in series, so mixing length is bought without a new machine"
+   ],
+   "watch_outs": [
+    "Dispersive power is modest. Agglomerates survive thin film rolling in a way they do not survive a kneading block.",
+    "Published process data is scarce. None of the reviews read for this family covers the route at all, so a prospective user is working from builder literature.",
+    "Many meshing surfaces mean many wear surfaces, and an abrasive filler is expensive here.",
+    "The route is tied to a small number of builders, so the second source a buyer wants may not exist."
+   ],
+   "failure_modes": [
+    "Pigment or filler agglomerates passing through to the sheet",
+    "Wear on the satellite spindles changing the film thickness and therefore the mixing",
+    "Material sticking in the toothed barrel and degrading in place",
+    "Finding at purchase that no comparable machine is available from a second builder"
+   ],
+   "control": "Barrel temperature and melt temperature at the end of the section, with motor load as the mixing proxy. The route's whole claim is that these two temperatures can be held close together.",
+   "safety": "Polyvinyl chloride again, so a thermal excursion means hydrogen chloride, and the many internal surfaces make a hot shutdown worse rather than better. Plan the emptying sequence.",
+   "patents": {
+    "note": "No live patent estate was found on the hardware for this route. The geometry is long published and the machine builders compete on metallurgy, torque rating and service rather than on exclusivity.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the melt temperature rise across the section and compare it with a kneading block on the same recipe",
+    "Test dispersion on the hardest agglomerate in the recipe before the route is chosen",
+    "Ask the builder for a wear history on the same filler loading"
+   ],
+   "sources": [
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "reactive-extrusion",
+   "name": "Reactive extrusion",
+   "summary": "Running a chemical reaction in the machine itself, so the residence time is the reaction time and the shaft layout is the reactor design, with grafting, chain extension, polymerisation or devulcanisation done between feed throat and die.",
+   "maturity": "commercial-few",
+   "unit_ops": [
+    "feeding of polymer, monomer and initiator",
+    "melting and homogenising",
+    "reaction along a kneading and mixing train",
+    "vacuum removal of unreacted monomer and by-product",
+    "melt filtration and pelletising"
+   ],
+   "commercial_examples": "Maleic anhydride grafted polyolefin coupling agents, chain-extended recycled polyester, in-situ flame retardant systems and continuous devulcanisation of rubber crumb.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "A reaction with a volatile by-product does not close as tightly as a physical mix. Unreacted monomer at the vacuum port is both a yield loss and an emission.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "No solvent and no reactor vessel, so the capital and the waste of a batch route both disappear",
+    "Residence times are short and published: Vahabi and co-workers tabulate anionic polymerisation of lauryl lactam at 'less than 2 minutes' and solvent-free polyimide synthesis at 'less than 10 minutes (usually 4-7 minutes)'",
+    "Conversion can be high. The same review reports in-situ melamine cyanurate formation 'close to 100% conversion'",
+    "Devolatilisation in the same pass means the product leaves clean"
+   ],
+   "watch_outs": [
+    "Vahabi and co-workers put the central warning in one line: 'Compared to conventional extrusion, reactive extrusion is a more complex process', and they judge that 'the complexity of reactive extrusion is the reason why the potential of this technique is still unfulfilled'.",
+    "The published record is unreliable. The same review notes that poor reporting 'may also make it very difficult to collect data with an acceptable level of repeatability', so a literature conversion figure may not be reproducible.",
+    "Raising temperature raises conversion and can also wreck the product. In the intumescent work the authors cite, higher temperature raised the conversion rate but 'an undesirable foaming of the flame retardant occurred'.",
+    "Viscosity turns against the reaction. Conversion rose with carrier resin content and then fell 'due to an increase in viscosity, which limited the interaction', so there is an optimum rather than a direction.",
+    "The reaction may continue after the die. The review warns that 'some post-extrusion reactions could occur', which makes storage and ageing part of the specification rather than part of logistics.",
+    "A peroxide route gives more than one product at once: in polycaprolactone and polylactide modification, 'besides cross-linking, the PCL-g-PLA copolymers also can be created'."
+   ],
+   "failure_modes": [
+    "Conversion falling when the machine is run faster, because residence time and reaction time are the same quantity",
+    "Crosslinking instead of grafting, seen first as a pressure rise at the screen pack",
+    "Thermal stability of the product worse than the unmodified polymer, which is what the review records for a DOPO-modified polylactide",
+    "Volatile organic compound release at the vacuum port exceeding the permit",
+    "Property drift in the warehouse from reaction continuing after extrusion"
+   ],
+   "control": "Residence time distribution and the vacuum port. Conversion is set by time at temperature, so the control variables are feed rate and the fill of the reaction section, with the by-product at the port as the measurement that says whether the reaction went as intended. A catalyst is the lever that buys conversion without heat: Vahabi and co-workers report a solid acid catalyst giving 'a higher conversion rate and shorter residence time at a lower temperature of 230 C'.",
+   "safety": "This is a chemical plant in a machine shop, and it is usually run by people who think of it as a machine. Peroxides and monomers need their own storage and handling, the vacuum line carries flammable vapour, and the review's finding that high temperature and high shear reactions 'usually result in the emission of volatile organic compounds' belongs in the permit application rather than in the process report.",
+   "patents": {
+    "note": "Patents in this route sit on the chemistry and the recipe rather than on the machine, so the hardware is free and the formula is not. Clear the monomer, initiator and additive combination, not the screw.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the residence time distribution before anything else, because it is the reaction time",
+    "Run a temperature sweep and look for the product defect, not only for the conversion",
+    "Store a sample for the intended shelf life and retest, to catch reaction after the die",
+    "Measure what leaves the vacuum port and take it to the permit writer early"
+   ],
+   "sources": [
+    "vahabi-2022",
+    "lewandowski-2022"
+   ]
+  },
+  {
+   "id": "pharmaceutical-hot-melt-extrusion",
+   "name": "Pharmaceutical hot melt extrusion",
+   "summary": "Compounding a drug into a polymer carrier above its glass transition temperature to make an amorphous solid dispersion, run on a small co-rotating twin screw under pharmaceutical quality rules rather than plastics practice.",
+   "maturity": "commercial-few",
+   "unit_ops": [
+    "loss-in-weight feeding of drug and carrier",
+    "melting and mixing in a short kneading train",
+    "die and calender or strand cutting",
+    "milling to a powder",
+    "downstream dosage form making"
+   ],
+   "commercial_examples": "Marketed amorphous solid dispersions in oncology and antiviral products. Patil and co-workers survey the field and document the machine range from laboratory to commercial.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "Yield is dominated by start-up and shutdown material, which is a far larger fraction of a pharmaceutical batch than of a plastics run because the batches are small.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Solvent free, so no residual solvent specification and no drying train",
+    "Continuous, so the regulator's preference for continuous manufacture is satisfied by the route rather than by an argument",
+    "Drug loading can be high relative to spray drying",
+    "The thermal history is recorded by the machine, which is the documentation a dossier needs"
+   ],
+   "watch_outs": [
+    "The machine window is narrow because the drug degrades. Patil and co-workers set out the square law and the cube law and conclude that where heat must pass through the wall, the move up in size is governed by heat transfer, and a drug product almost always needs heat taken out.",
+    "Peak shear rather than mean shear is what degrades a molecule, and a larger shaft at the same revolutions per minute raises tip velocity and therefore 'a higher peak shear to which the material is exposed'.",
+    "Torque headroom disappears quickly on a small machine. The Leistritz ZSE 18 HP-PH is rated at 71 Nm, so a viscous carrier at a high loading can overload a laboratory unit that looks oversized.",
+    "Batches are small and start-up material is a large fraction of them, so a yield that looks acceptable in plastics terms can fail a cost of goods model.",
+    "The amorphous form is the product, and it can recrystallise in the warehouse. The process record does not show this; only stability testing does."
+   ],
+   "failure_modes": [
+    "Degradation product above specification after a size change that held every set point",
+    "Recrystallisation on storage, found at the first stability pull and not before",
+    "Content uniformity failing because the feeder, not the extruder, drifted",
+    "Overload trip on a laboratory machine at the loading the formulation needs",
+    "Yield at commercial batch size falling below the business case once purge is counted"
+   ],
+   "control": "Specific mechanical energy, as torque multiplied by shaft speed divided by feed rate, with melt temperature and residence time beside it. Patil and co-workers treat residence time as a function of the degree of fill, which the feeder sets, so the feeder is a critical instrument and not an auxiliary.",
+   "safety": "Containment is the issue and it is not a plastics issue. A potent compound fed as a powder into an open throat is an exposure route, the die face is hot, and milling the extrudate makes a dust of the active. The containment case has to be made for the feeder, the die and the mill separately.",
+   "patents": {
+    "note": "Formulation patents dominate and the hardware is generic. The clearance work here is on the carrier polymer, the loading and the dosage form, not on the machine.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure specific mechanical energy on the laboratory machine and hold it, not the set points, on the larger one",
+    "Establish the degradation limit as a time at temperature before fixing any screw build",
+    "Put the formulation on stability early, because recrystallisation is invisible to the process record",
+    "Count the purge against the intended batch size before the business case is signed"
+   ],
+   "sources": [
+    "patil-2024"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The recipe needs agglomerates broken down, or a filler at a loading the formula calls difficult",
+   "prefer": "co-rotating-twin-screw",
+   "why": "Starve feeding separates the shear a kilogram receives from the throughput, and the modular shaft means a dispersion problem is answered by changing elements rather than machines."
+  },
+  {
+   "if": "The polymer degrades on heat and the product is a dimension rather than a mix",
+   "prefer": "counter-rotating-twin-screw",
+   "why": "Positive displacement puts almost no frictional energy in, and the published judgement is that this is the most stable of the three continuous routes with the least pulsation."
+  },
+  {
+   "if": "The recipe is simple, the budget is tight and the product is film, sheet or pipe",
+   "prefer": "single-screw-with-mixing-section",
+   "why": "One shaft, one gearbox and a cut-in mixing element give adequate dispersion at a fraction of the capital and the maintenance, provided the recipe never changes much."
+  },
+  {
+   "if": "Filler loading is high enough that the twin screw runs out of free volume before it runs out of torque",
+   "prefer": "continuous-internal-mixer",
+   "why": "The chamber is large and the discharge pump is separate, so mixing volume and pumping duty stop competing for the same length."
+  },
+  {
+   "if": "The customer buys a batch with a certificate, or the product carries a warranty",
+   "prefer": "batch-internal-mixer-and-sheet-line",
+   "why": "A weighed charge mixed to a measured end point gives every batch an identity, and a failure costs one batch rather than a shift."
+  },
+  {
+   "if": "The mixing heat has to come straight back out and dispersion is not the problem",
+   "prefer": "planetary-roller-extruder",
+   "why": "Many thin films between many meshes give the largest heat exchange surface per unit of hold-up in this family."
+  },
+  {
+   "if": "A chemical change is wanted and a batch reactor would be the alternative",
+   "prefer": "reactive-extrusion",
+   "why": "The machine becomes the reactor, which removes the solvent and the vessel, at the cost of a process the published reviews themselves call complex and poorly reported."
+  },
+  {
+   "if": "The product is a drug in an amorphous dispersion",
+   "prefer": "pharmaceutical-hot-melt-extrusion",
+   "why": "The route is solvent free and continuous, which suits both the molecule and the regulator, but it must be run to a specific mechanical energy target rather than to machine settings."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published test that tells you in advance which law governs a given recipe",
+   "why_thin": "Patil and co-workers give both the cubic law from geometric similarity and the square law from heat transfer, and say the move up in size 'will entirely be dependent on the heat transfer' where heat must pass the wall. What they do not give is a measurement on the small machine that says which case a recipe is in. The factor of three between the two is decided after the money is spent.",
+   "source": "patil-2024"
+  },
+  {
+   "idea": "A method for moving a counter-rotating recipe to a bigger machine",
+   "why_thin": "Lewandowski and Wilczynski state that 'the counter-rotating extrusion process has not yet been discussed from the point of view optimization and scaling-up'. A route that holds the rigid polyvinyl chloride profile industry has no published method for the one decision that matters most.",
+   "source": "lewandowski-2022"
+  },
+  {
+   "idea": "Why most of a counter-rotating machine is nearly empty",
+   "why_thin": "Nastaj and Wilczynski's simulations put the fill at 10 to 30 per cent outside the last section before the die for polypropylene, and 20 to 30 per cent outside the shearing elements for low density polyethylene. If most of the length is doing little, either the machines are longer than they need to be or the published fill is wrong, and nobody has tested which.",
+   "source": "nastaj-2023"
+  },
+  {
+   "idea": "Reproducible conversion data for reactive extrusion",
+   "why_thin": "Vahabi and co-workers judge that poor reporting 'may also make it very difficult to collect data with an acceptable level of repeatability', and that the complexity is why the technique's potential 'is still unfulfilled'. A route whose selling point is conversion in minutes has no reliable public record of conversion.",
+   "source": "vahabi-2022"
+  },
+  {
+   "idea": "Published process data for the continuous and planetary routes",
+   "why_thin": "Three reviews were read for this family and all three cover single screw, co-rotating and counter-rotating twin screw. Neither the continuous internal mixer nor the planetary roller section appears with a throughput, a specific energy or a mixing measurement anywhere in them, so a buyer compares builder literature against peer-reviewed data for the alternatives.",
+   "source": "lewandowski-2022"
+  }
+ ],
+ "source_list": {
+  "patil-2024": {
+   "title": "Hot-Melt Extrusion: from Theory to Application in Pharmaceutical Formulation - Where Are We Now?",
+   "publisher": "AAPS PharmSciTech, vol. 25, article 37",
+   "year": 2024,
+   "url": "https://link.springer.com/content/pdf/10.1208/s12249-024-02749-2.pdf"
+  },
+  "lewandowski-2022": {
+   "title": "Modeling of Twin Screw Extrusion of Polymeric Materials",
+   "publisher": "Polymers, vol. 14, issue 2, article 274",
+   "year": 2022,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8779974"
+  },
+  "nastaj-2023": {
+   "title": "Optimization for the Contrary-Rotating Double-Screw Extrusion of Plastics",
+   "publisher": "Polymers, vol. 15, issue 6, article 1489",
+   "year": 2023,
+   "url": "https://www.mdpi.com/2073-4360/15/6/1489"
+  },
+  "vahabi-2022": {
+   "title": "Flame-Retardant Polymer Materials Developed by Reactive Extrusion: Present Status and Future Perspectives",
+   "publisher": "Polymer Reviews (Taylor and Francis)",
+   "year": 2022,
+   "url": "https://orbi.umons.ac.be/bitstream/20.500.12907/44511/1/756%20Dubois%20et%20al%20Polym%20Rev%202022%203%201_31.pdf"
+  }
+ }
+}
