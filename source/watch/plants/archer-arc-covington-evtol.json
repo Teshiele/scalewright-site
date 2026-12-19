@@ -1,0 +1,60 @@
+{
+ "slug": "archer-arc-covington-evtol",
+ "name": "ARC, Covington",
+ "org": "Archer Aviation, with Stellantis",
+ "tech": "High-volume assembly of the Midnight four-passenger electric vertical take-off and landing aircraft, on a line built with an automotive manufacturer's tooling and people",
+ "sector": "mobility",
+ "country": "United States",
+ "place": "Covington, Newton County, Georgia",
+ "lat": 33.63,
+ "lon": -83.84,
+ "status": "ramping",
+ "gate": "D",
+ "capacity": "About 400,000 square feet, with a stated goal of scaling the facility to 650 aircraft a year by 2030 (company, 2024)",
+ "target": "Reach a rate of two aircraft a month by the end of 2025 on the way to 650 a year by 2030",
+ "watch": [
+  "ramp-up",
+  "market",
+  "timing",
+  "partner",
+  "policy"
+ ],
+ "why": "A first-of-its-kind high-volume plant for an aircraft class with no certified product, and the clearest published case of an automotive partner being brought in to make an aerospace rate possible: Stellantis contributes capital, manufacturing technology and experienced people, and the companies have said they are working to finalise an agreement making Stellantis the exclusive contract manufacturer. The two published rates are three orders of magnitude apart - two aircraft a month at the end of 2025 against 650 a year by 2030 - so the plant's whole risk sits in the gap between them.",
+ "updates": [
+  {
+   "date": "2024-12-19",
+   "status": "ramping",
+   "text": "Archer announced that construction of ARC was complete and that the certificate of occupancy had been received earlier that week, describing a facility of about 400,000 square feet connected to Covington Municipal Airport in Covington, Georgia. Production was planned to begin in early 2025 after tooling load-in on the initial line, with a goal of ramping to two aircraft a month by the end of that year and of scaling the facility to 650 aircraft a year by 2030 together with Stellantis. Stellantis's contribution is described as capital, advanced manufacturing technology, expertise and experienced personnel, with no dollar figure attached, and the companies said they were working to finalise an agreement under which Stellantis would be Archer's exclusive contract manufacturer. NO CERTIFICATION DATE, NO HEADCOUNT AND NO INVESTMENT OR INCENTIVE AMOUNT IS STATED IN THE RELEASE.",
+   "src": [
+    "bw-2024",
+    "ap-2024"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "bw-2024",
+   "title": "Archer Completes Construction of High Volume Manufacturing Facility",
+   "publisher": "Archer Aviation Inc., via Business Wire",
+   "date": "2024-12-19",
+   "url": "https://businesswire.com/news/home/20241219741014/en/5764150/Archer-Completes-Construction-of-High-Volume-Manufacturing-Facility"
+  },
+  {
+   "id": "ap-2024",
+   "title": "Archer Completes Construction of High-Volume Manufacturing Facility",
+   "publisher": "AviationPros",
+   "date": "2024-12-19",
+   "url": "https://www.aviationpros.com/aircraft/press-release/55250836/archer-completes-construction-of-high-volume-manufacturing-facility"
+  }
+ ],
+ "vendor": "The 650 aircraft a year by 2030 and the two a month by the end of 2025 are company goals, not demonstrated rates. The floor area is the company's own figure and the AviationPros copy of the same release does not print it. The coordinates are those of Covington Municipal Airport, which the release names as the facility's connection, not a surveyed plant boundary. The release gives no certification date, and an uncertified aircraft cannot be delivered at any rate.",
+ "seats": {
+  "investor": "Two published rates three orders of magnitude apart: two aircraft a month at the end of 2025 against 650 a year by 2030. Ask which one the capital plan assumes.",
+  "board": "An exclusive contract manufacturing agreement with Stellantis was still being finalised when the building was finished. The partner holds the rate.",
+  "cto-founder": "Automotive tooling and automotive people are being used to reach an aerospace rate. The transferable part is cadence; the untransferable part is certification.",
+  "engineer": "650 aircraft a year is about three a working day in a 400,000 square foot shell. Takt time, not floor area, is the constraint to design against.",
+  "scientist": "Nothing in the release states a battery, range or performance figure, so the production claim carries no technical specification to check it against.",
+  "policy": "Certification comes before any rate. A finished 400,000 square foot plant for an uncertified aircraft class is a regulatory dependency with a building attached."
+ },
+ "checked": "2026-12-19"
+}
