@@ -1,0 +1,121 @@
+{
+ "slug": "rockley-photonics-clinic-on-the-wrist",
+ "title": "Rockley Photonics: a clinic on the wrist that never shipped a product",
+ "org": "Rockley Photonics Holdings Ltd",
+ "tech": "Silicon photonics spectrometer chips and wrist-worn sensing modules intended to measure blood biomarkers optically and non-invasively",
+ "sector": "semis",
+ "country": "United Kingdom",
+ "years": "2021-2023",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "financing",
+  "partner",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Rockley went public through a SPAC in August 2021 with a photonic sensing chip it said resolved spectra up to a million times more finely than the LED sensors in a smartwatch, and a plan to put a clinic on the wrist. Its own annual report for 2022 states plainly that no product was in commercial production, that it is fabless and depends on named third-party foundries, and that chipset and module integration was still done in the United Kingdom at pilot volumes. Eighteen months after listing it filed for Chapter 11 with under five million dollars of cash. The technical claims were never disproved; the company ran out of time to test them in a market.",
+ "timeline": [
+  [
+   "21 August 2021",
+   "Lists through a SPAC merger with SC Health at USD 15.33 a share, raising some USD 168m."
+  ],
+  [
+   "second half of 2022",
+   "The first health monitoring product had been expected; the 2022 annual report states no products are in commercial production."
+  ],
+  [
+   "end of 2021",
+   "A planned sale of the datacom business to a China-based joint-venture partner is cancelled after that partner is added to the US government's restricted-entities list."
+  ],
+  [
+   "9 December 2022",
+   "The New York Stock Exchange notifies the company that it is out of compliance on market capitalisation and shareholders' equity; the company states it will not appeal."
+  ],
+  [
+   "December 2022",
+   "Founder Andrew Rickman resigns as chief executive; Richard Meier, hired as president and chief financial officer in October 2022, takes over."
+  ],
+  [
+   "23 January 2023",
+   "Chapter 11 petition filed and a reorganisation plan filed the same day in New York; the shares close at USD 0.19."
+  ],
+  [
+   "24 January 2023",
+   "NYSE suspends trading; the shares are delisted on 21 February 2023."
+  ],
+  [
+   "10-14 March 2023",
+   "Confirmation order entered on 10 March, plan effective 14 March; the 132,923,224 ordinary shares outstanding are cancelled."
+  ]
+ ],
+ "lessons": [
+  "A fabless sensing company at gate B owns neither the chip process nor the module line, so its schedule is the sum of other people's schedules and it controls none of them.",
+  "Performance claims measured against the wrong incumbent flatter the product: a million times the resolution of an LED sensor says nothing about whether the biomarker reading is clinically useful.",
+  "A geopolitical listing - a partner added to a restricted-entities list - can remove a planned source of cash with no warning and no technical cause."
+ ],
+ "questions": [
+  "If we make nothing ourselves, whose queue are we in, and what happens to our runway when it moves?",
+  "What are we comparing our performance with, and is that the thing a buyer would actually replace?",
+  "How many months of cash remain after the first product slips by a year, which it will?"
+ ],
+ "lesson": "A fabless company at the pilot gate controls its physics and none of its schedule.",
+ "chapters": [
+  5,
+  12,
+  16,
+  17
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "silicon photonics",
+  "spectrometer",
+  "biosensor",
+  "wearable",
+  "fabless",
+  "SPAC",
+  "Chapter 11",
+  "foundry",
+  "non-invasive monitoring",
+  "pilot volumes"
+ ],
+ "metrics": {
+  "capital_raised_usd_m": 168,
+  "nameplate": "not-built",
+  "public_money": "no",
+  "approx": [
+   "capital_raised_usd_m"
+  ],
+  "note": "WHAT THE TWO SOURCES AGREE ON: 230 employees at 31 December 2022, over 80 per cent in research, product development and engineering; 262 issued patents and 310 pending applications worldwide, with 114 issued and allowed US patents expiring between 2022 and 2040; floor space of about 18,000 sq ft at Pasadena, 4,600 at San Jose and 12,000 at Irvine; 17 existing customers in consumer electronics and medtech, none named, with the company stating it depends on a few large customers for a substantial portion of its revenue and giving no percentage. From the trade report of 27 January 2023: an accumulated deficit above half a billion US dollars as of September 2022, negative cash flow of USD 117m for the first nine months of 2022, cash on hand under USD 5m, and about USD 35m of cash contemplated for the reorganised company. THE FILING CONTRADICTS ITSELF ON THE DATE OF ITS OWN BANKRUPTCY: the explanatory note gives 23 January 2023 and the risk factors say 'On March 10, 2023, Rockley filed a voluntary petition'. The contradiction is recorded, not resolved; the trade report and the 8-K both support 23 January. NO revenue, net loss, R&D spend or debt figure is coded, because the annual report's financial statements sit beyond the 100,000-character fetch limit and were not read. NO capacity or production figure exists to code: the company states no product is in commercial production. The performance claims - about a million times higher resolution, about 1,000 times higher accuracy, about 100 times broader spectral range, in excess of 100 wavelengths on a single optical path - are stated in the filing as based on Rockley's own analysis and are recorded as company claims, not measurements. public_money is coded no on the absence of any grant in the part read, which is weak evidence of the kind already flagged on CPH2 and Bolt Projects."
+ },
+ "sources": [
+  {
+   "title": "Form 10-K for the fiscal year ended December 31, 2022",
+   "publisher": "Rockley Photonics Holdings Ltd, filed with the US Securities and Exchange Commission",
+   "date": "2023",
+   "url": "https://www.sec.gov/Archives/edgar/data/1852117/000119312523144168/d354252d10k.htm"
+  },
+  {
+   "title": "Rockley Photonics Petitions for Bankruptcy Protection",
+   "publisher": "Optics & Photonics News, Optica (formerly the Optical Society of America)",
+   "date": "2023-01-27",
+   "url": "https://www.optica-opn.org/home/industry/2023/january/rockley_photonics_petitions_for_bankruptcy_protect"
+  }
+ ],
+ "checked": "2026-12-19"
+}

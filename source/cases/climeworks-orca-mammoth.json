@@ -5,7 +5,7 @@
  "tech": "Direct air capture of CO2 with solid sorbents and storage in basalt",
  "sector": "carbon",
  "country": "Iceland and Switzerland",
- "years": "2021–2026",
+ "years": "2017–2026",
  "stage": "first-plant",
  "gate": "D",
  "gates_at_risk": [
@@ -31,6 +31,14 @@
  "summary": "Climeworks pulls CO2 out of the air and has it stored underground in Iceland. Its Orca plant, opened in 2021, had its capacity cut after sorbent below specification, icing, wear from geothermal water and other problems; the company itself published what went wrong. The much larger Mammoth plant opened in 2024 with a nameplate of 36,000 tonnes a year, but its collectors ran at about half their intended rate and it removed only a few hundred tonnes in its first years. Upgrades to sorbent and equipment were then being rolled out.",
  "timeline": [
   [
+   "1 August 2017 to 31 January 2021",
+   "CarbFix2 runs as an EU Horizon 2020 project, coordinated by Orkuveita Reykjavikur with CNRS, the University of Iceland, Amphos 21 and Climeworks AG: total cost EUR 2,200,318.75, EU contribution EUR 2,200,318.00, of which Climeworks receives EUR 450,000."
+  ],
+  [
+   "By January 2021",
+   "The project's own reporting records 4,000 tonnes of CO2 captured from air by Climeworks and injected for permanent mineralisation by CarbFix, and states that the cost of the whole capture and storage chain exceeds the value of the carbon stored by close to an order of magnitude."
+  ],
+  [
    "2021",
    "Orca starts operating in Iceland with a design capacity of up to 4,000 tonnes of CO2 a year."
   ],
@@ -54,12 +62,14 @@
  "lessons": [
   "Nameplate is a hope; publish actual output and the reasons for the gap.",
   "Weather, water and material choices that look minor in the lab dominate in the field.",
-  "Build the next, much bigger plant only after the previous one hits its design rate."
+  "Build the next, much bigger plant only after the previous one hits its design rate.",
+  "The project that proves the storage can also publish the economics: an EU reporting page states that the whole chain costs close to ten times the value of the carbon it stores."
  ],
  "questions": [
   "What did our last plant actually produce, compared with its nameplate, and why?",
   "Which field conditions (cold, contamination, wear) have we not tested?",
-  "Is our next plant sized on results, or on the plan?"
+  "Is our next plant sized on results, or on the plan?",
+  "What does the public record say our chain costs against what the product is worth, and do we quote both numbers or only one?"
  ],
  "lesson": "Nameplate is a hope; publish actual output and the reasons for the gap.",
  "chapters": [
@@ -85,6 +95,18 @@
  ],
  "sources": [
   {
+   "title": "CarbFix2: Upscaling and optimizing subsurface, in situ carbon mineralization as an economically viable industrial option (grant agreement 764760)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2021",
+   "url": "https://cordis.europa.eu/project/id/764760"
+  },
+  {
+   "title": "CarbFix2 periodic reporting summary, reporting period 1 February 2020 to 31 January 2021 (grant agreement 764760)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2021",
+   "url": "https://cordis.europa.eu/project/id/764760/reporting"
+  },
+  {
    "title": "The reality of deploying direct air capture in the field",
    "publisher": "Climeworks",
    "date": "",
@@ -107,6 +129,7 @@
  "gate_note": "The second, much larger plant was built before the first reached its design rate.",
  "metrics": {
   "nameplate": "never",
-  "note": "Mammoth: 36,000 t/yr nameplate; 675 t net removed in the first half of 2026."
+  "note": "Mammoth: 36,000 t/yr nameplate; 675 t net removed in the first half of 2026. A PRIMARY EU RECORD WAS ADDED ON 19 DEC 2026, and it carries the sentence the company material does not. CarbFix2 (CORDIS grant 764760, 1 August 2017 to 31 January 2021, coordinator Orkuveita Reykjavikur, call H2020-LCE-2016-2017) had a total cost of EUR 2,200,318.75 and an EU contribution of EUR 2,200,318.00, with Climeworks AG one of four participants at EUR 450,000 - euro figures, NOT converted, and small beside the plants themselves. ITS REPORTING PAGE STATES THAT 4,000 TONNES OF CO2 WERE CAPTURED FROM AIR BY CLIMEWORKS AND INJECTED BY CARBFIX, AND THAT THE COST OF THE WHOLE CCS CHAIN EXCEEDS THE VALUE OF THE CARBON STORED BY “close to an order of magnitude”. That is the plainest published statement of this route's economics and it comes from the project, not from a critic. What the page gives as PLAN and not as result, and must not be read as achieved: capturing a third of the Hellisheidi geothermal plant's emissions plus CO2 from air, and injection below 1,000 m. It states NO cost per tonne, NO energy use and NO failure of any kind. The original CarbFix project has run since 2007 and converted injected CO2 to carbonate rock within two years.",
+  "public_money": "yes"
  }
 }

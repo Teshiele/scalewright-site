@@ -1,0 +1,66 @@
+{
+ "slug": "lyb-moretec-wesseling",
+ "name": "MoReTec-1 advanced recycling plant, Wesseling",
+ "org": "LyondellBasell",
+ "country": "Germany",
+ "lat": 50.83,
+ "lon": 6.98,
+ "sector": "chemicals",
+ "tech": "Catalytic pyrolysis of mixed post-consumer plastic waste into pyrolysis oil and pyrolysis gas, using the operator's own MoReTec process, with an electrified core reaction",
+ "status": "building",
+ "gate": "D",
+ "capacity": "Company claim: a single-train plant able to process the plastic packaging waste of more than 1.2 million German citizens a year",
+ "target": "Start-up targeted for 2026",
+ "why": "The operator calls it the first commercial-scale, single-train plant of its kind, and the German chancellor called it the first large-scale industrial plant for chemical plastic recycling when the foundation stone was laid. It is the first plant of this process at this scale anywhere, so it is a first-of-a-kind rather than a copy of a proven design.",
+ "checked": "2026-12-19",
+ "watch": [
+  "feedstock",
+  "ramp-up",
+  "unit-economics",
+  "timing"
+ ],
+ "vendor": "The capacity is given by the operator as the packaging waste of more than 1.2 million German citizens a year rather than as a tonnage, which is a marketing unit and not an engineering one. Neither dated source states a tonnes-a-year figure, a total investment, a conversion yield, an oil quality specification or a CO2 saving. The only money figure in either is the EUR 40 million EU Innovation Fund grant, which is public support and not the project cost.",
+ "sources": [
+  {
+   "id": "lyb-if-grant",
+   "title": "LyondellBasell advanced recycling project selected for EU Innovation Fund grant",
+   "publisher": "LyondellBasell Industries",
+   "date": "2023-12-13",
+   "url": "https://www.lyondellbasell.com/en/news-events/corporate--financial-news/lyondellbasell-advanced-recycling-project-selected-for-eu-innovation-fund-grant2/"
+  },
+  {
+   "id": "chemeurope-foundation",
+   "title": "LYB lays foundation for first industrial-scale advanced recycling plant at Wesseling, Germany site",
+   "publisher": "chemeurope.com",
+   "date": "2024-09-23",
+   "url": "https://www.chemeurope.com/en/news/1184489/lyb-lays-foundation-for-first-industrial-scale-advanced-recycling-plant-at-wesseling-germany-site.html"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2023-12-13",
+   "status": "planned",
+   "src": [
+    "lyb-if-grant"
+   ],
+   "text": "The project is selected for a EUR 40 million EU Innovation Fund grant. The operator states that the core reaction is electrified and can run entirely on renewable electricity, that the plant converts polyolefin waste into pyrolysis oil and pyrolysis gas, and that start-up is planned for 2026. Capacity is given only as the plastic packaging waste of more than 1.2 million German citizens a year."
+  },
+  {
+   "date": "2024-09-23",
+   "status": "building",
+   "src": [
+    "chemeurope-foundation"
+   ],
+   "text": "The foundation stone is laid at the Wesseling site. The plant is described as the first commercial-scale, single-train advanced recycling plant, producing raw materials for new polymers sold under the operator's Circulen Revive brand, with start-up targeted for 2026. No build duration, investment or capacity figure is given."
+  }
+ ],
+ "seats": {
+  "investor": "A first-of-a-kind plant whose only published money figure is a EUR 40 million grant. Ask for the capital cost and the pyrolysis oil offtake price before treating a 2026 start-up as revenue.",
+  "board": "The first commercial-scale single train of a proprietary process. A single train means no redundancy: one reactor problem stops the whole plant, and there is no second line to learn from.",
+  "cto-founder": "The core reaction is electrified and can run on renewable electricity, which is the technical differentiator. It also ties the plant's operating cost to a power price rather than to a fuel price.",
+  "engineer": "Mixed post-consumer plastic is pre-treated before it reaches the reactor, so the pre-treatment specification is the real design risk. No feed specification or oil quality figure is published.",
+  "scientist": "Catalytic pyrolysis of mixed waste at commercial scale has no published conversion yield here. The catalyst's tolerance of a variable, contaminated feed is the open scientific question.",
+  "policy": "Funded in part by a EUR 40 million EU Innovation Fund grant and opened with a chancellor present. It is the test of whether chemical recycling works at industrial scale in Europe, and no CO2 saving is published for it."
+ },
+ "place": "Wesseling, North Rhine-Westphalia"
+}

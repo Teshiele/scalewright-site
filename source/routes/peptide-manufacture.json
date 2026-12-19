@@ -1,0 +1,709 @@
+{
+ "family": "peptide-manufacture",
+ "title": "Peptide manufacture (solid phase and liquid phase)",
+ "challenge": "Every route to a peptide is a fight with the same arithmetic. A chain is built one residue at a time, and a per-step efficiency that sounds excellent compounds into a yield that is not: the patent record in this family states that about 95 to 96 per cent per coupling on a 39-residue peptide leaves a purified yield of about 10 to 20 per cent. The shortfall is not lost material but a crude mixture of sequences one residue short of the product, which is the hardest impurity in the trade to remove. Every route here is an attempt to escape that arithmetic from a different direction - by purifying at each step instead of once at the end, by joining fragments instead of residues, by letting an enzyme or a ribosome do the joining, or by making each cycle so fast that a long chain stops being a campaign. What none of them escape is that the decision has to be taken before the molecule is made, because the route sets the impurity profile and the impurity profile sets the specification.",
+ "industries": [
+  "pharmaceuticals",
+  "fine chemicals",
+  "biologics",
+  "contract manufacturing",
+  "nutraceuticals"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Peptides sit in the gap between small molecules and biologics, and the gap is where the manufacturing decisions are least settled. A peptide of natural amino acids and sufficient length is usually cheaper expressed in a cell than synthesised, and that route cannot touch a single unnatural residue. A short peptide is usually cheaper in solution than on resin, and that route stops at about ten to fifteen residues by the record read here. Between the two sits the great majority of peptide drug substance, made by stepwise solid-phase synthesis at a yield its own competitors publish as 10 to 20 per cent, in a solvent whose supply and regulation the whole industry is now arguing about - and not one patent in this family states a solvent volume per gramme of product. The routes that claim to fix it each claim something narrow and verifiable: near-stoichiometric amino acid, a ten-minute cycle, no racemisation at the junction, a purification point at every residue. None of them claims a cost, and none of them claims a yield for itself while publishing one for the route it attacks. An early buyer choosing a contract house is choosing which of these arguments to believe, and the honest answer is that the published record supports the criticism better than it supports any of the cures.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "fmoc-spps-batch",
+   "name": "Batch solid-phase synthesis, Fmoc chemistry",
+   "summary": "The default route for almost every peptide drug substance made today. The chain is built one residue at a time on a swollen resin in a jacketed, filtered vessel: couple, wash, remove the Fmoc group with a base, wash again, repeat, then cleave the finished chain off the resin with acid and purify the crude by preparative chromatography. Nothing is isolated between residues, which is what makes it fast to run and unforgiving to scale: the published arithmetic is that a coupling efficiency of 95 to 96 per cent per step on a 39-residue peptide leaves a purified yield of about 10 to 20 per cent, and the shortfall is not lost material but a crude mixture of deletion sequences that look very like the product.",
+   "unit_ops": [
+    "resin swelling",
+    "amino acid activation",
+    "coupling",
+    "wash",
+    "Fmoc removal with base",
+    "wash",
+    "repeat per residue",
+    "cleavage from resin and global deprotection",
+    "precipitation of crude",
+    "preparative reverse-phase chromatography",
+    "lyophilisation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The great majority of marketed synthetic peptide active ingredients, at kilogram scale across the custom and contract manufacturing trade",
+    "Research and clinical supply at milligram to gram scale on automated synthesisers"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 3,
+    "note": "The only yield arithmetic any source in this family states is the enzymatic patent's statement against its own route: about 95 to 96 per cent per coupling step on a 39-residue peptide gives a purified yield of about 10 to 20 per cent, and thymosin alpha 1 a crude yield of about 10 per cent with hydrophobic collapse named as the cause. The early solid-phase patent read here puts amino acid excess at about a 2.5 molar excess or more per coupling, with coupling at about 2 to 24 hours, preferably about 12, at about 10 to 50 degrees Celsius, preferably 25. NO SOURCE IN THIS FAMILY STATES A SOLVENT VOLUME PER GRAMME OF PEPTIDE, which is the number the whole trade is now arguing about."
+   },
+   "strengths": [
+    "Any sequence can be built without a gene, a cell line or a fermentation suite",
+    "Unnatural residues, D-amino acids, labels and modifications are all ordinary work",
+    "Automated and familiar, so the route can be transferred between contract houses with little argument",
+    "The chemistry is the same from a milligram of screening material to a kilogram campaign"
+   ],
+   "watch_outs": [
+    "Yield falls as the power of the chain length: nothing in the public record makes a long peptide forgiving",
+    "Crude purity, not crude yield, is the number that sets the chromatography burden and therefore the cost",
+    "Deletion sequences differ from the product by one residue and are the hardest impurity to remove",
+    "Hydrophobic collapse of a growing chain on the resin is named in the patent record as a cause of low crude yield, and is sequence-specific rather than predictable"
+   ],
+   "failure_modes": [
+    "A sequence that couples cleanly at 0.1 millimole and stalls at 1 mole, because mixing and bead swelling do not scale with the vessel",
+    "A chromatography step that cannot separate a single-residue deletion and quietly caps the achievable purity",
+    "Aggregation from a stretch of beta-sheet-forming residues that no reagent change fixes",
+    "A campaign that meets purity and misses yield so badly that the cost per gramme makes the product unsellable"
+   ],
+   "control": "Coupling completion is followed residue by residue - colourimetric tests on a bead sample, or in-line monitoring - and a failed coupling is recoupled before the next residue goes on. The real control variable is the decision to stop and recouple, because anything missed becomes a deletion impurity that no later step removes.",
+   "safety": "Large volumes of dipolar aprotic solvent in an open-filter vessel, strong base for the deprotection and a strong acid cleavage with scavengers. The early patent read here exists specifically to avoid hydrogen fluoride, which it describes as highly corrosive and toxic, needing special handling and plastics, and therefore hard to scale.",
+   "patents": {
+    "note": "The old solid-phase patents claim the chemistry; the modern ones claim ways around its limits. Read any peptide patent for which of the two it is, because a patent that claims a route around solid-phase synthesis is also the best published statement of what is wrong with it. Example read for this page: US 4,855,407 A, a 1989 patent whose entire purpose is to replace hydrogen fluoride cleavage so that solid-phase synthesis can be scaled commercially.",
+    "examples": [
+     {
+      "number": "US4855407A",
+      "title": "Solid phase process for synthesizing peptides",
+      "assignee": "Alpha 1 Biomedicals Inc",
+      "year": 1989,
+      "url": "https://patents.google.com/patent/US4855407A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Build the sequence once and measure crude purity by chromatography before anyone quotes a yield",
+    "Identify the deletion sequences in the crude and ask whether your chromatography can separate the worst of them",
+    "Run the same sequence at two bead loadings and see whether crude purity moves",
+    "Weigh the solvent used per gramme of crude peptide, because no published source will tell you and it will decide your cost"
+   ],
+   "sources": [
+    "us4855407",
+    "us10752931"
+   ]
+  },
+  {
+   "id": "boc-spps-strong-acid-cleavage",
+   "name": "Batch solid-phase synthesis, Boc chemistry with strong-acid cleavage",
+   "summary": "The original solid-phase route, still used where the Fmoc route aggregates. The temporary protecting group comes off with acid rather than base at every cycle, which keeps difficult sequences solvated, and the finished chain is released with a much stronger acid at the end. The trade is the cleavage: hydrogen fluoride, which the patent record describes as highly corrosive and toxic, needing special handling and special plastics, and which is named as the reason solid-phase synthesis was hard to take to commercial scale at all.",
+   "unit_ops": [
+    "resin swelling",
+    "coupling with carbodiimide and an additive",
+    "wash",
+    "acid removal of the Boc group",
+    "neutralisation wash with a base in solvent",
+    "repeat per residue",
+    "strong-acid cleavage with scavengers",
+    "ether precipitation",
+    "preparative chromatography"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Peptides whose sequence aggregates under base-mediated deprotection and cannot be built cleanly by the Fmoc route",
+    "Thioester fragments for chemical ligation, which the base used in Fmoc chemistry destroys"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 35,
+    "waste_typical": 3,
+    "note": "From the patent read here: deprotection with 50 per cent trifluoroacetic acid in dichloromethane at about ambient temperature, a neutralisation wash of 10 per cent triethylamine in dichloromethane at 20 resin volumes stirred for ten minutes, and cleavage with dry hydrogen bromide in trifluoroacetic acid at 20 to 25 degrees for about an hour, with a scavenger pair of anisole and thioanisole between 20:80 and 80:20 by volume and preferably about 1:1. Adding anisole is stated to raise the yield by about 50 per cent over the acid alone, and adding thioanisole as well to take the improvement to about 90 per cent. THE SCAVENGER IS WORTH MORE THAN THE ACID. The worked example runs 50.9 grammes of polystyrene beads through to 0.10 grammes of pure product from a 1.01 gramme portion of resin, and states no purity figure at all."
+   },
+   "strengths": [
+    "Acid at every cycle keeps aggregation-prone sequences solvated where base does not",
+    "Produces the acid-stable thioester fragments that chemical ligation needs",
+    "Decades of published sequences and failure experience",
+    "The twenty-resin-volume neutralisation wash is a real, specified procedure rather than an operator habit"
+   ],
+   "watch_outs": [
+    "Hydrogen fluoride cleavage needs a dedicated apparatus in special plastics and is the stated obstacle to commercial scale",
+    "The scavenger package, not the acid, determines the yield, and the published improvement from it is large",
+    "Repeated acid treatment reaches side chains the Fmoc route leaves alone",
+    "The published example gives no purity figure, so the yield number stands alone and should not be read as a quality number"
+   ],
+   "failure_modes": [
+    "Alkylation of the peptide by carbocations released at cleavage, where the scavenger pair is wrong or absent",
+    "Loss of acid-labile residues over many deprotection cycles",
+    "A cleavage apparatus that cannot be scaled, so the route stops at the vessel it was developed in",
+    "A thioester fragment that epimerises at its own activated carbon before it can be ligated"
+   ],
+   "control": "The cycle is controlled on completion of coupling as in the Fmoc route; the cleavage is controlled on the scavenger ratio and the hold time, both of which the patent record states in numbers where it states nothing about purity.",
+   "safety": "Hydrogen fluoride where it is used at all: highly corrosive, highly toxic, requiring special handling and plastics, and the explicit reason this patent exists. Hydrogen bromide in trifluoroacetic acid in its place is still a strong-acid operation with a thioanisole scavenger whose odour alone governs the extraction design.",
+   "patents": {
+    "note": "A substitution patent is the cheapest statement of a route's real constraint: this one names hydrogen fluoride's corrosivity and toxicity as the barrier to commercial scale-up and then spends its examples on scavengers rather than on chemistry. Example read for this page: US 4,855,407 A, hydrogen bromide cleavage on a methylbenzhydrylamine resin in place of hydrogen fluoride.",
+    "examples": [
+     {
+      "number": "US4855407A",
+      "title": "Solid phase process for synthesizing peptides",
+      "assignee": "Alpha 1 Biomedicals Inc",
+      "year": 1989,
+      "url": "https://patents.google.com/patent/US4855407A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Cleave the same resin with and without each scavenger and weigh the difference before optimising anything upstream",
+    "Ask what cleavage vessel exists at the scale you intend to reach, before building the chain",
+    "Check the crude for alkylated by-products rather than only for the product mass",
+    "If the fragment is a thioester, measure the D-isomer content at the activated residue"
+   ],
+   "sources": [
+    "us4855407"
+   ]
+  },
+  {
+   "id": "flow-spps-continuous",
+   "name": "Flow solid-phase synthesis",
+   "summary": "The same chemistry pumped rather than stirred. Activated amino acid is mixed in line, heated in the stream and passed through a packed bed of resin, so each residue is added in minutes rather than an hour. The published claim is a complete Fmoc cycle in about ten minutes or less, down to about ten seconds in the limit, and coupling to at least about 99 per cent of the immobilised chains within about one minute. It is the only route in this family whose argument is cycle time rather than purity or cost, and the patent read here was abandoned.",
+   "unit_ops": [
+    "resin packing in a heated column",
+    "in-line amino acid activation",
+    "stream heating",
+    "flow coupling",
+    "flow wash",
+    "flow deprotection",
+    "repeat per residue",
+    "cleavage off line",
+    "chromatography"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "Research and early development synthesis of long peptides and small proteins on flow instruments",
+    "No commercial drug-substance campaign is named in the record read for this page"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "From the patent read here: a complete Fmoc cycle of deprotection, removal, activation and removal in about ten minutes or less and down to about ten seconds; about five minutes or less in a second embodiment; about 0.75 minute or less where the removal steps are omitted; coupling to at least about 99 per cent of immobilised peptides, in some embodiments within about one minute; the stream heated to raise the amino acid temperature by at least about one degree within about 30 seconds of exposure, and activated amino acid exposed to the peptide within about 30 seconds of mixing. Temperatures shown are 60 degrees and room temperature with the usual uronium coupling reagents. NO RESIN LOADING, NO EQUIVALENTS, NO FLOW RATE AND NO PRESSURE appear in the part of the record read."
+   },
+   "strengths": [
+    "Cycle time in minutes rather than hours, which turns a long peptide from a week into a day",
+    "In-line activation limits the time an activated amino acid spends waiting, which is when it epimerises",
+    "Heating the stream rather than the vessel gives a short, repeatable thermal history",
+    "A packed bed has a defined residence time where a stirred bead slurry does not"
+   ],
+   "watch_outs": [
+    "The patent read here is abandoned, so the claim set is a description of the art and not an enforceable right",
+    "Speed is claimed; purity, yield and solvent use are not claimed in the part read",
+    "A bed that channels gives a coupling profile no completion test on a bead sample will reveal",
+    "Scaling a packed bed means pressure drop, which the record read does not address at all"
+   ],
+   "failure_modes": [
+    "Channelling or compaction of the resin bed under flow, so part of the chain population is never coupled",
+    "Back-pressure rising through the campaign as the bead swells with the growing chain",
+    "A flow system whose solvent consumption per gramme is worse than the batch route it replaced, which the record does not let you check",
+    "Thermal damage to a sensitive residue at the 60 degrees the route runs at"
+   ],
+   "control": "Residence time and stream temperature, set by pump rate and the in-line heater, with coupling completion inferred from the published claim rather than measured residue by residue. The control signal that matters and is not described is bed pressure drop.",
+   "safety": "The same solvents and bases as the batch route, under pressure and at temperature, in tubing rather than in a vented vessel. A blockage in a heated line carrying activated amino acid is a different hazard from a stalled stirrer.",
+   "patents": {
+    "note": "Check the legal status before you read a patent as a competitive fact: this one is abandoned, which makes it a free and detailed description of the method and no barrier to anyone. The claim language is worth reading for what it chooses to measure - cycle time and coupling completeness, and nothing about solvent or cost. Example read for this page: CA 2,904,355 A1, Massachusetts Institute of Technology, flow solid-phase synthesis with in-line heating.",
+    "examples": [
+     {
+      "number": "CA2904355A1",
+      "title": "Solid phase peptide synthesis processes and associated systems",
+      "assignee": "Massachusetts Institute of Technology",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/CA2904355A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure bed pressure drop across a full synthesis before believing any cycle time",
+    "Compare crude purity against the batch route on the same sequence, not cycle time",
+    "Meter the solvent consumed per residue and compare it with the batch wash volumes",
+    "Check the D-isomer content at the residues most prone to it, since the stream runs hot"
+   ],
+   "sources": [
+    "ca2904355"
+   ]
+  },
+  {
+   "id": "solution-phase-stepwise-and-fragment-condensation",
+   "name": "Solution-phase synthesis and chemical fragment condensation",
+   "summary": "The route the pharmaceutical industry used before resin and still uses for short peptides at tonnage. Each residue, or each pre-made fragment, is coupled in solution and the intermediate is isolated by extraction or crystallisation, so purity can be fixed at every step instead of once at the end. The patent read here runs a continuous Fmoc solution process for chains of three to ten residues with a cycle of one or two hours, so several cycles run in a day, and washes the by-products out with aqueous buffer rather than with solvent.",
+   "unit_ops": [
+    "activation in solution",
+    "coupling",
+    "aqueous buffer wash",
+    "base-mediated Fmoc removal",
+    "aqueous wash of the removal by-product",
+    "repeat per residue or per fragment",
+    "final deprotection",
+    "crystallisation or trituration",
+    "chromatography where needed"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Short peptide actives made at scale by classical solution chemistry",
+    "Fragment condensation campaigns where two or three solid-phase fragments are joined in solution to reach a long peptide"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "From the patent read here: chains of two to ten residues in the summary and three to ten in the claim, narrowing to three to seven and to four; about 1.1 equivalents of protected amino acid and of carbodiimide; about 16.6 equivalents of the amine used for deprotection; coupling about one to two hours, deprotection about one hour, final acid deprotection two hours; a cycle of one or two hours allowing several cycles a day; washes of three times 8.0 litres of 10 per cent weight-for-volume phosphate buffer at pH 5.5, and a final trituration with three times 0.5 litres of diisopropyl ether; a deprotected product yield of 65 per cent in one example and 82 per cent crude falling to 53 per cent after preparative chromatography in another. NO PURITY PERCENTAGE IS STATED ANYWHERE, and the enzymatic patent states that chains longer than 10 to 15 residues are very difficult by this route."
+   },
+   "strengths": [
+    "Every intermediate can be isolated, assayed and purified, so purity is fixed early rather than at the end",
+    "Equivalents are near stoichiometric - about 1.1 - where the solid-phase route uses a large excess",
+    "Aqueous washes replace solvent washes, which changes the waste stream entirely",
+    "Scales on ordinary reactor and crystalliser trains that any fine-chemicals plant already owns"
+   ],
+   "watch_outs": [
+    "The published scope stops at about ten residues; the enzymatic patent puts the practical chemical limit at 10 to 15",
+    "Racemisation at the activated carbon is the limit on which fragments can be joined at all, and it decides the cut points",
+    "An intermediate that will not crystallise turns the route's main advantage off",
+    "No purity figure is published for the route, so its claim of purifiable intermediates rests on the chemistry rather than on a number"
+   ],
+   "failure_modes": [
+    "Epimerisation at a fragment junction that lacks glycine or proline, which the enzymatic patent calls virtually impossible to avoid for exenatide and thymosin alpha 1",
+    "Solubility loss as the protected chain grows, so the solution route stops being a solution route",
+    "A crystallisation that will not reject the deletion impurity it was chosen to reject",
+    "Yield loss across many isolations that beats the yield loss it was meant to avoid"
+   ],
+   "control": "Reaction completion by thin-layer or liquid chromatography at each step, and then the isolation itself as the purity control. The variable that decides the route is the choice of fragment cut points, set by where glycine and proline sit in the sequence.",
+   "safety": "Carbodiimide coupling agents and their sensitising potential, a large excess of a secondary amine for deprotection, trifluoroacetic acid for final deprotection, and bulk ether for trituration with its peroxide and flammability duty.",
+   "patents": {
+    "note": "A solution-phase patent is read for its claimed chain length before anything else, because that single number says what the route is for. This one claims three to ten residues and narrows to four, which is a short-peptide process and not a general alternative to resin. Example read for this page: US 5,516,891 A, a continuous Fmoc solution process with aqueous buffer washes.",
+    "examples": [
+     {
+      "number": "US5516891A",
+      "title": "Liquid phase synthesis of peptides and peptide derivatives",
+      "assignee": "Kinerton Ltd",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5516891"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map glycine and proline in the sequence and see whether a safe cut point exists at all",
+    "Measure the D-isomer content at every proposed junction before choosing the fragments",
+    "Try to crystallise the second and third intermediates, because the route's advantage dies with them",
+    "Compare yield after isolation at each step against the single crude yield of the resin route"
+   ],
+   "sources": [
+    "us5516891",
+    "us10752931"
+   ]
+  },
+  {
+   "id": "tag-assisted-liquid-phase-synthesis",
+   "name": "Tag-assisted liquid-phase synthesis",
+   "summary": "A middle route that keeps the chain in solution but attaches it to a soluble anchor that can be precipitated on demand, so each cycle ends with a filtration instead of a chromatography. It is sold against solid-phase synthesis on two stated grounds: that the resin route cannot purify at each extension step, and that its synthesis cost is high enough to make it a small-scale method. The equivalents tell the story - 1.1 to 1.5 of amino acid where the resin route uses a 2.5-fold excess or more.",
+   "unit_ops": [
+    "anchor loading",
+    "condensation in solution",
+    "scavenging of excess amino acid with a water-soluble amine",
+    "aqueous wash",
+    "Fmoc removal",
+    "precipitation and filtration",
+    "repeat per residue",
+    "anchor cleavage",
+    "final purification"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Licensed and offered as a named technology by peptide contract manufacturers",
+    "No marketed drug substance is named in the record read for this page"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "From the patent read here: protected amino acid at 1.01 to 4 equivalents, preferably 1.03 to 3, then 1.05 to 2, most preferably 1.1 to 1.5; activating agent 1 to 4 equivalents, preferably 1 to 2, more preferably 1.05 to 1.3; a water-soluble amine scavenger at 1 to 10 equivalents of the amino acid theoretically remaining, preferably 1 to 6 and more preferably 1 to 4; amine for Fmoc removal at 5 to 30 equivalents of the Fmoc groups present, preferably 5 to 20 and more preferably 10 to 20; concentration 0.1 millimolar to 1 molar, preferably 1 millimolar to 0.5 molar; minus 20 to 40 degrees Celsius, preferably 0 to 30; and 0.5 to 30 hours per cycle. NO YIELD AND NO PURITY FIGURE appear in the part read, and no anchor loading."
+   },
+   "strengths": [
+    "Near-stoichiometric amino acid, which is the clearest cost argument any route in this family makes",
+    "A purification point at every residue, by filtration rather than by column",
+    "Ordinary stirred reactors and filters, not a dedicated synthesiser",
+    "The excess amino acid is destroyed deliberately by a water-soluble scavenger rather than washed away"
+   ],
+   "watch_outs": [
+    "Cycle time of 0.5 to 30 hours is a very wide published band, and the top of it is slower than batch resin",
+    "The patent claims equivalents and temperatures and claims nothing about yield or purity",
+    "Precipitation behaviour is a property of the anchor and the sequence together, so it is not transferable between peptides",
+    "An anchor is an extra chemical entity to source, qualify and remove, and its removal is a step the resin route does not have"
+   ],
+   "failure_modes": [
+    "A chain that will not precipitate cleanly at some residue in the middle of the sequence, which ends the route there",
+    "Scavenger that reacts with the product rather than with the excess amino acid",
+    "Anchor cleavage conditions that damage the peptide the anchor protected",
+    "A cycle at the slow end of the published band, so the purifiability is paid for in campaign weeks"
+   ],
+   "control": "Precipitation and filtration at each cycle is both the purification and the control point, with the scavenger quantity set against the amino acid theoretically remaining rather than against the charge.",
+   "safety": "Solution-phase handling of activated amino acids and a large amine excess for deprotection, plus the bulk antisolvent used for precipitation at every cycle - a flammable liquid handled many times per campaign rather than once.",
+   "patents": {
+    "note": "Where a patent states the drawback of the incumbent in its own background, quote that rather than the trade press: this one says plainly that solid-phase synthesis cannot be purified at each extension step and that its cost suits small-scale production. Note what it does not say - it gives no solvent figure for either route. Example read for this page: US 11,420,997 B2, Jitsubo, a tag-assisted peptide synthesis method with stated equivalents.",
+    "examples": [
+     {
+      "number": "US11420997B2",
+      "title": "Peptide synthesis method",
+      "assignee": "Jitsubo Co., Ltd.",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11420997"
+     }
+    ]
+   },
+   "first_tests": [
+    "Precipitate and filter at every residue of a real sequence and record the cycle that fails first",
+    "Compare amino acid charged per gramme of product against the resin route, since that is the claimed advantage",
+    "Measure the total antisolvent volume per campaign, not per cycle",
+    "Confirm the anchor can be removed and detected to a specification before building anything long"
+   ],
+   "sources": [
+    "us11420997",
+    "us4855407"
+   ]
+  },
+  {
+   "id": "recombinant-expression-with-enzymatic-cleavage",
+   "name": "Recombinant expression with enzymatic cleavage to the final peptide",
+   "summary": "For a peptide of natural amino acids, the cheapest route at tonnage is usually not to synthesise it. The sequence is expressed as part of a larger fusion protein, which solves the solubility and degradation problems a bare peptide has in a cell, and the peptide is then cut out with a protease and trimmed to its true C-terminus with a second enzyme. The cleavage conditions are stated narrowly - pH 7.5 to 8.5, three to six degrees Celsius, one to 24 hours - and the expression level, which is the number that decides whether the route is cheap at all, is not stated anywhere.",
+   "unit_ops": [
+    "strain construction",
+    "fermentation",
+    "cell harvest",
+    "capture chromatography",
+    "refold or disulphide formation",
+    "protease cleavage of the fusion",
+    "carboxypeptidase trimming",
+    "ion exchange",
+    "reverse-phase chromatography",
+    "lyophilisation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Human insulin and its analogues, made recombinantly at tonne scale",
+    "Other natural-sequence peptide actives of sufficient length to make synthesis uneconomic"
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 30,
+    "waste_typical": 2,
+    "note": "From the patent read here, all of it at laboratory scale: 50 millilitres of medium across six 500-millilitre flasks shaken at 30 degrees for four days; a nickel chelation column of 5 by 10 centimetres eluted with 60 millimolar imidazole; a disulphide-forming step in 1 molar urea with 1 milligramme per millilitre cysteine at pH 10.8 stirred one hour; anion exchange eluting at 160 to 200 millimolar sodium chloride; reverse-phase eluting at 30 to 31 per cent acetonitrile; thrombin cleavage generally at pH 7.5 to 8.5 and three to six degrees, preferably four, at a substrate-to-enzyme molar ratio of 5:1 to 125:1 for one to 24 hours, with the worked example at 20 nanomoles per millilitre, 25:1 and nine hours; carboxypeptidase B at 500:1, 25 degrees, 12 hours. NO EXPRESSION LEVEL, NO CELL DENSITY AND NO OVERALL YIELD are stated, which are the three numbers a scale-up decision turns on."
+   },
+   "strengths": [
+    "Cost per gramme falls with fermenter volume in a way no stepwise synthesis cost does",
+    "No deletion sequences: the ribosome does not skip a residue the way a coupling does",
+    "A fusion partner solves the solubility and proteolysis problems that kill bare peptide expression",
+    "The enzymatic cleavage conditions are mild compared with any chemical deprotection in this family"
+   ],
+   "watch_outs": [
+    "Only natural amino acids, so a modified or D-containing peptide is out of scope entirely",
+    "The whole economics rest on expression level, which the published record does not give",
+    "Two enzymatic steps each need their own enzyme supply, specification and removal",
+    "Host-cell protein and residual enzyme become specified impurities that a synthetic route does not have"
+   ],
+   "failure_modes": [
+    "Expression that works in a flask and collapses in a fermenter",
+    "A protease that cuts inside the peptide as well as at the junction, which no amount of purification repairs",
+    "Incorrect disulphide pairing on refold, giving an isomer with the right mass and the wrong activity",
+    "A carboxypeptidase trim that overshoots and removes a residue of the product"
+   ],
+   "control": "Cleavage is controlled on substrate-to-enzyme ratio, temperature, pH and hold time, all of which the patent states as ranges, with reaction completion followed by chromatography. The upstream control - how much peptide the cell makes - is the uncontrolled variable in the published record.",
+   "safety": "Contained fermentation of a modified organism with its own biosafety classification, bulk urea and alkali for the refold, and the general hazard profile of a biologics plant rather than a synthesis plant: biological rather than chemical.",
+   "patents": {
+    "note": "A recombinant peptide patent is read for the cleavage ranges and the fusion design, because that is what is claimed; the fermentation numbers are usually absent and their absence is not an oversight. Where a patent's examples are all in flasks, treat every figure in it as a laboratory figure. Example read for this page: US 6,841,361 B1, recombinant insulin from a fused protein with thrombin and carboxypeptidase B cleavage.",
+    "examples": [
+     {
+      "number": "US6841361B1",
+      "title": "Methods of producing recombinant insulin from novel fused proteins",
+      "assignee": "Itoham Foods Inc",
+      "year": 2005,
+      "url": "https://patents.google.com/patent/US6841361"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure expression as grammes of peptide per litre of broth before comparing this route with synthesis on cost",
+    "Sequence the cleaved product's termini, because a protease that cuts in the wrong place looks like a yield problem",
+    "Map the disulphide isomers after refold rather than trusting the mass",
+    "Check how the cleavage enzymes themselves are cleared and assayed in the final specification"
+   ],
+   "sources": [
+    "us6841361"
+   ]
+  },
+  {
+   "id": "enzymatic-fragment-ligation",
+   "name": "Enzymatic fragment condensation with an engineered ligase",
+   "summary": "The route built specifically to beat the thing chemical fragment condensation cannot beat, which is racemisation at the junction. An engineered protease is used backwards, joining two fragments rather than cutting one, and the whole design problem is pushing the ratio of synthesis to hydrolysis far enough that the enzyme builds faster than it destroys. The patent read here states that ratio as a design target: greater than ten, preferably at least a hundred, more preferably at least five hundred, with the engineered ligase about five hundred times better than the wild-type protease it came from.",
+   "unit_ops": [
+    "solid-phase or solution synthesis of each fragment",
+    "C-terminal ester activation of the acyl fragment",
+    "enzymatic ligation in mostly aqueous medium",
+    "optional enzymatic cyclisation",
+    "enzyme removal",
+    "chromatography"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Offered as a contract route for peptides whose junctions cannot be condensed chemically; the patent names exenatide and thymosin alpha 1 as cases where chemical condensation is virtually impossible",
+    "No marketed drug substance is named in the record read for this page"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "From the patent read here: a design band in which 10 to 95 per cent of substrate is hydrolysed, preferably 20 to 90; a synthesis-over-hydrolysis ratio greater than 10, preferably at least 100 and more preferably at least 500, with subtiligase about 500-fold better than wild-type subtilisin BPN prime; coupling pH at least 5 and preferably at least 7, below 11 and preferably below 9, with an optimum about 7 to 9; cyclisation pH at least 3 and preferably at least 5, below 11; temperature minus 10 to 70 degrees Celsius and advantageously 20 to 50; water 10 to 100 volume per cent and preferably 40 or more; co-solvent below 70 volume per cent, preferably below 50 and most preferably below 40; ester to nucleophile from 1:5 to 5:1, particularly 1:2 to 2:1, with about stoichiometric called particularly effective; at least one fragment of at least five residues and preferably at least 10 to 20. NO YIELD IS STATED FOR THE ENZYMATIC ROUTE ITSELF, only for the chemical routes it argues against."
+   },
+   "strengths": [
+    "No racemisation at the junction, which is the one failure chemical condensation cannot engineer around",
+    "Near-stoichiometric fragments rather than an excess of the expensive one",
+    "Mostly water as the medium, where every chemical route in this family runs on dipolar aprotic solvent",
+    "Cyclisation can be done by the same enzyme, which is a second hard chemical step removed"
+   ],
+   "watch_outs": [
+    "The same enzyme hydrolyses the product, so the whole route is a race and the published design band accepts 10 to 95 per cent hydrolysis of substrate",
+    "The patent quantifies the enzyme's selectivity and states no yield for its own process",
+    "Fragment ends have to suit the enzyme's pockets, so the cut points are now the enzyme's choice and not the chemist's",
+    "Co-solvent is capped below 40 per cent at its most preferred, which limits what a poorly soluble fragment can do"
+   ],
+   "failure_modes": [
+    "Hydrolysis of the activated ester faster than it is ligated, giving the free acid and no product",
+    "A product the ligase cuts as readily as it joins, so conversion plateaus well below completion",
+    "A fragment that will not dissolve in the permitted co-solvent window",
+    "An engineered enzyme whose supply, specification and clearance become the campaign's critical path"
+   ],
+   "control": "The controlled quantity is the synthesis-to-hydrolysis ratio, set by the enzyme variant, the pH window and the water-to-co-solvent balance, and the reaction is stopped on conversion rather than run to completion.",
+   "safety": "The mildest route in this family: aqueous, near-neutral and near-ambient. The hazard moves to the enzyme as a sensitising protein and to the clearance of a biological reagent from a chemically made product.",
+   "patents": {
+    "note": "An enzymatic patent is the best published account of the chemical route's limits, because its background has to prove the chemical route cannot do the job: this one gives the step-yield arithmetic for a 39-residue peptide and names two peptides as impossible by chemical condensation. Read the competitor's background before the trade press. Example read for this page: US 10,752,931 B2, Enzypep, a method of designing an enzymatic fragment condensation strategy.",
+    "examples": [
+     {
+      "number": "US10752931B2",
+      "title": "Designing an enzymatic peptide fragment condensation strategy",
+      "assignee": "Enzypep BV",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10752931"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the synthesis-to-hydrolysis ratio on your own fragments before designing a campaign around the enzyme",
+    "Hold the ligated product with the enzyme and see how fast it is cut back",
+    "Test every fragment's solubility inside the permitted co-solvent window, not outside it",
+    "Compare D-isomer content at the junction against the chemical condensation it is replacing, because that is the whole argument"
+   ],
+   "sources": [
+    "us10752931"
+   ]
+  },
+  {
+   "id": "native-chemical-ligation",
+   "name": "Native chemical ligation of unprotected fragments",
+   "summary": "The route that made small proteins reachable by chemistry. Two unprotected fragments, one ending in a thioester and the other beginning with cysteine, are mixed in water with a thiol catalyst and join at a native amide bond with no protecting groups anywhere. The published numbers are unusually frank about what controls it: at pH 6.8 the ligation is over 95 per cent complete in an hour, at pH 6.0 about ten per cent, and at pH 4.7 about one per cent. Changing the thiol catalyst took one example from 25 per cent in seven hours to over 90.",
+   "unit_ops": [
+    "solid-phase synthesis of a thioester fragment",
+    "solid-phase synthesis of a cysteine fragment",
+    "ligation in denaturant with a thiol catalyst",
+    "folding by dilution of denaturant",
+    "chromatography",
+    "lyophilisation"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "Laboratory and early development synthesis of proteins of 50 to 110 residues, which the patent's own examples cover",
+    "No commercial manufacturing campaign is named in the record read for this page"
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "From the patent read here: each peptide at about 7 to 13 milligrammes per millilitre; pH 6.8 gives over 95 per cent ligation in one hour, pH 6.0 about 10 per cent and pH 4.7 about 1 per cent; buffers of 0.1 molar phosphate, or 6.0 molar guanidine hydrochloride with 100 millimolar acetate or phosphate, or 8 molar urea with 50 millimolar ammonium acetate; 23 to 25 degrees Celsius in most examples and 45 in one; reaction times from under five minutes to 48 to 72 hours; thiol catalyst about 2 per cent benzyl mercaptan or 4 per cent thiophenol; yields of about 60 per cent, over 60 and over 80 per cent on the same substrate with the two catalysts, and 25 per cent against over 90 per cent on another; segments of 50 to 70 residues; products of 50, 72, 99 and 110 residues, with chains of 100 or more stated as reachable. The same patent puts routine stepwise solid-phase synthesis at up to 60 residues, and 80 or more in favourable cases."
+   },
+   "strengths": [
+    "No protecting groups on either fragment, so the hardest part of chemical synthesis is simply absent",
+    "Reaches chain lengths stepwise synthesis cannot, with the patent's own comparison at 60 residues against 100 or more",
+    "Runs in water with a denaturant, at room temperature and near neutral pH",
+    "The catalyst, not the chemistry, is the lever: the published yield more than tripled on one substrate from a catalyst change alone"
+   ],
+   "watch_outs": [
+    "A cysteine is required at the junction, which most sequences do not oblige with",
+    "pH is a cliff, not a slope: 95 per cent at 6.8 and about 1 per cent at 4.7 in the same system",
+    "The thioester fragment has to come from the Boc route, so this route carries that route's cleavage problem too",
+    "Reaction times in the record run from five minutes to three days on the same chemistry"
+   ],
+   "failure_modes": [
+    "A junction with no cysteine and no acceptable substitute, which ends the route at the design stage",
+    "Thioester hydrolysis competing with ligation at the pH the ligation needs",
+    "Misfolding after the denaturant is diluted out, giving the right chain and the wrong protein",
+    "A ligation that stalls at the pH chosen for product stability rather than for rate"
+   ],
+   "control": "pH and thiol catalyst identity are the two controlled variables, and the published data make the pH window narrow and the catalyst choice worth more than any other change. Denaturant concentration controls solubility of the fragments and has to be removed before folding.",
+   "safety": "Benzyl mercaptan and thiophenol as catalysts - toxic, and odorous at concentrations far below harm, which sets the extraction design - together with molar quantities of guanidine hydrochloride or urea to dispose of.",
+   "patents": {
+    "note": "A foundational method patent will often publish the comparison the field later quotes for decades: this one states both its own reach and the incumbent's - up to 60 residues routinely by stepwise synthesis, 80 or more in favourable cases, against 100 or more by ligation. Take the comparison from the patent, not from a review. Example read for this page: US 6,184,344 B1, Scripps, synthesis of proteins by native chemical ligation.",
+    "examples": [
+     {
+      "number": "US6184344B1",
+      "title": "Synthesis of proteins by native chemical ligation",
+      "assignee": "The Scripps Research Institute",
+      "year": 2001,
+      "url": "https://patents.google.com/patent/US6184344"
+     }
+    ]
+   },
+   "first_tests": [
+    "Find a cysteine, or a position that can carry one and be converted later, before anything else",
+    "Run the ligation at three pH values an order of magnitude apart and plot it, because the published curve is a cliff",
+    "Screen the thiol catalyst first, since it moved one published yield from 25 to over 90 per cent",
+    "Fold the ligated product and assay activity, not only mass"
+   ],
+   "sources": [
+    "us6184344"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The peptide is all natural amino acids and long enough that stepwise synthesis would run to dozens of couplings",
+   "prefer": "recombinant-expression-with-enzymatic-cleavage",
+   "why": "A ribosome does not skip residues and cost per gramme falls with fermenter volume, where stepwise cost does not. Measure expression in grammes per litre first, because the published record does not give it."
+  },
+  {
+   "if": "The sequence carries an unnatural residue, a D-amino acid, a label or a modification",
+   "prefer": "fmoc-spps-batch",
+   "why": "No biological route can make it, and the resin route treats a modified residue as ordinary work."
+  },
+  {
+   "if": "The chain is under about ten residues and will be made at tonnage",
+   "prefer": "solution-phase-stepwise-and-fragment-condensation",
+   "why": "Every intermediate can be isolated and purified, equivalents are near stoichiometric, and the plant is an ordinary fine-chemicals train. The published scope stops at about ten residues for a reason."
+  },
+  {
+   "if": "The sequence aggregates under base-mediated deprotection, or you need a thioester fragment for ligation",
+   "prefer": "boc-spps-strong-acid-cleavage",
+   "why": "Acid at every cycle keeps difficult sequences solvated and the base used in Fmoc chemistry destroys thioesters. Settle the cleavage vessel question before the chemistry."
+  },
+  {
+   "if": "A fragment junction has no glycine or proline and chemical condensation racemises there",
+   "prefer": "enzymatic-fragment-ligation",
+   "why": "The engineered ligase forms the bond without racemising it, and the patent record names peptides for which chemical condensation at that junction is virtually impossible."
+  },
+  {
+   "if": "The target is a small protein of 80 residues or more and a cysteine sits at or can be engineered into a junction",
+   "prefer": "native-chemical-ligation",
+   "why": "Stepwise synthesis is stated as routine to about 60 residues and favourable to 80 or more, where ligation reaches 100 or more from unprotected fragments."
+  },
+  {
+   "if": "Amino acid cost dominates the cost sheet and you want a purification point at every residue",
+   "prefer": "tag-assisted-liquid-phase-synthesis",
+   "why": "1.1 to 1.5 equivalents against a 2.5-fold excess or more is the clearest published cost argument here. Test precipitation at every residue first, because a chain that will not precipitate ends the route mid-sequence."
+  },
+  {
+   "if": "The campaign is long peptides in early development and calendar time is the binding constraint",
+   "prefer": "flow-spps-continuous",
+   "why": "A ten-minute cycle turns a week into a day. Measure crude purity against batch and bed pressure drop before committing a campaign to it."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Solvent consumed per gramme of peptide, for any route in this family",
+   "why_thin": "The whole industry argument about peptide manufacture is now about dipolar aprotic solvent, and not one of the seven patents read for this family states a solvent volume per gramme of product. The tag-assisted patent names the resin route's cost as a drawback and gives no figure for it.",
+   "source": "us11420997"
+  },
+  {
+   "idea": "Cost per gramme at a stated scale, for any route",
+   "why_thin": "Every route in this family is sold on cost and none of the patents states one. The nearest thing to a cost statement in the record is the phrase that solid-phase synthesis suits small-scale production.",
+   "source": "us11420997"
+  },
+  {
+   "idea": "Expression level in grammes per litre of broth for a recombinant peptide",
+   "why_thin": "It is the single number that decides whether the recombinant route is cheaper than synthesis, and the patent read here runs every example in 500-millilitre flasks and states no titre, no cell density and no overall yield.",
+   "source": "us6841361"
+  },
+  {
+   "idea": "A racemisation figure - the D-isomer percentage at a fragment junction",
+   "why_thin": "Racemisation is named as the reason chemical fragment condensation fails, and as the reason the enzymatic route exists, and no source read states a D-isomer percentage for any junction.",
+   "source": "us10752931"
+  },
+  {
+   "idea": "A purity percentage for the solution-phase route",
+   "why_thin": "Its whole argument is that intermediates can be purified at each step; the patent gives yields of 65, 82 and 53 per cent and states no purity figure anywhere.",
+   "source": "us5516891"
+  },
+  {
+   "idea": "Resin loading, equivalents, flow rate and pressure drop for flow synthesis",
+   "why_thin": "The flow patent claims cycle time and coupling completeness in detail and states none of the four quantities a packed bed is actually designed on.",
+   "source": "ca2904355"
+  },
+  {
+   "idea": "A yield for the enzymatic ligation route itself",
+   "why_thin": "The patent quantifies the enzyme's synthesis-over-hydrolysis ratio to a factor of 500 and publishes yields only for the chemical routes it argues against.",
+   "source": "us10752931"
+  },
+  {
+   "idea": "Crude purity against chain length, measured on one sequence family",
+   "why_thin": "Every route's argument turns on how crude purity decays with length, and the only published arithmetic is a single worked case at 39 residues in a competitor's background section.",
+   "source": "us10752931"
+  },
+  {
+   "idea": "What a kilogram campaign looks like in any of these routes",
+   "why_thin": "Every worked example read for this family is in grammes or milligrammes; the largest single quantity stated anywhere is 50.9 grammes of resin beads.",
+   "source": "us4855407"
+  },
+  {
+   "idea": "Clearance and assay limits for a residual engineered enzyme or soluble anchor in a final drug substance",
+   "why_thin": "Both the enzymatic and tag-assisted routes introduce a reagent the incumbent does not have, and neither patent addresses its removal to a specification.",
+   "source": "us11420997"
+  }
+ ],
+ "source_list": {
+  "us4855407": {
+   "title": "Solid phase process for synthesizing peptides (US 4,855,407 A)",
+   "publisher": "Alpha 1 Biomedicals Inc, via Google Patents",
+   "date": "1989-08-08",
+   "url": "https://patents.google.com/patent/US4855407A/en"
+  },
+  "ca2904355": {
+   "title": "Solid phase peptide synthesis processes and associated systems (CA 2,904,355 A1)",
+   "publisher": "Massachusetts Institute of Technology, via Google Patents",
+   "date": "2014-09-25",
+   "url": "https://patents.google.com/patent/CA2904355A1/en"
+  },
+  "us5516891": {
+   "title": "Liquid phase synthesis of peptides and peptide derivatives (US 5,516,891 A)",
+   "publisher": "Kinerton Ltd, via Google Patents",
+   "date": "1996-05-14",
+   "url": "https://patents.google.com/patent/US5516891"
+  },
+  "us11420997": {
+   "title": "Peptide synthesis method (US 11,420,997 B2)",
+   "publisher": "Jitsubo Co., Ltd., via Google Patents",
+   "date": "2022-08-23",
+   "url": "https://patents.google.com/patent/US11420997"
+  },
+  "us6841361": {
+   "title": "Methods of producing recombinant insulin from novel fused proteins (US 6,841,361 B1)",
+   "publisher": "Itoham Foods Inc, via Google Patents",
+   "date": "2005-01-11",
+   "url": "https://patents.google.com/patent/US6841361"
+  },
+  "us10752931": {
+   "title": "Designing an enzymatic peptide fragment condensation strategy (US 10,752,931 B2)",
+   "publisher": "Enzypep BV, now listed to Fresenius Kabi Ipsum SRL, via Google Patents",
+   "date": "2020-08-25",
+   "url": "https://patents.google.com/patent/US10752931"
+  },
+  "us6184344": {
+   "title": "Synthesis of proteins by native chemical ligation (US 6,184,344 B1)",
+   "publisher": "The Scripps Research Institute, via Google Patents",
+   "date": "2001-02-06",
+   "url": "https://patents.google.com/patent/US6184344"
+  }
+ }
+}

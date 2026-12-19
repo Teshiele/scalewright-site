@@ -43,12 +43,14 @@
  "lessons": [
   "Record efficiencies in the lab must survive 25 years outdoors to count.",
   "A new layer on an incumbent product can use its supply chain.",
-  "Small first shipments buy field data before big capacity bets."
+  "Small first shipments buy field data before big capacity bets.",
+  "A measurement your customer's standard cannot make is not a measurement your customer can buy. Find out early whether the test method for your product exists."
  ],
  "questions": [
   "What field data do we have on lifetime, and what will customers demand?",
   "How does our cost per watt compare with the incumbent at its next price?",
-  "What is the smallest commercial step that buys real data?"
+  "What is the smallest commercial step that buys real data?",
+  "Does a recognised test method exist for what we are selling, and if not, who will build one and when?"
  ],
  "lesson": "Lab efficiency records must survive 25 years outdoors to count.",
  "chapters": [
@@ -70,6 +72,12 @@
   "spin-out"
  ],
  "sources": [
+  {
+   "title": "Oxford PV and Fraunhofer ISE Develop Full-sized Tandem PV Module with Record Efficiency of 25 Percent",
+   "publisher": "Fraunhofer Institute for Solar Energy Systems ISE",
+   "date": "2024-01-31",
+   "url": "https://www.ise.fraunhofer.de/en/press-media/press-releases/2024/oxford-pv-and-fraunhofer-ise-develop-full-sized-tandem-pv-module-with-record-efficiency-of-25-percent.html"
+  },
   {
    "title": "Oxford PV ships first commercial perovskite tandem modules",
    "publisher": "PV Tech",
@@ -96,6 +104,6 @@
   "approx": [
    "years_to_first_plant"
   ],
-  "note": "Measured from 2014, the year Oxford PV's own announcement says it has been \"developing and working to commercialise this technology since\", to the first commercial shipment to a US customer announced on 5 September 2024, so it is an approximation. The site at Brandenburg an der Havel is described in that announcement as a \"megawatt-scale pilot line\", with gigawatt scale planned at a future high-volume site and no date given, so no nameplate is coded. First market panels are quoted at 24.5% module efficiency against a record of 26.9%. No cost figure is coded: the announcement gives no investment figure and the public record gives no plant cost."
+  "note": "Measured from 2014, the year Oxford PV's own announcement says it has been \"developing and working to commercialise this technology since\", to the first commercial shipment to a US customer announced on 5 September 2024, so it is an approximation. The site at Brandenburg an der Havel is described in that announcement as a \"megawatt-scale pilot line\", with gigawatt scale planned at a future high-volume site and no date given, so no nameplate is coded. First market panels are quoted at 24.5% module efficiency against a record of 26.9%. No cost figure is coded: the announcement gives no investment figure and the public record gives no plant cost. A RESEARCH-INSTITUTE RELEASE SUPPLIES THE NUMBER THE COMPANY'S OWN ANNOUNCEMENT DOES NOT, AND A WARNING WITH IT. Fraunhofer ISE, 31 January 2024: a full-sized glass-glass tandem module of 1.68 square metres designated area at 25 per cent efficiency and 421 W, cells joined by conductive bonding with low-temperature interconnection and encapsulation, measured by its CalLab PV Modules on a new multispectral solar simulator. TWO CAVEATS ARE PRINTED BESIDE THE RECORD AND BOTH ARE SCALE-UP FACTS: the standard measurement methods are stated not to be fully transferable to this technology, so the method had to be validated against field measurements and the module was NOT YET CERTIFIED, the teams being described as working towards certification; and the perovskite layer is temperature-sensitive, with long-term stability tests under way and NO RESULTS PUBLISHED. On the manufacturing side the release states the Module-TEC equipment used is already in mass production and that the adaptations could be implemented in today's production lines, with M6-format cells being made in small series at Brandenburg. So the record module is made on equipment that already exists and measured by a method that does not yet."
  }
 }

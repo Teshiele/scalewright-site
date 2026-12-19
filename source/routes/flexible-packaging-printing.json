@@ -1,0 +1,627 @@
+{
+ "family": "flexible-packaging-printing",
+ "title": "Flexible packaging printing and lamination",
+ "challenge": "A flexible pack is a printed web and a laminated web, and the two halves fail for different reasons. The printing half is limited by drift: ink viscosity moves as solvent or water evaporates out of an open pan, and the printed feature moves with it, which is why the published control loop measures the print and meters solvent back rather than trusting a viscosity cup. The laminating half is limited by what is left behind: residual solvent that a customer can taste, adhesive mist that fouls the machine at the speed the route was bought for, or a bond that will not reach strength for a fortnight. Neither half can be judged on steady-state yield, because the money in a converting plant is lost at start-up and at every job change, and no source in this family states a waste figure for either.",
+ "industries": [
+  "food-beverage-copacking",
+  "consumer-packaging",
+  "cosmetics-personal-care",
+  "home-care",
+  "pharma-dosage"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Scale-up here is not a question of making the chemistry work at a larger volume. Every route in this family already runs at industrial scale somewhere; the decision is which one your run length, your artwork change rate and your pack's end use can carry, and that decision is taken against capital you will own for twenty years. A cylinder set is cheap per impression and ruinous for short runs. A solventless laminator is three times faster than the solvent line it replaces and gives you a bond that is not shippable for days. A digital press removes make-ready entirely and hands you two coating steps and a substrate temperature ceiling instead. The published record is unusually good on chemistry and unusually poor on the two numbers a converter actually runs on - waste per changeover and energy per thousand square metres - so those have to be measured in your own plant before any route comparison means anything.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "flexographic-printing-water-or-solvent-ink",
+   "name": "Flexographic printing from an anilox roll",
+   "summary": "The default route for printed flexible packaging below gravure's run lengths. A photopolymer plate carries the image, an anilox roll meters a fixed volume of low-viscosity ink to it, and the web passes through a drying station between each colour. The whole route rests on holding ink viscosity constant while solvent or water evaporates out of an open ink pan, because the printed feature width moves with it: the patent record states a line-width control goal of plus or minus one micron on features of two to ten microns, and puts the sensitivity at about 0.2 micron of line width for every one per cent change in solvent concentration.",
+   "unit_ops": [
+    "plate making and mounting",
+    "anilox metering and doctoring",
+    "impression nip",
+    "interstation drying",
+    "ink recirculation and solvent or water make-up",
+    "web tension and register control",
+    "final tunnel dry and rewind"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Printed film and laminate webs for food, home care and personal care across every converting market",
+    "Short and medium run work where plate cost rules out engraved cylinders"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "A print route is judged on waste at start-up and at every job change, not on steady-state yield, and nothing in the public record states either. Composition and yield bands: the patent record gives ink viscosity as ten to twenty thousand centipoise with a preferred two hundred to two thousand, and a solvent make-up flow of a tenth of a gramme to one gramme a minute as the manipulated variable. Waste: register and colour waste at every start-up and job change; the ink that mists off the roll train is a second loss stream that the solventless adhesive record quantifies for adhesive and nobody quantifies for ink."
+   },
+   "strengths": [
+    "Plate cost is a fraction of an engraved cylinder set, so short runs are economic",
+    "The anilox fixes the ink volume, so the press operator has fewer variables than in gravure",
+    "Water-based and solvent-based inks run on the same press with a changed drying duty",
+    "Closed chambered doctor systems cut evaporation and so cut the drift the route is limited by"
+   ],
+   "watch_outs": [
+    "Printed feature width drifts as solvent leaves the open pan; the patent measures this as about 0.2 micron per one per cent of solvent and corrects it by metering solvent into a recirculation loop",
+    "Pouring fresh ink into the pan mixes poorly and makes the viscosity variation worse rather than better",
+    "Viscosity cups and in-line viscometers control a proxy; the patent's own control signal is the printed line width, read by an imaging system",
+    "Fine detail and solids on the same plate pull in opposite directions on impression"
+   ],
+   "failure_modes": [
+    "Colour drift through a long run that nobody catches until the reel is checked against the first pallet",
+    "Dot gain from over-impression, corrected by more pressure and made worse",
+    "Water-based ink that will not dry at the line speed the job was quoted on",
+    "Plate swell or wash-out from a solvent the plate was not specified for"
+   ],
+   "control": "Printed feature characteristics read in line - line width, optical density or transmittance - driving a solvent metering valve on the ink recirculation loop, with viscosity treated as the intermediate variable rather than the setpoint.",
+   "safety": "Solvent vapour in an open pan and in every interstation dryer, with the attendant flammable atmosphere and extraction duty; water-based inks move the hazard to the dryer's energy demand instead.",
+   "patents": {
+    "note": "The modern flexo patents claim measurement and control rather than mechanism, because the press is not novel. Read what the claim measures: this one is written in microns of printed line width, not in ink properties. Example read for this page: US 9,327,489 B2, Eastman Kodak, closed-loop line width control by solvent metering.",
+    "examples": [
+     {
+      "number": "US9327489B2",
+      "title": "Controlling line widths in flexographic printing",
+      "assignee": "Eastman Kodak Company",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9327489B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the job twice, once with the pan topped up by hand and once with metered solvent, and measure feature width at both ends of the reel",
+    "Record ink viscosity and printed density together for a whole shift before deciding which one to control",
+    "Dry a water-based ink at the quoted line speed on the shortest dryer in the press before accepting the order",
+    "Weigh the start-up waste of a full colour change, because that is the number the quote rests on"
+   ],
+   "sources": [
+    "us9327489",
+    "us8933188"
+   ]
+  },
+  {
+   "id": "rotogravure-engraved-cylinder",
+   "name": "Rotogravure from an engraved cylinder",
+   "summary": "The long-run route. The image is engraved as cells into a chrome-plated copper cylinder, the cylinder runs in an ink bath, a doctor blade wipes the land clear, and the web is pressed against it by a rubber impression roller. Tone is set by the cell geometry and cannot be altered at the press, which is why the published method for getting it right is to print a test cylinder first, record the press variables against the measured tone, and only then write the etching specification for the production cylinders.",
+   "unit_ops": [
+    "cylinder copper plating and engraving",
+    "chrome plating",
+    "ink bath and doctoring",
+    "impression nip",
+    "interstation drying",
+    "register and tension control",
+    "cylinder proofing and tone measurement"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "High volume printed film for confectionery, snack and coffee packaging",
+    "Decorative and laminate printing where colour consistency across millions of impressions is the requirement"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 2,
+    "note": "The engraving step is the one that cannot be iterated once the run starts, so the risk sits before the press rather than in it. Composition and yield bands: the record names a one hundred and fifty line monolinear screen and works to a densitometer tolerance of plus or minus 0.01 on a tone chart running from 0.50 shadow down to 0.02, in 0.05 decrements. Waste: cylinder scrap when a tone specification is wrong, plus the usual start-up and changeover waste."
+   },
+   "strengths": [
+    "Cell geometry is fixed in metal, so colour holds across runs a flexo plate would not survive",
+    "Image quality on continuous tone work is the best in the family",
+    "Cylinders can be re-chromed and re-used, so the per-impression cost falls with run length",
+    "The press variables are few and slow-moving once the cylinder is right"
+   ],
+   "watch_outs": [
+    "Tone is decided at the engraver, not the press; the public method is a test cylinder and a recorded set of press conditions before the production specification is written",
+    "The patent record names the variables to record - ink viscosity, drying temperature, solvent or extender level, impression pressure - and states NO value for any of them",
+    "Hand rework of a cylinder to fix tone adds cost and waste and is the practice the published method exists to displace",
+    "Short runs cannot carry the cylinder set"
+   ],
+   "failure_modes": [
+    "A cylinder set engraved to the wrong tone specification, discovered on the first production reel",
+    "Doctor blade streaking and scoring that puts a line down a whole reel",
+    "Solvent retention in a laminate printed too fast for the dryer",
+    "Register drift on a long web path with a thin, extensible film"
+   ],
+   "control": "Densitometry against a tone chart, read off the proof and then off production, with the press conditions that produced the accepted proof treated as the specification rather than as settings.",
+   "safety": "Solvent inventory and vapour across the whole press, chrome plating chemistry in the cylinder shop, and the handling weight of the cylinders themselves.",
+   "patents": {
+    "note": "The method patent here is about qualifying a cylinder, not about running a press, which tells you where the risk is. Read what it withholds: it lists every press variable as something to record and gives no absolute value for any of them. Example read for this page: US 4,003,311 A, gravure tone reproduction from a test cylinder.",
+    "examples": [
+     {
+      "number": "US4003311A",
+      "title": "Gravure printing method",
+      "assignee": "No assignee named on the record read",
+      "year": 1977,
+      "url": "https://patents.google.com/patent/US4003311"
+     }
+    ]
+   },
+   "first_tests": [
+    "Print a test cylinder and measure the tone chart before any production cylinder is engraved",
+    "Record ink viscosity, dryer temperature and impression against measured density on the proof, and keep that set as the specification",
+    "Measure residual solvent in the laminate at the intended line speed, not at proof speed",
+    "Price the cylinder set against the run length before quoting, because it is the whole economic question"
+   ],
+   "sources": [
+    "us4003311"
+   ]
+  },
+  {
+   "id": "digital-inkjet-with-primer",
+   "name": "Water-based digital inkjet over a primer and ink-receptive layer",
+   "summary": "The route that removes plates and cylinders and replaces them with surface chemistry. Water-based ink will not sit on a low-energy plastic film, so the film is first given a tie layer and then an ink-receptive layer carrying a multivalent salt that crashes the pigment out on contact. The published coat weights are small and tightly bounded - a tie layer most preferably from 0.05 to 1.5 grammes a square metre and an ink-receptive layer under 1.5, with an example at about 0.85 - and the film has to be kept below about 60 degrees, preferably below 50, while it dries.",
+   "unit_ops": [
+    "corona or flame treatment",
+    "tie layer coat and dry",
+    "ink-receptive layer coat and dry",
+    "inkjet print head array",
+    "pinning and drying under a film temperature limit",
+    "varnish or flood coat",
+    "rewind and cure"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Short-run and versioned printed film and pouch stock",
+    "Prototype and test-market packaging where plate cost cannot be carried"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 1,
+    "note": "Two coating steps and a drying limit are added before a single drop is fired, which is where this route's scale-up risk lives rather than in the print heads. Composition and yield bands: surface energy is raised from below fifty dynes a centimetre, sometimes below forty, to above forty-five with fifty to sixty preferred; salt to polymer weight ratio two and a half to one down to 0.75 to one, with calcium chloride at about two hundred and twenty milligrammes a square metre in the example; pigment median particle size under one hundred and fifty nanometres, preferably under fifty; co-solvent under ten per cent and preferably under five. Waste: very little substrate waste because there is no make-ready, which is the route's whole commercial argument."
+   },
+   "strengths": [
+    "No plates and no cylinders, so the first copy costs almost nothing and every copy can differ",
+    "Make-ready waste, the dominant loss in flexo and gravure short runs, nearly disappears",
+    "Measured adhesion is real and bounded: at least 0.4 newtons a centimetre across every combination tested, up to 2.2 with a white flood coat",
+    "Web speed is not the limit it is assumed to be: the record cites two hundred metres a minute in an example and continuous systems to nine hundred"
+   ],
+   "watch_outs": [
+    "The film temperature ceiling of about sixty degrees, preferably fifty, constrains the dryer and so constrains the speed - the drying duty is capped by the substrate, not by the ink",
+    "Air drying in the published examples runs to twenty-four hours, with some prints dry in three to four; a route that needs a day of cure is not a route a converter can schedule",
+    "Without the white flood coat, peel falls to between one and 1.8 newtons a centimetre - the decorative layer is carrying part of the bond",
+    "Drop volume, ink viscosity and resolution are nowhere stated for the invention; the sixty to one hundred and twenty picolitre drop and the four millipascal second viscosity appear only as prior-art limits"
+   ],
+   "failure_modes": [
+    "Ink beading or flowing on a film whose treatment has decayed in storage",
+    "Mottle that appears only at production speed because the pinning step was proved at a lower one",
+    "Delamination in a laminate where the printed layer is the weak plane",
+    "A varnish or flood coat specified for gloss that changes the bond"
+   ],
+   "control": "Surface energy measured on the web before coating, coat weight by dry coverage per square metre, and film temperature in the dryer treated as a limit rather than a setpoint.",
+   "safety": "Low, relative to the rest of the family: water-based inks and coatings remove most of the solvent inventory, leaving the dryer's energy and the ordinary handling of fine pigment dispersions.",
+   "patents": {
+    "note": "The inkjet patents in this family claim the layers under the ink rather than the ink or the head, which is the tell that the substrate is the problem. Read what the claim measures: dry coverage in grammes a square metre and a salt to polymer ratio, not a drop or a resolution. Example read for this page: US 9,376,582 B1, Eastman Kodak, tie layer plus multivalent-salt ink-receptive layer on a water-impermeable film.",
+    "examples": [
+     {
+      "number": "US9376582B1",
+      "title": "Printing on water-impermeable substrates with water-based inks",
+      "assignee": "Eastman Kodak Company",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9376582"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure surface energy on the roll you will actually print, after it has sat in the warehouse for the real lead time",
+    "Print at production speed and measure mottle, because pinning proved slowly proves nothing",
+    "Peel the laminate with and without the white flood coat and see how much of the bond the decoration is carrying",
+    "Time the cure to handling strength, not to touch dry, before promising a delivery date"
+   ],
+   "sources": [
+    "us9376582"
+   ]
+  },
+  {
+   "id": "solventless-two-component-lamination",
+   "name": "Solventless two-component polyurethane lamination",
+   "summary": "The route most of the industry has moved to. Two liquid components are metered, mixed and spread as a very thin film by a heated roller train, the webs are married in a nip, and the laminate cures on the roll over days. It is roughly three times faster than solvent or water-based lamination - the record gives nine hundred to fifteen hundred feet a minute against three hundred to six hundred - and the coat weight is a fifth to a third of what an adhesive laid down from solvent needs, between one and three grammes a square metre.",
+   "unit_ops": [
+    "two-component metering and mixing",
+    "heated roller application train",
+    "marrying nip",
+    "web tension and wrinkle control",
+    "rewind",
+    "ambient cure on the roll",
+    "slitting after cure"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "General purpose food laminates across every converting market",
+    "Any structure where a solvent dryer and its extraction could not be justified"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "The step count is low and the coat weight is tiny, which is exactly why the route is unforgiving: there is no dryer to hide behind and no solvent to carry the adhesive into the surface. Composition and yield bands: coat weight 0.2 to five grammes a square metre with a preferred one to three; NCO to OH ratio from one to one up to ten to one, narrowing to 1.05 to one through five to one and most narrowly 1.1 to one through two to one; free NCO one to twenty-five per cent by weight; component A to B from four to one through one to five, about one to one in one embodiment. Waste: mixed adhesive has a working time of about fifteen to twenty minutes, so everything mixed and not applied inside that window is a loss."
+   },
+   "strengths": [
+    "Line speed of nine hundred to fifteen hundred feet a minute against three hundred to six hundred for solvent or water-based",
+    "No dryer, no solvent inventory, no extraction and no solvent retention question",
+    "Coat weight of one to three grammes a square metre, a fraction of the solvent-borne equivalent",
+    "Mixed viscosity is bounded by the record: up to six thousand centipoise at forty degrees and not rising above it for the first thirty minutes"
+   ],
+   "watch_outs": [
+    "ADHESIVE MIST IS THE ROUTE'S OWN FAILURE MODE AT THE SPEED THAT JUSTIFIES IT: the record names one thousand feet a minute and above as misting-prone, with mist coating machinery, clogging vents, exposing operators and wasting adhesive",
+    "Cure takes about one to fourteen days at roughly twenty to forty degrees, so the laminate cannot be slit or shipped the day it is made",
+    "Working time of fifteen to twenty minutes governs how much can be mixed, and viscosity rising past six thousand centipoise inside thirty minutes ends the run",
+    "Roller train temperatures are staged and specific - application twenty-five to sixty degrees, first two rollers thirty-five to sixty, final roller forty to sixty, nip forty-five to ninety - and the stages are easy to flatten into one setpoint"
+   ],
+   "failure_modes": [
+    "Misting that fouls the machine and quietly changes the coat weight at the same time",
+    "Tunnelling and appearance defects on a roll wound before the bond has developed",
+    "A batch mixed to the wrong ratio, invisible until the cured bond is tested days later",
+    "Slitting a laminate that has not finished curing"
+   ],
+   "control": "Metered ratio and mixed viscosity against the clock, with a staged roller temperature profile rather than a single applicator temperature, and coat weight checked by mass per unit area on the finished laminate.",
+   "safety": "Free isocyanate between one and twenty-five per cent by weight in a thin film at elevated roller temperature, with mist as the exposure route the low-misting patents exist to reduce.",
+   "patents": {
+    "note": "These patents claim the polyol functionality blend rather than the machine, and the test they report is a bench misting test, not a laminate test. Read what the claim measures: mist collected on aluminium foil after thirty seconds at a thousand revolutions a minute, with no bond or peel value reported at all. Example read for this page: US 8,933,188 B2, Henkel, a high-functionality polyol blended with a lower-functionality polymeric polyol to cut misting.",
+    "examples": [
+     {
+      "number": "US8933188B2",
+      "title": "Low misting laminating adhesives",
+      "assignee": "Henkel US IP LLC",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US8933188B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the adhesive at the speed you intend to sell and catch the mist, because the bench test does not tell you what the machine does",
+    "Check coat weight by mass per square metre before and after a two-hour run, to see whether misting is changing it",
+    "Pull the bond at one day, three days and fourteen, and find out when the laminate is actually shippable",
+    "Mix a full pot and time the viscosity to six thousand centipoise at the roller temperature you use"
+   ],
+   "sources": [
+    "us8933188",
+    "us5527616"
+   ]
+  },
+  {
+   "id": "moisture-cure-hot-melt-lamination",
+   "name": "Moisture-curing isocyanate-terminated polyurethane hot melt lamination",
+   "summary": "A one-component route that is applied molten and cures on ambient moisture. It exists because of two specific failures: a solvent-based adhesive leaves residual solvent that can be tasted in food, and an ordinary solventless adhesive has low initial bond strength and loses heat resistance above about eighty degrees, so the layers tunnel on the roll. The record claims residual organic solvent at or below ten micrograms a square metre, particularly at or below two, and a peel retention at eighty degrees of at least thirty per cent.",
+   "unit_ops": [
+    "melt and hold at application temperature",
+    "roller or slot application",
+    "heated marrying nip",
+    "rewind",
+    "moisture cure at ambient or mild heat",
+    "retort or hot fill where specified"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Retortable and hot-fill food laminates where heat resistance and flavour are both requirements",
+    "Foil-containing structures where residual solvent is a release criterion"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "The cure is driven by water the laminate already carries, which makes the substrate's moisture content a process variable nobody meters. Composition and yield bands: coat weight 0.2 to twenty grammes a square metre, preferred 0.5 to ten, with examples at one to two or less; application sixty to one hundred and thirty degrees with examples at one hundred and twenty and ninety; nip eighty degrees in the example; line speed one hundred to two hundred and fifty metres a minute, example one hundred and fifty; number average molecular weight one thousand to ten thousand; viscosity five hundred to forty thousand centipoise at one hundred and twenty degrees; free NCO 0.84 to 8.4 per cent; NCO to OH 1.2 to four. Waste: a melt held at temperature skins and gels if the line stops, so an unplanned stop is a pot loss."
+   },
+   "strengths": [
+    "Residual solvent at or below ten micrograms a square metre, and particularly at or below two, against a solvent-based route's flavour problem",
+    "Peel retention at eighty degrees of at least thirty per cent and preferably forty, where ordinary solventless adhesive loses heat resistance at that temperature",
+    "Initial bond is high enough to resist tunnelling on the roll, which is the defect the route was designed against",
+    "Cure needs no reaction partner metered in: at least twenty milligrammes a square metre of water in a film, preferably fifty, is enough"
+   ],
+   "watch_outs": [
+    "Cure takes about one day to several days at room temperature; warming to sixty degrees or less, preferably forty, speeds it but the record gives no cure curve",
+    "The water that drives the cure comes from the films - twenty milligrammes a square metre in a film, five from a coated film - so a dry substrate or a dry plant can stall the bond",
+    "Application at sixty to one hundred and thirty degrees means the adhesive is a hot, reactive melt whenever the line is running",
+    "The record names no oven zone configuration and no drying profile at all, because there is no dryer - which also means there is no step that can correct a bad coat"
+   ],
+   "failure_modes": [
+    "A stalled cure in a dry winter plant that nobody connects to the weather",
+    "Skinning and gelling in the applicator during an unplanned stop",
+    "Retort failure at 125 degrees for thirty minutes on a laminate qualified only at ambient",
+    "Bond strength measured too early and accepted"
+   ],
+   "control": "Application and nip temperature against melt viscosity, with coat weight by mass per square metre and bond strength tracked over days rather than at the rewind.",
+   "safety": "Free isocyanate of 0.84 to 8.4 per cent by weight in a melt at up to one hundred and thirty degrees, so both a thermal and an isocyanate exposure at once.",
+   "patents": {
+    "note": "This patent is a direct comparison claim: it names the three failures of the routes it displaces and then states bond and solvent numbers against them. Read what it measures: grammes per fifteen millimetres of peel and micrograms per square metre of residual solvent, and NOT a single oxygen transmission rate although barrier is the reason the structures exist. Example read for this page: US 5,527,616 A, Toyo Seikan, moisture-curing isocyanate-terminated polyurethane hot melt.",
+    "examples": [
+     {
+      "number": "US5527616A",
+      "title": "Laminate for flexible packaging and a process for preparing the same",
+      "assignee": "Toyo Seikan Kaisha Ltd",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5527616"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the moisture content of both webs as received and see whether the bond tracks it",
+    "Stop the line deliberately for the length of a real breakdown and look at what comes out of the applicator afterwards",
+    "Retort the laminate at 125 degrees for thirty minutes before quoting it as retortable",
+    "Pull peel at 25 degrees and at 80 and record the retention, because the route is sold on that ratio"
+   ],
+   "sources": [
+    "us5527616",
+    "us8933188"
+   ]
+  },
+  {
+   "id": "extrusion-lamination-with-molten-corona",
+   "name": "Extrusion lamination with corona treatment of the molten curtain",
+   "summary": "Instead of an adhesive, a molten polymer curtain is extruded into the nip between two webs and does the bonding itself. The adhesion problem is that polyethylene bonds badly to anything, and the published fix is to corona-treat the extruded film while it is still partly molten, in the air gap, before it reaches the nip. The treatment is specified precisely - a spark gap of three to fifteen millimetres, preferably six, at twelve to twenty kilovolts and twenty-five to thirty kilohertz - and the target is a surface energy of thirty-six to sixty millinewtons a metre.",
+   "unit_ops": [
+    "extruder and flat die",
+    "air gap with in-line corona station",
+    "marrying nip and chill roll",
+    "edge trim and rewind",
+    "web width control"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Paper, foil and film laminates where the tie layer is also the sealant",
+    "Heavy-duty and liquid packaging structures built on an extruded polyethylene bond"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 2,
+    "note": "The route replaces an adhesive and a cure with an extruder and a treatment station, so the capital moves forward and the cure risk disappears. Composition and yield bands: line speed five to five hundred metres a minute with eighty to two hundred advantageous; coating thickness ten to under five hundred microns, advantageously twenty to two hundred and fifty and preferably forty to one hundred and twenty; web width eighty to two thousand two hundred millimetres with six hundred to one thousand four hundred preferred; generator capacity to thirty kilowatts; directed gas jet to one thousand litres an hour, advantageously two hundred to six hundred and particularly four hundred. Waste: edge trim and neck-in at every width change, plus start-up scrap while the curtain stabilises."
+   },
+   "strengths": [
+    "No adhesive, no mixing, no pot life and no cure period - the laminate is finished at the rewind",
+    "The bonding layer can be the sealant layer as well, so a structure loses a step",
+    "Treating the film while still molten reaches adhesion that treating the solid film does not, and at lower processing temperature",
+    "Surface energy is an in-line measurable with a stated target band of thirty-six to sixty millinewtons a metre"
+   ],
+   "watch_outs": [
+    "The corona station's POSITION is part of the claim: closer to the narrowest point of the roller gap than to the die lip, and below half the die-to-gap distance - a geometry easily lost when a machine is rebuilt",
+    "The patent states no melt temperature, no chill roll temperature and no absolute air gap, only that lower temperatures than before are an advantage",
+    "It also reports NO bond strength and NO peel value and names no test method, although adhesion is the entire invention",
+    "Neck-in and edge bead set the usable web width, and nothing in the record addresses them"
+   ],
+   "failure_modes": [
+    "Adhesion that passes at line start and fails after the treater electrodes foul",
+    "Curtain instability and draw resonance at the top of the speed range",
+    "Surface treatment decay in storage on the finished laminate",
+    "A rebuilt machine whose corona station sits in the geometrically wrong place"
+   ],
+   "control": "Surface energy measured on the treated film, with corona power density per unit web area held against line speed, and the treatment station's position treated as a fixed design parameter rather than an adjustment.",
+   "safety": "Ozone and nitrogen oxides from a corona discharge at up to thirty kilowatts, a hot polymer curtain and a die, and the ordinary nip hazard.",
+   "patents": {
+    "note": "The claim here is geometric and electrical, not chemical, which is unusual in this family. Read what it withholds: the whole invention is adhesion and it reports no peel figure and names no test. Example read for this page: US 5,770,274 A, Alusuisse and Softal, corona treatment of the extruded film while still partly molten.",
+    "examples": [
+     {
+      "number": "US5770274A",
+      "title": "Method for producing extrusion-coated laminates",
+      "assignee": "Alusuisse Technology & Management Ltd and Softal Elektronik GmbH",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5770274"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure surface energy on the treated film at the start of a shift and at the end, before trusting any bond result",
+    "Peel the laminate yourself and write down the method, because the public record gives neither value nor method",
+    "Map neck-in across the width range you intend to sell",
+    "Check where the treater sits relative to the nip and the die on the machine you actually have"
+   ],
+   "sources": [
+    "us5770274"
+   ]
+  },
+  {
+   "id": "solvent-based-adhesive-lamination",
+   "name": "Solvent-based adhesive lamination with a drying tunnel",
+   "summary": "The route the rest of the family is measured against, and the one most plants are leaving. An adhesive dissolved in solvent is coated by gravure or reverse roll, the solvent is driven off in a multi-zone tunnel, and the dry adhesive is nipped against the second web. It runs at three hundred to six hundred feet a minute against solventless lamination's nine hundred to fifteen hundred, and its defining liability is what the dryer leaves behind: the hot melt patent's whole argument is that residual solvent from a solvent-based urethane adhesive can affect food flavour.",
+   "unit_ops": [
+    "adhesive dilution and viscosity control",
+    "gravure or reverse roll coating",
+    "multi-zone drying tunnel",
+    "marrying nip",
+    "rewind and cure",
+    "solvent recovery or oxidation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Demanding structures and speciality laminates where the adhesive chemistry is only available solvent-borne",
+    "Plants with existing solvent handling and recovery already installed"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "Every gramme of solvent applied has to be removed, captured or burned, which is why this route carries the family's highest waste rating even where the laminate is identical. Composition and yield bands: line speed three hundred to six hundred feet a minute for solvent or water-based against nine hundred to fifteen hundred solventless; nip roller temperature forty-five to ninety degrees in the shared adhesive record. Waste: solvent load to recovery or oxidation, plus the residual that stays in the laminate - at or below ten micrograms a square metre is what a solvent-free route claims instead, and the solvent-based route's own figure is nowhere stated."
+   },
+   "strengths": [
+    "The widest adhesive chemistry choice, because many speciality resins are only supplied in solvent",
+    "A dryer between coating and nipping means a thin or uneven coat can be partly corrected",
+    "Well understood by every converter and every adhesive supplier",
+    "Initial bond at the nip is higher than an uncured solventless film, so the roll can be handled sooner"
+   ],
+   "watch_outs": [
+    "RESIDUAL SOLVENT IS THE ROUTE'S DEFINING LIABILITY AND ITS OWN NUMBER IS NOT PUBLISHED: the competing hot melt route claims at or below ten micrograms a square metre and particularly two, and names flavour as the reason",
+    "Line speed is a half to a third of solventless, so the same order takes two to three times the machine hours",
+    "Coat weight is several times a solventless laminate's one to three grammes a square metre, so adhesive cost per square metre is higher as well",
+    "Solvent recovery or thermal oxidation is a plant, not an accessory, and it has to be permitted"
+   ],
+   "failure_modes": [
+    "Solvent retention from running faster than the tunnel can dry, found by a customer's sensory panel",
+    "Blocking on the roll from a tacky, under-dried adhesive",
+    "Loss of extraction or oxidiser taking the whole line down",
+    "Solvent attack on a printed layer underneath the adhesive"
+   ],
+   "control": "Dilution viscosity and dry coat weight, with dryer zone temperatures and air flow set against line speed, and residual solvent in the finished laminate as the release test.",
+   "safety": "The largest solvent inventory in the family, with flammable atmospheres in the coater and the tunnel, an extraction and abatement duty, and occupational exposure at the coating station.",
+   "patents": {
+    "note": "There is no modern patent that claims this route, which is itself the finding: the record reaches it only through the comparisons drawn by the routes built to replace it. Both the solventless and the hot melt patents define their own advantage against its speed and its residual solvent, and neither states a residual solvent figure for it. Examples read for this page: US 8,933,188 B2 for the line speed comparison and US 5,527,616 A for the flavour and residual solvent argument.",
+    "examples": [
+     {
+      "number": "US8933188B2",
+      "title": "Low misting laminating adhesives",
+      "assignee": "Henkel US IP LLC",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US8933188B2/en"
+     },
+     {
+      "number": "US5527616A",
+      "title": "Laminate for flexible packaging and a process for preparing the same",
+      "assignee": "Toyo Seikan Kaisha Ltd",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5527616"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure residual solvent in the laminate at the speed you intend to run, not at a qualification speed",
+    "Compare machine hours per thousand square metres against a solventless quotation before defending the route",
+    "Price the abatement or recovery plant into the route, because it is not optional",
+    "Sensory-test a filled pack, since flavour is the failure the record names and peel will not find it"
+   ],
+   "sources": [
+    "us8933188",
+    "us5527616"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You print the same artwork for years and the run is measured in millions of impressions",
+   "prefer": "rotogravure-engraved-cylinder",
+   "why": "Cell geometry fixed in metal holds colour across runs no plate survives, and the cylinder cost falls to nothing per impression at that length."
+  },
+  {
+   "if": "You have many SKUs, frequent artwork changes and run lengths in the tens of thousands",
+   "prefer": "flexographic-printing-water-or-solvent-ink",
+   "why": "Plate cost is a fraction of a cylinder set, and the published line-width control loop makes the drift that limits the route manageable."
+  },
+  {
+   "if": "Every pack is different, or you are testing a market and cannot carry any plate cost",
+   "prefer": "digital-inkjet-with-primer",
+   "why": "There is no make-ready, so the first copy and the thousandth cost the same; budget for the two coating steps and the sixty degree film temperature limit instead."
+  },
+  {
+   "if": "You are laminating a general purpose food structure and have no solvent handling",
+   "prefer": "solventless-two-component-lamination",
+   "why": "Three times the line speed of solvent-borne at a fifth to a third of the coat weight, with no dryer, no extraction and no retention question."
+  },
+  {
+   "if": "The pack will be retorted or hot filled, or flavour is a release criterion",
+   "prefer": "moisture-cure-hot-melt-lamination",
+   "why": "It is the only route in the family with a published peel retention at eighty degrees and a residual solvent limit in micrograms a square metre."
+  },
+  {
+   "if": "The bonding layer can also be the sealant and you already extrude",
+   "prefer": "extrusion-lamination-with-molten-corona",
+   "why": "It removes the adhesive, the pot life and the cure period entirely, and the laminate is finished at the rewind."
+  },
+  {
+   "if": "The adhesive chemistry you need is only supplied in solvent",
+   "prefer": "solvent-based-adhesive-lamination",
+   "why": "It is the only route that reaches the full speciality resin range, and the cost is machine hours, adhesive weight and an abatement plant."
+  },
+  {
+   "if": "You are running above a thousand feet a minute on a solventless laminator",
+   "prefer": "solventless-two-component-lamination",
+   "why": "Stay on the route but treat misting as a process variable: the record names a thousand feet a minute and above as misting-prone and the fix is in the adhesive, not the machine."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "The waste per job change for each printing route, in square metres of substrate",
+   "why_thin": "Make-ready waste is the whole commercial argument for digital against flexo and for flexo against gravure, and not one source in this family states a figure for any of the three.",
+   "source": "us9327489"
+  },
+  {
+   "idea": "How much ink is lost to misting on a high-speed flexo roll train",
+   "why_thin": "The adhesive record quantifies misting with a bench test and names a thousand feet a minute as the threshold; the same physics applies to ink at the same speeds and nobody has published the loss.",
+   "source": "us8933188"
+  },
+  {
+   "idea": "Residual solvent actually measured in a solvent-based laminate",
+   "why_thin": "The hot melt patent claims at or below ten micrograms a square metre and names flavour as the reason, and gives no figure for the route it is beating. The number that decides the comparison exists only on one side of it.",
+   "source": "us5527616"
+  },
+  {
+   "idea": "Bond strength for extrusion lamination with in-line molten corona",
+   "why_thin": "The patent's entire invention is adhesion and it reports no peel value and names no test method, so the gain over treating the solid film cannot be sized.",
+   "source": "us5770274"
+  },
+  {
+   "idea": "Bond or peel strength for the low-misting solventless adhesives",
+   "why_thin": "The record reports mist collected on aluminium foil and no bond figure at all, so whether the anti-misting polyol blend costs adhesion is unanswerable from the public record.",
+   "source": "us8933188"
+  },
+  {
+   "idea": "Specific energy per thousand square metres by route",
+   "why_thin": "The dryer is the energy in solvent and water-based work and the extruder is the energy in extrusion lamination, and no source in this family states a consumption for either - the fourth family in this library with that same hole.",
+   "source": "us5770274"
+  },
+  {
+   "idea": "Absolute gravure cell depth and screen for a given tone and ink",
+   "why_thin": "The published method qualifies a cylinder by printing a test cylinder and recording press conditions, and states no absolute depth, viscosity, dryer temperature or pressure anywhere.",
+   "source": "us4003311"
+  },
+  {
+   "idea": "Drop volume, ink viscosity and resolution for digital inkjet on film",
+   "why_thin": "The patent states none of the three for its own invention; the sixty to one hundred and twenty picolitre drop and four millipascal second viscosity appear only as prior-art limits it is arguing past.",
+   "source": "us9376582"
+  },
+  {
+   "idea": "Neck-in and edge bead against web width in extrusion lamination",
+   "why_thin": "The record gives a web width range of eighty to two thousand two hundred millimetres and says nothing about how much of it is usable at speed.",
+   "source": "us5770274"
+  },
+  {
+   "idea": "Oxygen transmission rate for any laminate in this family",
+   "why_thin": "Barrier is the reason these structures exist and not one source states a transmission rate; the hot melt patent explicitly declines to, saying only that foil or a barrier resin provides it.",
+   "source": "us5527616"
+  }
+ ],
+ "source_list": {
+  "us8933188": {
+   "title": "Low misting laminating adhesives (US 8,933,188 B2)",
+   "publisher": "Henkel US IP LLC, via Google Patents",
+   "date": "2015-01-13",
+   "url": "https://patents.google.com/patent/US8933188B2/en"
+  },
+  "us9327489": {
+   "title": "Controlling line widths in flexographic printing (US 9,327,489 B2)",
+   "publisher": "Eastman Kodak Company, via Google Patents",
+   "date": "2016-05-03",
+   "url": "https://patents.google.com/patent/US9327489B2/en"
+  },
+  "us5770274": {
+   "title": "Method for producing extrusion-coated laminates (US 5,770,274 A)",
+   "publisher": "Alusuisse Technology & Management Ltd and Softal Elektronik GmbH, via Google Patents",
+   "date": "1998-06-23",
+   "url": "https://patents.google.com/patent/US5770274"
+  },
+  "us4003311": {
+   "title": "Gravure printing method (US 4,003,311 A)",
+   "publisher": "No assignee named on the record read, via Google Patents",
+   "date": "1977-01-18",
+   "url": "https://patents.google.com/patent/US4003311"
+  },
+  "us9376582": {
+   "title": "Printing on water-impermeable substrates with water-based inks (US 9,376,582 B1)",
+   "publisher": "Eastman Kodak Company, via Google Patents",
+   "date": "2016-06-28",
+   "url": "https://patents.google.com/patent/US9376582"
+  },
+  "us5527616": {
+   "title": "Laminate for flexible packaging and a process for preparing the same (US 5,527,616 A)",
+   "publisher": "Toyo Seikan Kaisha Ltd, via Google Patents",
+   "date": "1996-06-18",
+   "url": "https://patents.google.com/patent/US5527616"
+  }
+ }
+}

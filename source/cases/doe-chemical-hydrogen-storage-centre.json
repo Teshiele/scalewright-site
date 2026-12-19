@@ -1,0 +1,115 @@
+{
+ "slug": "doe-chemical-hydrogen-storage-centre",
+ "title": "Ammonia borane: five years, thirteen institutions, and 95 per cent of the materials rejected",
+ "org": "US Department of Energy Chemical Hydrogen Storage Center of Excellence, directed from Los Alamos National Laboratory",
+ "tech": "Chemical hydrogen storage in ammonia borane and related boron-nitrogen compounds, with off-board chemical regeneration of the spent fuel",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2004-2010",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "A",
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "cto-founder",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Ammonia borane holds more hydrogen by weight than almost anything else that is stable at room temperature, and in 2004 the Department of Energy solicited a centre to turn that fact into a car fuel. Work began in March 2005 under a Los Alamos director with twelve other institutions taking part, from two more national laboratories to a chemical maker and a borax producer, and it ran to the autumn of 2010. The chemistry worked: ammonia borane gives up 13 to 16 weight per cent of hydrogen below 200 degrees, and a catalyst released the first six weight per cent of it quickly at room temperature. What never worked was everything on either side of the release. Putting the spent boron back into a usable fuel took eight demonstrated routes to reach an estimate of about two dollars a kilogram before raw materials, against seven or eight dollars for the first scheme tried. The centre's own closing arithmetic is the number to keep: a material has to hold more than nine weight per cent of hydrogen to stand a chance of meeting a four and a half per cent system target, because the tank, the catalyst and the plumbing eat the rest - and of all the materials the centre examined, 95 per cent were not carried forward.",
+ "timeline": [
+  [
+   "2004",
+   "DOE solicits a Chemical Hydrogen Storage Center of Excellence."
+  ],
+  [
+   "1 March 2005",
+   "Work begins, directed from Los Alamos National Laboratory with twelve other institutions taking part."
+  ],
+  [
+   "Autumn 2007",
+   "A no-go decision ends the sodium borohydride and polyhedral borane hydrolysis routes inside the centre; ammonia borane work continues for three more years."
+  ],
+  [
+   "Fiscal year 2008",
+   "Millennium Cell and Intematix are discontinued from the centre."
+  ],
+  [
+   "September 2008",
+   "The University of Oregon joins; U.S. Borax is funded from October 2009."
+  ],
+  [
+   "Fiscal year 2010",
+   "Alkylamineborane liquid fuels are de-selected on catalyst lifetime, and single-metal amidoborane work is discontinued."
+  ],
+  [
+   "30 September 2010",
+   "The centre's research ends; the sub-scale prototype task moves to a separate engineering centre."
+  ]
+ ],
+ "lessons": [
+  "A material's own hydrogen content is not the system's: the centre's closing rule is that anything below nine weight per cent will struggle to deliver a four and a half per cent system, because the vessel and the catalyst take the difference.",
+  "Count the cost of putting the spent material back before celebrating the release step; here it ran from about seven or eight dollars a kilogram down to about two, and the two excluded raw materials.",
+  "A catalyst that works for a day is not a catalyst: the alkylamineborane route died because the rate with catalyst and without became the same, which is deactivation measured rather than argued.",
+  "A screening programme that rejects 95 per cent of what it examines is working as designed; the failure is not publishing that ratio early enough for anyone to plan around it."
+ ],
+ "questions": [
+  "What is the gap between our material's property and the property a complete system would have, and who has computed it?",
+  "What does it cost in money and energy to regenerate or dispose of the spent material, and is that number inside or outside raw materials?",
+  "Has our catalyst been run long enough for deactivation to show, and what rate would it fall to?",
+  "How many candidates have we examined and how many survived, and does that ratio say the screen is too wide or the target too high?"
+ ],
+ "lesson": "A material that beats the target and a system that beats the target are different claims; the tank, the catalyst and the plumbing take the difference.",
+ "chapters": [
+  1,
+  2,
+  6
+ ],
+ "tools": [
+  "scorecard",
+  "decision-paper"
+ ],
+ "keywords": [
+  "hydrogen storage",
+  "ammonia borane",
+  "chemical hydrogen storage",
+  "Los Alamos National Laboratory",
+  "Center of Excellence",
+  "regeneration",
+  "down-selection",
+  "gravimetric capacity",
+  "catalyst deactivation",
+  "amidoborane",
+  "Department of Energy"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "From the centre's final report and its fiscal year 2010 progress report. Targets: a 2010 system gravimetric capacity of 6 weight per cent hydrogen, updated to 4.5, and a 2017 target of 9 updated to 5.5; 2010 system volumetric capacity 0.045 g H2/cc, updated to 0.028; fuel cost $2-4 per kg of hydrogen; off-board regeneration efficiency 60 per cent total, with an interim 40 per cent. Measured: ammonia borane releases 2 to 2.5 moles of hydrogen, 13 to 16 weight per cent, below 200 C; catalysts released one mole, 6 weight per cent, rapidly at room temperature; two moles were lost below 110 C in an ionic liquid; base metal heterogeneous catalysts reached high rates to above 9 weight per cent. A preliminary Argonne system estimate for an ammonia borane and ionic liquid mixture was 4.9 weight per cent and 49.5 g H2/l. Regeneration: 8 of 10 conceived schemes were demonstrated in the laboratory, the first costed by Dow at $7 to $8 per kg of hydrogen and a simpler one at about $2 per kg excluding raw materials against $6.5 for the first; first-fill of ammonia borane was estimated at about $9.1 per kg with sodium borohydride at $5. Stability in an ionic liquid: no mass change or impurity at 50 C over 5 days, no mass change at 60 C over 5 days with water seen, and a small initial ammonia release with a little borazine at 70 C, much less than neat ammonia borane. NO FUNDING FIGURE IS PUBLISHED IN EITHER SOURCE, so none is coded; nor is a regeneration yield, a regeneration energy efficiency, an induction time, a measured release rate in g H2/s/kW against the 0.02 target, or any impurity level in ppm. The closing judgements are qualitative: metal amidoboranes are stated not to be off-board regenerable by energy efficient chemical processes, silicon nanoparticles released hydrogen at too high a temperature with inadequate capacity, and 95 per cent of examined materials were not down-selected."
+ },
+ "sources": [
+  {
+   "title": "Chemical Hydrogen Storage Center of Excellence Final Report",
+   "publisher": "US Department of Energy, Chemical Hydrogen Storage Center of Excellence (Kevin C. Ott, Los Alamos National Laboratory, director)",
+   "date": "2010-12-31",
+   "url": "https://www.energy.gov/sites/prod/files/2014/03/f11/chemical_hydrogen_storage_coe_final_report.pdf"
+  },
+  {
+   "title": "Chemical Hydrogen Storage R&D at Los Alamos National Laboratory, FY 2010 Annual Progress Report, section IV.B",
+   "publisher": "US Department of Energy Hydrogen Program",
+   "date": "2010-09-30",
+   "url": "https://www.hydrogen.energy.gov/docs/hydrogenprogramlibraries/pdfs/progress10/iv_b_1c_ott.pdf"
+  }
+ ],
+ "checked": "2026-12-19"
+}

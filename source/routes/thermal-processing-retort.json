@@ -1,0 +1,546 @@
+{
+ "family": "thermal-processing-retort",
+ "title": "Thermal processing and retort sterilisation",
+ "challenge": "A shelf-stable food has to receive enough lethality at its slowest-heating point without cooking everything else to death, and every route in this family is a different answer to that one trade.",
+ "industries": [
+  "food and drink",
+  "pharmaceutical and medical packaging",
+  "pet food",
+  "contract packing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This is the oldest continuously practised sterilisation technology in industry and the one a new food or pharma product most often has to pass through, yet the route that carries almost all of it has no modern patent and, in the seven documents read here, no published hold time at all. Everything precise in the family belongs to a challenger: a statistical rotation standard, an impact pressure, a water column height, a pair of pH windows, an electrical frequency band and a water chemistry specification. A plant planning its first retorted product can read in detail every route it will not use.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "still-retort-saturated-steam",
+   "name": "Still retort in saturated steam",
+   "summary": "Sealed containers sit motionless in a vessel of saturated steam until the slowest-heating point inside the slowest container has received enough lethality. It is how most shelf-stable food in the world is made, and in this family it has no modern patent at all: its conditions survive only in the background and comparison sections of the documents written to replace it.",
+   "unit_ops": [
+    "filling and seaming or sealing",
+    "basket loading",
+    "air venting from the retort",
+    "come-up to process temperature in saturated steam",
+    "hold at process temperature",
+    "cooling under water, with or without air overpressure",
+    "basket unloading and drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No source read names a plant or a line running this route. The only process conditions attached to it anywhere in the family are a hundred and one years old: US 1,544,304 A, filed in 1923, admits air at about 212 F, raises steam to 250 F at a pressure in the neighbourhood of fifteen pounds, and holds air overpressure at preferably 10 to 30 pounds, about 10 pounds in its pea example.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "THE DEFINING NUMBER OF THIS ROUTE IS NOT PUBLISHED IN ANY DOCUMENT READ: the hold time. US 1,544,304 A gives temperatures and pressures and then says sterilisation happens 'in a very short period of time', with NO come-up time, NO hold time and NO cooling time anywhere on the page. The later patents each describe the still case qualitatively - US 11,229,095 B2 says retorting 'can diminish taste and appearance and reduce nutritional qualities' and attaches no number to any of those effects; US 4,604,948 A says heating the sealed container overheats some food pieces and wastes energy, also with no number. A route that carries the world's low-acid food supply is, in this record, a temperature with no clock."
+   },
+   "strengths": [
+    "Every cannery, every regulator and every scheduled process already knows it, and a filed scheduled process is the cheapest regulatory asset in food manufacturing.",
+    "The vessel has no moving parts in contact with the product, so the failure surface is the smallest in the family.",
+    "It accepts any container that will take the pressure - can, jar, pouch, tray - with no change to the heating mechanism itself."
+   ],
+   "watch_outs": [
+    "Heat reaches the cold spot only by conduction through the pack, so the time is set by the hardest geometry in the basket and everything else is overcooked to suit it.",
+    "Air left in the retort is the classic cause of an under-process, which is why venting is a scheduled step and not an operator's judgement.",
+    "Glass breaks on a fast cool; US 1,544,304 A's only instruction about cooling is that it be gradual so the glass does not break."
+   ],
+   "failure_modes": [
+    "Incomplete venting leaving an air pocket, so the vessel reads process temperature while part of the load is cooler than the gauge.",
+    "A container geometry or fill weight changed without a new scheduled process.",
+    "Seal or seam failure during the cooling vacuum, drawing cooling water into the pack."
+   ],
+   "control": "Retort temperature and time against a filed scheduled process, with venting as a timed step. US 1,544,304 A controls on temperature, steam pressure and air overpressure and states no instrument, no recorder and no measurement of the cold spot. Nothing in the family describes how the still route's cold spot is located.",
+   "safety": "A pressure vessel of saturated steam at about 250 F with an operator loading and unloading it. The overpressure is there to hold covers and ends on, which US 1,544,304 A calls 'well understood in the art' - meaning the pressure is a product requirement before it is a vessel rating. No source read states a vent size, a relief setting or a scald risk.",
+   "first_tests": [
+    "Find and instrument the cold spot in your own container before anything else, because every later number depends on it.",
+    "Run a venting study: hold the vessel at temperature with a deliberate air pocket and see what the gauge says against a probe in the load.",
+    "Measure the coldest basket position in a full load, not a convenient one."
+   ],
+   "patents": {
+    "note": "THERE IS NO MODERN PATENT CLAIMING THE STILL RETORT, and the one document in this family that claims a still process at all is from 1925 and is long expired. The incumbent exists in the record only as the thing the other six routes improve on - the sixth family in this library where that is true.",
+    "examples": [
+     {
+      "number": "US 1,544,304 A",
+      "title": "Process of sterilizing hermetically-sealed packages",
+      "assignee": "Phoenix-Hermetic Company (expired 1942)",
+      "year": 1925,
+      "url": "https://patents.google.com/patent/US1544304A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us1544304",
+    "us11229095",
+    "us4604948"
+   ]
+  },
+  {
+   "id": "rotary-agitating-retort",
+   "name": "Rotary agitating retort, continuous reel and spiral",
+   "summary": "Cans travel helically through a pressurised shell on a revolving reel and spin about their own axis as they go, so the headspace bubble moves through the product and carries heat by forced convection instead of conduction. The route's whole gain, and its whole fragility, is in how fast each can actually turns.",
+   "unit_ops": [
+    "filling to a controlled headspace and seaming",
+    "transfer into the revolving reel",
+    "preheat shell",
+    "sterilising shell at process temperature",
+    "pressure cooling shell",
+    "discharge and rotation audit"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 4,990,347 A's own trials, on FMC equipment named in the patent: a Steritort pilot cooker at 132 C for 15.3 minutes on 303x406 cans with 0.25 inch headspace and the reel at 4, 6 and 8 rpm; a Sterilmatic at 132 C for 15.25 minutes on 300x407 cans at 8 reel rpm; and a conditioned cooker running 111 C for 5.9 minutes of preheat then 129 C for 3.7 minutes, 14.6 minutes in all, at 8.7 reel rpm.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "THE SHARPEST SENSITIVITY NUMBER IN THIS LIBRARY SITS IN THIS PATENT, AND IT IS NOT ABOUT TEMPERATURE. A 10 per cent rise in product consistency costs 1 per cent of the heat transfer coefficient and 1.3 per cent of Fo; taking the viscosity to the top of the production standard costs 8.8 per cent of Fo. BUT AN 18.75 PER CENT FALL IN CAN ROTATION COSTS 26 PER CENT OF Fo, AND A 37.5 PER CENT FALL TAKES Fo TO NEAR ZERO. The base case is 8 reel rpm, 203 F mean, 0.25 inch headspace, 16 minutes, Nusselt 61.19, h 264.5 J/(s m2 K), with 95.1 per cent of the heat moving by forced convection and 4.9 per cent by natural convection - so almost all of the lethality depends on the can turning, and the can turning is the thing nobody measures continuously."
+   },
+   "strengths": [
+    "Forced convection does 95.1 per cent of the heating in the patent's base case, which is why the cook is 15 minutes rather than an hour.",
+    "It is continuous, so the shell is full and the thermal duty is steady instead of cycling with every basket.",
+    "The reel speed is one number an operator can read, and the preheat-then-sterilise arrangement lets the two shells be set independently."
+   ],
+   "watch_outs": [
+    "CAN ROTATION IS NOT THE REEL SPEED. The patent measures mean can rpm of 42.9, 35.4 and 31.4 in three different Sterilmatics all running the same reel, and TFS cans rotated 18.7 per cent less than ETP cans in the same machine - a container change nobody would file as a process change moves the only variable that matters.",
+    "The rotation distribution, not the mean, is what decides safety: the patent sets a container reliability target of at least 99, 99.9 or 99.99 per cent of containers inside the rotation standard, and one and two standard deviations below the TFS mean sit 29.1 and 39.5 per cent below the ETP mean, where Fo is near zero.",
+    "Viscosity and headspace are part of the process and will not appear on a recipe sheet as such."
+   ],
+   "failure_modes": [
+    "Cans sliding rather than rolling in the reel, so the headspace bubble never traverses and the pack heats by conduction at a time scheduled for convection.",
+    "A container specification change - plate type, end profile, lubricity - silently reducing can rotation.",
+    "Product thickening at the top of the consistency standard on a day the reel is also slow, which compounds two small losses into a large one."
+   ],
+   "control": "Reel rpm, shell temperature and time, with product consistency held to a stated standard: about 20 to 32 at 82 C on an FMC consistometer with paddle B, and a production standard of 9 plus or minus 1 Adams units at 38 C, where Adams 9 is about 75 Brabender units on paddle A. THE PATENT'S OWN CONTROL RECOMMENDATION IS AN AUDIT, NOT A LOOP: check can rotation one to two times per 100 operating hours, against a recommended 32 to 46 can rpm with the sterilising range 130 to 140 C for about 12 to 20 minutes at 6 to 10 reel rpm.",
+   "safety": "A rotating pressurised shell handling steel containers at 132 C. No source read states a guarding requirement, a relief setting or an entry procedure. The food-safety hazard is the dominant one and it is silent: a machine can run at the correct reel speed, the correct temperature and the correct time while delivering near-zero lethality, and nothing on the panel says so.",
+   "first_tests": [
+    "Measure CAN rotation, not reel rotation, with your own container in your own machine, and take a distribution rather than a mean.",
+    "Repeat it after any change of container supplier, plate type or end, because the patent's own data show 18.7 per cent between two plate types.",
+    "Measure product consistency at the stated temperature and tie the Fo calculation to the top of the standard, not the middle."
+   ],
+   "patents": {
+    "note": "One patent and its contribution is statistical rather than mechanical: it claims processing to a rotation reliability target rather than to a reel speed. The machines it runs on - Steritort, Sterilmatic, conditioned cooker - are FMC equipment described in its background with no numbers of their own.",
+    "examples": [
+     {
+      "number": "US 4,990,347 A",
+      "title": "Heat processing of viscous food materials in rotating cans",
+      "assignee": "The Pillsbury Company, now General Mills Marketing Inc (expired 2009)",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US4990347"
+     }
+    ]
+   },
+   "sources": [
+    "us4990347"
+   ]
+  },
+  {
+   "id": "water-spray-retort-overpressure",
+   "name": "Water spray retort under air overpressure",
+   "summary": "Hot water is sprayed over the load from nozzles while compressed air holds the package shape, which is the only way a pouch, a tray or a paperboard carton survives a retort. The patent in this family is about making the spray gentler, because the water itself damages the package it is there to heat.",
+   "unit_ops": [
+    "sealing of pouch, tray or carton",
+    "basket or tray loading",
+    "come-up with recirculated sprayed water",
+    "hold at process temperature under air overpressure",
+    "cooling by sprayed water with overpressure maintained",
+    "unload and dry"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No named plant appears. US 7,104,465 B2 states its own system against the prior spray retort it replaces: 5.5 to 7 litres a minute per nozzle against about 17 before, about 40 per cent of the old flow; 24 to 31 cubic metres an hour per cubic metre of load in the claims, against about 30 static and 40 with agitation before; nozzles widened from about 75 to 100 to 115 degrees; top distribution pipes increased from three to five, with claims reciting at least four upper pipes and at least seven nozzles a station.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE CONTROLLED VARIABLE HERE IS MECHANICAL DAMAGE, NOT HEAT, AND IT IS THE ONLY FAMILY IN THIS LIBRARY WHERE THE SPECIFICATION IS AN IMPACT PRESSURE: a preferred absolute impact of 0.00012 kg/cm2 or less, with 0.00014 said to be possibly workable, and an impact reduction of 8 or more acceptable against about 10 preferred. The thermal numbers are tolerances rather than setpoints - about plus or minus 1 F (0.5 C) on temperature and about plus or minus 0.4 psi (0.025 bar) on pressure, with spray supply at 0.7 to 1.5 bar and nozzles 70 to 200 mm from the container. NO PROCESS TEMPERATURE, NO COME-UP TIME, NO COOLING TIME AND NO Fo APPEARS ANYWHERE IN THE DOCUMENT - a retort patent that never states a retort temperature."
+   },
+   "strengths": [
+    "It is the only route in the family that will run a flexible or a fibre-based package, because the air overpressure holds the pack against its own internal pressure.",
+    "Water is recirculated, so the thermal load is carried by a pumped loop that can be heated and cooled without flooding the vessel.",
+    "The patent's own gain is real and measured on its own terms: the same heating duty at about 40 per cent of the old spray flow, which is a pump and an energy saving as well as a gentler impact."
+   ],
+   "watch_outs": [
+    "The spray that heats the pack also beats it, and the patent exists because paperboard cartons do not survive the conventional nozzle. Impact is a specification you will not find on a retort data sheet.",
+    "Overpressure is a product requirement here, not a vessel convenience: lose it during cooling and the pack deforms or bursts from the inside.",
+    "Distribution is the whole route - four pipes and seven nozzles a station in the claims - so a blocked nozzle is a cold zone, and the record states no way of detecting one."
+   ],
+   "failure_modes": [
+    "Package deformation or delamination from spray impact above the stated limit.",
+    "A blocked or misaligned nozzle leaving an under-heated column in the load, with no stated detection.",
+    "Loss of air overpressure during cooling, when the pack's internal pressure is highest relative to the vessel."
+   ],
+   "control": "Temperature to about plus or minus 1 F and pressure to about plus or minus 0.4 psi, with spray supply pressure 0.7 to 1.5 bar and nozzle distance 70 to 200 mm set mechanically. The patent treats nozzle angle, count and flow as design parameters fixed at build, so the running operator has temperature, pressure and time and nothing about the spray itself.",
+   "safety": "A pressure vessel with a recirculating hot water loop and a compressed air supply. US 7,104,465 B2 names the other retort types in its background - steam-air recirculated by fans, full immersion, trickling water - and gives no number for any of them. No relief, guarding or water-quality requirement is stated.",
+   "first_tests": [
+    "Measure spray impact on your own package, not just temperature distribution, and compare it with the 0.00012 kg/cm2 figure.",
+    "Run a nozzle-blockage trial deliberately, because nothing in the record tells you how you would otherwise know.",
+    "Prove overpressure control through the cooling phase, which is when the package is least able to hold its shape."
+   ],
+   "patents": {
+    "note": "One patent, and the useful half is its background: the conventional spray retort it replaces is specified there in numbers - about 17 litres a minute per nozzle, about 75 degree nozzles, about 1 bar overpressure, 70 to 200 mm spacing - which is more than the incumbent publishes about itself anywhere else in the family. Two reexamination certificates were issued, in 2013 and 2014.",
+    "examples": [
+     {
+      "number": "US 7,104,465 B2",
+      "title": "Water spray retort system suitable for paperboard packages",
+      "assignee": "FMC Technologies Inc, now John Bean Technologies (listed as expiring 2023)",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US7104465"
+     }
+    ]
+   },
+   "sources": [
+    "us7104465"
+   ]
+  },
+  {
+   "id": "hydrostatic-sealed-continuous-chamber",
+   "name": "Continuous chamber sealed by a column of water",
+   "summary": "A tall leg of hot water, not a valve, holds the pressure in a continuously fed sterilising chamber, so food enters and leaves a steam space at over 121 C without a rotating seal in the product path. The route trades mechanical complexity for civil height.",
+   "unit_ops": [
+    "feed into the inlet water leg",
+    "descent through the leg to chamber pressure",
+    "sterilisation in steam above about 121 C",
+    "ascent through the outlet leg with staged cooling",
+    "discharge below 100 C",
+    "filling into pre-sterilised containers"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No named plant appears in the source read. The patent's own window: chamber pressure about 10 to 55 psig, normally about 15; a liquid column about 20 to 130 feet; steam above about 121 C for at least about 20 minutes; food leaving at typically about 120 C; seal liquid about 95 to 98 C in the upper outer portion and about 115 to 125 C at the bottom; transit through the seal about 2 to 6 minutes.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE PLANT'S CENTRAL DIMENSION IS A RANGE OF MORE THAN SIX TO ONE AND THE PATENT NEVER SAYS WHAT SETS IT: 'about 20 to 130 feet' of water column, for a chamber at 10 to 55 psig. A buyer cannot size the building from the document. The one hard constraint stated is a product one, not a pressure one: absorbed liquid must be below 100 C as the food leaves the seal, which is what the staged seal temperatures exist to achieve. NO THROUGHPUT, NO CONTAINER SIZE AND NO Fo APPEARS; the containers are described only as 'pre-sterilized containers' and 'cans' generically."
+   },
+   "strengths": [
+    "It removes the rotating valve from the product path, which the patent names as the usual seal and whose outlet abrasion it exists to avoid.",
+    "It is continuous at steady state, so the steam space is never cycled and the thermal duty does not pulse.",
+    "Cooling happens inside the outlet leg as a function of height, so the residence time for cooling scales with the structure rather than with line speed."
+   ],
+   "watch_outs": [
+    "A 20 to 130 foot water column is a civil works decision taken before any process trial, and the patent gives no rule for choosing within that range.",
+    "The seal is the process: if the leg's temperature profile drifts, food either leaves above 100 C and flashes or sits in the leg longer than intended.",
+    "The patent names flashing as a disintegrator of solid food particles - 'Flashing, which tends to disintegrate the solid food particles' - so the pressure let-down is a product-quality step, not a utility step."
+   ],
+   "failure_modes": [
+    "Flashing at the outlet disintegrating particulate food.",
+    "Insufficient residence time for cooling at high line speed, which is the drawback the patent attributes to rotary valves and must also be proved absent here.",
+    "Loss of the seal's temperature staging, allowing absorbed liquid above 100 C out of the leg."
+   ],
+   "control": "Chamber pressure, steam temperature and the seal liquid's temperature profile at top and bottom, with transit time through the seal set by geometry and line speed. The patent states the profile it wants - about 95 to 98 C upper outer, about 115 to 125 C at the bottom - and names no instrument and no control loop for holding it.",
+   "safety": "A steam chamber above 121 C under a column of hot water 20 to 130 feet tall. No relief arrangement, structural requirement or confined-space provision is stated. The hazard of the leg itself - a tall mass of water at up to about 125 C - is not discussed in the document.",
+   "first_tests": [
+    "Prove the outlet temperature stays below 100 C across your intended line-speed range before committing to a column height.",
+    "Run your own particulate through the let-down and look for disintegration, which the patent names and does not quantify.",
+    "Measure the leg's temperature profile against the stated staging and find out how long it takes to recover after an upset."
+   ],
+   "patents": {
+    "note": "One patent, continuing a 1983 parent (US 4,547,383 A). Its background compares itself with rotary valves rather than with conventional hydrostatic towers, so the tower itself is absent from the record here.",
+    "examples": [
+     {
+      "number": "US 4,604,948 A",
+      "title": "Continuous food sterilization system with hydrostatic sealed treatment chamber",
+      "assignee": "Campbell Soup Company (expired 2003)",
+      "year": 1986,
+      "url": "https://patents.google.com/patent/US4604948"
+     }
+    ]
+   },
+   "sources": [
+    "us4604948"
+   ]
+  },
+  {
+   "id": "aseptic-dual-stream-particulate",
+   "name": "Aseptic processing with the particles and the sauce heated separately",
+   "summary": "The chunks and the sauce are sterilised as two streams at two different lethalities and combined aseptically, because a single stream must be processed for the hardest particle in it and overcooks everything else. It is the only route in the family that attacks overcooking by splitting the product rather than by heating it faster.",
+   "unit_ops": [
+    "separate preparation of the large and the minor component",
+    "optional pH adjustment of each stream",
+    "heating and holding each stream to its own lethality",
+    "aseptic combination",
+    "aseptic filling into pre-sterilised packaging"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US 4,929,463 A's own worked examples: Example 1 heats the large component to 274 F and holds about 3 minutes between 278 and 273 F for Fo 40, with the minor component at 260 F held 1 to 4 minutes for Fo 5, on a batch of about 781 lb large component - including 251 lb beef, 220 lb potatoes and 100 lb carrots - against 310 lb of minor component. Example II acidifies the large component from pH 4.6 to 4.7 with acetic acid and runs 270 F for 1 to 2 minutes for Fo 16, with the minor component basified to pH 9.6 to 9.7 with sodium hydroxide and held at 260 F for 0.5 minutes for Fo 1.2.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 3,
+    "note": "THE NUMBER THAT JUSTIFIES THE WHOLE ROUTE IS A TEN-TO-ONE GAP IN THE INCUMBENT: conventional aseptic lines run large particulate products slowly at a typical Fo of about 60 and sauces and minor particulates fast at about 6.0, and a single stream must take the higher. Split, the patent asks for Fo 40 to 60 in the fluid or 3 to 6 inside the meat for 3/4 to 1 inch chunks, and Fo 3 to 12 for the minor component. ACID DOES MORE THAN HEAT DOES: taking the large component to pH 4.2 to 5.5 cuts the required Fo by 23 to 90 per cent, to roughly 0.3 to 2.3. The reference basis is 250 F with z of 18 F, a 3 minute minimum for low-acid foods falling to 1 to 2 minutes at pH 4.6 to 6.0, and the finished product lands at about pH 7.0."
+   },
+   "strengths": [
+    "It is the only route here that removes overcooking rather than shortening it, because each component gets the lethality it needs and no more.",
+    "The pH lever is cheap, measurable and compounding: a 23 to 90 per cent cut in required Fo costs an acid addition that the second stream's alkali neutralises back to about pH 7.0.",
+    "Velocity control is designed for rather than hoped for: the patent names a particle-to-tube diameter ratio of about 0.1 as the line between two velocity regimes, and runs an exemplary 3 to 5 feet per minute in a 500 to 10,000 centipoise matrix."
+   ],
+   "watch_outs": [
+    "Residence time distribution is the hazard and the patent says so plainly: faster particles may be underheated while slower ones overcook or scorch, and uniform particle velocity is what the USDA and FDA weigh when approving an aseptic system.",
+    "Fo must rise as chunks exceed 1 inch and the patent gives no rule for how much - a recipe change in chunk size is a process change with no published factor.",
+    "Two streams, two pH adjustments and an aseptic junction is four more places to lose sterility than a retort has."
+   ],
+   "failure_modes": [
+    "A fast particle short-circuiting the hold tube and leaving under-processed.",
+    "Scorching of slow particles on the tube wall, which is the same fault seen from the other end.",
+    "Loss of sterility at the aseptic combination or the filler, which no heat in the hold tube can recover."
+   ],
+   "control": "Each stream's own temperature and hold time against its own Fo target, with pH as a second lever and viscosity held at 500 to 10,000 centipoise to carry the particles. The velocity regime is set by geometry - the 0.1 particle-to-tube ratio - and the patent gives no in-line measurement of particle residence time, which is the variable the regulators weigh.",
+   "safety": "Sodium hydroxide and acetic acid dosing on a food line, at pH 8.0 to 10.0 and 4.2 to 5.5 respectively, with the streams later combined to about pH 7.0. The document states no handling requirement for either. The food-safety case rests on a residence-time argument rather than on a measurement.",
+   "first_tests": [
+    "Measure the residence time distribution of your own largest particle, not the mean, because the patent's own stated risk is the fast tail.",
+    "Establish the Fo penalty for your chunk size above 1 inch yourself; the record stops at 'must rise'.",
+    "Prove the pH comes back to about 7.0 in the finished product after both adjustments, and that it tastes like food."
+   ],
+   "patents": {
+    "note": "One patent and it reads as a recipe as much as a process: the Fo targets, the pH windows and the two worked examples are all in the specification. Its background describes conventional aseptic systems and never mentions canning or retorting at all.",
+    "examples": [
+     {
+      "number": "US 4,929,463 A",
+      "title": "Process for aseptic preparation of particulate food products",
+      "assignee": "Curtice Burns Inc (lapsed 1998 for unpaid fees)",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4929463"
+     }
+    ]
+   },
+   "sources": [
+    "us4929463"
+   ]
+  },
+  {
+   "id": "continuous-ohmic-electroheating",
+   "name": "Continuous ohmic electroheating",
+   "summary": "Current is passed through the food itself, so the product is its own heating element and there is no hot surface to foul. The patent in this family is about electrical stability rather than about heat: it exists because the earlier designs electrolysed the food or fouled the electrodes.",
+   "unit_ops": [
+    "regeneration against the outgoing stream",
+    "preheat",
+    "ohmic heating cells in series",
+    "hold for the required lethality",
+    "cooling and regeneration",
+    "refrigerated or aseptic filling"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US 5,771,336 A's own runs, on liquid egg: flow of 384, 390, 402 and 228 lb a minute against a contemplated 380 to 400; outlet temperatures of 152, 150, 147.9 (from 140) and 156 F; and run lengths of about 3.5 hours, 3 hours 20 minutes and over 12 hours, where the patent says a conventional exchanger would manage about 8 to 9 hours.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "THE ROUTE'S GAIN IS RUN LENGTH, NOT TEMPERATURE, AND IT IS THE ONLY MEASURED COMPARISON IN THE FAMILY AGAINST A NAMED INCUMBENT: over 12 hours against about 8 to 9 for a plate exchanger, with the patent's background putting the exchanger's practical ceiling at about 150 to 160 F before coagulation, scorching and caking. The electrical window is the real specification: 100 to 450 kHz preferred, more preferably 150 to 450, with examples at 166, 180 to 220, 220 and 232 kHz; current density preferably 1 A/cm2 or less and 3 A/cm2 maximum; 440 to 495 A in the examples within a 100 to 500 A range; about 3200 V at the RF input giving about a 200 V drop across the gap. EACH CELL RAISES THE PRODUCT ONLY 0.1 TO 10 F, so the plant is a string of small steps rather than one heater. NO FIELD STRENGTH IN V/cm IS STATED FOR THIS INVENTION, although its background quotes competitors' at 5,000 and about 35,000 V/cm."
+   },
+   "strengths": [
+    "There is no hot wall, so the fouling mechanism that limits the incumbent is absent rather than managed - which is why the run is 12 hours instead of 9.",
+    "Heating is volumetric in the liquid, so a viscous or particulate-bearing stream has no conduction penalty.",
+    "The design is modular: cells in series, each worth 0.1 to 10 F, so duty is added by adding cells rather than by raising a surface temperature."
+   ],
+   "watch_outs": [
+    "Frequency is a safety parameter, not a tuning parameter: the whole point of 100 to 450 kHz is to heat without substantial electrolysis, and the background shows what the alternatives cost - pulsed DC needing membranes to limit electrolysis at 12 A/cm2 and up to 37,128 V.",
+    "Electrical conductivity rises with temperature and the patent gives NO NUMERIC CONDUCTIVITY ANYWHERE, only that resistivity falls as the egg warms - so the gain of the heating cell changes as it heats, and the record quantifies none of it.",
+    "Current density is capped at 3 A/cm2 and preferred at 1, which sets electrode area before anything else and is easy to exceed by running the plant harder."
+   ],
+   "failure_modes": [
+    "Electrolysis at the electrode when frequency or current density leaves the stated window.",
+    "Local overheating and coagulation at the electrode face, which is the fault the geometry exists to avoid.",
+    "Conductivity drift with formulation - a salt change is an electrical change - with no stated measurement."
+   ],
+   "control": "Frequency, voltage and current per cell, with the temperature rise per cell held to 0.1 to 10 F and coolant kept about 5 F below the maximum product temperature. The regulatory anchor is a time-temperature one the electrics must deliver: 140 F for 3.5 minutes for liquid whole egg, within a general hold of 0.1 s to 5 minutes and a preferred 2 to 4.",
+   "safety": "Several hundred amperes at about 3000 V in contact with a food stream, on a plant a food operator runs. The document states the electrical windows and no interlock, isolation or earthing requirement. The reason the frequency window exists at all is a food-safety one - avoiding electrolysis products in the food - which makes a drifting inverter a contamination risk and not only a heating fault.",
+   "first_tests": [
+    "Measure your own product's conductivity against temperature first; the patent gives none and the cell gain depends on it.",
+    "Run to the 3 A/cm2 ceiling deliberately on a rig and find what fails first - electrode, product or power supply.",
+    "Hold a 12 hour run and inspect the electrodes, because run length is the only claimed advantage and the only one worth proving."
+   ],
+   "patents": {
+    "note": "One patent, and its background is the most useful competitive survey in the family: it dates the idea to US 1,775,579 of 1930, a milk steriliser with concentric electrodes at 110 V on milk preheated to 90 to 100 F, and sets out four later designs with their electrical windows. It was read to 100,000 of 120,000 characters, so the final fifth of the document is unread.",
+    "examples": [
+     {
+      "number": "US 5,771,336 A",
+      "title": "Electrically stable methods and apparatus for continuously electroheating food",
+      "assignee": "Thaddeus J. Polny Jr, now Michael Foods Inc (expired, fee related, 2013)",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5771336"
+     }
+    ]
+   },
+   "sources": [
+    "us5771336"
+   ]
+  },
+  {
+   "id": "microwave-assisted-thermal-sterilisation",
+   "name": "Microwave-assisted thermal sterilisation of the sealed pack",
+   "summary": "Sealed packages are carried through a pressurised water bath while microwave energy is applied, so heat is generated inside the pack instead of conducted into it. It is the newest route in the family and the only one whose patent is still in force.",
+   "unit_ops": [
+    "sealing of tray or pouch",
+    "come-up in a pressurised water column",
+    "microwave heating chamber under water",
+    "hold",
+    "cool-down column",
+    "discharge"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "No named plant or line appears in the source read. US 11,229,095 B2's stated windows: about 300 to 2550 MHz, or 800 to 2550 MHz, with 915 and 2450 MHz given as examples and radio frequency between 13.56 and 300 MHz also mentioned; 1 to 40 microwave units in an array or grid; liquid at about 32 to 300 F; about 0 to 60 psig in the main heating chamber; come-up and cool-down columns described as more than about 2 to 100 ft; overall residence greater than 0 to 150 minutes with 0 to 120 in the main chamber; microwave exposure 1 to 60 minutes, 5 to 20 preferred and under 15 in one embodiment; and 1 to 3000-plus containers a minute.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "EVERY WINDOW IN THIS PATENT IS SO WIDE THAT IT SPECIFIES ALMOST NOTHING - 1 to 40 microwave units, 0 to 60 psig, 2 to 100 feet of column, 0 to 150 minutes, 1 to 3000-plus containers a minute - which is what a live patent drafted for scope looks like rather than a process window. THE ONE SPECIFIC NUMBER SET IS THE WATER CHEMISTRY, AND IT IS THE INTERESTING ONE: total dissolved solids 100 to 1,500 mg/L, total suspended solids 1 to 1,500 mg/L, pH 6.5 to 8.5, and free chlorine, bromine or iodine 0.01 to 8 ppm. The bath is a dielectric component of the heater, so WATER TREATMENT IS PROCESS CONTROL HERE AND NOT UTILITIES. Lethality targets are stated as 1 to 6 log for vegetative organisms and spores and 12 log for Clostridium botulinum spores. NO POWER IN kW, NO CONVEYOR SPEED, NO PACKAGE SIZE AND NO Fo appears in the part read."
+   },
+   "strengths": [
+    "Heat is generated inside the pack, so the cold-spot conduction penalty that sets every retort schedule is reduced rather than endured.",
+    "The pack stays sealed, so the sterility boundary is the package and there is no aseptic filling to validate.",
+    "Microwave exposure of 5 to 20 minutes preferred, against a still retort's conduction time, is the quality argument the whole route rests on."
+   ],
+   "watch_outs": [
+    "The heating is only as uniform as the field, and the document gives no field map, no power figure and no cold-spot location - the one thing a regulator will ask for first.",
+    "The water is part of the heater: TDS, TSS, pH and free halogen all have stated windows, so a change in water supply is a change in heating.",
+    "A patent still in force until an adjusted 2036 expiry is a freedom-to-operate question as well as a technical one, and this record takes no view on that."
+   ],
+   "failure_modes": [
+    "A cold spot in the microwave field rather than in the pack, which is a new failure geometry that retort validation methods do not address.",
+    "Water chemistry drifting outside the stated windows and changing the energy delivered.",
+    "Package materials behaving differently in the field than in a water bath, which the source does not discuss."
+   ],
+   "control": "Frequency and unit count are design choices; the running controls are water temperature, chamber pressure, residence time and microwave exposure time, with the stated water chemistry held as a process parameter. NO CONTROL LOOP, SENSOR OR VALIDATION METHOD IS DESCRIBED in the part read.",
+   "safety": "Microwave energy at up to several thousand MHz applied to a pressurised water-filled chamber, with free halogen in the water at up to 8 ppm. No leakage limit, interlock or exposure requirement is stated in the part read, and the document gives no power figure, so the magnitude of the hazard cannot be read off it at all.",
+   "first_tests": [
+    "Map the field with your own package geometry and find where the cold spot is, because the document does not tell you and the schedule depends on it.",
+    "Fix and monitor the water chemistry before any heating trial, since it is inside the stated process window.",
+    "Compare the 5 to 20 minute exposure against your current retort schedule on the same product, measuring quality as well as lethality."
+   ],
+   "patents": {
+    "note": "One patent and it is the only live document in the family, listed as active with an adjusted expiration of 2036-12-25. Its background's whole criticism of retorting is qualitative - diminished taste and appearance, reduced nutritional qualities - with no number attached to any of it. The page was read to 100,000 of 120,000 characters, so the examples and claims were not reached.",
+    "examples": [
+     {
+      "number": "US 11,229,095 B2",
+      "title": "Electromagnetic wave food processing system and methods",
+      "assignee": "Campbell Soup Company (active, adjusted expiry 2036)",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11229095"
+     }
+    ]
+   },
+   "sources": [
+    "us11229095"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making a rigid-container product and need a filed scheduled process at the lowest capital cost",
+   "prefer": "still-retort-saturated-steam",
+   "why": "Everybody knows it and every regulator accepts it. Accept that the time is set by the hardest geometry in the basket, and instrument your own cold spot, because no source in this family publishes a hold time you could borrow."
+  },
+  {
+   "if": "The product is a viscous can-filled food and the cook time is costing you quality or capacity",
+   "prefer": "rotary-agitating-retort",
+   "why": "Forced convection does 95.1 per cent of the heating in the patent's base case, which is why 15 minutes replaces an hour. But measure CAN rotation rather than reel speed: an 18.75 per cent fall in can rpm costs 26 per cent of Fo, and a change of plate type alone moved it 18.7 per cent."
+  },
+  {
+   "if": "The package is a pouch, a tray or paperboard",
+   "prefer": "water-spray-retort-overpressure",
+   "why": "It is the only route in the family that will run a flexible or fibre pack, because the air overpressure holds the pack's shape. Specify spray impact, not just temperature - the patent's own limit is 0.00012 kg/cm2."
+  },
+  {
+   "if": "The product is chunks in a sauce and overcooking the sauce is the quality problem",
+   "prefer": "aseptic-dual-stream-particulate",
+   "why": "It is the only route that removes the overcook rather than shortening it. A single stream must take the chunk's Fo of about 60 where the sauce needs about 6; split and acidified, the chunk's requirement falls 23 to 90 per cent. The price is a residence-time argument you must prove."
+  },
+  {
+   "if": "You run a liquid product on a plate exchanger and fouling is what limits the run",
+   "prefer": "continuous-ohmic-electroheating",
+   "why": "There is no hot wall to foul, which is worth over 12 hours against about 8 to 9. Measure your product's conductivity against temperature first, because the patent states none and the cell gain depends on it."
+  },
+  {
+   "if": "You want retort shelf life with something closer to fresh quality and can carry a development programme",
+   "prefer": "microwave-assisted-thermal-sterilisation",
+   "why": "It generates heat inside the sealed pack, which is the only route here that attacks the conduction penalty directly. Expect to do the validation science yourself: the patent states no power, no field map and no cold-spot method, and it is in force to 2036."
+  },
+  {
+   "if": "You need a continuous low-acid process and have the height and the civils budget",
+   "prefer": "hydrostatic-sealed-continuous-chamber",
+   "why": "It removes the rotating valve from the product path and cools as a function of height. But the patent's own column range is about 20 to 130 feet with no rule for choosing, so the building is sized before the process is known."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published hold time for the still retort, for any product, in any document in this family",
+   "why_thin": "**THE INCUMBENT'S DEFINING NUMBER IS ABSENT FROM ALL SEVEN SOURCES.** US 1,544,304 A gives 212 F, 250 F, fifteen pounds of steam and 10 to 30 pounds of air overpressure and then says sterilisation happens 'in a very short period of time' - no come-up, no hold, no cool. The six later patents each criticise retorting and none states the schedule they are criticising. This is the sixth family in this library where the incumbent exists only in its replacements' background sections, and the first where even that background withholds the central number.",
+   "source": "us1544304"
+  },
+  {
+   "idea": "Energy per tonne of product sterilised, for any route in this family",
+   "why_thin": "**NOT ONE OF THE SEVEN PATENTS STATES IT, WHICH IS NOW THE TENTH FAMILY RUNNING WITH THAT HOLE** - after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate, lyophilisation and spray drying. Here it is sharper than usual because two routes are sold on energy: US 4,604,948 A's whole criticism of retorting is that passing heat through the container wastes energy, and US 7,104,465 B2's measured gain is a 60 per cent cut in pumped spray flow. Neither converts its claim into energy per tonne.",
+   "source": "us4604948"
+  },
+  {
+   "idea": "A cold-spot location method for a volumetrically heated pack",
+   "why_thin": "Every retort schedule in the world rests on knowing where the slowest-heating point is, and the two routes that heat from the inside out - microwave and ohmic - move that point somewhere nobody has measured. US 11,229,095 B2 states lethality targets of 12 log for Clostridium botulinum spores and gives no field map, no power and no method for finding the cold spot; US 5,771,336 A gives electrical windows and no temperature distribution. The validation question these routes create is the one neither document answers.",
+   "source": "us11229095"
+  },
+  {
+   "idea": "What a container specification change does to a continuous rotary process",
+   "why_thin": "US 4,990,347 A measures tin-free steel cans rotating 18.7 per cent less than electrolytic tinplate in the same machine, and three nominally identical Sterilmatics giving mean can speeds of 42.9, 35.4 and 31.4 rpm - with Fo near zero at a 37.5 per cent rotation loss. So a change of can supplier is a process change with a known mechanism and no published factor, and nothing else in the family revisits it.",
+   "source": "us4990347"
+  },
+  {
+   "idea": "Water quality as a process parameter, beyond one patent's table",
+   "why_thin": "US 11,229,095 B2 specifies the bath's TDS at 100 to 1,500 mg/L, TSS at 1 to 1,500, pH 6.5 to 8.5 and free halogen at 0.01 to 8 ppm because the water is part of the heater. Three other routes in this family circulate water in direct contact with the pack - spray, immersion, hydrostatic leg - and NOT ONE OF THEM STATES A SINGLE WATER QUALITY FIGURE, although cooling water drawn into a pack through a weak seam is a classic food-safety failure.",
+   "source": "us11229095"
+  }
+ ],
+ "source_list": {
+  "us1544304": {
+   "title": "Process of sterilizing hermetically-sealed packages (US 1,544,304 A)",
+   "publisher": "Phoenix-Hermetic Company, inventor James A. Fenn, via Google Patents",
+   "year": 1925,
+   "date": "1925-06-30",
+   "url": "https://patents.google.com/patent/US1544304A/en"
+  },
+  "us4990347": {
+   "title": "Heat processing of viscous food materials in rotating cans (US 4,990,347 A)",
+   "publisher": "The Pillsbury Company, current assignee General Mills Marketing Inc, via Google Patents",
+   "year": 1991,
+   "date": "1991-02-05",
+   "url": "https://patents.google.com/patent/US4990347"
+  },
+  "us4604948": {
+   "title": "Continuous food sterilization system with hydrostatic sealed treatment chamber (US 4,604,948 A)",
+   "publisher": "Campbell Soup Company, via Google Patents",
+   "year": 1986,
+   "date": "1986-08-12",
+   "url": "https://patents.google.com/patent/US4604948"
+  },
+  "us7104465": {
+   "title": "Water spray retort system suitable for paperboard packages (US 7,104,465 B2)",
+   "publisher": "FMC Technologies Inc, current assignee John Bean Technologies, via Google Patents",
+   "year": 2006,
+   "date": "2006-09-12",
+   "url": "https://patents.google.com/patent/US7104465"
+  },
+  "us4929463": {
+   "title": "Process for aseptic preparation of particulate food products (US 4,929,463 A)",
+   "publisher": "Curtice Burns Inc, via Google Patents",
+   "year": 1990,
+   "date": "1990-05-29",
+   "url": "https://patents.google.com/patent/US4929463"
+  },
+  "us5771336": {
+   "title": "Electrically stable methods and apparatus for continuously electroheating food (US 5,771,336 A)",
+   "publisher": "Thaddeus J. Polny Jr, current assignee Michael Foods Inc, via Google Patents",
+   "year": 1998,
+   "date": "1998-06-23",
+   "url": "https://patents.google.com/patent/US5771336"
+  },
+  "us11229095": {
+   "title": "Electromagnetic wave food processing system and methods (US 11,229,095 B2)",
+   "publisher": "Campbell Soup Company, via Google Patents",
+   "year": 2022,
+   "date": "2022-01-18",
+   "url": "https://patents.google.com/patent/US11229095"
+  }
+ }
+}

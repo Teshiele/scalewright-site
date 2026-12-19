@@ -91,14 +91,20 @@
    "publisher": "ENR",
    "date": "2010-08-25",
    "url": "https://enr.com/articles/3909-upstate-new-york-project-will-harness-flywheel-power"
+  },
+  {
+   "title": "Beacon Power Corporation Form 10-K for the fiscal year ended December 31, 2010",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001103345/000104746911002225/a2202696z10-k.htm",
+   "date": "2011-03-16"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The plant ran, but its revenue could not carry the company.",
  "metrics": {
   "public_money": "yes",
-  "nameplate": "reached",
-  "note": "DOE loan guarantee of $43 million, closed 9 August 2010, for a project costing $69 million; full operation was then expected in the first quarter of 2011 (ENR, 2010).",
+  "nameplate": "partly",
+  "note": "DOE loan guarantee of up to approximately $43 million, which the company's own Form 10-K states was to finance 62.5 per cent of an estimated $69 million total project cost; THE FILING DOES NOT STATE HOW MUCH OF THE GUARANTEE HAD BEEN DRAWN. NAMEPLATE MOVED FROM 'reached' TO 'partly', AND THE REASON IS THE MORE USEFUL HALF: NO SOURCE READ FOR THIS CASE STATES THAT THE FULL 20 MW EVER OPERATED. The plant is described as 20 MW comprised of 200 high-speed flywheels; at 31 December 2010 it was still under construction; 8 MW was energised and interconnected on 24 January 2011; 14 MW was operating and earning revenue as at the filing of 16 March 2011; and the remaining capacity was only EXPECTED to be operational during the second quarter of 2011 - against an earlier trade report (ENR, 2010) expecting full operation in the first quarter. The company filed for bankruptcy later the same year. The plant's own performance is unmeasured in the filing: NO ROUND-TRIP EFFICIENCY AND NO AVAILABILITY FIGURE FOR STEPHENTOWN. The 98 per cent availability the company publishes belongs to its earlier ISO New England pilot flywheels (January 2009 to September 2010), NOT to this plant, and the four-second ramp is a product claim rather than a plant test result. Financial position at 31 December 2010: losses from operations of about $22,308,000, accumulated deficit about $229 million, cash about $10,866,000, and an auditor's explanatory paragraph raising doubt about the ability to continue as a going concern - four and a half months before the first megawatt earned revenue. No cost per flywheel and no cost per megawatt is stated; dividing $69 million by 20 MW would be a calculation, not a published figure.",
   "cost_plan_usd_m": 69
  }
 }

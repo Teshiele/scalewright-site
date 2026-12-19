@@ -1,11 +1,11 @@
 {
  "slug": "amgen-reproducibility",
- "title": "Amgen’s 53 landmark papers: when the science will not reproduce",
+ "title": "Amgen\u2019s 53 landmark papers: when the science will not reproduce",
  "org": "Amgen (with academic cancer research)",
  "tech": "Drug targets taken from published preclinical cancer studies",
  "sector": "pharma",
  "country": "United States",
- "years": "2002–2012",
+ "years": "2002\u20132012",
  "stage": "lab",
  "gate": "A",
  "gates_at_risk": [],
@@ -24,10 +24,10 @@
  "topics": [
   "ai-data"
  ],
- "summary": "Before investing in drug programmes based on academic papers, Amgen scientists tried to repeat the key results. Over about ten years, they could confirm the findings of only 6 of 53 “landmark” preclinical cancer studies. Glenn Begley and Lee Ellis reported this in Nature in March 2012; a year earlier Bayer had reported that only about 20 to 25% of 67 projects matched in-house findings. They called for reporting of all results, including negative ones, and better standards in preclinical research.",
+ "summary": "Before investing in drug programmes based on academic papers, Amgen scientists tried to repeat the key results. Over about ten years, they could confirm the findings of only 6 of 53 \u201clandmark\u201d preclinical cancer studies. Glenn Begley and Lee Ellis reported this in Nature in March 2012; a year earlier Bayer had reported that only about 20 to 25% of 67 projects matched in-house findings. They called for reporting of all results, including negative ones, and better standards in preclinical research.",
  "timeline": [
   [
-   "About 2002–2012",
+   "About 2002\u20132012",
    "Amgen tries to reproduce 53 landmark papers."
   ],
   [
@@ -82,8 +82,17 @@
    "publisher": "Reason",
    "date": "2012-04-03",
    "url": "https://reason.com/2012/04/03/can-most-cancer-research-be-trusted/"
+  },
+  {
+   "title": "Believe it or not: how much can we rely on published data on potential drug targets?",
+   "publisher": "Nature Reviews Drug Discovery (Prinz, Schlange and Asadullah)",
+   "date": "2011-08-31",
+   "url": "https://www.doi.org/10.1038/nrd3439-c1"
   }
  ],
- "checked": "2026-12-15",
- "gate_note": "The lab result itself did not hold when repeated."
+ "checked": "2026-12-19",
+ "gate_note": "The lab result itself did not hold when repeated.",
+ "metrics": {
+  "note": "THERE IS NO PLANT, NO CAPACITY AND NO COST HERE: the quantities are reproduction rates, and both of the two primary letters are now cited. Begley and Ellis, Nature, 28 March 2012: 6 of 53 landmark preclinical cancer studies confirmed. Prinz, Schlange and Asadullah, Nature Reviews Drug Discovery, 31 August 2011, read directly: data from 67 PROJECTS, 47 of them oncology, over the past four years, with input from 23 scientists, and 'only in ~20-25% of the projects were the relevant published data completely in line with our in-house findings'. THE SHARPER NUMBER IS THE ONE ABOUT CONSEQUENCE RATHER THAN AGREEMENT: 'in almost two-thirds of the projects, there were inconsistencies', and those inconsistencies 'in most cases, resulted in termination of the projects'. Each project ran 6 to 12 months and a reconfirmation attempt sometimes took 3 to 4 full-time employees, which is the only resource figure either letter gives. Its Figure 1c splits the outcomes into four categories AND THE TEXT GIVES NO COUNT FOR THREE OF THEM, so the only hard fraction is the 20 to 25 per cent. The letter's other figures - a venture-capital rule of thumb that at least 50 per cent of published studies cannot be repeated, and siRNA screen reproducibility of 32 to 99 per cent - are quoted by the authors from elsewhere and are NOT their own measurements."
+ }
 }

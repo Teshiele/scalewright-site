@@ -1,0 +1,757 @@
+{
+ "family": "aseptic-and-uht",
+ "title": "Aseptic processing and UHT",
+ "challenge": "Make a liquid or particulate food commercially sterile in seconds rather than minutes, then get it into a sterile package without ever letting it meet unsterile air - and do it without the cooked taste, the protein damage and the fouling that the heat itself causes.",
+ "industries": [
+  "food-beverage-copacking",
+  "food-ingredients",
+  "nutraceuticals"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This family is two processes that have to be right at the same time, and the second one is the one that is forgotten. A plant can hold the product at 140 C for exactly four seconds and still put it in a pack whose web was not dry, and the result is the same recall. The nine routes below divide on where the heat is applied - through metal, through injected steam, through a steam-filled chamber, through the food's own electrical resistance - and on how much of the mass is heated at all. The single most useful finding is that the two routes that make most of the world's long-life food, indirect UHT and the conventional hold tube, publish no numbers of their own: they survive in the background sections of the patents written to replace them. The second is that the thresholds in this family are cliffs rather than slopes. One document puts its lethality threshold at 137.3 C and shows three measured points below it failing five log reductions. Another holds a sterile barrier with about ten millimetres of water of air pressure. Both are easy to measure and easy to lose.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "indirect-plate-and-tubular-uht",
+   "name": "Indirect UHT in plate or tubular heat exchangers",
+   "summary": "The product never touches steam. It is pumped through plate packs or concentric tubes against hot water or steam on the other side of the metal, held in a tube at about 135 to 145 C for a few seconds, then cooled by regeneration against the incoming cold product. It is how most of the world's long-life milk is made, and it has no patent of its own in this family.",
+   "unit_ops": [
+    "balance tank",
+    "feed pump",
+    "regenerative preheat",
+    "indirect heating section",
+    "hold tube",
+    "indirect cooling",
+    "aseptic surge tank",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Long-life milk, cream and milk drinks worldwide. The route is named only as the comparison case in the two UHT patents read for this family; neither names a plant."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE NUMBERS COME FROM ITS REPLACEMENTS' BACKGROUND SECTIONS. GEA's application cites Kessler for 83 per cent denatured beta-lactoglobulin in indirect milk heating against 66 per cent in direct heating, with serum protein denaturation beginning at 75 to 80 C and beta-lactoglobulin fully denatured at 130 C. Parmalat's background gives an indirect-assisted plant running preheat 90 C, indirect preheat 120 C, heating 140 to 145 C, a 3 to 6 s pause and first cooling at 100 C, and states the run between washes as AT MOST 12 TO 15 HOURS because the exchangers foul quickly at high operating temperature. No source read states this route's throughput, exchanger area, pressure drop or energy per litre."
+   },
+   "strengths": [
+    "Regeneration recovers most of the heat, so it uses less energy and less water than any direct route, which both UHT patents state plainly.",
+    "No steam contact, so no dilution and no condensate to flash off, and therefore no vacuum chamber.",
+    "Lowest capital cost and the simplest plant, which GEA's application says directly of injection against infusion and which applies more strongly here.",
+    "Every regulator, dairy engineer and spare-parts supplier already knows it."
+   ],
+   "watch_outs": [
+    "Fouling sets the run length, not the product. 12 to 15 hours between washes is stated for the hot indirect plant against 30 to 36 hours for the classic direct one - the route that saves energy spends it again on cleaning.",
+    "The heat load is carried for far longer than the hold time, because the product climbs and falls through metal. That is why the denaturation figure is 83 per cent against 66.",
+    "Plate packs leak product into service water at a pinhole, and the leak is invisible until a sterility test fails."
+   ],
+   "failure_modes": [
+    "A fouled exchanger drops the hold-tube inlet temperature, the diversion valve trips, and the plant empties to drain mid-run.",
+    "A gasket relaxes and the regeneration section cross-contaminates sterile product with raw feed.",
+    "Deposits break off as flakes and reach the filler as visible sediment."
+   ],
+   "control": "Hold-tube inlet and outlet temperature with automatic flow diversion, pressure differential across the exchanger as the fouling signal, and pressure higher on the sterile side than the raw side in every regeneration section so a leak runs the safe way.",
+   "safety": "Hot water and steam services at pressure, confined-space entry for plate pack rebuilds, and caustic and acid cleaning in place. The cleaning chemicals are the main hazard, not the product.",
+   "first_tests": [
+    "Run to fouling on your own product and record the hours to the first diversion, not the hours the vendor quotes.",
+    "Measure denatured whey protein in and out, so you know what the route costs you before you compare it with anything.",
+    "Pressure-test the regeneration section and record the differential you will alarm on."
+   ],
+   "patents": {
+    "note": "THE INCUMBENT HAS NO PATENT IN THIS FAMILY. Indirect UHT is reached only through the background and comparison sections of the two direct-heating patents that replace it - the ninth time this library has met that pattern, after solvent lamination, sponge and dough, lysine conjugation, roll refining, shell moulding, cold high pressure processing, open-cleanroom aseptic filling and conventional shelf lyophilisation.",
+    "examples": []
+   },
+   "sources": [
+    "us6165532",
+    "de102010008448"
+   ]
+  },
+  {
+   "id": "direct-steam-injection-uht",
+   "name": "Direct steam injection",
+   "summary": "Culinary steam is injected into the flowing product, which reaches sterilising temperature in a fraction of a second by condensation. The added water is removed again in a vacuum chamber that flashes the product back down to about 75 to 80 C. The heating step is the shortest in the family.",
+   "unit_ops": [
+    "balance tank",
+    "indirect preheat",
+    "steam injector",
+    "hold tube",
+    "vacuum flash chamber",
+    "aseptic homogeniser",
+    "indirect cooling",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Fairlife's ultra-filtered milk process heats the concentrate by steam injection to at least about 288 F and holds about 4 to 6 s (US 8,329,237 B2, ACTIVE, expires 2029-12-01).",
+    "Parmalat's background describes the classic direct plant as standard practice for milk."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE CLASSIC DIRECT PLANT, FROM PARMALAT'S OWN BACKGROUND: inlet 4 to 8 C, preheat 70 to 80 C, infuser or injector to 140 to 145 C, standing 3 to 6 s, degassing at 70 to 80 C, and 30 TO 36 HOURS BETWEEN WASHES against at most 12 to 15 for the hot indirect plant. GEA cites direct UHT at about 150 C for about 2.4 s. Fairlife's worked sequence is the only one with transition times: about 5 s to steam temperature, a flash-down of 5 to 10 s to 177 F, about 25 s from homogeniser to regeneration, and 45 s from 177 F to 76 to 80 F. The vacuum chamber's pressure is stated nowhere in either document."
+   },
+   "strengths": [
+    "The product is at sterilising temperature for the shortest time of any thermal route here, which is why denaturation is 66 per cent against the indirect route's 83.",
+    "Run length roughly triples against a hot indirect plant, 30 to 36 hours against 12 to 15, because there is no hot metal surface for protein to bake onto.",
+    "The vacuum chamber strips volatile cooked notes along with the added water, which is a quality step disguised as a water balance."
+   ],
+   "watch_outs": [
+    "The steam becomes part of the food. It must be culinary steam from treated water, and the boiler's water treatment chemistry is now a food specification.",
+    "The water balance has to close: flash off less than you injected and the product is diluted, more and it is concentrated. Neither patent states how tightly this is held.",
+    "Energy and water use are much higher than an indirect plant, which Parmalat states as the route's chief drawback.",
+    "Non-condensed steam and entrained gas cause scorching, phase separation and forced fouling, which GEA's application names explicitly."
+   ],
+   "failure_modes": [
+    "Steam quality drops, condensation becomes uneven, and the hold tube sees a temperature spread rather than a temperature.",
+    "The vacuum chamber level control hunts and the product leaves alternately dilute and concentrated.",
+    "Flashing starts upstream of the injector because back pressure fell, and part of the stream never reaches hold temperature."
+   ],
+   "control": "Hold-tube temperature with diversion, injector steam pressure and product back pressure, vacuum chamber level and absolute pressure, and a total-solids check on the outgoing product as the water-balance proof.",
+   "safety": "Culinary steam at pressure in a food area, a vacuum vessel that implodes rather than bursts, and condensate at temperature. The boiler feedwater treatment is a food safety control, not a utilities matter.",
+   "first_tests": [
+    "Close the water balance on your own product by measuring total solids in and out, before you look at anything else.",
+    "Run to fouling and compare the hours with your indirect plant on the same product.",
+    "Specify and test culinary steam, and keep the certificate with the food records."
+   ],
+   "patents": {
+    "note": "Both documents that describe this route describe it in order to improve on it. Fairlife's patent is the only one of the eight that is in force.",
+    "examples": [
+     {
+      "number": "US 8,329,237 B2",
+      "title": "Methods for heat treatment of milk",
+      "assignee": "Fair Oaks Farms Brands Inc, now Fairlife LLC",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8329237B2/en"
+     },
+     {
+      "number": "DE 10 2010 008 448 A1",
+      "title": "UHT plant and process for treating heat-sensitive liquid food products",
+      "assignee": "GEA TDS GmbH",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/DE102010008448A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8329237",
+    "de102010008448",
+    "us6165532"
+   ]
+  },
+  {
+   "id": "steam-infusion-uht",
+   "name": "Steam infusion with controlled residence time",
+   "summary": "The product is sprayed or filmed into a chamber full of steam rather than having steam pushed into it, so heating is gentler and more even. GEA's application is about the part everyone forgets: holding the chamber level, the residence time and the downstream pressure steady enough that the product does not boil at the cooking limit.",
+   "unit_ops": [
+    "balance tank",
+    "indirect preheat",
+    "infusion chamber",
+    "positive displacement discharge pump",
+    "expansion valve",
+    "hold section",
+    "vacuum flash chamber",
+    "aseptic cooling",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "GEA TDS states infusion as an established alternative to injection with higher investment and higher process complexity. Its own application names no plant, and the application is WITHDRAWN."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE ONLY NUMBER THE INVENTION ITSELF CLAIMS IS A PRESSURE RISE: at least 1.5 bar across the expansion valve downstream of the discharge pump, repeated in the description as 'at least 1.5 bar or more'. EVERY OTHER FIGURE IN THE DOCUMENT IS PRIOR ART - direct UHT at about 150 C for about 2.4 s, denaturation beginning at 75 to 80 C, beta-lactoglobulin fully denatured at 130 C, 83 per cent against 66 per cent denatured, and a cited Danish patent heating to about 140 C and holding about 2 to 25 s. THE APPLICATION GIVES NO WORKED EXAMPLE AT ALL: no temperature, no hold time, no flow rate, no chamber volume and no measured product property of its own."
+   },
+   "strengths": [
+    "Gentlest thermal contact of the direct routes, because the product falls through steam instead of being pierced by it.",
+    "A positive displacement discharge pump with a defined pressure rise decouples the chamber from everything downstream, so fill level, residence time and temperature can each be set rather than negotiated.",
+    "Suits the products that fail on both other routes - high-protein, high-viscosity and anything near its cooking limit."
+   ],
+   "watch_outs": [
+    "Highest investment and highest process complexity of the three UHT routes, stated by GEA of its own preferred method.",
+    "A centrifugal discharge pump favours an uneven residence-time distribution, and a pressure drop after it releases gas, causing phase separation, quality loss and fouling. That is the failure the 1.5 bar exists to prevent.",
+    "The chamber is a large steam volume in the food stream: a level upset is a sterility upset.",
+    "The application is withdrawn, so nothing in it has been examined."
+   ],
+   "failure_modes": [
+    "Chamber level falls, product short-circuits the steam space and leaves under temperature.",
+    "Gas comes out of solution after the pump, and the plant fouls and separates at once.",
+    "Boiling in the chamber at the cooking limit, which the document says cannot be prevented with the pump arrangement it replaces."
+   ],
+   "control": "Chamber level and steam pressure, discharge pump speed, and the pressure rise across the expansion valve held at or above 1.5 bar as the primary proof that the product cannot boil or degas.",
+   "safety": "A steam-filled vessel in the food circuit, a vacuum chamber downstream, and the usual culinary steam specification. The chamber is the hazard that the injector route does not have.",
+   "first_tests": [
+    "Measure the residence-time distribution, not the mean residence time, with a tracer on your own product.",
+    "Record the pressure rise across the expansion valve under every production rate you intend to run.",
+    "Compare denatured whey protein against injection on the same feed, since that is the only quality claim the document supports."
+   ],
+   "patents": {
+    "note": "THE RICHEST CONTEXT AND THE EMPTIEST EXAMPLE IN THE FAMILY. The document is a careful account of why the pump and the valve matter, built entirely on citations, with no run of its own. The ceased-document pattern does not hold here: this withdrawn application states less about its own process than any granted patent read for this family.",
+    "examples": [
+     {
+      "number": "DE 10 2010 008 448 A1",
+      "title": "UHT plant and process for treating heat-sensitive liquid food products",
+      "assignee": "GEA TDS GmbH",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/DE102010008448A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "de102010008448"
+   ]
+  },
+  {
+   "id": "injection-then-infusion-hybrid",
+   "name": "Steam injection to an intermediate temperature, then infusion to sterilising temperature",
+   "summary": "Parmalat's route splits the heating in two. Steam injection lifts the milk from preheat to only 90 to 100 C, there is a deliberate pause, and the infuser then takes it to 140 to 145 C. The point is to get the protein-damaging part of the climb over quickly at a temperature where little damage happens.",
+   "unit_ops": [
+    "balance tank",
+    "plate preheat",
+    "steam injector",
+    "pause line",
+    "steam infuser",
+    "sterilisation accumulator",
+    "vacuum chamber",
+    "homogeniser",
+    "aseptic cooling",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Parmalat SpA's own process for milk-based products (US 6,165,532 A, EXPIRED - LIFETIME). No plant is named in the document."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE FULLEST SINGLE SEQUENCE IN THE FAMILY AND ALMOST ALL OF IT IS CLAIMED: inlet 4 to 8 C; preheat 65 to 85 C, preferred 70 to 80; injection to 85 to 105 C, preferred 90 to 100; a PAUSE OF 3 TO 90 SECONDS between injection and infusion; infusion to 140 to 145 C; a sterilisation pause of 3 to 90 s at the highest temperature; a pause of 3 to 6 s between the infuser exit and the vacuum chamber; homogenisation at a degassing temperature of 70 to 80 C. NOT STATED ANYWHERE: the pressures, the flow rate, any vessel size, the exit cooling temperature, the duration of the stabilisation pause and any measured product property. The route argues on protein precipitation and MEASURES NONE."
+   },
+   "strengths": [
+    "Attacks the one thing the plain direct route cannot: casein and protein precipitation in the high-temperature section and during final packaging, which the patent names as the classic process's chief drawback.",
+    "Keeps the direct route's long run between washes, 30 to 36 hours in the same document's background.",
+    "The 3 to 90 second pause is the whole invention and costs only pipe, so it is cheap to try on an existing direct plant."
+   ],
+   "watch_outs": [
+    "Two steam contacts mean two water additions to balance in one vacuum chamber.",
+    "THE 3 TO 90 SECOND WINDOW IS THIRTY-FOLD. A range that wide is not a specification; it says the inventors did not find a sharp optimum, or did not publish it.",
+    "Nothing in the patent measures the precipitation it exists to prevent, so the benefit has to be proved on your own product.",
+    "More equipment in the hot zone than either single-stage route, for a quality claim with no number attached."
+   ],
+   "failure_modes": [
+    "The intermediate temperature drifts above about 105 C and the pause becomes a hold at a protein-damaging temperature instead of a stabilising one.",
+    "The two injections' water additions diverge and the vacuum chamber cannot correct both.",
+    "The pause line runs at a velocity low enough to foul, and the route's run-length advantage disappears."
+   ],
+   "control": "Injector outlet temperature held inside 90 to 100 C, timed residence in the pause line, infuser outlet temperature with diversion, and total solids out as the combined water balance.",
+   "safety": "Two steam injection points in the food circuit and a vacuum chamber. Nothing the direct route does not already have, in two places instead of one.",
+   "first_tests": [
+    "Measure casein and whey protein precipitation with and without the pause, because the patent does not.",
+    "Sweep the pause from 3 to 90 seconds and find where your own product stops improving.",
+    "Close the water balance with both steam additions running at full rate."
+   ],
+   "patents": {
+    "note": "An expired patent whose numbers are nearly all in the claims rather than the examples, which is the opposite of the usual shape - and whose central parameter is a range so wide it cannot be a setpoint.",
+    "examples": [
+     {
+      "number": "US 6,165,532 A",
+      "title": "UHT sterilization process for milk-based products",
+      "assignee": "Parmalat SpA",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6165532A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us6165532"
+   ]
+  },
+  {
+   "id": "membrane-concentration-then-uht",
+   "name": "Cold membrane concentration, UHT, then reconstitution",
+   "summary": "Instead of heating the whole volume, reverse osmosis and ultrafiltration in the cold take the milk to roughly half its volume, the concentrate alone is steam-injected and held, and water is added back afterwards. Half the mass goes through the hot section, and the heat load on the product falls with it.",
+   "unit_ops": [
+    "cold bowl separation",
+    "cold ultrafiltration",
+    "reverse osmosis",
+    "chilled concentrate hold",
+    "steam injection",
+    "hold tube",
+    "flash cooling",
+    "homogenisation",
+    "aseptic reconstitution",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Fair Oaks Farms Brands, now Fairlife LLC, for ultra-filtered milk (US 8,329,237 B2, ACTIVE, expires 2029-12-01)."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 3,
+    "note": "THE BEST-SPECIFIED ROUTE IN THE FAMILY AND THE ONLY ONE WITH A MEASURED FEED AND PRODUCT. Claimed: concentration at or below 45 F; RO membrane cut-off 100 Da; RO pressure 450 to 1,500 psi; first heating from about 45 F to 175 to 177 F WITHIN 45 SECONDS; concentrate at 50 per cent of starting volume; concentrate solids-not-fat 20 to 25 per cent w/w; second heating to 283 to 288 F in UNDER 5 SECONDS; hold at least 4 s. From the examples: feed 3.2 wt per cent fat and 8.7 per cent total solids; retentate 30.25 per cent total solids, 21.5 per cent SNF, 8.75 per cent fat, a 2.5-fold concentration; RO permeate solids 0.0198 per cent; cold ultrafiltration 1 to 10 kDa at 45 to 150 psi; reconstitution to about 8 wt per cent SNF; aseptic packaging at 80 F; UNOPENED SHELF LIFE ABOUT 120 DAYS AT 25 C, UP TO SIX MONTHS, AND 30 DAYS EDIBLE ONCE OPENED. It also specifies its raw material: pH 6.6 to 6.7, titratable acidity at or below 0.14 per cent, milk no older than 12 hours, bacterial count at or below 7,500 against a federal limit of 100,000, somatic cells at or below 150,000 against 750,000."
+   },
+   "strengths": [
+    "Only about half the mass is ever heated, so the thermal damage per litre of finished product falls without changing the hot section at all.",
+    "The only route here that states a shelf life, and it states two: about 120 days unopened at 25 C and 30 days edible after opening.",
+    "Membrane steps in the cold also remove the lactose and raise the protein, so the quality claim and the product claim are the same step.",
+    "It specifies the raw milk, not just the process - a route that names a bacterial count seven times below the legal limit is telling you where its quality actually comes from."
+   ],
+   "watch_outs": [
+    "Four unit operations before the heater, each with its own cleaning, fouling and integrity problem, and permeate that must go somewhere.",
+    "RO at 450 to 1,500 psi is a wide pressure band and the examples note typical operation below 450 psi, so the claim and the practice do not agree.",
+    "Reconstitution water must be sterile and must be metered as accurately as the concentration step, or the whole balance is lost.",
+    "Chilling discipline is absolute: every stated temperature before the heater is at or below 45 F, with holding at or below 38 F."
+   ],
+   "failure_modes": [
+    "A membrane breach lets unconcentrated milk into the retentate and the hot section sees a different product from the one it is set for.",
+    "Reconstitution water dosing drifts and the finished solids leave specification with no sign in the hot section at all.",
+    "Concentrate held too long or too warm sours before it reaches the heater, and the acidity denatures protein in the heater - the exact failure the patent's background describes."
+   ],
+   "control": "Retentate total solids and solids-not-fat on line, RO pressure, every pre-heater temperature at or below 45 F, time from heating start to 175 to 177 F held under 45 s, hold-tube temperature and time, and reconstitution water flow ratioed to measured concentrate solids.",
+   "safety": "High-pressure membrane housings to 1,500 psi, steam injection, and a cold chain that is a food safety control rather than a quality one. Membrane cleaning chemicals are the routine hazard.",
+   "first_tests": [
+    "Run the cold train alone and prove you can hit 20 to 25 per cent SNF repeatably before heating anything.",
+    "Time the climb from 45 F to 177 F on your own plant and show it is under 45 seconds at full rate.",
+    "Store at 25 C and test to 120 days, because the shelf-life claim is the only one in the family and it is the one a buyer will hold you to."
+   ],
+   "patents": {
+    "note": "THE ONLY PATENT OF THE EIGHT THAT IS IN FORCE, and the only one that states a shelf life, a raw-material specification and a measured product on both sides of the process.",
+    "examples": [
+     {
+      "number": "US 8,329,237 B2",
+      "title": "Methods for heat treatment of milk",
+      "assignee": "Fair Oaks Farms Brands Inc, now Fairlife LLC",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/US8329237B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8329237"
+   ]
+  },
+  {
+   "id": "ohmic-heating-split-phase",
+   "name": "Ohmic heating of a concentrated phase, with salted water added afterwards",
+   "summary": "Current is passed through the food itself, so it heats from within and large particles heat as fast as the liquid around them. Campbell's route takes the trick further: because conductivity drives the heating, it deliberately desalts the phase being heated to keep conductivity low and even, then adds the salt back as sterile water after cooling.",
+   "unit_ops": [
+    "low-salt concentrate preparation",
+    "ohmic heating column",
+    "hold",
+    "cooling",
+    "separate sterilisation or filtration of salted water",
+    "aseptic mixing",
+    "aseptic filler"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "None named. The application is ABANDONED and names no plant."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE NUMBERS ARE ALL ABOUT CONDUCTIVITY, AND THE HEATING PARAMETERS ARE NOT STATED AT ALL. Claimed: ohmic heating of the concentrated phase to about 130 to 140 C; salt in that phase below about 0.5 per cent; its conductivity below about 10 mS/cm at 25 C; a conductivity ratio between components of 1 to 2; average salt in the final product about 0.7 per cent; aqueous phase cooled below about 10 C before mixing. From the description and examples: solid ingredient conductivity about 2 to 6 mS/cm at 25 C; final mixed product below about 40 C; about 60 per cent concentrate at about 0.5 per cent salt blended with about 40 per cent salted water at about 1.3 per cent, giving about 0.7; above about 1.5 per cent salt the aqueous phase is filtered through a double 0.2 micron filter instead of being heated, and below it is sterilised at 140 C. Stews and ready meals are stated at 0.7 to 1.2 per cent salt as prior practice. VOLTAGE, FIELD STRENGTH, FREQUENCY, FLOW RATE, HOLD TIME, PARTICLE SIZE AND COLUMN DIMENSIONS ARE ALL ABSENT, the heating being described only as adjusted experimentally. THE CLAIM AND THE DESCRIPTION CONTRADICT EACH OTHER ON THE CONDUCTIVITY RATIO: 1 to 2 in the claim, 1 to 3 in the description. Both were recorded; neither was chosen."
+   },
+   "strengths": [
+    "Solves the problem every other route here fails: to sterilise the largest particle, a conventional process must overheat everything else, which the application names as the prior art's defect.",
+    "Turning salt into a post-process addition converts a recipe constraint into a process variable, which is a genuinely different way to think about a formulated food.",
+    "Matching component conductivities within a factor of two or three is a measurable design rule, and measurable design rules are rare in this family."
+   ],
+   "watch_outs": [
+    "THE ROUTE'S OWN HEATING IS UNSPECIFIED. An ohmic process with no voltage, no frequency and no flow rate cannot be reproduced from the document.",
+    "Desalting the concentrate changes the product before the process starts, and nothing in the document measures what that does to taste or texture.",
+    "A phase that must be filtered at 0.2 micron rather than heated is a sterile filtration step inside a food plant, with all the integrity testing that implies.",
+    "Electrode fouling and metal release are the known weaknesses of ohmic heating and this document addresses neither."
+   ],
+   "failure_modes": [
+    "A conductivity mismatch outside the 1 to 2 band means one phase scorches while the other is under-processed, and nothing downstream reveals it.",
+    "Salt carried into the concentrate raises conductivity locally and makes a hot streak in the column.",
+    "The added salted water fails its own sterilisation or filtration and recontaminates sterile product at the last step."
+   ],
+   "control": "Conductivity of each phase at 25 C before heating, the ratio between them, ohmic outlet temperature at 130 to 140 C, cooled aqueous phase below 10 C, blended product below 40 C, and final salt as the proof the blend was right.",
+   "safety": "Electrical energy applied directly to a conductive food stream, with the interlocks and earthing that implies, plus a 140 C sterilisation and a 0.2 micron filtration on the side stream.",
+   "first_tests": [
+    "Measure the conductivity of every ingredient at 25 C and see whether your recipe can be brought inside a factor of two at all.",
+    "Establish your own voltage, frequency and flow rate from scratch, because the document gives none.",
+    "Inspect electrodes after a long run and test the product for electrode metal."
+   ],
+   "patents": {
+    "note": "THE CEASED-DOCUMENT PATTERN FAILS A SECOND TIME IN A ROW. This abandoned application is detailed about conductivity and silent about the heating itself, and it contradicts its own claim in its description.",
+    "examples": [
+     {
+      "number": "US 2008/0020110 A1",
+      "title": "Systems for producing sterilized aseptic food products by ohmic heating with post-addition of salted water",
+      "assignee": "Campbell France SAS",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US20080020110A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20080020110"
+   ]
+  },
+  {
+   "id": "multi-stage-tubular-particulates",
+   "name": "Multi-stage tubular heating with a modelled hold tube, for particulate foods",
+   "summary": "Soup with solid pieces in it is taken up through three heaters in series and held in a long tube. The invention is not the hardware but the proof: a model that predicts the coldest point of the largest particle through the whole hold tube, validated against thermocouples in the real one.",
+   "unit_ops": [
+    "feed",
+    "three-stage tubular heating",
+    "hold tube",
+    "three-stage vacuum flash cooling",
+    "aseptic surge",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "FMC Technologies' aseptic processing system (EP 1 662 914 B1, EXPIRED - LIFETIME). No plant is named in the document."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THE FAMILY WITH A MEASURED AND MODELLED TEMPERATURE PROFILE SIDE BY SIDE, on cream of potato soup with 15 per cent w/w diced potato at 1.27 by 1.27 by 1.27 cm. Measured against modelled, in C: entering the first heater 60.0 / 60.0; the second 115.5 / 115.6; the third 132.2 / 132.2; entering the hold tube 140.5 / 140.7; first quarter 140.1 / 140.0; mid 139.9 / 139.8; third quarter 139.7 / 139.4; exit 139.5 / 139.1; then coolers at 89.0 / 87.5, 60.5 / 55.7 and 39.0 / 37.6. THE LETHALITY THRESHOLD IN THE MODEL IS 137.3 C: above it the modelled reduction exceeded 5 log cycles, and three temperatures below it fell short. Vacuum flash cooling is in three stages of increasing vacuum WITH NO PRESSURE STATED. Flow rate, hold-tube length and diameter, exchanger temperatures and tank sizes are all absent."
+   },
+   "strengths": [
+    "THE PRODUCT LOSES ONLY ONE DEGREE ACROSS THE WHOLE HOLD TUBE, 140.5 C in to 139.5 C out, and the model tracks it within about half a degree. That is the tightest agreement between model and measurement anywhere in this library.",
+    "A validated model lets you argue lethality for the coldest point of the largest particle rather than for the liquid, which is the whole regulatory difficulty with particulate aseptic processing.",
+    "Three cooling stages of increasing vacuum take the product from 139 C to 39 C without a cooling surface for solids to shear against."
+   ],
+   "watch_outs": [
+    "137.3 C is a cliff, not a slope: the document's own figures put three measured points below it under five log reductions. One degree of drift is the difference between a sterile product and a recall.",
+    "Aseptic processing of low-acid particulate foods is stated in the same document as expensive and limited in throughput. The model does not change that.",
+    "Overheating to guarantee lethality harms taste, texture and quality, which the document says of the practice it is trying to replace and which applies to its own margin policy too.",
+    "No flow rate and no hold-tube geometry, so the residence time behind these temperatures cannot be reconstructed from the record."
+   ],
+   "failure_modes": [
+    "A particle larger than the one modelled goes through and the model's guarantee does not cover it.",
+    "Heat loss along the hold tube rises with ambient or insulation condition and the exit falls below the threshold.",
+    "Flash cooling stages break up particles that survived the heaters intact."
+   ],
+   "control": "Temperature at every stage inlet and at four points along the hold tube, the largest particle dimension as an incoming specification, and the modelled coldest-point lethality recalculated whenever product or rate changes.",
+   "safety": "Three vacuum stages in series, product at 140 C, and the ordinary hot-surface hazards. The real risk is a process-control one: a model trusted beyond the product it was validated on.",
+   "first_tests": [
+    "Validate the model on your own product and particle size with thermocouples in the hold tube, not on the vendor's soup.",
+    "Run deliberately at and just below 137.3 C and confirm where your own lethality fails.",
+    "Sieve the finished product and compare particle integrity with the canned equivalent."
+   ],
+   "patents": {
+    "note": "An expired patent whose contribution is a validated model rather than hardware - and the only document in this family that publishes measurement and prediction together.",
+    "examples": [
+     {
+      "number": "EP 1 662 914 B1",
+      "title": "Aseptic processing system and method",
+      "assignee": "FMC Technologies Inc",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/EP1662914B1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep1662914"
+   ]
+  },
+  {
+   "id": "pressure-controlled-aseptic-particulates",
+   "name": "Pressure-controlled continuous flow for low-acid particulate foods",
+   "summary": "The oldest route here and the one that names the real problem. Marlen's apparatus holds the whole stream at a steady 50 to 150 psi and meters it downstream rather than upstream, so steam cannot flash locally, time and temperature stay under control, and the pieces reach the filler whole instead of as mush.",
+   "unit_ops": [
+    "product pump",
+    "pressurised heating",
+    "holding tube",
+    "pressurised cooling",
+    "downstream metering",
+    "aseptic filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "None named. The document states that at the time of filing no commercial installation processed low-acid heterogeneous foods aseptically (US 4,637,936 A, EXPIRED - LIFETIME)."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THE FAMILY THAT STATES ITS HOLDING TUBE'S DIMENSIONS, AND IT STATES THEM IN THE EXAMPLE, NOT THE CLAIM: 2 inch diameter, 9.2 feet long, 0.174 cubic feet of capacity. Claimed: pressurise to about 50 to 150 psi; hold pressure within ABOUT PLUS OR MINUS 5 PSI of nominal; heat to about 270 to 300 F; hold about 10 seconds to 20 minutes. From the description and the worked test: typical hold mostly 30 seconds to 1.5 minutes; product cooled to about 70 to 80 F before packaging; sterilising water at 290 F for typically 30 minutes; test cook at 290 F, about 100 to 120 psig, hold 1 minute. Prior practice is given as operating 10 to 15 psi above flash pressure, and high-acid foods are defined as below pH 4.6. NO FLOW RATE AND NO PARTICLE SIZE ANYWHERE - the route exists to protect particulates and never says how big they are."
+   },
+   "strengths": [
+    "Names the mechanism nobody else does: upstream metering causes pressure swings, steam flashes locally, time and temperature control is lost, and product can leave unsterile. That is a failure mode, not a marketing claim.",
+    "Plus or minus 5 psi on a 50 to 150 psi system is a tight, checkable specification, and it is the only pressure tolerance stated in the family.",
+    "Downstream metering removes the back-pressure valve that the document says degrades particulates 'to the point of a mush'.",
+    "The hold window, 10 seconds to 20 minutes, covers products no UHT plant can touch."
+   ],
+   "watch_outs": [
+    "The ten-second to twenty-minute claim is a 120-fold range; the description quietly narrows it to 30 seconds to 1.5 minutes, which is what the plant actually does.",
+    "0.174 cubic feet of hold volume is small. Without a flow rate the record cannot tell you what throughput that supports.",
+    "Raising pressure to avoid flashing degrades product quality, which the document states of the prior approach and which bounds its own pressure choice too.",
+    "Everything is in degrees Fahrenheit and pounds per square inch, so converting carelessly is the likeliest way to get this route wrong."
+   ],
+   "failure_modes": [
+    "Pressure wanders beyond plus or minus 5 psi, steam flashes in the heater, and part of the stream is under-processed with no temperature trace to show it.",
+    "A pump pulsation becomes a residence-time distribution, and the shortest-lived particle sets the lethality.",
+    "Particles accumulate at a fitting and release as a slug of under-processed product."
+   ],
+   "control": "System pressure held within plus or minus 5 psi, product temperature at 270 to 300 F, timed residence in a hold tube of known volume, and the discharge metering device as the only flow restriction in the circuit.",
+   "safety": "A pressurised hot food circuit at up to 150 psi, 290 F sterilising water for 30 minutes before every run, and stored energy in the pressurised volume. Depressurising the wrong way empties hot product.",
+   "first_tests": [
+    "Log pressure at full rate and show it holds inside plus or minus 5 psi, because that is the one specification the whole route rests on.",
+    "Measure particle integrity against a back-pressure-valve plant on the same product.",
+    "Establish a flow rate against the 0.174 cubic foot hold volume so you know your own residence time."
+   ],
+   "patents": {
+    "note": "An expired 1987 patent that remains the clearest statement in this family of why aseptic processing of particulate foods fails - and that never states the particle size it protects.",
+    "examples": [
+     {
+      "number": "US 4,637,936 A",
+      "title": "Aseptic food processing apparatus and method",
+      "assignee": "Marlen Research Corp",
+      "year": 1987,
+      "url": "https://patents.google.com/patent/US4637936A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4637936"
+   ]
+  },
+  {
+   "id": "aseptic-carton-web-peroxide-and-hot-air",
+   "name": "Aseptic packaging: peroxide bath and independently heated drying air",
+   "summary": "Sterile product is only half of aseptic. The packaging web is drawn through a hydrogen peroxide bath, dried by hot air, and formed and filled inside a chamber held above atmospheric pressure. Tetra Laval's patent is about giving the drying air its own heater, so drying and sterilising can be balanced instead of traded off.",
+   "unit_ops": [
+    "web unwind",
+    "peroxide bath",
+    "air knife",
+    "hot air drying",
+    "aseptic chamber",
+    "tube forming",
+    "filling",
+    "transverse sealing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Tetra Laval carton filling machines for pourable food products (US 7,093,405 B2, EXPIRED - LIFETIME, expired 2023-04-26)."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "THE CLAIMS CONTAIN NO NUMBERS AT ALL; EVERY FIGURE IS IN THE DESCRIPTION. Sterilising agent 30 per cent hydrogen peroxide in water, bath about 70 C. Hot-sterilising superheat at the fill conduit 280 C for about 2 minutes. Aseptic chamber preheated to 40 C, with a safety alarm if it falls below 70 C in production. Total drying step about 15 minutes, with the sensor held under 200 C and the aseptic chamber at about 95 C, air into the chamber at about 140 to 150 C. In production: air out of the unit about 120 C, nozzle air about 180 C, split 40 per cent to the nozzle and 60 per cent to the chamber, falling to about 3 per cent to the air knife during a stoppage. Aseptic chamber pressure 20 to 30 mmH2O, process chamber 10 to 20, with about 10 mmH2O across the opening between them. The residual peroxide limit is given only as 'a few fractions of a part per million'. NO LOG REDUCTION, NO WEB SPEED AND NO PRODUCTION RATE ANYWHERE."
+   },
+   "strengths": [
+    "THE STERILITY BARRIER IS A PRESSURE DIFFERENCE OF ABOUT 10 MILLIMETRES OF WATER. That is the whole defence, it is cheap, and it is continuously measurable.",
+    "Heating the drying air independently of the sterile chamber lets you dry harder without cooking the laminate, which the patent says is otherwise extremely difficult.",
+    "Dropping to about 3 per cent air flow during a stoppage keeps the barrier alive without baking the web in place.",
+    "30 per cent peroxide at 70 C is a well-understood, long-established sterilant with a known residual limit."
+   ],
+   "watch_outs": [
+    "Residual peroxide is specified only as a few fractions of a part per million, with no method and no measured value. For a food contact surface that is the weakest number in the family.",
+    "Poor control of the air entering the chamber blisters the laminate between layers - the packaging fails rather than the food.",
+    "About 15 minutes of drying and 2 minutes of conduit superheat before every start is dead time at every changeover, and the family states no waste figure for it.",
+    "A 10 mmH2O barrier is easily lost: a door, a filter or a fan fault, and the sterile zone is no longer sterile."
+   ],
+   "failure_modes": [
+    "Peroxide carries over on the web because drying air fell, and the pack is contaminated with sterilant rather than microorganisms.",
+    "Chamber pressure inverts and unfiltered air enters the sterile zone with nothing in the product trace to show it.",
+    "Air at 180 C reaches the laminate unevenly and the seal fails in distribution rather than on the line."
+   ],
+   "control": "Peroxide concentration and bath temperature, drying air temperature at each of the two heaters, aseptic chamber temperature with a 70 C minimum alarm, and the chamber-to-process pressure differential as the continuous proof of the barrier.",
+   "safety": "30 per cent hydrogen peroxide is an oxidiser and a serious skin and eye hazard; air and surfaces at 140 to 280 C; and an enclosure that must not be opened in production. Peroxide handling dominates the risk assessment.",
+   "first_tests": [
+    "Measure residual peroxide in the finished pack with a stated method, because the patent does not give one.",
+    "Log the chamber differential for a week and count how often it leaves 20 to 30 mmH2O.",
+    "Time a full start-up and a changeover and cost the 15 minutes of drying as waste, since nothing in the family does."
+   ],
+   "patents": {
+    "note": "Two Tetra Laval patents cover this step and they sterilise by different means. The peroxide route is the one in production; the ultraviolet route (US 5,433,920 A, EXPIRED) claims at least 16 mW per square centimetre at 220 nm or above and at least 13 degrees of incidence on the side walls of a carton with a height-to-width ratio of at least 2:1, and its own background explains why UV alone is hard: intensity falls with the square of distance, so a deep carton's bottom sees 13.9 per cent of maximum and its far wall 27.0.",
+    "examples": [
+     {
+      "number": "US 7,093,405 B2",
+      "title": "Unit for sterilizing web-fed material on a machine for packaging pourable food products",
+      "assignee": "Tetra Laval Holdings and Finance SA",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US7093405B2/en"
+     },
+     {
+      "number": "US 5,433,920 A",
+      "title": "Method for sterilizing cartons",
+      "assignee": "Tetra Laval Holdings and Finance SA",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5433920A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us7093405",
+    "us5433920"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making long-life milk or a simple beverage and energy cost is what you answer for",
+   "prefer": "indirect-plate-and-tubular-uht",
+   "why": "Regeneration recovers most of the heat and every supplier knows the plant. Accept that you will denature about 83 per cent of the beta-lactoglobulin rather than 66, and that you will wash every 12 to 15 hours rather than every 30 to 36."
+  },
+  {
+   "if": "Run length between cleans is what limits your output",
+   "prefer": "direct-steam-injection-uht",
+   "why": "The same document that calls direct heating energy-hungry also states 30 to 36 hours between washes against at most 12 to 15 for a hot indirect plant. You are buying hours of production with steam and water."
+  },
+  {
+   "if": "The product is high in protein, viscous, or sits close to its cooking limit",
+   "prefer": "steam-infusion-uht",
+   "why": "It is the gentlest thermal contact available, and the pressure rise across the expansion valve is what stops it boiling or degassing. Expect the highest investment and the highest process complexity of the three, stated by its own patent."
+  },
+  {
+   "if": "You have a direct plant already and protein precipitation is your complaint",
+   "prefer": "injection-then-infusion-hybrid",
+   "why": "The whole invention is a 3 to 90 second pause at 90 to 100 C, which costs pipe rather than plant. Measure the precipitation yourself, because the patent never does."
+  },
+  {
+   "if": "You want the lowest thermal damage per litre and can afford a cold train",
+   "prefer": "membrane-concentration-then-uht",
+   "why": "Heating half the mass is the only structural way to halve the heat load, and this is the one route in the family with a stated shelf life, a measured product and a raw-material specification."
+  },
+  {
+   "if": "The product has large particles and overheating the liquid is ruining it",
+   "prefer": "ohmic-heating-split-phase",
+   "why": "It is the only route here that heats a large particle as fast as its surroundings. Budget for developing the electrical parameters yourself: the document states none."
+  },
+  {
+   "if": "You need a defensible lethality argument for a low-acid particulate food",
+   "prefer": "multi-stage-tubular-particulates",
+   "why": "A hold tube validated against a model that tracks it within half a degree is an argument a regulator can follow. Validate on your own product and your own largest particle, and treat 137.3 C as a cliff."
+  },
+  {
+   "if": "Your particulates are arriving at the filler broken",
+   "prefer": "pressure-controlled-aseptic-particulates",
+   "why": "It removes the back-pressure valve that the patent says reduces particulates to mush, and holds the circuit within plus or minus 5 psi so steam cannot flash locally."
+  },
+  {
+   "if": "You are choosing a filler rather than a process",
+   "prefer": "aseptic-carton-web-peroxide-and-hot-air",
+   "why": "It is what the industry runs, and the two things to hold it to are the chamber pressure differential and a stated method for residual peroxide, which the patent leaves at 'a few fractions of a part per million'."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Energy per litre, or per tonne, for any route in this family",
+   "why_thin": "**NOT ONE OF THE EIGHT SOURCES STATES IT, AND THIS IS NOW THE NINTH FAMILY RUNNING WITH THAT HOLE** - after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate and lyophilisation. Here it is sharpest of all, because energy is the explicit axis on which indirect and direct heating are compared. Both UHT patents say direct heating uses much more energy than indirect, and neither puts a figure to 'much more'.",
+   "source": "de102010008448"
+  },
+  {
+   "idea": "Throughput for any route here",
+   "why_thin": "Nine routes, every one of them continuous, and not one litre per hour anywhere. The closest the family comes is a hold tube of 0.174 cubic feet with no flow rate beside it, and a web-fed filler with no web speed and no packs per hour.",
+   "source": "us4637936"
+  },
+  {
+   "idea": "Waste and product loss per start-up and per changeover",
+   "why_thin": "THE FIFTH FAMILY IN A ROW WITH THIS HOLE. An aseptic line loses its money at start-up, at every diversion and at every size change: about 15 minutes of drying and 2 minutes of conduit superheat before a carton filler can run, water pushing product to drain at every start, and the whole plant to drain on a diversion. Nothing in any of the eight documents quantifies any of it.",
+   "source": "us7093405"
+  },
+  {
+   "idea": "Log reduction for the packaging sterilisation step",
+   "why_thin": "The product side of this family argues in log cycles - one document puts five log reductions against a 137.3 C threshold. THE PACKAGE SIDE ARGUES IN MILLIWATTS AND PARTS PER MILLION AND NEVER IN LOGS. Neither Tetra Laval patent states a log reduction for the web or the carton, although that is the number the two halves would have to share to be compared.",
+   "source": "us5433920"
+  },
+  {
+   "idea": "Residual hydrogen peroxide in the finished pack, as a measured value with a method",
+   "why_thin": "Specified only as 'a few fractions of a part per million', in the background rather than the claims, with no analytical method, no measured result and no sampling plan. For a chemical in direct food contact it is the weakest specification anywhere in this library.",
+   "source": "us7093405"
+  },
+  {
+   "idea": "The electrical parameters of ohmic heating",
+   "why_thin": "An entire route rests on passing current through food, and voltage, field strength and frequency are all absent, the heating being described only as adjusted experimentally. The document is precise to a tenth of a per cent on salt and silent on electricity.",
+   "source": "us20080020110"
+  },
+  {
+   "idea": "Particle size in the routes that exist to protect particles",
+   "why_thin": "The pressure-controlled route's entire purpose is to stop particulates turning to mush, and it never states a particle size. Only one document in the family gives one at all, 1.27 cm cubes of potato, and that is the route built around a model rather than around the hardware.",
+   "source": "us4637936"
+  },
+  {
+   "idea": "Sensory comparison between any two routes",
+   "why_thin": "Cooked flavour, burnt notes and loss of fresh taste are named as the defect in four of the eight documents, and not one of them reports a tasting. Fairlife's patent describes a 'burnt' or 'sterilized' flavour in the prior art and measures total solids, pH, acidity and shelf life instead.",
+   "source": "us8329237"
+  },
+  {
+   "idea": "What a product changeover costs in sterility, not in time",
+   "why_thin": "Every route here assumes a plant that was sterilised and has stayed sterile. None of the documents says how long a sterile circuit can be held between products, what a short stop does to it, or at what point it must be re-sterilised - the one question an operator asks every shift.",
+   "source": "ep1662914"
+  }
+ ],
+ "source_list": {
+  "us6165532": {
+   "title": "UHT sterilization process for milk-based products (US 6,165,532 A)",
+   "publisher": "Parmalat SpA, via Google Patents",
+   "year": 2000,
+   "date": "2000-12-26",
+   "url": "https://patents.google.com/patent/US6165532A/en"
+  },
+  "de102010008448": {
+   "title": "UHT plant and process for treating heat-sensitive liquid food products (DE 10 2010 008 448 A1)",
+   "publisher": "GEA TDS GmbH, via Google Patents",
+   "year": 2011,
+   "date": "2011-08-18",
+   "url": "https://patents.google.com/patent/DE102010008448A1/en"
+  },
+  "us8329237": {
+   "title": "Methods for heat treatment of milk (US 8,329,237 B2)",
+   "publisher": "Fair Oaks Farms Brands Inc, current assignee Fairlife LLC, via Google Patents",
+   "year": 2012,
+   "date": "2012-12-11",
+   "url": "https://patents.google.com/patent/US8329237B2/en"
+  },
+  "us20080020110": {
+   "title": "Systems for producing sterilized aseptic food products by ohmic heating with post-addition of salted water (US 2008/0020110 A1)",
+   "publisher": "Campbell France SAS, later Campbell Soup Company, via Google Patents",
+   "year": 2008,
+   "date": "2008-01-24",
+   "url": "https://patents.google.com/patent/US20080020110A1/en"
+  },
+  "ep1662914": {
+   "title": "Aseptic processing system and method (EP 1 662 914 B1)",
+   "publisher": "FMC Technologies Inc, via Google Patents",
+   "year": 2008,
+   "date": "2008-02-27",
+   "url": "https://patents.google.com/patent/EP1662914B1/en"
+  },
+  "us4637936": {
+   "title": "Aseptic food processing apparatus and method (US 4,637,936 A)",
+   "publisher": "Marlen Research Corp, via Google Patents",
+   "year": 1987,
+   "date": "1987-01-20",
+   "url": "https://patents.google.com/patent/US4637936A/en"
+  },
+  "us7093405": {
+   "title": "Unit for sterilizing web-fed material on a machine for packaging pourable food products (US 7,093,405 B2)",
+   "publisher": "Tetra Laval Holdings and Finance SA, via Google Patents",
+   "year": 2006,
+   "date": "2006-08-22",
+   "url": "https://patents.google.com/patent/US7093405B2/en"
+  },
+  "us5433920": {
+   "title": "Method for sterilizing cartons (US 5,433,920 A)",
+   "publisher": "Tetra Laval Holdings and Finance SA, via Google Patents",
+   "year": 1995,
+   "date": "1995-07-18",
+   "url": "https://patents.google.com/patent/US5433920A/en"
+  }
+ }
+}

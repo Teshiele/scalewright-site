@@ -1,0 +1,753 @@
+{
+ "family": "botanical-extraction",
+ "title": "Botanical and cannabinoid extraction",
+ "challenge": "Every route here is trying to get the same few per cent of a plant out of the rest of it, and the plant does not want to give it up cheaply. The compounds worth having are a fraction of the feed, often a very small one: the only plant-scale figure any source in this family publishes is 2.1 kg of oil from 1.5 tonnes of green pine, about 0.14 per cent. So the decision is never only which solvent dissolves what. It is which route reaches the fraction you want, what it does to that fraction on the way, what it brings with it that you then have to take out again, and what the hazard of the solvent does to the building you have to put it in. The routes separate cleanly on those four questions and almost not at all on yield, because yield is the thing the published record most consistently withholds.",
+ "industries": [
+  "essential oils and aroma",
+  "flavours and fragrances",
+  "nutraceuticals and botanical extracts",
+  "cannabis and hemp processing",
+  "food ingredients",
+  "cosmetics",
+  "pharmaceuticals (plant-derived actives)"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Botanical extraction is where a great many first plants are built, because the chemistry looks simple and the equipment can be bought. It is also where pioneer-plant cost growth lands hardest, for a specific reason: the route is usually chosen on the extract, and the plant is then built around a feed rate nobody measured. A route that takes 45 minutes to extract and 48 hours to purge is not a 45-minute process. A route that reports an extract weight that is mostly water is not reporting a yield. A route whose published efficiency is for the cheap feed says nothing about the good one. Each of those is in this family's record, stated by the patent holder, and each of them has sunk a plant. The nine routes below are set out with every number their sources actually publish and an explicit note of what they do not, because in this family the silences are where the money goes.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "csb-dust-2006"
+ ],
+ "routes": [
+  {
+   "id": "supercritical-co2",
+   "name": "Supercritical carbon dioxide extraction",
+   "summary": "Carbon dioxide held above its critical point (31 C and 73.8 bar) is pumped through a bed of plant material, dissolves the non-polar fraction, and is then dropped to a lower pressure in a separator where the extract falls out and the gas is recycled. The route read for this page is unusual in that it extracts fresh, wet herb rather than dried: it claims 80 to 200 bar at 0 to 40 C on a feed of 30 per cent water or more, which is the opposite of the dried-feed practice it criticises.",
+   "unit_ops": [
+    "size reduction or chopping",
+    "optional dewatering by centrifuge",
+    "loading the extraction vessel",
+    "compression and heating of carbon dioxide",
+    "percolation through the bed",
+    "pressure let-down into one or more separators",
+    "extract collection",
+    "gas recycle",
+    "optional water removal from the extract by a light hydrocarbon"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The patent read names worked extractions of dill, tarragon, cassia buds and mimosa at 12 to 20 kg of feed per run, and states that supercritical carbon dioxide was already in use for spices and hops before it. No plant, operator or annual tonnage is named in the record read.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 35,
+    "waste_typical": 1,
+    "note": "The only mass figures in the record read are per-run: 20 kg of chopped fresh dill gave 1.6 kg of water-containing extract at 120 bar and 25 C, with the separator at 40 bar and 8 C; 12 kg of cassia buds gave 0.7 kg; 15 kg of mimosa gave 1.2 kg. Extraction took 1 hour in four examples and 4 hours in one. None of those extract weights is a yield of the compound anyone is buying, because the extract is explicitly water-containing: the tarragon example is the only one that goes further, and 360 g of partly dewatered leaf gave 16 g of extract from which a light-hydrocarbon re-extraction recovered 1.5 g of oil. No source in this family states a carbon dioxide-to-feed ratio, so the one number a buyer needs to size the pump and the recycle loop is absent."
+   },
+   "strengths": [
+    "No solvent residue to purge or declare, which is why the route reaches food and cosmetic markets that refuse hydrocarbons",
+    "Selectivity is adjusted by pressure and temperature rather than by changing solvent, so one plant runs many botanicals",
+    "The separator conditions are themselves a fractionation step: the patent read drops to 20 to 60 bar and 0 to 20 C and lands the extract there",
+    "Can take a feed of 30 per cent water or more, so fresh herb need not be dried and its volatile aroma need not be lost"
+   ],
+   "watch_outs": [
+    "The capital is in the pressure envelope, not the process: 80 to 200 bar of working pressure sets the vessel wall, the closures and the whole safety case before a gramme is made",
+    "Temperature is a product decision and the record proves it: the comparative example at 160 bar and 45 C produced less than half the extract of the 120 bar, 25 C run and it was weaker in aroma",
+    "Waxes and chlorophyll come with the extract, which a competing route names as the reason to use cold solvent instead, so winterisation may still be needed downstream",
+    "Water in the extract is not free: the patent removes it with isopentane, diethyl ether or pentane after extraction, which puts a hydrocarbon back into a route bought for having none"
+   ],
+   "failure_modes": [
+    "Running hot to raise throughput and losing the top notes, the failure the comparative example in the patent read documents directly",
+    "Sizing the plant from an extract weight that is mostly water, then finding the oil fraction is a fraction of it",
+    "Channelling in a bed of chopped wet herb, so that the gas finds a path and the rest of the bed is barely touched",
+    "Buying selectivity you cannot use because the separator train has one stage"
+   ],
+   "control": "Pressure and temperature on the extraction vessel, and pressure and temperature on each separator, are the whole control set in the record read. The patent gives the operating boxes and no in-line measurement of the extract at all, so every judgement about what came out is made after the run by analysing the collected extract.",
+   "safety": "High-pressure gas. Carbon dioxide is not flammable or toxic in the usual sense, which is the route's commercial argument, but it is an asphyxiant that collects in pits and low rooms and a vessel at 200 bar fails violently. Nothing in the record read states a relief, interlock or gas-detection requirement.",
+   "patents": {
+    "note": "A 1986 patent, expired, from a chemicals group. Its claims are a set of operating boxes rather than an apparatus, which is worth noting: the same shape of claim is what a later entrant has to work around, and the boxes are wide.",
+    "examples": [
+     {
+      "number": "US 4,632,837 A",
+      "title": "Process for the production of concentrated extracts from plants",
+      "assignee": "SKW Trostberg AG (later Haarmann and Reimer GmbH, Evonik Operations GmbH)",
+      "year": "1986",
+      "url": "https://patents.google.com/patent/US4632837A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the same botanical at two pressures and two temperatures inside the patent's box and weigh the extract and assay it, because the record shows the weight and the quality move in opposite directions",
+    "Dry the extract and weigh it again, so that the water fraction of the published extract weight is known before any plant is sized",
+    "Measure carbon dioxide consumed per kilogramme of feed, which no source states, because it sets the compressor and the recycle duty",
+    "Put the extract through the downstream step it is destined for, to find whether wax and chlorophyll still force a winterisation"
+   ],
+   "sources": [
+    "us4632837"
+   ]
+  },
+  {
+   "id": "liquid-co2-with-hydrocarbon-cosolvent",
+   "name": "Chilled liquid carbon dioxide with a hydrocarbon co-solvent",
+   "summary": "Carbon dioxide is kept cold and liquid rather than supercritical, blended with a small fraction of hydrocarbon, and run through parallel extraction vessels. The route read is built around fresh-frozen material and takes the volatile fraction off first in a short cut, then the heavier fraction over many hours.",
+   "unit_ops": [
+    "cutting and freezing the material",
+    "loading parallel extractors",
+    "blending carbon dioxide with hydrocarbon",
+    "chilled percolation",
+    "first short fraction for volatiles",
+    "second long fraction for the heavy compounds",
+    "depressurisation",
+    "optional winterisation and decolourisation"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The patent read is held by an operating producer and describes a bank of about 20-litre extractors, from 1 to 30 in parallel. No throughput, plant or customer is named.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 30,
+    "waste_typical": 2,
+    "note": "This is the only route in the family whose record states both fractions from one run: about 7.0 kg of fresh-frozen material gave 72 g in the first 30 minutes and 355 g of oil over 20 hours. Operating conditions are 500 to 800 psi, preferably 650 to 800, at 32 to 38 F and preferably 34 to 36; the blend is about 0.75 to 0.98 carbon dioxide to 0.02 to 0.25 hydrocarbon by mole, typically 0.95 to 0.05. Feed is cut at about minus 5 to minus 10 C and is at least 50 to 70 per cent water. Trim, a drier and weaker feed, is reported at about 52 to 66 per cent efficiency against 8 to 12 per cent potency. No flow rate and no solvent-to-biomass ratio are stated for either fraction."
+   },
+   "strengths": [
+    "Two products from one charge, because the volatile fraction comes off in the first half hour before the heavy fraction is touched",
+    "Runs cold throughout, so the thermally fragile fraction is not cooked the way a hot or supercritical route cooks it",
+    "Mostly carbon dioxide by mole, so the flammable inventory is a fraction of a pure hydrocarbon plant's",
+    "Parallel small vessels rather than one large one, which is a real scale-up answer: capacity is added by repeating a proven unit"
+   ],
+   "watch_outs": [
+    "It is still a hydrocarbon plant for classification purposes, at a lower fraction, and the record names 1050 to 1200 psi elsewhere in the same system",
+    "The 20-hour second fraction is the plant's real cycle time and it decides how many vessels you need, not the half hour that makes the attractive product",
+    "The feed is wet by design, at over half water, so the freezer and the cold chain are part of the process and not logistics",
+    "The efficiency figures published are for the weak feed, not the fresh-frozen one, so the better feed's recovery is not in the record"
+   ],
+   "failure_modes": [
+    "Sizing on the first fraction's half hour and discovering the asset is occupied for twenty",
+    "Letting the frozen feed warm before it is loaded, which the route's whole volatile claim depends on",
+    "Treating the blend ratio as fixed when it is a 0.02 to 0.25 hydrocarbon range that changes both the extract and the hazard class",
+    "Buying winterisation capacity from the patent's description, which names severe cooling and a hexane suspension without one temperature"
+   ],
+   "control": "Vessel pressure, accumulator pressure, temperature and the two fraction timings. The record read gives optima for one configuration, about 400 to 450 psi, that sit below its own general range, which is a warning that the published box is not one process.",
+   "safety": "Flammable hydrocarbon at pressure, in a cold plant, alongside a high-pressure asphyxiant. The patent's own argument against the prior art is that conventional solvents raise toxicity and flammability concerns, and the route reduces rather than removes that.",
+   "patents": {
+    "note": "A 2023 patent, active on its face, from a producer rather than an equipment builder. Read the comparison it draws: it claims less crystalline acid against a 70 per cent butane, 30 per cent propane fresh-frozen system, which is the clearest published statement of what the pure hydrocarbon route does to a frozen feed.",
+    "examples": [
+     {
+      "number": "US 11,583,785 B2",
+      "title": "Systems and methods for cannabis extraction",
+      "assignee": "Cannacraft Inc",
+      "year": "2023",
+      "url": "https://patents.google.com/patent/US11583785"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the two fractions on your own feed and weigh both, because the published pair is one feed at one potency",
+    "Vary the blend across the claimed mole range and measure what each gives, since the hazard class and the product both move with it",
+    "Time the second fraction to exhaustion rather than to the published 20 hours",
+    "Assay the first fraction for what you actually wanted, because its value is the whole reason for the extra complexity"
+   ],
+   "sources": [
+    "us11583785"
+   ]
+  },
+  {
+   "id": "hydrocarbon-butane-propane",
+   "name": "Cold hydrocarbon extraction",
+   "summary": "Liquefied butane, propane or a blend is passed cold through a column of plant material, dissolves the resin almost completely, and is then boiled off and recovered. The route read runs the solvent at minus 20 to minus 75 F on material frozen beforehand, then winterises and purges under vacuum.",
+   "unit_ops": [
+    "sizing the material below about 0.7 inches",
+    "freezing at minus 10 to minus 50 F for at least 36 hours",
+    "loading onto a screen",
+    "chilled solvent pass",
+    "solvent recovery",
+    "winterisation",
+    "membrane filtration and activated carbon",
+    "vacuum purge",
+    "optional decarboxylation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The patent read is held by a cannabis extract company and describes a repeatable laboratory and production process. It names no plant, volume or customer.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 2,
+    "note": "The published numbers are all conditions and none is a yield. Solvent is 99 per cent pure liquid hydrocarbon at minus 20 to minus 75 F, about 45 minutes of contact at 45 pounds of pressure. Material is cut below 0.7 inches and spread on a 160 to 220 micron screen after at least 36 hours of freezing at minus 10 to minus 50 F. Winterisation is a cold ethanol wash or 48 hours of storage at minus 20 to minus 75 F, the wax taken out through a 20 micron membrane and then activated charcoal, followed by about 48 hours in a vacuum oven. Decarboxylation is 221 F for at least 15 minutes then 284 F for at least 45. Not one yield, recovery or purity figure appears in the record read, and no solvent-to-biomass ratio."
+   },
+   "strengths": [
+    "The most complete extraction of the resin fraction of any route here, which is why it survives its own hazard",
+    "A 45-minute contact time, against 20 hours for the chilled carbon dioxide route and a working day for a steam still",
+    "Cheap solvent and modest pressure, so the capital is a fraction of a supercritical plant's",
+    "The purge, winterisation and decarboxylation conditions are published in enough detail to be reproduced"
+   ],
+   "watch_outs": [
+    "This is a flammable plant and the whole engineering case is the hazard, not the process: a competing patent calls the solvent toxic and under pressure as its reason to exist",
+    "The 48-hour vacuum purge is the real bottleneck and it is downstream of a 45-minute extraction, so the asset that looks fast is not",
+    "The 36-hour pre-freeze puts a cold store in front of the plant",
+    "Residual solvent is the product's regulatory exposure and the record states a purge time but no residual limit or test"
+   ],
+   "failure_modes": [
+    "Purging to the clock rather than to an analysis, which is how residual solvent reaches a customer",
+    "Running the solvent warm to speed the pass and bringing wax and pigment with it",
+    "Treating the 20 micron membrane as the wax step when the record makes the 48-hour cold hold the wax step",
+    "Scaling column diameter without re-testing, because a deeper bed on the same screen is a different extraction"
+   ],
+   "control": "Solvent temperature, contact time, pressure, and then a sequence of fixed times and temperatures downstream. Nothing in the record is measured in line; every judgement is a hold time.",
+   "safety": "Flammable gas at pressure throughout, in a cold room, with a vacuum oven downstream. This is the route whose incident record is the reason the solventless and carbon dioxide routes are marketed at all. Nothing in the record read states a ventilation rate, a gas detection requirement or an area classification.",
+   "patents": {
+    "note": "A 2017 patent, active on its face, now held by a pharmaceutical assignee rather than its original owner. A change of assignee is worth reading as a commercial fact: the process was bought by someone with a different use for it.",
+    "examples": [
+     {
+      "number": "US 9,730,911 B2",
+      "title": "Cannabis extracts and methods of preparing and using same",
+      "assignee": "United Cannabis Corp (current assignee Nascent Pharma LLC)",
+      "year": "2017",
+      "url": "https://patents.google.com/patent/US9730911B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Assay residual solvent at the end of the published 48-hour purge rather than assuming it",
+    "Weigh the extract against the feed on your own material, since no yield is published anywhere in this route's record",
+    "Test whether the 36-hour pre-freeze earns its cold store by running a paired batch without it",
+    "Price the hazard before the plant, because the area classification and ventilation decide the building"
+   ],
+   "sources": [
+    "us9730911"
+   ]
+  },
+  {
+   "id": "cold-ethanol-wash",
+   "name": "Cold ethanol washing",
+   "summary": "Ethanol chilled well below freezing is contacted with the plant material for a few minutes to an hour, cold-filtered, and then stripped. The cold is the selectivity: the route's claim is that waxes and chlorophyll stay behind in the material rather than coming out and having to be removed later.",
+   "unit_ops": [
+    "drying and optional decarboxylation",
+    "chilling the solvent",
+    "agitated or sonicated contact",
+    "cold filtration or cold centrifugation",
+    "solvent recovery by evaporation",
+    "optional molecular distillation",
+    "solvent recirculation over fresh material"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The record read is a 2020 application from a listed wellness company, now ceased. It describes worked extractions at 10 g of flower and names no production plant.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 2,
+    "note": "Solvent is ethanol, acetone or ethyl acetate, any class 3 solvent, at about 0 to minus 80 C and preferably minus 20 to minus 50. Contact is up to 60 minutes, with 5 to 45, 10 to 30 and 10 to 20 minute ranges claimed and 10 or 30 minutes used. The worked ratio is 250 mL of solvent to 10 g of material, which is 25 to 1 by volume to weight and is the only solvent-to-feed ratio stated anywhere in this family. Filtration is cold, or a cold spin at 100 times gravity for 5 minutes. Solvent is reused over fresh material 2 to 10 times. The abstract claims extracts above 90 per cent cannabinoids and the description 75 to 99 per cent; the extraction-efficiency tables were beyond the fetch limit, so no recovery figure is held. Starting material was assayed at 10 per cent CBD plus acid and 5.6 per cent THC plus acid."
+   },
+   "strengths": [
+    "The cheapest and least hazardous solvent of the three solvent routes, and a food-grade one",
+    "A ratio is published, 25 to 1, which no other route in this family gives",
+    "The cold does the work that a separate winterisation step does elsewhere, so a unit operation is removed rather than moved",
+    "Solvent recirculates over fresh material 2 to 10 times, which is how the 25 to 1 ratio becomes affordable"
+   ],
+   "watch_outs": [
+    "25 to 1 is a lot of solvent to chill, recover and hold, and the chilling duty is the plant's energy bill",
+    "Minus 20 to minus 50 C on a working volume is a refrigeration problem, and the filtration has to happen at that temperature or the wax redissolves",
+    "Ethanol is polar and takes water-soluble material with it, which is why the route ends in a vacuum distillation at about 0.001 mbar",
+    "The recovery figures are the one thing the published record does not give, so the 90 per cent purity claim is about the extract and not about what fraction of the plant reached it"
+   ],
+   "failure_modes": [
+    "Letting the filtration warm, which puts the wax back into the extract and loses the route's entire advantage",
+    "Sizing the chiller for the vessel and not for the solvent inventory",
+    "Recirculating solvent past the point where the dissolved load changes the selectivity, with no published guidance on when that is",
+    "Reading the 90 per cent cannabinoid claim as a yield"
+   ],
+   "control": "Solvent temperature, contact time, and the temperature at which filtration happens. The record read measures the product by HPLC after the fact and controls nothing in line.",
+   "safety": "Flammable liquid in quantity at low temperature. Ethanol's hazard is ordinary and well understood, which is the route's commercial argument against the hydrocarbon and high-pressure routes, and the inventory at 25 to 1 is large.",
+   "patents": {
+    "note": "A ceased PCT application. A ceased application is a published method that binds nobody, and this one is unusually explicit: it states the ratio, the temperatures and the contact times that the granted patents in this family withhold.",
+    "examples": [
+     {
+      "number": "WO 2020/028992 A1",
+      "title": "Cold extraction method for cannabinoids and terpenes from cannabis by organic solvents",
+      "assignee": "Neptune Wellness Solutions Inc",
+      "year": "2020",
+      "url": "https://patents.google.com/patent/WO2020028992A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure recovery, not purity, because the published record gives the second and not the first",
+    "Run the filtration at minus 20 and at minus 50 and compare the wax in the extract, since that gap is the route's whole claim",
+    "Count how many recirculations the solvent survives on your material before selectivity moves",
+    "Measure the energy per kilogramme of feed, because the refrigeration is the cost this route trades for its safety"
+   ],
+   "sources": [
+    "wo2020028992"
+   ]
+  },
+  {
+   "id": "steam-distillation-and-continuous-hydrodistillation",
+   "name": "Steam distillation and continuous hydrodistillation",
+   "summary": "Steam is passed through plant material, carries the volatile oil over with it, and the two are condensed and separated. The route read is the continuous form: the plant is fed in and out of the still rather than loaded in batches, and about a third of the spent material is burned to raise the steam.",
+   "unit_ops": [
+    "chopping to 2 to 5 cm strands",
+    "continuous feed into the still",
+    "steam injection",
+    "condensation",
+    "oil and water separation",
+    "spent-material drying with waste heat",
+    "burning part of the spent material for steam"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The patent read is from a French essential-oil house and describes a worked installation on maritime pine at 1.5 tonnes an hour, with a claimed range of 1 to 2 tonnes an hour per still of 7.5 cubic metres useful capacity.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 25,
+    "waste_typical": 1,
+    "note": "This is the only route in the family with a real plant-scale number set. Steam at 500 kg/h and 100 C from the condenser; cooled water at 20 C; dryer air at about 40 to 60 C and optionally to 90; strands of 2 to 5 cm, 3 to 4 in the example; 1.5 t/h of green pine at 50 per cent moisture; 2.5 hours of residence in a 7.5 cubic metre still; 165 litres a minute of condenser liquid; and 2.1 kg of oil from 1.5 tonnes of pine. That last pair is the number worth carrying out of this family: the oil is about 0.14 per cent of the green feed. The patent separately claims a recovery that may reach and exceed 80 per cent against about 20 per cent for traditional processes, which is a recovery of the available oil and not a yield on feed. About a third of the extracted material is burned to supply the distillation energy. No operating pressure, bed depth or water-to-plant ratio is stated."
+   },
+   "strengths": [
+    "The oldest and cheapest route here, at atmospheric pressure with water as the solvent and no residue to declare",
+    "Continuous feed removes the load and unload cycle that the patent names as the batch route's labour cost",
+    "The waste stream is the fuel: a third of the spent plant raises the steam, so the energy is on site and already paid for",
+    "The condenser's latent heat is recovered rather than thrown away with cooling water, which the patent names as the batch route's second loss"
+   ],
+   "watch_outs": [
+    "Only the volatile fraction comes over, so everything non-volatile in the plant is unreachable by this route whatever you pay",
+    "0.14 per cent of green feed means the plant is a materials handling problem first and a chemistry problem second",
+    "The 80 per cent recovery claim is against traditional processes and is the patent's own, with no third-party measurement in the record",
+    "Heat changes the product: a competing patent's reason to exist is that steam distillation alters the material it extracts"
+   ],
+   "failure_modes": [
+    "Sizing the oil plant and not the biomass logistics, when 1.5 tonnes an hour of green feed is the real asset",
+    "Chopping outside the 2 to 5 cm band, finer packing the bed and coarser letting the steam past",
+    "Burning spent material that is too wet to burn, which is why the dryer and its 40 to 60 C air are part of the process",
+    "Reading a recovery claim as a yield, the single commonest error available in this family"
+   ],
+   "control": "Steam rate, residence time, strand size and the dryer air temperature. The patent reports the oil by its physical constants after the run, density 0.869 to 0.872 at 20 C, refractive index 1.475 to 1.482, ester index 3.6 to 8 and acid index 0.4 to 0.7, which is a specification and not a control.",
+   "safety": "Steam and a solid-fuel boiler. No flammable solvent and no pressure vessel, which is the route's standing argument. Milled dry plant material is combustible dust and the record read says nothing about it.",
+   "patents": {
+    "note": "A 1990 patent, expired since 2007, from an essential-oil producer. Expired means the continuous arrangement is free to copy; the patent is now a design document rather than a barrier, and it is the most detailed plant-scale document in this family.",
+    "examples": [
+     {
+      "number": "US 4,935,104 A",
+      "title": "Process for the continuous hydro-distillation of plants",
+      "assignee": "Biolandes (later Sevalandes, Biolandes Agro)",
+      "year": "1990",
+      "url": "https://patents.google.com/patent/US4935104A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure oil per tonne of your own green feed and compare it with the pine figure of about 0.14 per cent, because the number decides the plant's size",
+    "Establish how much of the available oil the still actually takes, since the 80 per cent claim is the patent's own",
+    "Test whether your spent material burns at the moisture the dryer leaves it at",
+    "Compare the distilled oil with a cold-route extract of the same material, to see what the heat cost you"
+   ],
+   "sources": [
+    "us4935104"
+   ]
+  },
+  {
+   "id": "cold-press-expression",
+   "name": "Cold pressing and expression",
+   "summary": "Oil held in surface glands is released mechanically, by rasping, pricking or pressing the peel, and washed off with water as an emulsion that is then separated. No heat and no solvent are involved at all, and for citrus oils this is effectively the only route in commercial use.",
+   "unit_ops": [
+    "fruit washing and grading",
+    "rasping or pricking the peel",
+    "water spray",
+    "emulsion collection",
+    "separation of oil from the aqueous phase",
+    "polishing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The patent read is a modular peel-oil machine from a major fruit-processing equipment builder, filed in Brazil and now held by a listed equipment group. Module count is stated to depend on project size and no capacity figure is given.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 20,
+    "waste_typical": 1,
+    "note": "The record read states no process number at all. No throughput, no roller or disc speed, no pressure, no water spray rate, no oil per tonne of fruit, no motor rating and no separation conditions. It names a motor and a motor reductor without ratings, four disc axes per set, two emulsion cells, two lateral collectors, and tank inclinations marked only as angles alpha and beta. This is the thinnest published record of any route in this family, and the silence is itself the finding: the one route that needs no chemistry publishes no chemistry, and a buyer sizing a peel-oil line gets nothing from the patent literature."
+   },
+   "strengths": [
+    "No solvent, no pressure and no heat, so the regulatory and safety position is the simplest available",
+    "The oil is the fresh oil: nothing in the route can change it, which is why the premium citrus trade uses nothing else",
+    "It is a bolt-on to an existing juice line, where the peel is already a waste stream",
+    "Modular by design, so capacity is added by repeating the unit rather than redesigning it"
+   ],
+   "watch_outs": [
+    "It reaches only what is in surface glands, so it is a route for a handful of botanicals and not a general method",
+    "The published record gives no number to plan against, so every figure has to come from the builder or from a trial",
+    "The earlier machines' failure list in the patent is instructive: a seal that limited shaft speed, graphite bearings that contaminated the emulsion, and manual disc cleaning with a high-pressure hose",
+    "Yield is set by the fruit and the setting of the discs, and nothing in the record says what either does"
+   ],
+   "failure_modes": [
+    "Taking the emulsion too wet or too dry, with no published guidance on either",
+    "Contaminating the oil from the machine itself, the failure the patent names in its own prior art",
+    "Setting the discs to raise yield and taking peel solids into the emulsion",
+    "Scaling by adding modules without re-checking the separation duty, which the record does not describe"
+   ],
+   "control": "Nothing in the record read. The patent describes a mechanical arrangement and names not one measured or set variable.",
+   "safety": "The safest route in the family: water, rotating machinery and a food plant. No pressure, no solvent, no heat.",
+   "patents": {
+    "note": "A 2008 patent, lapsed for unpaid maintenance fees in 2012, from a fruit-processing equipment builder. A lapsed equipment patent is free to build and, read as a document, its Background is more useful than its claims: it lists what broke on the machines before it.",
+    "examples": [
+     {
+      "number": "US 7,316,181 B2",
+      "title": "Machine to extract oil from fruit",
+      "assignee": "FMC Technologies do Brasil Ltda (current assignee JBT Marel Corp)",
+      "year": "2008",
+      "url": "https://patents.google.com/patent/US7316181B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the fruit and weigh the oil, because there is no published figure to start from",
+    "Assay the oil for machine contamination, which is the named historical failure",
+    "Measure water consumed per tonne of fruit, since the spray is the process and nobody publishes its rate",
+    "Compare pressed oil with a distilled oil of the same peel to price the quality premium the route exists for"
+   ],
+   "sources": [
+    "us7316181"
+   ]
+  },
+  {
+   "id": "solventless-mechanical-coextrusion",
+   "name": "Solventless mechanical co-extrusion into a carrier",
+   "summary": "Plant material is milled and extruded together with an oil-bearing seed, so that the oil pressed out of the seed becomes the solvent and leaves the machine already carrying the extracted compounds. There is no separate extraction step and no solvent to recover, because the carrier is the product.",
+   "unit_ops": [
+    "blending flower or trim with oil-bearing seed",
+    "milling under heat and pressure",
+    "auger extrusion through a pressure zone",
+    "separation of oil from protein and fibre",
+    "collection of the loaded oil",
+    "handling the powder and fibre by-products"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "One patent from a single company, expired for unpaid fees. It describes one machine at about 100 mL a minute and names no installation.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 1,
+    "note": "The machine is a 1-foot by 4-inch auger at 60 rpm with a quarter-inch gap, six channels an inch deep, a 5 kW motor at 20 amps, up to 180 F and up to 150 psi. Throughput is about 100 mL a minute, which the record also gives as 7,000 mL an hour and about 220 litres a day. The feed is 7 to 10 per cent flower or trim with about 90 per cent seed, and the split out is about 30 per cent oil to 70 per cent protein and fibre. Target concentration is 30 mg/mL in a range of 10 to 40, and a bulk example is 10 kg of carrier to 1 kg of cannabis giving about 3 litres of oil. The by-products carry about 0.2 per cent in the powder and 1 to 2 per cent in the fibre, which is the only published statement in the family of what the waste stream is worth. No process time, no particle size and no purity figure."
+   },
+   "strengths": [
+    "No solvent at any point, so there is nothing to purge, recover, declare or set fire to",
+    "The product leaves the machine at its selling concentration rather than as a concentrate needing formulation",
+    "The route runs in one pass, where every solvent route runs an extraction and then a recovery",
+    "Two saleable by-products with stated active content, so the mass balance is more complete than any other route's here"
+   ],
+   "watch_outs": [
+    "Roughly 100 mL a minute is a small machine and the record gives no basis for a larger one",
+    "The concentration ceiling is set by the carrier, so a high-potency concentrate is simply not available from this route",
+    "180 F inside the extruder is heat, and this family's cold routes exist because heat costs volatiles",
+    "Expired for unpaid fees, which usually means nobody is paying to keep it, and that is worth reading before building a business on the method"
+   ],
+   "failure_modes": [
+    "Scaling the auger and finding the pressure zone does not scale with it",
+    "Taking the active into the fibre rather than the oil, where the record itself says 1 to 2 per cent of it goes",
+    "Running the blend outside 7 to 10 per cent flower, with no published behaviour either side",
+    "Assuming the heat is harmless because there is no solvent"
+   ],
+   "control": "Auger speed, the gap, the headspace in the secondary pressure zone, and temperature and pressure in the mill. All four are published as fixed settings rather than as ranges to control within.",
+   "safety": "Mechanical. A heated extruder at 150 psi and a 5 kW drive, with no flammable solvent and no pressure vessel. Milled plant material is combustible dust and the record is silent on it.",
+   "patents": {
+    "note": "A 2021 patent, expired for fee reasons, from a single-product company. Its Background is the most useful part of the record: it states that carbon dioxide processes may leave up to 20 per cent of the medicinal content unextracted, which is a competitor's figure for a competitor's route and the only recovery number any source in this family puts on the carbon dioxide route.",
+    "examples": [
+     {
+      "number": "US 11,098,023 B2",
+      "title": "Solvent-free THCA extraction process",
+      "assignee": "Tresvertol Inc",
+      "year": "2021",
+      "url": "https://patents.google.com/patent/US11098023B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure where the active goes across oil, powder and fibre, because the published split says a tenth of it leaves in the by-products",
+    "Push the flower fraction above 10 per cent and find where the machine stops working",
+    "Assay the volatile fraction before and after the 180 F pass",
+    "Run the machine for a shift to find the real throughput, since 100 mL a minute and 7,000 mL an hour are not the same number"
+   ],
+   "sources": [
+    "us11098023"
+   ]
+  },
+  {
+   "id": "microwave-assisted-extraction",
+   "name": "Microwave-assisted extraction",
+   "summary": "Microwave energy heats the water inside the plant's own cells until the cell walls burst, releasing the oil into a surrounding solvent that the microwaves barely heat. The disruption takes seconds rather than hours, and the solvent stays cool, which is the whole point.",
+   "unit_ops": [
+    "loading material and a microwave-transparent solvent",
+    "short microwave irradiation",
+    "optional repeat irradiations",
+    "filtration",
+    "vacuum evaporation of the solvent"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "The patent read is a government research patent with laboratory examples at 1 to 100 g of sample. No commercial installation is named in the record read.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 35,
+    "waste_typical": 1,
+    "note": "Power is 625 W in most examples, with 312.5, 620 and 750 W elsewhere and a claimed range of about 200 to 10,000 W, low end 50 to 200. Frequency is 2450 MHz in the examples and about 2,000 to 30,000 MHz claimed. Irradiation is typically 10 to 100 seconds, with examples at 9, 20, 30, 40, 50 and 60 seconds, three bursts of 15 seconds, and 2 to 3 minutes. Cell temperature reaches about 100 C while the extractant is kept cool. Solvent is 250 mL of hexane to 100 g of sample, 2.5 to 1, with a claimed range of about 1 to 1 up to 20 to 1 litres per kilogramme. Moisture is 25 to 90 per cent and the examples use 30, 80 and 90. Yields: peppermint 0.474, 0.343 and 0.296 per cent against about 0.3 per cent from 2 hours of steam distillation; garlic 1.5 per cent combined against 0.94 per cent from steam distillation. The patent also states a net revenue factor of 0.35 against 0.18, which is its own economic claim and not a measurement."
+   },
+   "strengths": [
+    "Seconds against hours: the record compares 20 seconds to 2 to 3 minutes of irradiation with 2 hours of steam distillation and 6 hours of Soxhlet",
+    "The solvent never gets hot, so the thermal damage that the steam route is criticised for does not happen",
+    "Moisture in the feed is the mechanism rather than a nuisance, so fresh material is the right feed",
+    "On the two botanicals measured it beat steam distillation on yield as well as time, which is rare in this family"
+   ],
+   "watch_outs": [
+    "It still needs a solvent, usually hexane, so the residue and the hazard are not removed, only shortened",
+    "A microwave cavity does not obviously scale: every published example is grammes, and the energy has to reach the middle of the bed",
+    "The claimed power range spans 200 to 10,000 W, which is not a design basis",
+    "Its solvent reduction is asserted and not quantified anywhere in the record read"
+   ],
+   "failure_modes": [
+    "Scaling the cavity and finding the centre of the charge never reaches the cell-bursting temperature",
+    "Drying the feed first and removing the mechanism, since the water inside the cell is what does the work",
+    "Irradiating too long and cooking what you came for, the failure the route was designed to avoid",
+    "Taking the net revenue factor as a cost model"
+   ],
+   "control": "Power, frequency, irradiation time and the solvent's transparency to the field. The record reports yields by weight after the run and controls nothing in line.",
+   "safety": "Microwave energy and a flammable solvent in the same vessel, which is a combination to engineer deliberately. The patent's own argument is against the flammability and ventilation hazards of conventional extraction, and it keeps a hexane charge.",
+   "patents": {
+    "note": "A 1995 patent, expired, assigned to a national environment ministry. A government research patent read as a document rather than a barrier: it publishes its comparisons against steam distillation and Soxhlet in the open, which a company patent would not.",
+    "examples": [
+     {
+      "number": "US 5,458,897 A",
+      "title": "Microwave-assisted extraction from materials containing organic matter",
+      "assignee": "Her Majesty the Queen in Right of Canada (Minister of Environment)",
+      "year": "1995",
+      "url": "https://patents.google.com/patent/US5458897A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the smallest cavity that will hold a kilogramme and see whether the yield advantage survives the step up from grammes",
+    "Measure solvent consumed per kilogramme and compare it with the cold ethanol route's published 25 to 1",
+    "Hold the feed at two moisture levels inside the 25 to 90 per cent band and measure what changes",
+    "Assay for thermal damage anyway, because the cells reach about 100 C even if the solvent does not"
+   ],
+   "sources": [
+    "us5458897"
+   ]
+  },
+  {
+   "id": "ultrasound-assisted-extraction",
+   "name": "Ultrasound-assisted extraction",
+   "summary": "Ultrasound is applied to a stirred suspension of plant material in water or solvent, and cavitation breaks the cell walls so that the actives come out at 30 to 40 C in half an hour instead of hours of boiling. The record read is a multi-herb preparation where the point is partly that the herbs are extracted together.",
+   "unit_ops": [
+    "drying and grinding to 2 to 12 mesh",
+    "suspension in water or solvent",
+    "ultrasonic treatment with stirring",
+    "optional second cycle",
+    "filtration",
+    "concentration"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "An abandoned US application from a pharmaceutical company, with worked examples at 180 g of herb. No installation named.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 1,
+    "note": "Frequency 15 to 50 kHz, preferably 20; power 500 to 2000 W, examples at 900 and 1800; temperature 25 to 60 C, preferably 30 to 40, examples starting at 40 and ending at 45; time 10 to 100 minutes, preferably 30, with 30 to 40 said to be enough; liquid to herb 1 to 1 up to 15 to 1 by weight, preferably 12 to 1; stirring 500 to 2000 rpm; herbs dried at 80 C for 5 hours, ground and sieved to 8 mesh. Two cycles were tested and about 75 per cent of the compounds came out in the first; the second extract was about 24 per cent of the first by peak area. Against boiling in water for 2 hours twice with 2200 mL per 180 g, total HPLC peak area was 258 per cent of the conventional method, with one marker 4.85 times, another 1.55 times and a third only 0.67 times. That last figure is the honest one: the conventional method made more of it by hydrolysing something else."
+   },
+   "strengths": [
+    "Water is an acceptable solvent here, which no other solvent route in this family manages",
+    "30 to 40 C against boiling, so the heat-labile fraction survives",
+    "Half an hour against two boils of two hours each, and the record says 75 per cent comes out in the first cycle",
+    "The comparison is published in detail, marker by marker, which is more than most records in this family offer"
+   ],
+   "watch_outs": [
+    "258 per cent of peak area is not 258 per cent of yield, and the record says so plainly: it is not a weight",
+    "One of the three markers came out lower than the conventional method, and the explanation is that heat created it rather than extracted it",
+    "Cavitation does not scale by making the vessel bigger: the energy density at the horn is the process",
+    "Abandoned for failure to respond to an office action, so the method is published and unprotected"
+   ],
+   "failure_modes": [
+    "Reading a peak-area ratio as a yield",
+    "Scaling the vessel and losing the cavitation field in the bulk",
+    "Running hotter than 45 C to speed it up and arriving back at the problem the route avoids",
+    "Assuming every marker improves, when the published set does not"
+   ],
+   "control": "Frequency, power, temperature, time and stirring speed. All five are published as ranges with a preferred value, and the product is measured by HPLC after the fact.",
+   "safety": "Ultrasound and, in the preferred form, water. The mildest solvent position of any assisted route here. Noise and local heating at the horn are the practical hazards and the record names neither.",
+   "patents": {
+    "note": "An abandoned 2009 application. Abandoned means free to use and also means nobody defended it; as with the ceased cold-ethanol application, the abandoned records in this family are the detailed ones, which is a pattern worth noticing when researching a process from patents.",
+    "examples": [
+     {
+      "number": "US 2010/0303974 A1",
+      "title": "Method of preparing an extract from multiple botanic herbs by an ultrasonic way under a low temperature",
+      "assignee": "Sheng-Pu Pharmaceutic Co., Ltd",
+      "year": "2010",
+      "url": "https://patents.google.com/patent/US20100303974A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Convert the published peak-area comparison into a weight yield on your own material before believing any of it",
+    "Measure each marker you care about, because the published set moved in both directions",
+    "Find the largest volume at which the cavitation field still reaches the bulk",
+    "Run the second cycle and decide whether 24 per cent of the first is worth the equipment time"
+   ],
+   "sources": [
+    "us20100303974"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The product is a citrus peel oil, or any oil held in surface glands on the outside of the material",
+   "prefer": "cold-press-expression",
+   "why": "Nothing else is used commercially for it, and no other route can leave the oil chemically untouched. Accept that you will get no process number from the patent literature and plan a trial instead."
+  },
+  {
+   "if": "The product is the volatile fraction only, the feed is a bulk agricultural crop, and the plant must run continuously",
+   "prefer": "steam-distillation-and-continuous-hydrodistillation",
+   "why": "It is the only route in the family with a published plant-scale number set, it runs at atmospheric pressure with water, and about a third of the spent feed raises its own steam. Size the biomass handling first: 1.5 tonnes an hour of green feed gave 2.1 kg of oil."
+  },
+  {
+   "if": "The extract must carry no solvent residue and will be sold into food or cosmetics",
+   "prefer": "supercritical-co2",
+   "why": "The regulatory position is the route's whole argument, and the selectivity is tunable by pressure and temperature on one plant. Price the pressure envelope before the process, and test whether wax and chlorophyll force a winterisation you had not budgeted."
+  },
+  {
+   "if": "You need the heavy resin fraction as completely as possible and can engineer a flammable plant",
+   "prefer": "hydrocarbon-butane-propane",
+   "why": "No route here takes the resin fraction as completely. The hazard is the engineering project, not the chemistry, and the 48-hour vacuum purge rather than the 45-minute extraction is the cycle time to plan around."
+  },
+  {
+   "if": "You want the resin fraction without a flammable plant and can wait",
+   "prefer": "cold-ethanol-wash",
+   "why": "The cold replaces the winterisation step rather than moving it, the solvent is food-grade and cheap, and a ratio is published, 25 to 1, which nothing else in this family gives. The refrigeration duty on that inventory is the cost you are accepting."
+  },
+  {
+   "if": "The volatile and the heavy fractions are both saleable and you want them separately from one charge",
+   "prefer": "liquid-co2-with-hydrocarbon-cosolvent",
+   "why": "It is the only route whose record states both fractions from one run, 72 g in the first half hour and 355 g over the following twenty hours from about 7 kg. Plan the asset around the twenty."
+  },
+  {
+   "if": "The compounds are heat-labile and the feed arrives fresh and wet",
+   "prefer": "microwave-assisted-extraction",
+   "why": "Water inside the cell is the mechanism, so wet feed is the right feed, and the published comparison beat steam distillation on both time and yield for peppermint and garlic. Prove the cavity scales past grammes before anything else."
+  },
+  {
+   "if": "Water must be the solvent and the actives are water-soluble",
+   "prefer": "ultrasound-assisted-extraction",
+   "why": "It is the only route here whose preferred solvent is water at 30 to 40 C, and about three quarters of the material comes out in the first thirty-minute cycle. Convert the published peak-area comparison into a weight yield before you believe it."
+  },
+  {
+   "if": "The product is a dosed oil at a modest concentration and you want no solvent at all",
+   "prefer": "solventless-mechanical-coextrusion",
+   "why": "The carrier oil is pressed out of a seed in the same machine, so the product leaves at its selling concentration and there is nothing to recover. The ceiling is the carrier, and about 100 mL a minute is the only throughput published."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Carbon dioxide consumed per kilogramme of feed, for any supercritical route",
+   "why_thin": "The supercritical patent read publishes pressures, temperatures, separator conditions and per-run extract weights and never once states how much carbon dioxide passed through the bed. That number sets the compressor, the recycle loop and most of the energy bill, and without it the route cannot be costed from the literature at all.",
+   "source": "us4632837"
+  },
+  {
+   "idea": "A yield figure of any kind for cold hydrocarbon extraction",
+   "why_thin": "The hydrocarbon patent publishes solvent purity, temperature, contact time, pressure, screen sizes, freeze times, membrane size, purge time and three decarboxylation steps, and not one yield, recovery or purity figure. The route most used for the resin fraction is the route with no published recovery.",
+   "source": "us9730911"
+  },
+  {
+   "idea": "Residual solvent after the published purge",
+   "why_thin": "The hydrocarbon route specifies about 48 hours in a vacuum oven and states no residual solvent limit and no test method. Purge time is the only published control on the product's main regulatory exposure.",
+   "source": "us9730911"
+  },
+  {
+   "idea": "Recovery, as against purity, for the cold ethanol route",
+   "why_thin": "The cold ethanol application claims extracts of 75 to 99 per cent cannabinoids and above 90 per cent in its abstract. Purity describes what came out; it says nothing about what fraction of the plant reached it, and the efficiency tables sit past the fetch limit.",
+   "source": "wo2020028992"
+  },
+  {
+   "idea": "Any process number at all for cold pressing",
+   "why_thin": "The peel-oil machine patent states no throughput, speed, pressure, water rate, oil per tonne, motor rating or separation condition. The only route in this family with no chemistry is the one with no published numbers, and a buyer sizing a line gets nothing from the patent record.",
+   "source": "us7316181"
+  },
+  {
+   "idea": "Specific energy per kilogramme of extract, for any route here",
+   "why_thin": "The fifth family running with this hole. The steam route states a steam rate and burns a third of the feed; the ethanol route chills a 25 to 1 inventory; the microwave route runs 625 W for seconds; and none of the five states energy per kilogramme of anything, so the routes cannot be compared on the cost that most distinguishes them.",
+   "source": "us4935104"
+  },
+  {
+   "idea": "How a microwave cavity or an ultrasonic field scales past the bench",
+   "why_thin": "Every worked example for both assisted routes is grammes to a few hundred grammes. Both mechanisms are local, at the cell for the microwave and at the horn for the ultrasound, and neither record says anything about reaching the middle of a bed or the bulk of a tank.",
+   "source": "us5458897"
+  },
+  {
+   "idea": "What the heat in a steam still or an extruder actually costs the product",
+   "why_thin": "Three separate records here give thermal damage as their reason to exist, and not one of them states a loss figure for the route it is replacing. The steam patent reports its oil's density and refractive index and no comparison with a cold extract of the same material.",
+   "source": "us5458897"
+  },
+  {
+   "idea": "A waste or rework figure per job change",
+   "why_thin": "No route in this family states what a change of botanical costs in cleaning, purge or lost product, although a multi-botanical plant is the usual commercial proposition and the supercritical route's whole selling point is that one plant runs many feeds.",
+   "source": "us4632837"
+  },
+  {
+   "idea": "The combustible dust position for milled plant material",
+   "why_thin": "Several routes mill or grind dry plant material, and the solventless route does it at 180 F in an extruder. Not one source in this family mentions dust at all, although the hazard is the subject of a national investigation body's own study.",
+   "source": "us11098023"
+  }
+ ],
+ "source_list": {
+  "us4632837": {
+   "title": "Process for the production of concentrated extracts from plants (US 4,632,837 A)",
+   "publisher": "SKW Trostberg AG, via Google Patents",
+   "date": "1986-12-30",
+   "url": "https://patents.google.com/patent/US4632837A/en"
+  },
+  "us11583785": {
+   "title": "Systems and methods for cannabis extraction (US 11,583,785 B2)",
+   "publisher": "Cannacraft Inc, via Google Patents",
+   "date": "2023-02-21",
+   "url": "https://patents.google.com/patent/US11583785"
+  },
+  "us9730911": {
+   "title": "Cannabis extracts and methods of preparing and using same (US 9,730,911 B2)",
+   "publisher": "United Cannabis Corp, via Google Patents",
+   "date": "2017-08-15",
+   "url": "https://patents.google.com/patent/US9730911B2/en"
+  },
+  "wo2020028992": {
+   "title": "Cold extraction method for cannabinoids and terpenes from cannabis by organic solvents (WO 2020/028992 A1)",
+   "publisher": "Neptune Wellness Solutions Inc, via Google Patents",
+   "date": "2020-02-13",
+   "url": "https://patents.google.com/patent/WO2020028992A1/en"
+  },
+  "us4935104": {
+   "title": "Process for the continuous hydro-distillation of plants (US 4,935,104 A)",
+   "publisher": "Biolandes, via Google Patents",
+   "date": "1990-06-19",
+   "url": "https://patents.google.com/patent/US4935104A/en"
+  },
+  "us7316181": {
+   "title": "Machine to extract oil from fruit (US 7,316,181 B2)",
+   "publisher": "FMC Technologies do Brasil Ltda, via Google Patents",
+   "date": "2008-01-08",
+   "url": "https://patents.google.com/patent/US7316181B2/en"
+  },
+  "us11098023": {
+   "title": "Solvent-free THCA extraction process (US 11,098,023 B2)",
+   "publisher": "Tresvertol Inc, via Google Patents",
+   "date": "2021-08-24",
+   "url": "https://patents.google.com/patent/US11098023B2/en"
+  },
+  "us5458897": {
+   "title": "Microwave-assisted extraction from materials containing organic matter (US 5,458,897 A)",
+   "publisher": "Her Majesty the Queen in Right of Canada (Minister of Environment), via Google Patents",
+   "date": "1995-10-17",
+   "url": "https://patents.google.com/patent/US5458897A/en"
+  },
+  "us20100303974": {
+   "title": "Method of preparing an extract from multiple botanic herbs by an ultrasonic way under a low temperature (US 2010/0303974 A1)",
+   "publisher": "Sheng-Pu Pharmaceutic Co., Ltd, via Google Patents",
+   "date": "2010-12-02",
+   "url": "https://patents.google.com/patent/US20100303974A1/en"
+  }
+ }
+}

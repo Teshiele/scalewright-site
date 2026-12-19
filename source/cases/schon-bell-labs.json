@@ -71,6 +71,12 @@
  ],
  "sources": [
   {
+   "title": "Report of the Investigation Committee on the Possibility of Scientific Misconduct in the Work of Hendrik Schon and Coauthors",
+   "publisher": "Investigation Committee for Bell Labs (M. R. Beasley, chair; S. Datta, H. Kogelnik, H. Kroemer, D. Monroe)",
+   "date": "2002-09",
+   "url": "https://w.astro.berkeley.edu/~kalas/ethics/documents/schoen.pdf"
+  },
+  {
    "title": "September 2002: Schön scandal report",
    "publisher": "American Physical Society (APS News)",
    "date": "2022-08-01",
@@ -83,6 +89,10 @@
    "url": "https://www.nature.com/articles/419419a"
   }
  ],
- "checked": "2026-12-16",
- "gate_note": "The lab claim never reached a pilot decision: an independent committee found the underlying data had been falsified."
+ "checked": "2026-12-19",
+ "gate_note": "The lab claim never reached a pilot decision: an independent committee found the underlying data had been falsified.",
+ "metrics": {
+  "nameplate": "never",
+  "note": "From the Beasley Committee's own report of September 2002, commissioned by Bell Labs management in late May 2002 on a charge signed by the senior vice-president for physical sciences research. THE COUNTS: allegations covering 25 PAPERS AND 20 CO-AUTHORS, reduced to 24 final allegations in three groups - data substitution, unrealistic precision, and results contradicting known physics - of which 16 WERE FOUND TO CONSTITUTE SCIENTIFIC MISCONDUCT. Two had no clear link to a publication and six were troubling without compelling evidence. The papers run 1998 to 2001 and amount to LESS THAN A QUARTER of the first author's own first-author output over five years, which is the proportion worth remembering: most of the work was not challenged. THE DECISIVE FINDING FOR ANYONE DOING DILIGENCE IS THAT THE EVIDENCE WAS GONE. Virtually all primary electronic data files had been deleted, said to be for want of storage on an old computer although other backups existed; the surviving records are secondary processed data, not systematically kept; laboratory records were not systematically maintained; and NO WORKING DEVICE REMAINED, the non-working ones having been damaged, lost in transit or discarded. So the committee could neither confirm nor refute the physical claims - a misconduct finding and an open scientific question at the same time. AND THE MECHANISM IS THE ONE A SCALE-UP TEAM SHOULD TEST FOR: one person fabricated the devices, took most of the measurements and processed nearly all the figures, and the key results were WITNESSED BY NO CO-AUTHOR OR COLLEAGUE. No co-author was found to have committed misconduct or to have worked outside accepted norms. Two experts told the committee the results looked credible precisely because they contained subtle features outsiders found hard to fake. No cost, headcount or facility figure is in the report, so none is coded."
+ }
 }

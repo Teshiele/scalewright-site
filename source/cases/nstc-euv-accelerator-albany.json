@@ -1,0 +1,109 @@
+{
+ "slug": "nstc-euv-accelerator-albany",
+ "title": "The EUV Accelerator at Albany: USD 825 million of shared pilot capacity, and no published capacity",
+ "org": "Natcast and NY CREATES, under the CHIPS for America programme",
+ "tech": "A shared extreme ultraviolet lithography research and pilot facility, standard numerical aperture now and high numerical aperture to follow",
+ "sector": "semis",
+ "country": "United States",
+ "years": "2023-2026",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "timing",
+  "financing",
+  "partner"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The United States decided that the step every advanced chip process now turns on - extreme ultraviolet lithography - should be available to firms that cannot buy a scanner, and committed an estimated USD 825 million to put it inside an existing complex at Albany rather than build a new one. The decision was announced on a nonbinding memorandum of understanding, with a ten-year contract still subject to due diligence and negotiation; operations began on 1 July 2025 and the ribbon was cut on 14 July. What the public record does not carry is any measure of what the facility can actually do for a user: no wafer size, no scanner count, no cleanroom area of its own, no throughput, no permanent staff number and no price. High numerical aperture, the capability the next process generation needs, is still expected in 2026.",
+ "timeline": [
+  [
+   "December 2023",
+   "A USD 10 billion public-private partnership for the Albany NanoTech expansion is announced; New York State's own investment in the expansion is given as USD 1 billion."
+  ],
+  [
+   "31 October 2024",
+   "Commerce announces NY CREATES' Albany NanoTech Complex as the site of the CHIPS for America EUV Accelerator, an estimated USD 825 million federal investment, on a nonbinding memorandum of understanding with a ten-year final contract still subject to due diligence and negotiation. Standard NA EUV is expected in 2025 and High NA EUV in 2026."
+  ],
+  [
+   "1 July 2025",
+   "Operations begin."
+  ],
+  [
+   "14 July 2025",
+   "Ribbon-cutting. Standard NA EUV tools are available; High NA EUV is still expected in 2026, with an ASML EXE:5200 scanner bought by the state for a separate High NA EUV Center."
+  ],
+  [
+   "2026",
+   "High NA EUV expected, on the schedule published at announcement and unchanged at opening."
+  ]
+ ],
+ "lessons": [
+  "A shared facility is a pilot line with a membership list, and the thing a user needs to know - what it can run and what it costs - need not be published at all.",
+  "A nonbinding memorandum and a ten-year contract subject to negotiation are an intention, not a commitment, and the announcement that carries the money may carry neither.",
+  "Putting a first-of-a-kind capability inside an existing complex buys time and borrows the host's numbers: the cleanroom area in the press release belongs to another building.",
+  "An opening is not a capability: the tool the next generation of users came for was still a year away on the day the ribbon was cut.",
+  "When a facility exists so that others can use it, the absence of a published throughput, wafer size or access price is the first thing a prospective user should ask about."
+ ],
+ "questions": [
+  "If we were to use this facility, what wafer size and what throughput could we get, and at what price?",
+  "Is the money we are counting on committed, or is it an estimate under a memorandum still being negotiated?",
+  "Which of the capabilities announced exists today and which is a date?",
+  "Whose cleanroom, whose staff and whose tools are in the figures we are quoting?",
+  "If the high numerical aperture tool slips a year, what does that do to our own process schedule?"
+ ],
+ "lesson": "A shared facility is a pilot line with a membership list, and the thing a user needs to know - what it can run and what it costs - need not be published at all.",
+ "chapters": [
+  2,
+  5,
+  10
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "extreme ultraviolet lithography",
+  "EUV",
+  "high numerical aperture",
+  "ASML EXE:5200",
+  "CHIPS for America",
+  "National Semiconductor Technology Center",
+  "Natcast",
+  "NY CREATES",
+  "Albany NanoTech",
+  "shared pilot line",
+  "open access facility",
+  "wafer fab"
+ ],
+ "sources": [
+  {
+   "title": "Biden-Harris Administration Announces NY CREATES' Albany NanoTech Complex as Site of CHIPS for America EUV Accelerator",
+   "publisher": "US Department of Commerce, National Institute of Standards and Technology",
+   "date": "2024-10-31",
+   "url": "https://www.nist.gov/news-events/news/2024/10/biden-harris-administration-announces-ny-creates-albany-nanotech-complex"
+  },
+  {
+   "title": "Governor Hochul Announces Grand Opening of NSTC EUV Accelerator at NY CREATES' Albany NanoTech Complex",
+   "publisher": "Office of the Governor of New York State",
+   "date": "2025-07-14",
+   "url": "https://www.governor.ny.gov/news/governor-hochul-announces-grand-opening-nstc-euv-accelerator-ny-creates-albany-nanotech"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A gate B case about somebody else's pilot line: the facility exists so that firms which cannot reach gate B alone can reach it, and the published record gives a prospective user no capacity, no access price and no throughput to plan against.",
+ "metrics": {
+  "public_money": "yes",
+  "note": "NO DESIGN RATE IS PUBLISHED, so no nameplate value is coded although the facility is operating. An estimated USD 825 million of proposed federal investment under CHIPS for America, announced 31 October 2024 on a NONBINDING memorandum of understanding, with a final contract of a stated ten-year term still subject to due diligence and negotiation; the opening release of 14 July 2025 states the federal side will invest at least USD 825 million. New York State's investment in the Albany NanoTech expansion is given as USD 1 billion, inside a USD 10 billion public-private partnership announced in December 2023; these are the expansion's figures, not the Accelerator's, so they are not added together here. NY CREATES' 'more than USD 25 billion invested' since its founding is a historical figure, not matching funds. Jobs: about 500 to 600 union construction jobs at prevailing wage over a two-year construction phase; NO PERMANENT OPERATING HEADCOUNT IS GIVEN. Capacity is coded unknown because nothing that measures it is published: no wafer size, no scanner count, no throughput, no cleanroom area belonging to the Accelerator itself (the 'more than 50,000 square feet of cleanroom space' cited at the opening is in the NanoFab Reflection building), no operating cost and no access price. Equipment: standard numerical aperture EUV tools available from 1 July 2025; high numerical aperture expected in 2026, with an ASML EXE:5200 High NA scanner bought by New York State for a separate High NA EUV Center rather than for the Accelerator. No final contract value is published, so no cost figure is coded: an estimated federal investment under a memorandum is not a project cost."
+ }
+}

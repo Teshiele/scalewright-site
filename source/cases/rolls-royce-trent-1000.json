@@ -27,26 +27,32 @@
  "timeline": [
   [
    "2016",
-   "Durability problems in service; inspections and groundings begin."
+   "Durability problems appear in service; inspections and groundings begin."
   ],
   [
-   "2018",
-   "More problems found; many 787s on the ground."
+   "24 April 2018",
+   "The FAA issues AD 2018-08-02 on eleven Trent 1000 -2 model variants after reports of intermediate-pressure compressor rotor blade separations that caused engine failures. Stage 1 blades to be inspected within 80 flight cycles and then every 200; stage 2 blades and dovetail posts on a schedule that depends on cycles since new and on whether the engine flies extended-range operations, repeating every 80 cycles. 28 engines on United States registered aircraft."
+  ],
+  [
+   "23 July 2018",
+   "The FAA issues AD 2018-13-07 on the six earlier Trent 1000 variants after cracks are found in the same blades. Inspection within 30 or 60 days by serial-number group, or at the next shop visit, with any cracked part replaced before further flight. ZERO engines on United States registered aircraft."
   ],
   [
    "November 2019",
-   "Cost estimate rises to £2.4 billion; final blade fix pushed to 2021."
+   "The company's cost estimate rises to GBP 2.4 billion for 2017 to 2023 and the final blade fix is pushed to 2021."
   ]
  ],
  "lessons": [
   "Durability shows up only after thousands of hours in real service; plan for it.",
-  "Each new variant can carry a new problem even in a proven family.",
-  "In-service fixes cost far more than finding problems in testing."
+  "Each new variant can carry a new problem even in a proven family, and the regulator may have to write a separate directive for each.",
+  "In-service fixes cost far more than finding problems in testing.",
+  "A regulator prices the inspection, not the consequence: the same failure that cost the manufacturer billions cost United States operators fourteen thousand dollars in directed work."
  ],
  "questions": [
   "What in our product wears out, and how long have we really tested it?",
   "Which changes in this version are untested in the field?",
-  "What will an in-service fix cost compared with more testing now?"
+  "What will an in-service fix cost compared with more testing now?",
+  "Which of our variants is a regulator most likely to write a directive against first, and is it the one with the most units in service?"
  ],
  "lesson": "Durability shows up only after thousands of hours in real service.",
  "chapters": [
@@ -69,16 +75,22 @@
  ],
  "sources": [
   {
+   "title": "Airworthiness Directives; Rolls-Royce plc Turbofan Engines (AD 2018-08-02, Amendment 39-19255, docket FAA-2018-0314)",
+   "publisher": "Federal Aviation Administration, Department of Transportation",
+   "date": "2018-04-24",
+   "url": "https://www.federalregister.gov/documents/2018/04/24/2018-08602/airworthiness-directives-rolls-royce-plc-turbofan-engines"
+  },
+  {
+   "title": "Airworthiness Directives; Rolls-Royce plc Turbofan Engines (AD 2018-13-07, Amendment 39-19319, docket FAA-2018-0590)",
+   "publisher": "Federal Aviation Administration, Department of Transportation",
+   "date": "2018-07-23",
+   "url": "https://www.federalregister.gov/documents/2018/07/23/2018-15668/airworthiness-directives-rolls-royce-plc-turbofan-engines"
+  },
+  {
    "title": "Rolls-Royce takes another £1 billion hit to fix problem engine",
    "publisher": "CNBC",
    "date": "2019-11-07",
    "url": "https://www.cnbc.com/2019/11/07/rolls-royce-takes-another-1-billion-hit-to-fix-problem-engine.html"
-  },
-  {
-   "title": "Trent 1000 durability: an illustrated guide",
-   "publisher": "Rolls-Royce",
-   "date": "",
-   "url": "https://www.rolls-royce.com/trent-1000-durability.aspx"
   },
   {
    "title": "Trent 1000 fix ranks top priority for Rolls-Royce",
@@ -90,6 +102,7 @@
  "checked": "2026-12-15",
  "gate_note": "In service at scale, parts wore out faster than designed.",
  "metrics": {
-  "note": "Estimated cost of fixes £2.4 billion for 2017–2023 (November 2019)."
+  "public_money": "no",
+  "note": "Company estimate of GBP 2.4 billion for fixes across 2017 to 2023, stated November 2019. Sterling, not converted, so no USD cost metric is coded, and it is a forward estimate across seven years rather than a completed project cost. THE TWO AIRWORTHINESS DIRECTIVES PRICE SOMETHING QUITE DIFFERENT AND THE CONTRAST IS THE POINT: AD 2018-08-02 estimates 6 work-hours at USD 85 an hour, so USD 510 an engine, USD 0 in parts and USD 14,280 across the 28 affected engines on United States registered aircraft; AD 2018-13-07 estimates 20 work-hours, so USD 1,700 an engine, and USD 0 on United States operators because NOT ONE affected engine was on the United States register. A directive's cost estimate is the cost of the directed inspection to the operators in that jurisdiction, and it is not the cost of the failure - do not read the two as comparable. Neither directive states a number of cracked blades found, a failure rate, a time on wing or a fleet size beyond the United States register, and neither states a redesign cost."
  }
 }

@@ -1,0 +1,126 @@
+{
+ "slug": "aquabounty-aquadvantage-salmon",
+ "title": "AquaBounty: twenty years to an approval, and then a cost model nobody had",
+ "org": "AquaBounty Technologies, Inc.",
+ "tech": "AquAdvantage Salmon, a growth-enhanced Atlantic salmon raised in land-based recirculating aquaculture systems",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "1995-2024",
+ "stage": "first-plant",
+ "gate": "A",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "policy",
+  "unit-economics",
+  "financing",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "scientist"
+ ],
+ "topics": [
+  "money",
+  "customers",
+  "safety"
+ ],
+ "summary": "AquaBounty opened an investigational file with the US Food and Drug Administration in 1995 and was approved in 2015: twenty years at a regulatory gate for the first genetically engineered animal cleared for food in the United States. It then spent nine more years proving it could not finance the farm. By the end of 2023 it had lost about 221 million dollars since incorporation, its Ohio grow-out farm was about 30 per cent built at an estimate of 485 to 495 million dollars with construction paused, and in April 2024 it closed the Indiana farm. The science was never the thing that failed.",
+ "timeline": [
+  [
+   "1995",
+   "Investigational New Animal Drug file opened with the FDA."
+  ],
+  [
+   "through 2010",
+   "Study submissions phased to the FDA."
+  ],
+  [
+   "19 November 2015",
+   "FDA issues the approval letter for NADA 141-454."
+  ],
+  [
+   "October 2022",
+   "Toledo-Lucas County Port Authority approves up to 425 million dollars of municipal bonds for the Ohio farm."
+  ],
+  [
+   "July 2023",
+   "Construction of the Ohio farm paused while financing is sought, at about 30 per cent complete."
+  ],
+  [
+   "31 December 2023",
+   "Cumulative net losses about 221 million dollars; cash and restricted cash 9.2 million; 104 staff; going-concern doubt stated."
+  ],
+  [
+   "February 2024",
+   "Plan announced to sell the Indiana operations."
+  ],
+  [
+   "April 2024",
+   "The Albany, Indiana facility is closed."
+  ],
+  [
+   "27 September 2024",
+   "FDA issues the final amended Environmental Assessment and a Finding of No Significant Impact; the 2015 approval stands."
+  ]
+ ],
+ "lessons": [
+  "A twenty-year approval is not a moat if the cost of the first commercial plant was never established while you waited.",
+  "The regulator can clear the product and leave every scale question untouched: approval says the fish is safe, not that the farm pays.",
+  "A grant or bond authorisation is permission to borrow, not money in the bank."
+ ],
+ "questions": [
+  "What will the first commercial-scale facility cost, and when did we last update that number?",
+  "If approval arrives tomorrow, is the plant financed in its slow case?",
+  "Are we treating an authorisation to issue debt as funding?"
+ ],
+ "lesson": "A twenty-year approval is not a moat if the cost of the first commercial plant was never established while you waited.",
+ "chapters": [
+  1,
+  3,
+  9
+ ],
+ "tools": [
+  "tea",
+  "diligence",
+  "decision-paper"
+ ],
+ "keywords": [
+  "genetically engineered salmon",
+  "AquAdvantage",
+  "recirculating aquaculture",
+  "NADA",
+  "FDA approval",
+  "going concern",
+  "grow-out farm",
+  "land-based aquaculture"
+ ],
+ "sources": [
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended December 31, 2023",
+   "publisher": "AquaBounty Technologies, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2024-03-29",
+   "url": "https://sec.gov/Archives/edgar/data/1603978/000160397824000013/aqb-20231231x10k.htm"
+  },
+  {
+   "title": "Summary Response to Public Comments on the November 2022 AquAdvantage Salmon Draft Amended Environmental Assessment",
+   "publisher": "US Food and Drug Administration, Center for Veterinary Medicine",
+   "date": "2024-09-27",
+   "url": "https://www.fda.gov/media/181568/download"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "Coded at gate A because the question that killed it is gate A's own: an honest list of what changes with scale, and a first cost model. The fish worked; the half-billion-dollar grow-out farm behind it was never costed while the twenty years of approval ran.",
+ "metrics": {
+  "cost_plan_usd_m": 490.0,
+  "capital_raised_usd_m": 221.0,
+  "delay_years": 20,
+  "nameplate": "not-built",
+  "note": "The Ohio grow-out farm is designed for 10,000 metric tons a year and was never completed, so nameplate is recorded as not built. TWO DATES TWENTY YEARS APART, BOTH FROM PRIMARY RECORDS, ARE THE CASE. The company's 10-K says it opened an Investigational New Animal Drug file with the FDA in 1995, with study submissions phased through 2010, and that the FDA issued the approval letter for NADA 141-454 on 19 November 2015. THE MONEY, from the same filing: cumulative net losses of about 221 million dollars from incorporation through 31 December 2023 - recorded above as capital_raised because the filing states no separate raise total and this is spend, not raise. Cash, equivalents and restricted cash at that date 9.2 million dollars. Non-affiliate market value at 30 June 2023 about 27.0 million. A 4 million dollar term loan. THE PLANT: the Ohio grow-out farm is 10,000 metric tons a year at an estimate of 485 to 495 million dollars, about 30 per cent complete with construction paused since July 2023; cost_plan_usd_m above is the midpoint of that range and THE PLANT WAS NEVER FINISHED, so it is not a cost. Up to 425 million dollars of municipal bonds were approved by the Toledo-Lucas County Port Authority in October 2022, which is an authorisation to issue debt and not money received. Egg output is stated as over 10 million eyed eggs a year against a target of 30 million. Staff at 31 December 2023: 104, of whom 82 in farm operations, 6 in research and technical support and 16 corporate. NO CAPACITY IN TONNES IS STATED FOR THE INDIANA FARM, no cost per kilogramme of fish, no harvest volume and no price achieved. The FDA record adds that containment is a condition of use, that a court did not vacate the 2015 approval, and that the Albany, Indiana facility closed in April 2024. The FDA summary response itself carries no printed publication date; the date recorded here is the date it states for the final amended Environmental Assessment and Finding of No Significant Impact."
+ }
+}

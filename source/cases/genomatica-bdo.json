@@ -1,102 +1,128 @@
 {
-  "slug": "genomatica-bdo",
-  "title": "Genomatica: bio-based BDO licensed into a commercial plant",
-  "org": "Genomatica (now Geno) with Novamont",
-  "tech": "Engineered E. coli fermentation of sugar to 1,4-butanediol (BDO)",
-  "sector": "synbio",
-  "country": "United States and Italy",
-  "years": "2008–2016",
-  "stage": "first-plant",
-  "gate": "D",
-  "gates_at_risk": [],
-  "outcome": "scaled",
-  "failures": [
-    "what-went-right",
-    "partner"
+ "slug": "genomatica-bdo",
+ "title": "Genomatica: bio-based BDO licensed into a commercial plant",
+ "org": "Genomatica (now Geno) with Novamont",
+ "tech": "Engineered E. coli fermentation of sugar to 1,4-butanediol (BDO)",
+ "sector": "synbio",
+ "country": "United States and Italy",
+ "years": "2008–2017",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "partner"
+ ],
+ "roles": [
+  "cto-founder",
+  "scientist",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "ip",
+  "money"
+ ],
+ "summary": "Genomatica engineered a microbe to make 1,4-butanediol, a large-volume chemical used in plastics and fibres, from sugar. Instead of building its own first plant, it proved the process at demonstration scale in a partner’s facility and licensed it. Novamont built a commercial plant in Italy using the process, opening in 2016 with a capacity of about 30,000 tonnes a year, and BASF also took a licence.",
+ "timeline": [
+  [
+   "2008",
+   "Genomatica reports a microbe that makes BDO directly from sugar."
   ],
-  "roles": [
-    "cto-founder",
-    "scientist",
-    "engineer",
-    "investor"
+  [
+   "2012",
+   "Runs the process at demonstration scale in an existing partner fermentation plant in the US, producing thousands of tonnes."
   ],
-  "topics": [
-    "ip",
-    "money"
+  [
+   "2012–2013",
+   "Forms a joint venture with Novamont for an industrial plant in Italy and licenses the process to BASF."
   ],
-  "summary": "Genomatica engineered a microbe to make 1,4-butanediol, a large-volume chemical used in plastics and fibres, from sugar. Instead of building its own first plant, it proved the process at demonstration scale in a partner’s facility and licensed it. Novamont built a commercial plant in Italy using the process, opening in 2016 with a capacity of about 30,000 tonnes a year, and BASF also took a licence.",
-  "timeline": [
-    [
-      "2008",
-      "Genomatica reports a microbe that makes BDO directly from sugar."
-    ],
-    [
-      "2012",
-      "Runs the process at demonstration scale in an existing partner fermentation plant in the US, producing thousands of tonnes."
-    ],
-    [
-      "2012–2013",
-      "Forms a joint venture with Novamont for an industrial plant in Italy and licenses the process to BASF."
-    ],
-    [
-      "2016",
-      "Novamont opens the commercial plant at Bottrighe, Italy."
-    ]
+  [
+   "1 January 2014",
+   "The BIO-QED demonstration project starts, coordinated by Novamont with thirteen participants, EUR 9,114,812.20 of total cost and EUR 5,335,158.39 from the EU."
   ],
-  "lessons": [
-    "Use an existing fermentation plant for your demonstration run instead of building one.",
-    "Licensing lets the technology scale on someone else’s balance sheet.",
-    "Pick a partner who already sells into the market for the product."
+  [
+   "2016",
+   "Novamont opens the commercial plant at Bottrighe, Italy."
   ],
-  "questions": [
-    "Could an existing plant run our demonstration campaign?",
-    "Who could build and own our first commercial plant, and what would they need from us?",
-    "What performance guarantees can we stand behind in a licence?"
-  ],
-  "lesson": "Licensing lets the technology scale on someone else’s balance sheet.",
-  "chapters": [
-    22,
-    7,
-    9
-  ],
-  "tools": [
-    "decision-paper"
-  ],
-  "keywords": [
-    "synthetic biology",
-    "BDO",
-    "butanediol",
-    "fermentation",
-    "E. coli",
-    "licensing",
-    "Novamont",
-    "BASF",
-    "bio-based chemicals",
-    "Italy"
-  ],
-  "sources": [
-    {
-      "title": "Novamont opens world’s first commercial plant for bio-production of a major intermediate chemical",
-      "publisher": "BioSpace",
-      "date": "2016",
-      "url": "https://www.biospace.com/novamont-opens-world-s-first-commercial-plant-for-bio-production-of-a-major-intermediate-chemical"
-    },
-    {
-      "title": "Novamont opens commercial-scale facility for bio-based BDO",
-      "publisher": "Chemical Engineering",
-      "date": "2016",
-      "url": "https://chemengonline.com/novamont-opens-commercial-scale-facility-for-bio-based-bdo"
-    },
-    {
-      "title": "Mater-Biotech: the world’s first industrial plant dedicated to the production of bio-butanediol",
-      "publisher": "Novamont",
-      "date": "2016-09-29",
-      "url": "https://www.novamont.com/eng/read-press-release/mater-biotech/"
-    }
-  ],
-  "checked": "2026-12-15",
-  "gate_note": "The first-plant risk was shared with a licensee that already knew the market.",
-  "metrics": {
-    "note": "Mater-Biotech, Bottrighe (Rovigo), Italy: Novamont states an investment of over EUR 100 million (not converted, the source gives euro) in a plant converted from an abandoned factory, with a capacity of 30,000 tonnes a year of bio-butanediol “when fully operational” and around seventy people employed directly. The official opening was 30 September 2016 (Novamont press release, 29 September 2016). The capacity is a design figure at opening, not a measured output, and no construction start date or cost breakdown is published, so no cost or schedule figure is coded."
+  [
+   "31 December 2017",
+   "BIO-QED closes, having taken bio-BDO fermentation through 500 litres, 1, 10 and 20 cubic metres and quantified the titre and yield lost at each step."
+  ]
+ ],
+ "lessons": [
+  "Use an existing fermentation plant for your demonstration run instead of building one.",
+  "Licensing lets the technology scale on someone else's balance sheet.",
+  "Pick a partner who already sells into the market for the product.",
+  "Measure what each scale step costs you in titre and yield, and publish it to yourself: a few per cent per step is the difference between a plant that pays and one that does not.",
+  "The scale penalty is not monotonic, so a good result at one vessel size does not predict the next."
+ ],
+ "questions": [
+  "Could an existing plant run our demonstration campaign?",
+  "Who could build and own our first commercial plant, and what would they need from us?",
+  "What performance guarantees can we stand behind in a licence?",
+  "What did we lose in titre and in yield at each vessel size, and do the two move together?",
+  "Which impurity in the cheaper feedstock stops the organism, and can the feedstock be specified free of it?"
+ ],
+ "lesson": "Licensing lets the technology scale on someone else’s balance sheet.",
+ "chapters": [
+  22,
+  7,
+  9
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "synthetic biology",
+  "BDO",
+  "butanediol",
+  "fermentation",
+  "E. coli",
+  "licensing",
+  "Novamont",
+  "BASF",
+  "bio-based chemicals",
+  "Italy"
+ ],
+ "sources": [
+  {
+   "title": "BIO-QED: Quod Erat Demonstrandum - large scale demonstration for the bio-based bulk chemicals BDO and IA aiming at cost reduction and improved sustainability (project 613941)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2022-02-10",
+   "url": "https://cordis.europa.eu/project/id/613941"
+  },
+  {
+   "title": "BIO-QED, project 613941: reporting",
+   "publisher": "CORDIS, European Commission",
+   "date": "2018-07-26",
+   "url": "https://cordis.europa.eu/project/id/613941/reporting"
+  },
+  {
+   "title": "Novamont opens world’s first commercial plant for bio-production of a major intermediate chemical",
+   "publisher": "BioSpace",
+   "date": "2016",
+   "url": "https://www.biospace.com/novamont-opens-world-s-first-commercial-plant-for-bio-production-of-a-major-intermediate-chemical"
+  },
+  {
+   "title": "Novamont opens commercial-scale facility for bio-based BDO",
+   "publisher": "Chemical Engineering",
+   "date": "2016",
+   "url": "https://chemengonline.com/novamont-opens-commercial-scale-facility-for-bio-based-bdo"
+  },
+  {
+   "title": "Mater-Biotech: the world’s first industrial plant dedicated to the production of bio-butanediol",
+   "publisher": "Novamont",
+   "date": "2016-09-29",
+   "url": "https://www.novamont.com/eng/read-press-release/mater-biotech/"
   }
+ ],
+ "checked": "2026-12-15",
+ "gate_note": "The first-plant risk was shared with a licensee that already knew the market.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "partly",
+  "note": "THE SCALE LADDER IS THE REASON THIS CASE MATTERS AND IT IS PUBLISHED TO THE DECIMAL PLACE. BIO-QED took 1,4-bio-BDO fermentation through 500 litres, 1 cubic metre, 10 cubic metres and 20 cubic metres, and states what each step cost: titres at 500 litres were 97 to 98 per cent of those at 1 litre; at 10 cubic metres the loss of titre and yield was 4.9 and 5.8 per cent; at 20 cubic metres it was 3.7 and 7.1 per cent. THE PENALTY IS THEREFORE NOT MONOTONIC - titre recovered between 10 and 20 cubic metres while yield got worse - which is the single most useful fact in this record and is almost never published. Downstream: a single-stage extraction recovered 88 per cent of the bio-BDO as an oil of 99 per cent purity. On second-generation feedstock the final titre was about 10 per cent lower than the first-generation benchmark. The itaconic acid half of the project reached 10 cubic metres with 31 per cent recovered and purified from the broth, and its production 'flattened off a bit' at 1 cubic metre against 100 litres. THE FEEDSTOCK FINDING IS THE OTHER TRANSFERABLE ONE: acetic acid and furfural significantly hurt Aspergillus terreus growth and itaconic acid production, so the second-generation feedstock had to be specified free of them. Project money: total cost EUR 9,114,812.20 and EU contribution EUR 5,335,158.39, euros and not converted, so no USD metric is coded; an unlabelled 3,779,653.81 also appears on the page and was not coded. The plant: Novamont states more than EUR 100 million invested at Mater-Biotech, Bottrighe (Rovigo), converted from an abandoned factory, 30,000 tonnes a year 'when fully operational' and about seventy people directly employed, opened 30 September 2016. The 30,000 tonnes is a design figure at opening and no measured output is published anywhere, so nameplate is coded partly. The project states no quantified cost reduction although a 'breakthrough in costs' was its aim, and no plant capacity or annual production volume appears in the reporting at all."
+ }
 }

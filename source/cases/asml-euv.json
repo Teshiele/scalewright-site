@@ -30,8 +30,16 @@
  "summary": "Extreme ultraviolet lithography prints smaller chip features using light of 13.5 nm wavelength, which must be made by blasting tin droplets with lasers and steered with ultra-precise mirrors in a vacuum. ASML shipped early demonstration tools in 2006, but the light source stayed too weak for volume production for years. In 2012 its three largest customers, Intel, TSMC and Samsung, co-funded development and took equity stakes, and ASML bought its light-source supplier Cymer in 2013. EUV entered volume chip production in 2019 and ASML became the only supplier.",
  "timeline": [
   [
-   "1990s",
-   "EUV research programmes in the US, Europe and Japan."
+   "1989",
+   "The Cooperative Research and Development Act is in force and the US national laboratories begin partnering with industry (Sandia)."
+  ],
+  [
+   "1996–1997",
+   "A Virtual National Laboratory is created for extreme ultraviolet lithography and the EUV LLC CRADA is signed in March 1997: a consortium led by Intel, with Advanced Micro Devices and Motorola, agrees to provide 250 million dollars to three Department of Energy laboratories (CRS 98-81)."
+  ],
+  [
+   "1997–2002",
+   "Work runs at Sandia and Lawrence Livermore at roughly 40 to 45 per cent each, with the rest at Lawrence Berkeley, and the three-year agreement is extended to early 2002 (Sandia)."
   ],
   [
    "2006",
@@ -53,12 +61,14 @@
  "lessons": [
   "When customers need the technology badly enough, they can co-fund its development.",
   "Own the bottleneck component; ASML bought its light-source supplier.",
-  "Some technologies take decades; the funding structure has to match the timeline."
+  "Some technologies take decades; the funding structure has to match the timeline.",
+  "A customer-funded development programme can start thirty years before the first production machine, and the first money can come from the customers paying a government laboratory rather than the supplier."
  ],
  "questions": [
   "Which customers need our technology enough to co-fund it?",
   "Which supplier’s component limits our performance, and should we own it?",
-  "Does our funding structure match a realistic timeline, not a hopeful one?"
+  "Does our funding structure match a realistic timeline, not a hopeful one?",
+  "Who else has already paid to develop the step we depend on, and what did the public record cost them?"
  ],
  "lesson": "Customers who need the technology badly enough can co-fund it.",
  "chapters": [
@@ -84,16 +94,22 @@
  ],
  "sources": [
   {
+   "title": "Cooperative Research and Development Agreements and Semiconductor Technology: Issues Involving the “DOE-Intel CRADA” (CRS Report 98-81)",
+   "publisher": "Congressional Research Service",
+   "date": "1998-01-22",
+   "url": "https://www.everycrsreport.com/reports/98-81.html"
+  },
+  {
+   "title": "Extreme Ultra Violet Lithography (EUVL) Milestone Celebration Background",
+   "publisher": "Sandia National Laboratories",
+   "date": "2001-04-11",
+   "url": "https://newsreleases.sandia.gov/extreme-ultra-violet-lithography-euvl-milestone-celebration-background/"
+  },
+  {
    "title": "Making EUV: from lab to fab",
    "publisher": "ASML",
    "date": "2022",
    "url": "https://www.asml.com/en/news/stories/2022/making-euv-lab-to-fab"
-  },
-  {
-   "title": "Our history",
-   "publisher": "ASML",
-   "date": "",
-   "url": "https://www.asml.com/en/company/about-asml/history"
   },
   {
    "title": "Annual report 2019: highlights",
@@ -105,6 +121,8 @@
  "checked": "2026-12-15",
  "gate_note": "The move to production machines was made possible by customers co-funding development and the purchase of the bottleneck supplier.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "public_money": "yes",
+  "note": "EUV LLC agreed to provide 250 million dollars to three Department of Energy laboratories under a CRADA signed in March 1997 (CRS 98-81, 22 January 1998); the consortium was led by Intel with Advanced Micro Devices and Motorola, and no per-company or per-laboratory share is stated anywhere in that record. That is money paid BY industry TO public laboratories, so it is not a plant cost and is not coded as one. Sandia's own background page of 11 April 2001 states the work split - roughly 40 to 45 per cent each at Sandia and Lawrence Livermore, the remainder at Lawrence Berkeley - and the extension of the three-year agreement to early 2002, and gives NO funding figure, NO wavelength, NO throughput and NO wafer number. THE TWO PRIMARY RECORDS DISAGREE ON A DATE: CRS puts the creation of the Virtual National Laboratory at 1996 and Sandia at 1997, so the timeline carries both. The 2012 customer co-investment is from ASML's own account and no amount is coded from it. ASML's undated 'Our history' page was removed, because a source with no date cannot carry a fact in this library."
  }
 }

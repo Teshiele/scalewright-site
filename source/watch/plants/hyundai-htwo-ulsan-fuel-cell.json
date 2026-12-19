@@ -1,0 +1,67 @@
+{
+ "slug": "hyundai-htwo-ulsan-fuel-cell",
+ "name": "Hyundai HTWO fuel cell and electrolyser plant, Ulsan",
+ "org": "Hyundai Motor Company",
+ "tech": "Volume production of polymer electrolyte membrane fuel cell systems for vehicles, alongside the first PEM electrolyser production in Korea, on a converted transmission plant site",
+ "sector": "mobility",
+ "country": "South Korea",
+ "place": "Ulsan",
+ "lat": 35.54,
+ "lon": 129.31,
+ "status": "building",
+ "gate": "C",
+ "capacity": "30,000 fuel cell units a year, on 43,000 square metres of a former internal combustion engine transmission plant site, reported by Equipment World as 462,800 square feet. Investment of 930 billion Korean won, given by Equipment World as 654 million US dollars. No electrolyser capacity in megawatts is published.",
+ "target": "Completion scheduled for 2027. Neither source states a start of operation date or a ramp schedule.",
+ "watch": [
+  "market",
+  "ramp-up",
+  "timing",
+  "unit-economics",
+  "policy"
+ ],
+ "why": "The company states this will be the first PEM electrolyser production in Korea, which makes it a first plant for that process in a new region, and it is being built on a transmission plant site being converted from internal combustion work. It is worth watching because the hard question for a fuel cell plant is not the stack but the rate: 30,000 units a year is an automotive volume, and fuel cell stacks have never been made at automotive volume by anyone. The site also carries two products at once, vehicle fuel cells and electrolysers, which share a membrane and share almost nothing else.",
+ "updates": [
+  {
+   "date": "2025-10-30",
+   "status": "building",
+   "text": "Hyundai Motor held the groundbreaking ceremony for its hydrogen fuel cell production plant under the HTWO brand at Ulsan, on 43,000 square metres of a former internal combustion engine transmission plant site, with capacity of 30,000 fuel cell units a year plus PEM electrolysers, an investment of 930 billion Korean won and completion scheduled for 2027. The company states it will be the first PEM electrolyser production in Korea. No start of operation date is given.",
+   "src": [
+    "hyundai-htwo-2025"
+   ]
+  },
+  {
+   "date": "2025-11-14",
+   "status": "building",
+   "text": "Equipment World reported the same plant at Ulsan with an investment of 654 million US dollars, capacity of 30,000 fuel cell units a year, a facility size of 462,800 square feet and completion in 2027. The report does not call the plant itself a first; its own first claim is for HD Hyundai Infracore's 11 litre hydrogen engine tested on a 38 tonne excavator. It records mass production of a truck hydrogen engine as planned for early 2026.",
+   "src": [
+    "equipmentworld-htwo-2025"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "hyundai-htwo-2025",
+   "title": "Hyundai Motor Breaks Ground on Hydrogen Fuel Cell Production Facility in Korea",
+   "publisher": "Hyundai Motor Company (press release)",
+   "date": "2025-10-30",
+   "url": "https://www.hyundai.news/eu/articles/press-releases/hyundai-breaks-ground-on-hydrogen-fuel-cell-production-facility-in-korea.html"
+  },
+  {
+   "id": "equipmentworld-htwo-2025",
+   "title": "Hyundai Breaks Ground on $654M Hydrogen Fuel Cell Plant",
+   "publisher": "Equipment World",
+   "date": "2025-11-14",
+   "url": "https://www.equipmentworld.com/alternative-power/hydrogen-fuel-cell/article/15771478/hyundai-breaks-ground-on-654m-hydrogen-fuel-cell-plant"
+  }
+ ],
+ "vendor": "The 30,000 units a year, the 930 billion won and the first-in-Korea electrolyser claim are the company's own. The two sources give the investment in different currencies and the floor area in different units, and neither converts the other, so both are recorded as published. No electrolyser capacity, no stack power rating and no ramp schedule has been stated by anyone.",
+ "seats": {
+  "investor": "654 million US dollars, or 930 billion won as the company states it, for 30,000 units a year. No order book and no unit price is published, so the payback is unmodellable.",
+  "board": "Groundbreaking October 2025, completion scheduled 2027, no operation date. Ask for the ramp curve before treating 30,000 units as capacity.",
+  "cto-founder": "Two products on one site that share a membrane and nothing else. The shared learning is smaller than the shared factory suggests.",
+  "engineer": "Automotive volume for a fuel cell stack has never been demonstrated. 30,000 a year on 43,000 square metres is the number to test against takt time.",
+  "scientist": "Membrane and catalyst layer quality at automotive rate is a different problem from membrane performance in a cell.",
+  "policy": "Built on a converted transmission plant site, which is what an industrial transition looks like in practice rather than in a target."
+ },
+ "checked": "2026-12-19"
+}

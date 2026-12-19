@@ -1,0 +1,473 @@
+{
+ "family": "controlled-substances",
+ "title": "Controlled substances",
+ "challenge": "Make a scheduled medicine at scale when the binding constraints are a government quota, a vault specification written in inches of concrete, and a dosage form that has to survive being attacked.",
+ "industries": [
+  "pharmaceutical dosage form manufacture",
+  "active pharmaceutical ingredient synthesis",
+  "contract development and manufacture",
+  "clinic-administered long-acting therapy"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Almost every other family in this library is limited by physics or by money. This one is limited by law, and the limits are unusually specific: a published annual number in grams that caps what the whole country may make, a storage specification given as eight inches of reinforced concrete and half-inch rods six inches on centre, and a product that must keep working when somebody tries to break it. A scale-up plan that treats any of those as a compliance task to be handled later will find it was the schedule all along. The quota is the clearest case: the US Government Accountability Office found DEA missed the response times in its own regulations every year from 2001 to 2014, and manufacturers said those late decisions caused or worsened shortages - so the single largest schedule risk in this family is an administrative one that has already been measured.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "dedicated-licensed-site",
+   "name": "Dedicated licensed site",
+   "summary": "A whole site registered for controlled substance manufacture, with the vault, the alarm estate, the quota and the record keeping built in from the ground up rather than retrofitted.",
+   "unit_ops": [
+    "registration and site licensing",
+    "vault or safe construction",
+    "alarm and intrusion detection",
+    "receipt and reconciliation",
+    "manufacture under quota",
+    "secure destruction"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The established schedule II opioid and stimulant makers whose annual quotas appear by name in the DEA aggregate production quota order each January.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "The process steps are ordinary pharmaceutical steps; what is new is that every gram must reconcile. The mass balance here is a legal document, not an engineering estimate, and 99 per cent closure is a compliance floor rather than a target.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No shared-use argument to make to the regulator",
+    "Quota history accrues to the site, which is what a later expansion is judged on",
+    "Security capital is spent once and amortised across every product"
+   ],
+   "watch_outs": [
+    "21 CFR 1301.72 sets the vault specification in construction terms, not performance terms: for a vault built after 1 September 1971 the walls, floor and ceiling must be at least eight inches of reinforced concrete or substantial masonry reinforced with half-inch steel rods tied six inches on centre, or a structural equivalent. That is a civil works decision taken before any process design is frozen.",
+    "A safe or steel cabinet is permitted for small quantities only, and if it weighs under 750 pounds it must be bolted or cemented so it cannot readily be removed.",
+    "The door and frame must rate thirty man-minutes against surreptitious entry, ten man-minutes against forced entry, twenty man-hours against lock manipulation and twenty man-hours against radiological techniques."
+   ],
+   "failure_modes": [
+    "Designing the process first and discovering the vault will not fit the flow of material",
+    "Treating the alarm as a facilities item when the regulation requires it to signal a central protection company, a police agency with a duty to respond, or a 24-hour control station",
+    "Assuming schedule III to V material can share space with uncontrolled goods: that needs advance written permission from the local DEA Special Agent in Charge"
+   ],
+   "control": "Reconciliation is the control loop. Every receipt, transfer, in-process loss and destruction is counted against the licence, and the plant's real throughput ceiling is the quota rather than the equipment.",
+   "safety": "The security case and the containment case are different cases and are often confused. A vault protects the material from people; containment protects people from the material. A potent compound needs both, and neither substitutes for the other.",
+   "patents": {
+    "note": "Site security and licensing are regulatory, not patented. Patents in this family sit on the dosage form, not the building.",
+    "examples": []
+   },
+   "first_tests": [
+    "Read 21 CFR 1301.72 against the site plan before the civil design is frozen",
+    "Get the local Special Agent in Charge to walk the drawing",
+    "Model the quota application timetable into the launch schedule, not alongside it"
+   ],
+   "sources": [
+    "cfr-1301-72",
+    "dea-quota-2026"
+   ]
+  },
+  {
+   "id": "segregated-suite-shared-site",
+   "name": "Segregated suite inside a shared site",
+   "summary": "A cage, a secure room or a separately alarmed suite inside an existing plant, so that controlled work can be taken on without building a new site.",
+   "unit_ops": [
+    "cage or secure area construction",
+    "access control and key management",
+    "campaign changeover and cleaning",
+    "segregated storage",
+    "reconciliation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Contract manufacturers that advertise schedule II to V capability alongside uncontrolled products on the same campus.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "One new step: the changeover and clearance between a controlled campaign and the next product. That step, not the reaction, is where a shared site loses its margin.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Far cheaper than a dedicated site",
+    "Lets an existing qualified plant add a controlled product without a second quality system",
+    "The cage specification in 21 CFR 1301.72(b)(4) is explicit and buildable: No. 10 gauge steel fabric on posts at least one inch in diameter, no more than ten feet apart, with horizontal 1.5-inch reinforcements every 60 inches and mesh openings no larger than 2.5 inches"
+   ],
+   "watch_outs": [
+    "The cage and secure-room options apply to schedules III, IV and V. Schedule I and II material needs the safe or the vault whatever else is on site.",
+    "Hinges on the outside of a secure door must be sealed, welded or otherwise made difficult to remove, and key control must be limited to a small number of named employees, with combinations changed when one of them leaves.",
+    "Shared air handling is a containment question that the security specification says nothing about."
+   ],
+   "failure_modes": [
+    "Reading the schedule III to V options and applying them to a schedule II product",
+    "Cross-contamination between a controlled campaign and an uncontrolled one, which is a quality failure and a diversion investigation at the same time",
+    "Key and combination control that depends on one person"
+   ],
+   "control": "Access logs and reconciliation per campaign. A shared suite needs the clearance record to be as good as the production record, because the two together are the diversion defence.",
+   "safety": "Segregation for security tends to make a suite smaller and tighter, which works against containment ventilation. Size the extract before the cage.",
+   "patents": {
+    "note": "None; this is a construction and procedure question.",
+    "examples": []
+   },
+   "first_tests": [
+    "Confirm the schedule of every candidate product before costing the enclosure",
+    "Price the cage against the vault early, because the answer usually decides whether the business case exists",
+    "Test the changeover clearance on a placebo campaign"
+   ],
+   "sources": [
+    "cfr-1301-72"
+   ]
+  },
+  {
+   "id": "physical-chemical-barrier-formulation",
+   "name": "Physical and chemical barrier dosage form",
+   "summary": "A tablet or multiparticulate engineered to resist chewing, crushing, cutting, grating or grinding, with a gelling agent that resists extraction into a syringe.",
+   "unit_ops": [
+    "hot melt extrusion or high-shear compaction",
+    "polymer selection and curing",
+    "tablet compression",
+    "in vitro manipulation testing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Reformulated extended-release oxycodone and the tamper-resistant matrix tablets that followed it; the FDA guidance treats this as its first named category.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "Two new steps against a conventional tablet: the barrier-forming step (usually extrusion or curing) and the manipulation testing programme, which is a development cost rather than a plant cost but is on the critical path.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "The FDA guidance names it first among the categories: physical barriers can prevent chewing, crushing, cutting, grating or grinding of the dosage form, and chemical barriers such as gelling agents resist extraction",
+    "The deterrent lives in the dosage form, so no new active ingredient and no new toxicology package",
+    "The property is measurable in vitro before any clinical work"
+   ],
+   "watch_outs": [
+    "The guidance's own standard is defeat, not resistance: Category 1 studies evaluate the ease with which the potentially abuse-deterrent properties of a formulation can be defeated, and a determined manipulator with household tools is the benchmark.",
+    "The barrier changes dissolution. The US8894987B2 specification describes a form that can be flattened without breaking to no more than about 60 per cent of its original thickness while dissolution at 0.5 hours stays within about 20 percentage points of the unflattened reference; holding both at once is the formulation problem.",
+    "A barrier that survives the laboratory can still fail Category 3, which is run in drug-experienced recreational users."
+   ],
+   "failure_modes": [
+    "Optimising hardness and losing the release profile",
+    "Treating Category 1 as a pass or fail gate when its real job is to design Categories 2 and 3",
+    "Claiming abuse deterrence in labelling without the study package to support it"
+   ],
+   "control": "Hardness, flattening ratio and dissolution after manipulation, measured as a set rather than one at a time. The specification that matters is the pair, not either number alone.",
+   "safety": "Hot melt extrusion of an opioid is a contained-solids operation at temperature. The containment case is written around the extruder discharge and the milling step, not the feeder.",
+   "patents": {
+    "note": "This is the one route in the family with a dense and still-live patent estate, and the families are broad. Clear the polymer system and the curing step before committing to an extrusion line.",
+    "examples": [
+     {
+      "number": "US8894987B2",
+      "title": "Tamper resistant dosage forms",
+      "assignee": "Knoa Pharma LLC (originally Purdue Pharmaceuticals LP)",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8894987B2/en"
+     },
+     {
+      "number": "IL217794A",
+      "title": "Tamper resistant oral pharmaceutical dosage forms comprising an opioid analgesic",
+      "assignee": "Purdue Pharma LP",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/IL217794A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Category 1 laboratory manipulation and extraction, using the tools and solvents a user would actually have",
+    "Dissolution on flattened and intact units side by side",
+    "A freedom to operate read on the polymer and the curing step, early"
+   ],
+   "sources": [
+    "fda-adf-pdf",
+    "fda-adf-2015"
+   ]
+  },
+  {
+   "id": "agonist-antagonist-and-aversive",
+   "name": "Sequestered antagonist and aversive agent",
+   "summary": "A second substance in the dosage form that does nothing when the product is swallowed whole and acts when it is manipulated: an opioid antagonist released on crushing, or an irritant that punishes snorting.",
+   "unit_ops": [
+    "sequestration coating",
+    "dual-component compression or encapsulation",
+    "release testing on intact and manipulated units"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Fixed combinations of an opioid with a sequestered antagonist, which the FDA guidance names as its second and third categories.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "Two new steps and two actives to reconcile. The sequestration coating is the whole product: if it leaks, the therapeutic dose fails in ordinary use.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "The guidance states the mechanism plainly: an opioid antagonist can be added to interfere with, reduce, or defeat the euphoria associated with abuse",
+    "Aversion works on a route the barrier approaches do not cover; the guidance's example is an irritant to the nasal mucosa if the product is snorted",
+    "Both mechanisms are measurable in vitro before any human work"
+   ],
+   "watch_outs": [
+    "Sequestration is a leakage problem with a therapeutic consequence on one side and an abuse consequence on the other, and the acceptance limits sit very close together.",
+    "An aversive agent is a new excipient at a new exposure in a chronic product, with its own toxicology.",
+    "Neither mechanism deters oral abuse of an intact dosage form, which is the commonest route."
+   ],
+   "failure_modes": [
+    "Antagonist leak over shelf life, which shows up as a stability failure rather than an abuse failure",
+    "An aversive agent that is unpleasant enough to deter abuse and unpleasant enough to lose adherence",
+    "Assuming the combination reads as abuse-deterrent in labelling without the study package"
+   ],
+   "control": "Antagonist release from intact units across the whole shelf life and across the temperature range, against release from manipulated units. The gap between the two is the product.",
+   "safety": "A plant making this form handles two controlled or restricted actives and must reconcile both; the antagonist is the one most likely to be overlooked in the material balance.",
+   "patents": {
+    "note": "Combination claims and sequestration coating claims are separate obstacles, and a composition claim is a different obstacle from a method claim.",
+    "examples": []
+   },
+   "first_tests": [
+    "Accelerated stability on antagonist leakage before anything else",
+    "Category 1 manipulation on aged units, not only fresh ones",
+    "An exposure assessment for the aversive agent at the chronic dose"
+   ],
+   "sources": [
+    "fda-adf-pdf"
+   ]
+  },
+  {
+   "id": "depot-and-implant-delivery",
+   "name": "Depot injectable and implant",
+   "summary": "Take the dosage form out of the patient's hands altogether: a long-acting injection or an implanted device administered by a clinician.",
+   "unit_ops": [
+    "sterile fill finish or implant fabrication",
+    "polymer matrix or microsphere manufacture",
+    "terminal sterilisation or aseptic processing",
+    "cold chain and clinic distribution"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Long-acting injectables and implants for opioid use disorder and for schedule II maintenance therapy, which the FDA guidance names as its delivery system category.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "note": "Three new steps against a tablet line: the matrix or microsphere step, aseptic or terminal sterilisation, and a cold chain. This is the most capital-hungry route in the family and the only one that changes the care pathway as well as the product.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "The guidance is explicit that certain drug release designs or the method of drug delivery can offer resistance to abuse, and names depot injectables and implants",
+    "A product the patient never holds cannot be diverted from a bathroom cabinet",
+    "Adherence is designed in rather than hoped for"
+   ],
+   "watch_outs": [
+    "The whole supply chain changes: a clinic-administered product is sold to clinics, reimbursed differently and stored differently, and the manufacturer who can make it may have no route to sell it.",
+    "Aseptic manufacture of a controlled substance stacks a sterile facility on top of a vault, and the two have conflicting layout logic.",
+    "Removal of an implant is a clinical procedure with its own failure modes, none of which is a manufacturing problem and all of which land on the product."
+   ],
+   "failure_modes": [
+    "Building a sterile line for a product whose market is a clinic network that does not exist yet",
+    "Burst release from the matrix, which is a dose-dumping event rather than a specification excursion",
+    "Underestimating the reverse logistics of removed implants, which are returns of controlled material"
+   ],
+   "control": "Release profile over the whole dosing interval, measured in vivo and not only in vitro, and the burst fraction in the first hours.",
+   "safety": "Aseptic processing of a potent controlled active is the hardest combination in this family. The containment and the sterility cases pull the design in opposite directions and must be resolved on paper first.",
+   "patents": {
+    "note": "Delivery system patents in this area are device and polymer patents rather than drug patents, and they expire on a different clock from the active.",
+    "examples": []
+   },
+   "first_tests": [
+    "Burst release in vitro and in vivo before scaling the matrix step",
+    "A written route to market through clinics before a sterile line is ordered",
+    "A removal and returns procedure, costed"
+   ],
+   "sources": [
+    "fda-adf-pdf"
+   ]
+  },
+  {
+   "id": "prodrug-and-new-molecular-entity",
+   "name": "Prodrug or new molecular entity",
+   "summary": "Change the molecule rather than the tablet, so that the active has to be released by the body before it can act at all.",
+   "unit_ops": [
+    "API synthesis of the prodrug",
+    "activation and metabolism studies",
+    "full non-clinical package",
+    "conventional dosage form manufacture"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Marketed stimulant and opioid prodrugs whose abuse-deterrent property rests on enzymatic activation rather than on the dosage form.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "The chemistry is new and the formulation is not, which inverts the usual pattern in this family. The risk moves from the tablet press to the clinic and the regulatory file.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "The deterrent cannot be defeated with household tools, because it is in the molecule; the FDA guidance notes that an NME or prodrug's properties could include the need for enzymatic activation",
+    "Once approved, the dosage form is an ordinary tablet or capsule on an ordinary line",
+    "A composition of matter position is stronger and longer than a formulation position"
+   ],
+   "watch_outs": [
+    "A new molecular entity is a full development programme, not a line extension, and the abuse-deterrent claim is the smallest part of the file.",
+    "Enzymatic activation varies between people, so the dose response carries a variability the parent drug does not have.",
+    "The abuse-deterrent property has still to be demonstrated through the same Category 1 to 3 studies as any other approach."
+   ],
+   "failure_modes": [
+    "Treating a prodrug as a reformulation and budgeting it as one",
+    "Activation that is too fast, which gives back the abuse liability, or too slow, which loses the efficacy",
+    "Discovering at Category 3 that the subjective measures do not separate"
+   ],
+   "control": "Conversion kinetics in vivo, across the intended population, and the ratio of parent to prodrug exposure by route of administration.",
+   "safety": "Conventional API synthesis hazards plus whatever the new chemistry brings. The security case is unchanged, because the prodrug is normally scheduled too.",
+   "patents": {
+    "note": "A composition claim on the prodrug is the asset. It is a different and stronger obstacle than any formulation claim in this family.",
+    "examples": []
+   },
+   "first_tests": [
+    "Conversion kinetics before any formulation work",
+    "Category 2 pharmacokinetic comparison by the intended abuse routes",
+    "Confirm the scheduling the prodrug will carry, early, because it drives the plant"
+   ],
+   "sources": [
+    "fda-adf-pdf"
+   ]
+  },
+  {
+   "id": "quota-managed-api-supply",
+   "name": "Quota-managed API supply",
+   "summary": "Making or buying the controlled active itself, where the binding constraint is not the reactor but an annual number set by a government.",
+   "unit_ops": [
+    "aggregate quota application",
+    "individual manufacturing and procurement quota",
+    "API synthesis or import",
+    "inventory and reconciliation",
+    "year-end true-up"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Every US manufacturer of a schedule I or II active, each of whose individual quota is cut from the aggregate figure published in the Federal Register in January.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "note": "The plant's capacity is legal, not physical. For 2026 the aggregate production quota for oxycodone for sale is 50,237,652 grams and for hydrocodone for sale 26,978,077 grams; fentanyl is 731,236 grams. No amount of debottlenecking moves those numbers.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "The constraint is published and dated, so it can be planned against unlike most regulatory risk",
+    "DEA states the inputs it uses: the factors include, but are not limited to, the prior year's manufacturing quotas, current sales and inventories, anticipated export requirements and industrial use",
+    "A quota history is an asset that a new entrant does not have"
+   ],
+   "watch_outs": [
+    "THE TIMING RISK IS THE REAL ONE AND IT IS DOCUMENTED. The Government Accountability Office found that DEA had not met the response time frames in its own regulations in any year from 2001 through 2014, and attributed it to staffing; manufacturers who reported quota-related shortages said late quota decisions caused or worsened them.",
+    "The data the decision rests on has been wrong: GAO estimated that 44 per cent of quota system records in 2011 and 10 per cent in 2012 contained errors, with no quality checks in place.",
+    "Nearly 70 per cent of the 168 shortages of drugs containing controlled substances reported between January 2001 and June 2013 began after 2007, and they lasted nearly a year on average."
+   ],
+   "failure_modes": [
+    "Building capacity against a quota that has not been granted",
+    "Treating a quota application as an administrative step rather than a scheduled dependency with a history of slipping",
+    "A launch plan with no inventory buffer for a late decision"
+   ],
+   "control": "Quota granted against quota applied for, and the date of each decision, tracked as a supply risk with the same seriousness as a single-source raw material.",
+   "safety": "Nothing specific to the quota, but a shortage caused by a late decision becomes a clinical risk rather than a commercial one, which is why the GAO treated it as a patient safety question.",
+   "patents": {
+    "note": "None. This route is regulatory arithmetic.",
+    "examples": []
+   },
+   "first_tests": [
+    "Put the quota decision on the critical path with its historical variance, not its nominal date",
+    "Ask the prospective supplier for its granted quota, not its capacity",
+    "Hold inventory sized on the GAO shortage durations rather than on lead time"
+   ],
+   "sources": [
+    "dea-quota-2026",
+    "gao-15-202"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A schedule II active is in the plan at all",
+   "prefer": "dedicated-licensed-site",
+   "why": "The safe and vault requirements apply to schedule I and II whatever else is on site, and the vault is a civil works decision that has to precede the process design."
+  },
+  {
+   "if": "A schedule III to V product can be added to an existing qualified plant",
+   "prefer": "segregated-suite-shared-site",
+   "why": "The cage and secure-room options in 21 CFR 1301.72(b) are available for these schedules and are an order of magnitude cheaper than a vault."
+  },
+  {
+   "if": "An abuse-deterrent claim is wanted on an existing oral opioid",
+   "prefer": "physical-chemical-barrier-formulation",
+   "why": "No new active and no new toxicology package, and the property is measurable in vitro before any clinical spend. Clear the polymer and curing patents first."
+  },
+  {
+   "if": "The abuse route to be deterred is intranasal or intravenous rather than oral",
+   "prefer": "agonist-antagonist-and-aversive",
+   "why": "A sequestered antagonist and an aversive agent act on routes a hardness barrier does not cover. Antagonist leakage over shelf life is the whole risk."
+  },
+  {
+   "if": "Diversion from the patient's own supply is the problem to solve",
+   "prefer": "depot-and-implant-delivery",
+   "why": "A product the patient never holds cannot be taken from a cabinet, but it changes the route to market as well as the plant. Do not order a sterile line before the clinic channel exists."
+  },
+  {
+   "if": "A new programme is starting and a strong patent position matters more than speed",
+   "prefer": "prodrug-and-new-molecular-entity",
+   "why": "A composition of matter claim outlasts any formulation claim, and a deterrent in the molecule cannot be defeated with household tools. Budget it as a full development programme."
+  },
+  {
+   "if": "The active is to be made or bought in the United States",
+   "prefer": "quota-managed-api-supply",
+   "why": "Capacity is legal rather than physical. Ask a supplier for its granted quota, never its reactor volume."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published comparison of abuse-deterrent formulation technologies on the same manipulation protocol",
+   "why_thin": "The FDA guidance names seven categories and sets out Category 1 to 3 studies, but each sponsor runs its own Category 1 protocol against its own product, so nothing in the public record puts two technologies on the same axes.",
+   "source": "fda-adf-pdf"
+  },
+  {
+   "idea": "What a vault built to the post-1971 specification actually costs, and how that cost scales with the material it holds",
+   "why_thin": "21 CFR 1301.72 gives the construction specification in full and no public source prices it. A business case for a first controlled-substance plant has to estimate the single largest piece of non-process capital from nothing.",
+   "source": "cfr-1301-72"
+  },
+  {
+   "idea": "Whether the quota timing problem GAO documented through 2014 has been fixed",
+   "why_thin": "GAO-15-202 measured the delay across fourteen consecutive years and found no performance measures for the process. The 2026 quota order states the factors DEA weighs but says nothing about how long a decision takes.",
+   "source": "gao-15-202"
+  },
+  {
+   "idea": "How the security case and the containment case are reconciled in practice on a high-potency controlled product",
+   "why_thin": "The security regulation is about keeping people out and says nothing about air; the containment literature is about keeping material in and says nothing about vaults. No public document treats the two as one design problem.",
+   "source": "cfr-1301-72"
+  }
+ ],
+ "source_list": {
+  "fda-adf-2015": {
+   "title": "Abuse-Deterrent Opioids - Evaluation and Labeling: Guidance for Industry",
+   "publisher": "US Food and Drug Administration, Center for Drug Evaluation and Research",
+   "year": 2015,
+   "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/abuse-deterrent-opioids-evaluation-and-labeling"
+  },
+  "fda-adf-pdf": {
+   "title": "Abuse-Deterrent Opioids - Evaluation and Labeling (full guidance text)",
+   "publisher": "US Food and Drug Administration",
+   "year": 2015,
+   "url": "https://fda.gov/media/84819/download"
+  },
+  "dea-quota-2026": {
+   "title": "Established Aggregate Production Quotas for Schedule I and II Controlled Substances and Assessment of Annual Needs (Docket No. DEA-1568E)",
+   "publisher": "Drug Enforcement Administration, Federal Register 91 FR 287",
+   "year": 2026,
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-05/html/2025-24277.htm"
+  },
+  "cfr-1301-72": {
+   "title": "21 CFR 1301.72 - Physical security controls for non-practitioners; narcotic treatment programs and compounders for narcotic treatment programs; storage areas",
+   "publisher": "US Code of Federal Regulations, eCFR current edition",
+   "year": 2026,
+   "url": "https://www.ecfr.gov/current/title-21/chapter-II/part-1301/subject-group-ECFR0d6a92c6ca2ba6a/section-1301.72"
+  },
+  "gao-15-202": {
+   "title": "Drug Shortages: Better Management of the Quota Process for Controlled Substances Needed; Coordination between DEA and FDA Should Be Improved (GAO-15-202)",
+   "publisher": "US Government Accountability Office",
+   "year": 2015,
+   "url": "https://www.gao.gov/products/GAO-15-202"
+  }
+ }
+}

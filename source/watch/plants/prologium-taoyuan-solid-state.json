@@ -1,0 +1,60 @@
+{
+ "slug": "prologium-taoyuan-solid-state",
+ "name": "Taoyuan all-solid-state lithium ceramic cell plant",
+ "org": "ProLogium Technology",
+ "tech": "Generation 3.5 all-solid-state lithium ceramic cells in a large format, 185.4 Ah, assembled into vehicle packs",
+ "sector": "batteries",
+ "country": "Taiwan",
+ "place": "Taoyuan",
+ "lat": 24.99,
+ "lon": 121.3,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "THE TWO SOURCES DISAGREE AND THE DISAGREEMENT IS THE RECORD. One states the plant's capacity as 3 GWh a year; the other states that the line runs at 0.5 GWh a year, about 6,000 packs of 80 kWh. Neither reconciles the two, and neither says whether 3 GWh is installed, permitted or planned.",
+ "target": "A second plant at Dunkerque in northern France, ground broken 10 February, first phase scheduled for completion in 2028. Its stated phases are 0.8 GWh a year, then 4 GWh in 2030 and 12 GWh by 2032, against a company description of starting at 4 GWh and topping out at 44 GWh",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "unit-economics",
+  "market",
+  "partner"
+ ],
+ "why": "The map's first all-solid-state battery plant, and the clearest case it holds of a capacity figure and a production figure being quoted as if they were the same number. A factory described at 3 GWh is reported running a line at 0.5 GWh, a factor of six, and the second plant's published phase plan is already contradicted by the company's own later description of it.",
+ "updates": [
+  {
+   "date": "2026-09-07",
+   "status": "operating",
+   "text": "Generation 3.5 all-solid-state lithium ceramic cells enter series production at Taoyuan. The cells are measured at 381 Wh/kg and 903 Wh/L at cell level on a 185.4 Ah large-format cell, in a TUV Rheinland report. One source states the Taoyuan factory's capacity as 3 GWh; the other states the line running at 0.5 GWh a year, about 6,000 packs of 80 kWh, and calls that small against a conventional cell plant. Over 900,000 cells have gone to an unnamed American audio supplier and about 10,000 automotive samples have shipped, with a technology cooperation agreement with Mercedes-Benz and no named vehicle customer. The Dunkerque plant in France is a building site.",
+   "src": [
+    "electrive",
+    "tnw"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "electrive",
+   "title": "ProLogium begins series production of next-generation solid-state batteries in Taiwan",
+   "publisher": "electrive",
+   "date": "2026-09-07",
+   "url": "https://electrive.com/2026/09/07/prologium-begins-series-production-of-next-generation-solid-state-batteries-in-taiwan"
+  },
+  {
+   "id": "tnw",
+   "title": "Solid-state batteries just went into mass production. The line makes 6,000 packs a year",
+   "publisher": "The Next Web",
+   "date": "2026-09-08",
+   "url": "https://thenextweb.com/news/prologium-solid-state-dunkirk-scale"
+  }
+ ],
+ "vendor": "THE CAPACITY CONFLICT IS NOT RESOLVED HERE: 3 GWh against a line at 0.5 GWh, published a day apart by two trade titles. THE DUNKERQUE PHASE PLAN CONFLICTS WITH ITSELF TOO - 0.8, 4 and 12 GWh in the groundbreaking plan against the company's later 4 GWh start and 44 GWh ceiling. The 381 Wh/kg and 903 Wh/L figures are attributed to a TUV Rheinland report and are CELL-LEVEL, not pack-level, so they cannot be compared with a vehicle pack figure. Mercedes-Benz is named in a technology cooperation agreement, which is NOT an offtake. The American audio supplier is unnamed. NO INVESTMENT FIGURE, NO YIELD, NO SCRAP RATE, NO CYCLE LIFE AND NO EMPLOYMENT FIGURE is published in either source; a French subsidy is mentioned without an amount.",
+ "seats": {
+  "investor": "A plant whose capacity is reported as 3 GWh and whose line is reported at 0.5 GWh cannot be valued on either number until one of them is confirmed.",
+  "board": "Ground is broken on a second plant in France whose phase plan the company has already restated upward, before the first plant has published a yield.",
+  "cto-founder": "Series production is declared on cell-level energy density with no scrap rate and no cycle life published. The gap between the factory number and the line number is the thing to explain.",
+  "engineer": "A 185.4 Ah large-format solid-state cell in series production is new ground, and the public record gives no scrap rate, no takt time and no first-pass yield to judge the line by.",
+  "scientist": "381 Wh/kg and 903 Wh/L are third-party measured at cell level, which is the strongest evidence on this record. Nothing is published on degradation, rate capability or temperature range.",
+  "policy": "A French subsidy was agreed in 2023 and no amount is named in either source, for a plant whose capacity plan has since changed twice."
+ },
+ "checked": "2026-12-19"
+}

@@ -1,0 +1,627 @@
+{
+ "family": "surfactants-and-detergents",
+ "title": "Surfactants and detergents",
+ "challenge": "Make the molecule in a reaction that cannot be stopped, then turn the paste into something a consumer can pour.",
+ "industries": [
+  "home and personal care",
+  "chemicals",
+  "oleochemicals",
+  "industrial cleaning",
+  "oilfield and mining",
+  "agrochemicals",
+  "textiles"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "A surfactant plant is two plants bolted together and they fail for opposite reasons. The front half makes the molecule in a reaction measured in seconds, where the only question is how fast the heat comes out: Chemithon's own comparison runs peak at 125 to 130 degrees C within 120 mm of the reactor inlet and come out darker and dirtier for it, and Buss names thermal runaway as the thing its continuous alkoxylation reactor exists to avoid. The back half turns a paste into a powder, where the only question is how much water you can take out before the material stops being pumpable: Lever's patent exists because a slurry below about 25 per cent water will not pump, and Procter & Gamble's neutralisation patent exists because a paste between 40 and 60 per cent active is too viscous to move. SO BOTH HALVES ARE LIMITED BY A PHYSICAL PROPERTY RATHER THAN BY CHEMISTRY, and in both halves the published record gives conditions generously and performance sparingly. What almost nobody plans for is the coupling between them: the water content the neutralisation loop finds easy sets the evaporation load the tower has to carry, so a decision taken on the wet end to simplify pumping shows up a year later as a tower that cannot make rate. The seven routes here are three ways to make the molecule, one way to neutralise it and three ways to turn it into a solid, and the decision guide sorts them by what the product has to be when the consumer opens the pack, not by which chemistry is most elegant.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "rand-startup"
+ ],
+ "routes": [
+  {
+   "id": "falling-film-so3-sulfonation",
+   "name": "Falling film SO3 sulfonation and sulfation",
+   "summary": "Run a thin film of alkylbenzene, fatty alcohol or olefin down the inside of a cooled tube and meet it with sulfur trioxide diluted in dry air. The reaction is over in seconds and the whole design problem is getting the heat out of the first few hundred millimetres before the product darkens.",
+   "unit_ops": [
+    "sulfur burning and SO3 generation with air drying",
+    "organic feed metering to each tube or annular gap",
+    "falling film reaction with jacket cooling",
+    "gas-liquid separation and acid degassing",
+    "tail gas scrubbing and electrostatic mist removal",
+    "ageing and hydration of the sulfonic acid"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route behind essentially all linear alkylbenzene sulfonate, lauryl ether sulfate and alpha-olefin sulfonate made anywhere. Chemithon's patent describes both the annular gap machine, about 1,500 mm long with a 5 to 10 mm gap, and the multi-tube machine with roughly 25 mm bore tubes up to 10 m long, which are the two commercial geometries.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "note": "Mature equipment, well understood chemistry, and a reaction that cannot be slowed down once the gas meets the liquid. Scale-up risk sits in feed distribution across tubes, not in the chemistry.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Seconds of residence time, so a very small reactor makes a very large tonnage",
+    "Dilute SO3 in air, about 3 to 8 volume per cent in Chemithon's range, gives a handle on the reaction rate that neat SO3 does not",
+    "Near-stoichiometric: the conventional runs in the Chemithon examples sit at SO3 to feedstock mole ratios of 0.965 and 0.980",
+    "Works across alkylbenzene, fatty alcohol, ether and olefin feeds on the same machine with a changed recipe"
+   ],
+   "watch_outs": [
+    "The peak temperature is at the top, not the middle: Chemithon's conventional comparison runs peak at 125 to 130 degrees C within about 115 to 120 mm of the inlet, and that is where colour is made",
+    "Chemithon names crusting or coking at the reactor head as the failure the split feed is there to prevent",
+    "Feed distribution between tubes is the scale-up problem nobody budgets: Dahl's patent states that older reactors commonly hold an average deviation of about plus or minus 2.5 per cent between nozzles, against a target of plus or minus 1.0 per cent, and that any deviation in mole ratio unavoidably raises by-products",
+    "Dahl also names air pockets blocking organic feed at start-up, and shim adjustments that tend to leak, as the practical reasons calibration drifts",
+    "Dioxane in ether sulfates is a product specification, not a nuisance: the Chemithon examples report 60, 82, 86 and 90 ppm on the conventional runs against 9 to 14 ppm with the split feed"
+   ],
+   "failure_modes": [
+    "A dark acid that meets no colour specification although the conversion is fine",
+    "Oversulfonation and sulfone or disulfonate formation where one tube gets more gas than organic",
+    "Head crusting that builds until the gap blocks and the unit comes down",
+    "Free oil, or unsulfonated matter, where a tube is starved of gas: the examples report 0.56 and 0.65 weight per cent unsulfated and 0.8 weight per cent unsulfonated",
+    "A plant that passes its acceptance run on one feedstock and cannot hold colour on the next"
+   ],
+   "control": "Split the SO3 feed down the tube rather than giving it all at the inlet. Chemithon's method puts 50 to 90 per cent of the SO3 and air in at the top and the balance 4 to 30 per cent of the reaction length lower down, using an inserted double tube 100 to 400 mm long, and reports the peak falling from 130 degrees C to 60 degrees C in the annular gap example and from 125 degrees C to 55 degrees C in the second, with cooling water at 15 degrees C and exit temperatures of 27 to 38 degrees C. The colour follows: APHA 25 against 50, and 45 against 90.",
+   "safety": "Sulfur trioxide, oleum handling and sulfuric acid mists, plus a sulfur burner and hot dry air. The acid gas side wants an electrostatic precipitator and a caustic scrubber on the tail gas. The organic feeds are combustible and the reaction is strongly exothermic with no stop button, so the interlock that matters is the one that cuts gas when organic flow to any tube fails.",
+   "patents": {
+    "note": "The sulfonation patents are about heat and distribution rather than chemistry: how to take the peak off the top of the tube, and how to give every tube the same ratio.",
+    "examples": [
+     {
+      "number": "US 7,968,742 B2",
+      "title": "Method and device for the sulfonation or sulfation of sulfonatable or sulfatable organic substances and for performing faster, strongly exothermic gas/liquid reactions",
+      "assignee": "Chemithon Corporation",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7968742B2/en"
+     },
+     {
+      "number": "US 5,911,958 A",
+      "title": "Multitube falling film reactor for the continuous manufacturing of sulfonated and/or sulfated compounds",
+      "assignee": "Birger Dahl (individual)",
+      "year": 1999,
+      "url": "https://patents.google.com/patent/US5911958"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the real feedstock, not a model alkylbenzene, and measure colour at the acid outlet rather than after bleaching",
+    "Measure the distribution between tubes or nozzles directly, by catching each one, before you trust a mole ratio",
+    "Hold the unit at turndown for a shift and look at the head for crust",
+    "For an ether sulfate, measure dioxane on day one, because it is the specification that closes a market"
+   ],
+   "sources": [
+    "chemithon-gasliquid",
+    "dahl-multitube"
+   ]
+  },
+  {
+   "id": "continuous-neutralisation-loop",
+   "name": "Continuous neutralisation to paste or high-active granule",
+   "summary": "Mix the sulfonic acid with caustic in a recirculating loop, so that the heat of neutralisation is carried away by a large circulating flow rather than by the small fresh feed, and come out with a paste at the water content the next step can use.",
+   "unit_ops": [
+    "acid and caustic metering with heat tracing",
+    "high shear mixing into a recirculating loop",
+    "loop heat exchanger",
+    "reserve alkalinity control",
+    "paste transfer, or drying and granulation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Every sulfonation plant has one; the question is only whether it makes a 50 per cent slurry for a tower or a 75 per cent paste for a granulator. Procter & Gamble's patent runs a Chemithon loop at 180 to 230 degrees F with 73 per cent caustic and reports 75 to 78 per cent active paste.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 98,
+    "note": "The step looks trivial and is the one that decides whether the downstream powder plant works at all, because it sets the water you then have to evaporate.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "The recirculation ratio, about 1:1 to 50:1 in the patent's range, sets how much dilution the exotherm sees, so one loop handles a wide turndown",
+    "Strong caustic takes water out of the problem: 73 per cent caustic gives a paste at about 9 to 11 per cent water against the 12 per cent the patent calls the practical limit",
+    "A high-active paste lets a granule carry over 50 per cent organics, against the under 40 per cent the patent says spray drying usually allows",
+    "Reserve alkalinity is a direct, cheap, on-line measurement of whether the reaction is complete"
+   ],
+   "watch_outs": [
+    "Concentrated caustic freezes in the line: the patent gives a melting point of about 155 degrees F for 73 per cent caustic and names cold spots crystallising and blocking the feed as a real failure",
+    "The middle phase is the trap: the patent states that paste between about 40 and 60 per cent active is extremely viscous, so a plant aiming at high active has to pass through a region its pumps may not handle",
+    "Too hot or too little reserve alkalinity and the paste hydrolyses back, undoing the conversion the sulfonation plant paid for",
+    "Reserve alkalinity has a narrow window, 0.1 to 1.5 per cent M2O and preferably 0.3 to 0.7, and both ends of it fail in different ways",
+    "Pure alkyl sulfate paste disperses poorly in cool water, which is a consumer complaint rather than a plant problem and arrives after launch"
+   ],
+   "failure_modes": [
+    "A blocked caustic line on start-up after a weekend",
+    "Viscosity excursion in the middle phase that stalls the loop pump",
+    "Hydrolysed paste showing as falling active and rising free oil",
+    "Sticky granules that cake in the bag"
+   ],
+   "control": "Reserve alkalinity to 0.3 to 0.7 per cent M2O, loop temperature at 200 to 210 degrees F, and heat tracing with hot water jackets on every metre of concentrated caustic line. Where the paste must be buffered, the patent uses disodium glutamate at pH 9 to 10, and adds polyethylene glycol of about 8,000 molecular weight at roughly 1 part in 10 to make the paste handleable.",
+   "safety": "Strong caustic at nearly 100 degrees C in a recirculating loop is the hazard that injures people on this plant, not the acid. Splash protection on sampling points, a flushing procedure before any line break, and interlocks that stop acid when caustic flow fails.",
+   "patents": {
+    "note": "The neutralisation patents are about water and viscosity: how little water you can leave in the paste before it stops being pumpable.",
+    "examples": [
+     {
+      "number": "US 5,152,932 A",
+      "title": "Formation of high active detergent granules using a continuous neutralization system",
+      "assignee": "The Procter & Gamble Company",
+      "year": 1992,
+      "url": "https://patents.google.com/patent/US5152932"
+     }
+    ]
+   },
+   "first_tests": [
+    "Make the paste at the water content the downstream step actually needs, not the one the loop makes easily",
+    "Measure viscosity against active across the middle phase on your own acid before sizing the pump",
+    "Hold the paste hot for the longest realistic transfer delay and re-measure active, to size the hydrolysis risk",
+    "Check dispersion of the finished granule in 20 degrees C water, not in warm laboratory water"
+   ],
+   "sources": [
+    "pg-neutralisation"
+   ]
+  },
+  {
+   "id": "continuous-high-temperature-alkoxylation",
+   "name": "Continuous high temperature short time alkoxylation",
+   "summary": "React a fatty alcohol or alkyl phenol with ethylene oxide in a tube at 170 to 220 degrees C with a residence time of minutes rather than hours, instead of dosing oxide into a stirred batch autoclave over most of a shift.",
+   "unit_ops": [
+    "catalyst dosing into the substrate",
+    "preheat",
+    "tubular or annular gap reaction with staged oxide injection",
+    "post-reactor hold to consume residual oxide",
+    "degassing and neutralisation of catalyst",
+    "bleaching and finishing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Buss ChemTech's patent covers a continuous machine 5 to 15 m long with a 5 to 15 mm annular gap or 10 to 25 mm tubes, with examples at 2 to 15 mol ethylene oxide per mol substrate. The batch loop reactor remains the industry's default; this is the route that replaces it where throughput justifies a dedicated line.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "note": "High temperature, high pressure, and the most reactive feedstock in the family. A new continuous line replaces a process most operators only know in batch, so the people are as much of the step change as the hardware.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Residence time in minutes: the patent's example gives about 55 seconds in the reactor plus 283 seconds in the post-reactor, against hours in a semi-batch autoclave",
+    "Narrower distribution, because the patent states that semi-batch reactors give a broader molecular weight distribution than the continuous route",
+    "Reaches higher adducts: conventional practice is described as limited to about 4 to 6 mol oxide per mol substrate, and the examples run to 15",
+    "Residual ethylene oxide below 5 ppm, and below 1 ppm with the post-reaction zone, which is the number a customer audits",
+    "Avoids the above-100-bar pressures the patent attributes to earlier continuous attempts, using about 50 bar in its example"
+   ],
+   "watch_outs": [
+    "Ethylene oxide with an alkali catalyst is the classic runaway: the patent's stated motive is high temperature peaks and the risk of runaway in conventional practice",
+    "Oxide must stay liquid, so the pressure is set by the chemistry and not by the pump: lose pressure and the reaction geometry changes",
+    "Dioxane and dioxolane are named as by-products to avoid and the patent gives no levels for them, so you will have to generate your own",
+    "Catalyst loading is tiny, about 0.1 to 1 mol per cent, so dosing accuracy is the whole control of the reaction",
+    "An earlier generation of tube reactors needed roughly 200 m of tube and many mass flow controllers, which the patent names as the reason the concept had not scaled"
+   ],
+   "failure_modes": [
+    "Thermal runaway in a zone where oxide accumulated because conversion lagged",
+    "Dark product from a local hot spot that the outlet temperature never showed",
+    "Residual oxide above specification because the post-reactor was sized on the reaction and not on the tail",
+    "A distribution that is narrower than the batch product the customer qualified, which is a change they have to re-approve"
+   ],
+   "control": "Stage the oxide down the reactor and watch conversion by section rather than at the outlet. The patent reports conversions of 25, 35 and 40 per cent across three jacket sections in one example and 40, 40 and 20 per cent in another, which is the profile to hold. A post-reaction zone is what takes residual oxide from under 5 ppm to under 1 ppm.",
+   "safety": "Ethylene oxide is flammable, toxic and able to decompose without oxygen, and it is here at 140 to 250 degrees C under pressure. This route needs a hazard study of its own, inerting, relief sized for decomposition and not just for overpressure, and oxide inventory kept as small as the design allows.",
+   "patents": {
+    "note": "The alkoxylation patents are about getting the heat and the oxide inventory down at the same time, because the two trade against each other.",
+    "examples": [
+     {
+      "number": "US 9,242,217 B2",
+      "title": "Process and apparatus for continuous high temperature short-time alkoxylation (ethoxylation, propoxylation) of chemical substances with active hydrogen atoms",
+      "assignee": "Buss ChemTech AG",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9242217B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the adduct distribution against the batch product the customer already buys, before anything else",
+    "Prove residual oxide at the outlet of the post-reactor at full rate and at turndown",
+    "Generate your own dioxane number on the real feedstock, because the literature does not hold one",
+    "Run the catalyst dosing system to its accuracy limit and see what the conversion profile does"
+   ],
+   "sources": [
+    "buss-alkoxylation"
+   ]
+  },
+  {
+   "id": "fischer-glycosidation-apg",
+   "name": "Fischer glycosidation to alkyl polyglycosides",
+   "summary": "React glucose or a short chain glycoside with a fatty alcohol over an acid catalyst under vacuum, pull the water off as it forms, neutralise, strip the excess alcohol and bleach. The only large volume non-ionic surfactant made from sugar rather than from ethylene oxide.",
+   "unit_ops": [
+    "acid catalysed glycosidation under vacuum with water removal",
+    "neutralisation",
+    "excess alcohol removal in a wiped film evaporator",
+    "molecular distillation to cut the monoglycoside fraction",
+    "peroxide bleaching",
+    "dilution to a storable active"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Henkel's patent is the process behind the commercial C8 to C16 alkyl polyglycoside grades and gives the full train, from a 1.5:1 to 10:1 alcohol to saccharide charge through to a bleached product at about 18 to 21 Klett.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "A solids feed, a reversible reaction driven by water removal, a high vacuum separation and a bleach, in series. The chain of unit operations is the risk, not any one of them.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "Feedstock is glucose and a fatty alcohol, so it sits outside the ethylene oxide chain entirely",
+    "Degree of polymerisation, and with it HLB, can be moved after the reaction rather than only during it: the example takes DP1 from 62.7 to 25.4 per cent and average DP from 1.4 to 2.0",
+    "The fraction you remove is itself a saleable purified monoglycoside, so the separation is not pure loss",
+    "Works across C8 to C20 alcohols, with C10 to C13 the commercial centre"
+   ],
+   "watch_outs": [
+    "Viscosity is the handling problem the patent keeps returning to: a high solids, high monoglycoside C14 example reaches about 30,750 centipoise, which is not a liquid any ordinary pump moves",
+    "The reaction is driven by water removal at 10 to 100 mm Hg, so vacuum integrity is conversion, and a leak reads as a failed reaction",
+    "Excess alcohol must come out to under about 5 per cent, and ideally 0.5 to 2 per cent, which takes a wiped film evaporator at 160 to 200 degrees C and 0.1 to 3 mm Hg",
+    "Molecular distillation above 200 degrees C and about 0.01 mbar is a specialist unit operation that most surfactant plants do not have",
+    "High DP material above DP5 contributes little cleaning, so a reaction pushed too far makes product that tests high and washes no better"
+   ],
+   "failure_modes": [
+    "Colour: an unbleached product that no formulator will put in a clear bottle",
+    "A batch that gels in the vessel because the water came off faster than the alcohol could keep it mobile",
+    "Residual alcohol carried into the product, showing up as odour at the consumer rather than as an analysis in the plant",
+    "An average DP that drifts batch to batch and moves the HLB out of the 11 to 14 target"
+   ],
+   "control": "Hold 90 to 120 degrees C at 10 to 100 mm Hg with the acid at 0.002 to 0.015 mol per mol saccharide, over 2 to 10 hours, then neutralise with sodium hydroxide at about 101 per cent of theory. Target average DP 1.3 to 1.7 out of the reactor and correct it by distilling off monoglycoside rather than by pushing the reaction.",
+   "safety": "Strong acid catalyst, hot fatty alcohol under deep vacuum, and a hydrogen peroxide bleach at the end. The peroxide step is the one that gets underestimated: a bleach on an organic-rich stream wants its own hazard review.",
+   "patents": {
+    "note": "The alkyl polyglycoside patents are about distribution control, because conversion is easy and the distribution is what the product is.",
+    "examples": [
+     {
+      "number": "US 5,266,690 A",
+      "title": "Preparation of alkylpolyglycosides",
+      "assignee": "Henkel Corporation",
+      "year": 1993,
+      "url": "https://patents.google.com/patent/US5266690A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure viscosity against solids and monoglycoside content before you specify a single pump",
+    "Prove the vacuum system against the water make, not against an empty vessel",
+    "Run the bleach on real reactor product and report Klett, because colour is what decides whether the grade sells",
+    "Measure residual alcohol by odour panel as well as by analysis"
+   ],
+   "sources": [
+    "henkel-apg"
+   ]
+  },
+  {
+   "id": "esterquat-esterification-quaternisation",
+   "name": "Esterification and quaternisation to esterquats",
+   "summary": "Esterify fatty acid onto triethanolamine, then quaternise the esteramine with dimethyl sulfate. The fabric softener active, and a process where the product is not a compound but a ratio of mono, di and triester.",
+   "unit_ops": [
+    "fatty acid and triethanolamine charge with catalyst",
+    "esterification under vacuum with water removal on a controlled temperature ramp",
+    "cooling and solvent or carrier addition",
+    "quaternisation with dimethyl sulfate",
+    "residual quaternising agent scavenging",
+    "dilution and dispersion"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard fabric conditioner active since the move away from dialkyl dimethyl ammonium chloride. Stepan's patent gives the slow ramp version: 70 degrees C start, 9.9 or 20 degrees C per hour to 160 or 165 degrees C at about 160 to 168 mm Hg, with 0.75 to 0.98 mol dimethyl sulfate per mol esteramine.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "Two ordinary batch steps whose difficulty is entirely in hitting a distribution rather than a conversion, and whose second reagent is a severe toxic hazard.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Ester linkages hydrolyse in the environment, which is the reason the chemistry exists",
+    "The distribution is tunable from the heating profile alone, with no change of reagents: the patent holds about 59 per cent diester and under 21.4 per cent triester at 0.17 and 0.33 degrees C per minute",
+    "Low catalyst: hypophosphorous acid at 30 to 100 ppm, against the 500 to 3,000 ppm the patent attributes to conventional practice",
+    "Ordinary stirred vessels with vacuum and good temperature control, so no new unit operation"
+   ],
+   "watch_outs": [
+    "The industry belief the patent sets out to overturn is that you must heat fast, above 0.4 degrees C per minute, to keep triester down, and a plant built on that belief will not run this recipe",
+    "Triester is the yield loss that does not show as yield loss: it is product, it just softens less",
+    "Dimethyl sulfate is the hazard that defines the plant and it must be consumed, so residual quaternising agent is a release specification",
+    "The patent gives no acid value endpoint, no reaction time, no colour value and no free amine or residual quaterniser level, so every one of those has to be established in your own plant",
+    "Catalyst at 30 ppm means a weighing error is a recipe change"
+   ],
+   "failure_modes": [
+    "A soft, high triester product that passes active and fails performance",
+    "Residual dimethyl sulfate above specification after quaternisation",
+    "Colour, from a ramp that overshot at the end of esterification",
+    "A dispersion that will not thin in the bottle, which is a formulation failure traced back to the ester distribution"
+   ],
+   "control": "Ramp rate is the control variable: 0.35 degrees C per minute or less, and in the narrower claims 0.05 to 0.35, with the catalyst held at the low end and a fatty acid to triethanolamine ratio near 1.94 to 1.95. Measure the mono, di and triester split as the release test, not just the active.",
+   "safety": "Dimethyl sulfate is acutely toxic by inhalation and skin, with delayed symptoms, and is handled here in bulk. Closed dosing, scavenging of the residue and an exposure monitoring programme are the minimum. This is the single most dangerous reagent in the surfactants family.",
+   "patents": {
+    "note": "The esterquat patents are about the heating profile, because the ester distribution and not the conversion is the product.",
+    "examples": [
+     {
+      "number": "US 8,618,316 B1",
+      "title": "Low temperature ramp rate ester quat formation process",
+      "assignee": "Stepan Company",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8618316B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the same charge at two ramp rates and measure the ester split, to see your own vessel's heat transfer in the result",
+    "Establish your own acid value endpoint, because the published record does not give one",
+    "Measure residual dimethyl sulfate at the end of a real batch, not a laboratory one",
+    "Make softener from both splits and have it assessed blind before choosing the recipe"
+   ],
+   "sources": [
+    "stepan-esterquat"
+   ]
+  },
+  {
+   "id": "counter-current-spray-drying",
+   "name": "Counter-current spray drying of detergent slurry",
+   "summary": "Make a slurry of surfactant, builder and salts in a crutcher, pump it at 40 to 90 bar through nozzles into the top of a tower against hot air rising from the bottom, and collect a hollow granule. The oldest route in the family and still the one that sets the shape of a detergent plant.",
+   "unit_ops": [
+    "crutcher slurry preparation",
+    "slurry ageing and high pressure pumping",
+    "nozzle atomisation into a counter-current tower",
+    "hot air generation and distribution",
+    "cyclone and scrubber on the exhaust",
+    "post-tower dosing of heat sensitive ingredients"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Every legacy powder plant. Procter & Gamble's low density example runs a counter-current tower with inlet air at 275 to 290 degrees C, slurry at 6.5 x 10^6 N/m2 through a 2 to 5 mm nozzle, and takes out a 250 to 310 g/l powder at 2 to 3 per cent moisture with over 90 per cent of the particles between 150 and 710 micrometres.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "Nothing about the unit operation is novel. The risk is that the tower's capacity is set by the slurry's water content and the water content is set by the slurry's viscosity, so a recipe change can halve the plant.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "One step from liquid to a free flowing, dosable powder with the whole formulation in every granule",
+    "Bulk density is a design variable over a wide range: the P&G claims run 50 to 325 g/l where the Lever patent targets at least 675 g/l from the same unit operation",
+    "Particle size distribution is tight enough that the powder flows and does not segregate",
+    "Towers are forgiving of formulation change in a way granulators are not, which is why the P&G agglomeration patent is about reusing them"
+   ],
+   "watch_outs": [
+    "Viscosity is the hard wall: the Lever patent exists because a slurry below about 25 per cent water becomes too viscous to pump and meter, and its own examples sit between 12 and 19 poise at 50 reciprocal seconds",
+    "Every point of water in the slurry is evaporation you pay for twice, in fuel and in tower capacity",
+    "Heat sensitive ingredients cannot go through the tower at 275 to 290 degrees C, so enzymes, bleach and perfume become a separate post-tower dosing plant",
+    "A low builder, highly soluble powder has to be made deliberately low in density, because the P&G patent's own reasoning is that consumers will not dose a smaller scoop",
+    "Burkeite formation is a hidden lever and a hidden trap: the Lever examples report 68.75 to 100 per cent burkeite, which is how the dense powder is achieved and also how a slurry sets solid"
+   ],
+   "failure_modes": [
+    "A slurry that will not pump after a recipe change, which stops the plant without any equipment failing",
+    "Powder too fine, which dusts, segregates and will not flow",
+    "Wet granules that cake in storage weeks after a passing moisture result",
+    "A dense powder that dissolves too slowly at 20 degrees C, which is a consumer failure the plant never sees"
+   ],
+   "control": "Hold slurry water at the recipe's design point and verify viscosity at 70 degrees C and 1,000 reciprocal seconds, which is the range P&G gives at 0.2 to 2.0 Pa s. Control outlet air temperature, 70 to 120 degrees C in the claims, rather than inlet, because outlet is what sets the moisture in the powder.",
+   "safety": "A hot tower full of combustible organic dust. Explosion protection, cleaning of the internals and control of fines in the cyclone are the real risks, not the chemistry. Nitrogen is not an option at this scale, so the control is housekeeping and ignition source elimination.",
+   "patents": {
+    "note": "The spray drying patents are about water: how much has to be in the slurry for it to pump, and what that costs in density and fuel.",
+    "examples": [
+     {
+      "number": "US 7,947,642 B2",
+      "title": "Spray-drying process for preparing a low density, low builder, highly water-soluble spray-dried detergent powder",
+      "assignee": "The Procter & Gamble Company",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US7947642B2/en"
+     },
+     {
+      "number": "US 4,738,793 A",
+      "title": "Process for producing detergent powder of high bulk density",
+      "assignee": "Lever Brothers Company",
+      "year": 1988,
+      "url": "https://patents.google.com/patent/US4738793A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure slurry viscosity against water content on the real recipe before fixing the tower's design water",
+    "Run the tower at the lowest water the pump will take and record bulk density, moisture and fines together",
+    "Store the powder in the real pack in a hot humid room for the real shelf life, not for a fortnight",
+    "Dissolve it in 20 degrees C water in front of the people who will have to defend it"
+   ],
+   "sources": [
+    "pg-spraydry",
+    "lever-burkeite"
+   ]
+  },
+  {
+   "id": "paste-agglomeration-densification",
+   "name": "Paste agglomeration and densification without a tower",
+   "summary": "Feed a high-active surfactant paste and dry powders into a high speed mixer, then a moderate speed mixer, and build granules by agglomeration rather than by drying a slurry. The route to a compact powder, and the reason a modern plant may have no tower at all.",
+   "unit_ops": [
+    "high active paste preparation",
+    "high speed mixing and densification",
+    "moderate speed mixing and granule growth",
+    "conditioning or drying of the agglomerates",
+    "screening and recycle of oversize and fines",
+    "coating and post-dosing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Procter & Gamble's patent names the machine train directly: a Lodige Recycler CB-30 at about 1,400 rpm with 5 to 10 seconds residence, then a Lodige KM-600 with about 6 minutes, at 1,400 kg/h, giving 760 g/l at a 459 micrometre mean. It also names twin-screw, Eirich, Schugi, O'Brien and Drais mixers as alternatives.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 88,
+    "note": "A solids handling route with recycle, where the product's density and size are made by the equipment rather than by the formulation. Expect the recycle loop to be the capacity limit nobody modelled.",
+    "waste_typical": 12
+   },
+   "strengths": [
+    "Reaches the high surfactant levels compact detergents need, which the patent says spray drying struggles to deliver",
+    "Very little water to evaporate, so the energy per tonne is a fraction of a tower's",
+    "Bulk density at least 650 g/l, and 760 g/l in the example, which is the compact powder the market moved to",
+    "The patent's own point: an existing tower can be reused as the conditioner, so the conversion is a retrofit rather than a new plant"
+   ],
+   "watch_outs": [
+    "Paste rheology is the whole process: the patent's window is 500 to 100,000 centipoise at 70 degrees C, preferably 5,000 to 75,000, and paste outside it will not agglomerate",
+    "Residence time in the high speed mixer is 5 to 10 seconds, so there is no room for a control loop; the recipe has to be right on entry",
+    "Two mixers in series with recycle means the particle size distribution has a memory, and an upset takes hours to work out of the loop",
+    "The patent names the earlier routes it replaces, batch Marumerizer densification and separate pulverising and agglomerating, as unsuited to scale, so there is no easy fallback if agglomeration will not run",
+    "Low moisture alkyl sulfate paste, under about 25 per cent water, is at the viscous end and is exactly what a compact formulation wants"
+   ],
+   "failure_modes": [
+    "Over-granulation into balls that have to be milled and recycled, eating capacity",
+    "Under-granulation into dust that recycles until the loop saturates",
+    "Sticky granules that bridge in the hopper",
+    "A granule with the right density and the wrong dissolution, because agglomerates are denser and less porous than tower granules"
+   ],
+   "control": "Control paste viscosity at 70 degrees C and hold the granule to agglomerate ratio, 60:40 in the example, rather than trying to control size in the mixer. Where a tower is used as a conditioner, 200 to 300 degrees C air for 15 to 30 seconds is the patent's example against a general range of up to 400 degrees C.",
+   "safety": "High speed mixers full of surfactant powder are a dust explosion risk with a mechanical ignition source built in. Interlocked lids, magnetic separation on the feeds and a real basis of safety for the mixer, not just for the dryer.",
+   "patents": {
+    "note": "The agglomeration patents are about rheology and recycle: the paste window that will granulate, and what to do with everything that comes out the wrong size.",
+    "examples": [
+     {
+      "number": "US 5,496,487 A",
+      "title": "Agglomeration process for making a detergent composition utilizing existing spray drying towers for conditioning detergent agglomerates",
+      "assignee": "The Procter & Gamble Company",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5496487A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure paste viscosity at 70 degrees C on the real paste and place it inside or outside the window before buying a mixer",
+    "Run the granulator with the recycle loop closed for long enough to see the distribution settle, which is days not hours",
+    "Compare dissolution against the tower powder it replaces, at consumer water temperature",
+    "Price the recycle: measure the fraction going round again at steady state"
+   ],
+   "sources": [
+    "pg-agglomeration"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A large volume anionic surfactant: alkylbenzene sulfonate, lauryl ether sulfate or an olefin sulfonate",
+   "prefer": "falling-film-so3-sulfonation",
+   "why": "There is no commercial alternative at scale. Spend the engineering on feed distribution between tubes and on taking the peak off the top of the reaction, because that is where colour and by-products are made."
+  },
+  {
+   "if": "An ether sulfate where the customer specifies dioxane",
+   "prefer": "falling-film-so3-sulfonation",
+   "why": "The split SO3 feed is the published route to single-figure parts per million: Chemithon's examples report 9 to 14 ppm against 60 to 90 ppm on the conventional runs. Measure it on day one, because it closes markets."
+  },
+  {
+   "if": "A non-ionic made from a fatty alcohol and ethylene oxide, at high throughput and a narrow distribution",
+   "prefer": "continuous-high-temperature-alkoxylation",
+   "why": "Minutes instead of hours, residual oxide below 1 ppm with a post-reactor, and a narrower distribution than semi-batch. Accept that you are commissioning a severe process hazard your operators have only seen in batch."
+  },
+  {
+   "if": "A non-ionic that must sit outside the ethylene oxide chain entirely",
+   "prefer": "fischer-glycosidation-apg",
+   "why": "Sugar and fatty alcohol, with HLB corrected after the reaction by distilling off monoglycoside. Budget for a wiped film evaporator, a molecular still and a bleach, which most surfactant plants do not have."
+  },
+  {
+   "if": "A fabric softener active",
+   "prefer": "esterquat-esterification-quaternisation",
+   "why": "The product is a mono, di and triester ratio, and the ramp rate is what sets it. Build the plant around handling dimethyl sulfate safely before you optimise anything else."
+  },
+  {
+   "if": "A paste that has to feed a powder plant",
+   "prefer": "continuous-neutralisation-loop",
+   "why": "Make the paste at the water content the downstream step needs, not the one the loop finds comfortable, and hold reserve alkalinity at 0.3 to 0.7 per cent M2O so it does not hydrolyse on the way there."
+  },
+  {
+   "if": "A conventional scoop-dosed powder with the whole formulation in one granule",
+   "prefer": "counter-current-spray-drying",
+   "why": "One step from slurry to a flowing, dosable powder, and the only route that tolerates frequent formulation change. The slurry's viscosity, not the tower, sets your capacity."
+  },
+  {
+   "if": "A compact powder at high surfactant level, or an existing tower whose energy bill has become the problem",
+   "prefer": "paste-agglomeration-densification",
+   "why": "Agglomeration reaches the surfactant levels and densities a tower cannot, with a fraction of the evaporation, and the old tower can be kept as the conditioner. Prove the paste viscosity sits in the 5,000 to 75,000 centipoise window first."
+  },
+  {
+   "if": "A powder that must dissolve fast and be dosed at the same volume as the product it replaces",
+   "prefer": "counter-current-spray-drying",
+   "why": "Low density is a deliberate design target here, 50 to 325 g/l in P&G's claims, precisely because consumers will not use a smaller scoop. An agglomerated granule is denser and less porous and will dissolve more slowly."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Gas and liquid velocities, residence times and pressure drop in a falling film sulfonation reactor",
+   "why_thin": "The Chemithon patent gives tube and gap geometry, SO3 concentration, molar flows, temperatures at stated distances and product quality, and no velocity, no residence time and no pressure drop anywhere on the page. Those three numbers are what decide whether a reactor can be scaled from one bore to another, and the published record does not hold them.",
+   "source": "chemithon-gasliquid"
+  },
+  {
+   "idea": "Dioxane and dioxolane levels from continuous alkoxylation",
+   "why_thin": "Buss's patent names dioxane and dioxolane as the by-products to be avoided and gives no level for either, while reporting residual ethylene oxide to parts per million. The one by-product that is a customer specification is the one with no published figure, so a first plant has to generate it.",
+   "source": "buss-alkoxylation"
+  },
+  {
+   "idea": "An acid value endpoint, a reaction time and a free amine level for esterquat esterification",
+   "why_thin": "Stepan's patent gives the ramp rate, catalyst loading, vacuum, maximum temperature and the resulting ester split, and states no acid value endpoint, no reaction time, no colour value and no residual quaternising agent level. Every one of those is a release test, and none of them is published.",
+   "source": "stepan-esterquat"
+  },
+  {
+   "idea": "Dissolution rates for detergent powders of known density",
+   "why_thin": "P&G's low density patent is built on solubility and says only that solubility is excellent, even at 20 degrees C or lower, with no rate. The whole argument for making a powder less dense is dissolution, and the number is absent from the source that argues it.",
+   "source": "pg-spraydry"
+  },
+  {
+   "idea": "Specific energy per tonne for spray drying against agglomeration",
+   "why_thin": "The agglomeration patent's commercial case is that it avoids evaporating water, and neither it nor the spray drying patents give a kWh or a fuel figure per tonne. The comparison everyone makes when choosing between the two routes rests on numbers that are not in the public record.",
+   "source": "pg-agglomeration"
+  },
+  {
+   "idea": "Recycle fraction at steady state in a two-mixer agglomeration train",
+   "why_thin": "The patent gives mixer speeds, residence times, feed rate and the granule to agglomerate ratio, and no oversize or fines recycle fraction. Recycle is usually what limits the real capacity of a granulation plant, and it is not published for any of the named machine trains.",
+   "source": "pg-agglomeration"
+  },
+  {
+   "idea": "Feed distribution between tubes in a production multi-tube sulfonation reactor",
+   "why_thin": "Dahl's patent states that about plus or minus 2.5 per cent average deviation is quite usual in older reactors and claims plus or minus 0.2 per cent for a tested model with more than 30 nozzle sets, and gives no measurement from a production unit of any size. The scale-up question for this route is exactly this number and the only figures available are a vendor's own.",
+   "source": "dahl-multitube"
+  }
+ ],
+ "source_list": {
+  "chemithon-gasliquid": {
+   "title": "Method and device for the sulfonation or sulfation of sulfonatable or sulfatable organic substances and for performing faster, strongly exothermic gas/liquid reactions (US 7,968,742 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Chemithon Corporation",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7968742B2/en"
+  },
+  "dahl-multitube": {
+   "title": "Multitube falling film reactor for the continuous manufacturing of sulfonated and/or sulfated compounds (US 5,911,958 A)",
+   "publisher": "United States Patent and Trademark Office, inventor Birger Dahl",
+   "year": 1999,
+   "url": "https://patents.google.com/patent/US5911958"
+  },
+  "buss-alkoxylation": {
+   "title": "Process and apparatus for continuous high temperature short-time alkoxylation (ethoxylation, propoxylation) of chemical substances with active hydrogen atoms (US 9,242,217 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Buss ChemTech AG",
+   "year": 2016,
+   "url": "https://patents.google.com/patent/US9242217B2/en"
+  },
+  "henkel-apg": {
+   "title": "Preparation of alkylpolyglycosides (US 5,266,690 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Henkel Corporation",
+   "year": 1993,
+   "url": "https://patents.google.com/patent/US5266690A/en"
+  },
+  "stepan-esterquat": {
+   "title": "Low temperature ramp rate ester quat formation process (US 8,618,316 B1)",
+   "publisher": "United States Patent and Trademark Office, assignee Stepan Company",
+   "year": 2013,
+   "url": "https://patents.google.com/patent/US8618316B1/en"
+  },
+  "pg-spraydry": {
+   "title": "Spray-drying process for preparing a low density, low builder, highly water-soluble spray-dried detergent powder (US 7,947,642 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee The Procter & Gamble Company",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/US7947642B2/en"
+  },
+  "lever-burkeite": {
+   "title": "Process for producing detergent powder of high bulk density (US 4,738,793 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Lever Brothers Company",
+   "year": 1988,
+   "url": "https://patents.google.com/patent/US4738793A/en"
+  },
+  "pg-agglomeration": {
+   "title": "Agglomeration process for making a detergent composition utilizing existing spray drying towers for conditioning detergent agglomerates (US 5,496,487 A)",
+   "publisher": "United States Patent and Trademark Office, assignee The Procter & Gamble Company",
+   "year": 1996,
+   "url": "https://patents.google.com/patent/US5496487A/en"
+  },
+  "pg-neutralisation": {
+   "title": "Formation of high active detergent granules using a continuous neutralization system (US 5,152,932 A)",
+   "publisher": "United States Patent and Trademark Office, assignee The Procter & Gamble Company",
+   "year": 1992,
+   "url": "https://patents.google.com/patent/US5152932"
+  }
+ }
+}

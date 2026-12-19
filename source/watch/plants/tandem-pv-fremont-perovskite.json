@@ -1,0 +1,59 @@
+{
+ "slug": "tandem-pv-fremont-perovskite",
+ "name": "Fremont perovskite-silicon tandem module factory",
+ "org": "Tandem PV",
+ "country": "United States",
+ "place": "Fremont, California",
+ "lat": 37.55,
+ "lon": -121.99,
+ "sector": "solar-wind",
+ "tech": "Perovskite-silicon tandem photovoltaic modules",
+ "status": "operating",
+ "gate": "D",
+ "capacity": "40 MW of annual installed capacity in a 65,000 square foot commercial demonstration factory",
+ "target": "Ship modules for customer validation trials later in 2026 and reach high-volume manufacturing in 2028",
+ "why": "A first commercial production line for perovskite-silicon tandem modules in the United States. Tandem cells have been a laboratory and pilot technology for a decade; a line built to ship modules to customers is a first of its kind for the process rather than a copy of a proven silicon fab.",
+ "checked": "2026-12-19",
+ "watch": [
+  "quality",
+  "ramp-up",
+  "unit-economics",
+  "timing"
+ ],
+ "vendor": "The 29.7 per cent light conversion efficiency is the company's own figure based on INTERNAL TESTING; one of the two sources states that it asked about third-party testing and received no answer, and no certified efficiency is published. The factory is described by the company as a commercial demonstration factory. The US$50 million raised in March 2025 is a Series A round stated as being to build a commercial production line, and neither source gives a construction cost for this factory or a headcount. No module output to date, no degradation or lifetime data and no cost per watt is published.",
+ "sources": [
+  {
+   "id": "pvtech-tandem",
+   "title": "Caelux, Tandem PV announce progress on US perovskite solar modules",
+   "publisher": "PV Tech",
+   "date": "2026-04-21",
+   "url": "https://www.pv-tech.org/caelux-tandem-pv-announce-progress-on-us-perovskite-solar-modules/"
+  },
+  {
+   "id": "taiyang-tandem",
+   "title": "Tandem PV opens 40 MW perovskite-silicon fab in US",
+   "publisher": "TaiyangNews",
+   "date": "2026-04-21",
+   "url": "https://taiyangnews.info/markets/tandem-pv-40-mw-perovskite-silicon-fab-usa"
+  }
+ ],
+ "updates": [
+  {
+   "date": "2026-04-21",
+   "status": "operating",
+   "src": [
+    "pvtech-tandem",
+    "taiyang-tandem"
+   ],
+   "text": "The factory opened on 20 April 2026 with 40 MW of annual installed capacity in 65,000 square feet at Fremont, California. Module efficiency is given as 29.7 per cent on internal testing, with no third-party verification offered when asked. Initial shipments for customer validation trials are planned for later in 2026 and high-volume manufacturing is targeted for 2028. No construction cost, no headcount and no production figure is published; the only money named is a US$50 million Series A raised in March 2025."
+  }
+ ],
+ "seats": {
+  "investor": "40 MW of installed capacity against a 2028 target for high-volume manufacturing, so this asset is a validation step and not a revenue step. The only money in the record is a US$50 million Series A from a year before it opened.",
+  "board": "The company calls this a commercial demonstration factory and plans customer validation trials, not commercial shipments, in its first year. Treat 2028 as the date that matters and ask what has to be true by then.",
+  "cto-founder": "A tandem module has two absorbers with different degradation behaviour and the published record carries no lifetime or degradation data at all. The 29.7 per cent is an internal measurement on a module, not a certified one.",
+  "engineer": "40 MW in 65,000 square feet is a line built to prove a process, not to fill a market. The scale-up question is whether perovskite deposition uniformity holds across a full-size module at line speed.",
+  "scientist": "29.7 per cent light conversion on internal testing, with third-party verification asked for and not supplied. Treat the figure as unverified until a certified measurement is published.",
+  "policy": "The first US commercial line for perovskite-silicon tandem modules, in a technology where the manufacturing lead currently sits in China. Whether a 40 MW line reaches 2028 at volume is the test of whether that lead can be contested."
+ }
+}

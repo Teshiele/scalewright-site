@@ -70,6 +70,12 @@
  ],
  "sources": [
   {
+   "title": "FactPages field record: Sleipner Ost",
+   "publisher": "Norwegian Offshore Directorate (Sokkeldirektoratet)",
+   "date": "2026-12-18",
+   "url": "https://factpages.sodir.no/field/pageview/all/43478"
+  },
+  {
    "title": "Sleipner carbon capture and storage project",
    "publisher": "Institution of Civil Engineers",
    "date": "",
@@ -88,9 +94,10 @@
    "url": "https://web.mit.edu/sequestration/tools/projects/sleipner.html"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-18",
  "gate_note": "The project has run at scale for decades; its lesson is how policy, an existing operation and monitoring made it repeatable.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "The primary record is the Norwegian Offshore Directorate's own field entry, which dates the project precisely and settles the thing the press accounts blur: the field was discovered in 1981 by well 15/9-9, the plan for development was approved by the Storting on 15 December 1986, and production began on 24 August 1993, so CO2 injection from 1996 was retrofitted into a gas field already producing, not designed around storage. Reservoirs are Paleocene Ty, Middle Jurassic Hugin and Triassic Skagerrak sandstones at about 2,300 m, with Heimdal Formation gas also noted; the operator is Equinor Energy AS since 16 May 2018. CO2 is injected into the Utsira Formation through a dedicated well at Sleipner A, with the Sleipner T facility doing the processing and CO2 removal, including for the tied-back Utgard field. Norwegian-share reserves as at 31 December 2025 are about 121.89 million Sm3 o.e. originally recoverable, including about 69.37 billion Sm3 gas, with about 0.07 million Sm3 o.e. remaining. THE SILENCE IS THE POINT AND IT IS WORTH STATING IN A SCALE-UP LIBRARY: the regulator that publishes this field's discovery well, approval date, reservoir formations and remaining reserves to two decimal places PUBLISHES NO CO2 INJECTION TONNAGE AT ALL, and its own CO2 storage facts page, updated 5 December 2024, does not name Sleipner or give a figure either, offering only a theoretical Norwegian shelf potential of over 80 billion tonnes. The cumulative figure for the world's longest-running CO2 storage operation rests on the operator's own accounts."
  }
 }

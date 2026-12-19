@@ -1,0 +1,81 @@
+{
+ "slug": "tu-deh-kah-geothermal",
+ "name": "Tu Deh-Kah geothermal power plant",
+ "org": "Fort Nelson First Nation (Deh Tai Corporation)",
+ "tech": "Binary-cycle geothermal power from a depleted gas field's hot brine",
+ "sector": "geothermal",
+ "country": "Canada",
+ "place": "Clarke Lake field, about 14 km southwest of Fort Nelson, British Columbia",
+ "lat": 58.68,
+ "lon": -122.85,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "7 MWe, with possible expansion to 15 MWe; reservoir 114 to 120 degrees C; 2022 well tests reportedly 70 to 80 litres per second of hot brine",
+ "target": "Five to six production wells, surface infrastructure in place by 2026 and operations targeted for 2027",
+ "case": "",
+ "watch": [
+  "financing",
+  "policy",
+  "scale-physics"
+ ],
+ "why": "Canada has no operating geothermal power station. Natural Resources Canada funded this as one of the first commercially viable geothermal electricity production facilities in the country, built on a depleted gas field and wholly Indigenous-owned.",
+ "updates": [
+  {
+   "date": "2021-03-12",
+   "status": "planned",
+   "text": "Natural Resources Canada announced nearly CAD 40.5 million of federal funding, including CAD 38.5 million from the Emerging Renewables Power Program, plus almost CAD 1 million from British Columbia. The release describes the project as developing one of the first commercially viable geothermal electricity production facilities in Canada, at 7 to 15 MW and up to 14,000 households.",
+   "src": [
+    "nrcan-2021-03"
+   ]
+  },
+  {
+   "date": "2022-11-09",
+   "status": "planned",
+   "text": "Well tests on the two wells drilled in 2021 were complete and the project moved to final design and a permit application, with reservoir temperatures near 120 degrees C. Construction was then expected to start by 2024 and operations by 2026.",
+   "src": [
+    "tge-2022-11"
+   ]
+  },
+  {
+   "date": "2024-10-07",
+   "status": "planned",
+   "text": "The plan now needs five to six production wells, so more drilling was expected to begin by summer 2025, with an electricity purchase agreement to be finalised by the end of 2024, surface infrastructure by 2026 and operations targeted for 2027. The 2026 operating date in the earlier plan had therefore slipped by a year.",
+   "src": [
+    "tge-2024-10"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "nrcan-2021-03",
+   "title": "Canada Invests in Cutting-Edge Indigenous Geothermal Electricity Production Facility",
+   "publisher": "Natural Resources Canada",
+   "date": "2021-03-12",
+   "url": "https://www.canada.ca/en/natural-resources-canada/news/2021/03/canada-invests-in-cutting-edge-indigenous-geothermal-electricity-production-facility.html"
+  },
+  {
+   "id": "tge-2022-11",
+   "title": "Tu Deh-Kah geothermal project, Canada proceeds to next phase",
+   "publisher": "ThinkGeoEnergy",
+   "date": "2022-11-09",
+   "url": "https://www.thinkgeoenergy.com/tu-deh-kah-geothermal-project-canada-proceeds-to-next-phase/"
+  },
+  {
+   "id": "tge-2024-10",
+   "title": "Fort Nelson provides progress update on Tu Deh-Kah geothermal project, Canada",
+   "publisher": "ThinkGeoEnergy",
+   "date": "2024-10-07",
+   "url": "https://www.thinkgeoenergy.com/fort-nelson-provides-progress-update-on-tu-deh-kah-geothermal-project-canada/"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "Public money of about CAD 41.5 million against a 7 MWe first unit, and an offtake agreement that was still being finalised three years after the funding. Watch the power purchase agreement.",
+  "board": "Three dated plans, three operating dates: 2026, then 2027. The slippage came from needing five to six production wells rather than two, which is a subsurface finding, not a management one.",
+  "cto-founder": "Two wells proved the resource and did not size the plant. Budget for the drilling campaign that follows a successful test, because that is where this schedule went.",
+  "engineer": "A 114 to 120 degrees C resource is at the low end for power, so the binary cycle and the 70 to 80 litres per second flow are what decide output. Brine chemistry was judged suitable in the 2022 tests.",
+  "scientist": "The technical case is that a depleted gas field already has the wells, the data and the permeability. Reservoir temperature and flow, not the cycle, set the ceiling.",
+  "policy": "A fully Indigenous-owned first-of-a-kind, funded across four federal and two provincial programmes. A template for how many funding instruments one first plant needs."
+ }
+}

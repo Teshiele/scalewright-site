@@ -1,0 +1,117 @@
+{
+ "slug": "aquasel-menifee-brine-concentration-pilot",
+ "title": "AquaSel at Menifee: the funder's magazine and the funder's own report disagree about whether it worked",
+ "org": "Eastern Municipal Water District, with GE Power & Water and Carollo Engineers, under a Bureau of Reclamation agreement",
+ "tech": "Electrodialysis reversal with an inline precipitator to concentrate reverse osmosis brine and raise overall water recovery towards near-zero liquid discharge",
+ "sector": "water-minerals",
+ "country": "United States",
+ "years": "2014-2016",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "scale-physics",
+  "ramp-up"
+ ],
+ "roles": [
+  "engineer",
+  "cto-founder",
+  "policy",
+  "scientist"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A brackish groundwater desalter in Menifee, California threw away a quarter of its feed as brine, and an 8 gallon-a-minute pilot was built to see whether electrodialysis reversal with a precipitator could push overall recovery from 75 per cent to 95. It ran from November 2014 to July 2015 across three phases. The funder's own magazine, published the following year, says both goals were achieved and demonstrated. The funder's own final report, posted on the same website and still marked draft, says some of the performance indicators could not be met by the pilot system, that the fouling mechanisms were not sufficiently addressed in its design, and that the precipitator would need design changes in any later work. Both statements are true about different things, and the gap between them is the case. The headline recovery number was reached; the 1,000 hour endurance run stopped at 962 hours, the product conductivity goal was missed in the second phase, salt rejection fell to 41 per cent in that phase, the cartridge filters downstream of the precipitator needed changing every three to five days, and the calcium and sulfate balances never closed. A pilot can hit its number and still tell you the plant cannot be built from it.",
+ "timeline": [
+  [
+   "2014",
+   "Bureau of Reclamation agreement R14AP00171 funds the pilot."
+  ],
+  [
+   "November 2014",
+   "The 8 gallon-a-minute pilot starts at the Menifee Desalter: one membrane stack of two electrical and four hydraulic stages, a precipitator, filters and a solids bin."
+  ],
+  [
+   "Phase 1",
+   "Silica fouling forces an acid clean-in-place; a multimedia pretreatment test fails and acid dosing is stopped. Salt rejection averages 67 per cent."
+  ],
+  [
+   "28 April 2015",
+   "Anion membranes are replaced after flow surges, solids carryover and unplanned shutdowns in phase 2, which averaged 41 per cent salt rejection and missed the conductivity goal."
+  ],
+  [
+   "July 2015",
+   "Operation ends after a third phase of 962 operating hours against a 1,000 hour goal."
+  ],
+  [
+   "August 2016",
+   "Reclamation posts the final report, marked draft, recommending a 100 gallon-a-minute demonstration to test precipitator design changes at larger scale."
+  ],
+  [
+   "Autumn 2016",
+   "Reclamation's own magazine reports that both objectives were achieved and demonstrated during the testing period."
+  ]
+ ],
+ "lessons": [
+  "A pilot that reaches its headline number can still be telling you not to build: recovery hit 95 per cent while the precipitator, the filters and the mass balances all said the design was not finished.",
+  "Read the funder's report, not the funder's magazine. Both were published by the same agency about the same pilot, and only one of them mentions the indicators that were missed.",
+  "An endurance target is a pass or fail, not a target to come close to: 962 hours against 1,000 is a result that nobody can cite as a thousand-hour run.",
+  "When consumables need changing every three to five days at pilot scale, that is a full-scale operating cost and a full-scale labour problem, and the report says an alternative is needed.",
+  "A mass balance that will not close is the quietest warning a pilot gives, and here the sampling point for one of the three phases was mis-plumbed so the data does not exist."
+ ],
+ "questions": [
+  "Does our pilot report list the indicators we missed as plainly as the one we met?",
+  "Did the endurance run finish, or did it stop short of the number we are quoting?",
+  "What consumable is being changed most often, and what does that rate cost at plant scale?",
+  "Do our mass balances close, and if not, which measurement is missing and why?",
+  "If the funder, the vendor and the operator each described this pilot, would the three accounts agree?"
+ ],
+ "lesson": "A pilot can meet its headline target and still show the plant cannot be built from it; read the indicators that were missed.",
+ "chapters": [
+  5,
+  8,
+  10
+ ],
+ "tools": [
+  "checklists",
+  "scorecard"
+ ],
+ "keywords": [
+  "brine concentration",
+  "electrodialysis reversal",
+  "water recovery",
+  "zero liquid discharge",
+  "desalter",
+  "Bureau of Reclamation",
+  "pilot plant",
+  "silica fouling",
+  "precipitator",
+  "mass balance",
+  "Menifee"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "partly",
+  "note": "From Reclamation's DWPR Report No. 195 (marked Draft, dated August 2016) and Reclamation's Knowledge Stream magazine, Fall 2016. Scale: an 8 gallon-a-minute electrodialysis reversal unit, one membrane stack of two electrical and four hydraulic stages, with a precipitator, filters and a solids bin, run November 2014 to July 2015; phase 3 ran 962 operating hours against a 1,000 hour goal. Recovery: about 95 per cent overall against a target of about 95, made up of 80 per cent at the new unit and 75 per cent at the existing reverse osmosis plant, up from a 75 per cent baseline. Energy: 6.2 kWh per thousand gallons net direct current in phase 3, with NO STATED ENERGY TARGET to compare it with. Water quality: a target of product conductivity below 3,200 microsiemens per centimetre, phase 3 averaging about 3,130 and phase 2 missing it with one sample at 4,130; phase 3 average product calcium 60 mg/L. Salt rejection about 70 per cent in phase 3, about 75 excluding polarity reversal spikes, against 67 per cent in phase 1 and 41 in phase 2. THE TWO SOURCES DISAGREE ON THE VERDICT AND BOTH COME FROM THE FUNDER: the magazine says both goals were achieved and demonstrated, while the report says the fouling mechanisms were not sufficiently addressed in the pilot system design and that some indicators could not be met. The magazine also places the testing at two desalters, Menifee and Perris, over nine months, where the report covers Menifee alone. NO DOLLAR FIGURE IS READABLE IN EITHER SOURCE - the report's capital and operating cost tables show headings only in the text available, and the magazine states no funding amount - so no cost is coded. Also absent: membrane area, element count, absolute flux and any recovery or conductivity figure over time, which appear only in figures."
+ },
+ "sources": [
+  {
+   "title": "AquaSel Technology Pilot-Scale Demonstration Menifee Desalter (DWPR Report No. 195, Draft), Agreement No. R14AP00171",
+   "publisher": "US Bureau of Reclamation, Desalination and Water Purification Research Program, by Khos Ghaderi (Eastern Municipal Water District), Matthew Reeve (GE Power and Water) and Graham Juby (Carollo Engineers)",
+   "date": "2016-08-01",
+   "url": "https://www.usbr.gov/research/dwpr/reportpdfs/report195.pdf"
+  },
+  {
+   "title": "Knowledge Stream, Research and Development Office magazine, Fall 2016: Advanced Water Treatment",
+   "publisher": "US Bureau of Reclamation, Research and Development Office",
+   "date": "2016-10-01",
+   "url": "https://www.usbr.gov/research/docs/ks/ks-2016-04.pdf"
+  }
+ ],
+ "checked": "2026-12-19"
+}

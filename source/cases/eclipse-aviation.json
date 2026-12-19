@@ -5,7 +5,7 @@
  "tech": "Very light twin-engine business jet (Eclipse 500)",
  "sector": "mobility",
  "country": "United States",
- "years": "1998–2009",
+ "years": "1998\u20132009",
  "stage": "first-plant",
  "gate": "D",
  "gates_at_risk": [
@@ -55,7 +55,7 @@
   "Swapping a critical supplier late resets the programme."
  ],
  "questions": [
-  "What is our build cost at today’s volumes, compared with the price we promised?",
+  "What is our build cost at today\u2019s volumes, compared with the price we promised?",
   "How healthy is our largest customer, and what happens if they fail?",
   "Which supplier could stop our programme, and is there a second source?"
  ],
@@ -81,6 +81,12 @@
  ],
  "sources": [
   {
+   "title": "Agency certifies Eclipse 500",
+   "publisher": "European Union Aviation Safety Agency",
+   "date": "2008-11-21",
+   "url": "https://www.easa.europa.eu/en/newsroom-and-events/press-releases/agency-certifies-eclipse-500"
+  },
+  {
    "title": "Eclipse files for Chapter 11 reorganization protection",
    "publisher": "AOPA",
    "date": "2008-11-25",
@@ -103,6 +109,6 @@
  "gate_note": "Production started while unit cost was still far above the promised price.",
  "metrics": {
   "nameplate": "partly",
-  "note": "Eclipse filed for Chapter 11 protection in the US Bankruptcy Court in Delaware on 25 November 2008 with 954 workers employed and up to US$20 million of debtor-in-possession funding from existing share- and noteholders to reach a public auction in January (Aviation International News, 25 November 2008); the case converted to Chapter 7 in February 2009 (AOPA, 26 February 2009). The company delivered aircraft but never reached its planned build rate. No audited development cost or total capital raised is in the public record read here, so none is coded."
+  "note": "Eclipse filed for Chapter 11 protection in the US Bankruptcy Court in Delaware on 25 November 2008 with 954 workers employed and up to US$20 million of debtor-in-possession funding from existing share- and noteholders to reach a public auction in January (Aviation International News, 25 November 2008); the case converted to Chapter 7 in February 2009 (AOPA, 26 February 2009). The company delivered aircraft but never reached its planned build rate. No audited development cost or total capital raised is in the public record read here, so none is coded. EASA's own press release of 21 November 2008 dates the European certificate to four days before the Chapter 11 filing, and states that its certification team began work on the aircraft in 2003 - five years of regulatory work, against CS-23 for General Aviation aircraft plus additional requirements because the jet is treated as high performance, with the certificate valid in Switzerland, Norway, Iceland and Liechtenstein and the process for commercial operations still in progress. So the company won its second major regulatory approval in the same week it ran out of money, which is the clearest example in the library of a certification milestone arriving too late to matter."
  }
 }

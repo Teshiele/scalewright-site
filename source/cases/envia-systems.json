@@ -5,22 +5,55 @@
  "tech": "High energy lithium-ion cell with a silicon-carbon anode",
  "sector": "batteries",
  "country": "United States",
- "years": "2012–2013",
+ "years": "2012\u20132013",
  "stage": "lab",
  "gate": "A",
- "gates_at_risk": ["A", "B"],
+ "gates_at_risk": [
+  "A",
+  "B"
+ ],
  "outcome": "shut-down",
- "failures": ["misrepresentation", "quality", "partner"],
- "roles": ["scientist", "engineer", "investor", "cto-founder"],
- "topics": ["ip", "customers"],
+ "failures": [
+  "misrepresentation",
+  "quality",
+  "partner"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "ip",
+  "customers"
+ ],
  "summary": "In February 2012 Envia announced a prototype cell at about 400 watt-hours per kilogram, validated by the US Naval Surface Warfare Center's Crane Division, which had cycled the cell 22 times. A Crane report dated 28 June 2012 ran the same cell to 409 cycles: energy density fell to 290 Wh/kg by the 25th cycle, 266 by the 100th, 237 by the 300th and 222 by the 409th, about 55 percent of the headline. General Motors signed a licensing agreement in November 2012 and could not reproduce the results in its own tests in February 2013. GM also established that the silicon-carbon anode material was bought from Shin-Etsu rather than developed by Envia. GM wrote in August 2013 that the contract had been based on inaccurate statements and cancelled it; the board dismissed the chief executive two days later.",
  "timeline": [
-  ["27 February 2012", "Envia announces a cell at about 400 Wh/kg, validated after 22 cycles."],
-  ["28 June 2012", "Crane report over 409 cycles shows 222 Wh/kg at the end of life."],
-  ["30 November 2012", "GM licensing agreement signed."],
-  ["February 2013", "GM's own tests fail to reproduce the result."],
-  ["22 July 2013", "GM states the anode material is not Envia's."],
-  ["28–30 August 2013", "Contract cancelled; the chief executive is dismissed."]
+  [
+   "27 February 2012",
+   "Envia announces a cell at about 400 Wh/kg, validated after 22 cycles."
+  ],
+  [
+   "28 June 2012",
+   "Crane report over 409 cycles shows 222 Wh/kg at the end of life."
+  ],
+  [
+   "30 November 2012",
+   "GM licensing agreement signed."
+  ],
+  [
+   "February 2013",
+   "GM's own tests fail to reproduce the result."
+  ],
+  [
+   "22 July 2013",
+   "GM states the anode material is not Envia's."
+  ],
+  [
+   "28\u201330 August 2013",
+   "Contract cancelled; the chief executive is dismissed."
+  ]
  ],
  "lessons": [
   "A validated number is only valid for the test that was run; 22 cycles is not a life test.",
@@ -33,13 +66,50 @@
   "Which parts of our performance come from a bought-in material, and what do we actually own?"
  ],
  "lesson": "A validated number is only valid for the test that was run; 22 cycles is not a life test.",
- "chapters": [6, 19, 9],
- "tools": ["diligence", "checklists"],
- "keywords": ["lithium-ion", "energy density", "silicon anode", "cycle life", "validation", "licensing", "ARPA-E", "Shin-Etsu"],
+ "chapters": [
+  6,
+  19,
+  9
+ ],
+ "tools": [
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "lithium-ion",
+  "energy density",
+  "silicon anode",
+  "cycle life",
+  "validation",
+  "licensing",
+  "ARPA-E",
+  "Shin-Etsu"
+ ],
  "sources": [
-  {"title": "Envia: The mysterious story of the battery startup that promised GM a 200-mile electric car", "publisher": "Quartz", "date": "2013-12-18", "url": "https://qz.com/158373/envia-the-mysterious-story-of-the-battery-startup-that-promised-gm-a-200-mile-electric-car"},
-  {"title": "Collapse Of Battery Startup Envia: What Really Happened", "publisher": "Green Car Reports", "date": "2013-12-19", "url": "https://www.greencarreports.com/news/1089261_collapse-of-battery-startup-envia-what-really-happened"}
+  {
+   "title": "Development of High Energy Lithium Batteries for Electric Vehicles (Project ID ES137), 2012 DOE Vehicle Technologies Program Annual Merit Review",
+   "publisher": "United States Department of Energy, presented by Envia Systems",
+   "date": "2012-05-16",
+   "url": "https://www.energy.gov/sites/prod/files/2014/03/f10/es137_lopez_2012_p.pdf"
+  },
+  {
+   "title": "Envia: The mysterious story of the battery startup that promised GM a 200-mile electric car",
+   "publisher": "Quartz",
+   "date": "2013-12-18",
+   "url": "https://qz.com/158373/envia-the-mysterious-story-of-the-battery-startup-that-promised-gm-a-200-mile-electric-car"
+  },
+  {
+   "title": "Collapse Of Battery Startup Envia: What Really Happened",
+   "publisher": "Green Car Reports",
+   "date": "2013-12-19",
+   "url": "https://www.greencarreports.com/news/1089261_collapse-of-battery-startup-envia-what-really-happened"
+  }
  ],
  "checked": "2026-12-16",
- "gate_note": "The cell met its claim for 22 cycles and lost nearly half of it by 409."
+ "gate_note": "The cell met its claim for 22 cycles and lost nearly half of it by 409.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Envia's own presentation to DOE's 2012 Vehicle Technologies Program Annual Merit Review gives the project as USD 1,832 thousand of DOE funding against USD 1,832 thousand from the contractor, an equal cost share, with USD 761 thousand received in FY2011 and USD 1,030 thousand in FY2012, running December 2010 to June 2013 and 57 per cent complete at the review. Against USABC long-term goals of 200 Wh/kg and 300 Wh/L at C/3 and minimum commercialisation goals of 150 Wh/kg and 230 Wh/L, the 20 Ah pouch cell spec sheet shows 218 Wh/kg and the discharge curve 213 Wh/kg at C/3. The cycle data is the finding: 1 Ah cells at 45 degrees C and 1C retained about 77 per cent of capacity after 1,000 cycles on one high-voltage electrolyte and about 70 per cent on the other. No plant was built and no cost is coded, because the project ended before any production facility."
+ }
 }

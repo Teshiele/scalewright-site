@@ -1,0 +1,676 @@
+{
+ "family": "probiotics-and-live-biotherapeutics",
+ "title": "Probiotics and live biotherapeutics",
+ "challenge": "Grow, concentrate and dry a living organism that must still be alive, and countable, at the end of shelf life.",
+ "industries": [
+  "probiotic ingredients",
+  "dairy starter cultures",
+  "live biotherapeutics",
+  "animal health",
+  "dietary supplements",
+  "contract fermentation"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This is the only family in this library whose product is alive, and that changes what a plant is for. Every unit operation after the fermenter destroys some of what the fermenter made, so the process is not a conversion but a managed loss, and the specification is not a purity but a count at the end of a shelf life nobody has reached yet. Two of the routes here publish the loss plainly - under 0.1 per cent survival for ambient-air spray drying, 8 per cent for freeze drying at too hard a vacuum - and almost nothing in the record states the loss at the steps in between. RAND's study of 44 pioneer process plants found they performed well below design at start-up, and a live-organism plant shows it in a particular way: the vessel can hit its count and the product can still fail, because the number that matters is measured months later in somebody else's warehouse.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "ph-controlled-batch-fermentation",
+   "name": "pH-controlled batch fermentation, harvested as a concentrate",
+   "summary": "The oldest industrial route and still the shape of most of them. The organism is grown in a stirred vessel on a rich medium, the acid it makes is neutralised continuously so the culture does not stop itself, and the broth is concentrated and frozen. The 1975 patent that set the pattern reached at least 5 x 10^10 organisms per millilitre and did it by DIFFUSION CULTURE rather than by centrifuging, feeding fresh medium across a membrane from a chilled reservoir so the cells stay in a small volume and never see a centrifuge at all.",
+   "unit_ops": [
+    "seed train",
+    "medium make-up and sterilisation",
+    "stirred fermenter",
+    "continuous alkali addition for pH control",
+    "concentration",
+    "freezing in liquid nitrogen"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Dairy starter culture houses, where the frozen concentrate is sold as a direct-vat set culture",
+    "Probiotic contract fermentation for lactobacilli and bifidobacteria"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "Nothing here is new to a plant that already ferments. The 1975 record gives 1 litre working volume, 22 C and 30 C in its two examples, pH adjusted to 6.6 at the start against a claimed band of about 6 to 7, 10 N ammonium hydroxide as the neutraliser with ammonium preferred over sodium, about 16 hours overnight and 30 hours in the diffusion example, and 1.7 per cent tryptone, 1.0 per cent lactose and 0.3 per cent yeast extract in 20 mM phosphate buffer. SEVERAL OF ITS CELL-COUNT EXPONENTS ARE GARBLED IN THE PUBLISHED TEXT, so only the abstract and claim figure of at least 5 x 10^10 organisms per millilitre is taken as read. It states NO concentration factor, NO numeric freezing temperature and NO yield on medium."
+   },
+   "strengths": [
+    "Every fermentation plant already has the equipment, and every auditor knows the shape of it",
+    "Neutralising the acid is the single cheapest way to raise cell count, and it is a pump and a probe",
+    "The diffusion variant avoids centrifuging entirely, which removes the harshest mechanical step in the train"
+   ],
+   "watch_outs": [
+    "The medium is the cost and it is a rich one: peptones, yeast extract and a sugar, all food or pharmaceutical grade",
+    "A rich medium is also a contamination risk, and a batch lost to contamination is a batch of a living product",
+    "Ammonium hydroxide is preferred as the neutraliser in the oldest record and sodium hydroxide is what most plants have"
+   ],
+   "failure_modes": [
+    "Acid build-up because the alkali pump cannot keep up at peak growth, so the culture stops itself",
+    "A concentration step that shears the cells and loses count between the fermenter and the freezer",
+    "A medium change made for cost that moves the organism's stress state and shows up only after drying"
+   ],
+   "control": "pH against a setpoint, with the alkali addition rate as the real growth signal: how much base the vessel takes per hour is a direct measure of how fast the culture is working, and it is free. The decision that matters is when to harvest, because the count peaks and then falls while the vessel is still consuming base.",
+   "safety": "Food or pharmaceutical grade hygiene rather than process hazard. Liquid nitrogen for freezing brings asphyxiation and cold-burn risk in an enclosed room, and concentrated alkali needs the usual handling.",
+   "first_tests": [
+    "Plot cell count against hours and against cumulative base added, and find where the two diverge",
+    "Measure the count before and after the concentration step, on the same assay, so the loss is a number",
+    "Run one batch with the medium you can actually buy at scale, not the catalogue grade used in development",
+    "Decide the harvest window from the count curve, not from the clock"
+   ],
+   "patents": {
+    "note": "The founding record is EXPIRED, which makes it a free and detailed description of the route and a barrier to nobody. Its exponents are unreliable in the published text; read the claims rather than the examples.",
+    "examples": [
+     {
+      "number": "US3911140A",
+      "title": "Preparation of concentrated starter cultures",
+      "assignee": "Milk Marketing Board",
+      "year": 1975,
+      "url": "https://patents.google.com/patent/US3911140A"
+     }
+    ]
+   },
+   "sources": [
+    "us3911140"
+   ]
+  },
+  {
+   "id": "oxygenated-high-density-fermentation",
+   "name": "Oxygenated high-density fermentation with a yield-enhancing agent",
+   "summary": "The modern upstream route, and it is counterintuitive: lactic acid bacteria are grown WITH oxygen rather than without it. The patent keeps at least 5 mmol of oxygen per litre throughout the culture and adds a purine such as inosine at about 7 mM, and claims at least 1.2 times and up to about 1.6 times the yield of the anaerobic process. High density is defined as above OD600 10, with 15 to 50 preferred.",
+   "unit_ops": [
+    "seed train",
+    "medium make-up with inactivated yeast",
+    "UHT sterilisation",
+    "aerated stirred fermenter",
+    "pH control",
+    "centrifugation or ultra-filtration",
+    "cryoprotectant addition"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Industrial starter culture production at the scale the patent describes, 300 to 20,000 litres preferred within a 5 to 100,000 litre range"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "One genuinely new step for a plant used to anaerobic culture: aeration and the oxygen control that goes with it. Published numbers: tryptone 5 g/L, soya peptone 5 g/L, Lab-Lemco 5 g/L, yeast extract 2.5 g/L, ascorbic acid 0.5 g/L, magnesium sulphate 0.25 g/L and lactose 40 g/L; inactivated yeast at least 0.5 per cent w/w with examples at 2 to 4; inoculum 1 per cent w/w; 30 C for mesophiles and about 40 to 45 for thermophiles; medium pH 6.5 before fermentation held at 6.0 during it on a 27 per cent base; harvest 5 to 24 hours after start; 2.0 to 5.0 x 10^10 active cells per gramme by flow cytometry; concentration factor 2 to 20; cryoprotectant 0.2 to 20 per cent w/w of frozen culture with about 3 preferred; medium sterilised UHT at 143 C for 8 seconds. IT STATES NO TOTAL RUN LENGTH FOR ITS OWN EXAMPLES, no freezing temperature or rate, and NO DRYING PARAMETERS AT ALL."
+   },
+   "strengths": [
+    "A yield step that costs a sparger and an oxygen probe rather than a bigger vessel",
+    "Counts measured by flow cytometry rather than by plating, which is hours instead of days",
+    "The vessel range in the patent runs to 100,000 litres, so the route is written for a plant and not a bench"
+   ],
+   "watch_outs": [
+    "Aerating an organism the textbooks call anaerobic is a change most fermentation teams will argue about",
+    "The yield-enhancing agent is a purine and a raw material cost nobody in this trade publishes",
+    "The claimed gain is 1.2 to 1.6 times, which is real and is not an order of magnitude"
+   ],
+   "failure_modes": [
+    "Oxygen held above the band, so the gain reverses and the culture is stressed instead of helped",
+    "Flow cytometry counts that do not track plate counts, so the release assay and the process assay disagree",
+    "Inactivated yeast at 2 to 4 per cent w/w behaving differently between suppliers"
+   ],
+   "control": "Dissolved oxygen at or above the 5 mmol per litre floor, pH at 6.0 on continuous base, and cell count by flow cytometry. The useful control insight is that this route has two knobs that interact - oxygen and the purine - and the patent gives a band for each and no map of the two together.",
+   "safety": "Aeration of a vessel holding a rich medium raises foaming and, with it, carry-over into the exhaust filter. Otherwise food and pharmaceutical hygiene rather than process hazard.",
+   "first_tests": [
+    "Run the same strain aerated and unaerated on the same medium and measure the ratio yourself",
+    "Check flow cytometry against plate count on every run until the two agree",
+    "Test the purine at the bottom of the 1 to 70 mM band before paying for the middle of it",
+    "Cost the inactivated yeast and the purine per kilogramme of finished powder, not per litre of broth"
+   ],
+   "patents": {
+    "note": "The application is listed as CEASED, so the detail is published and the route is unencumbered by this filing. That is the fourth or fifth time in this library that the ceased or abandoned document is the detailed one.",
+    "examples": [
+     {
+      "number": "WO2021116311A1",
+      "title": "Method for preparing cultures of lactic acid bacteria",
+      "assignee": "Chr. Hansen A/S",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/WO2021116311A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2021116311",
+    "us3911140"
+   ]
+  },
+  {
+   "id": "strict-anaerobe-fermentation",
+   "name": "Strict anaerobe fermentation for a live biotherapeutic",
+   "summary": "The route a next-generation live biotherapeutic needs, and the one with the thinnest published record. The organism will not grow in air and its natural substrate is animal mucin, so the published work is about replacing that substrate and shortening the run. The Akkermansia patent claims 18 to 20 hours against a conventional 36 to 40, a plant-based mucin in place of the animal one, and at least 100 billion colony-forming units per gramme of finished powder.",
+   "unit_ops": [
+    "anaerobic pre-seed",
+    "seed fermenters under CO2",
+    "anaerobic production fermenter",
+    "centrifugation",
+    "resuspension under CO2",
+    "starch encapsulation",
+    "spray drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Live biotherapeutic developers working on gut commensals; the patent names vessels of 14 litres, 1,000 litres, 5 and 20 cubic metres without saying which were run"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "Three steps are new to almost any plant: holding strict anaerobiosis through harvest, resuspending under CO2, and drying an organism that dies in air. Published numbers: working volume 60 to 70 per cent; 30 to 45 C for fermentation and seed; pH 4.0 to 8.0; tip speed 200 to 2,000 feet per minute; CO2 at 1.0 to 10.0 litres per minute in the fermenter and a 5 per cent CO2 purge for the pre-culture; seed 2 to 10 per cent; 18 to 20 hours against a stated conventional 36 to 40; final OD 6.72 to 8.9 with NO UNIT GIVEN; dry biomass below about 5.5 g/L; packed cell volume 1.6 to 3.1 per cent; centrifugation 8,000 to 11,000 g for 2 to 6 minutes; tapioca starch 1:1 to 3:1 on wet cake; spray dryer inlet 100 to 170 C and outlet 80 to 110 C. TWO THINGS IN IT DO NOT ADD UP AND BOTH ARE RECORDED RATHER THAN RESOLVED: it describes 'fermentation and sporulation' for an organism that does not sporulate, and an outlet temperature of 80 to 110 C is far above what any other source in this family allows for a live organism, the nearest being a claimed cap of 70 C."
+   },
+   "strengths": [
+    "Halving the run length halves the exposure of a fragile organism to its own fermenter",
+    "A plant-based substrate removes an animal-derived raw material from a medicinal product",
+    "Dry biomass below about 5.5 g/L is honest about how little material this kind of culture makes"
+   ],
+   "watch_outs": [
+    "THE PATENT MASKS ITS OWN MEDIUM: the ingredient table renders as masked names with no values, so the recipe that makes the claim work is not published",
+    "Every range is a range and no single setpoint is given for temperature, pH or agitation",
+    "Dry biomass below 5.5 g/L against 20 to 30 for an ordinary industrial fermentation means the vessel is mostly water"
+   ],
+   "failure_modes": [
+    "Air ingress at harvest or resuspension, which is where almost all of the loss in this route happens",
+    "A spray dryer run at the published outlet temperature, which no other record in this family supports for a live cell",
+    "A plant-based substitute that supports growth in a flask and not in a vessel with real mixing"
+   ],
+   "control": "Headspace gas and redox rather than dissolved oxygen, because the setpoint is the absence of something. Packed cell volume and optical density are the in-process handles, and both are cheap; the release number is a plate count on a strict anaerobe, which takes days on rich plates at 35 to 45 C for 48 to 72 hours.",
+   "safety": "A CO2 flow of up to 10 litres a minute into a vessel, and CO2 is heavier than air and collects at floor level, so the asphyxiation case has to be made for the room and not only for the vessel. Carbon dioxide displacement in a pit or a low enclosure is the hazard this route adds.",
+   "first_tests": [
+    "Measure the count at every transfer, because the loss is at the transfers and not in the vessel",
+    "Establish the dryer outlet temperature that the organism survives before believing any published figure",
+    "Write the medium down yourself: the published record does not contain one",
+    "Time how long the cake sits between centrifuge and dryer, and treat that hold as a process parameter"
+   ],
+   "patents": {
+    "note": "Listed as CEASED, so it is a published description rather than a barrier. It is also a reminder to read the examples for internal consistency: this one carries a sporulation step for a non-sporulating organism and a drying temperature nothing else in the family supports.",
+    "examples": [
+     {
+      "number": "WO2025117212A1",
+      "title": "Potent high yield fermentation and manufacturing of Akkermansia muciniphila using plant-based mucin and encapsulation for stability",
+      "assignee": "Vidya Herbs Inc",
+      "year": 2025,
+      "url": "https://patents.google.com/patent/WO2025117212A1"
+     }
+    ]
+   },
+   "sources": [
+    "wo2025117212"
+   ]
+  },
+  {
+   "id": "frozen-concentrate-no-drying",
+   "name": "Frozen concentrate, no drying at all",
+   "summary": "The route that wins whenever the customer has a freezer. The concentrate is mixed with a cryoprotectant at about 3 per cent of the frozen culture, dripped into liquid nitrogen as pellets and kept cold until use. Nothing is dried, so none of the drying loss happens - and the whole cost moves into the cold chain, where it stays for the product's whole life.",
+   "unit_ops": [
+    "concentration to 2 to 20 times",
+    "cryoprotectant blending",
+    "pelletising into liquid nitrogen",
+    "frozen storage",
+    "cold distribution"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Frozen direct-vat set cultures for dairies, specified on an acidification activity rather than a count",
+    "Seed banks and working cell banks held at minus 85 C"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Published numbers: cryoprotectant 0.2 to 20 per cent w/w of frozen culture with about 3 preferred, and a cryoprotectant-to-concentrate ratio of 1:0.5 to 1:5; pellets dripped into liquid nitrogen with a preferred pellet freezing temperature of minus 196 to minus 130 C and frozen storage at minus 85 C; 2.0 to 5.0 x 10^10 active cells per gramme; frozen cultures specified at an acidification activity of 4.8 to 5.2 on the Pearce test. NO SOURCE READ HERE STATES A PELLET DIAMETER, A FREEZING RATE IN DEGREES PER MINUTE, A COLD-CHAIN ENERGY COST OR A LOSS PER FREEZE-THAW CYCLE - and the freeze-thaw loss is the one number a customer actually experiences."
+   },
+   "strengths": [
+    "It skips the step that destroys most of the product, so the count leaving the plant is close to the count in the vessel",
+    "A specification on acidification activity tells a dairy what it will get, which a count does not",
+    "The same pelletising kit feeds the freeze dryer, so the two routes share capital"
+   ],
+   "watch_outs": [
+    "The cold chain is the product. A frozen culture that has thawed in transit is a liquid of unknown value",
+    "Minus 85 C storage is a real operating cost and a real failure mode at every transfer",
+    "It cannot be sold into a capsule, a sachet, a tablet or any ambient food"
+   ],
+   "failure_modes": [
+    "A warm leg in distribution that nobody logs, so the loss arrives at the customer and not at the plant",
+    "Partial thaw and refreeze, which costs more than a single slow thaw",
+    "A freezer failure, which is a total loss of a batch rather than a downgrade"
+   ],
+   "control": "Pellet core temperature and the unbroken record of it from the nitrogen bath to the customer's vessel. The real control question is not in the plant: it is whether the cold chain is instrumented end to end, because an uninstrumented leg is where the product is lost.",
+   "safety": "Liquid nitrogen in quantity: asphyxiation in an enclosed room, cold burns, and oxygen-deficiency monitoring for the pelletising area. This is the one route in the family whose main hazard is not biological.",
+   "first_tests": [
+    "Put a logger in a real shipment before you design the packaging around an assumption",
+    "Measure the count loss across one deliberate freeze-thaw cycle, which no source publishes",
+    "Compare cost per delivered colony-forming unit for frozen against freeze-dried, including the freezers",
+    "Ask the customer whether they have a minus 20 freezer at all, before choosing this route"
+   ],
+   "patents": {
+    "note": "Freezing a culture in liquid nitrogen is ancient and off patent; the detail sits in the cryoprotectant and the drying patents that follow it. Both records cited here are the upstream filings that state the frozen numbers in passing.",
+    "examples": [
+     {
+      "number": "WO2021116311A1",
+      "title": "Method for preparing cultures of lactic acid bacteria",
+      "assignee": "Chr. Hansen A/S",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/WO2021116311A1"
+     },
+     {
+      "number": "US9554583B2",
+      "title": "Process for the production of freeze dried micro-organisms and related compositions",
+      "assignee": "DuPont Nutrition Biosciences ApS",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9554583B2"
+     }
+    ]
+   },
+   "sources": [
+    "wo2021116311",
+    "us9554583",
+    "us3911140"
+   ]
+  },
+  {
+   "id": "pellet-freeze-drying",
+   "name": "Pellet freeze drying at a raised chamber pressure",
+   "summary": "The industrial drying route, and the source of the most useful counterintuitive number in this family. Pellets frozen in liquid nitrogen are dried on trays, and the patent shows that drying at a HIGHER chamber pressure - a weaker vacuum - gives far better survival: 8 per cent survival after 14 days at 38 C when dried at 100 mTorr against 63 to 65 per cent at 1,000 to 1,400 mTorr. The instinct to pull the hardest vacuum available costs a factor of eight.",
+   "unit_ops": [
+    "cryoprotectant blending",
+    "pelletising into liquid nitrogen",
+    "frozen storage",
+    "tray loading",
+    "primary and secondary drying",
+    "milling and sieving",
+    "packing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Freeze-dried direct-vat set cultures and probiotic powders from the large culture houses"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "Published numbers: pellet freezing temperature minus 196 to minus 130 C, frozen storage minus 85 C, tray freezing minus 40 to minus 10 C; feed about 3.0 to 4.0 x 10^11 cfu/ml; shelf 25 C in the Streptococcus thermophilus examples and 15 C for Lactobacillus acidophilus, against a general band of minus 40 to 110 C with 10 to 30 preferred; chamber pressure 133 to 338 Pa in the description and 133 to 200 Pa in the claims; drying 6 to 120 hours with 24 to 72 preferred; water activity 0.004 to 0.092 for pellets and 0.046 tray-dried; 2.6 to 8.5 x 10^11 CFU/g; bulk density 0.25 to 0.58 g/ml and tap density 0.31 to 0.74. ONE EXAMPLE RUNS AT 2,010 mTorr, ABOVE THE PATENT'S OWN CLAIMED CEILING OF 1,500 - the examples and the claims do not agree, and the examples are the part with the survival data. It also states NO pellet size, NO freezing rate and NO total drying hours for any example."
+   },
+   "strengths": [
+    "A weaker vacuum is cheaper to pull and better for the organism, which is the rare case of the two agreeing",
+    "Pellets dry far more evenly than a cake and mill into a free-flowing powder",
+    "Water activity below 0.15 is reachable and is the specification the trade actually uses"
+   ],
+   "watch_outs": [
+    "The claims and the examples disagree on the pressure ceiling, so do not take the claim band as the operating band",
+    "Freeze drying is the slowest and most capital-hungry step in the whole train: 24 to 72 hours a batch",
+    "Bulk density varies more than twofold across the examples, which a filling line will feel"
+   ],
+   "failure_modes": [
+    "A hard vacuum pulled out of habit, which is the eightfold survival loss above",
+    "A frozen pellet hold at the wrong temperature between the nitrogen bath and the dryer",
+    "Milling a dry cake warm, which undoes the drying in the last step of the process"
+   ],
+   "control": "Water activity as the drying endpoint rather than a clock - the examples dry until Aw is below 0.15 and do not state hours - with shelf temperature and chamber pressure as the two set variables. The decision that matters is the pressure, and the published evidence points the opposite way to intuition.",
+   "safety": "Liquid nitrogen handling and oxygen-deficiency monitoring at the pelletiser, plus dust from milling a dry organic powder. No source read for this family mentions combustible dust, although the route mills dry powder at scale.",
+   "first_tests": [
+    "Run the same batch at 100 and at 1,200 mTorr and hold both at 38 C for 14 days",
+    "Fix water activity as the release endpoint and record the hours it took, which nobody publishes",
+    "Measure bulk and tap density on every batch, because the filling line is specified on them",
+    "Check the count before milling and after it"
+   ],
+   "patents": {
+    "note": "Listed as active to the 2030s. The pressure finding is in the examples rather than the claims, and the examples exceed the claimed ceiling, so read both.",
+    "examples": [
+     {
+      "number": "US9554583B2",
+      "title": "Process for the production of freeze dried micro-organisms and related compositions",
+      "assignee": "DuPont Nutrition Biosciences ApS",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9554583B2"
+     }
+    ]
+   },
+   "sources": [
+    "us9554583"
+   ]
+  },
+  {
+   "id": "vial-freeze-drying",
+   "name": "Vial freeze drying to a pharmaceutical specification",
+   "summary": "The route when the product is a medicine rather than an ingredient. The concentrate is blended one to one with a three-part cryoprotectant, filled into vials, frozen and dried on a shelf ramp over about 93 hours. The cryoprotectant is the invention: a starch hydrolysate, a glutamate salt and a polyol together, with the worked mixture at 20 per cent sodium glutamate, 10 per cent sorbitol and 10 per cent dextran 500.",
+   "unit_ops": [
+    "concentration",
+    "cryoprotectant blending 1:1",
+    "aseptic vial filling",
+    "freezing to minus 50 C",
+    "shelf-ramp primary drying",
+    "secondary drying",
+    "nitrogen backfill",
+    "milling and sieving",
+    "barrier packing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Live biotherapeutic and engineered-organism products made to a medicinal specification; the patent's own examples run at 2 and 55 millilitre aliquots"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Published numbers: starch hydrolysate about 2.0 to 10 per cent w/v, particularly 2.5 to 5; glutamate salt about 2.0 to 10, particularly 5.0 to 7.5; polyol about 5.0 to 30, particularly 10 to 20; the worked mixture 20 per cent sodium glutamate, 10 sorbitol, 10 dextran 500; 1:1 cells to cryoprotectant; freezing to minus 50 C over about 9 hours, or solid CO2, or a minus 70 C freezer; shelf ramp minus 22, minus 10, 20, 25 then 35 C; secondary drying evaluated at 25 and 35 C; about 93 hours in total; nitrogen backfill through a 0.22 micron filter; sieved through 410 microns; above 6 x 10^11 CFU/g after 24 hours at 25 C and 35 per cent relative humidity, above 5 x 10^11 after a year at minus 20 and 5 C with over 90 per cent of the initial count, and above 3 x 10^11 after a year at 25 C and 60 per cent; claimed retention above 50 per cent at 6, 9 or 12 months with preferred thresholds of 60, 70 and 80. IT STATES NO CHAMBER PRESSURE AT ALL, no freezing rate, no residual moisture and no water activity - the one route in this family with a full stability dataset and no pressure."
+   },
+   "strengths": [
+    "A real twelve-month stability dataset at three temperatures, which almost nothing else in this trade publishes",
+    "Over 90 per cent of the initial count retained after a year refrigerated is a genuinely strong result",
+    "Vials and a nitrogen backfill are the form a regulator already knows how to assess"
+   ],
+   "watch_outs": [
+    "About 93 hours a batch is the slowest cycle in the family and it sets the plant's whole capacity",
+    "The cryoprotectant is 40 per cent solids in the worked mixture, so most of the vial is excipient",
+    "A glutamate salt at 20 per cent is a formulation decision with a taste and a label consequence"
+   ],
+   "failure_modes": [
+    "A shelf ramp shortened to recover capacity, which is where the stability data stops applying",
+    "Moisture ingress after the backfill, because nothing in the record states a residual moisture limit to hold against",
+    "Sieving a cake that has picked up humidity in the room between the dryer and the mill"
+   ],
+   "control": "The shelf ramp itself, confirmed by a pressure-rise test at the end of primary drying, and then stability at three temperatures over twelve months. The hard part is that the patent gives the ramp and no chamber pressure, so the cycle cannot be reproduced from the published record alone.",
+   "safety": "Aseptic filling and a nitrogen backfill, so the hazards are the usual sterile-suite ones plus cold and inert gas. Cakes are equilibrated under about 20 per cent relative humidity, which means a dry room.",
+   "first_tests": [
+    "Establish your own chamber pressure, because the record does not give one",
+    "Repeat the 24-hour exposure at 25 C and 35 per cent humidity, which is a cheap proxy for handling loss",
+    "Cost the vial, the excipient and the 93 hours per delivered dose before committing to this form",
+    "Hold one batch at 25 C and 60 per cent for a year rather than trusting an accelerated model"
+   ],
+   "patents": {
+    "note": "Listed as active with an adjusted expiry in 2030, so this is a live barrier and not only a description. The claims are written on retention thresholds rather than on process conditions, which is worth noticing: the protected thing is the stability, not the cycle.",
+    "examples": [
+     {
+      "number": "US10596207B2",
+      "title": "Cryoprotectants for freeze drying of lactic acid bacteria",
+      "assignee": "Intrexon Actobiotics NV",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10596207B2"
+     }
+    ]
+   },
+   "sources": [
+    "us10596207"
+   ]
+  },
+  {
+   "id": "vacuum-spray-drying",
+   "name": "Spray drying under vacuum in an inert gas",
+   "summary": "The route that makes spray drying survivable, and the numbers are stark. Drying in air at ambient pressure leaves under 0.1 per cent of the organism alive; the same dryer run on nitrogen at 15 to 80 kPa, with the outlet capped at 70 C, gives 15.5 to 71 per cent, mostly 25 to 31. The product comes out at 1.9 x 10^9 to 6.0 x 10^11 CFU/g in minutes rather than the days a freeze dryer takes.",
+   "unit_ops": [
+    "concentration",
+    "protectant blending",
+    "feed make-up at 13 to 51 per cent solids",
+    "atomisation",
+    "inert-gas drying chamber under vacuum",
+    "cool inert conveying",
+    "secondary cyclone",
+    "packing"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "The published work is on a laboratory dryer; the patent is written by a culture house and names no production line"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 65,
+    "waste_typical": 3,
+    "note": "Running a spray dryer on nitrogen under vacuum is two new steps for a plant that has an ordinary one. Published numbers: inlet 50 to 200 C claimed with examples at about 65 to 121; outlet capped at 70 C in the claims with examples at about 32 to 56; pressure 15 to 80 kPa claimed, 30 to 70 in a dependent claim, examples at minus 0.33 to minus 0.39 bar gauge; residence under 20 minutes claimed and under 2 in a dependent claim; feed 13 to 51 per cent w/w dry solids, mostly 20 to 29; protectants trehalose, maltodextrin, inulin and ascorbate, the first example at about 30, 13, 5 and 1.7 per cent of a 1.5 kg batch; residual moisture 5.1 to 10.8 per cent against a claimed 0 to 15 with 5 to 15 preferred; water activity about 0.15 to 0.42; survival 15.5 to 71 per cent against under 0.1 for ambient air; particle size 16 microns in one example. IT REPORTS COLLECTION TIMES OF 1 TO 2 HOURS AND NOT RESIDENCE TIMES, so the claimed sub-2-minute limit is not demonstrated in any example, and it claims survival 'equal or superior' to freeze drying WITH NO FREEZE-DRIED COMPARISON FIGURE."
+   },
+   "strengths": [
+    "Minutes instead of the 24 to 93 hours a freeze dryer needs, which changes the capital case entirely",
+    "A continuous step in a train that is otherwise all batch",
+    "The inert gas and the vacuum together are what make it work, and both are ordinary plant utilities"
+   ],
+   "watch_outs": [
+    "Residual moisture of 5 to 11 per cent and water activity up to 0.42 are far wetter than a freeze-dried powder, and shelf life follows",
+    "One example lost about half its count in three weeks at 35 C and 30 per cent humidity",
+    "No example demonstrates the claimed residence time, so the central claim is untested in the published record"
+   ],
+   "failure_modes": [
+    "An outlet temperature allowed above the 70 C cap to raise throughput",
+    "A feed solids figure chosen for the pump rather than for the organism, anywhere across the 13 to 51 per cent band",
+    "Nitrogen supply interruption, which turns the route back into ambient air drying and its sub-0.1 per cent survival"
+   ],
+   "control": "Outlet temperature against the hard 70 C cap, chamber pressure in the 15 to 80 kPa band, and water activity on the powder. The honest control problem is that this route trades a wetter product for a far shorter cycle, so the release test that matters is stability and not count at pack.",
+   "safety": "A dryer under vacuum on an inert gas: oxygen-deficiency monitoring for the room, and the usual spray-drying dust and deposit hazards. No source read for this family states a dust explosion parameter, although the route makes a dry organic powder continuously.",
+   "first_tests": [
+    "Measure survival at ambient air on your own strain, so the gain has your number and not the patent's",
+    "Hold powder at 35 C and 30 per cent humidity for three weeks and compare with freeze-dried from the same broth",
+    "Establish the real residence time on your dryer, because the record does not contain one",
+    "Plot survival against outlet temperature across the band, not at one point"
+   ],
+   "patents": {
+    "note": "Listed as active with an adjusted expiry in 2036, so this is a live barrier. Note that the strongest number in it, the ambient-air comparison, is a figure for the route it replaces rather than for itself - the pattern this library has now seen in peptides, botanicals and oligonucleotides.",
+    "examples": [
+     {
+      "number": "US10745661B2",
+      "title": "Drying of microorganisms",
+      "assignee": "Chr. Hansen A/S",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10745661B2"
+     }
+    ]
+   },
+   "sources": [
+    "us10745661"
+   ]
+  },
+  {
+   "id": "lipid-multilayer-coating",
+   "name": "Multilayer lipid coating, then a dose form",
+   "summary": "The downstream route that decides whether the count on the label survives the product around it. Molten vegetable lipid is sprayed onto dried cells in a fluid bed, layer upon layer, with a pause for each to solidify: 2 to 10 layers, 80 to 90 per cent efficiency a layer. Its published comparisons are against uncoated cells in real food, and they are large - in jam at 25 C for 180 days, 0.800 of the starting count against 0.000002.",
+   "unit_ops": [
+    "dried cell powder",
+    "lipid melting",
+    "fluid-bed top or bottom spray",
+    "layer solidification pause",
+    "de-agglomeration and milling",
+    "dosing into a capsule, softgel or food"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Coated probiotic powders dosed into dairy, spreads, confectionery and jam",
+    "Oil-suspension softgels, where the coated powder is milled and suspended rather than compressed"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Published numbers from the coating patent: lipid melting point 35 to 85 C, preferably 45 to 70, advantageously 50 to 60; fatty acid chains 8 to 32 carbons, preferably 12 to 28 and more preferably 16 to 24; 2 to 10 layers, preferably 3 to 9, examples 2 to 6; bacteria to lipid 1:1 by weight in the examples and layer to layer 1:3 to 3:1; coating efficiency at least 70 per cent a layer and usually 80 to 90; starting material 200 x 10^9 CFU/g falling to 100 or 80 x 10^9 coated; in water at 25 C for 4 days, mortality 97.04 per cent single-layer against 6.45 double-layer; in butter at 4 C for 150 days, 0.640 coated against 0.03; in custard at 25 C for 180 days, 0.75 against 0.02; in jam, 0.800 against 0.000002. From the softgel patent: coating 20 to 25 microns a layer, mixing below about 33 C and preferably about 25, milling below 33 C at under 20 per cent humidity, particle size 150 to 250 microns average with at least 90 per cent between 50 and 350, probiotic 0.5 to 50 per cent of the fill, double drying at about 20 C and 8 to 30 per cent humidity, over 90 per cent retention at 6 months and over 88 at 18. NEITHER STATES A COATING WEIGHT AS A PERCENTAGE OF THE FINISHED PARTICLE, an air flow or a spray rate, or a numeric survival in gastric or bile conditions, which is the thing the coating is sold for."
+   },
+   "strengths": [
+    "The comparisons are in real food at real temperatures over real months, not in buffer",
+    "Coating turns a cold-chain product into an ambient one, which is where the commercial value is",
+    "The second layer does most of the work: 97 per cent mortality to 6 per cent in water is one extra pass"
+   ],
+   "watch_outs": [
+    "Coating costs about half the count at the outset, 200 x 10^9 CFU/g down to 100 or 80",
+    "33 C is the ceiling on every downstream step in the softgel record, which rules out most tabletting heat",
+    "The acid and bile protection the coating is bought for is described qualitatively and never with a number"
+   ],
+   "failure_modes": [
+    "Layers sprayed without the solidification pause, so they merge and the multilayer argument disappears",
+    "Milling warm or humid, undoing the coating in the last operation before dosing",
+    "A count on the label that assumes the coating loss has already been taken, when it has not"
+   ],
+   "control": "Coating efficiency per layer, weighed, and particle size after de-agglomeration; then humidity and temperature on every downstream step, which both records fix hard at about 20 per cent relative humidity and below 33 C. The control insight is that the coating is only as good as the coldest, driest step that follows it.",
+   "safety": "Molten lipid in a fluid bed: hot surfaces, and a dry organic powder fluidised in air. Again no source here states a dust explosion parameter for a fluidised bed of dried cells and lipid.",
+   "first_tests": [
+    "Weigh the count before and after coating, and publish it to yourself as a yield",
+    "Put coated and uncoated powder in the actual food, at the actual temperature, for the actual shelf life",
+    "Test two layers against six and see whether the extra four earn their cost",
+    "Measure acid and bile survival yourself, because neither record gives a figure"
+   ],
+   "patents": {
+    "note": "Both records are listed as active, into 2034 and beyond, so this is the most encumbered step in the family. Read the two together: the coating patent has the food stability data and the softgel patent has the temperature and humidity limits for everything that happens afterwards.",
+    "examples": [
+     {
+      "number": "US10738274B2",
+      "title": "Multilayer microencapsulated probiotic bacteria",
+      "assignee": "Probiotical North America Inc",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/US10738274B2"
+     },
+     {
+      "number": "US9427012B2",
+      "title": "Process of manufacturing a stable softgel capsule containing microencapsulated probiotic bacteria",
+      "assignee": "RP Scherer Technologies LLC",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9427012B2"
+     }
+    ]
+   },
+   "sources": [
+    "us10738274",
+    "us9427012"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A dairy or industrial customer who already has a freezer",
+   "prefer": "frozen-concentrate-no-drying",
+   "why": "It skips the step that destroys most of the product, and the customer absorbs the cold chain."
+  },
+  {
+   "if": "A probiotic powder for an ambient food or a capsule",
+   "prefer": "pellet-freeze-drying with lipid-multilayer-coating",
+   "why": "Freeze drying at a raised chamber pressure keeps the count, and coating is what lets it survive the food around it."
+  },
+  {
+   "if": "You are about to pull the hardest vacuum your freeze dryer can reach",
+   "prefer": "pellet-freeze-drying at 1,000 to 1,400 mTorr",
+   "why": "The published comparison is 8 per cent survival at 100 mTorr against 63 to 65 at 1,000 to 1,400, after 14 days at 38 C."
+  },
+  {
+   "if": "Cycle time or capital is the binding constraint, not shelf life",
+   "prefer": "vacuum-spray-drying",
+   "why": "Minutes against 24 to 93 hours, at 15.5 to 71 per cent survival and a wetter powder that will not keep as long."
+  },
+  {
+   "if": "The product is a medicine and needs a stability file",
+   "prefer": "vial-freeze-drying",
+   "why": "It is the only route here with a twelve-month dataset at three temperatures, and over 90 per cent retention refrigerated."
+  },
+  {
+   "if": "The organism is a strict anaerobe from the gut",
+   "prefer": "strict-anaerobe-fermentation",
+   "why": "Nothing else in the family will grow it, and you should expect to write the medium yourself."
+  },
+  {
+   "if": "Your anaerobic fermenter yield has stopped improving",
+   "prefer": "oxygenated-high-density-fermentation",
+   "why": "A sparger, an oxygen probe and a purine are claimed to be worth 1.2 to 1.6 times, which is cheaper than a bigger vessel."
+  },
+  {
+   "if": "You are costing a new plant and do not yet know the dose form",
+   "prefer": "ph-controlled-batch-fermentation",
+   "why": "The upstream is common to every route here; the choice that moves the capital is which drying step you buy."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "What the loss actually is at each transfer between fermenter and dryer",
+   "why_thin": "Every record here gives a count in the vessel and a count in the pack and nothing in between, so the harvest, hold and transfer losses - which practitioners say are large - have no published number at all.",
+   "source": "us9554583"
+  },
+  {
+   "idea": "Survival in gastric acid and bile, as a number",
+   "why_thin": "The whole commercial argument for coating is that the organism reaches the gut, and both coating records describe acid and bile resistance qualitatively and publish food-stability tables instead.",
+   "source": "us10738274"
+  },
+  {
+   "idea": "Specific energy per kilogramme of finished powder",
+   "why_thin": "Freeze drying runs 24 to 93 hours under vacuum and spray drying runs minutes, so the energy difference is the route's main economic argument, and no source read here states a figure for either. This is the seventh family running with that hole.",
+   "source": "us10745661"
+  },
+  {
+   "idea": "Loss per freeze-thaw cycle on a frozen concentrate",
+   "why_thin": "The frozen route's failure mode is a warm leg in distribution, and no record states what one partial thaw costs, although the customer experiences exactly that.",
+   "source": "wo2021116311"
+  },
+  {
+   "idea": "A published medium for a strict anaerobe at scale",
+   "why_thin": "The one filing read for this family masks its own ingredient table, so the recipe that makes its 18 to 20 hour claim work is not in the public record.",
+   "source": "wo2025117212"
+  },
+  {
+   "idea": "Dust explosion parameters for a dried cell powder",
+   "why_thin": "Three routes here mill or fluidise a dry organic powder at scale and not one source read mentions combustible dust, the same silence this library found in botanical extraction.",
+   "source": "us9554583"
+  }
+ ],
+ "source_list": {
+  "us3911140": {
+   "title": "Preparation of concentrated starter cultures (US 3,911,140 A)",
+   "publisher": "Milk Marketing Board, via Google Patents",
+   "year": 1975,
+   "date": "1975-10-07",
+   "url": "https://patents.google.com/patent/US3911140A/en"
+  },
+  "wo2021116311": {
+   "title": "Method for preparing cultures of lactic acid bacteria (WO 2021/116311 A1)",
+   "publisher": "Chr. Hansen A/S, via Google Patents",
+   "year": 2021,
+   "date": "2021-06-17",
+   "url": "https://patents.google.com/patent/WO2021116311A1/en"
+  },
+  "wo2025117212": {
+   "title": "Potent high yield fermentation and manufacturing of Akkermansia muciniphila using plant-based mucin and encapsulation for stability (WO 2025/117212 A1)",
+   "publisher": "Vidya Herbs Inc, via Google Patents",
+   "year": 2025,
+   "date": "2025-06-05",
+   "url": "https://patents.google.com/patent/WO2025117212A1/en"
+  },
+  "us9554583": {
+   "title": "Process for the production of freeze dried micro-organisms and related compositions (US 9,554,583 B2)",
+   "publisher": "DuPont Nutrition Biosciences ApS, via Google Patents",
+   "year": 2017,
+   "date": "2017-01-31",
+   "url": "https://patents.google.com/patent/US9554583B2/en"
+  },
+  "us10596207": {
+   "title": "Cryoprotectants for freeze drying of lactic acid bacteria (US 10,596,207 B2)",
+   "publisher": "Intrexon Actobiotics NV, via Google Patents",
+   "year": 2020,
+   "date": "2020-03-24",
+   "url": "https://patents.google.com/patent/US10596207B2/en"
+  },
+  "us10745661": {
+   "title": "Drying of microorganisms (US 10,745,661 B2)",
+   "publisher": "Chr. Hansen A/S, via Google Patents",
+   "year": 2020,
+   "date": "2020-08-18",
+   "url": "https://patents.google.com/patent/US10745661B2/en"
+  },
+  "us10738274": {
+   "title": "Multilayer microencapsulated probiotic bacteria (US 10,738,274 B2)",
+   "publisher": "Probiotical North America Inc, via Google Patents",
+   "year": 2020,
+   "date": "2020-08-11",
+   "url": "https://patents.google.com/patent/US10738274B2/en"
+  },
+  "us9427012": {
+   "title": "Process of manufacturing a stable softgel capsule containing microencapsulated probiotic bacteria (US 9,427,012 B2)",
+   "publisher": "RP Scherer Technologies LLC, via Google Patents",
+   "year": 2016,
+   "date": "2016-08-30",
+   "url": "https://patents.google.com/patent/US9427012B2/en"
+  }
+ }
+}

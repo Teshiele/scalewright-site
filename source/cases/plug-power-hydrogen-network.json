@@ -1,0 +1,99 @@
+{
+ "slug": "plug-power-hydrogen-network",
+ "title": "Plug Power's hydrogen plants: plant two became a joint venture",
+ "org": "Plug Power Inc.",
+ "tech": "Electrolytic liquid hydrogen production plants",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2024-2025",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "financing",
+  "timing",
+  "ramp-up"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "By May 2024 Plug Power reported that its Georgia and Tennessee plants had produced at nameplate capacity, a combined 25 tons a day of liquid hydrogen, and that Louisiana would add 15 to take the network to 40. The first plants worked. What changed for the next ones was the money and the ownership: Louisiana began producing in April 2025 as a 15 ton a day joint venture in which Plug holds half, the company had by then started a process with advisers to find equity or finance partners for the build-out, and in its annual report for 2025 it said it may defer, modify or pivot away from the planned Texas plant. Its own risk factors record that construction at Georgia took longer than expected and that successful commissioning does not ensure a plant will run reliably, at expected capacity or at anticipated cost.",
+ "timeline": [
+  [
+   "9 May 2024",
+   "Georgia and Tennessee reported as having produced at nameplate, 25 tons a day combined; Louisiana to add 15 for a 40 ton a day network."
+  ],
+  [
+   "9 May 2024",
+   "A pending federal loan guarantee is awaited and advisers are engaged to find equity or finance partners."
+  ],
+  [
+   "April 2025",
+   "Liquid hydrogen production begins in Louisiana, through a 15 ton a day joint venture half owned by Plug."
+  ],
+  [
+   "FY2025 annual report",
+   "Company states it may defer, modify or pivot away from the planned Texas plant."
+  ]
+ ],
+ "lessons": [
+  "Reaching nameplate on plant one does not make plant two cheaper; it makes plant two financeable on someone else's terms.",
+  "A joint venture on the second plant halves the capital and halves the output you own.",
+  "Read a company's own risk factors: they say plainly that commissioning is not the same as running at cost."
+ ],
+ "questions": [
+  "Does our plan for plant two assume our own balance sheet, or a partner's?",
+  "If plant one hit nameplate, why is plant three being deferred?",
+  "What share of the second plant's output do we actually own?"
+ ],
+ "lesson": "Reaching nameplate on plant one does not make plant two cheaper; it makes plant two financeable on someone else's terms.",
+ "chapters": [
+  10,
+  11
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "hydrogen",
+  "electrolysis",
+  "liquid hydrogen",
+  "plant two",
+  "joint venture",
+  "nameplate",
+  "Plug Power",
+  "project finance"
+ ],
+ "metrics": {
+  "nameplate": "reached",
+  "public_money": "yes",
+  "note": "Nameplate is coded as reached on the strength of the company's own statement of 9 May 2024 that the Georgia and Tennessee plants have produced at nameplate capacity, a combined 25 tons a day, with the network to reach 40 tons a day once Louisiana is included. NO CAPITAL COST, OPERATING COST, UTILISATION OR ACTUAL ANNUAL OUTPUT IS PUBLISHED FOR ANY OF THESE PLANTS in either record read, and the 2025 annual report gives no capacity or start-up date for Georgia or Tennessee at all, so no cost or ramp figure is coded. Public money is coded yes because the May 2024 release states a federal loan guarantee was pending a conditional commitment; the amount is not stated in either record read. The Louisiana plant is a 15 ton a day joint venture in which Plug holds 50 per cent, so the capacity Plug owns there is half what the network figure implies."
+ },
+ "sources": [
+  {
+   "title": "Plug Power first quarter 2024 results (Exhibit 99.1)",
+   "publisher": "Plug Power Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2024-05-09",
+   "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465924059112/tm2413836d1_ex99-1.htm"
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended 31 December 2025",
+   "publisher": "Plug Power Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2026-02-17",
+   "url": "https://www.sec.gov/Archives/edgar/data/1093691/000110465926022286/plug-20251231x10k.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "The first plants reached nameplate; the second was built as a joint venture and the fourth was put in doubt."
+}

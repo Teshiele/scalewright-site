@@ -1,0 +1,95 @@
+{
+ "slug": "northstar-mo99-beloit",
+ "title": "NorthStar's accelerator isotope plant: an eighteen-month build that took a decade",
+ "org": "NorthStar Medical Radioisotopes, with the U.S. National Nuclear Security Administration",
+ "tech": "Electron accelerator irradiation of molybdenum-100 targets to make molybdenum-99",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2012-2022",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "timing",
+  "policy",
+  "what-went-right"
+ ],
+ "roles": [
+  "policy",
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "safety"
+ ],
+ "summary": "In August 2012 the U.S. National Nuclear Security Administration published the environmental assessment for a plant in Beloit, Wisconsin that would make molybdenum-99, the parent isotope behind tens of thousands of daily diagnostic scans, without highly enriched uranium. The investment case was specific: up to sixteen compact electron accelerators, twelve of them in production, 3,000 six-day curies a week, about half historical U.S. demand, construction beginning in spring 2013 and lasting about eighteen months, with the agency's goal being production by the end of 2014. In November 2022 the agency reported that construction and all equipment installation were complete and that the plant was not yet licensed, with start-up and regulatory submissions expected before the end of 2023.",
+ "timeline": [
+  [
+   "August 2012",
+   "Final environmental assessment published: 3,000 six-day curies a week, up to 16 accelerators, construction from spring 2013 for about 18 months, production targeted by end 2014."
+  ],
+  [
+   "28 November 2022",
+   "Agency reports construction and all equipment installation complete, the plant not yet licensed, and start-up and regulatory submissions expected before the end of 2023."
+  ]
+ ],
+ "lessons": [
+  "A first-of-a-kind plant can be finished and still not be allowed to operate; the licence is part of the schedule, not after it.",
+  "An agency's investment case states a capacity and a date, and the capacity usually survives the date.",
+  "Where a programme's target is a share of national demand, check what share the applicant already supplies by another route."
+ ],
+ "questions": [
+  "Is the operating licence on our critical path, or are we treating it as a formality?",
+  "What is the plan if construction finishes years before the licence arrives?",
+  "Does our capacity claim refer to this plant, or to the company's total across routes?"
+ ],
+ "lesson": "A first-of-a-kind plant can be finished and still not be allowed to operate; the licence is part of the schedule, not after it.",
+ "chapters": [
+  2,
+  9,
+  10
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "molybdenum-99",
+  "medical isotopes",
+  "electron accelerator",
+  "highly enriched uranium",
+  "NNSA",
+  "licensing",
+  "Beloit",
+  "diagnostics"
+ ],
+ "metrics": {
+  "delay_years": 8,
+  "public_money": "yes",
+  "approx": [
+   "delay_years"
+  ],
+  "note": "Delay is measured against the agency's own stated goal of production by the end of 2014 in the August 2012 environmental assessment, and the agency's statement of 28 November 2022 that construction and equipment installation were complete but the plant was not yet licensed, with start-up expected before the end of 2023. NEITHER RECORD STATES WHEN THE PLANT ACTUALLY BEGAN PRODUCTION, so the figure is the gap to the 2022 status report and not to a first-production date. PUBLIC MONEY IS STATED ONLY AS A PROGRAMME TOTAL: the agency says it has awarded $245 million in cost-shared cooperative agreements to U.S. companies since 2012, including $109 million to NorthStar, and does not give the cost-share for this plant, the split of the $109 million, or the total project cost. Capacity in the 2012 assessment is 3,000 six-day curies a week, described as about half historical U.S. demand; the 2022 article instead gives shares of demand, about 20 per cent currently and nearly 40 with the new facility, and does not state a curies-per-week figure or say which production route the existing 20 per cent uses, so the two capacity statements are not reconciled here. Up to 150 staff were planned in the first year of operations, about 50 of them radiation workers. Money in USD as published."
+ },
+ "sources": [
+  {
+   "title": "Final Environmental Assessment for NorthStar Medical Technologies LLC Commercial Domestic Production of the Medical Isotope Molybdenum-99 (DOE/EA-1929)",
+   "publisher": "U.S. Department of Energy, National Nuclear Security Administration",
+   "date": "2012-08-31",
+   "url": "https://www.energy.gov/sites/prod/files/EA-1929-FEA-2012.pdf"
+  },
+  {
+   "title": "NNSA partner NorthStar Medical Radioisotopes completes construction and equipment installation",
+   "publisher": "U.S. Department of Energy, National Nuclear Security Administration",
+   "date": "2022-11-28",
+   "url": "https://www.energy.gov/nnsa/articles/nnsa-partner-northstar-medical-radioisotopes-completes-construction-and-equipment"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "The investment case was approved on an eighteen-month build; ten years later the plant was built and unlicensed."
+}

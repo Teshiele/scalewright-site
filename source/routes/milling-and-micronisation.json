@@ -1,0 +1,482 @@
+{
+ "family": "milling-and-micronisation",
+ "title": "Milling and micronisation",
+ "challenge": "Hit a particle size distribution without heat, charge, dust explosion or amorphous content ruining the product.",
+ "industries": [
+  "pigments and inorganic fillers",
+  "coatings and inks",
+  "pharmaceutical actives",
+  "battery and electronic materials",
+  "minerals and ceramics"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Comminution is the most energy-hungry unit operation in solids processing and the one most often bought on a vendor curve rather than designed. **THE RULING OF THIS FAMILY IS THAT THE DOCUMENTS DIVIDE CLEANLY INTO ONES THAT PUBLISH WHAT THE MILL CONSUMES AND ONES THAT PUBLISH WHAT IT PRODUCES, AND NOT ONE PUBLISHES BOTH.** The steam jet mill records give a gas ratio of 2.0 to 2.4 tonnes per tonne and a feed rate in tonnes an hour and describe the product only as of high or diminished quality; the compaction record gives three particle size percentiles, their width and a colour intensity index and states no throughput, no gas pressure and no energy at all; the low-pressure gas record is built entirely on an energy claim and **prints no energy value for either side of its own comparison**; and the fine-media record's only numeric particle size belongs to the prior art it cites. A buyer specifying a mill from the public record can therefore have a cost or a specification and never both.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "steam-spiral-jet-milling",
+   "name": "Steam spiral jet mill: grind in superheated steam and pay for it in tonnes of steam per tonne of product",
+   "summary": "Dry solid is accelerated into a flat spiral chamber by steam jets and ground by particle-on-particle impact, with the fines carried out in the steam and the coarse fraction held on the outer orbit until it is small enough to leave. The whole operating cost of the step is the steam ratio.",
+   "unit_ops": [
+    "dry feed metering through a star feeder",
+    "pneumatic conveying into the grinding chamber",
+    "steam jet acceleration",
+    "particle-on-particle attrition in the spiral chamber",
+    "internal centrifugal classification",
+    "fines collection from the steam stream"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard finishing mill for titanium dioxide pigment and for many inorganic fillers. The record read is **expired**, so the route itself is free to copy and the money goes into the mill and the steam plant.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "waste_typical": 3,
+    "note": "**THE ONE NUMBER THAT DECIDES WHETHER THIS ROUTE PAYS IS PUBLISHED, AND IT IS A RATIO RATHER THAN A RATE: 2.4 TONNES OF STEAM PER TONNE OF PIGMENT IN THE COMPARISON CASE AND 2.0 IN THE IMPROVED ONE** - so the mill consumes roughly twice its own output in steam and a fifth of that consumption is the whole prize this patent claims. Throughput on a 915 mm spiral mill is 1.5 to 1.8 t/h in the comparison case and 2.0 to 2.3 t/h in the improved one, from a 300 mm star feeder, with conveying air at 4 bar. Surface treatment on the pigment fed in is 0.8 per cent SiO2 and 2.2 per cent Al2O3. **AND THE PRODUCT IS DESCRIBED ONLY AS HIGH OR DIMINISHED QUALITY: NO PARTICLE SIZE, NO DISTRIBUTION WIDTH, NO SURFACE AREA ANYWHERE** - the document that sells a grinding improvement never measures the grind. The only reliability figure in the family is here and it is a count of interruptions: up to ten milling disturbances a day in the comparison case."
+   },
+   "strengths": [
+    "No moving part inside the grinding chamber, so there is nothing to wear against the product and no metal contamination from a rotor",
+    "The mill classifies itself: a particle leaves only when it is fine enough to follow the gas, so the top cut is set by the gas rather than by a screen",
+    "Steam is a grinding medium and a drying medium at once, which suits a product that arrives damp from a surface-treatment step",
+    "The route is expired and widely built, so equipment is available from several makers and nobody owns the method"
+   ],
+   "watch_outs": [
+    "The steam ratio is the operating cost and it is published as about two tonnes of steam per tonne of product, which no amount of mill design removes",
+    "**THE DOCUMENT PUBLISHES NO PARTICLE SIZE AT ALL**, so the performance claim cannot be checked against a specification a buyer would write",
+    "An air figure in the example is printed with an impossible unit, 130 cm2 of air per hour and per tonne, and cannot be used",
+    "Ten interruptions a day was the state the invention was written to cure, which says how unstable a badly fed spiral mill is"
+   ],
+   "failure_modes": [
+    "Damp or agglomerated feed builds up on the chamber wall and the mill chokes, which is what the ten daily interruptions were",
+    "Steam condensing in the collection train turns the fines into a paste and blinds the filter",
+    "A feeder that surges sends a slug into the jets, the orbit loads up, and the top cut drifts coarse for as long as the slug lasts",
+    "Nozzle erosion opens the jets, the gas velocity falls and the product quietly coarsens with no alarm anywhere"
+   ],
+   "control": "Steam mass per tonne of product, feed mass flow and the pressure drop across the chamber. Treat the steam ratio as the figure the route is judged on, because it is the only one the record publishes against a comparison.",
+   "safety": "Superheated steam at the jets and a hot dusty gas train. Dry mineral dust in a gas stream is a respirable hazard and, for combustible solids, an explosion hazard the record does not address.",
+   "first_tests": [
+    "Measure the steam ratio on your own solid before buying the mill, because it is the operating cost and it is feedstock-specific",
+    "Put a particle size method on the outlet from the first hour: the record you are copying publishes none, so the specification has to be yours",
+    "Run the feeder alone for a shift and record the mass flow trace, since surge in the feed is the published cause of interruption"
+   ],
+   "patents": {
+    "note": "Expired - lifetime, anticipated expiration 2008-01-15 as printed. The method is free; the dispersing-agent dosing in the same document is the part worth reading twice.",
+    "examples": [
+     {
+      "number": "US 4,917,309 A",
+      "title": "Process for micronizing solid matter in jet mills",
+      "assignee": "Bayer AG",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4917309"
+     }
+    ]
+   },
+   "sources": [
+    "us4917309"
+   ]
+  },
+  {
+   "id": "dispersant-dosed-dry-micronisation",
+   "name": "Dose a dispersing agent into the mill feed: a quarter of a per cent that buys a fifth of the steam",
+   "summary": "A small quantity of dispersing agent is added to the dry solid before it enters the grinding chamber, so that freshly made surfaces do not re-agglomerate inside the mill and the same product leaves at a lower gas consumption and a higher feed rate.",
+   "unit_ops": [
+    "dispersing agent metering onto the dry solid",
+    "blending into the feed stream",
+    "conveying into the grinding chamber",
+    "grinding as in the base route",
+    "fines collection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard practice in pigment finishing, and the published arithmetic is better than anything the mill makers offer. The record is **expired**.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "**THE BEST PUBLISHED TRADE IN THIS FAMILY AND THE CHEAPEST: 0.25 PER CENT OF A DISPERSING AGENT ON THE DRY SOLID TAKES THE STEAM RATIO FROM 2.4 TO 2.0 TONNES PER TONNE AND LIFTS THE FEED RATE FROM 1.5-1.8 TO 2.0-2.3 t/h ON THE SAME 915 mm MILL** - roughly a sixth off the steam and roughly a third more output for a quarter of one per cent of additive. **THE DOCUMENT NEVER PRICES THE ADDITIVE, SO THE TRADE CANNOT BE CLOSED FROM THE RECORD** - it gives both quantities and neither cost. Nor does it state the agent's chemistry beyond the class, or a dosing tolerance, or what happens at half the dose or at twice it. The pigment carries 0.8 per cent SiO2 and 2.2 per cent Al2O3 from an earlier step, which is three to four times the dispersant dose, so the additive is a minor component of a surface that is already engineered."
+   },
+   "strengths": [
+    "The intervention is a metering pump and a blender, not a new mill, so it is the cheapest change in the family to try",
+    "Both sides of the benefit are published as measured quantities against a comparison case, which is rare in this library",
+    "It attacks re-agglomeration inside the chamber, which is the mechanism that makes fine dry grinding so gas-hungry",
+    "A quarter of a per cent is small enough that most product specifications can carry it without a reformulation argument"
+   ],
+   "watch_outs": [
+    "**NO COST IS PUBLISHED FOR THE ADDITIVE**, so a saving of 0.4 tonnes of steam per tonne cannot be set against what the 2.5 kg of agent costs",
+    "The agent stays in the product: anything downstream that cares about surface chemistry inherits it",
+    "No dose-response curve is given, so the optimum is yours to find and the record offers one point on it",
+    "The published gain is on one pigment with one surface treatment and does not transfer without testing"
+   ],
+   "failure_modes": [
+    "Uneven dosing gives a mill that performs differently hour to hour for a reason nobody looks for in the grinding chamber",
+    "An agent that decomposes at the gas temperature does nothing, and the record states no thermal limit for it",
+    "The additive migrates to a downstream unit that was never told about it and changes a wetting or adhesion property there",
+    "Dosing equipment at 0.25 per cent runs near its own turndown limit and drifts without being obviously broken"
+   ],
+   "control": "Agent mass per tonne of solid, measured steam ratio and feed rate. The whole case for the route is those three numbers moving together.",
+   "safety": "Handling a liquid or powder additive into a dusty dry stream. The combustibility of the agent on a hot mineral surface is not addressed by the record.",
+   "first_tests": [
+    "Run a dose ladder at a quarter, a half and twice the published 0.25 per cent and measure the gas ratio at each, because one point is not a curve",
+    "Price the agent against the steam it saves before anything else: the record gives the quantities and withholds the arithmetic",
+    "Check what the agent does to the product two units downstream, since it does not leave with the gas"
+   ],
+   "patents": {
+    "note": "Expired - lifetime, anticipated expiration 2008-01-15 as printed. The dosing is the claimed invention; the mill is the prior art it improves.",
+    "examples": [
+     {
+      "number": "US 4,917,309 A",
+      "title": "Process for micronizing solid matter in jet mills",
+      "assignee": "Bayer AG",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4917309"
+     }
+    ]
+   },
+   "sources": [
+    "us4917309"
+   ]
+  },
+  {
+   "id": "low-pressure-hot-gas-jet-milling",
+   "name": "Grind at four and a half bar in hot gas instead of seven bar in cold gas",
+   "summary": "The grinding gas is heated above 100 degrees Celsius, and typically to 180 to 200, so that the same jet velocity is reached at an absolute pressure at or below 4.5 bar rather than above 7, and the compressor duty falls with it.",
+   "unit_ops": [
+    "gas compression to a lower discharge pressure",
+    "gas heating to 180-200 C",
+    "jet acceleration into the grinding chamber",
+    "grinding",
+    "classification",
+    "fines separation from a hot gas stream"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Claimed by a mill maker rather than demonstrated in a plant in the document read. **IT IS THE ONLY ACTIVE RECORD IN THE FAMILY, stated as expiring 2027-11-18**, so this is the one route here with a live obstacle in front of it.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 4,
+    "note": "**THE ROUTE IS DEFINED ENTIRELY BY TWO GAS CONDITIONS AND IT MEASURES NEITHER ITS PRODUCT NOR ITS SAVING: at or below 4.5 bar absolute against a baseline above 7 bar, with the gas above 100 C and preferably about 180 to 200 C.** The outlet chamber is specified only as at least twice the diameter of the outlet connector. **AND THAT IS THE WHOLE QUANTITATIVE CONTENT: NO NOZZLE DIAMETER, NO FEED RATE, NO CLASSIFIER SPEED, NO PARTICLE SIZE, NO THROUGHPUT.** The document states that a specific adiabatic energy consumption is determined and compared between two pressure settings and **PRINTS NO ENERGY VALUE FOR EITHER**, which is the sharpest silence in the family: a patent whose entire premise is lower energy publishes no energy figure. A plant engineer can therefore copy the gas condition and cannot predict what it costs or what it makes."
+   },
+   "strengths": [
+    "Compressing to 4.5 bar instead of 7 is a smaller machine, a smaller motor and a lower maintenance burden on the single most expensive item in a jet mill plant",
+    "Hot gas dries as it grinds, so a damp feed is less likely to build up on the chamber wall",
+    "The gas condition is a setpoint, not a geometry, so an existing mill can be tested against it without rebuilding",
+    "It is the only route in the family with an identified owner, which also means an identified licensing counterparty"
+   ],
+   "watch_outs": [
+    "**THE ENERGY CLAIM HAS NO PUBLISHED NUMBER**, so the saving has to be measured on your own duty before it can be believed",
+    "Gas at 180 to 200 C is a thermal exposure the product may not tolerate, and the record names no material it was tested on",
+    "Active to 2027-11-18 as printed, so this is a freedom-to-operate question rather than a design choice",
+    "Nothing in the record describes what the product looks like, so there is no quality claim to test against"
+   ],
+   "failure_modes": [
+    "A heat-sensitive solid softens in the jet and coats the chamber instead of grinding",
+    "Lower pressure gives lower velocity if the heating is lost, and the mill coarsens without changing any pressure reading",
+    "Hot gas raises the dew point margin needed downstream and the filter housing sees condensation on shutdown",
+    "A polymorph or a hydrate changes form at 180 C and the product passes every size test and fails the identity test"
+   ],
+   "control": "Gas pressure at the nozzle, gas temperature into the chamber, and the compressor power actually drawn. Measure power yourself: the document that claims to save it does not publish it.",
+   "safety": "Hot compressed gas and a hot dust-laden exhaust. Raising gas temperature lowers the margin to the minimum ignition temperature of a combustible dust cloud, which the record does not mention.",
+   "first_tests": [
+    "Measure compressor power at 7 bar cold and 4.5 bar hot on the same product, since the record compares them and prints nothing",
+    "Hold your solid at 200 C for the residence time of the mill and check it is the same material afterwards",
+    "Establish the licensing position before any plant work: this is the one active record in the family"
+   ],
+   "patents": {
+    "note": "**ACTIVE, stated as expiring 2027-11-18.** The claimed matter is the combination of a gas pressure at or below 4.5 bar absolute with a gas temperature above 100 C. Treat the gas condition, not the mill, as the protected thing.",
+    "examples": [
+     {
+      "number": "US 8,047,458 B2",
+      "title": "Method for producing very fine particles by means of a jet mill",
+      "assignee": "Netzsch Condux Mahltechnik GmbH",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US8047458B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8047458"
+   ]
+  },
+  {
+   "id": "roller-compaction-before-jet-milling",
+   "name": "Press the powder into a ribbon first, then grind it: a narrower distribution from a step that looks like the opposite of grinding",
+   "summary": "The pigment is densified between rolls at a defined linear force before it enters the jet mill, so that the mill is fed a consolidated solid rather than a fluffy one, and the product leaves with a narrower distribution and a higher colour intensity.",
+   "unit_ops": [
+    "roll compaction at a set linear force",
+    "ribbon break-up",
+    "feed metering",
+    "jet milling in steam",
+    "classification",
+    "fines collection"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "A finishing refinement in inorganic pigment production. The record is **expired - fee related**, with a lapse printed for 2008-06-23.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 5,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY THAT PUBLISHES A SIZE DISTRIBUTION AT ALL, AND IT SHOWS THAT MORE FORCE IS NOT BETTER: at 5 kN/cm the three percentiles are 0.20 / 0.39 / 0.82 micrometres against an uncompacted 0.21 / 0.47 / 1.09, and at 10 kN/cm they are 0.32 / 0.47 / 0.68.** So the lower force gives the finer product and the higher force gives the narrowest spread with a coarser fine end: the printed width figures are 1.85 uncompacted, 1.57 at 5 kN/cm and 0.79 at 10. **FINENESS AND NARROWNESS MOVE IN OPPOSITE DIRECTIONS ACROSS A TWO-FOLD CHANGE IN ONE SETTING**, and a buyer who specifies only a median will not see it. Colour intensity goes 100, 101, 102 per cent across the same series, and a separate example at 10 and 25 kN/cm gives intensity indices of 102 and 107 at low pigment loading and 109 and 111 at 15 per cent. The claimed force range is 1 to 60 kN/cm, which is sixty-fold, and the examples cover 5 to 25. **NO THROUGHPUT, NO ENERGY, NO TEMPERATURE, NO FEED RATE AND NO GAS PRESSURE ANYWHERE.**"
+   },
+   "strengths": [
+    "It is the only record in the family that reports a measured particle size distribution, so it is the only one whose performance claim can be checked",
+    "Both ends of the distribution move, and in opposite directions, so the step is a genuine distribution-shaping lever rather than a general improvement",
+    "Colour intensity improves alongside the distribution, which is the property the customer actually buys",
+    "Compaction equipment is ordinary and widely available, and the record is expired"
+   ],
+   "watch_outs": [
+    "**MORE FORCE IS NOT MONOTONICALLY BETTER**: at 10 kN/cm the fine end is coarser than with no compaction at all",
+    "The claimed range runs to 60 kN/cm and the examples stop at 25, so five-sixths of the claim is unsupported by any printed result",
+    "The width figures are printed without a unit, so they compare only against each other",
+    "Adding a compactor adds a unit with its own wear surfaces, its own dust and its own turndown behaviour"
+   ],
+   "failure_modes": [
+    "Ribbon quality drifts with feed density and the mill sees a different solid each hour, with no reading that says so",
+    "Over-compaction hardens agglomerates the mill then cannot break, and the coarse tail reappears in the product",
+    "Roll wear lowers the real linear force below the setpoint and the distribution widens back towards the uncompacted case",
+    "Fines generated at the ribbon breaker bypass the intended consolidation entirely"
+   ],
+   "control": "Linear force at the rolls, the three distribution percentiles on the product, and colour intensity. Report all three percentiles: this record exists because the median alone hides what the step does.",
+   "safety": "A high-force roll nip is a mechanical guarding matter, and ribbon breaking generates dust in a confined transfer.",
+   "first_tests": [
+    "Run a force ladder of at least four points between 1 and 25 kN/cm and measure all three percentiles at each, because the published series shows a reversal inside that span",
+    "Decide whether your customer buys a median or a width before choosing a force, since the record shows you cannot have both",
+    "Measure what compaction does to the mill's gas consumption, which this document never reports"
+   ],
+   "patents": {
+    "note": "Expired - fee related, with a maintenance-fee lapse printed for 2008-06-23. The claimed range of 1 to 60 kN/cm is far wider than the examples that support it.",
+    "examples": [
+     {
+      "number": "US 5,520,340 A",
+      "title": "Process for the jet milling of inorganic pigments",
+      "assignee": "Bayer AG",
+      "year": 1996,
+      "url": "https://patents.google.com/patent/US5520340"
+     }
+    ]
+   },
+   "sources": [
+    "us5520340"
+   ]
+  },
+  {
+   "id": "recirculation-agitator-bead-milling",
+   "name": "Recirculate through a half-empty bead mill instead of passing through a full one",
+   "summary": "A pre-dispersed batch is pumped repeatedly through an agitator mill charged with 20 to 50 per cent media by chamber volume rather than the conventional 70 to 90, so the product passes the grinding zone many times at low residence time per pass instead of once at high residence time.",
+   "unit_ops": [
+    "pre-dispersion in a dissolver",
+    "batch recirculation through the mill",
+    "agitated bead grinding",
+    "return to the holding vessel",
+    "fineness check on the circulating stream"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard way coatings and inks are dispersed today. The record is **expired** and the route it displaced, single-pass grinding with a 70 to 90 per cent media charge, is in the same document as the comparison case.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 3,
+    "note": "**THE COMPARISON IN THIS DOCUMENT IS THE STRONGEST ARGUMENT FOR RECIRCULATION ANYWHERE IN THIS LIBRARY AND IT IS A FACTOR OF THIRTEEN IN TIME: 30 MINUTES OF RECIRCULATION REACHES 6 MICROMETRES, AGAINST 400 MINUTES FOR ONE PASS TO REACH 35 MICROMETRES AND 780 MINUTES FOR TWO PASSES TO REACH 19.** The recirculating route is both faster and finer by a wide margin, on the same formulation. Media charge 20 to 50 volume per cent of the chamber against a prior-art 70 to 90; chamber length to diameter 0.5:1 to 1.5:1; a 90 kg batch pre-dispersed to about 100 micrometres in the dissolver first; production output stated as 180 kg/h. The formulation is 60.5 per cent titanium dioxide, 30.5 per cent alkyd resin, 8.0 per cent aromatic solvent, 1.5 per cent additives. **AND THE THREE THINGS A DESIGNER NEEDS ARE ABSENT: NO BEAD DIAMETER, NO TIP SPEED, NO SPECIFIC ENERGY** - the energy reduction that is the document's second claim is stated as significant and never quantified, and the temperature rise per pass is called slight with no degree attached."
+   },
+   "strengths": [
+    "Thirteen times less dispersing time to a finer result, measured on one formulation against the route it replaced",
+    "A low media charge means less heat put into a solvent-borne system and less wear on the chamber and the media alike",
+    "Fineness can be measured on the circulating stream while the batch is still running, so the endpoint is a measurement rather than a schedule",
+    "Half-empty is cheaper to fill: media is a real capital item and this route needs between a quarter and two thirds of the conventional charge"
+   ],
+   "watch_outs": [
+    "**NO BEAD DIAMETER AND NO TIP SPEED ARE PUBLISHED**, which are the two settings a bead mill is actually designed around",
+    "The energy saving is the second half of the claim and is stated only as significant",
+    "A recirculating batch has a residence time distribution: some of it passes once and some many times, and the record offers no measure of the spread",
+    "The result is one pigment in one resin, and dispersion behaviour is strongly formulation-specific"
+   ],
+   "failure_modes": [
+    "Short-circuiting through the chamber leaves a coarse fraction that never meets the media, and a Hegman reading on the bulk will not find it",
+    "Media packing at the outlet screen at low charge blocks the return and the batch stops circulating",
+    "Temperature creeps across many passes and the resin viscosity falls, so the grinding action quietly weakens",
+    "Bead wear puts milling media into the product as a contaminant the colour measurement does not see"
+   ],
+   "control": "Fineness on the circulating stream, batch temperature, and the number of chamber volumes turned over. Count turnovers rather than minutes, because minutes do not transfer between batch sizes.",
+   "safety": "Solvent-borne dispersion in an agitated machine: flammable atmosphere control, and a hot bearing or a dry-running seal as the credible ignition source.",
+   "first_tests": [
+    "Run the same formulation single-pass and recirculating and measure fineness against time on both, because the thirteen-fold claim is the whole case",
+    "Establish your own bead diameter and tip speed: the record that gives you the media charge gives you neither",
+    "Measure the batch temperature rise over the full run, since the record calls it slight and states no value"
+   ],
+   "patents": {
+    "note": "Expired as printed. The claimed matter is the low media charge combined with recirculating operation; the conventional 70 to 90 per cent charge is the prior art it argues against.",
+    "examples": [
+     {
+      "number": "EP 0 214 145 B1",
+      "title": "Dispersion process and stirring machine for its implementation",
+      "assignee": "BASF Lacke und Farben AG",
+      "year": 1989,
+      "url": "https://patents.google.com/patent/EP0214145B1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep0214145"
+   ]
+  },
+  {
+   "id": "fine-media-narrow-gap-wet-milling",
+   "name": "Fifty micrometre media in a one millimetre gap: the rule that sizes a nanomilling chamber",
+   "summary": "Media an order of magnitude smaller than conventional beads are used in a chamber whose rotor-to-wall gap is set at roughly six times the media diameter, so that very fine media can be driven without packing, and milligram to gram quantities can be taken to submicrometre sizes in a vessel of a few centimetres.",
+   "unit_ops": [
+    "dispersion make-up in a small vessel",
+    "chamber filling to displace air",
+    "agitated grinding with fine media",
+    "media separation",
+    "recovery of a small product quantity"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The approach behind laboratory nanomilling of poorly soluble actives. The record is **ceased**, with an anticipated expiration printed as 2001-12-01.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 15,
+    "note": "**THE ONE DESIGN RULE IN THIS FAMILY THAT TRANSFERS BETWEEN MACHINES IS HERE AND IT IS A RATIO: THE ROTOR-TO-WALL GAP SHOULD BE ABOUT SIX TIMES THE MEDIA DIAMETER.** The printed gap range is 0.3 to 3 mm, with 1 mm used alongside the smaller media; media are nominally 500 micrometres or less, with 200, 50 and mixtures of 50/200, 50/500 and 50/200/500 named, and about 50 micrometres as the smallest contemplated. Vessel inner diameter 5/8 inch to 4 inches, motor to 6000 rpm. **AND EVERY PERFORMANCE FIGURE IS SOMEBODY ELSE'S: the result is given as microns to nanometres in a few hours or less, with no measured value, while the only numeric particle size on the page - 0.5 to 0.05 micrometres in about 60 minutes - is cited prior art, not this invention.** No media loading figure, no flow rate, no quantity, no temperature setpoint. A document about making very fine particles in small quantities states neither the quantity nor the fineness it achieves."
+   },
+   "strengths": [
+    "The six-times-gap rule is a transferable design relation, which almost nothing else in this family offers",
+    "Fine media reach sizes coarse media cannot, because the number of contact events per unit volume rises steeply as media diameter falls",
+    "A few grams is enough, which matters when the material costs more than the equipment",
+    "Media mixtures are explicitly contemplated, so the charge itself becomes a tuning variable"
+   ],
+   "watch_outs": [
+    "**NO MEASURED RESULT FOR THE INVENTION IS PUBLISHED** - the one size figure on the page belongs to the prior art it cites",
+    "Fine media need fine separation, and the record says only to fill the vessel so the dispersion displaces the air",
+    "A gap of 1 mm with 50 micrometre media is a packing risk the rule mitigates and does not remove",
+    "Cooling is named as a water jacket or external circulation with no setpoint, and fine media put a lot of energy into a small volume"
+   ],
+   "failure_modes": [
+    "Media pack at the outlet and the chamber pressurises, which with a few grams of product is the whole batch lost",
+    "Media wear contributes a contaminant fraction that is large relative to a milligram-quantity product",
+    "Heat in a small chamber degrades a thermally sensitive solid long before a size target is reached",
+    "The fine fraction re-agglomerates on standing and the measured result is a function of when it was measured"
+   ],
+   "control": "Media diameter, the gap it runs in, and the particle size against time. Keep the gap at about six times the media diameter as the record states, and measure size on a fixed schedule because the product changes after milling stops.",
+   "safety": "A high-speed rotor in a small pressure-capable chamber. Where the solid is a potent active, containment of a submicrometre powder is the dominant hazard and the record does not discuss it.",
+   "first_tests": [
+    "Verify the six-times-gap rule on your own media before trusting it, since it is stated as a design relation and supported by no printed result",
+    "Measure the contaminant contribution from media wear on a blank run, because at these quantities it is a product specification matter",
+    "Measure particle size immediately and again after a day, as the record gives no stability information at all"
+   ],
+   "patents": {
+    "note": "Ceased, anticipated expiration printed as 2001-12-01, so the design rule can be used. Later nanomilling patents in the same family may not be ceased; check the specific machine, not the method.",
+    "examples": [
+     {
+      "number": "WO 00/72973 A1",
+      "title": "Small-scale mill and method thereof",
+      "assignee": "Elan Pharma International Ltd",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/WO2000072973A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2000072973"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are finishing a dry inorganic solid in tonnes an hour and the operating cost matters",
+   "prefer": "steam-spiral-jet-milling",
+   "why": "It is the only route with a published consumption ratio against a comparison case, about two tonnes of steam per tonne of product, and the method is expired. Expect to write your own product specification, because the record publishes no particle size."
+  },
+  {
+   "if": "You already run a jet mill and want a cheap improvement before buying anything",
+   "prefer": "dispersant-dosed-dry-micronisation",
+   "why": "A quarter of one per cent of dispersing agent is published as taking the gas ratio from 2.4 to 2.0 and the feed rate from 1.5-1.8 to 2.0-2.3 t/h on the same mill. Price the agent yourself: the document gives both quantities and no cost."
+  },
+  {
+   "if": "Compressor duty is the thing you are trying to cut",
+   "prefer": "low-pressure-hot-gas-jet-milling",
+   "why": "It is the only route that attacks the compressor rather than the mill, at or below 4.5 bar absolute with gas at 180 to 200 C. It is also the only active record here, expiring 2027-11-18, and it publishes no energy figure, so treat it as a licensing question and a measurement exercise together."
+  },
+  {
+   "if": "Your customer specifies a distribution width rather than a median",
+   "prefer": "roller-compaction-before-jet-milling",
+   "why": "It is the only record in the family that reports percentiles, and it shows fineness and narrowness moving in opposite directions between 5 and 10 kN/cm. Run your own force ladder: the published series reverses inside the range."
+  },
+  {
+   "if": "You are dispersing a pigment into a liquid vehicle",
+   "prefer": "recirculation-agitator-bead-milling",
+   "why": "Thirty minutes of recirculation to 6 micrometres against 400 minutes single-pass to 35 is the clearest published comparison in the family. You will have to establish bead diameter and tip speed, because the record states neither."
+  },
+  {
+   "if": "You have grams of an expensive solid and need submicrometre sizes",
+   "prefer": "fine-media-narrow-gap-wet-milling",
+   "why": "It is the only record that gives a transferable design relation, a rotor-to-wall gap of about six times the media diameter. Verify it: no measured result for the invention itself is published."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Specific energy per tonne for any route in this family",
+   "why_thin": "**NOT ONE OF THE FIVE DOCUMENTS PUBLISHES A SPECIFIC ENERGY FIGURE, AND THE WORST OFFENDER IS THE ONE WHOSE ENTIRE CLAIM IS AN ENERGY SAVING: it states that a specific adiabatic energy consumption is determined and compared between two gas pressures, and prints no value for either.** Comminution is the largest electricity consumer in most solids plants. The steam records give a steam ratio, which is a consumption but not an energy, and the bead mill record calls its energy reduction significant with no quantity attached. This is the eleventh consecutive family in this library with no published energy figure, and here it is the central design variable rather than an omission at the edges.",
+   "source": "us8047458"
+  },
+  {
+   "idea": "Amorphous content generated by milling",
+   "why_thin": "The family challenge names amorphous content as one of four ways a grind ruins a product, and **NO DOCUMENT READ MEASURES IT, MENTIONS IT OR TESTS FOR IT.** Mechanical energy put into a crystalline solid disorders its surface, which changes dissolution, stability and flow, and for a pharmaceutical active it is a regulatory matter rather than a preference. Three of the five records are pigment documents where it would not be looked for, and the two pharmaceutical records measure nothing at all.",
+   "source": "wo2000072973"
+  },
+  {
+   "idea": "Dust explosion prevention in a jet mill circuit",
+   "why_thin": "**NOT ONE OF THE FIVE DOCUMENTS MENTIONS IGNITION, INERTING, OXYGEN CONCENTRATION OR AN EXPLOSION VENT**, although one of them deliberately raises grinding gas temperature to 180 to 200 C, which moves the operating point towards the minimum ignition temperature of a dust cloud rather than away from it. A fine dry organic powder suspended in a gas stream is the textbook explosible atmosphere, and the public comminution record treats it as somebody else's subject.",
+   "source": "us8047458"
+  },
+  {
+   "idea": "Media wear as a product contaminant",
+   "why_thin": "Two of the routes here run hard ceramic media against a product for minutes to hours and **NEITHER DOCUMENT STATES A WEAR RATE, A CONTAMINANT LEVEL OR A METHOD FOR MEASURING EITHER.** At 50 micrometre media in a chamber of a few cubic centimetres the wear fraction is large relative to a gram-quantity product, and in a pigment dispersion it is a colour and a rheology matter. The fine-media record names media mixtures as a tuning variable and says nothing about what they leave behind.",
+   "source": "wo2000072973"
+  },
+  {
+   "idea": "Changeover and cleaning between products",
+   "why_thin": "**THE SEVENTH FAMILY IN A ROW WITH NO CHANGEOVER FIGURE.** A mill circuit holds product in the chamber, the classifier, the ducting and the filter, and none of the five documents gives a cleaning time, a purge quantity, a carry-over limit or a first-pass yield after a product change. For a multi-product pigment plant or a contract micronisation service this is the figure that decides how many products the asset can carry, and it is nowhere in the public record.",
+   "source": "us4917309"
+  }
+ ],
+ "source_list": {
+  "us4917309": {
+   "title": "Process for micronizing solid matter in jet mills (US 4,917,309 A)",
+   "publisher": "Bayer AG, via Google Patents",
+   "year": 1990,
+   "date": "1990-04-17",
+   "url": "https://patents.google.com/patent/US4917309"
+  },
+  "us5520340": {
+   "title": "Process for the jet milling of inorganic pigments (US 5,520,340 A)",
+   "publisher": "Bayer AG, via Google Patents",
+   "year": 1996,
+   "date": "1996-05-28",
+   "url": "https://patents.google.com/patent/US5520340"
+  },
+  "us8047458": {
+   "title": "Method for producing very fine particles by means of a jet mill (US 8,047,458 B2)",
+   "publisher": "Netzsch Condux Mahltechnik GmbH, via Google Patents",
+   "year": 2011,
+   "date": "2011-11-01",
+   "url": "https://patents.google.com/patent/US8047458B2/en"
+  },
+  "ep0214145": {
+   "title": "Dispersion process and stirring machine for its implementation (EP 0 214 145 B1)",
+   "publisher": "BASF Lacke und Farben AG, via Google Patents",
+   "year": 1989,
+   "date": "1989-01-18",
+   "url": "https://patents.google.com/patent/EP0214145B1/en"
+  },
+  "wo2000072973": {
+   "title": "Small-scale mill and method thereof (WO 00/72973 A1)",
+   "publisher": "Elan Pharma International Ltd, via Google Patents",
+   "year": 2000,
+   "date": "2000-12-07",
+   "url": "https://patents.google.com/patent/WO2000072973A1/en"
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "slug": "nrel-dow-perovskite-encapsulation",
+ "title": "Perovskite encapsulation at NREL: the device survives the chemistry and not the lamination",
+ "org": "National Renewable Energy Laboratory, with The Dow Chemical Company",
+ "tech": "Custom polyolefin encapsulants tailored to perovskite photovoltaic devices, for glass-glass module packaging",
+ "sector": "solar-wind",
+ "country": "United States",
+ "years": "2022-2024",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "quality"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "An eighteen-month laboratory project to find an encapsulant a perovskite solar cell can survive being packaged in. The finding is that the packaging step itself is the barrier: a typical glass-glass lamination at 150 degrees for 20 minutes cost roughly 2 to 3 per cent of efficiency whatever encapsulant was used, and one anhydride-grafted polyolefin took a device from about 20 per cent efficiency to about 10. A cooler, shorter cycle at 120 degrees for 12 minutes did much less damage, and one low-crystallinity polyolefin recovered fully to about 18 per cent. The project's own milestone was to stay within about 5 per cent of the original device efficiency after lamination; the best superstrate result came within about 7. After 200 thermal cycles every device degraded, mainly through fill factor, and the team concluded the cause sits inside the device stack rather than in the encapsulant - which is to say the packaging project ended by reporting that the thing it was packaging is not yet stable.",
+ "timeline": [
+  [
+   "April 2022",
+   "Project begins under DOE Solar Energy Technologies Office award DE-EE00038266, NREL with Dow supplying custom polyolefin encapsulants."
+  ],
+  [
+   "During the project",
+   "Flip-chip packaging keeps devices working but loses current to optical losses; a superstrate version avoids that loss and the devices still degrade during lamination, landing within about 7 per cent of the original efficiency against a 5 per cent milestone."
+  ],
+  [
+   "During the project",
+   "Lamination at 150 degrees for 20 minutes costs about 2 to 3 per cent efficiency regardless of encapsulant; anhydride-grafted polyolefin at 120 or 150 degrees takes a device from about 20 per cent to about 10; a low-crystallinity polyolefin at 120 degrees for 12 minutes recovers fully to about 18 per cent."
+  ],
+  [
+   "During the project",
+   "N-i-p devices stay under the 17 per cent power conversion efficiency the work plan requires, so the team moves its focus to p-i-n devices."
+  ],
+  [
+   "September 2023",
+   "Period of performance ends. All devices degrade after 200 thermal cycles, mainly through fill factor, and the report attributes the loss to the device stack rather than the encapsulant."
+  ],
+  [
+   "November 2024",
+   "Final report published as NREL/TP-5K00-89857."
+  ]
+ ],
+ "lessons": [
+  "A packaging step is a process step, and it can destroy more performance than the chemistry it is protecting.",
+  "When every candidate material loses the same 2 to 3 per cent, the variable to change is the cycle, not the material.",
+  "A thermal budget is a specification: 120 degrees for 12 minutes and 150 degrees for 20 minutes are two different products.",
+  "A project that ends by locating the fault in the thing it was supporting has produced a real result, and it is not the result that was funded.",
+  "Device-scale efficiency is not module-scale efficiency: the programme's own target asks for 500 square centimetres and at least four interconnected cells, and this work reports single devices."
+ ],
+ "questions": [
+  "What does our packaging step cost us in performance, measured before and after on the same device?",
+  "Have we tested the cheapest process change - a cooler, shorter cycle - before testing another material?",
+  "Is our stability problem in the encapsulant or in the stack, and how would we tell the difference?",
+  "What area have we actually measured, and what area does the funder's target ask for?",
+  "If our best device needs a 120 degree lamination, which production laminators can run that cycle?"
+ ],
+ "lesson": "A packaging step is a process step, and it can destroy more performance than the chemistry it is protecting.",
+ "chapters": [
+  1,
+  4,
+  6
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "perovskite",
+  "encapsulation",
+  "lamination",
+  "polyolefin encapsulant",
+  "glass-glass module",
+  "thermal cycling",
+  "fill factor",
+  "power conversion efficiency",
+  "National Renewable Energy Laboratory",
+  "Solar Energy Technologies Office",
+  "module packaging",
+  "thermal budget"
+ ],
+ "sources": [
+  {
+   "title": "Encapsulation Materials Tailored to Perovskite Photovoltaics (final report, NREL/TP-5K00-89857, award DE-EE00038266)",
+   "publisher": "National Renewable Energy Laboratory, US Department of Energy",
+   "date": "2024-11-01",
+   "url": "https://nrel.gov/docs/fy25osti/89857.pdf"
+  },
+  {
+   "title": "Summary: Performance Targets for Perovskite PV Research, Development, and Demonstration Programs RFI",
+   "publisher": "US Department of Energy, Solar Energy Technologies Office",
+   "date": "2022-05-09",
+   "url": "https://www.energy.gov/eere/solar/summary-performance-targets-perovskite-pv-research-development-and-demonstration"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A laboratory gate A result with a clear read-across to gate B: the material question was answered and the process question it uncovered - what a production lamination cycle does to the device - is the one a pilot line would have to settle first.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Funded by the US Department of Energy, Office of Energy Efficiency and Renewable Energy, Solar Energy Technologies Office under award DE-EE00038266, April 2022 to September 2023. NO AWARD AMOUNT AND NO COST SHARE ARE STATED IN THE REPORT, so none is coded. Targets: establish a perovskite-specific polyolefin encapsulant for glass-glass modules; keep efficiency loss after lamination within about 5 per cent of the original device, which was a stated milestone metric; and reach power conversion efficiency above 17 per cent for n-i-p devices, which the work plan required. Measured: the superstrate configuration came within about 7 per cent of the original efficiency, short of the 5 per cent goal; typical lamination at 150 degrees for 20 minutes cost roughly 2 to 3 per cent efficiency regardless of encapsulant; anhydride-grafted polyolefin at 120 or 150 degrees dropped efficiency from about 20 per cent to about 10; a low-crystallinity polyolefin at 120 degrees for 12 minutes recovered fully to about 18 per cent; n-i-p devices stayed under 17 per cent, so the work moved to p-i-n; PTAA hole-transport layers lost about 23 per cent in relative efficiency; a BCP buffer layer lost 10 to 25 per cent at 150 degrees, with SnOx better but still degrading at longer times; after 200 thermal cycles all devices degraded, mainly through fill factor, and the report places the cause in the device stack rather than the encapsulant. Flip-chip packaging kept devices working but lost current to optical losses. For scale, the programme's own published targets ask for at least 500 square centimetres with at least four interconnected cells, a tested area above 75 per cent of module area, under 10 per cent loss per selected IEC and ISOS test, and six months of continuous outdoor testing with under 3 per cent overall loss and under 1 per cent over the final three months; this project reports single devices, so the gap between what was measured and what the programme asks for is several orders of area. No module area, no device count and no lifetime in hours or years is reported. No plant cost is coded: a laboratory award is not a plant cost."
+ }
+}

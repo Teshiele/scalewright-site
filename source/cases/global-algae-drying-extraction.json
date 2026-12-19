@@ -1,0 +1,103 @@
+{
+ "slug": "global-algae-drying-extraction",
+ "title": "Global Algae Innovations: a drying and extraction scale-up priced on products that do not exist yet",
+ "org": "Global Algae Innovations",
+ "tech": "Algae dewatering, drying and solvent extraction unit operations for fuel, polymer and omega-3 feed",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2021-2025",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "unit-economics",
+  "scale-physics",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "cto-founder",
+  "engineer",
+  "scientist"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Global Algae Innovations won a four million dollar award from the Department of Energy's Bioenergy Technologies Office to take novel algae drying and extraction steps from the bench to 20 kilograms an hour. The bench verification was strong: 99.1 per cent lipid extraction from algae grown on its own farm in Kauai. The economic case, though, rests on a product spectrum the project has not yet made, doubling the value of a tonne of algae biomass by selling polymer and omega-3 feed alongside fuel. At the April 2023 peer review the project had recently started and was still specifying equipment, with no result at 20 kilograms an hour and no operating hours behind it.",
+ "timeline": [
+  [
+   "December 2021",
+   "Go/No-Go verification on about one litre of slurry: 8.4 per cent total solids, 28 grams of oil, 99 per cent extraction and 93 per cent water removal."
+  ],
+  [
+   "August 2022",
+   "Project starts, with four million dollars of Department of Energy funding against a one million dollar cost share, aiming to move from TRL 4 to TRL 5."
+  ],
+  [
+   "April 2023",
+   "At the peer review the project is in the equipment specification phase, with 91 thousand dollars costed in FY22 and no publications."
+  ],
+  [
+   "December 2025",
+   "Scheduled end, with targets of 20 kilograms an hour, 500 hours total and 100 hours continuous."
+  ]
+ ],
+ "lessons": [
+  "Verifying a step on a litre of slurry tells you the chemistry works, not that the machine will.",
+  "When the business case needs several new products at once, each one is a separate market risk stacked on the process risk.",
+  "A modelled mass and energy balance is a plan, not a result; say which of your numbers were measured."
+ ],
+ "questions": [
+  "Which of our headline numbers were measured at scale and which came out of the model?",
+  "How many new products does our economic case need, and who has agreed to buy any of them?",
+  "What is our longest continuous run so far, against the one the funder is paying for?"
+ ],
+ "lesson": "A modelled mass and energy balance is a plan, not a result.",
+ "chapters": [
+  6,
+  14,
+  12
+ ],
+ "tools": [
+  "tea",
+  "decision-paper"
+ ],
+ "keywords": [
+  "algae",
+  "biofuel",
+  "drying",
+  "solvent extraction",
+  "omega-3",
+  "BETO",
+  "Department of Energy",
+  "peer review",
+  "Kauai",
+  "scale-up",
+  "pilot decision"
+ ],
+ "sources": [
+  {
+   "title": "Scale up of novel drying and extraction unit operations, Bioenergy Technologies Office 2023 project peer review, systems development and integration",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2023-04-04",
+   "url": "https://www.energy.gov/sites/default/files/2023-05/beto-16-project-peer-review-sdi-sup-apr-2023-hazlebeck.pdf"
+  },
+  {
+   "title": "Bioenergy Technologies Office 2023 project peer review report, introduction",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2024-04",
+   "url": "https://www.energy.gov/sites/default/files/2024-04/beto-2023-peer-review-report_01-intro_0.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "The project sits at the pilot decision: the unit operations are verified at about a litre and the equipment for a 20 kilogram an hour train is still being specified.",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Department of Energy award 4,000,000 USD against a cost share of 1,000,000 USD, of which 91,000 USD was costed in FY22 against 23,000 USD of cost share; August 2022 to December 2025; TRL 4 at start and 5 at end. Targets: 20 kg/h through drying and extraction, 500 hours total and 100 hours continuous, drying energy under 2 MJ/kg of algae, extraction efficiency at least 85 per cent with energy under 0.2 MJ/kg, 80 per cent greenhouse gas reduction against petroleum fuel and a minimum fuel price of 2.50 USD a gallon of gasoline equivalent on a 5,000 acre farm basis. The December 2021 Go/No-Go was run on about one litre of slurry at 8.4 per cent total solids and 5.7 per cent ash-free dry weight algae containing 28 grams of oil, returning 99 per cent extraction and 93 per cent water removal; the verification run used 49 per cent lipid algae from the 8 acre Kauai farm dried to below 7 per cent moisture with 99.1 per cent lipid extraction efficiency. THE MASS AND ENERGY BALANCE IS PRESENTED AS A RESULT AND THE DECK DOES NOT SAY WHETHER IT WAS MEASURED OR MODELLED AT SCALE: drying energy 1.37 MJ/kg (0.60 heat, 0.77 electricity), below target, and extraction energy 0.3 MJ/kg (0.23 heat, 0.07 electricity), ABOVE the 0.2 target. Product values are company figures: a composite rising from 700 to 1,400 USD a tonne, with biofuel at 825, polymer at 2,300 and omega-3 feed at 4,200 USD a tonne. Twenty-five lab-scale unit operations, five described as patentable and 26 patent applications planned. No cost figure is coded because no plant was built and the award is not a plant cost; no nameplate is coded because nothing at 20 kg/h had been built at the review date, and the deck reports no achieved throughput, no operating hours, no achieved fuel price and no product test results."
+ }
+}

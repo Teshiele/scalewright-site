@@ -1,0 +1,67 @@
+{
+ "slug": "circtec-delfzijl-tyre-pyrolysis",
+ "name": "Delfzijl end-of-life tyre pyrolysis plant, phase one",
+ "org": "Circtec",
+ "tech": "CIFR pyrolysis of end-of-life tyres into marine fuel, circular naphtha, recovered carbon black and tyre pyrolysis oil",
+ "sector": "chemicals",
+ "country": "Netherlands",
+ "place": "Delfzijl, Groningen",
+ "lat": 53.33,
+ "lon": 6.92,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "50,000 tonnes a year of end-of-life tyres in phase one, rising to a planned 200,000 tonnes a year after phase two. Company figure: about 6 per cent of Europe's annual end-of-life tyre arisings at full scale. NO TONNAGE IS PUBLISHED FOR ANY INDIVIDUAL PRODUCT.",
+ "target": "Phase two construction set to begin by the end of 2026, taking the site to 200,000 tonnes a year",
+ "watch": [
+  "feedstock",
+  "ramp-up",
+  "unit-economics",
+  "partner",
+  "quality"
+ ],
+ "why": "The map's first tyre pyrolysis plant and its second chemical recycling plant after MoReTec-1, at a scale no European tyre pyrolysis plant has reached before. The pyrolysis itself is old; what is new is that the whole output of the plant is sold before a single product tonnage has been published.",
+ "updates": [
+  {
+   "date": "2026-01-29",
+   "status": "operating",
+   "text": "Phase one is completed and inaugurated at the Delfzijl chemical industry cluster near Groningen, officially by King Willem-Alexander, at 50,000 tonnes a year of end-of-life tyres against a planned 200,000 after phase two. Products are Hupa marine fuel, circular naphtha, recovered carbon black and tyre pyrolysis oil, with Birla Carbon contracted for the carbon black under its Continua line and bp for the fuel, naphtha and oil. Company figure: about 6 per cent of Europe's annual waste tyre arisings at full scale. A EUR 150m funding round closed in May 2024, backed by Novo Holdings and A.P. Moller Holding. No construction cost, no product tonnages, no yields, no employment and no start-up date are given, and steel recovery is not mentioned at all.",
+   "src": [
+    "erj"
+   ]
+  },
+  {
+   "date": "2026-02-09",
+   "status": "operating",
+   "text": "The technology is named as Circtec's proprietary CIFR pyrolysis, phase one is confirmed operational at 50,000 tonnes a year and phase two construction is set to begin by the end of 2026. Company figure: at maximum capacity the plant is expected to cut greenhouse gas emissions by an amount equal to about 3 per cent of the Dutch chemical sector's national emissions, WITH NO ABSOLUTE TONNAGE GIVEN. Again no product tonnages, no capital cost, no employment and no exact inauguration date.",
+   "src": [
+    "macplas"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "erj",
+   "title": "Circtec opens 'Europe's largest' waste tire pyrolysis plant in Holland",
+   "publisher": "European Rubber Journal",
+   "date": "2026-01-29",
+   "url": "https://www.european-rubber-journal.com/article/2098673/circtec-opens-europe-s-largest-waste-tire-pyrolysis-plant-in-holland"
+  },
+  {
+   "id": "macplas",
+   "title": "ELT chemical recycling plant inaugurated in the Netherlands, among Europe's most advanced at full scale",
+   "publisher": "MacPlas",
+   "date": "2026-02-09",
+   "url": "https://macplas.it/en/environment/elt-chemical-recycling-plant-inaugurated-netherlands-among-europes-most-advanced-full"
+  }
+ ],
+ "vendor": "THE 'EUROPE'S LARGEST' CLAIM APPEARS IN A HEADLINE AND IS NOT REPEATED IN EITHER BODY TEXT. The 6 per cent of Europe's end-of-life tyres and the 3 per cent of the Dutch chemical sector's emissions are both company figures at full capacity, which is a plant four times the size of the one that exists; the emissions claim carries no absolute tonnage, no boundary and no method. The EUR 150m round of May 2024 is company funding and NOT a construction cost. NO YIELD, NO PRODUCT TONNAGE, NO CARBON BLACK SPECIFICATION, NO EMPLOYMENT FIGURE AND NO START-UP DATE is published. One source is partly behind a paywall. Money left in euros.",
+ "seats": {
+  "investor": "Phase one is a quarter of the planned site and its capital cost is not published, so return cannot be estimated from the public record.",
+  "board": "Phase two quadruples the plant and construction is set to start by the end of 2026, before phase one has published a yield or a product tonnage.",
+  "cto-founder": "Not one product yield is published for a plant whose whole output is already sold. If the carbon black misses specification at rate, that exposure is the story.",
+  "engineer": "50,000 tonnes a year of tyres into four product streams with no stream tonnage published, so the mass balance cannot be checked from outside. Tyre feedstock variability is the first thing to instrument.",
+  "scientist": "CIFR pyrolysis is named and never described. The only performance figures are shares of a continent's tyre arisings and of a national sector's emissions, both at a capacity that does not yet exist.",
+  "policy": "Europe's largest tyre pyrolysis plant, with no grant named in either source, is a test of whether tyre circularity works on private capital."
+ },
+ "checked": "2026-12-19"
+}

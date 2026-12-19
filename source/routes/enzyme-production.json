@@ -1,0 +1,612 @@
+{
+ "family": "enzyme-production",
+ "title": "Enzyme production: fermentation, recovery and the form it is sold in",
+ "challenge": "An enzyme business is three businesses in series. The fermentation makes a dilute, living slurry; the recovery train has to get the active protein out of it without denaturing it; and the formulation decides whether the product is a dust-free granule, a stable liquid or a reusable catalyst. Each stage can undo the one before: a high-titre fermentation can crystallise more than half its own product inside the tank, a crystallisation optimised for yield makes crystals too fine to filter, and a granulation that saves on fibre fails a dust test months later in somebody else's factory.",
+ "industries": [
+  "industrial-biotech",
+  "home-care",
+  "food-ingredients",
+  "fine-chemicals",
+  "sustainable-fuels"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "Enzymes are sold by activity and bought by handling. Two plants with the same titre can have entirely different economics because one of them recovers the enzyme that crystallised in its own broth, filters crystals it can actually filter, and sells a granule that does not sensitise the people who handle it. The numbers that decide all three are in the patent record and almost nowhere else: a tenfold dust reduction from fibre, a hundred per cent against forty-five per cent recovery from calcium at low pH, and a yield that climbs from nothing to ninety-four per cent across a band of enzyme concentration that a first plant may never have measured.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "submerged-fed-batch-fermentation",
+   "name": "Submerged fed-batch fermentation in a stirred tank",
+   "summary": "The default route for industrial enzymes. A recombinant Bacillus or filamentous fungus is grown in a stirred, aerated tank on a defined medium, with glucose and ammonia fed in over days rather than charged at the start, so that the organism is never allowed the excess that would poison it or overrun the cooling. The patent record puts industrially relevant at one cubic metre of nominal volume and upwards, with a preferred band to fifty cubic metres and a stated range of one to five hundred, and it defines the batch by the total carbon added per litre of starting medium rather than by a titre.",
+   "unit_ops": [
+    "medium make-up and sterilisation",
+    "seed train",
+    "fed-batch stirred tank with aeration",
+    "glucose and ammonia feeds",
+    "trace element and magnesium feeds",
+    "pH and dissolved oxygen control",
+    "broth cooling and hold"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Detergent protease and amylase production in Bacillus at tens of cubic metres",
+    "Fungal cellulase and amylase production for starch, baking and textiles"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "Oxygen transfer and heat removal set the vessel, not the biology. A feed profile proven at cubic-metre scale does not transfer to fifty cubic metres unless the impeller duty, the gas hold-up and the cooling area per unit volume transfer with it. Solids: Cell mass at ten to one hundred and fifty grams of dry cell mass per litre, plus medium solids; the broth leaves as a slurry, not a solution. Composition and yield bands: Carbon above two hundred grams per litre of initial medium, preferably above three hundred or four hundred."
+   },
+   "strengths": [
+    "Every unit operation is standard and every vendor knows it",
+    "Feeding separates growth from production, so the organism can be held at the productive condition",
+    "Titres and feed profiles can be improved without touching the hardware",
+    "A defined medium makes the downstream load predictable"
+   ],
+   "watch_outs": [
+    "Trace element starvation is invisible until late: the record specifies iron, copper, manganese and zinc feeds separately from the medium",
+    "Magnesium is fed as well as charged, which is easy to leave out of a scaled recipe",
+    "A high-performing strain can make the broth too viscous to aerate",
+    "Nothing in the public record states the temperature, dissolved oxygen setpoint, duration or titre, so a feed recipe is not a process"
+   ],
+   "failure_modes": [
+    "Oxygen limitation at scale after a lab campaign that never saw it",
+    "Foaming that eats headspace and antifoam that poisons downstream membranes",
+    "Contamination in a long fed-batch",
+    "Carbon overfeed that drives by-product acid and stalls the culture"
+   ],
+   "control": "Dissolved oxygen and pH trended against the feed rate, with off-gas carbon dioxide as the real-time proxy for metabolic rate; the feed is the manipulated variable and everything else follows it.",
+   "safety": "Pressure and sterilisation steam, a contained genetically modified organism, and the ordinary hazard of a large aerated vessel losing agitation while full.",
+   "patents": {
+    "note": "The modern patents claim medium and feed composition rather than hardware, because the hardware is not novel. Read what the claim measures: this one is written in grams of carbon per litre of initial medium. Example read for this page: WO 2020/169564 A1, BASF, defined medium with separate trace element and magnesium feeds, nominal volume at least one cubic metre.",
+    "examples": [
+     {
+      "number": "WO2020169564A1",
+      "title": "Industrial fermentation process for Bacillus using defined medium and trace element feed",
+      "assignee": "BASF SE",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/WO2020169564A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the feed profile at two scales and compare off-gas carbon dioxide per litre, not titre",
+    "Measure oxygen transfer at the intended fill and agitation before fixing the feed rate",
+    "Hold the trace element feed back deliberately once and see where the titre falls",
+    "Measure broth viscosity at the end of the batch, because that is what downstream inherits"
+   ],
+   "sources": [
+    "wo2020169564"
+   ]
+  },
+  {
+   "id": "solid-state-tray-modules",
+   "name": "Solid state fermentation in stacked shallow modules",
+   "summary": "Growing the organism on a moist solid substrate such as bran or soybean rather than in water, in shallow stacked trays or modules with sterile air drawn through. It survives because some enzymes are only made well on a solid substrate and because the broth volume to be handled afterwards is a fraction of a submerged batch. The patent record sets the module frame height at four to eight centimetres, and that figure is the whole engineering argument: a bed deeper than a few centimetres cannot get rid of its own heat.",
+   "unit_ops": [
+    "substrate preparation and sterilisation",
+    "inoculation and mixing",
+    "stacked shallow module bed",
+    "sterile aeration with periodic flow reversal",
+    "in-situ extraction with water or solvent",
+    "filtration and concentration"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Koji-route enzyme preparations in food fermentation",
+    "Fungal rennet and raw-starch hydrolysing enzymes at batch scales of tens of kilograms"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "Heat removal is the scale-up law. Aeration is the only cooling available and aeration dries the bed, so every increase in throughput per module is paid for in moisture control. Solids: The process is the solids: a moist bed that must not dry out and must not clump. Composition and yield bands: Extraction in two lots, the first soaking sixteen to twenty-four hours and the second about six."
+   },
+   "strengths": [
+    "Far less water to handle, so the whole downstream train is smaller",
+    "Some enzyme and metabolite yields are simply higher on a solid substrate",
+    "No agitator at all, so organisms that break up in a stirred tank survive",
+    "Capital per kilogram of product can be low at small scale"
+   ],
+   "watch_outs": [
+    "Bed depth is capped by heat, and the record's modules are four to eight centimetres",
+    "Turning the bed damages cells and causes clumping, so the usual fix for a hot bed is not available",
+    "Substrate sterilisation method changes the result: the record states ethylene oxide treated bran outperformed steam, without giving numbers",
+    "The published record gives no bed depth, no moisture content and no yield at all"
+   ],
+   "failure_modes": [
+    "A hot spot in the middle of a deep bed that kills the culture",
+    "A dried bed that stops producing and cannot be rewetted evenly",
+    "Contamination from a labour-intensive manual transfer between steps",
+    "Extraction yield loss in the second soak that nobody measures"
+   ],
+   "control": "Bed and exit air temperature at several depths, air flow reversed on a timer, and substrate weight loss as the moisture proxy.",
+   "safety": "Fungal spore exposure during loading and unloading, solvent handling in extraction, and the confined-space hazard of a large stacked module room.",
+   "patents": {
+    "note": "The patents in this route claim the vessel and the sequence rather than the biology, because the problem is heat and handling. Note what they withhold: bed depth and moisture, the two numbers an operator needs. Example read for this page: US 6,664,095 B1, Biocon, stacked modules of four to eight centimetre frame height with sterile aeration and in-situ extraction.",
+    "examples": [
+     {
+      "number": "US6664095B1",
+      "title": "Solid state fermentation",
+      "assignee": "Biocon India Ltd",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/US6664095"
+     }
+    ]
+   },
+   "first_tests": [
+    "Instrument one module at three depths and run it to the point where the centre overheats",
+    "Weigh the bed through the batch to get the real moisture loss against air flow",
+    "Run the same substrate sterilised two ways and measure the activity difference",
+    "Measure what the second extraction soak actually recovers"
+   ],
+   "sources": [
+    "us6664095"
+   ]
+  },
+  {
+   "id": "broth-crystal-solubilisation",
+   "name": "Redissolving the enzyme that crystallised in the broth",
+   "summary": "A step that exists only because the fermentation worked. At high titre a protease can come out of solution in the tank, and the patent record states that more than sixty per cent of the enzyme can be present as insoluble crystals or precipitate before recovery starts. The route dilutes the broth several-fold, drops the pH below five and adds a calcium or magnesium salt to put the enzyme back into solution before any separation, and it is the clearest example in this library of a downstream step created by upstream success.",
+   "unit_ops": [
+    "broth dilution of one to twenty times by weight",
+    "pH adjustment below five",
+    "divalent salt addition, calcium preferred",
+    "timed hold with conductivity control",
+    "centrifugation or filtration to remove cells and solids"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "High-titre detergent protease recovery from Bacillus licheniformis broth"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "Dilution of one hundred to two thousand per cent is the price of the step: every litre added has to be taken out again by ultrafiltration, so the recovery gain is paid for in membrane area. Solids: Enzyme crystals plus cell mass; the step deliberately dissolves one solid while leaving the other to be separated. Composition and yield bands: Solubilisation targets above eighty per cent, with preferred levels of eighty-five, ninety and ninety-five."
+   },
+   "strengths": [
+    "Recovers enzyme that a conventional train would throw away with the sludge",
+    "Calcium at low pH is dramatic: the record shows one hundred per cent of the activity in the supernatant at pH 4.5 with calcium against forty-five per cent without",
+    "A two-step variant keeps conductivity low during dissolution and adds the salt after a delay, which avoids the sticking problem",
+    "Uses equipment the plant already has"
+   ],
+   "watch_outs": [
+    "Dissolving the enzyme too quickly makes it adsorb onto the sludge and lose extraction yield, which is the problem the delayed-salt variant exists for",
+    "Calcium is not always helpful: at pH 10.5 the record shows no effect in one example and a negative effect in another",
+    "Conductivity, not salt dose, is the controlled variable, and the band is narrow",
+    "Dilution loads every downstream unit"
+   ],
+   "failure_modes": [
+    "Enzyme lost to sludge after an aggressive dissolution",
+    "A pH excursion that denatures rather than dissolves",
+    "Membrane area sized for an undiluted broth",
+    "Assuming a result from one strain transfers to a variant, which the record's two examples contradict"
+   ],
+   "control": "Conductivity through the dissolution hold, pH, and activity in the supernatant measured before and after rather than inferred.",
+   "safety": "Acid handling at plant scale and the usual biological containment of broth transfer.",
+   "patents": {
+    "note": "The claims are written around conductivity bands and a delay between dissolution and salt addition, which is a timing claim rather than a chemistry claim. That is the tell that the sticking problem, not the solubility, is the invention. Example read for this page: US 8,828,677 B2, Novozymes, dilution of one hundred to two thousand per cent, pH below 5.5 and calcium salt, with a twenty second to sixty minute delayed-salt variant.",
+    "examples": [
+     {
+      "number": "US8828677B2",
+      "title": "Protease crystals in broth",
+      "assignee": "Novozymes A/S",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8828677B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Assay the broth for insoluble enzyme before designing any recovery train",
+    "Run the dissolution with and without the delay and measure activity on the sludge, not only in the supernatant",
+    "Repeat on the production variant rather than the parent strain",
+    "Cost the extra ultrafiltration against the recovered activity before adopting it"
+   ],
+   "sources": [
+    "us8828677"
+   ]
+  },
+  {
+   "id": "salt-crystallisation-recovery",
+   "name": "Salting the enzyme out as crystals",
+   "summary": "Purification and concentration in one step: a clarified, ultrafiltered concentrate is brought to a formate or acetate salt at tenths of a molar to about one and a half molar at a controlled pH and temperature, seeded with about one per cent crystals, and the enzyme comes out as crystals in hours. The public record for this route is exceptionally complete, with sixty-nine examples mapping pH, salt type, molarity, enzyme concentration and temperature against yield and crystal size, and it is the best place in this library to see a trade-off drawn in numbers.",
+   "unit_ops": [
+    "ultrafiltration concentration",
+    "pH and temperature adjustment",
+    "salt addition to the crystallisation band",
+    "seeding at about one per cent",
+    "crystallisation hold of five to twelve hours",
+    "crystal separation and cold reslurry wash"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Subtilisin-type detergent proteases recovered as crystals",
+    "Lipase recovery from yeast broth at crystal activities well above the feed"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "The mother liquor carries the salt and the unrecovered enzyme, and the salt load is what makes this route expensive to discharge rather than hard to run. Solids: Product crystals of one to eighty micrometres depending on conditions, in a sludge of fifteen to twenty per cent by volume. Composition and yield bands: Yields of up to ninety-five per cent, from a feed of at least five grams per litre and above twenty per cent purity on dry matter."
+   },
+   "strengths": [
+    "Purifies and concentrates at once, often raising activity several-fold",
+    "Yields above ninety per cent are routine within the band",
+    "The condition space is published in unusual detail, so a starting point can be read rather than found",
+    "Works across protease, lipase and engineered variants"
+   ],
+   "watch_outs": [
+    "There is a floor and a ceiling on salt: the record shows no crystallisation at all below about 0.2 molar potassium acetate and amorphous fragments above 1.6 molar",
+    "There is a floor on enzyme concentration too: no crystals at 8.6 grams per litre, seventy per cent at seventeen, ninety-four at fifty-eight",
+    "Temperature controls the clock, not just the yield: ten degrees gave under one per cent in more than ten hours where thirty degrees gave ninety-three in three quarters of an hour",
+    "Low-calcium and high-purity assumptions are built into the published examples"
+   ],
+   "failure_modes": [
+    "Crystals too fine to filter after optimising for yield",
+    "An amorphous precipitate rather than crystals after overshooting the salt",
+    "A stalled batch at too low a temperature that is then warmed into uncontrolled nucleation",
+    "Purity below the threshold, where the step simply does not work"
+   ],
+   "control": "Refractive index on the concentrate, pH, temperature and the salt molarity, with crystal size distribution as the release check rather than an afterthought.",
+   "safety": "Large salt inventories and cold reslurry water; the hazards are handling and effluent rather than reaction.",
+   "patents": {
+    "note": "The value of this family is not the claim but the examples: sixty-nine of them, each a single variable moved. A patent read for its claim alone would give up its most useful content. Example read for this page: US 5,837,513 A, Novozymes, enzyme crystallisation from concentrate at 0.02 to 1.7 molar salt with about one per cent seeding and yields up to ninety-five per cent.",
+    "examples": [
+     {
+      "number": "US5837513A",
+      "title": "Method for crystallization of enzymes",
+      "assignee": "Novozymes A/S",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5837513A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map yield and crystal size together across pH at a fixed salt, because they move in opposite directions",
+    "Find the concentration floor for your own enzyme before fixing the ultrafiltration target",
+    "Filter the crystals you actually make, at plant temperature, before believing the yield",
+    "Check what the mother liquor costs to discharge at your site"
+   ],
+   "sources": [
+    "us5837513"
+   ]
+  },
+  {
+   "id": "fibre-matrix-granulation",
+   "name": "Granulating the enzyme on a fibre matrix",
+   "summary": "Turning a concentrated liquid enzyme into a dust-free granule for a powder detergent, by mixing it with cellulose fibre, a filler such as sodium sulfate, titanium dioxide and a binder, and granulating with heavy recycle of fines and ground oversize. The point of the fibre is mechanical: the published comparison halves the fibre and raises the dust by an order of magnitude, which makes this the clearest dust-against-formulation trade in the library.",
+   "unit_ops": [
+    "enzyme concentrate dosing",
+    "dry mixing of fibre, filler and pigment",
+    "granulation at twenty to seventy degrees",
+    "screening to the product cut",
+    "recycle of fines and ground oversize",
+    "optional coating"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Detergent protease, amylase, cellulase and lipase granulates for powder laundry products"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Recycle is ten to ninety per cent of product, so most of what the granulator handles is material it has already made. The apparent waste is low and the internal circulation is enormous. Solids: Everything is solids: a product cut of typically three hundred to seven hundred and ten micrometres with a mean around five hundred. Composition and yield bands: Fibre one and a half to forty per cent by weight, four to twenty preferred; binder zero to fifteen; granulating agent zero to forty."
+   },
+   "strengths": [
+    "Dust is reduced by an order of magnitude at the same enzyme loading: thirteen milligrams against ninety in one matched pair and two against ninety-six in another",
+    "Product activity rises as well as dust falling, because less filler is needed",
+    "The product cut fraction improves, eighty-one per cent against sixty-eight in one pair",
+    "Works across protease, cellulase, lipase and amylase with the same machine"
+   ],
+   "watch_outs": [
+    "Dust is the release test and it is measured two ways that do not agree: one method ranked a sample at 15.5 milligrams and the other at 7.1",
+    "Fibre length and width matter and are specified, fifty to two thousand micrometres long and twenty to fifty wide",
+    "Inlet and outlet air temperatures and coating weights are not in the public record at all",
+    "The enzyme concentrate's viscosity, eighty to two hundred centipoise in the examples, is a process variable in its own right"
+   ],
+   "failure_modes": [
+    "An operator halving the expensive fibre and discovering the dust specification months later in a customer complaint",
+    "Fines generation in handling that undoes the granulation",
+    "Loss of activity through the thermal history of granulation and drying",
+    "A mean size on specification with a tail of respirable fines"
+   ],
+   "control": "Size distribution on every batch, dust by both methods, and activity on the product cut rather than on the blend.",
+   "safety": "This route exists for safety: inhaled enzyme dust is a respiratory sensitiser, and the granule is the containment. Treat a dust excursion as an occupational health event, not a quality deviation.",
+   "patents": {
+    "note": "The strongest patents here are the ones with matched invention and comparative examples, because the dust figures only mean something in pairs. Eleven examples across four enzymes is what makes this one quotable. Example read for this page: US 4,876,198 A, Novo Industri, fibre matrix granulation with ten to ninety per cent recycle and dust reduced about tenfold against a halved-fibre comparative.",
+    "examples": [
+     {
+      "number": "US4876198A",
+      "title": "Method for production of an enzyme granulate",
+      "assignee": "Novo Industri A/S",
+      "year": 1989,
+      "url": "https://patents.google.com/patent/US4876198A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run your own matched pair at full and half fibre and measure dust by both methods",
+    "Measure activity on the product cut and on the fines separately",
+    "Check the respirable fraction, not only total dust",
+    "Establish the concentrate viscosity band the granulator can actually take"
+   ],
+   "sources": [
+    "us4876198"
+   ]
+  },
+  {
+   "id": "borate-stabilised-liquid",
+   "name": "Stabilising a liquid enzyme product",
+   "summary": "Selling the enzyme as a liquid rather than a granule, held stable by a borate system with a polyol and a controlled pH, usually between nine and ten and a half. There is no granulation step and no dust, and the whole route is a shelf-life argument: the published ladder is about eighty per cent activity retained for at least eleven months at ambient, at least eighty per cent for fifty days at a hundred degrees Fahrenheit, and at least fifty per cent for twenty-five days at a hundred and twenty.",
+   "unit_ops": [
+    "concentrate standardisation",
+    "borate and alkanolamine addition",
+    "polyol addition",
+    "pH adjustment to about nine to ten and a half",
+    "blending and filtration",
+    "filling and accelerated storage testing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Liquid laundry and institutional cleaning products with protease and amylase",
+    "Liquid enzyme concentrates sold to formulators"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 1,
+    "note": "The real cost is not materials but time: a shelf-life claim needs real-time data, and accelerated testing at elevated temperature is a correlation, not a substitute. Solids: None by design; the product is a solution and any haze is a defect. Composition and yield bands: Boric acid salt about ten to twenty-five per cent, monoethanolamine borate ten to thirty, enzyme 0.1 to three, water forty to eighty-five."
+   },
+   "strengths": [
+    "No granulation plant and no enzyme dust exposure",
+    "Simple blending equipment that any formulator already has",
+    "Dose accuracy in liquid products is better than with a granule",
+    "Low sodium borate systems avoid the sodium limit some formulations carry"
+   ],
+   "watch_outs": [
+    "The stabiliser is a large part of the formulation, not a trace additive, at ten to thirty per cent",
+    "Borate is under regulatory pressure in several markets, which is a commercial risk sitting inside a technical choice",
+    "Storage performance falls away steeply with temperature, so a warm warehouse changes the product",
+    "The published record gives the ladder as ranges and the figures for sixty degrees and for dilution in tap water carry no numbers at all"
+   ],
+   "failure_modes": [
+    "A shelf-life claim built on accelerated data that real-time testing does not support",
+    "Activity loss in a hot distribution chain rather than in storage",
+    "Haze or phase separation on dilution at the customer",
+    "Reformulating away from borate and losing the stability that justified the liquid"
+   ],
+   "control": "Residual activity against time at two or three temperatures, pH, and appearance on dilution in the water the customer actually uses.",
+   "safety": "Borate reproductive-hazard classification in several jurisdictions, high pH handling, and liquid enzyme aerosol during filling.",
+   "patents": {
+    "note": "The claims are compositional bands with a pH window, and the examples are storage curves. Read the temperature and the duration together: a retention figure without both is not a claim about anything. Example read for this page: US 7,569,532 B2, Ecolab, potassium or monoethanolamine borate at ten to thirty per cent with propylene glycol, pH about nine to ten and a half.",
+    "examples": [
+     {
+      "number": "US7569532B2",
+      "title": "Stable liquid enzyme compositions",
+      "assignee": "Ecolab Inc",
+      "year": 2009,
+      "url": "https://patents.google.com/patent/US7569532"
+     }
+    ]
+   },
+   "first_tests": [
+    "Put real-time samples down on day one, because no accelerated test will substitute later",
+    "Test at the worst warehouse temperature in your distribution chain, not at ambient",
+    "Dilute in hard tap water and look at it",
+    "Price the formulation with and without borate before the regulation decides for you"
+   ],
+   "sources": [
+    "us7569532"
+   ]
+  },
+  {
+   "id": "carrier-adsorbed-immobilisation",
+   "name": "Adsorbing the enzyme onto a carrier",
+   "summary": "Making the enzyme into a reusable catalyst by adsorbing it, usually with a polyethyleneimine, onto a porous carrier of silica, alumina, ceramic or a resin, at a particle size of two hundred and fifty to seven hundred micrometres and a pore size in the hundreds of nanometres, then drying gently at around sixty degrees. The product is sold as a packed-bed catalyst rather than as an enzyme, and the economics are decided by how many times it can be used, which is exactly what the public record does not say.",
+   "unit_ops": [
+    "carrier selection and sizing",
+    "enzyme and amine solution make-up",
+    "mixing at ambient for five to sixty minutes",
+    "volatile removal at forty to one hundred and thirty degree inlet air",
+    "sieving and packaging",
+    "leaching check"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Immobilised lipase for ester, wax ester and biodiesel manufacture",
+    "Packed-bed enzymatic esterification and polyester routes"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "Liquid to carrier weight ratios below five are claimed, which means the immobilisation is nearly dry. That makes it cheap to run and unforgiving of a wet feed. Solids: The product is a free-flowing particle of fifty to fifteen hundred micrometres, with two hundred and fifty to four hundred the most particular band. Composition and yield bands: Enzyme protein loading of thirty to fifty-nine milligrams per gram of carrier in the published examples."
+   },
+   "strengths": [
+    "The catalyst can be filtered off and reused, which is the whole commercial case",
+    "Enables continuous packed-bed operation instead of batch",
+    "Low water content suits ester chemistry that water would reverse",
+    "Carrier and pore size are genuine design handles with published bands"
+   ],
+   "watch_outs": [
+    "Leaching is the quiet failure: the examples show four to thirteen milligrams per gram coming off in solvent against thirty to fifty-nine loaded",
+    "No activity value and no reuse cycle count appears in the published record, although reuse is the reason to buy",
+    "Pore size has to match the enzyme and the substrate, and the stated band spans four orders of magnitude",
+    "Drying is where activity is lost, and the preferred window is narrow at fifty to seventy degrees"
+   ],
+   "failure_modes": [
+    "A bed that loses activity through leaching rather than deactivation, so the product ends up in the customer's stream",
+    "Diffusion limitation in a carrier whose pores are too fine for the substrate",
+    "Attrition and pressure drop in a packed bed after a few cycles",
+    "Buying on loading per gram and discovering the cost per tonne of product depends on cycles"
+   ],
+   "control": "Protein on the carrier before and after a solvent leach, activity per gram, and pressure drop across the bed as the ageing indicator.",
+   "safety": "Solvent handling, fine carrier dust on sieving, and residual enzyme sensitiser exposure in handling the dry product.",
+   "patents": {
+    "note": "The claims cover carrier, amine and ratio bands, and the examples report loading and leaching. The absence of a reuse figure across the family is the finding, not an oversight in one document. Example read for this page: US 9,303,256 B2, Novozymes, enzyme adsorbed with polyethyleneimine of twenty to eighty thousand molecular weight onto carriers of two hundred and fifty to seven hundred micrometres.",
+    "examples": [
+     {
+      "number": "US9303256B2",
+      "title": "Immobilization of enzymes",
+      "assignee": "Novozymes A/S",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9303256B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the bed to failure and count the cycles before quoting a cost per tonne",
+    "Leach a sample in the process solvent and measure what comes off",
+    "Compare two pore sizes with your real substrate, not with a model one",
+    "Measure activity before and after drying to find the cost of the drying step"
+   ],
+   "sources": [
+    "us9303256"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need an enzyme at tonnes a year and the organism grows well in water",
+   "prefer": "submerged-fed-batch-fermentation",
+   "why": "It is the only route in this family with a proven path from one cubic metre to five hundred, and every unit operation has a vendor."
+  },
+  {
+   "if": "The enzyme is only expressed well on a solid substrate, or the product volume is small",
+   "prefer": "solid-state-tray-modules",
+   "why": "It avoids a large aqueous train entirely, at the cost of a bed that cannot be deeper than a few centimetres."
+  },
+  {
+   "if": "Your assay says the broth holds more enzyme than the supernatant",
+   "prefer": "broth-crystal-solubilisation",
+   "why": "More than sixty per cent of a high-titre protease can be sitting as crystals that a conventional recovery train sends to sludge."
+  },
+  {
+   "if": "You need purification and concentration in one step and your feed is above twenty grams per litre",
+   "prefer": "salt-crystallisation-recovery",
+   "why": "Yields above ninety per cent are published across a wide band, and the condition map is unusually complete."
+  },
+  {
+   "if": "The product goes into a powder and anyone will handle it",
+   "prefer": "fibre-matrix-granulation",
+   "why": "Enzyme dust is a respiratory sensitiser and the fibre matrix cuts it about tenfold at the same loading."
+  },
+  {
+   "if": "You want to avoid a granulation plant and your customers dose liquids",
+   "prefer": "borate-stabilised-liquid",
+   "why": "It needs only blending equipment, and the published storage ladder tells you what shelf life to promise."
+  },
+  {
+   "if": "The enzyme is the catalyst in a chemical step rather than an ingredient",
+   "prefer": "carrier-adsorbed-immobilisation",
+   "why": "Reuse is what makes enzymatic esterification affordable, and only an immobilised form can be reused."
+  },
+  {
+   "if": "You are early and do not yet know which product form the market wants",
+   "prefer": "salt-crystallisation-recovery",
+   "why": "A crystal slurry can be taken forward to a granule, a liquid or an immobilisate, so it keeps all three formulation routes open."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "The specific energy and cooling duty per kilogram of enzyme for submerged against solid state fermentation",
+   "why_thin": "The patent record defines the submerged batch by grams of carbon per litre and the solid state batch by module height, and neither states an energy or heat duty anywhere.",
+   "source": "wo2020169564"
+  },
+  {
+   "idea": "Bed depth and moisture content for a solid state module at production scale",
+   "why_thin": "The patent sets the frame height and then gives no bed depth, no moisture content and no yield figure in any example, although heat and drying are the stated problems.",
+   "source": "us6664095"
+  },
+  {
+   "idea": "How much enzyme is lost to sludge adsorption when crystals are dissolved too fast",
+   "why_thin": "The delayed-salt variant exists to stop enzyme sticking to sludge, and the examples report activity in the supernatant only, never on the sludge.",
+   "source": "us8828677"
+  },
+  {
+   "idea": "A published relationship between crystal size and filtration rate for enzyme crystals",
+   "why_thin": "Sixty-nine examples give yield and crystal size across the condition space and not one gives a filtration rate, cake resistance or wash volume.",
+   "source": "us5837513"
+  },
+  {
+   "idea": "Inlet and outlet air temperatures and coating weights for enzyme granulation",
+   "why_thin": "Eleven examples give recycle, fibre, filler, size and dust and none gives a drying air temperature or a coating weight, although both decide activity survival.",
+   "source": "us4876198"
+  },
+  {
+   "idea": "The respirable fraction of an enzyme granule, as distinct from total dust",
+   "why_thin": "Dust is reported by two methods that disagree with each other by a factor of two, and neither is resolved into a particle size that reaches the lung.",
+   "source": "us4876198"
+  },
+  {
+   "idea": "Real-time against accelerated storage correlation for a borate-stabilised liquid",
+   "why_thin": "The record gives retention ladders at ambient, a hundred and a hundred and twenty degrees Fahrenheit and then prints no numbers at all for sixty degrees or for dilution in tap water.",
+   "source": "us7569532"
+  },
+  {
+   "idea": "Reuse cycles and activity per gram for an adsorbed immobilisate",
+   "why_thin": "The examples report protein loading and solvent leaching and give no activity value and no cycle count, although reuse is the entire commercial argument for the product.",
+   "source": "us9303256"
+  },
+  {
+   "idea": "A cost per kilogram of active enzyme by product form, granule against liquid against immobilisate",
+   "why_thin": "No source in this family prints a cost, a yield across the whole train or an energy figure, so the formulation choice every enzyme business makes rests on numbers that are not public.",
+   "source": "us4876198"
+  }
+ ],
+ "source_list": {
+  "wo2020169564": {
+   "title": "Industrial fermentation process for Bacillus using defined medium and trace element feed (WO 2020/169564 A1)",
+   "publisher": "BASF SE, via Google Patents",
+   "date": "2020-08-27",
+   "url": "https://patents.google.com/patent/WO2020169564A1/en"
+  },
+  "us6664095": {
+   "title": "Solid state fermentation (US 6,664,095 B1)",
+   "publisher": "Biocon India Ltd, via Google Patents",
+   "date": "2003-12-16",
+   "url": "https://patents.google.com/patent/US6664095"
+  },
+  "us8828677": {
+   "title": "Protease crystals in broth (US 8,828,677 B2)",
+   "publisher": "Novozymes A/S, via Google Patents",
+   "date": "2014-09-09",
+   "url": "https://patents.google.com/patent/US8828677B2/en"
+  },
+  "us5837513": {
+   "title": "Method for crystallization of enzymes (US 5,837,513 A)",
+   "publisher": "Novozymes A/S, via Google Patents",
+   "date": "1998-11-17",
+   "url": "https://patents.google.com/patent/US5837513A/en"
+  },
+  "us4876198": {
+   "title": "Method for production of an enzyme granulate (US 4,876,198 A)",
+   "publisher": "Novo Industri A/S, via Google Patents",
+   "date": "1989-10-24",
+   "url": "https://patents.google.com/patent/US4876198A/en"
+  },
+  "us7569532": {
+   "title": "Stable liquid enzyme compositions (US 7,569,532 B2)",
+   "publisher": "Ecolab Inc, via Google Patents",
+   "date": "2009-08-04",
+   "url": "https://patents.google.com/patent/US7569532"
+  },
+  "us9303256": {
+   "title": "Immobilization of enzymes (US 9,303,256 B2)",
+   "publisher": "Novozymes A/S, via Google Patents",
+   "date": "2016-04-05",
+   "url": "https://patents.google.com/patent/US9303256B2/en"
+  }
+ }
+}

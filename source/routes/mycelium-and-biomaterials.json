@@ -1,0 +1,544 @@
+{
+ "family": "mycelium-and-biomaterials",
+ "title": "Mycelium and grown materials",
+ "challenge": "Grow a material to shape and density, with contamination and drying as the two failure modes.",
+ "industries": [
+  "protective packaging",
+  "panels and construction materials",
+  "textiles and leather alternatives",
+  "food and agriculture",
+  "consumer products"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A grown material is the only process in this library whose production rate is set by an organism rather than by a machine, and the records show what that costs: a part occupies its mould for 14 days in the fastest route here and a sheet occupies a room for about seventy days in the slowest. **THE RULING OF THE FAMILY IS THAT THE BIOLOGY IS WELL DOCUMENTED AND THE MATERIAL IS NOT: every route states its growing conditions to the degree and the part per million, and not one of the seven publishes a density, a strength and a cycle time together.** The two routes that do publish mechanical properties publish them as claim thresholds or as ranges spanning a factor of forty-five. And the sharpest single comparison in the family is a gas reading: mushroom cultivation is quoted as needing less than 2,000 ppm of carbon dioxide, while growing material calls for 10,000 to 60,000 - so the gas a mushroom house spends its fans removing is the gas a materials plant spends money adding, and a mushroom farm cannot simply be converted.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "moulded-composite-grown-to-shape",
+   "name": "Agricultural waste grown to shape in a mould",
+   "summary": "A pasteurised mix of hulls, perlite and ground cellulose is inoculated, packed into a closed mould and incubated until the fungus binds it into a solid part, which is then dried to kill the organism.",
+   "unit_ops": [
+    "substrate milling and blending",
+    "wetting to field capacity",
+    "pasteurisation or sterilisation",
+    "inoculation and mixing",
+    "mould filling",
+    "incubation with gas exchange",
+    "demoulding",
+    "convection drying to kill"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The route behind moulded protective packaging and panel products; the patent is active and names worked mixes rather than plants.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 3,
+    "note": "**THE BALANCE NOBODY PUBLISHES IS THE ONE EVERY OTHER PROCESS INDUSTRY STARTS WITH: WHAT MASS OF SUBSTRATE GOES IN AND WHAT MASS OF PART COMES OUT.** The patent gives the mix to the percentage by dry volume - rice hulls 50, perlite 15, distillers grains 10, ground cellulose 10, coco coir 10, grain inoculum 3, birch sawdust 2 - and then reports no input weight, no part weight and no shrinkage, so a plant cannot size its substrate yard from the record. The two new steps for almost every owner are a pasteurisation line and a growing room, and the mould count, not the mixer, sets the output: a part occupies its mould for 14 days."
+   },
+   "strengths": [
+    "The feedstock is agricultural waste bought by the tonne, and the mix tolerates wide substitution: perlite 5 to 95 per cent, hulls 5 to 95, fibres 1 to 90, all by volume",
+    "The part comes out of the mould at its finished shape, so there is no cutting, no offcut and no tooling beyond the mould itself",
+    "The process runs at room conditions - 75 F and 100 per cent relative humidity - so there is no pressure vessel, no solvent and no high-temperature step except the final dry"
+   ],
+   "watch_outs": [
+    "Inoculation is specified from as little as 1 per cent of substrate volume to as much as 80, a range so wide it is not a specification; the worked examples use 3 per cent grain inoculum and nothing explains the rest of the window",
+    "Growth needs gas exchange on a schedule - the examples open the lids after 5 and 10 days - so a sealed mould is a design error, and that schedule is a manual operation in a sterile-ish room",
+    "The tolerated incubation window is 35 to 130 F and down to 40 per cent relative humidity, but the examples all sit at 75 F and saturation, so the wide window describes survival rather than a usable part"
+   ],
+   "failure_modes": [
+    "A competing organism wins the substrate, which the record names as the reason for pasteurisation and never quantifies as a rate",
+    "The part grows unevenly because the mould has no gas exchange where it is thickest, giving a soft core under a firm skin",
+    "Drying is cut short and the organism survives into the product, so the part keeps growing or rots on a shelf",
+    "Shrinkage on drying takes the part out of tolerance, and the patent publishes no shrinkage figure to design the mould around",
+    "The substrate mix is changed for price and the growth rate changes with it, because no route in the family states a growth rate against composition"
+   ],
+   "control": "Moisture at fill (the examples add water to field capacity plus 30 per cent of dry substrate volume), room temperature and humidity, the gas-exchange schedule, and moisture after drying. Treat time in the mould as the output variable rather than a setpoint.",
+   "safety": "Spores and organic dust in milling and mixing, a hot humid growing room, and the thermal case for pasteurisation. The drying step is a heated oven over a combustible organic part.",
+   "first_tests": [
+    "Weigh the substrate in and the dried part out on the same batch, because no source read publishes that ratio",
+    "Measure shrinkage from mould to dried part before any tooling is cut",
+    "Run the mix you can actually buy, not the published one, and measure days to fill the mould"
+   ],
+   "patents": {
+    "note": "Active and broad: the core claim is growing a fungus through a loose substrate in a mould. Check freedom to operate on the mould and the gas-exchange arrangement as well as the mix.",
+    "examples": [
+     {
+      "number": "US 9,485,917 B2",
+      "title": "Method for producing grown materials and products made thereby",
+      "assignee": "Ecovative Design LLC (current: Ecovative LLC)",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9485917B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us9485917"
+   ]
+  },
+  {
+   "id": "lattice-grown-protrusions",
+   "name": "Growth guided by a starch-coated lattice",
+   "summary": "A plastic grid coated in a starch and water paste is laid over the growing mass, so the fungus grows through and above it into protrusions that become the finished surface.",
+   "unit_ops": [
+    "lattice fabrication",
+    "starch paste coating",
+    "placement on the colonised mass",
+    "guided growth",
+    "trimming",
+    "drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "No plant is named in the record; the route exists as worked examples inside the same patent as the moulded route.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 40,
+    "waste_typical": 3,
+    "note": "A lattice is a tooling problem rather than a process problem, and the record gives the tooling in full - a 1 mm by 1 mm grid, spacings from 0.1 mm to upwards of 10 cm, a coating of half starch and half water - while giving nothing about what the protrusions are for. **IT STATES A HEIGHT OF UP TO 20 cm AND NO STRENGTH, NO DENSITY AND NO USE**, so a plant would be buying tooling to make a feature whose value is not measured anywhere."
+   },
+   "strengths": [
+    "The surface is grown rather than machined, so a textured face costs no cutting",
+    "The lattice spacing is specified across three orders of magnitude, so the feature size is a design choice rather than a process limit",
+    "It runs on the same room and the same substrate as the moulded route, so it is an addition rather than a second process"
+   ],
+   "watch_outs": [
+    "Growth through the lattice takes 1 to 2 weeks on top of the main incubation, which is a second occupancy of the same expensive room",
+    "The starch coating is a food source laid on top of a pasteurised mass, so it is also a route in for everything else",
+    "The window given is 55 to 95 F and 75 to 100 per cent relative humidity, which is wider than the moulded route and still carries no growth rate"
+   ],
+   "failure_modes": [
+    "The protrusions grow unevenly and the face is unusable, with no published tolerance to judge it against",
+    "The lattice cannot be removed without tearing the grown face, and the record does not say whether it is meant to stay in",
+    "Contamination seeded by the starch paste, which no example measures",
+    "The feature collapses on drying, since no shrinkage figure exists for the protrusions either"
+   ],
+   "control": "Lattice spacing, paste composition, room temperature and humidity, and days of guided growth.",
+   "safety": "As the moulded route, plus handling a sticky organic paste in a warm humid room.",
+   "first_tests": [
+    "Grow one lattice at your intended spacing and try to separate it from the face",
+    "Measure protrusion height against days, because the record gives only a maximum",
+    "Decide what the texture is worth before buying tooling, since nothing in the record measures it"
+   ],
+   "patents": {
+    "note": "Claimed in the same active patent as the moulded route, as a distinct method of producing a surface feature.",
+    "examples": [
+     {
+      "number": "US 9,485,917 B2",
+      "title": "Method for producing grown materials and products made thereby",
+      "assignee": "Ecovative Design LLC (current: Ecovative LLC)",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9485917B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us9485917"
+   ]
+  },
+  {
+   "id": "co2-suppressed-aerial-growth",
+   "name": "Two-stage growth with carbon dioxide held high on purpose",
+   "summary": "The substrate is colonised in four days at normal conditions, then moved to a second stage where carbon dioxide is deliberately raised to tens of thousands of parts per million and the temperature dropped, so the fungus makes binding hyphae and a skin instead of mushrooms.",
+   "unit_ops": [
+    "substrate preparation to a fixed non-nutritional ratio",
+    "first-stage colonisation",
+    "transfer",
+    "second-stage growth under enriched carbon dioxide",
+    "harvest",
+    "drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Granted and active; the record is written as a method with worked substrate tables rather than a named facility.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 3,
+    "note": "**THIS IS THE ROUTE THAT EXPLAINS WHY A MUSHROOM FARM CANNOT BE CONVERTED INTO A MATERIALS PLANT, AND IT SAYS SO IN ITS OWN COMPARISONS: mushroom cultivation is quoted as needing less than 2,000 ppm of carbon dioxide, and this process calls for 10,000 to 60,000 ppm.** The gas that a mushroom house spends its fan power removing is the gas this process spends money adding. Humidity goes the same way: mushroom growing is quoted as typically under 95 per cent and this asks for more than 90 with the first stage at 80 to 100. The room, not the recipe, is the capital."
+   },
+   "strengths": [
+    "Full colonisation in as little as four days at 24 to 30 C, which is the fastest first stage in the family by a wide margin",
+    "The second stage is specified as a measured gas composition rather than a time, so the finish can be aimed at: 20,000 to 40,000 ppm is given for a primordial surface",
+    "The substrate is specified as a ratio rather than a recipe - at least 15 parts non-nutritional to 1 part nutritional - which transfers between feedstocks"
+   ],
+   "watch_outs": [
+    "Light has to be kept out of the 380 to 500 nm range, so the growing room needs a lighting specification as well as a gas one",
+    "The second stage runs cooler, 15 to 25 C against 24 to 30, so the two stages need different rooms or a room that can swing",
+    "The worked substrate table is published with its column alignment broken, so the water and additive figures cannot be read off with confidence"
+   ],
+   "failure_modes": [
+    "The carbon dioxide drifts down and the batch fruits instead of binding, turning a material run into a mushroom crop",
+    "The temperature stays high in the second stage - above 21 C is quoted as the polypore fruiting condition - with the same result",
+    "Blue light leaks into the room and triggers fruiting",
+    "The non-nutritional ratio is cut to speed growth and the material comes out soft, with no published property to measure that against",
+    "Gas control fails closed and the room becomes an asphyxiation hazard rather than a process"
+   ],
+   "control": "Carbon dioxide in parts per million as the primary variable, with temperature, humidity and the light spectrum beside it. Treat the gas reading, not the clock, as the endpoint.",
+   "safety": "**A ROOM HELD AT 60,000 ppm OF CARBON DIOXIDE IS SIX PER CENT BY VOLUME AND IS AN ENTRY HAZARD, NOT A PROCESS CONDITION A PERSON WALKS INTO.** Confined-space entry, fixed gas detection and an interlock on the enrichment supply are part of the process, not an add-on.",
+   "first_tests": [
+    "Measure carbon dioxide at the part, not at the room sensor, because the gradient is the process",
+    "Run the same substrate at 2,000 and at 30,000 ppm and look at the two surfaces",
+    "Prove the room can be made safe to enter before designing the handling around it"
+   ],
+   "patents": {
+    "note": "Granted and active, with an adjusted expiration in 2032. The claim is the gas and temperature regime rather than the substrate, so a plant copying the conditions is copying the claim.",
+    "examples": [
+     {
+      "number": "US 2015/0247115 A1",
+      "title": "Method for Growing Mycological Materials",
+      "assignee": "Ecovative LLC",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US20150247115A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20150247115"
+   ]
+  },
+  {
+   "id": "fruiting-body-sheet",
+   "name": "Sheet cut from a grown fruiting body",
+   "summary": "A grain and hull substrate is colonised, then fruited in a shaped enclosure for about a month so the fruiting body itself grows to the size of a board, which is trued, sanded and dried into a sheet.",
+   "unit_ops": [
+    "substrate mixing and wetting",
+    "autoclaving or peroxide soak",
+    "inoculation",
+    "colonisation",
+    "primordium formation under light and gas control",
+    "fruiting in a shaped enclosure",
+    "truing and sanding",
+    "convection drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "Active patent, no plant named; the examples run in bags and enclosures at board size.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 35,
+    "waste_typical": 3,
+    "note": "**THE SCHEDULE IS THE WHOLE ECONOMICS AND IT IS PUBLISHED IN FULL: 45 days of incubation at 21 C, then 29 to 30 further days of fruiting, to produce one sheet measuring 10 by 20 by 0.8 inches after truing and sanding.** Seventy-odd days of occupancy for a quarter of a square metre of board is a number a plant can compare with a press, and almost nothing else in this library states its cycle that plainly. The truing and sanding take the part from 12 by 24 by 1 inch to 10 by 20 by 0.8, so about a third of the grown area is removed as dust."
+   },
+   "strengths": [
+    "The material is the organism itself rather than a bound substrate, and the background gives real densities to design with: stipe fibres up to 350 kg/m3, cap tissue a mean of 180, spore tubes 390 and 340",
+    "The finished sheet comes out at board dimensions without lamination or adhesive",
+    "Sterilisation has a cold option: a 35 per cent hydrogen peroxide soak for 25 minutes in place of an autoclave"
+   ],
+   "watch_outs": [
+    "The cycle is measured in months, not days, and every day is a day of conditioned room",
+    "Light and carbon dioxide both have to be programmed, not just held: the examples ramp light from 500 to 50 lumens over seven days and drop carbon dioxide from 2,000-3,000 ppm to 350-1,000",
+    "Yield from the enclosure is poor by area once truing and sanding are counted, and the record gives no mass balance at all"
+   ],
+   "failure_modes": [
+    "Primordia never form, which the record addresses with a 48-hour window and no stated success rate",
+    "The fruiting body grows to the enclosure unevenly and the trued sheet is out of thickness",
+    "A contaminant takes a 45-day incubation with it, and there is no published contamination rate anywhere in the family",
+    "**THE PRODUCT SOFTENS WITH HUMIDITY AND THE RECORD SAYS BY HOW MUCH: a ten times reduction in stiffness at 10 per cent water by weight**, so a sheet specified dry is a different material in a damp warehouse",
+    "Drying is pushed hard to save time - one example runs 24 hours at 300 F - and the sheet scorches or embrittles"
+   ],
+   "control": "Light intensity and spectrum, carbon dioxide in parts per million, relative humidity (held at 90 to 100 per cent in fruiting), days in each stage, and moisture at the end: below 7 per cent in the convection examples and under 2 per cent in the hot one.",
+   "safety": "Hydrogen peroxide at 35 per cent is a strong oxidiser and the handling case is real; spore load in a fruiting room; hot ovens at 300 F over a dry organic sheet.",
+   "first_tests": [
+    "Count the days of room occupancy per square metre of finished sheet before anything else",
+    "Measure stiffness wet and dry, because the only property figure in the record is a humidity sensitivity",
+    "Measure how much of the grown area survives truing and sanding"
+   ],
+   "patents": {
+    "note": "Active to 2029 and specific to using the fruiting body rather than the colonised substrate as the material.",
+    "examples": [
+     {
+      "number": "US 8,001,719 B2",
+      "title": "Method for producing rapidly renewable chitinous material using fungal fruiting bodies and product made thereby",
+      "assignee": "Ecovative Design LLC (current: Ecovative LLC)",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US8001719B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8001719"
+   ]
+  },
+  {
+   "id": "chipped-and-hot-pressed-board",
+   "name": "Grown material chipped and hot pressed into board",
+   "summary": "Grown material is chipped to a chosen particle size, compacted under pressure and cured in an oven, so the route stops being biology and becomes a particleboard process with a grown feedstock.",
+   "unit_ops": [
+    "chipping",
+    "screening",
+    "mould or platen filling",
+    "cold or warm compaction",
+    "oven cure",
+    "trimming"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "An example inside the fruiting-body patent rather than a named line.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY WHOSE EQUIPMENT ALREADY EXISTS IN EVERY PANEL PLANT: chips of about a quarter by a half by an eighth of an inch, compacted at 100 psi for 2 minutes, then cured for 2 hours at 300 F.** A grown feedstock run through a press is a known unit operation, which is why its new-step count is 1 against 2 to 4 for everything above it. What it does not publish is any property of the resulting board, so the step that is easiest to buy is the one with no result attached."
+   },
+   "strengths": [
+    "The press and the oven are standard equipment with known throughput, unlike a growing room",
+    "The cycle is minutes and hours rather than weeks, so the biology no longer sets the plant rate",
+    "Off-specification grown parts become feedstock instead of waste"
+   ],
+   "watch_outs": [
+    "Every property of the board is unstated in the record: no density, no modulus, no bond strength, no thickness swell",
+    "Two hours at 300 F on an organic feedstock is an energy load the record never costs",
+    "Chipping a grown part makes airborne organic dust with spores in it"
+   ],
+   "failure_modes": [
+    "The board delaminates because nothing in the record says what binds the chips once the organism is dead",
+    "Moisture-driven thickness swell, the standard particleboard failure, with no published figure to design against",
+    "Scorching or charring in a two-hour cure",
+    "Dust explosion risk in chipping and screening"
+   ],
+   "control": "Chip size distribution, press pressure and dwell, cure temperature and time, and board moisture.",
+   "safety": "Combustible organic dust in chipping and screening, a hot press, and a long oven cure over organic material.",
+   "first_tests": [
+    "Measure density, modulus and thickness swell, none of which the record provides",
+    "Run a dust hazard assessment on the chipper before it is bought",
+    "Compare the cured board against the cheapest commercial panel it would replace"
+   ],
+   "patents": {
+    "note": "An example within the active fruiting-body patent; the press step itself is ordinary art, so the claim rests on the feedstock.",
+    "examples": [
+     {
+      "number": "US 8,001,719 B2",
+      "title": "Method for producing rapidly renewable chitinous material using fungal fruiting bodies and product made thereby",
+      "assignee": "Ecovative Design LLC (current: Ecovative LLC)",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/US8001719B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us8001719"
+   ]
+  },
+  {
+   "id": "mat-to-leather-tannery-post-process",
+   "name": "Grown mat taken through a tannery",
+   "summary": "A grown fungal mat is limed, delimed, pickled, crosslinked, retanned, plasticised and heat pressed, using the chemistry of a leather tannery on a material that was never an animal.",
+   "unit_ops": [
+    "mat harvest",
+    "liming",
+    "deliming",
+    "pickling",
+    "crosslinking or tanning",
+    "retanning",
+    "fatliquoring or plasticising",
+    "drying",
+    "heat pressing"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Active to 2040 and assigned to a company producing fungal biomass at scale; the record is a chemistry rather than a plant description.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 4,
+    "note": "**THE SURPRISE IN THIS FAMILY IS THAT THE HARD PART IS NOT THE GROWING, IT IS THE TANNERY: eight wet chemical steps, each with its own loading - calcium hydroxide about 3 wt per cent, ammonium sulphate about 3, sodium chloride about 7, citric acid about 5, a first crosslinker between 1.5 and 7.5, polymer about 1 in the pickle and 0.5 to 5 in the retan, glycerol about 25 - and then a press at about 100 C for about 10 minutes.** A company that can grow the mat still needs effluent treatment, drum handling and a chemistry it has never run. The grown-material claim and the tannery claim are different businesses."
+   },
+   "strengths": [
+    "The chemistry is borrowed from an industry that has run it for a century, so the equipment, the suppliers and the operators exist",
+    "Glycerol at about 25 wt per cent gives a real handle on softness, which none of the grown-to-shape routes have",
+    "The claimed performance thresholds are stated in usable units: tear force at least about 30 N, tear strength at least about 10 N/mm, tensile strength at least about 10 MPa"
+   ],
+   "watch_outs": [
+    "Those thresholds are claim limits, not measured results - the tensile and strain-at-break data sit in figures whose numbers are not in the text read",
+    "The growth side is almost unspecified: a carbon to nitrogen molar ratio of about 5 to 20, and no temperature, no duration and no mat thickness before processing",
+    "Eight wet steps mean eight effluent streams, and the record costs none of them"
+   ],
+   "failure_modes": [
+    "The mat is too thin to survive liming, and the only thickness anywhere is a product property of at least about 1 mm rather than a process input",
+    "Crosslinking is uneven across a sheet, giving a stiff edge and a soft middle",
+    "Glycerol migrates or washes out and the material hardens in service",
+    "Heat pressing at about 100 C for up to 20 minutes degrades the surface",
+    "Effluent from liming and pickling is treated as an afterthought and becomes the permit that delays the plant"
+   ],
+   "control": "Each bath concentration and pH, crosslinker loading, plasticiser loading, press temperature and dwell, and the finished tear and tensile properties.",
+   "safety": "Strong alkali in liming, acid in pickling, ammonium salts, and a hot press. The effluent case is the real one: a tannery chemistry needs a tannery permit.",
+   "first_tests": [
+    "Measure the mat thickness you can actually grow, because the record does not state one",
+    "Run the full bath sequence once and measure tear and tensile, rather than trusting the claim thresholds",
+    "Price the effluent treatment before the growing capacity"
+   ],
+   "patents": {
+    "note": "Active to 2040 and written as a sequence of chemical steps with loadings, which is unusually specific for this family and worth reading before any tannery route is designed.",
+    "examples": [
+     {
+      "number": "US 11,718,954 B2",
+      "title": "Fungal textile materials and leather analogs",
+      "assignee": "Fynder Group Inc",
+      "year": 2023,
+      "url": "https://patents.google.com/patent/US11718954B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us11718954"
+   ]
+  },
+  {
+   "id": "high-pressure-pressed-sheet",
+   "name": "Grown mycelium pressed under very high force",
+   "summary": "Cultivated mycelium is pressed under a very large force to a set thickness and oven dried, aiming at a sheet material whose mechanical properties are stated as wide ranges rather than values.",
+   "unit_ops": [
+    "cultivation",
+    "harvest",
+    "high-force pressing to thickness",
+    "oven drying",
+    "finishing"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "The application is CEASED, and the product line it belonged to was discontinued; this library holds the company case separately.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 65,
+    "waste_typical": 3,
+    "note": "**THE PRESS FORCE IS THE ONLY HARD NUMBER AND IT IS ENORMOUS: pressed at 190,000 pounds force to a quarter of an inch for 30 minutes, with a second embodiment at the same thickness for 5 minutes.** Thirty minutes under eighty-odd tonnes is a press cycle a plant can cost; what it cannot cost is the growth, because the record gives a set temperature of 40 C and no time, no gas composition and no humidity. **AND THE CLAIMED PROPERTY WINDOWS ARE SO WIDE THAT THEY SPECIFY NOTHING: ultimate tensile strength at least 1.1 MPa and up to 50 MPa, a forty-five fold span; initial modulus 20 to 300 MPa; elongation at break from under 2 per cent to 200.**"
+   },
+   "strengths": [
+    "Pressing is a known unit operation with known equipment and a cycle measured in minutes",
+    "The thickness window is stated, 0.1 to 0.5 inch, so a buyer knows what gauge the route is aimed at",
+    "The record states a water absorption target in a measurable form, a mass increase after one hour soaking"
+   ],
+   "watch_outs": [
+    "The legal status is CEASED, so the document is a method record rather than a competitive position",
+    "The property ranges span one to two orders of magnitude, so they cannot be used as a specification or as a comparison with leather",
+    "A drying instruction of 100 F or higher, with no upper bound and no time, is not a drying specification"
+   ],
+   "failure_modes": [
+    "The sheet comes out at the bottom of its own claimed property range, which still satisfies the claim and no customer",
+    "Pressing to a fixed thickness on a variable mat gives variable density across the sheet",
+    "Water absorption at the wrong end of the stated range, from under 1 per cent to 92, which is the difference between a usable material and a sponge",
+    "Colourfastness below the grey scale rating the record asks for",
+    "The growth stage is run to the clock because the record gives no condition to run it to"
+   ],
+   "control": "Press force, final thickness and dwell; drying temperature and time; then tensile, tear, water absorption and colourfastness on every lot, because the claimed windows are too wide to rely on.",
+   "safety": "A press at the order of eighty tonnes of force, with the usual guarding and trapped-key case, and an oven over a wet organic sheet.",
+   "first_tests": [
+    "Measure where in each claimed range your own sheet actually lands, on tensile, modulus, elongation and water absorption",
+    "Press the same mat at two forces and measure the density profile across the sheet",
+    "Establish a drying endpoint by moisture, since the record gives none"
+   ],
+   "patents": {
+    "note": "CEASED, which is the fourth time in this library that the most detailed process document in a family is a lapsed or ceased one. The pressing figures are usable as engineering data and not as a freedom-to-operate conclusion.",
+    "examples": [
+     {
+      "number": "WO 2020/102552 A1",
+      "title": "Methods of generating mycelium materials with improved properties",
+      "assignee": "Bolt Threads Inc",
+      "year": 2020,
+      "url": "https://patents.google.com/patent/WO2020102552A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2020102552"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You need a moulded part in a shape you control, at packaging density",
+   "prefer": "moulded-composite-grown-to-shape",
+   "why": "It is the only route here with an active patent and worked substrate mixes, and the part leaves the mould finished. Count your moulds, not your mixer: each part holds its mould for 14 days."
+  },
+  {
+   "if": "You want a repeatable surface finish and can control a room",
+   "prefer": "co2-suppressed-aerial-growth",
+   "why": "It is the only route whose endpoint is a measured gas composition rather than a clock, with 20,000 to 40,000 ppm named for a primordial finish and full colonisation in as little as four days. Budget for gas detection and confined-space entry before the growing racks."
+  },
+  {
+   "if": "You are aiming at a leather alternative and can run wet chemistry",
+   "prefer": "mat-to-leather-tannery-post-process",
+   "why": "It is the only route that states its chemistry step by step with loadings, from liming at about 3 wt per cent to glycerol at about 25. Price the effluent treatment before the growing capacity: this is a tannery with a grown hide."
+  },
+  {
+   "if": "You already own a press and want to use grown material as a feedstock",
+   "prefer": "chipped-and-hot-pressed-board",
+   "why": "The equipment exists and the cycle is minutes, not weeks. But the record publishes no property at all for the board, so treat it as a feedstock trial and measure density, modulus and thickness swell yourself."
+  },
+  {
+   "if": "You need a thin sheet and are comparing against coated fabrics",
+   "prefer": "high-pressure-pressed-sheet",
+   "why": "It states the press force and thickness plainly, 190,000 pounds force to a quarter inch. Its property claims span a factor of forty-five, so specify on your own measurements and read the ceased status as a method record rather than a position."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A mass balance for any grown material route: substrate in, part out",
+   "why_thin": "**NOT ONE OF THE FIVE PATENTS READ STATES WHAT MASS OF SUBSTRATE PRODUCES WHAT MASS OF PART.** The moulded route gives its mix to the percentage by dry volume and then reports no input weight, no part weight and no shrinkage; the fruiting-body route gives its sheet dimensions before and after sanding and no mass at either point. A plant cannot size its substrate yard, its pasteuriser or its waste contract from any document in this family.",
+   "source": "us9485917"
+  },
+  {
+   "idea": "A contamination rate, which the whole family names as a failure mode and nobody measures",
+   "why_thin": "Every record pasteurises, autoclaves or soaks in peroxide, and the reason given is always contamination. **NO DOCUMENT READ PUBLISHES A LOSS RATE, A SPOILAGE PERCENTAGE OR A REJECT FIGURE FOR ANY ROUTE**, although a 45-day incubation that fails takes a month and a half of room time with it. It is the single number a grown-materials plant would be run on and it does not exist in the public record.",
+   "source": "us8001719"
+  },
+  {
+   "idea": "Energy per part or per square metre, the eleventh family running with no energy figure",
+   "why_thin": "The drying and curing steps are stated in full - 4 hours at 130 F, 45 minutes at 140 F, 24 hours at 300 F, 2 hours at 300 F for the cure, about 10 minutes at 100 C for the press - and **NOT ONE OF THEM CARRIES A DUTY, A KILOWATT-HOUR OR A COST.** For a material sold on its environmental case, the absence is sharper here than anywhere else in this library, because conditioned growing rooms and long low-temperature dries are exactly where the energy goes.",
+   "source": "us20150247115"
+  },
+  {
+   "idea": "Shrinkage from mould to dried part",
+   "why_thin": "Drying is the step that kills the organism and sets the dimensions, and no record states how much the part moves. The fruiting-body patent gives before-and-after sheet dimensions, but those are the effect of truing and sanding rather than of drying. **A MOULD CANNOT BE CUT WITHOUT A SHRINKAGE FIGURE**, so every plant has to derive its own.",
+   "source": "us9485917"
+  },
+  {
+   "idea": "What humidity does to a finished part in service",
+   "why_thin": "The one property statement anywhere in the family on this is a warning: **a ten times reduction in stiffness when the material contains 10 per cent water by weight.** No route publishes an equilibrium moisture content, a service humidity range or a coating that fixes it, although packaging and panels both live in warehouses. One sentence in one patent is the entire public record of the property that decides whether these materials can be shipped.",
+   "source": "us8001719"
+  },
+  {
+   "idea": "A changeover or cleaning figure for a growing room between organisms or substrates",
+   "why_thin": "The seventh family in a row with no changeover figure, and here it is the most consequential: a room that has grown one organism has to be cleared before it grows another, and no document read states a cleaning procedure, a downtime or a validation step for doing so.",
+   "source": "us20150247115"
+  }
+ ],
+ "source_list": {
+  "us9485917": {
+   "title": "Method for producing grown materials and products made thereby (US 9,485,917 B2)",
+   "publisher": "Ecovative Design LLC, via Google Patents",
+   "year": 2016,
+   "date": "2016-11-08",
+   "url": "https://patents.google.com/patent/US9485917B2/en"
+  },
+  "us20150247115": {
+   "title": "Method for Growing Mycological Materials (US 2015/0247115 A1)",
+   "publisher": "Ecovative LLC, via Google Patents",
+   "year": 2015,
+   "date": "2015-09-03",
+   "url": "https://patents.google.com/patent/US20150247115A1/en"
+  },
+  "us8001719": {
+   "title": "Method for producing rapidly renewable chitinous material using fungal fruiting bodies and product made thereby (US 8,001,719 B2)",
+   "publisher": "Ecovative Design LLC, via Google Patents",
+   "year": 2011,
+   "date": "2011-08-23",
+   "url": "https://patents.google.com/patent/US8001719B2/en"
+  },
+  "us11718954": {
+   "title": "Fungal textile materials and leather analogs (US 11,718,954 B2)",
+   "publisher": "Fynder Group Inc, via Google Patents",
+   "year": 2023,
+   "date": "2023-08-08",
+   "url": "https://patents.google.com/patent/US11718954B2/en"
+  },
+  "wo2020102552": {
+   "title": "Methods of generating mycelium materials with improved properties (WO 2020/102552 A1)",
+   "publisher": "Bolt Threads Inc, via Google Patents",
+   "year": 2020,
+   "date": "2020-05-22",
+   "url": "https://patents.google.com/patent/WO2020102552A1/en"
+  }
+ }
+}

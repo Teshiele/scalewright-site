@@ -1,0 +1,66 @@
+{
+ "slug": "onego-bio-jefferson-county",
+ "name": "Onego Bio flagship bioprocess facility, Jefferson County",
+ "org": "Onego Bio",
+ "tech": "Precision fermentation of Trichoderma fungus to make bioidentical egg white protein (ovalbumin)",
+ "sector": "synbio",
+ "country": "United States",
+ "place": "Food and Beverage Innovation Campus, Jefferson County, Wisconsin",
+ "lat": 43.0,
+ "lon": -88.81,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "About 130,000 square feet on 25.9 acres bought for USD 777,000; reported output equivalent to the egg protein of about 6 million laying hens a year",
+ "target": "Operational by 2028",
+ "case": "",
+ "watch": [
+  "financing",
+  "unit-economics",
+  "market"
+ ],
+ "why": "The company's first plant, and the scale-up test for fermentation-made egg white: the protein already has an FDA no-questions letter, so what is unproven is the cost of making it in tonnes rather than the safety of it.",
+ "updates": [
+  {
+   "date": "2025-03-18",
+   "status": "planned",
+   "text": "Onego Bio bought 25.9 acres for USD 777,000 at Jefferson County's Food and Beverage Innovation Campus, becoming the campus's second tenant, with the site expected to be operational by 2028 and reported to produce egg protein equivalent to the output of six million laying hens.",
+   "src": [
+    "vegc-2025-03"
+   ]
+  },
+  {
+   "date": "2025-05-08",
+   "status": "planned",
+   "text": "The facility was reported at about 130,000 square feet and described as the company's first plant and its flagship facility, with operations hoped for by 2028. No construction start date, investment figure or job count was given, and the incentives were described only as a good subsidies package.",
+   "src": [
+    "wpr-2025-05"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "vegc-2025-03",
+   "title": "Onego Bio to build flagship manufacturing facility in Jefferson County, Wisconsin",
+   "publisher": "vegconomist",
+   "date": "2025-03-18",
+   "url": "https://vegconomist.com/manufacturing-technology/onego-bio-flagship-manufacturing-facility-jefferson-county-wisconsin/"
+  },
+  {
+   "id": "wpr-2025-05",
+   "title": "Onego Bio to brew egg whites by fermenting fungus in Jefferson County",
+   "publisher": "Wisconsin Public Radio",
+   "date": "2025-05-08",
+   "url": "https://wpr.org/news/onego-bio-jefferson-county-brew-egg-whites-fermenting-fungus"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "Land bought in March 2025 for a 2028 start, with no investment figure, no construction date and no capacity in tonnes in either source. Those are the three numbers to ask for.",
+  "board": "A three-year gap between buying land and operating is the normal shape of a first fermentation plant. Check what the company does for revenue in between.",
+  "cto-founder": "Siting on a food and beverage innovation campus rather than greenfield buys utilities and permitting. It also makes you the second tenant, so ask what the first one's draw on shared services is.",
+  "engineer": "Output stated as the equivalent of six million laying hens tells you nothing about fermenter volume, titre or downstream load. Nothing in the sources gives those.",
+  "scientist": "The organism is Trichoderma and the product is bioidentical ovalbumin, so the scientific question is titre and purification yield, not whether the protein works.",
+  "policy": "A good subsidies package with no dollar figure disclosed. For a public funder the comparison worth making is this plant's support against the egg price volatility it is meant to answer."
+ }
+}

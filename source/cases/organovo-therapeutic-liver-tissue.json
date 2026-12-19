@@ -1,0 +1,110 @@
+{
+ "slug": "organovo-therapeutic-liver-tissue",
+ "title": "Organovo: a therapeutic tissue that never left research scale",
+ "org": "Organovo Holdings, Inc.",
+ "tech": "Three-dimensional bioprinted human liver tissue intended as an implantable therapeutic",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2012-2021",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "quality",
+  "timing",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Organovo spent most of a decade building bioprinted human liver tissue as a treatment for inborn errors of metabolism, and suspended the programme in August 2019 before it had ever been made at anything beyond research scale. Its own annual report states the reason in two parts: the variability of biological performance and the duration of the benefit it produced, and the redevelopment work and lengthening timelines that stood between the company and a regulatory filing. The useful thing about the record is the sentence the company puts in writing about its own manufacturing - that the process for the therapeutic tissue had not been taken beyond research scale at all - because by then the cumulative losses behind that sentence were USD 279.5m. The company later recommenced operations around in-vitro tissue models for drug development, which is the same printing technology sold to a different buyer.",
+ "timeline": [
+  [
+   "2012",
+   "Company listed in the United States around three-dimensional bioprinting of human tissue."
+  ],
+  [
+   "to 2019",
+   "Therapeutic liver tissue developed as the lead programme; the manufacturing process is not taken beyond research scale."
+  ],
+  [
+   "August 2019",
+   "Development of the lead programme and all related in-house pipeline work suspended; restructuring steps taken to extend the cash runway."
+  ],
+  [
+   "November 2019",
+   "Inventory, equipment and proprietary information of the Samsara subsidiary sold; Samsara ceases operations and is later dissolved."
+  ],
+  [
+   "1 May 2020",
+   "Six employees, all full time, with ten former employees retained as consultants."
+  ],
+  [
+   "15 September 2020",
+   "New board slate elected at the annual meeting; the company subsequently recommences operations around in-vitro tissue models."
+  ],
+  [
+   "1 June 2021",
+   "Nine employees, four of them full time."
+  ]
+ ],
+ "lessons": [
+  "Variability in how a living product performs is a manufacturing problem long before it is a clinical one, and it shows up at the bench where the batch is still small enough to hide it.",
+  "A company can carry a therapeutic programme for years while the sentence 'the process has not been taken beyond research scale' stays true, and nothing in the accounts forces that sentence to be read.",
+  "The same equipment can serve a research customer and a patient, and the research customer asks for far less proof, so a retreat to tools is a real option rather than a defeat."
+ ],
+ "questions": [
+  "What is the measured variability of our product's biological performance, batch to batch, and who has seen those numbers?",
+  "Has anyone written down what making this at the next size up would require, or does the plan still assume the bench process?",
+  "If the therapeutic route closes, is there a customer for the same capability who needs less evidence?"
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "note": "NO PLANT AND NO CAPACITY FIGURE OF ANY KIND. The company states in its own annual report that it has not taken the manufacturing process for its therapeutic liver tissue beyond research scale, and neither filing read here publishes a throughput, a batch size, a yield or a cost per unit. The figures that exist are losses, not capital and not plant cost, so none was coded as a cost: operating losses of USD 27.3m for the year ended 31 March 2019, USD 21.5m for the year ended 31 March 2020 and USD 16.8m for the year ended 31 March 2021, cumulative net losses of USD 279.5m at 31 March 2020 and an accumulated deficit of USD 296.3m at 31 March 2021. A figure spent on something never finished is not a cost. public_money was left out rather than coded no: government funding appears in these filings only as a risk factor and as a possible future source, which is weak evidence of absence. Headcount is the only operating series the record gives: six employees at 1 May 2020 and nine, four of them full time, at 1 June 2021."
+ },
+ "chapters": [
+  2,
+  3,
+  10
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "sources": [
+  {
+   "title": "Organovo Holdings, Inc. Form 10-K for the fiscal year ended March 31, 2020",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2020-06-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/1497253/000156459020027310/onvo-10k_20200331.htm"
+  },
+  {
+   "title": "Organovo Holdings, Inc. Form 10-K for the fiscal year ended March 31, 2021",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2021-06-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/1497253/000156459021032980/onvo-10k_20210331.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "bioprinting",
+  "liver tissue",
+  "regenerative medicine",
+  "research scale",
+  "biological variability",
+  "IND",
+  "restructuring",
+  "tissue models",
+  "drug discovery",
+  "SEC filing"
+ ],
+ "lesson": "A process that has never been made at more than research scale is not a product, however long it has been funded."
+}

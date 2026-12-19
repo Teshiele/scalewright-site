@@ -1,0 +1,99 @@
+{
+ "slug": "sublime-systems-holyoke-cement",
+ "title": "Sublime Systems: a first commercial cement plant funded with no published capacity, stepping up from a pilot of about a hundred tons a year",
+ "org": "Sublime Systems, with a US Department of Energy Office of Clean Energy Demonstrations award and an Office of Energy Efficiency and Renewable Energy award",
+ "tech": "Electrochemical cement: making a cement binder in an electrolyser at ambient temperature from alternative calcium sources, in place of a kiln fired above 1,400 C",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "2024–2025",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "what-went-right",
+  "scale-physics",
+  "unit-economics",
+  "policy"
+ ],
+ "roles": [
+  "investor",
+  "engineer",
+  "cto-founder",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Two Department of Energy documents, read together, set out a gate B decision in the plainest terms the library holds. The first is the department's own project page for the Industrial Demonstrations Program's cement and concrete awards, which lists \"First Commercial Electrochemical Cement Manufacturing\" at Holyoke, Massachusetts, with a federal cost share of up to USD 86.9 million. That page states no total project value and, for this project alone among the cement awards it lists, no capacity: the Brimstone project on the same page carries about 103,000 tons a year, and the National Cement project about 950,000 tons of CO2 a year. The second document is a NEPA categorical exclusion determination, CX-030799, dated 24 May 2024 under a separate Office of Energy Efficiency and Renewable Energy award, which describes the work it covers as a pilot plant expansion of about 100 tons a year at Somerville, Massachusetts, across three budget periods over three to five years, with electrical systems at 230 volts or less. So the step being funded runs from a pilot measured in the low hundreds of tons to a first commercial plant whose output the funder does not publish. The determination also carves out the one task that would prove the product in use: a 4,000 pound concrete field pour in budget period three, task three, is excluded from the determination and requires further NEPA review before it can go ahead.",
+ "timeline": [
+  [
+   "24 May 2024",
+   "The Department of Energy issues categorical exclusion determination CX-030799 under exclusions A9 and B3.6 for the Advanced Electrolytic Cement Production Process for Lower-Energy Use with Alternative Calcium Sources, covering a pilot plant expansion of about 100 tons a year at Somerville, Massachusetts over three budget periods and three to five years."
+  ],
+  [
+   "24 May 2024",
+   "The same determination excludes the budget period three field pour of about 4,000 pounds of concrete from its coverage, stating that it requires further NEPA review."
+  ],
+  [
+   "By 27 January 2025",
+   "The Office of Clean Energy Demonstrations' cement and concrete page lists First Commercial Electrochemical Cement Manufacturing at Holyoke, Massachusetts with a federal cost share of up to USD 86.9 million, no total project value and no capacity figure, while naming capacities for other cement awards on the same page."
+  ]
+ ],
+ "lessons": [
+  "A funder that publishes a capacity for every comparable award and none for yours has told you something. On the same page, one cement award carries about 103,000 tons a year and another about 950,000 tons of CO2 a year; this one carries a dollar figure and nothing else.",
+  "The size of the step is the gate B question, and here both ends of it are in public documents: a pilot expansion of about 100 tons a year, and a first commercial plant. Any plan that does not name the intermediate scale is proposing to skip one.",
+  "A grant covering three budget periods over three to five years is a decision made in stages, not one decision. Read which proofs sit in which budget period before treating the award as funding for the whole programme.",
+  "When the task that puts the product in front of a customer is the one carved out of the environmental determination, the proof the buyer cares about is also the proof that is furthest from being scheduled.",
+  "Two awards from two offices for two sites are easy to read as one programme. The pilot expansion is at Somerville and the commercial plant at Holyoke, and the documents are not about the same facility."
+ ],
+ "questions": [
+  "What is our demonstrated output a year today, what is the first plant's output, and what is the ratio between them?",
+  "Has our funder published a capacity for this plant, and if not, what did we tell them it would be?",
+  "Which proofs sit in which budget period, and what happens to the programme if the last period is not reached?",
+  "Is the step that puts material in a customer's hands scheduled, permitted and funded, or is it the thing that gets deferred?",
+  "Are the pilot and the first plant on the same site, and if not, what does not transfer between them?"
+ ],
+ "chapters": [
+  7,
+  10,
+  12
+ ],
+ "sources": [
+  {
+   "title": "Industrial Demonstrations Program: cement and concrete projects, including First Commercial Electrochemical Cement Manufacturing at Holyoke, Massachusetts",
+   "publisher": "US Department of Energy, Office of Clean Energy Demonstrations",
+   "date": "2025-01-27",
+   "url": "https://www.energy.gov/oced/cement-and-concrete"
+  },
+  {
+   "title": "Categorical exclusion determination CX-030799: Advanced Electrolytic Cement Production Process for Lower-Energy Use with Alternative Calcium Sources",
+   "publisher": "US Department of Energy, Office of Energy Efficiency and Renewable Energy",
+   "date": "2024-05-24",
+   "url": "https://www.energy.gov/nepa/articles/cx-030799-advanced-electrolytic-cement-production-process-lower-energy-use"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "electrochemical cement",
+  "Sublime Systems",
+  "Holyoke",
+  "Somerville",
+  "Industrial Demonstrations Program",
+  "Office of Clean Energy Demonstrations",
+  "categorical exclusion",
+  "cement kiln",
+  "pilot plant expansion",
+  "first commercial plant"
+ ],
+ "lesson": "The funder published a capacity for every other cement award on the page and none for this one, and the pilot it steps up from makes about a hundred tons a year.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Both figures are the Department of Energy's own. The Office of Clean Energy Demonstrations' cement and concrete page, last updated 27 January 2025, lists First Commercial Electrochemical Cement Manufacturing at Holyoke, Massachusetts with a federal cost share of UP TO USD 86.9 million, states NO total project value and NO capacity for this project, and gives capacities for other cement awards on the same page: about 103,000 tons a year for the Brimstone project and about 950,000 tons of CO2 a year for the National Cement project. One further award on that page is shown as selected and under award negotiation rather than awarded, so the page distinguishes award stages. The second source, categorical exclusion determination CX-030799 of 24 May 2024, is issued under a separate Office of Energy Efficiency and Renewable Energy award and covers a DIFFERENT SITE: a pilot plant expansion of about 100 tons a year at Somerville, Massachusetts, over three budget periods and three to five years, with electrical systems rated 230 volts or less, under categorical exclusions A9 and B3.6. The determination explicitly excludes budget period three, task three, a field pour of about 4,000 pounds of concrete, and states that it requires further NEPA review. Nameplate is coded not-built because no commercial plant output is stated anywhere in either document and the only output figure in the record belongs to the pilot. No capital cost, no electricity consumption per ton, no binder composition and no customer is named in either source, and the cost share is an upper limit rather than a disbursed amount."
+ }
+}

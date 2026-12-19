@@ -1,0 +1,67 @@
+{
+ "slug": "kristinestad-ptx-e-methanol",
+ "name": "Kristinestad PtX e-methanol plant",
+ "org": "Koppö Energia Oy",
+ "tech": "A 200 MW electrolyser making hydrogen, combined with partly biogenic carbon dioxide to make RFNBO-compliant e-methanol",
+ "sector": "fuels",
+ "country": "Finland",
+ "place": "Kristinestad, south-west Finland",
+ "lat": 62.27,
+ "lon": 21.38,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "200 MW of electrolysis and 140,000 tonnes a year of RFNBO-compliant e-methanol, against a total project cost of about EUR 700 million (European Investment Bank project sheet). The EU hydrogen auction record for the same project gives 200 MWe and a ten-year hydrogen volume of about 258,000 tonnes, which is about 25,800 tonnes of hydrogen a year.",
+ "target": "The hydrogen auction bid is EUR 0.33 a kilogramme of hydrogen, the lowest of the six winners in that round. No construction or operation date is published in either source.",
+ "case": "",
+ "watch": [
+  "financing",
+  "market",
+  "feedstock",
+  "unit-economics"
+ ],
+ "why": "The largest capacity in the 2024 hydrogen auction and the cheapest bid in it, on a project whose product is not hydrogen but methanol: the hydrogen is an intermediate and the carbon dioxide is a feedstock that has to come from somewhere. It is the clearest published test of whether a fuel made this way can be sold at a price the auction's subsidy closes.",
+ "updates": [
+  {
+   "date": "2025-10-20",
+   "status": "planned",
+   "text": "The European Investment Bank published a project sheet for KRISTIINANKAUPUNKI PTX, reference 20230515, at Kristinestad in south-west Finland: a very large-scale 200 MW electrolyser producing 140,000 tonnes a year of RFNBO-compliant e-methanol from hydrogen and partly biogenic carbon dioxide, against a total project cost of about EUR 700 million, with about EUR 150 million of EIB finance proposed. The status is given as under appraisal, and the promoter is named only as a special purpose entity.",
+   "src": [
+    "eib-20230515"
+   ]
+  },
+  {
+   "date": "2026-01-20",
+   "status": "planned",
+   "text": "Koppö Energia Oy signed a grant agreement as one of six winners of the 2024 Innovation Fund renewable hydrogen auction, as Kristinestad PtX: 200 MWe of electrolysis at a bid of EUR 0.33 a kilogramme, the largest capacity and the lowest price of the six. The ten-year hydrogen volume for the project is about 258,000 tonnes. The six grants together come to EUR 270.6 million, in a range of EUR 1.8 million to EUR 135.5 million, and the release does not say which project gets which amount.",
+   "src": [
+    "cinea-auction-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "eib-20230515",
+   "title": "KRISTIINANKAUPUNKI PTX, project 20230515 summary sheet",
+   "publisher": "European Investment Bank",
+   "date": "2025-10-20",
+   "url": "https://www.eib.org/en/projects/all/20230515"
+  },
+  {
+   "id": "cinea-auction-2026",
+   "title": "Six winners of the 2024 Innovation Fund Hydrogen Auction sign grant agreements, advancing renewable hydrogen",
+   "publisher": "European Climate, Infrastructure and Environment Executive Agency (CINEA), European Commission",
+   "date": "2026-01-20",
+   "url": "https://cinea.ec.europa.eu/news-events/news/six-winners-2024-innovation-fund-hydrogen-auction-sign-grant-agreements-advancing-renewable-hydrogen-2026-01-20_en"
+  }
+ ],
+ "vendor": false,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "About EUR 700 million of project cost with about EUR 150 million of EIB finance proposed and still under appraisal, plus a share of EUR 270.6 million of auction grant that the public record does not assign per project. The equity gap between those numbers is not published.",
+  "board": "The bid of EUR 0.33 a kilogramme is the lowest of the round by a wide margin and the capacity is the largest. Ask what has to be true about power price and carbon dioxide supply for that pair to hold, because nothing else in the round comes close.",
+  "cto-founder": "The product is methanol, so the plant is two plants: electrolysis and synthesis. A delay or a shortfall in either strands the other, and the published record gives no phasing.",
+  "engineer": "200 MW of electrolysis against 140,000 tonnes a year of methanol is the only ratio published. There is no hydrogen output figure on the EIB sheet and no methanol figure in the auction record, so the two sources describe the same plant in different units.",
+  "scientist": "RFNBO compliance and partly biogenic carbon dioxide are the whole product claim. The carbon source and its biogenic fraction are not quantified anywhere in the public record.",
+  "policy": "A hydrogen auction that pays per kilogramme of hydrogen, funding a plant whose output is methanol. This is the clearest case in the round of a subsidy denominated in an intermediate rather than in the product sold."
+ }
+}

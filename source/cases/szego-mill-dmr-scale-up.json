@@ -1,0 +1,98 @@
+{
+ "slug": "szego-mill-dmr-scale-up",
+ "title": "The Szego mill: a lab grinder that wore out before the scale-up target began",
+ "org": "The University of Alabama, with the National Renewable Energy Laboratory and General Comminution Inc.",
+ "tech": "Szego mill mechanical refining of corn stover within the deacetylation and mechanical refining (DMR) route to jet biofuel",
+ "sector": "fuels",
+ "country": "United States",
+ "years": "2020-2026",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "feedstock"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [],
+ "summary": "A four-year DOE-funded project to make one machine in a biofuel route survive scale-up. The deacetylation and mechanical refining process depends on a Szego mill to refine corn stover, and the mills available were lab-sized. The plan was a failure analysis on the lab mill, then material, fabrication and roller-design tests on a small pilot mill, then a large pilot mill installed in NREL's DMR line, with targets of 0.5 to 1 tonne a day, 100 hours of continuous operation and 500 hours cumulative. At the 2023 peer review the lab mill had suffered corrosion and rapid wear, two promising alloys had been identified, and a reviewer observed that wear after 30 hours is not scalable.",
+ "timeline": [
+  [
+   "21 January 2021",
+   "The university announces a USD 3.8 million DOE award over four years to solve the scale-up problem in the mill, studying better steels, metallic coatings, laser peening of the rollers and computer modelling."
+  ],
+  [
+   "3 April 2023",
+   "At the DOE Bioenergy Technologies Office peer review the project is funded at USD 3,816,102 for 2020 to 2026; reviewers record corrosion and rapid wear on the lab mill, two promising alloys, up to a 10 per cent sugar yield gain, and the observation that wear after 30 hours is not scalable."
+  ]
+ ],
+ "lessons": [
+  "A process route can be held up by one machine, and the machine is usually the thing nobody modelled.",
+  "Wear is a scale-up variable. A mill that grinds well for an afternoon tells you nothing about a plant that runs for a week.",
+  "Set the endurance target before the performance target: here the goal was 100 hours continuous and the lab unit was failing inside 30.",
+  "An abrasive, variable feedstock attacks the equipment, not only the yield."
+ ],
+ "questions": [
+  "Which single piece of equipment does our route depend on, and has anyone run it to failure?",
+  "What is our required continuous run time, and what has actually been achieved?",
+  "Are we measuring yield on a machine that will not survive the duty cycle?",
+  "Who makes this machine at the next size up, and have they built one before?"
+ ],
+ "lesson": "Wear is a scale-up variable: a mill that grinds well for an afternoon tells you nothing about a plant that runs for a week.",
+ "chapters": [
+  4,
+  6,
+  10
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "keywords": [
+  "Szego mill",
+  "mechanical refining",
+  "deacetylation",
+  "corn stover",
+  "jet biofuel",
+  "sustainable aviation fuel",
+  "equipment wear",
+  "corrosion",
+  "scale-up",
+  "NREL",
+  "pilot mill"
+ ],
+ "sources": [
+  {
+   "title": "UA engineering researchers investigating solutions for jet biofuel",
+   "publisher": "The University of Alabama",
+   "date": "2021-01-21",
+   "url": "https://news.ua.edu/?p=132820"
+  },
+  {
+   "title": "2023 Project Peer Review report, Systems Development and Integration Scale-Up technology area",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2023-04-03",
+   "url": "https://www.energy.gov/sites/default/files/2024-04/beto-2023-peer-review-report_13-sdi-scale-up.pdf"
+  },
+  {
+   "title": "Optimizing the Szego Mill for reliable, efficient and successful DMR biofuel up-scaling (project summary)",
+   "publisher": "US Department of Energy, Bioenergy Technologies Office",
+   "date": "2021-01-21",
+   "url": "https://www.energy.gov/sites/prod/files/2020/07/f77/2203-1759_University_of_Alabama_Topic_1_Scale_U_Summary.pdf"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A gate A case about equipment rather than chemistry: the route's yield was fine and the machine that delivers it was not durable enough to move to the next scale.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Announced as a USD 3.8 million DOE award over four years and recorded at the 2023 peer review as USD 3,816,102 for 2020 to 2026. The project summary sets the path as a failure analysis on the lab-scale SM160, then material, fabrication and roller design on a small pilot SM280, then the best design built into a large pilot SM320X installed in NREL's DMR line, with targets of 0.5 to 1 tonne a day of biomass conversion, 100 hours of continuous operation and 500 hours cumulative, and a validated commercial pathway at 1 to 5 tonnes a day. At the peer review the lab mill had corrosion and rapid wear, data showed up to a 10 per cent sugar yield gain, and a reviewer stated that wear after 30 hours is not scalable. The project summary states no funding figure and the peer review report states no measured run time, so the only endurance figure in the public record is that reviewer's 30 hours. No plant cost is coded: a development award is not a plant cost."
+ }
+}

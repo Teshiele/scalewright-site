@@ -1,102 +1,108 @@
 {
-  "slug": "corning-gorilla-glass",
-  "title": "Corning Gorilla Glass: a shelved process revived for a new market",
-  "org": "Corning",
-  "tech": "Chemically strengthened cover glass",
-  "sector": "materials",
-  "country": "United States",
-  "years": "1960–2007",
-  "stage": "plant-two",
-  "gate": "E",
-  "gates_at_risk": [],
-  "outcome": "scaled",
-  "failures": [
-    "what-went-right",
-    "market"
+ "slug": "corning-gorilla-glass",
+ "title": "Corning Gorilla Glass: a shelved process revived for a new market",
+ "org": "Corning",
+ "tech": "Chemically strengthened cover glass",
+ "sector": "materials",
+ "country": "United States",
+ "years": "1960–2007",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [],
+ "outcome": "scaled",
+ "failures": [
+  "what-went-right",
+  "market"
+ ],
+ "roles": [
+  "cto-founder",
+  "scientist",
+  "investor",
+  "board"
+ ],
+ "topics": [
+  "ip",
+  "customers"
+ ],
+ "summary": "In the 1960s Corning developed an ultra-strong chemically strengthened glass, Chemcor, that found no large market and was shelved. Decades later, when Apple needed a tough, thin cover glass for the first iPhone, Corning revived the know-how and scaled it to production in a matter of months.",
+ "timeline": [
+  [
+   "1960s",
+   "Project Muscle produces Chemcor, a strengthened glass; it fails to find a big market and production stops in the 1970s."
   ],
-  "roles": [
-    "cto-founder",
-    "scientist",
-    "investor",
-    "board"
+  [
+   "2005–2006",
+   "Corning revisits the work as phone makers look for tougher cover glass."
   ],
-  "topics": [
-    "ip",
-    "customers"
+  [
+   "2007",
+   "Corning supplies the cover glass for the first iPhone, made on repurposed fusion-draw capacity."
+  ]
+ ],
+ "lessons": [
+  "A shelved technology with documented know-how is an option, not a write-off.",
+  "Manufacturing capability you already own can turn a new market into months of work instead of years.",
+  "The right market can arrive decades after the invention."
+ ],
+ "questions": [
+  "What know-how do we hold that is documented well enough to restart?",
+  "Which existing equipment or plants could make our product with modest changes?",
+  "If our first market does not come, what would make the technology valuable later?"
+ ],
+ "lesson": "A shelved technology with documented know-how is an option, not a write-off.",
+ "chapters": [
+  9,
+  18,
+  4
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "glass",
+  "ion exchange",
+  "cover glass",
+  "smartphone",
+  "fusion draw",
+  "Chemcor",
+  "consumer electronics",
+  "know-how"
+ ],
+ "metrics": {
+  "years_to_first_plant": 2,
+  "approx": [
+   "years_to_first_plant"
   ],
-  "summary": "In the 1960s Corning developed an ultra-strong chemically strengthened glass, Chemcor, that found no large market and was shelved. Decades later, when Apple needed a tough, thin cover glass for the first iPhone, Corning revived the know-how and scaled it to production in a matter of months.",
-  "timeline": [
-    [
-      "1960s",
-      "Project Muscle produces Chemcor, a strengthened glass; it fails to find a big market and production stops in the 1970s."
-    ],
-    [
-      "2005–2006",
-      "Corning revisits the work as phone makers look for tougher cover glass."
-    ],
-    [
-      "2007",
-      "Corning supplies the cover glass for the first iPhone, made on repurposed fusion-draw capacity."
-    ]
-  ],
-  "lessons": [
-    "A shelved technology with documented know-how is an option, not a write-off.",
-    "Manufacturing capability you already own can turn a new market into months of work instead of years.",
-    "The right market can arrive decades after the invention."
-  ],
-  "questions": [
-    "What know-how do we hold that is documented well enough to restart?",
-    "Which existing equipment or plants could make our product with modest changes?",
-    "If our first market does not come, what would make the technology valuable later?"
-  ],
-  "lesson": "A shelved technology with documented know-how is an option, not a write-off.",
-  "chapters": [
-    9,
-    18,
-    4
-  ],
-  "tools": [
-    "decision-paper"
-  ],
-  "keywords": [
-    "glass",
-    "ion exchange",
-    "cover glass",
-    "smartphone",
-    "fusion draw",
-    "Chemcor",
-    "consumer electronics",
-    "know-how"
-  ],
-  "metrics": {
-    "years_to_first_plant": 2,
-    "approx": [
-      "years_to_first_plant"
-    ],
-    "nameplate": "reached",
-    "public_money": "no",
-    "note": "Corning's own history page dates the Chemcor work to the 1960s, says it was never fully commercialised for the phone booth, prison window, eyeglass and windscreen uses it was developed for, and dates the decision to pursue strong glass for mobile electronics to 2005, with launch on first-generation smartphones about two years later. The two years is the company's own approximation, not a reported figure. The same page states that more than 8 billion mobile devices use Gorilla Glass as a cover glass, which is why the line is coded as having reached its rate; no plant capital cost or output rate is published."
+  "nameplate": "reached",
+  "public_money": "no",
+  "note": "Corning's own history page dates the Chemcor work to the 1960s, says it was never fully commercialised for the phone booth, prison window, eyeglass and windscreen uses it was developed for, and dates the decision to pursue strong glass for mobile electronics to 2005, with launch on first-generation smartphones about two years later. The two years is the company's own approximation, not a reported figure. The same page states that more than 8 billion mobile devices use Gorilla Glass as a cover glass, which is why the line is coded as having reached its rate; no plant capital cost or output rate is published. A primary record was added on 19 December 2026 and it does not close the gap, which is the point worth keeping: Corning's Form 10-K for 2010, filed 10 February 2011, NAMES NO SALES FIGURE FOR GORILLA GLASS AT ALL. It reports only that the whole Specialty Materials segment, which contains the product, was about nine per cent of 2010 sales, and it gives no capacity figure, no device count and no account of how the product came out of the earlier Chemcor work. What the filing does give is where it is made, Kentucky, Japan and Taiwan, and one operating fact no secondary source carries: Corning met a significant rise in Gorilla Glass demand in 2010 by using some of its IDLED DISPLAY TECHNOLOGIES CAPACITY. The risk factors state plainly that sales of strengthened glass for handheld devices and for LCD television cover glass may fail to materialise, that the company may have difficulty supplying contracted quantities, and that new production processes may not succeed. So the company that is usually told as the textbook case of a shelved process revived was telling its own investors, in the year the product took off, that it might not be able to make enough of it."
+ },
+ "sources": [
+  {
+   "title": "Gorilla Glass: the unsung hero of the smartphone",
+   "publisher": "Physics World",
+   "date": "",
+   "url": "https://www.physicsworld.com/a/gorilla-glass-the-unsung-hero-of-the-smartphone/"
   },
-  "sources": [
-    {
-      "title": "Gorilla Glass: the unsung hero of the smartphone",
-      "publisher": "Physics World",
-      "date": "",
-      "url": "https://www.physicsworld.com/a/gorilla-glass-the-unsung-hero-of-the-smartphone/"
-    },
-    {
-      "title": "History of strengthening glass",
-      "publisher": "Corning",
-      "date": "",
-      "url": "https://www.corning.com/worldwide/en/innovation/materials-science/glass/history-strengthening-glass.html"
-    },
-    {
-      "title": "Corning’s journey from cookware to Gorilla Glass",
-      "publisher": "NPR",
-      "date": "2011-03-14",
-      "url": "https://www.npr.org/2011/03/14/134240989/cornings-journey-from-cookware-to-gorilla-glass"
-    }
-  ],
-  "checked": "2026-12-15",
-  "gate_note": "The second plant here was a restart: existing know-how and capacity, pointed at a new market."
+  {
+   "title": "History of strengthening glass",
+   "publisher": "Corning",
+   "date": "",
+   "url": "https://www.corning.com/worldwide/en/innovation/materials-science/glass/history-strengthening-glass.html"
+  },
+  {
+   "title": "Corning’s journey from cookware to Gorilla Glass",
+   "publisher": "NPR",
+   "date": "2011-03-14",
+   "url": "https://www.npr.org/2011/03/14/134240989/cornings-journey-from-cookware-to-gorilla-glass"
+  },
+  {
+   "title": "Form 10-K, annual report for the fiscal year ended December 31, 2010",
+   "publisher": "Corning Incorporated, filed with the US Securities and Exchange Commission (CIK 0000024741)",
+   "date": "2011-02-10",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000024741/000119312511030621/d10k.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "The second plant here was a restart: existing know-how and capacity, pointed at a new market."
 }

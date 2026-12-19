@@ -1,0 +1,65 @@
+{
+ "slug": "corpower-vianawave",
+ "name": "VianaWave 10 MW wave farm, northern Portugal",
+ "org": "CorPower Ocean",
+ "tech": "Wave energy converters in a 30-device array (CorPack)",
+ "sector": "solar-wind",
+ "country": "Portugal",
+ "place": "Off northern Portugal, with onshore infrastructure at Agucadoura and Povoa de Varzim and an operational base at the Port of Viana do Castelo",
+ "lat": 41.69,
+ "lon": -8.83,
+ "status": "planned",
+ "gate": "C",
+ "capacity": "10 MW, described by the company as pre-commercial, from 30 wave energy converters in a CorPack, with about 30 GWh a year of electricity. No capacity factor and no cost per MWh is published.",
+ "target": "Operations commencing in 2028 or 2029, on a EUR 40m EU Innovation Fund grant signed under the IF23 call.",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "financing",
+  "timing"
+ ],
+ "why": "The first array of this size anywhere in wave energy, and the gate where a device that has survived as a demonstrator has to survive as a fleet, in the sea, for years.",
+ "updates": [
+  {
+   "date": "2025-07-22",
+   "status": "planned",
+   "text": "CINEA announced that VianaWave was one of six projects signing grant agreements under the Innovation Fund's IF23 call, described as large-scale generation of electricity from ocean waves, with CorPower Ocean in Portugal and Sweden. The six projects share nearly EUR 319m and a combined 24.1 million tonnes CO2e avoided over their first ten years of operation; no per-project grant or emissions figure is given.",
+   "src": [
+    "cinea-2025-07"
+   ]
+  },
+  {
+   "date": "2025-07-23",
+   "status": "planned",
+   "text": "CorPower Ocean announced the EUR 40m Innovation Fund grant for VianaWave, a 10 MW pre-commercial wave farm of 30 wave energy converters producing about 30 GWh a year, operations commencing in 2028 or 2029. Onshore electrical infrastructure is named at Agucadoura and Povoa de Varzim and the operational base at the Port of Viana do Castelo. The company refers to its HiWave-5 demonstrator programme without giving its size, location, dates or hours survived, and names no manufacturing or assembly site for the 30 devices.",
+   "src": [
+    "cpo-2025-07"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cinea-2025-07",
+   "title": "Innovation Fund: six additional projects supporting the decarbonisation of European industry",
+   "publisher": "European Climate, Infrastructure and Environment Executive Agency (CINEA)",
+   "date": "2025-07-22",
+   "url": "https://cinea.ec.europa.eu/news-events/news/innovation-fund-six-additional-projects-supporting-decarbonisation-european-industry-2025-07-22_en"
+  },
+  {
+   "id": "cpo-2025-07",
+   "title": "CorPower Ocean secures EUR 40m for world-first 10 MW wave farm",
+   "publisher": "CorPower Ocean (company announcement)",
+   "date": "2025-07-23",
+   "url": "https://corpowerocean.com/corpower-ocean-secures-eur-40m-for-world-first-10mw-wave-farm/"
+  }
+ ],
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "EUR 40m of grant against a 10 MW array producing about 30 GWh a year. Nothing in the public record gives a cost per MWh, so the only honest read is that this is a learning investment and the economics are decided at the next array, not this one.",
+  "board": "A 2028 or 2029 start on a grant signed in 2025 leaves three to four years of execution risk in the most hostile installation environment in renewables. Ask what the demonstrator actually survived, because the announcement does not say.",
+  "cto-founder": "Thirty devices is the first number large enough to show fleet behaviour: failures that are rare per device become routine per array, and operations and maintenance cost becomes measurable rather than modelled.",
+  "engineer": "The step change is not the device, it is the array. Mooring interaction, wake effects between converters, shared electrical infrastructure at Agucadoura and Povoa de Varzim, and marine access windows from Viana do Castelo all appear for the first time at this scale.",
+  "scientist": "About 30 GWh a year from 10 MW implies a capacity factor the company does not state. Work it out before quoting the output, and say which of the two numbers you trust.",
+  "policy": "Portugal gets a 10 MW array on EUR 40m of EU money, and the policy question is what comes after a pre-commercial farm: wave energy has no revenue support comparable to offshore wind, and a 2028 start means the next decision falls in the following funding period."
+ }
+}

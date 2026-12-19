@@ -1,0 +1,108 @@
+{
+ "slug": "doe-on-board-fuel-processing-no-go",
+ "title": "Reforming petrol on the car: the go/no-go the US Department of Energy published as a table",
+ "org": "US Department of Energy Hydrogen, Fuel Cells and Infrastructure Technologies Program decision team, with Catalytica Energy Systems among the funded developers",
+ "tech": "On-board fuel processing: reforming petrol or another liquid fuel into hydrogen inside a light-duty vehicle to feed a fuel cell, instead of carrying hydrogen",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2001-2005",
+ "stage": "pilot-decision",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "unit-economics",
+  "timing",
+  "market",
+  "scale-physics"
+ ],
+ "roles": [
+  "policy",
+  "engineer",
+  "cto-founder",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "For several years the quickest route to a fuel cell car looked like carrying ordinary petrol and turning it into hydrogen on board, because it needed no new filling stations. In August 2004 a Department of Energy decision team published a report that did something unusual: it put nine technical requirements in a single table with the measured status beside each one, and then recommended unanimously that the work be terminated. Start-up time stood at 600 seconds against a requirement of under 30 to reach ninety per cent of traction power. Start-up energy stood at 7 MJ per 50 kWe against a requirement of under 2. Transient response stood at 10 seconds against under 1. Capital was $65 per kWe against under $10. Durability stood at 2,000 hours and more than 50 stop-starts against 5,000 hours and 20,000 starts. The team gave five reasons, and only the first was technical: the 2005 requirements were being missed, no clear path reached the 2015 ones, the result would not clearly beat a petrol hybrid even if it worked, industry interest was insufficient, and the Hydrogen Fuel Initiative had reduced the need for a bridging technology at all. One of the funded developers, Catalytica Energy Systems, recorded in its own final report that after the no-go its programme was closed out instead of building the next prototypes.",
+ "timeline": [
+  [
+   "1 October 2001",
+   "Catalytica Energy Systems begins work on a plate-based fuel processing system under DOE award DE-FC36-01AL67605."
+  ],
+  [
+   "February 2004",
+   "Measured status recorded for the decision: 600 s start-up, 7 MJ per 50 kWe start-up energy, 78 per cent efficiency, $65/kWe, 2,000 h durability."
+  ],
+  [
+   "August 2004",
+   "The DOE decision team committee report recommends unanimously that on-board fuel processing research be terminated; the independent review panel also recommends no-go while suggesting fundamental work continue."
+  ],
+  [
+   "30 September 2005",
+   "The Catalytica award period ends; the company's final report states the programme was closed out rather than building the next-generation prototypes."
+  ],
+  [
+   "December 2005",
+   "Catalytica Energy Systems publishes its final report to DOE."
+  ]
+ ],
+ "lessons": [
+  "Nine requirements beside nine measurements on one page ends an argument that years of narrative cannot. The table is the decision.",
+  "A bridging technology dies when the thing it was bridging to arrives early, and that is a timing judgement rather than an engineering one.",
+  "The incumbent belongs in the comparison: the team's third reason was that the result would not clearly beat a petrol hybrid even if every requirement were met.",
+  "Industry interest is a stated kill criterion in a public programme, and a developer whose only customer is a programme has no answer to it."
+ ],
+ "questions": [
+  "Could we write our requirements and our measurements side by side on one page today, and what would the gaps say?",
+  "What are we a bridge to, and what happens to us if it arrives sooner than planned?",
+  "What is the incumbent doing by the time we would ship, and do we still beat it?",
+  "Who outside the funding body wants this, and what have they committed?"
+ ],
+ "chapters": [
+  1,
+  4,
+  14
+ ],
+ "sources": [
+  {
+   "title": "On-Board Fuel Processing Go/No-Go Decision: DOE Decision Team Committee Report (Revised)",
+   "publisher": "US Department of Energy, Hydrogen, Fuel Cells and Infrastructure Technologies Program",
+   "date": "2004-08-01",
+   "url": "https://www.hydrogen.energy.gov/pdfs/fuel_processing.pdf"
+  },
+  {
+   "title": "Plate Based Fuel Processing System, Final Report (award DE-FC36-01AL67605)",
+   "publisher": "Catalytica Energy Systems, Inc., for the US Department of Energy",
+   "date": "2005-12-01",
+   "url": "https://www.osti.gov/servlets/purl/861640"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "on-board fuel processing",
+  "reformer",
+  "go/no-go decision",
+  "kill criteria",
+  "fuel cell vehicle",
+  "start-up time",
+  "transient response",
+  "Catalytica Energy Systems",
+  "Department of Energy",
+  "bridging technology",
+  "technical requirements table"
+ ],
+ "lesson": "Put the requirement and the measurement side by side on one page, and add what the incumbent will be doing by the time you ship.",
+ "tools": [
+  "decision-paper",
+  "scorecard"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "All figures are from the DOE decision team committee report of August 2004, which prints the February 2004 status against the ultimate requirement. Durability 2,000 hours and more than 50 stop-starts against 5,000 hours and 20,000 starts. Power density 700 We/L against 2,000. Efficiency 78 per cent against above 80. Start-up energy 7 MJ per 50 kWe against under 2. Start-up time at plus 20 degrees Celsius 600 seconds against under 30 to reach ninety per cent of traction power. Transient response 10 seconds against under 1. Turndown 20:1 against above 50:1. Sulfur 130 ppb against under 10. Capital $65 per kWe against under $10. NO PROGRAMME FUNDING TOTAL IS CODED: the report mentions appropriations and gives no programme figure, and the only dollar values in it are the per-kWe capital numbers above, which are a specific capital intensity and not a project cost. The Catalytica final report names award DE-FC36-01AL67605 and a project period of 1 October 2001 to 30 September 2005 and states no award value, so capital_raised_usd_m is left out rather than estimated. Years to first plant is not coded because no plant was ever contemplated: the unit was a vehicle component."
+ }
+}

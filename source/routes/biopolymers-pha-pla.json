@@ -1,0 +1,564 @@
+{
+ "family": "biopolymers-pha-pla",
+ "title": "Biopolymers: PLA, PHA and bio-based plastics",
+ "challenge": "Ferment or polymerise a bio-based plastic that must then run on equipment built for fossil resin.",
+ "industries": [
+  "packaging",
+  "fibres and textiles",
+  "agriculture films",
+  "medical devices and sutures",
+  "contract manufacturing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "These are two completely different industries wearing one name. A PHA plant is a fermentation whose product is already inside the cell and whose whole problem is getting it out without wrecking it; a PLA plant is a chemical works whose whole problem is making a clean enough monomer. The seven routes read here show that split in their numbers: the fermentation records publish how much polymer is in the cell, the recovery records publish what the clean-up costs in chain length, and the polymer records publish parts per million of leftover monomer. **AND THE ONE QUANTITY THAT DECIDES WHETHER ANY OF IT CAN BE MOULDED OR SPUN - MOLECULAR WEIGHT - IS MEASURED IN THE RECOVERY AND POLYMERISATION RECORDS AND NEVER ONCE IN THE FERMENTATION RECORD.** A plant can therefore prove it makes the polymer and still not know whether the polymer is usable.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "nutrient-limited-phb-fermentation",
+   "name": "Nutrient-limited fermentation of PHB in Alcaligenes latus",
+   "summary": "Grow the organism on sugar at a deliberately short nitrogen and phosphorus supply so that it stores the polymer inside the cell instead of making more cells. The patent read states 60 per cent of dry cell weight as the floor and 70 to 80 per cent as the working range, which is the only route in this family where the product is accumulated rather than converted.",
+   "unit_ops": [
+    "seed train on sucrose or molasses",
+    "stirred vessel with air sparging",
+    "nitrogen and phosphorus held at a stated low concentration",
+    "harvest by centrifugation",
+    "cell drying before recovery"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant is named in the source read. The published scale is the vessel: a 15 litre operating volume in the continuous example and a stated maximum fermenter operating volume of 100 litres in three of the worked runs.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "waste_typical": 12,
+    "note": "**THE SINGLE MOST USEFUL NUMBER IN THIS FAMILY IS THAT THE PRODUCT IS MOST OF THE CELL: 69 to 74 per cent of dry cell weight across nine worked runs, against a claimed floor of 60 per cent.** The runs give dry cell weight of 39 to 51.3 g/l in 23 to 39 h, and the fastest run is also the leanest - 23 h at 39 g/l and 74 per cent - so the time saved comes out of the cell count, not the polymer fraction. Sugar-to-biomass figures are 0.42 to 0.46 on carbohydrate and 0.6 to 0.75 on molasses or green syrup, so **THE CHEAPER FEEDSTOCK IS ALSO THE MORE EFFICIENT ONE IN THIS RECORD**, which is the reverse of the usual trade."
+   },
+   "strengths": [
+    "The polymer is accumulated inside the cell, so the vessel makes product and inoculum in the same step",
+    "Published content of 69 to 74 per cent of dry cell weight means the downstream step separates a minority impurity from a majority product, not the other way round",
+    "Runs on sucrose, molasses or green syrup, and the molasses runs show the better substrate-to-biomass figures",
+    "Nutrient limits are published as concentrations rather than as feed profiles, so they transfer between vessel sizes"
+   ],
+   "watch_outs": [
+    "Nitrogen is specified as a floor, at least 45 mg/l with a preferred 50 to 700 mg/l and a narrower 80 to 320 mg/l, so the control target is a band inside a band and the record does not say which band the worked runs sat in",
+    "The abstract states pH 6.0 to 7.5 while claim 1 states 6.5 to 7.5 and the preferred claim 6.8 to 7.2 - **THE DOCUMENT CONTRADICTS ITSELF ON THE ONE VARIABLE AN OPERATOR WATCHES CONTINUOUSLY**",
+    "Dissolved oxygen is held at 25 to 50 per cent of air saturation, which at 47 g/l of cells is an aeration duty the record never costs",
+    "No molecular weight is stated anywhere, and molecular weight is what decides whether the polymer can be melt processed at all"
+   ],
+   "failure_modes": [
+    "Nitrogen fed above the band, so the cells keep dividing and the polymer fraction falls",
+    "Oxygen transfer short at high cell density, which stops accumulation before the fraction is reached",
+    "Sugar feed overshoot and substrate inhibition late in the run",
+    "Contamination in a long aerobic run on a cheap sugar feed",
+    "Polymer degraded in the cell by the organism's own depolymerase once the sugar runs out"
+   ],
+   "control": "Nitrogen and phosphorus concentration, with dissolved oxygen and pH as the continuous loops. The published setpoints are 36 to 42 C, preferred 37 to 39, pH 6.8 to 7.2, dissolved oxygen 25 to 50 per cent of air saturation, nitrogen at least 45 mg/l and phosphorus at least 500 mg/l with 600 mg/l to 1.2 g/l preferred. **THE OUTPUT MEASUREMENT IS THE POLYMER FRACTION OF DRY CELL WEIGHT AND IT IS AN OFFLINE ASSAY**, so the loop that matters closes once a shift at best.",
+   "safety": "An aerobic sugar fermentation at 37 to 39 C: no pressure, no solvent and no listed hazardous reagent in the source read. The risks are biological containment of the working strain and the oxygen duty, and the source states neither a containment level nor an air flow.",
+   "first_tests": [
+    "Hold nitrogen at the low end and the high end of the published band on your own strain and measure the polymer fraction, because the band spans a factor of seven",
+    "Stop a run early at 23 h and late at 39 h and weigh both the dry cell weight and the fraction, because the record shows the two move in opposite directions",
+    "Measure molecular weight at harvest and after four hours of holding wet biomass, since no source read states either"
+   ],
+   "patents": {
+    "note": "One patent read, expired for fees, and it is unusually complete: eleven worked runs with dry cell weight, polymer fraction, time and substrate yield for each. The strains are named by deposit number (DSM 1122, 1123 and 1124), which is the rarest form of reproducibility in this library.",
+    "examples": [
+     {
+      "number": "US 4,957,861 A",
+      "title": "Process for the biotechnological preparation of poly-D-(-)-3-hydroxybutyric acid",
+      "assignee": "Petrochemie Danubia Ges mbH (EXPIRED - FEE RELATED)",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4957861A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4957861"
+   ]
+  },
+  {
+   "id": "continuous-culture-phb",
+   "name": "Continuous culture at a fixed dilution rate",
+   "summary": "Feed fresh medium continuously and draw broth off at the same rate, so the vessel holds a steady cell population rather than filling and emptying. The one worked run read holds 71 per cent polymer at a dilution rate of 0.4 per hour and the cost is visible: dry cell weight falls to a third of the batch figure.",
+   "unit_ops": [
+    "sterile medium make-up and continuous feed",
+    "constant-volume vessel with overflow draw-off",
+    "continuous harvest and concentration",
+    "polymer fraction assay on the draw-off stream"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "No plant and no line is named. The published run is a 15 litre operating volume fed at 6 litres an hour.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 15,
+    "note": "**THE COMPARISON THIS ROUTE OFFERS IS THE ONE WORTH CARRYING: AT A DILUTION RATE OF 0.4 PER HOUR THE VESSEL HOLDS 16.5 g/l OF DRY CELLS AGAINST 39 TO 51.3 g/l IN THE SAME DOCUMENT'S FILL-AND-DRAW RUNS, AT THE SAME POLYMER FRACTION OF 71 PER CENT.** The published rates are 99.1 g an hour of biomass and 70.4 g an hour of polymer from fifteen litres. A continuous route therefore buys rate and pays in concentration, and everything downstream - the centrifuge, the dryer, the extraction solvent inventory - is sized on the concentration, not the rate. **THE DOCUMENT STATES THE RATES AND NEVER COSTS THAT TRADE.**"
+   },
+   "strengths": [
+    "Rate is set by the feed pump rather than by the length of a run, so the vessel never stands idle between fills",
+    "The published polymer fraction is the same as the fill-and-draw runs, 71 per cent, so accumulation is not sacrificed",
+    "A steady draw-off stream suits continuous recovery downstream",
+    "The dilution rate is published as a single figure, 0.4 per hour, with a stated operating range of about 0.4 to 0.35"
+   ],
+   "watch_outs": [
+    "Cell concentration is a third of the fill-and-draw figure, which multiplies the volume every downstream unit must handle for the same tonne of product",
+    "A dilution rate above the organism's growth rate washes the culture out, and the record gives the rate without a safety margin",
+    "A long steady run on a sugar feed is a long exposure to contamination, and the source names no sterility measure",
+    "Only one worked continuous run appears, against ten fill-and-draw runs, so the evidence is thin on its own document's terms"
+   ],
+   "failure_modes": [
+    "Wash-out, where the feed outruns the organism's growth rate and the vessel empties of cells",
+    "Contamination over a long steady run on a cheap sugar feed",
+    "Downstream flooded by a dilute draw-off stream, because the centrifuge and dryer were sized on the fill-and-draw concentration",
+    "Steady state never reached, so the published fraction is read off a vessel that is still moving",
+    "Feed pump drift, which moves the dilution rate without anyone changing a setpoint"
+   ],
+   "control": "The dilution rate, held through the feed pump at a stated 6 litres an hour into 15 litres, with the same temperature, pH and dissolved oxygen loops as the fill-and-draw route - 37 C and 30 per cent of air saturation in the published run. **NO WASH-OUT MARGIN IS STATED**, so the distance between the operating setting and the failure point is unpublished.",
+   "safety": "As for the fill-and-draw route: aerobic, atmospheric, at 37 C. The added risk is a continuously open feed and draw path rather than any new chemistry, and the record states nothing about it.",
+   "first_tests": [
+    "Step the dilution rate up until the culture washes out and record the margin, because the document gives the setting and not the limit",
+    "Measure what a third of the cell concentration does to centrifuge throughput and dryer duty before choosing this route over fill-and-draw",
+    "Run a continuous culture for ten residence times and assay the fraction at each, since one steady point is all the record holds"
+   ],
+   "patents": {
+    "note": "The same expired patent as the fill-and-draw route, read for its single continuous example and its productivity table. The contrast between the two is inside one document, which is why it can be stated as a trade rather than inferred across sources.",
+    "examples": [
+     {
+      "number": "US 4,957,861 A",
+      "title": "Process for the biotechnological preparation of poly-D-(-)-3-hydroxybutyric acid",
+      "assignee": "Petrochemie Danubia Ges mbH (EXPIRED - FEE RELATED)",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4957861A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4957861"
+   ]
+  },
+  {
+   "id": "ketone-extraction-water-precipitation",
+   "name": "Hot ketone extraction with water precipitation",
+   "summary": "Dissolve the polymer out of dried biomass with hot acetone or methyl ethyl ketone, separate the cell debris hot, then crash the polymer out by adding water. The patent read is the most completely specified recovery route in this family and it still publishes no purity figure.",
+   "unit_ops": [
+    "biomass drying to a low water content",
+    "hot solvent contacting with controlled agitation",
+    "hot separation of cell debris",
+    "water addition and cooling to precipitate",
+    "filtration and solvent washing",
+    "vacuum drying",
+    "solvent distillation and recycle"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant is named. The largest worked run is 222 kg of biomass with about 1800 kg of solvent, returning about 122 kg of dry polymer.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 18,
+    "note": "**THE NUMBER THAT SIZES THE WHOLE PLANT IS THE SOLVENT RATIO, AND IT IS AT LEAST FIVE PARTS SOLVENT TO ONE PART POLYMER, PREFERABLY 10 TO 20.** The worked runs bear that out: 100 kg of biomass takes about 900 kg of solvent plus about 450 kg of water and a further 360 kg of wash. So a plant that makes a tonne of polymer moves ten to twenty tonnes of flammable solvent to do it, and the solvent inventory, not the vessel, is the capital. Reported recovery is about 80 to 85 per cent in two runs. **NO PURITY AND NO MOLECULAR WEIGHT IS REPORTED ANYWHERE IN THE DOCUMENT**, which is remarkable in a recovery patent: the step exists to deliver a clean polymer and the cleanliness is never measured."
+   },
+   "strengths": [
+    "The operating window is published in unusual detail: solvent ratio, contact time, contact temperature, separation temperature, water ratio, cooling range and agitation power per volume",
+    "Particle form is controllable by agitation - a propeller at 0.0005 to 1 kW/m3 gives particles of about 10 micrometres to 2 mm, a turbine at 0.005 to 10 gives fibres under about 5 mm",
+    "Ketones are recoverable by distillation and the document sets the recycle rule by water content",
+    "Works on biomass of at least about 20 per cent polymer, with 50 and 60 per cent as alternatives"
+   ],
+   "watch_outs": [
+    "Water in the incoming biomass is capped at less than about 25 per cent, with alternatives at 15, 8, 5 and 2 per cent, so a drying step sits upstream and its energy is never stated",
+    "**THE WATER RATIOS CONTRADICT EACH OTHER INSIDE THE DOCUMENT**: at least about 3 parts water to 1 part polymer in claim 1, 5 to 30 parts in claim 22 and the summary, 6 to 8 in the summary, and separately 0.35 to 3 parts water to 1 part solvent - these cannot all be the same instruction",
+    "Hot acetone at 75 to 95 C is above its atmospheric boiling point, so the contacting step is a pressure operation that the document discusses only as about 3 bar on transfer",
+    "The filtrate is about two-thirds solvent and one-third water, so the recycle loop is a distillation duty, not a pump-around"
+   ],
+   "failure_modes": [
+    "Wet biomass carried forward, so the polymer never fully dissolves and recovery falls",
+    "Gel or paste instead of free-flowing particles when agitation at precipitation is wrong",
+    "Debris carried through the hot separation, which contaminates the product with the one impurity the step exists to remove",
+    "Molecular weight lost in hot solvent, which nothing in the record measures",
+    "Solvent loss and flammable vapour release at the hot filter and the dryer"
+   ],
+   "control": "Temperature and ratio: 70 to 120 C contacting with 85 to 95 preferred and 75 to 85 for acetone, separation at least 40 C with at least 85 C in one claim, precipitation cooling to about 20 to 45 C, contact 30 to 60 min in the tightest range, agitation 0.001 to 100 kW/m3 and 2 kW/m3 in the worked run. **THE OUTPUT CHECKS PUBLISHED ARE RECOVERY AND PARTICLE SIZE - NOT PURITY**, so the record cannot tell an operator when the product is clean enough.",
+   "safety": "This is the hazardous route in the family. Acetone and methyl ethyl ketone at 75 to 95 C, above the atmospheric boiling point of acetone, with a hot filtration and a vacuum dryer at 60 C. The document also calls for a peroxide at about 0.01 part per part of polymer and an amine oxide solution in one run. **NO FLASH POINT, NO INERTING REQUIREMENT, NO EXPOSURE LIMIT AND NO RELIEF BASIS APPEARS ANYWHERE IN THE SOURCE READ.**",
+   "first_tests": [
+    "Measure purity and molecular weight on your own product, because the defining patent reports neither",
+    "Dry biomass to 2, 8 and 25 per cent water and compare recovery, since the document offers all three as alternatives without a comparison",
+    "Vary agitation power at the precipitation step across the stated propeller and turbine ranges and see which particle form filters and dries on your equipment",
+    "Close the solvent balance over a full cycle including distillation, because the ratio decides the plant's capital and the record gives only the ratio"
+   ],
+   "patents": {
+    "note": "One patent read, expired, with four worked runs at kilogram and hundred-kilogram scale. Its process window is the most complete in this family and it has an internal inconsistency in the water ratio that is recorded here rather than resolved.",
+    "examples": [
+     {
+      "number": "US 7,378,266 B2",
+      "title": "Process for the solvent-based extraction of polyhydroxyalkanoates from biomass",
+      "assignee": "Meredian Inc; later assignees listed as Kaneka Corp and Danimer Ipco LLC (EXPIRED - LIFETIME)",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7378266B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us7378266"
+   ]
+  },
+  {
+   "id": "hypochlorite-digestion-recovery",
+   "name": "Hypochlorite digestion of the cell, polymer left behind",
+   "summary": "Dissolve everything that is not the polymer with sodium hypochlorite at pH 10 and filter off what remains. It is the cheapest recovery route on the page and the patent read measures exactly what it costs: the polymer chain is cut while the cell is being removed.",
+   "unit_ops": [
+    "biomass slurry made up to a low solids content",
+    "alkaline hypochlorite digestion at controlled pH",
+    "solids separation and washing",
+    "drying",
+    "molecular weight and purity assay"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "No plant is named. The biomass came from a 35 litre airlift vessel at 30 C and pH 7.0 on a named deposited strain.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 88,
+    "waste_typical": 20,
+    "note": "**THIS IS THE CLEANEST PUBLISHED TRADE-OFF IN THE WHOLE ROUTE LIBRARY AND IT IS PRINTED AS A TABLE: EVERY POINT OF PURITY IS BOUGHT WITH MOLECULAR WEIGHT.** At 5.25 per cent hypochlorite, pH 10 and 1 per cent solids, purity rises 85 to 96 per cent as the digestion runs 12 to 240 min while molecular weight retention falls 79.4 to 49.2 per cent. Raising the reagent does the same thing faster: at 10.5 per cent hypochlorite purity reaches 100 per cent in two hours and retention falls to 44.6, and by six hours retention is 34.2. **AND THE CHEAPEST LEVER IS FREE: RUNNING AT 0 C INSTEAD OF 25 C TAKES RETENTION AT 40 MIN FROM 66.7 TO 73.3 PER CENT AT HIGHER PURITY.**"
+   },
+   "strengths": [
+    "No organic solvent, no flammable inventory and no pressure vessel",
+    "Purity of 90 to 100 per cent is reachable, and the record states the conditions for each level",
+    "The solids loading, reagent strength, pH and time are all published with a measured outcome at every setting",
+    "Cooling to 0 C is shown to protect the chain, so the route has a published improvement that costs refrigeration rather than reagent"
+   ],
+   "watch_outs": [
+    "**MOLECULAR WEIGHT IS THE PRODUCT PROPERTY THE ROUTE DESTROYS, AND THE RECORD PROVES IT RATHER THAN DENYING IT** - a claimed floor of at least 50 per cent retention is a claim about damage, not about quality",
+    "Purity collapses with solids loading: at 5.25 per cent reagent and one hour, 1 per cent solids gives 95 per cent purity and 4 per cent solids gives 72",
+    "At 1 to 4 per cent solids the route is a dilute operation, so the vessel and the effluent volume per tonne are large and the record never states either",
+    "pH is the sharpest variable: at pH 13.6 purity reaches 98 per cent and retention falls to 21",
+    "Hypochlorite at 3 to 35 parts per part of non-polymer biomass makes a chlorinated effluent that the source never characterises"
+   ],
+   "failure_modes": [
+    "Over-digestion, which gives a pure product too short-chained to melt process",
+    "Under-digestion, leaving cell protein and wall material as the impurity",
+    "Solids loading raised to save vessel volume, which quietly costs twenty points of purity",
+    "Chlorinated by-products in the effluent with no published treatment route",
+    "Fines lost through the filter as the particles break down"
+   ],
+   "control": "pH and time at a fixed reagent strength, with temperature as the free lever. Published window: pH 9 to 13.5 with about 10 preferred, hypochlorite 3 to 35 parts per part of non-polymer biomass with 11 to 18 more preferred and about 15 most preferred, ambient temperature or above, with 0 C shown to help. **BOTH OUTPUT CHECKS ARE OFFLINE ASSAYS - PURITY AND MOLECULAR WEIGHT BY GEL PERMEATION - SO THE OPERATOR STOPS THE DIGESTION ON A CLOCK AND LEARNS THE RESULT AFTERWARDS.**",
+   "safety": "Sodium hypochlorite at 1.1 to 10.5 per cent in a strongly alkaline slurry: a corrosive reagent, chlorine release if the pH is allowed to fall, and a chlorinated aqueous effluent. The source read states the pH window and nothing about chlorine evolution, ventilation, material of construction or effluent treatment.",
+   "first_tests": [
+    "Build your own purity against molecular-weight curve at two reagent strengths, because that curve is the route's whole economics and it is strain-specific",
+    "Run the same digestion at 0 C and at ambient and price the refrigeration against the chain length saved",
+    "Push solids loading from 1 to 5 per cent and find where purity falls off on your biomass, since the published fall is steep",
+    "Characterise the effluent, which no source read describes"
+   ],
+   "patents": {
+    "note": "One patent read, expired for fees, and it is the most data-rich document in this family: eleven worked examples, most of them tables of purity, recovery and molecular weight retention against one variable at a time. A patent that publishes the damage its own route does is rare.",
+    "examples": [
+     {
+      "number": "US 5,110,980 A",
+      "title": "Separation of poly-beta-hydroxyalkanoic acid from microbial biomass",
+      "assignee": "Ecole Polytechnique (EXPIRED - FEE RELATED)",
+      "year": 1992,
+      "url": "https://patents.google.com/patent/US5110980A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5110980"
+   ]
+  },
+  {
+   "id": "surfactant-pretreatment-short-digestion",
+   "name": "Surfactant pretreatment then a one-minute digestion",
+   "summary": "Loosen the cell with an anionic surfactant at pH 10 for about fifteen minutes, then hit it with hypochlorite for a single minute. The same patent that measures the damage done by a long digestion shows this sequence reaching 99 per cent purity with 96 per cent of the chain intact.",
+   "unit_ops": [
+    "surfactant contacting at controlled pH",
+    "short hypochlorite digestion",
+    "solids separation and washing",
+    "drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "No plant and no line is named anywhere in the source read; this route exists in worked examples only.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 82,
+    "waste_typical": 25,
+    "note": "**THE BEST RESULT IN THIS FAMILY, AND IT TAKES SIXTEEN MINUTES: 99 PER CENT PURITY AT 96 PER CENT MOLECULAR WEIGHT RETENTION AND A CHAIN OF 1,200,000, AGAINST 100 PER CENT PURITY AT 44.6 PER CENT RETENTION FOR TWO HOURS OF HYPOCHLORITE ALONE IN THE SAME DOCUMENT.** The price is in the recovered fraction: 74 to 75 per cent of the polymer is recovered against 90 to 95 per cent for the straight digestion. **SO THE SEQUENCE BUYS CHAIN LENGTH AND PAYS IN LOST PRODUCT, AND THE DOCUMENT NEVER PUTS A VALUE ON EITHER SIDE.** Surfactant above 0.25 per cent earns nothing - purity and retention are flat from 0.125 to 2 per cent while recovery stays near 75."
+   },
+   "strengths": [
+    "The highest molecular weight retention published for any route here, 96 per cent, at 99 per cent purity",
+    "Sixteen minutes of total contact time, against one to six hours for digestion alone",
+    "Surfactant dose is insensitive across a sixteen-fold range, so the step is hard to get wrong",
+    "No solvent, no pressure and no high temperature"
+   ],
+   "watch_outs": [
+    "Recovery is about 74 to 75 per cent against 90 to 95 for the straight digestion, so a quarter of the product is lost to gain the chain length",
+    "Surfactant alone without the digestion gives 77 to 84 per cent purity and 59 to 67 per cent recovery, so the one-minute hypochlorite step is doing the real work",
+    "A one-minute contact is a mixing problem rather than a chemistry problem at any real scale, and the document says nothing about how it is to be achieved in a vessel",
+    "Solids loading hurts here too: purity falls from 99 to 76 per cent between 1 and 5 per cent solids",
+    "Surfactant in the effluent and on the product, which the source never measures"
+   ],
+   "failure_modes": [
+    "A one-minute contact that is really three minutes in a large vessel, which puts the product back on the damage curve",
+    "Surfactant left on the polymer, with no published residual specification",
+    "Product lost as fines, which is where the missing quarter most likely goes although the record does not say",
+    "Foaming in an aerated or agitated surfactant slurry",
+    "Inconsistent pretreatment between batches, since fifteen minutes at pH 10 is the only stated condition"
+   ],
+   "control": "Sequence and timing: about 15 min of surfactant at about pH 10, then hypochlorite at 5.25 per cent and pH 10 for as little as 1 min, with surfactant at 0.1 to 4.7 parts per part of biomass and below 0.6 more preferred. **THE CONTROLLED VARIABLE IS A ONE-MINUTE RESIDENCE TIME AND THE RECORD GIVES NO MIXING, NO VESSEL AND NO QUENCH**, so the step as published cannot be scaled from the document alone.",
+   "safety": "The same corrosive alkaline hypochlorite as the digestion route, for a far shorter time, plus a surfactant. Short contact means the quench, not the digestion, is the hazard that has to be designed, and the source read describes no quench at all.",
+   "first_tests": [
+    "Find where the missing 25 per cent of product goes - filter fines, the aqueous phase or the surfactant layer - because the record reports the loss and never accounts for it",
+    "Reproduce the one-minute digestion in a stirred vessel with a real quench and see whether 96 per cent retention survives the mixing time",
+    "Run the sequence at 0.125 per cent surfactant, the lowest published dose, since nothing above it pays",
+    "Measure residual surfactant on the dried polymer, which no source read reports"
+   ],
+   "patents": {
+    "note": "The same expired patent as the digestion route, read for examples 7 to 11. The two routes are measured side by side in one document, which is why the trade between purity, chain length and recovered fraction can be stated instead of estimated.",
+    "examples": [
+     {
+      "number": "US 5,110,980 A",
+      "title": "Separation of poly-beta-hydroxyalkanoic acid from microbial biomass",
+      "assignee": "Ecole Polytechnique (EXPIRED - FEE RELATED)",
+      "year": 1992,
+      "url": "https://patents.google.com/patent/US5110980A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5110980"
+   ]
+  },
+  {
+   "id": "prepolymer-route-to-lactide",
+   "name": "Dilute lactic acid to prepolymer to lactide",
+   "summary": "Concentrate a dilute fermentation acid, polymerise it to a short chain of a few hundred to a few thousand in molecular weight, then crack that chain back to the cyclic dimer under vacuum and purify it. The monomer, not the polymer, is where this chain of processes is won or lost.",
+   "unit_ops": [
+    "evaporation of dilute acid",
+    "prepolymerisation to a controlled low molecular weight",
+    "catalysed depolymerisation under vacuum",
+    "lactide vapour take-off and condensation",
+    "purification by distillation",
+    "recycle of the heavy residue"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No plant is named in the source read. The feed it describes as commercial is about 15 per cent lactic acid in about 85 per cent water, which is what a fermentation delivers.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 22,
+    "note": "**THE DEFINING NUMBER IS THE ONE EVERY TEXTBOOK LEAVES OUT: THE PREPOLYMER IS DELIBERATELY SHORT, ABOUT 400 TO 2500 IN MOLECULAR WEIGHT, BECAUSE A LONG CHAIN WILL NOT CRACK BACK CLEANLY.** The route therefore builds a polymer on purpose in order to break it, and the two steps pull in opposite directions. Conversion in the worked runs is about 72 to 73 per cent, so **A QUARTER OF THE FEED GOES ROUND AGAIN AT EVERY PASS** and the recycle loop is the plant. Purified monomer is specified at about 75 per cent or more, preferably 85 to 95, most preferably 99 or greater - **a spread from 75 to 99 on the one specification the downstream polymerisation cannot tolerate being wrong.**"
+   },
+   "strengths": [
+    "Takes the fermentation broth as it comes, 1 to 99 per cent acid with 5 to 50 per cent preferred, so no separate concentration plant is assumed",
+    "The catalyst loading has a published optimum rather than a maximum: 0.02 to 0.10 per cent tin oxide, above which the unwanted isomer increases",
+    "Recycle of the heavy residue is shown to raise the production rate, from 0.86 to 1.03 per hour in one comparison",
+    "Vacuum take-off separates the monomer as it forms, so the equilibrium is pulled rather than pushed"
+   ],
+   "watch_outs": [
+    "**THE CATALYST THAT MAKES THE MONOMER ALSO MAKES THE WRONG ISOMER: above 0.1 per cent tin oxide the meso form increases**, and the optical purity of the monomer sets the properties of every polymer made from it",
+    "Depolymerisation runs at 213 to 215 C under 1 to 10 mm Hg, so the duty is a deep vacuum at high temperature on a thermally sensitive melt",
+    "Conversion of about 72 to 73 per cent means the recycle stream is a quarter of the throughput and the record gives no residence time or vessel size for it",
+    "Sodium at 20 to 1000 ppm appears as a studied impurity, so trace metals in a fermentation-derived feed are a process variable, not a specification detail",
+    "Water removal is the first duty and the largest: about 85 per cent of the commercial feed is water, and the evaporation energy is never stated"
+   ],
+   "failure_modes": [
+    "Prepolymer taken too long, after which it will not crack back at an economic rate",
+    "Optical purity lost at the cracking step, which no amount of downstream polymerisation can recover",
+    "Residue build-up in the depolymeriser as the recycle loop concentrates heavies",
+    "Vacuum lost, which stops the monomer leaving and lets it react further",
+    "Trace metal carryover from the fermentation acid changing the catalysis"
+   ],
+   "control": "Prepolymer molecular weight, catalyst loading and vacuum. Published window: feed concentrated to 75 to 99 per cent acid, prepolymer to about 400 to 2500, tin oxide at 0.02 to 0.10 per cent, 1 to 10 mm Hg, 213 to 215 C in the worked runs, monomer purified to 99 per cent or greater at best. **OPTICAL PURITY IS THE REAL CONTROLLED VARIABLE AND THE RECORD GIVES NO TARGET FIGURE FOR IT**, only the statement that catalyst above 0.1 per cent makes more of the wrong isomer.",
+   "safety": "A hot melt at 213 to 215 C under deep vacuum with a tin catalyst. The hazards are thermal and mechanical rather than reactive: loss of vacuum, melt at temperature and a condenser handling a solid-forming vapour. No pressure relief basis, no catalyst exposure limit and no thermal stability data appears in the source read.",
+   "first_tests": [
+    "Measure optical purity through the whole chain on your own feed, since the record names the mechanism that destroys it and no target for it",
+    "Make prepolymer at 400 and at 2500 and compare cracking rate, because the range spans a factor of six on the step that decides everything downstream",
+    "Run with and without residue recycle and measure the rate, since the published gain is about twenty per cent",
+    "Spike the feed with sodium at 20, 200 and 1000 ppm, the studied range, before assuming your fermentation acid is clean enough"
+   ],
+   "patents": {
+    "note": "One published application read, by Cargill, with legal status shown as ceased - the ceased-document pattern again, where the fullest process window in a family belongs to a document no longer in force. Its worked runs give conversion, vacuum, catalyst loading and temperature; the later examples and any equipment dimensions sit beyond the part of the page read.",
+    "examples": [
+     {
+      "number": "EP 0 623 153 A1",
+      "title": "Continuous process for the manufacture of lactide and lactide polymers",
+      "assignee": "Cargill Inc (CEASED)",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/EP0623153A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep0623153"
+   ]
+  },
+  {
+   "id": "lactide-ring-opening-melt-polymerisation",
+   "name": "Ring-opening melt polymerisation with monomer stripping",
+   "summary": "Melt the cyclic monomer, open the ring with a tin catalyst, stop the reaction with a phosphorus compound before it unzips, and strip the unreacted monomer off in an extruder. The patent read gives the whole sequence with the one number plants actually argue about: residual monomer in parts per million.",
+   "unit_ops": [
+    "monomer melting and drying",
+    "catalysed ring-opening in a melt",
+    "catalyst deactivation by a phosphorus compound",
+    "horizontal reactor finishing",
+    "devolatilisation in a vented extruder",
+    "pelletising or direct spinning"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No plant is named. The published scale is a 50 kg monomer charge polymerised and fed to a horizontal reactor at 10 kg an hour, with a continuous run elsewhere in the document at 6.5 kg an hour.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "waste_typical": 9,
+    "note": "**THE NUMBER THAT MAKES THIS ROUTE WORK IS A POISON ADDED ON PURPOSE: a phosphorus compound at 0.5 to 20 times the catalyst weight, to a tin-to-phosphorus molar ratio of 0.9 or less and preferably 0.05 to 0.8, once molecular weight passes 50,000.** The published effect is direct: 183,000 against 148,000 without it in one pair, 162,000 against 125,000 in another - **about a quarter more chain length from stopping the catalyst rather than from running the reaction longer.** The other defining figure is the stripping duty: the melt leaves the reactor at 5 to 7 per cent unreacted monomer and reaches about 60 to 100 ppm after the vented extruder, **so the devolatiliser removes roughly 99.9 per cent of what is left and the whole product specification rests on that one unit.**"
+   },
+   "strengths": [
+    "Residual monomer is published as a measured figure, about 100 ppm or less, which almost nothing else in this library offers",
+    "Catalyst loading spans 10 to 500 ppm in the worked runs with molecular weights of 150,000 and 155,000, so the route is not sensitive to dose in that range",
+    "The deactivation step raises molecular weight without changing the reaction conditions",
+    "The product can go straight to fibre from the melt: a published spinning run gives 9 g/denier strength and a modulus of 150 g/denier or more"
+   ],
+   "watch_outs": [
+    "Monomer is stripped at 10 to 200 mm Hg from a melt at 140 to 220 C, so the devolatiliser is simultaneously the quality step and the hardest unit to scale",
+    "The melt is taken off for stripping when unreacted monomer is 10 to 50 per cent, a five-fold window on the handover point between two units",
+    "**THE REACTION TIME SPANS 1 TO 30 HOURS IN THE PUBLISHED RANGE**, which is not an operating instruction but the span of what the route can be made to do",
+    "Thermal stability is tested at 190 C for 30 minutes and no decomposition figure is given for longer holds, although a real line holds melt far longer",
+    "Stripped monomer has to be condensed, purified and returned, and the document says nothing about that loop"
+   ],
+   "failure_modes": [
+    "Deactivator added too early or too late, so the chain either stops short or unzips in the finisher",
+    "Residual monomer out of specification, which plasticises the product and hydrolyses in service",
+    "Molecular weight lost in the extruder from heat and shear at 140 to 220 C",
+    "Water in the monomer, which caps the chain before the catalyst can build it",
+    "Discolouration and decomposition on a long melt hold, which the published 30-minute test does not cover"
+   ],
+   "control": "Molecular weight during the reaction, then residual monomer after stripping. Published window: 120 to 180 C with 140 to 160 preferred, tin octylate at 0.0001 to 5 per cent with 0.005 to 0.05 preferred, deactivator at a tin-to-phosphorus molar ratio of 0.05 to 0.8 added above 50,000 molecular weight, stripping at 10 to 200 mm Hg, extruder barrels at 140 to 220 C. **BOTH CONTROLLED VARIABLES ARE LABORATORY MEASUREMENTS, SO THE LOOP CLOSES IN HOURS AND THE LINE RUNS ON TEMPERATURE AND PRESSURE IN THE MEANTIME.**",
+   "safety": "A hot melt under vacuum with a tin catalyst and an added phosphorus compound. The hazards are thermal degradation, melt handling at up to 220 C and a vacuum system carrying a condensable that solidifies. The source read states a heat decomposition test at 190 C for 30 minutes and no decomposition onset, no relief basis and no catalyst exposure limit.",
+   "first_tests": [
+    "Vary the addition point of the deactivator around 50,000 molecular weight and measure the final chain length, because that is where the published quarter of the molecular weight comes from",
+    "Measure residual monomer into and out of your own devolatiliser, since the route's whole specification sits across that one unit",
+    "Hold the melt at 190 C for 30, 60 and 120 minutes and measure degradation, because the published test stops at 30",
+    "Close the loop on stripped monomer, which the document never describes"
+   ],
+   "patents": {
+    "note": "One patent read, expired, with worked runs at 50 kg charge and 10 kg an hour and the rarest figure in the family - residual monomer in parts per million. The deactivation examples publish both the treated and the untreated molecular weight, which is why the gain can be quoted as a measurement rather than a claim. The later examples sit beyond the part of the page read.",
+    "examples": [
+     {
+      "number": "US 5,770,682 A",
+      "title": "Method for producing polylactic acid",
+      "assignee": "Shimadzu Corporation (EXPIRED - LIFETIME)",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5770682A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us5770682",
+    "ep0623153"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making PHA and the product has to be melt processed or spun",
+   "prefer": "surfactant-pretreatment-short-digestion",
+   "why": "It is the only route read that reaches 99 per cent purity with 96 per cent of the chain intact, in sixteen minutes. Budget for it: recovery is about 74 to 75 per cent against 90 to 95 for digestion alone, so a quarter of the product buys the chain length."
+  },
+  {
+   "if": "You are making PHA for a low-specification use and cost per tonne is what matters",
+   "prefer": "hypochlorite-digestion-recovery",
+   "why": "No solvent, no pressure, 90 to 100 per cent purity and the conditions for each level are published. Read the table before choosing a time: every point of purity costs molecular weight, and running at 0 C instead of ambient buys retention for the price of refrigeration."
+  },
+  {
+   "if": "Chain length must be preserved and the plant can carry a flammable solvent inventory",
+   "prefer": "ketone-extraction-water-precipitation",
+   "why": "The most completely specified recovery window in the family. Size the plant on the solvent, not the vessel: at least five and preferably ten to twenty parts solvent per part of polymer. And measure purity yourself, because the patent reports recovery and never purity."
+  },
+  {
+   "if": "You are choosing between a fill-and-draw and a continuous fermentation",
+   "prefer": "nutrient-limited-phb-fermentation",
+   "why": "The same document gives both. Continuous holds the same 71 per cent polymer fraction at 16.5 g/l of cells against 39 to 51.3 g/l fill-and-draw, and every downstream unit is sized on concentration, not rate."
+  },
+  {
+   "if": "You are building PLA and deciding where to spend engineering effort",
+   "prefer": "prepolymer-route-to-lactide",
+   "why": "The monomer decides the polymer. Conversion of about 72 to 73 per cent makes the recycle loop the plant, and catalyst above 0.1 per cent tin oxide makes more of the wrong isomer - an optical purity loss no downstream step can undo."
+  },
+  {
+   "if": "You have clean monomer and need a product specification you can defend",
+   "prefer": "lactide-ring-opening-melt-polymerisation",
+   "why": "It is the one route here with a published residual monomer figure, about 100 ppm or less from a melt leaving the reactor at 5 to 7 per cent. Add the phosphorus deactivator above 50,000 molecular weight: the published gain is about a quarter more chain length for no change in conditions."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Molecular weight out of the fermenter",
+   "why_thin": "**THE FERMENTATION RECORD PUBLISHES ELEVEN RUNS WITH DRY CELL WEIGHT, POLYMER FRACTION, TIME AND SUBSTRATE YIELD AND NOT ONE MOLECULAR WEIGHT.** Every recovery route in this family is judged on how much chain it preserves, and nobody states what chain the vessel delivered in the first place, so the baseline for the entire downstream comparison is missing.",
+   "source": "us4957861"
+  },
+  {
+   "idea": "Purity out of a solvent extraction",
+   "why_thin": "**THE MOST COMPLETELY SPECIFIED RECOVERY PATENT IN THE FAMILY REPORTS RECOVERY OF ABOUT 80 TO 85 PER CENT AND NO PURITY FIGURE AT ALL** - no purity, no molecular weight, no residual solvent. The step exists to deliver a clean polymer and its own defining document never measures cleanliness, while the hypochlorite patent next to it tabulates purity against eight variables.",
+   "source": "us7378266"
+  },
+  {
+   "idea": "Energy per tonne of biopolymer",
+   "why_thin": "The tenth family running with no energy figure, and here it is the decisive cost. Drying biomass below 25 per cent water, distilling ten to twenty parts of solvent per part of product, evaporating 85 per cent water out of a fermentation acid and holding a melt under deep vacuum are all energy-dominated, and not one source read states a duty, a steam rate or a kilowatt-hour.",
+   "source": "us7378266"
+  },
+  {
+   "idea": "What the chlorinated effluent costs",
+   "why_thin": "Hypochlorite is used at 3 to 35 parts per part of non-polymer biomass at 1 to 4 per cent solids, so the route makes far more alkaline chlorinated water than polymer. **NO SOURCE READ CHARACTERISES THAT EFFLUENT, NAMES A TREATMENT ROUTE OR PUTS A COST ON IT**, although it is the reason the solvent route exists at all.",
+   "source": "us5110980"
+  },
+  {
+   "idea": "Optical purity as a stated target",
+   "why_thin": "The lactide record names the mechanism that destroys optical purity - catalyst above 0.1 per cent tin oxide raising the meso isomer - and never states a target value for the monomer or the polymer. **THE PROPERTY THAT DECIDES CRYSTALLINITY, MELTING POINT AND WHETHER THE RESIN RUNS ON EXISTING MACHINERY IS DISCUSSED ONLY AS SOMETHING THAT GETS WORSE.**",
+   "source": "ep0623153"
+  },
+  {
+   "idea": "Changeover and the first-pass yield of a bio-based resin on fossil-resin machinery",
+   "why_thin": "The family's whole premise is a resin that must run on equipment built for something else, and not one source read states a changeover time, a purge quantity, a start-up waste figure or a first-pass yield on a converting line. The sixth family in a row with no changeover number.",
+   "source": "us5770682"
+  }
+ ],
+ "source_list": {
+  "us4957861": {
+   "title": "Process for the biotechnological preparation of poly-D-(-)-3-hydroxybutyric acid (US 4,957,861 A)",
+   "publisher": "Petrochemie Danubia Ges mbH, via Google Patents",
+   "year": 1990,
+   "date": "1990-09-18",
+   "url": "https://patents.google.com/patent/US4957861A/en"
+  },
+  "us7378266": {
+   "title": "Process for the solvent-based extraction of polyhydroxyalkanoates from biomass (US 7,378,266 B2)",
+   "publisher": "Meredian Inc, via Google Patents",
+   "year": 2008,
+   "date": "2008-05-27",
+   "url": "https://patents.google.com/patent/US7378266B2/en"
+  },
+  "us5110980": {
+   "title": "Separation of poly-beta-hydroxyalkanoic acid from microbial biomass (US 5,110,980 A)",
+   "publisher": "Ecole Polytechnique, via Google Patents",
+   "year": 1992,
+   "date": "1992-05-05",
+   "url": "https://patents.google.com/patent/US5110980A/en"
+  },
+  "ep0623153": {
+   "title": "Continuous process for the manufacture of lactide and lactide polymers (EP 0 623 153 A1)",
+   "publisher": "Cargill Inc, via Google Patents",
+   "year": 1994,
+   "date": "1994-11-09",
+   "url": "https://patents.google.com/patent/EP0623153A1/en"
+  },
+  "us5770682": {
+   "title": "Method for producing polylactic acid (US 5,770,682 A)",
+   "publisher": "Shimadzu Corporation, via Google Patents",
+   "year": 1998,
+   "date": "1998-06-23",
+   "url": "https://patents.google.com/patent/US5770682A/en"
+  }
+ }
+}

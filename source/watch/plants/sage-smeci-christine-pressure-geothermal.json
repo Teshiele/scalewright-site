@@ -1,0 +1,67 @@
+{
+ "slug": "sage-smeci-christine-pressure-geothermal",
+ "name": "Sage Geosystems pressure geothermal plant at San Miguel",
+ "org": "Sage Geosystems, with San Miguel Electric Cooperative Inc.",
+ "tech": "Pressure geothermal: a hot dry rock well is fracture-stimulated and used as a pressurised store, so the same well generates power and holds energy for several hours",
+ "sector": "geothermal",
+ "country": "United States",
+ "place": "Christine, Atascosa County, Texas",
+ "lat": 28.81,
+ "lon": -98.5,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "3 MW with 4 to 6 hours of storage, as reported by POWER Magazine. No well depth, no injection pressure, no round-trip efficiency and no capital cost have been published in either source.",
+ "target": "Intermittent sale of power into the ERCOT grid while the company moves to a larger project in Nevada, where it expects to start producing electricity in 2027 and reach full-scale production in 2028",
+ "watch": [
+  "scale-physics",
+  "unit-economics",
+  "ramp-up",
+  "timing",
+  "market"
+ ],
+ "why": "The first commercial-scale deployment of the company's pressure geothermal process, and Canary Media reports it as the third enhanced geothermal system ever to connect to the United States grid - after Ormat's 2013 Desert Peak demonstration, which no longer produces, and Fervo Energy's 3.5 MW plant in Nevada. It matters because pressure geothermal does not depend on finding a permeable reservoir or on a steady heat flow: the well is used as a store. That makes the first plant a test of whether a stimulated well holds pressure well enough to be dispatched, which is a different question from whether it is hot enough.",
+ "updates": [
+  {
+   "date": "2025-09-02",
+   "status": "commissioning",
+   "text": "POWER Magazine reported the SMECI Well #1 pressure geothermal pilot as built and commissioned and ready to store, rated 3 MW with 4 to 6 hours of storage, at Christine in Atascosa County about an hour south of San Antonio. Drilling, fracture stimulation, surface installation and commissioning were complete by August 2025, twelve months from funding approval, with grid interconnection still pending and slated for December 2025. The article calls it the first commercial-scale deployment of the company's Pressure Geothermal System. No well depth and no cost are stated.",
+   "src": [
+    "powermag-sage-2025"
+   ]
+  },
+  {
+   "date": "2026-08-19",
+   "status": "operating",
+   "text": "Canary Media reported the plant running since April and grid-connected for more than 120 days, selling power intermittently into the Texas grid with no named offtaker for the pilot. It describes the site as on San Miguel Electric Cooperative land beside a coal-fired plant, calls it the third enhanced geothermal system to connect to the United States grid, and reports the company expecting to drill at an Ormat site in Nevada later in 2026, produce electricity in 2027 and reach full-scale production in 2028. No output in megawatt hours, no availability and no cost figure are given.",
+   "src": [
+    "canary-sage-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "powermag-sage-2025",
+   "title": "Geothermal Breakthrough in South Texas Signals New Era for ERCOT",
+   "publisher": "POWER Magazine",
+   "date": "2025-09-02",
+   "url": "https://www.powermag.com/geothermal-breakthrough-in-south-texas-signals-new-era-for-ercot/"
+  },
+  {
+   "id": "canary-sage-2026",
+   "title": "Sage Geosystems' next-generation geothermal plant is online",
+   "publisher": "Canary Media",
+   "date": "2026-08-19",
+   "url": "https://www.canarymedia.com/articles/geothermal/sage-geosystems-next-gen-geothermal-online"
+  }
+ ],
+ "vendor": "The 3 MW rating, the 4 to 6 hours of storage, the first commercial-scale claim and the Nevada schedule are the company's own, reported by the trade press. Neither source publishes an output figure, a well depth, a round-trip efficiency or a capital cost, so nothing here says what the energy costs.",
+ "seats": {
+  "investor": "A 3 MW plant with no named offtaker, selling intermittently into ERCOT. There is no published cost and no published output, so there is no revenue line to model yet.",
+  "board": "Twelve months from funding approval to commissioned, then about eight more to grid-connected. Ask what the 120 days of grid connection produced before funding the Nevada step.",
+  "cto-founder": "Pressure geothermal swaps reservoir risk for the question of whether a stimulated well holds pressure. This is the first commercial answer rather than a modelled one.",
+  "engineer": "One well doing two jobs, generation and storage, with 4 to 6 hours of duration claimed and no injection pressure or cycle count published anywhere.",
+  "scientist": "Fracture-stimulated rock used as a pressure vessel is being measured against field data at commercial scale for the first time.",
+  "policy": "The third enhanced geothermal system ever connected to the United States grid, and the first of this kind, in a market with no capacity payment for it."
+ },
+ "checked": "2026-12-19"
+}

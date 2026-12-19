@@ -79,6 +79,12 @@
  ],
  "sources": [
   {
+   "title": "The SPARC Toroidal Field Model Coil Program",
+   "publisher": "Hartwig et al., MIT Plasma Science and Fusion Center and Commonwealth Fusion Systems (IEEE Transactions on Applied Superconductivity special issue, preprint)",
+   "date": "2023-08",
+   "url": "https://arxiv.org/pdf/2308.12301"
+  },
+  {
    "title": "MIT-designed project achieves major advance toward fusion energy",
    "publisher": "MIT News",
    "date": "2021-09-08",
@@ -91,6 +97,9 @@
    "url": "https://www.ans.org/news/tag-high-temperature superconductors"
   }
  ],
- "checked": "2026-12-15",
- "gate_note": "The key component was proven at full scale before the test machine was built."
+ "checked": "2026-12-18",
+ "gate_note": "The key component was proven at full scale before the test machine was built.",
+ "metrics": {
+  "note": "The TFMC reached 20.1 T peak field on conductor against a 20 T design objective, at 40.5 kA terminal current, in two test campaigns run August to October 2021; the magnet is about 1.9 m by 2.9 m and 10,058 kg, of which the winding pack is 5,113 kg, and it used 270 km of REBCO tape. The programme ran about three years from the start of the MIT-CFS collaboration in June 2018 to the autumn 2021 tests. Joint resistances measured 0.5 to 2.0 nanoohm at 20 K. An intentional open-circuit quench at 31.5 kA caused localised thermal damage concentrated in one pancake, which some models had predicted. No cost is coded: the paper gives no project cost and states only that the average REBCO tape cost per metre fell by almost 40 per cent over the programme. The team describes the coil as a risk-retirement article that confirmed the electromagnetic performance and validated the cryogenic scheme, and does not claim it proved the SPARC magnet set will work."
+ }
 }

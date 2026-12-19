@@ -1,0 +1,103 @@
+{
+ "slug": "melt-and-marble-precision-fat",
+ "title": "A grant to go from pilot to demo that closed with the demo still a plan",
+ "org": "Melt&Marble AB",
+ "tech": "Precision fermentation of yeast engineered to make structured animal-like fats for meat and dairy alternatives",
+ "sector": "synbio",
+ "country": "Sweden",
+ "years": "2024–2026",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "timing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "money",
+  "customers",
+  "ip"
+ ],
+ "summary": "A European Innovation Council Accelerator grant of just under EUR 2.5m was awarded for one job: take a fermentation-derived fat from pilot scale to demonstration scale. The project was signed in December 2024, ran twenty-one months and is recorded as closed. Its own public reporting says the strain and bioprocess targets were met ahead of schedule, and in the same breath still describes demonstration scale as a goal rather than a result. The record is a clean picture of what a pilot-to-demonstration gate looks like from outside: the biology is reported as finished and the scale step is not.",
+ "timeline": [
+  [
+   "16 December 2024",
+   "The grant agreement is signed."
+  ],
+  [
+   "1 January 2025",
+   "The project starts, with the product already at pilot scale and demonstration scale as the stated aim."
+  ],
+  [
+   "During the project",
+   "The reporting records the strain and bioprocess targets met ahead of schedule, application tests in meat alternatives, dairy alternatives, chocolate confectionery and bakery, ten granted patents and two pending across five families, and a joint development agreement signed with an unnamed large food company."
+  ],
+  [
+   "30 September 2026",
+   "The project ends. The public record still lists scaling and validating under operational conditions, US regulatory approval and customer contracts as next-phase goals."
+  ]
+ ],
+ "lessons": [
+  "Strain and bioprocess targets being met is not the same as the scale step being taken, and a report can state both at once.",
+  "A grant written to fund one scale step can close with that step still described as a plan, and nothing in the public record flags it as a miss.",
+  "A joint development agreement with an unnamed partner is a signal of interest and not of volume, price or a contract.",
+  "Patent count grows faster than capacity, and it is the easier number to publish."
+ ],
+ "questions": [
+  "What fermenter volume are we actually running at today, and what did we run at a year ago?",
+  "If the biology hit its targets ahead of schedule, what consumed the time?",
+  "Does the joint development agreement commit anyone to a volume, or only to work?",
+  "What has to be true before the next raise is a demonstration plant rather than more pilot work?"
+ ],
+ "lesson": "Strain and bioprocess targets being met is not the same as the scale step being taken, and a report can state both at once.",
+ "chapters": [
+  2,
+  3,
+  10
+ ],
+ "tools": [
+  "scorecard",
+  "decision-paper"
+ ],
+ "keywords": [
+  "precision fermentation",
+  "animal fat",
+  "yeast",
+  "pilot scale",
+  "demonstration scale",
+  "EIC Accelerator",
+  "alternative protein",
+  "technology readiness level",
+  "joint development agreement",
+  "Sweden"
+ ],
+ "sources": [
+  {
+   "title": "Harnessing the immense potential of precision fermentation to produce animal fats for the next generation of meat and dairy alternatives (project 101188773)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2026-11-07",
+   "url": "https://cordis.europa.eu/project/id/101188773"
+  },
+  {
+   "title": "Project 101188773: reporting",
+   "publisher": "CORDIS, European Commission",
+   "date": "2026-02-03",
+   "url": "https://cordis.europa.eu/project/id/101188773/reporting"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "The grant's whole purpose was the pilot-to-demonstration step, from technology readiness level 5 to 8. The public record reports the pilot scale as reached and the demonstration scale as planned, so the gate is open at the end of the project that was meant to close it.",
+ "metrics": {
+  "public_money": "yes",
+  "note": "EU contribution EUR 2,485,840.00, euros and not converted, so no USD metric is coded. CORDIS lists the total cost as 'No data', so the company's own share of the project is not public and no cost growth can be computed. NO fermenter volume, batch size, titre, yield, production volume or cost per kilogramme appears on either page - the only quantities published are 10 granted and 2 pending patents across 5 families, and a product claim of 40-60 per cent saturated fat against 90 per cent for coconut oil, which is a company claim and not a measured project result. No nameplate value is coded because no demonstration plant exists to have a design rate. The reporting describes no problem, delay or setback of any kind while also leaving the project's central objective unmet, which is why no failure metric can be read from it."
+ }
+}

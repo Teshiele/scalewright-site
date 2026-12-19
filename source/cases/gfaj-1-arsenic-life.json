@@ -30,6 +30,10 @@
    "Science paper and NASA news conference claim arsenic in place of phosphorus."
   ],
   [
+   "2011 (NASA report)",
+   "The funding institute's own annual report records that the work drew “intense interest, excitement and controversy”, that the debate was over whether arsenic substitution was plausible at all and whether the data were sufficient, and that the matter “remains controversial and unresolved”, with several groups trying to reproduce it."
+  ],
+  [
    "2011",
    "Technical comments published, one raising contamination."
   ],
@@ -45,12 +49,14 @@
  "lessons": [
   "The cheapest check is the control that removes the thing you are claiming is unnecessary: grow it with no phosphorus at all.",
   "Announcing a result through a press conference sets the pace of the correction, not the pace of the science.",
-  "A disputed result can sit in the literature for over a decade; do not treat 'not retracted' as 'confirmed'."
+  "A disputed result can sit in the literature for over a decade; do not treat 'not retracted' as 'confirmed'.",
+  "The funder's own annual report can be the first place a disputed result is called unresolved in writing, and it names the laboratories that did the work when the paper's institution does not."
  ],
  "questions": [
   "What is the control that would kill this claim, and have we run it?",
   "Could contamination or a trace impurity account for the whole effect?",
-  "Are we committing money on a result that only one laboratory has produced?"
+  "Are we committing money on a result that only one laboratory has produced?",
+  "What does the body that paid for this work say about it in its own reporting, rather than in its press release?"
  ],
  "lesson": "A result only one laboratory can produce is a hypothesis, however it was announced.",
  "chapters": [
@@ -73,6 +79,12 @@
  ],
  "sources": [
   {
+   "title": "NASA Astrobiology Institute 2011 Annual Science Report, Arizona State University team executive summary (reporting period September 2010 to August 2011)",
+   "publisher": "NASA Astrobiology Institute",
+   "date": "2011",
+   "url": "https://astrobiology.nasa.gov/nai/annual-reports/2011/asu/executive-summary/index.html"
+  },
+  {
    "title": "Arsenic-Life Discovery Debunked-But \"Alien\" Organism Still Odd",
    "publisher": "National Geographic",
    "date": "2012-07-10",
@@ -86,5 +98,8 @@
   }
  ],
  "checked": "2026-12-16",
- "gate_note": "Decided at the bench: independent growth experiments removed the claim within two years, though the paper stood for fifteen."
+ "gate_note": "Decided at the bench: independent growth experiments removed the claim within two years, though the paper stood for fifteen.",
+ "metrics": {
+  "note": "A PRIMARY AGENCY RECORD WAS ADDED ON 19 DEC 2026 and it is the funder writing about its own grantee: the NASA Astrobiology Institute's 2011 annual science report for the Arizona State University team, covering September 2010 to August 2011. It states where the work was actually done - the experimental and field work in Ron Oremland's laboratory at the US Geological Survey in Menlo Park, with some inorganic elemental analyses in Ariel Anbar's laboratory at ASU - and that the hypothesis had been published by Wolfe-Simon, Anbar and Davies in 2009, a year before the result. It records that technical comments and responses were published alongside the print version in Science in mid-2011 and that the matter \"remains controversial and unresolved\", while several groups worked to reproduce or extend it. IT STATES NO FUNDING AMOUNT, no grant number and no cost of any kind, so no money is coded; this case has no plant, no capital and no output to measure."
+ }
 }

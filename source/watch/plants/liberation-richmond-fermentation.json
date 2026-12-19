@@ -19,7 +19,7 @@
   "financing",
   "market"
  ],
- "why": "The first purpose-built commercial precision fermentation plant in the United States built to sell capacity rather than to make one company's own product. Precision fermentation start-ups have been stuck renting pharmaceutical fermenters that were never designed for food-grade economics, so this plant is the sector's test of whether purpose-built capacity closes that gap. It is also a clean public record of schedule slip: commercial production was expected at the end of 2024 and was still ahead of the plant in January 2026.",
+ "why": "The first purpose-built commercial precision fermentation plant in the United States built to sell capacity rather than to make one company's own product. Precision fermentation start-ups have been stuck renting pharmaceutical fermenters that were never designed for food-grade economics, so this plant is the sector's test of whether purpose-built capacity closes that gap. It is also a clean public record of schedule slip: commercial production was expected at the end of 2024 and was still ahead of the plant in January 2026. MERGED FROM A DUPLICATE RECORD (liberation-richmond-precision-fermentation) CREATED 19 DEC 2026 AND DELETED THE SAME DAY; the duplicate's Vivici source and update are carried here.",
  "updates": [
   {
    "date": "2023-07-10",
@@ -28,6 +28,14 @@
    "src": [
     "md-groundbreaking"
    ]
+  },
+  {
+   "date": "2025-05-07",
+   "status": "building",
+   "src": [
+    "liberation-vivici"
+   ],
+   "text": "The company announces Vivici as the first customer at Richmond and describes the site as its first commercial-scale, purpose-built precision fermentation facility, with 600,000 litres of fermentation capacity and a fully dedicated downstream process. The release says the plant is in the late stages of construction and that commercial production begins in 2026, with no month or day. Vivici's committed volume, the purchase terms and the expected output of Vivitein BLG are all unstated."
   },
   {
    "date": "2026-01-21",
@@ -47,6 +55,13 @@
    "url": "https://www.manufacturingdive.com/news/liberation-labs-breaks-ground-richmond-indiana-precision-fermentation-plant/685644/"
   },
   {
+   "id": "liberation-vivici",
+   "title": "Liberation Labs announces manufacturing partnership with Vivici",
+   "publisher": "Liberation Labs, via GlobeNewswire and BioSpace",
+   "date": "2025-05-07",
+   "url": "https://www.biospace.com/press-releases/liberation-labs-announces-manufacturing-partnership-with-vivici"
+  },
+  {
    "id": "vg-nears",
    "title": "Liberation Bioindustries Restructures Leadership as Indiana Facility Nears Completion",
    "publisher": "vegconomist",
@@ -63,5 +78,5 @@
   "scientist": "Titre, yield and productivity are not published, so a strain that works in the lab cannot be matched to this plant's economics from public data alone.",
   "policy": "A first-of-a-kind contract fermentation plant is shared infrastructure for many small firms. Its schedule, not its groundbreaking, is what decides whether those firms can scale at home."
  },
- "checked": "2026-12-17"
+ "checked": "2026-12-19"
 }

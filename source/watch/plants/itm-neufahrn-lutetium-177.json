@@ -1,0 +1,67 @@
+{
+ "slug": "itm-neufahrn-lutetium-177",
+ "name": "ITM NOVA Neufahrn lutetium-177 production site",
+ "org": "ITM Isotope Technologies Munich SE",
+ "tech": "Non-carrier-added lutetium-177 production and radiopharmaceutical manufacture for targeted radionuclide therapy",
+ "sector": "medtech",
+ "country": "Germany",
+ "place": "Neufahrn, near Freising and Munich",
+ "lat": 48.3167,
+ "lon": 11.6667,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Described as the world's largest production site for lutetium-177, in about 7,000 square metres, with clean rooms, laboratories and offices for up to 200 people. NO ABSOLUTE CAPACITY IS PUBLISHED in either dated source, only a tenfold increase once fully operational.",
+ "target": "A tenfold increase in supply to clinics, partners and ITM's own pipeline once the facility is fully operational, which is a company statement and not a measured figure.",
+ "watch": [
+  "ramp-up",
+  "quality",
+  "policy",
+  "partner",
+  "market"
+ ],
+ "why": "A medical isotope is a plant problem disguised as a pharmaceutical one: lutetium-177 has a half-life measured in days, so every dose is made, released and shipped against a clock, and the only way to supply a therapy at scale is to build the production site before the therapy has the volume to fill it. This is the largest such site anywhere by its own account and a first of its kind at that scale, on a named site, with dated reporting at both the opening and the production licence. It is also the clearest example on this map of a plant whose capacity is published only as a multiple: the two dated sources between them give a floor area, a headcount ceiling and a tenfold claim, and no curies, no doses and no batches a year.",
+ "updates": [
+  {
+   "date": "2023-06-16",
+   "status": "building",
+   "text": "The site at the NOVA Neufahrn industrial park was announced as open, described as the world's largest production site for lutetium-177, with about 7,000 square metres of clean rooms, laboratories and offices for up to 200 employees. First test runs were planned within the following few months and final official approvals were expected the next year, so the opening was of the building and not of production. No investment figure and no absolute capacity were given.",
+   "src": [
+    "cen-open"
+   ]
+  },
+  {
+   "date": "2024-01-09",
+   "status": "operating",
+   "text": "ITM was reported to have received the material licence to produce lutetium-177 at the NOVA facility, described as regulatory approval to begin production. The report names no issuing authority, states no capacity, no floor area, no headcount and no production start date, so the licence is dated and what it permits in volume is not.",
+   "src": [
+    "ans-licence"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "cen-open",
+   "title": "World's largest production site for lutetium-177 starts up near Munich",
+   "publisher": "Chemical Engineering",
+   "date": "2023-06-16",
+   "url": "https://chemengonline.com/worlds-largest-production-site-for-lutetium-177-starts-up-near-munich"
+  },
+  {
+   "id": "ans-licence",
+   "title": "Germany's ITM receives material license to produce Lu-177",
+   "publisher": "American Nuclear Society",
+   "date": "2024-01-09",
+   "url": "https://www.ans.org/news/article-5669/germanys-itm-receives-material-license-to-produce-lu177"
+  }
+ ],
+ "vendor": [],
+ "seats": {
+  "investor": "Capacity here is published as a tenfold increase and never as curies or doses a year, so there is no number to model revenue against. Ask for the absolute figure before using this site as evidence of supply.",
+  "board": "The building opened in June 2023 and the licence to produce came in January 2024. Seven months between a ribbon and permission to make anything is the gap a board should plan for on any licensed plant.",
+  "cto-founder": "The site was opened before the therapy pipeline could fill it, which is the normal shape for a short half-life product: the plant has to exist before the demand does.",
+  "engineer": "About 7,000 square metres and room for up to 200 people, with no throughput stated. A floor area and a headcount are not a capacity, and nothing here tells you the batch size.",
+  "scientist": "Non-carrier-added lutetium-177 made at the largest published scale. The dated record gives no specific activity, no purity and no yield, so the chemistry that matters most is not in the public account.",
+  "policy": "A national regulator's material licence was the gate between an open building and a producing plant, and the dated report names neither the authority nor what the licence permits in volume."
+ },
+ "checked": "2026-12-19"
+}

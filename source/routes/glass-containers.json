@@ -1,0 +1,679 @@
+{
+ "family": "glass-containers",
+ "title": "Glass container forming",
+ "challenge": "Form and anneal containers continuously, where a mould change costs a shift and a cooling fault costs the lot.",
+ "industries": [
+  "beverages",
+  "food",
+  "wine and spirits",
+  "pharmaceutical packaging",
+  "cosmetics",
+  "beer",
+  "preserves"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "A container plant is three plants in series that run on different clocks and cannot be stopped independently. The furnace is a decade-long commitment that makes glass continuously whether or not anyone wants it; the forming machine is a dozen small plants each running its own cycle a few seconds long; the lehr is a slow thermal curve that can undo both. Nothing can be held between them, so every decision is made against a furnace that is still pouring. That is why the failures in this family are so specific. A melting fault puts unmelted batch and bubbles into glass that no forming adjustment can recover. A forming fault appears as glass in the wrong part of the wall, which is a strength problem that only shows up after the container has been handled. A lehr fault leaves stress that no inspection catches until a bottle breaks somewhere else. And the whole industry is pushed in one direction, towards lighter containers, which makes the walls thinner and the strength problem sharper at every one of those three stages at once. The routes below are grouped that way: the forming routes, which decide where the glass goes; the surface and thermal routes, which decide whether it survives being handled; and the melting routes, which decide what the other two are given to work with.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "blow-and-blow-forming",
+   "name": "Blow and blow on an individual section machine",
+   "summary": "Drop a sheared gob into an inverted blank mould, settle-blow it down onto the neck ring to form the finish first, counter-blow a bubble back up through the finish to make the parison, invert it into the blow mould and blow it out to the container. The finish is made by pressing against the neck ring before any of the body exists, which is why this route owns the containers whose opening has to seal or hold a cork.",
+   "unit_ops": [
+    "gob delivery and loading",
+    "settle blow onto the neck ring",
+    "counter blow of the parison",
+    "invert to the blow mould",
+    "reheat during transfer",
+    "final blow",
+    "takeout and dead plate cooling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for narrow-neck containers for most of the twentieth century, and still the route the Owens-Brockway patent names as the usual process for cork-finish wine bottles, because the finish interior it leaves lets a cork be drawn with an Ah-So puller.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "Mature machinery with a very well mapped cycle, and the risk sits in glass distribution rather than in whether the route works. Waste: rejected ware returned to the furnace as cullet, so material loss is low but the energy spent on a rejected bottle is gone.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Makes the finish first and against a ring, which is why it keeps the sealing surfaces of cork and crown finishes",
+    "Tolerant of gob weight variation compared with pressing, because no plunger has to find room",
+    "Runs the widest range of container shapes on one machine type",
+    "Decades of published cycle practice and spare parts everywhere"
+   ],
+   "watch_outs": [
+    "Glass distribution is set by the counter blow and the reheat, both of which drift with mould temperature",
+    "The parison is thicker than a pressed one for the same container weight, so lightweighting stops earlier on this route",
+    "Every section runs its own cycle, so a twelve-section machine is twelve small plants that have to agree",
+    "Mould temperature is the hidden variable: the cooling patents in this family are written because overheated moulds make glass stick and stop producing good ware"
+   ],
+   "failure_modes": [
+    "Uneven wall thickness showing as a thin shoulder or a heavy base",
+    "Settle wave or a visible seam at the finish from a mistimed settle blow",
+    "Glass sticking to an overheated blank mould",
+    "Section-to-section weight spread that defeats a single inspection setting"
+   ],
+   "control": "The levers are the settle blow and counter blow timings and pressures, the reheat allowed during invert, and mould cooling. The published record in this family is about the last of these: Emhart's mould cooling patent states the problem plainly, that moulds overheat from contact with hot glass, that glass then sticks and good articles are not produced, and that the mould support must be kept from overheating too. It gives no temperature, pressure or flow figure for any of it.",
+   "safety": "Molten glass at bath temperatures of about 1,425 to 1,540 degrees C (2,600 to 2,800 degrees F for bottle glass in the Air Reduction patent) delivered as free-falling gobs, compressed air, fast-moving mechanisms with crushing points, and radiant heat at the forming line.",
+   "patents": {
+    "note": "The forming patents in this family claim the finish geometry and the mould thermal path, not the chemistry. Nothing here is a composition claim.",
+    "examples": [
+     {
+      "number": "US 8,701,444 B2",
+      "title": "Plunger and parison mold assembly for a narrow-neck press-and-blow wine bottle",
+      "assignee": "Owens-Brockway Glass Container Inc.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8701444"
+     }
+    ]
+   },
+   "first_tests": [
+    "Weigh and section ware from every section separately before judging any setting change",
+    "Map wall thickness around and up the container, not at one point",
+    "Run the cork or closure test on the finish, because that is what this route is chosen for",
+    "Hold the gob weight deliberately high and low and see which defects appear first"
+   ],
+   "sources": [
+    "obglass-nnpb-plunger",
+    "airco-oxyfuel-melting"
+   ]
+  },
+  {
+   "id": "narrow-neck-press-and-blow",
+   "name": "Narrow neck press and blow",
+   "summary": "Press the parison with a long thin plunger inside the blank mould instead of blowing it, then blow the pressed parison out in the blow mould. Pressing controls the glass distribution directly, so the same container can be made lighter; the price is that the plunger has to fit, which makes gob weight and plunger geometry into process variables they never were on blow and blow.",
+   "unit_ops": [
+    "gob delivery and loading",
+    "plunger press of the parison",
+    "plunger withdrawal and settle",
+    "invert to the blow mould",
+    "reheat",
+    "final blow",
+    "takeout"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route the industry moved to for lightweight narrow-neck containers. The Northup patent records that before it, pressing rarely went below a 38 mm finish, and claims 26 mm crown and 28 mm thread finishes; the Owens-Brockway patent is written to take it into cork-finish wine bottles, which blow and blow still held.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "The route is commercial and widely run, but moving a given container onto it is a real development job: the plunger, the neck ring and the gob weight window all have to be found together. Waste: rejects to cullet during the plunger development, which can be a long run of bottles.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Direct control of glass distribution, which is what makes lightweighting possible at all",
+    "Lower container weight for the same performance than blow and blow",
+    "Northup's arrangement makes plunger volume constant by extending it before the gob is loaded, which he says lets the process tolerate gob weight variation and supports triple and quadruple gob operation",
+    "Patent-documented geometry: plunger body taper not more than 2.0 degrees, with a transition portion of at least 4 and preferably 4 to 6 degrees"
+   ],
+   "watch_outs": [
+    "Gob weight tolerance is the central problem the Northup patent is written against: too much glass over-presses and leaves a rough seam on the finish, too little leaves the glass unconfined so pressing fails",
+    "Plunger penetration varied cycle to cycle in the prior art, which is a defect source that does not exist on blow and blow",
+    "Pressing air is high: above 80 psig, normally 80 to 250, with 160 psig used for a 26 or 28 mm finish in the patent's own example",
+    "The finish interior is the weak point for cork containers, which is the whole subject of the Owens-Brockway plunger claim",
+    "The plunger must occupy at least 15 per cent of the blank mould cavity volume in Northup's claim, so the design space is not free"
+   ],
+   "failure_modes": [
+    "Rough or seamed finish from over-pressing",
+    "Failure to press at all when the gob runs light",
+    "Corkage area surface defects on wine bottles, the failure the 2014 plunger geometry is aimed at",
+    "Plunger wear changing the distribution slowly across a campaign"
+   ],
+   "control": "Set the gob weight window first, then the plunger. The published geometry is specific: first and second plunger portions tapered not more than 2.0 degrees to the axis, with an example at 0.97 and 0.92 degrees, and a transition portion of at least 4 degrees, preferably 4 to 6, most preferably 4.74, with a corkage control depth of about 1.5 inches from the reference surface. Pressing air above 80 psig, normally 80 to 250.",
+   "safety": "As blow and blow, plus a pressing mechanism with high air pressure and a plunger that is hot, heavy and moving on every cycle.",
+   "patents": {
+    "note": "Two generations of claim, forty years apart, both about the plunger: the first makes the process tolerant of gob weight, the second makes the finish interior acceptable for cork.",
+    "examples": [
+     {
+      "number": "US 4,411,681 A",
+      "title": "Method and apparatus for manufacturing glass bottles",
+      "assignee": "Recorded as individual, inventor John D. Northup",
+      "year": 1983,
+      "url": "https://patents.google.com/patent/US4411681"
+     },
+     {
+      "number": "US 8,701,444 B2",
+      "title": "Plunger and parison mold assembly for a narrow-neck press-and-blow wine bottle",
+      "assignee": "Owens-Brockway Glass Container Inc.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8701444"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the gob weight distribution over a long run before choosing a plunger, because the window is the process",
+    "Section pressed parisons, not only finished ware, to see where the glass went",
+    "Test the finish for its actual duty, cork extraction or closure torque, not only for dimension",
+    "Run the plunger to wear and record when distribution starts to move"
+   ],
+   "sources": [
+    "northup-nnpb-gobweight",
+    "obglass-nnpb-plunger"
+   ]
+  },
+  {
+   "id": "wide-mouth-press-and-blow",
+   "name": "Wide mouth press and blow",
+   "summary": "The older pressing route, for jars and wide-finish containers where the plunger is short and fat and fits easily. Mechanically the simplest pressing arrangement in the family and the one that was available long before narrow neck pressing, because the plunger problem that defines the narrow-neck route barely exists here.",
+   "unit_ops": [
+    "gob delivery and loading",
+    "plunger press",
+    "withdrawal",
+    "invert",
+    "reheat",
+    "final blow",
+    "takeout"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for food jars and wide-mouth containers. The Northup patent's background states that prior to his work pressing was rarely applied below a 38 mm finish, which places this route above that size.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "The best-understood pressing route and the one with the fewest unknowns, which is why a new jar is a production problem rather than a development one. Waste: rejects to cullet.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "A short wide plunger is forgiving on gob weight and penetration",
+    "Even glass distribution in the body and base, which is where a jar is loaded in a warehouse",
+    "Fastest route to a consistent heavy base",
+    "Decades of practice above 38 mm finishes"
+   ],
+   "watch_outs": [
+    "The finish is wide, so closure sealing surface flatness becomes the critical dimension instead of the bore",
+    "Thermal shock performance of a jar that will be hot filled or pasteurised is set by the distribution, not by the glass",
+    "Capacity per section is lower for heavy ware, so the machine arithmetic differs from narrow neck",
+    "Mould cooling is still the limiting variable, with the same published silence on numbers"
+   ],
+   "failure_modes": [
+    "Out-of-flat sealing surface giving closure leaks",
+    "Heavy base and thin shoulder from a mistimed press",
+    "Checks at the finish from handling while still hot",
+    "Glass sticking to an overheated blank"
+   ],
+   "control": "The press stroke and dwell, the blank and neck ring temperatures, and the reheat. The published practice in the family gives the pressing air range (above 80 psig, normally 80 to 250) and no dwell, temperature or stroke figure for the wide-mouth case.",
+   "safety": "As the other forming routes: gobs, radiant heat, compressed air and crush points.",
+   "patents": {
+    "note": "The wide-mouth case is the prior art against which the narrow-neck patents are written, so its own claims are old and the useful record is in those backgrounds.",
+    "examples": [
+     {
+      "number": "US 4,411,681 A",
+      "title": "Method and apparatus for manufacturing glass bottles",
+      "assignee": "Recorded as individual, inventor John D. Northup",
+      "year": 1983,
+      "url": "https://patents.google.com/patent/US4411681"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure sealing surface flatness across a full machine cycle, section by section",
+    "Run the actual closure and the actual fill temperature, not a dimensional check",
+    "Section jars for base and shoulder thickness",
+    "Test thermal shock on ware from the worst section, not the best"
+   ],
+   "sources": [
+    "northup-nnpb-gobweight"
+   ]
+  },
+  {
+   "id": "gob-feeder-and-shear-train",
+   "name": "Forehearth, feeder and shear train",
+   "summary": "Condition the glass to forming temperature in the forehearth, extrude it through an orifice with a plunger and tube, and cut it into gobs with shears that then have to be delivered down a scoop, trough and deflector to the right section at the right instant. Everything the forming machine can do is limited by what this train hands it, and the gob is the only product in the plant that is never inspected.",
+   "unit_ops": [
+    "forehearth thermal conditioning",
+    "feeder plunger and tube",
+    "orifice extrusion",
+    "shearing",
+    "gob distribution: scoop, trough, deflector"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal: every container plant has one. The Owens-Brockway shear patent describes three blades per carriage cutting three glass streams, which is a triple gob feeder, and claims internally cooled blades with biasing to limit contact loads between the blade sets.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "Standard equipment, but the thermal homogeneity it delivers is the hardest thing in the plant to prove and the easiest to blame something else for. Waste: the lead ware after every job change, and gobs dumped while the feeder settles.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "One train feeds every section, so a gain here is a gain on the whole machine",
+    "Gob weight, shape and temperature are all adjustable without touching the forming machine",
+    "Internally cooled shear blades are a published answer to blade life and to the shear mark",
+    "Multi-gob operation multiplies output without multiplying machines"
+   ],
+   "watch_outs": [
+    "A cold or hot streak in the forehearth appears as a section-specific defect at the far end of the plant and is routinely misdiagnosed as a mould fault",
+    "Shear marks and cut quality travel all the way to the finished container",
+    "Gob shape, not only weight, decides how the glass loads the blank",
+    "Shear blade cooling is claimed but the published record gives no temperature, flow or cycle-time figure for it"
+   ],
+   "failure_modes": [
+    "Section-specific defects traced back to forehearth temperature profile",
+    "Gob weight drift over a campaign as the orifice ring wears",
+    "Bad shear cuts leaving a visible mark or a tail on the gob",
+    "Mis-delivery to the wrong section or a late arrival that shortens the blank cycle"
+   ],
+   "control": "Forehearth profile, plunger height and stroke, tube rotation, orifice size, shear timing and blade cooling. The Owens-Brockway claim set covers opposed carriages moving toward and away from each other, an internal cooling passage in each blade, and biasing of one blade set against the other to limit contact loads, over 32 claims; it prints no temperature, no cooling flow and no cycle time.",
+   "safety": "Open molten glass at the feeder, shear blades closing at cycle speed, and gobs in free fall. The hazard is thermal and mechanical at once and the area is normally guarded for that reason.",
+   "patents": {
+    "note": "The gob train's patents are mechanical and about the cut, because the cut is the one feature of the gob that shows up in the finished container.",
+    "examples": [
+     {
+      "number": "US 5,772,718 A",
+      "title": "Glass gob shearing apparatus with internally cooled blades and method of shearing employing same",
+      "assignee": "Owens-Brockway Glass Container Inc.",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5772718"
+     }
+    ]
+   },
+   "first_tests": [
+    "Weigh gobs from each stream separately over a long period, not an average",
+    "Photograph gob shape and length, because shape is what loads the blank",
+    "Traverse the forehearth temperature profile and correlate it against defects by section",
+    "Record blade life and shear mark severity together"
+   ],
+   "sources": [
+    "obglass-shear-blades"
+   ]
+  },
+  {
+   "id": "hot-end-coating",
+   "name": "Hot end coating with a tin or titanium precursor",
+   "summary": "Pass the containers, still carrying their heat of formation, through a vapour of a tin or titanium halide between the forming machine and the lehr, so that a thin oxide layer grows on the outside. It is not a decorative coating: it is the anchor for the cold end coating and the first line of defence against the scratches that cost a container most of its strength.",
+   "unit_ops": [
+    "takeout and conveyor transfer",
+    "hot end coating hood",
+    "lehr entry"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal on container lines. The Dart Industries patent describes articles leaving the forming machine at roughly 1,200 to 1,600 degrees F, allowed to drop 100 to 200 degrees before coating begins, with stannic chloride carried in an inert gas, air preferred and argon or helium also named.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "note": "A standard station with standard chemistry, where the risk is in uniformity rather than in whether it works. Waste: precursor that does not deposit leaves the hood as hydrochloric acid and tin oxide dust and has to be scrubbed.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Uses heat the container already has, so no energy is added",
+    "Prevents the scratches, abrasion and checks that the patent names as the cause of lost strength and durability",
+    "Allows higher conveyor speed, which the patent gives as a direct benefit",
+    "Chemistry settled for fifty years and precursors available everywhere"
+   ],
+   "watch_outs": [
+    "The temperature window is the whole process and the published record gives it only as a wide band, roughly 1,200 to 1,600 degrees F at machine exit with a 100 to 200 degree drop allowed",
+    "No coating thickness, gas concentration, time, flow rate or line speed figure appears on the patent read, although every one of them is set on a real line",
+    "Uniform exposure around a container on a moving conveyor is a mechanical problem, not a chemical one",
+    "The by-product is acidic and the hood has to be maintained or the deposit moves"
+   ],
+   "failure_modes": [
+    "Patchy coating leaving bands with no cold end adhesion",
+    "Over-coating causing iridescence or bloom that is a cosmetic reject",
+    "Coating a container too cool to react, so nothing grows",
+    "Hood fouling that slowly starves one side of the line"
+   ],
+   "control": "Container temperature at the hood, precursor feed and carrier gas, and residence under the hood. The one published quantity is the temperature band; the related United Glass patent, which coats during annealing instead, gives spray rates of 3.0 ml per minute per spray with two sprays, 2 ml per minute per gun with four guns, and 10 to 20 ml per minute in one example, with atomising air at 40 psi.",
+   "safety": "Tin and titanium halides hydrolyse to hydrochloric acid in moist air. The hazard is acid mist and corrosion rather than toxicity, and it is managed by extraction.",
+   "patents": {
+    "note": "The hot end claims are about when to coat rather than what to coat with, which is why they read as temperature windows.",
+    "examples": [
+     {
+      "number": "US 3,952,118 A",
+      "title": "Method for hot-end coating of glass containers",
+      "assignee": "Dart Industries Inc.",
+      "year": 1976,
+      "url": "https://patents.google.com/patent/US3952118A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure container surface temperature at the hood, not conveyor air temperature",
+    "Run an abraded pressure test, because untouched strength tells you nothing about the coating's job",
+    "Check coating presence around the full circumference, not at one point",
+    "Test cold end adhesion on the same ware, since that is the layer the hot end coat exists to hold"
+   ],
+   "sources": [
+    "dart-hot-end-coating",
+    "unitedglass-lehr-coating"
+   ]
+  },
+  {
+   "id": "annealing-lehr-and-cold-end-coating",
+   "name": "Annealing lehr with coating applied during annealing",
+   "summary": "Reheat the formed container above its annealing point, hold it, and cool it slowly enough that the stress frozen into the glass during forming is released. The variant claimed here applies a polymer or tin coating inside the lehr instead of at the cold end, so the coating survives the anneal and the surface is protected through the part of the line where containers first touch each other in quantity.",
+   "unit_ops": [
+    "lehr entry",
+    "coating application",
+    "heating above the annealing point",
+    "soak",
+    "controlled cooling",
+    "cold end inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Annealing is universal; coating during annealing is the United Glass claim, which applies the polymer above 450 degrees C, or cools below 450 and then reheats above 550 to anneal, with the examples applying coatings at 500 degrees C.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "Annealing itself is routine; moving the coating into the lehr is the development step, and it stands or falls on whether the coating survives the anneal. Waste: ware rejected for residual stress goes back as cullet, and coating oversprayed in the lehr is lost.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Protects the surface earlier in the line than a cold end coat does",
+    "Published materials and loadings: polymer solutions at 10 to 20 per cent by weight preferred, a 10 per cent tin solution in n-butyl acetate, polyphenylene sulphide and polyimide suspensions at 15 per cent solids, a polybenzoxazole at 7.5 per cent",
+    "Particle size specified at 100 micrometres or less and preferably under 50",
+    "Lubricity is improved, which is what reduces line damage"
+   ],
+   "watch_outs": [
+    "The coating has to survive several minutes above 550 degrees C, which is the constraint that rules most candidate polymers out",
+    "The lubricant step runs at only 100 to 200 degrees C, so there are two very different thermal windows in one machine",
+    "No zone temperature, lehr speed or annealing duration appears on the patent read, although the whole machine is a temperature-against-time curve",
+    "The published results are qualitative: better lubricity and contact angle measurements, with no abrasion or strength number at all"
+   ],
+   "failure_modes": [
+    "Residual stress left in the ware because the cooling curve was too fast at the strain point",
+    "Coating burnt off or discoloured in the anneal",
+    "Coating that passes a lubricity check and fails an abraded pressure test",
+    "Ware damaged between the lehr exit and inspection, after all the protection has been applied"
+   ],
+   "control": "The temperature-against-time curve through the lehr, and for the coated variant the application point within it. The published numbers are the application window (above 450 degrees C, or below 450 then reheated above 550, with examples at 500) and the spray rates and loadings above.",
+   "safety": "Solvent sprays, n-butyl acetate and N-methyl pyrrolidine among them, applied into a hot machine, so the controlling hazard is a flammable solvent near an ignition source with extraction as the control.",
+   "patents": {
+    "note": "The interesting claim here is a timing claim: where in the thermal history the coating is applied, not what the coating is.",
+    "examples": [
+     {
+      "number": "US 4,030,904 A",
+      "title": "Surface coating of glass containers while annealing",
+      "assignee": "United Glass Ltd",
+      "year": 1977,
+      "url": "https://patents.google.com/patent/US4030904"
+     }
+    ]
+   },
+   "first_tests": [
+    "Polariscope every zone change before trusting a lehr curve",
+    "Hold candidate coatings at 550 degrees C for several minutes on glass coupons before putting them on ware",
+    "Run abraded pressure and impact tests, not contact angle alone",
+    "Measure line damage between the lehr and the inspection machines, which is what the coating is for"
+   ],
+   "sources": [
+    "unitedglass-lehr-coating",
+    "emhart-thermal-strengthening"
+   ]
+  },
+  {
+   "id": "post-forming-thermal-strengthening",
+   "name": "Post-forming thermal strengthening in a tempering lehr",
+   "summary": "Take annealed containers, reheat them above the annealing point in a dedicated tempering lehr, then quench the surfaces quickly enough to leave the outside in compression. The point is to make a thin-walled lightweight container strong again, without replacing the forming machines and without chemical strengthening.",
+   "unit_ops": [
+    "container entry from the forming line",
+    "reheat in a four-zone tempering lehr",
+    "shroud, tube and bottom-nozzle quench",
+    "cooling below the strain point",
+    "final cooling and inspection"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Claimed by Emhart Glass in 2014 as a way to strengthen containers without replacing I.S. machines. The patent is specific about equipment and process and does not state that any plant runs it, so treat the performance as a patent claim rather than as operating experience.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "A new machine on the end of a settled line, with a thermal window only a few tens of degrees wide and a quench that has to be uniform around a container that is not a flat plate. Waste: every container that breaks in the quench, plus the energy of a second heat cycle on ware that was already annealed.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "Addresses the real reason lightweighting stalls: thinner walls are weaker and annealing only relieves stress rather than adding strength",
+    "Published surface compression of 20 to 60 MPa with 10 to 30 MPa of buried tension, against an industry reference of about zero for annealed glass",
+    "No change to the forming machines and no chemical strengthening step",
+    "A full published recipe, which is rare for a glass process"
+   ],
+   "watch_outs": [
+    "The thermal window is narrow and close to the glass's own limits: entry at about 500 to 600 degrees C, reheat to 620 to 660 (620 to 680 in the detailed description), against a strain point typically about 532 and an annealing point about 555",
+    "Cooling has to take the container below the strain point to about 400 to 450 degrees C in about 9 to 12.5 seconds for 155 to 284 gram containers, with a target under 15 to 20 seconds",
+    "Quench air is delivered through several devices at once, a shroud at 75 to 150 mbar typically and 75 to 300 mbar per annulus, a cooling tube at about 2.0 plus or minus 0.7 bar with a nozzle at about 2.7 plus or minus 0.7 bar, a stroke to about 180 mm and up to about six oscillations, and a bottom nozzle at about 0.7 bar or 0.34 to 0.69 bar",
+    "No wall thickness and no weight reduction percentage appears on the record read, so the benefit the process exists to deliver is not quantified in it",
+    "The tempering lehr is about 16 ft, four zones from about 600 degrees C at entry to 715 at exit, with 2.5 to 3.5 minutes inside, which is a long time to hold ware near its softening range"
+   ],
+   "failure_modes": [
+    "Containers deforming in the reheat because the window was overshot",
+    "Breakage in the quench where the cooling is not symmetrical",
+    "Buried tension high enough that a later impact fails catastrophically rather than locally",
+    "A strengthened container that passes a laboratory test and fails after line abrasion"
+   ],
+   "control": "The reheat target against the strain and annealing points, and the quench geometry. The published equipment is specific: shroud holes about 2 mm in diameter in roughly 18 sets, cooling tubes of 12 mm outside and 10 mm inside diameter for a 330 ml container and 19.05 by 16.56 mm for a 500 ml, final cooling to about 100 to 150 degrees C and inspection at about 25 to 80.",
+   "safety": "Containers near their softening point moving on a conveyor, high-pressure air, and the possibility of a strengthened container failing energetically if the stress profile is wrong. Treat broken ware from a tempering trial as a different hazard from broken annealed ware.",
+   "patents": {
+    "note": "The most completely specified patent in this family, and the only one that prints a stress figure. The whole claim is a thermal recipe.",
+    "examples": [
+     {
+      "number": "US 8,839,644 B2",
+      "title": "Post-manufacture glass container thermal strengthening method",
+      "assignee": "Emhart Glass S.A.",
+      "year": 2014,
+      "url": "https://patents.google.com/patent/US8839644B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure surface compression on real ware, not on coupons, and measure the buried tension too",
+    "Prove the quench is symmetrical before chasing the temperature window",
+    "Abrade before pressure testing, because an unabraded strengthened bottle flatters the process",
+    "Run the second heat cycle's energy against the glass saved, since that is the trade the process actually makes"
+   ],
+   "sources": [
+    "emhart-thermal-strengthening",
+    "unitedglass-lehr-coating"
+   ]
+  },
+  {
+   "id": "oxy-fuel-and-electric-boosted-melting",
+   "name": "Oxy-fuel firing and electric boosting of the melting end",
+   "summary": "Replace or supplement air-fuel firing over the melt with oxygen-fuel burners, and put electrodes into the glass to add heat from below. The melting end is where most of a container plant's energy and most of its carbon sit, and it is also where the defects that no forming adjustment can fix are made.",
+   "unit_ops": [
+    "batch charging",
+    "oxy-fuel firing of the melting end",
+    "electric boosting through immersed electrodes",
+    "refining",
+    "thermal conditioning to the forehearth"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Oxy-fuel melting is published practice with measured pull rates: the Air Reduction patent records test pulls of 134.38, then 136.36, then 143.3 tons a day as oxy-fuel firing was increased, with 2,250 scfh of natural gas and 4,500 scfh of oxygen rising to 2,500 and 5,000. Electrode arrangements for high temperature melting are claimed separately and the published record for container glass specifically is much thinner than for the burner side.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "The furnace is the one part of a container plant that cannot be trialled at small scale in a way that predicts the full-size unit, and a campaign is measured in years, so a melting decision is effectively irreversible for a decade. Waste: off-specification glass during a pull change goes to cullet, and a furnace cannot simply be stopped.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "Measured pull increase in the published record: 134.38 to 143.3 tons a day as oxy-fuel firing was raised",
+    "Published burner geometry: tip about 1 to 4 ft above the melt and up to about 8, about 3 ft from the bridge wall, flame about 2 to 10 ft long, about 35 degrees to the tank axis and tilted down, nominal 1.5 inch burner",
+    "The downward flame is claimed to push floating unmelted batch back toward the feed end, which is a defect mechanism rather than an efficiency one",
+    "Electric boosting adds heat below the batch blanket, where a flame cannot reach"
+   ],
+   "watch_outs": [
+    "Flame temperatures of 4,000 to 5,000 degrees F, preferred 4,600 to 5,000, at velocities of 2,000 to 3,500 ft per second, which is a very different refractory duty from air-fuel",
+    "The failure the patent is written about is unmelted batch drifting over the bridge wall into the refining zone, leaving unmelted material and bubbles in the glass: a forming line cannot recover from that",
+    "Electrodes are the maintenance problem, not the burners: the Johns Manville claim exists because electrodes passing through the wall or bottom oxidised, risked shorting to the shell and risked melt leaks, and it reports replacement in about an hour against 24 to 48 hours of furnace cooldown in prior designs",
+    "No electrode current density, voltage, electrode life, throughput or melt depth appears on the electrode patent read",
+    "Bath temperature for bottle glass is given as about 2,600 to 2,800 degrees F with the hot spot moving from 2,740 to 2,800 when the burner is on, and that hot spot position is what sets the convection pattern"
+   ],
+   "failure_modes": [
+    "Unmelted batch and seeds carried into the forehearth and on into the ware",
+    "Refractory wear accelerating under a hotter, faster flame and shortening the campaign",
+    "Electrode oxidation, shorting or a melt leak at the electrode penetration",
+    "A thermal profile that makes good glass at one pull rate and bad glass at another"
+   ],
+   "control": "Firing split between oxy-fuel and any remaining air-fuel, burner position and angle, electric boost power, and the hot spot location. The published quantities are the flame and bath temperatures, the burner geometry, a stoichiometric ratio of 100 to 150 per cent, and the test gas and oxygen flows with their corresponding pull rates. The electrode side publishes a water-cooled shell for melts above 2,000 degrees F and a cooled contact height of about 6 inches.",
+   "safety": "Bulk oxygen on site, a furnace that cannot be shut down quickly, high-voltage electrodes in a conductive melt, and the standing risk of a melt leak. This is the hazard set that governs a container plant's permits.",
+   "patents": {
+    "note": "Two separate claim families, one on the burner and one on the electrode penetration, and the electrode one is written about maintenance rather than about melting at all.",
+    "examples": [
+     {
+      "number": "US 3,592,623 A",
+      "title": "Glass melting furnace and method of operating it",
+      "assignee": "Air Reduction Company Inc.",
+      "year": 1971,
+      "url": "https://patents.google.com/patent/US3592623A/cg-RX-API-DMAC7.html"
+     },
+     {
+      "number": "US 3,983,309 A",
+      "title": "Primary electrode arrangement for high temperature melting furnace",
+      "assignee": "Johns Manville Corporation",
+      "year": 1976,
+      "url": "https://patents.google.com/patent/US3983309A/cg-RX-API-DMAC10.html"
+     }
+    ]
+   },
+   "first_tests": [
+    "Change one firing variable at a time and hold the pull, because pull and firing move the glass quality together",
+    "Count seeds and unmelted material in the forehearth, not in the finished ware, so the furnace is judged on its own output",
+    "Instrument the hot spot position rather than assuming it from the burner layout",
+    "Plan electrode replacement as a scheduled operation and time it once, before it is needed"
+   ],
+   "sources": [
+    "airco-oxyfuel-melting",
+    "jm-primary-electrodes"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A cork-finish wine bottle or any container whose finish bore has to seal",
+   "prefer": "blow-and-blow-forming",
+   "why": "The published reason is explicit: blow and blow is the usual process for cork-finish wine bottles because the finish interior it leaves lets a cork be drawn. Moving such a container to pressing is a development project in its own right, which is what the 2014 plunger patent is."
+  },
+  {
+   "if": "Narrow-neck container where weight is the commercial target",
+   "prefer": "narrow-neck-press-and-blow",
+   "why": "Pressing is the only route that controls glass distribution directly, which is what lightweighting needs. Find the gob weight window before the plunger, because over-pressing and under-pressing are both finish defects."
+  },
+  {
+   "if": "A jar or any finish above about 38 mm",
+   "prefer": "wide-mouth-press-and-blow",
+   "why": "The plunger problem that defines narrow-neck pressing barely exists at this size, and the published prior art sits above 38 mm. Make sealing surface flatness the controlled dimension."
+  },
+  {
+   "if": "Section-specific defects that mould changes do not fix",
+   "prefer": "gob-feeder-and-shear-train",
+   "why": "A cold or hot streak in the forehearth, a worn orifice or a bad shear cut all present as a forming defect at the far end of the plant. Weigh and photograph gobs by stream before touching the machine."
+  },
+  {
+   "if": "Containers losing strength between the machine and the filler",
+   "prefer": "hot-end-coating",
+   "why": "The patent names the mechanism: scratches, abrasion and checks from contact with machinery and other bottles reduce strength and durability. Measure abraded pressure, not pristine pressure."
+  },
+  {
+   "if": "Line damage occurring before the cold end",
+   "prefer": "annealing-lehr-and-cold-end-coating",
+   "why": "Applying the coating inside the lehr protects the surface earlier than a cold end coat does. The constraint is that the coating must survive several minutes above 550 degrees C, so screen candidates on coupons first."
+  },
+  {
+   "if": "Lightweighting has stalled because thin walls are too weak",
+   "prefer": "post-forming-thermal-strengthening",
+   "why": "It is the only route here that adds strength rather than preserving it, with a published 20 to 60 MPa of surface compression. Treat it as a demonstration-stage process and prove quench symmetry before the temperature window."
+  },
+  {
+   "if": "Seeds, bubbles or unmelted material in the ware",
+   "prefer": "oxy-fuel-and-electric-boosted-melting",
+   "why": "These are melting defects and no forming change will fix them. The published failure is batch drifting over the bridge wall into the refining zone; the published remedy is flame direction and hot spot position."
+  },
+  {
+   "if": "A new plant where energy or carbon is the binding constraint",
+   "prefer": "oxy-fuel-and-electric-boosted-melting",
+   "why": "The melting end holds most of the energy, and the furnace decision is the one that cannot be revisited for a decade. Decide it before the forming hall layout, not after."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Mould cooling air flows and mould surface temperatures",
+   "why_thin": "Emhart's mould cooling patent states that overheated moulds make glass stick so that good articles are not produced, and gives no mould temperature, no air pressure, no flow rate, no passage dimension and no cycle timing. Mould thermal management is the single most adjusted thing on a container line and its published record is qualitative.",
+   "source": "obglass-nnpb-plunger"
+  },
+  {
+   "idea": "Hot end coating thickness, concentration and line speed",
+   "why_thin": "The hot end coating patent gives a temperature band of roughly 1,200 to 1,600 degrees F at machine exit and nothing else: no coating thickness, no gas concentration, no time, no flow rate and no conveyor speed, although every one of those is set on a running line and the patent's own benefit claim is that conveyor speed can be increased.",
+   "source": "dart-hot-end-coating"
+  },
+  {
+   "idea": "Annealing zone temperatures and lehr residence time",
+   "why_thin": "The coating-while-annealing patent prints application temperatures, polymer loadings and spray rates to the millilitre per minute, and states no zone temperature, no lehr speed and no annealing duration. The machine is a temperature-against-time curve and the time axis is absent.",
+   "source": "unitedglass-lehr-coating"
+  },
+  {
+   "idea": "What lightweighting the thermal strengthening route actually buys",
+   "why_thin": "The Emhart patent exists because lighter containers have thinner walls and are weaker, and it publishes the stress it creates, 20 to 60 MPa of surface compression. It states no wall thickness and no weight reduction percentage on the record read, so the gram saving the whole process is for is not in it.",
+   "source": "emhart-thermal-strengthening"
+  },
+  {
+   "idea": "Electrode current density, voltage and life in a container furnace",
+   "why_thin": "The electrode patent is written about maintenance, not melting: it gives replacement in about an hour against 24 to 48 hours of cooldown, a water-cooled shell above 2,000 degrees F and a cooled contact height of about 6 inches, and no current density, no voltage, no electrode life and no melt depth. Electric boosting is the main decarbonisation lever in this family and its operating numbers are not public here.",
+   "source": "jm-primary-electrodes"
+  },
+  {
+   "idea": "Energy per tonne of glass by melting route",
+   "why_thin": "The oxy-fuel patent gives gas and oxygen flows against measured pull rates, which is nearly an energy figure, and its heat-input number is illegible in the record read. No source in this family states a specific energy per tonne for any route, so the oxy-fuel against air-fuel against electric comparison every plant makes rests on numbers that are not in the public record.",
+   "source": "airco-oxyfuel-melting"
+  },
+  {
+   "idea": "Shear blade cooling duty and its effect on the shear mark",
+   "why_thin": "The shear patent claims internally cooled blades across 32 claims and prints no coolant temperature, no flow and no cycle time, and no measurement of the shear mark it exists to improve. The gob is the only product in the plant that is never inspected and the cut is the one feature of it that reaches the customer.",
+   "source": "obglass-shear-blades"
+  }
+ ],
+ "source_list": {
+  "obglass-nnpb-plunger": {
+   "title": "Plunger and parison mold assembly for a narrow-neck press-and-blow wine bottle (US 8,701,444 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Owens-Brockway Glass Container Inc.",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8701444"
+  },
+  "northup-nnpb-gobweight": {
+   "title": "Method and apparatus for manufacturing glass bottles (US 4,411,681 A)",
+   "publisher": "United States Patent and Trademark Office, inventor John D. Northup (assignee recorded as individual)",
+   "year": 1983,
+   "url": "https://patents.google.com/patent/US4411681"
+  },
+  "dart-hot-end-coating": {
+   "title": "Method for hot-end coating of glass containers (US 3,952,118 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Dart Industries Inc.",
+   "year": 1976,
+   "url": "https://patents.google.com/patent/US3952118A/en"
+  },
+  "unitedglass-lehr-coating": {
+   "title": "Surface coating of glass containers while annealing (US 4,030,904 A)",
+   "publisher": "United States Patent and Trademark Office, assignee United Glass Ltd",
+   "year": 1977,
+   "url": "https://patents.google.com/patent/US4030904"
+  },
+  "airco-oxyfuel-melting": {
+   "title": "Glass melting furnace and method of operating it (US 3,592,623 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Air Reduction Company Inc.",
+   "year": 1971,
+   "url": "https://patents.google.com/patent/US3592623A/cg-RX-API-DMAC7.html"
+  },
+  "jm-primary-electrodes": {
+   "title": "Primary electrode arrangement for high temperature melting furnace (US 3,983,309 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Johns Manville Corporation",
+   "year": 1976,
+   "url": "https://patents.google.com/patent/US3983309A/cg-RX-API-DMAC10.html"
+  },
+  "emhart-thermal-strengthening": {
+   "title": "Post-manufacture glass container thermal strengthening method (US 8,839,644 B2)",
+   "publisher": "United States Patent and Trademark Office, assignee Emhart Glass S.A.",
+   "year": 2014,
+   "url": "https://patents.google.com/patent/US8839644B2/en"
+  },
+  "obglass-shear-blades": {
+   "title": "Glass gob shearing apparatus with internally cooled blades and method of shearing employing same (US 5,772,718 A)",
+   "publisher": "United States Patent and Trademark Office, assignee Owens-Brockway Glass Container Inc.",
+   "year": 1998,
+   "url": "https://patents.google.com/patent/US5772718"
+  }
+ }
+}

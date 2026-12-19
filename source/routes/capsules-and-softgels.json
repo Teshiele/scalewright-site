@@ -1,0 +1,523 @@
+{
+ "family": "capsules-and-softgels",
+ "title": "Capsule filling and softgel encapsulation",
+ "challenge": "Fill a dose reproducibly into a shell that is itself a process, with fill weight and seal as the two failure modes.",
+ "industries": [
+  "pharmaceutical",
+  "nutraceutical and supplement",
+  "animal health",
+  "contract manufacturing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A capsule is two processes at once: making the shell and putting the dose inside it, and the second cannot be fixed if the first drifts. Across these six routes the thing that decides the product is never the same quantity - it is a tamping force on a dosing disc, a solution viscosity for a band seal, a pin temperature for a dipped shell, a gel mass viscosity for a cast ribbon, a melting point for an extruded one, and a ribbon thickness measured in hundredths of a millimetre for a gastro-resistant soft shell. Three of the six publish no number for their own central variable. The two failure modes a plant actually meets, a fill weight that drifts and a seam that leaks, have no published measurement in any document read here, so a team scaling a capsule generates that data itself and buys the rest from the machine maker.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "dosing-disc-tamping-powder-fill",
+   "name": "Dosing disc filling with tamping pins",
+   "summary": "Dip a rotating disc of bores into a shallow bed of powder, tamp the powder into each bore five times at five stations, then push the finished plug into the capsule body. It fills most of the world's hard capsules and neither of the two patents that define it states a single force, speed or fill weight.",
+   "unit_ops": [
+    "powder bed maintenance at a controlled depth",
+    "bore filling by disc rotation under the bed",
+    "tamping at successive stations",
+    "plug ejection into the capsule body",
+    "capsule closing and sorting",
+    "in-process weight checking"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No line and no plant is named in either source read. The machine itself is the commercial reference: a dosing disc of six groups of six bores, or twelve, with a tamping station of five groups of six dies.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 3,
+    "note": "**THE TWO DEFINING DOCUMENTS OF THIS ROUTE PUBLISH ALMOST NO NUMBERS BETWEEN THEM, AND THE SECOND ONE IS A PATENT FOR MEASURING THE VERY THING IT DOES NOT REPORT.** US 3,921,681 A (Bosch, expired) gives bores grouped in sixes with six groups in the disc, twelve equally possible, five groups of six tamping dies, and the powder compressed five times in each bore - **AND NO BORE DIAMETER OR DEPTH, NO PISTON STROKE, NO BED DEPTH, NO FORCE, NO MACHINE SPEED, NO FILL WEIGHT AND NO WEIGHT VARIATION.** It states that tamping depth and spring compensation affect weight and hardness and gives no value for either. US 4,864,876 A (Warner-Lambert, expired) instruments the machine: five stations A to E with three tamping pins each, pins per station from one up to 24 on large production machines, a powder bed to a maximum depth of about 40 mm, a level sensor set at 2 to 8 mm, and load cells typically half an inch in diameter with a preferred capacity of 250 lb. **IT REPORTS NO MEASURED FORCE AT ALL: the effect of force on fill weight 'may also be studied'.** So the instrument is specified and the reading is absent."
+   },
+   "strengths": [
+    "Fills a wide range of powders without granulating them first, because the plug is formed in the bore rather than by the capsule",
+    "Capacity is added by widening the disc and the pin count, from one pin a station up to 24 on large machines",
+    "Low material loss: powder not taken into a bore stays in the bed",
+    "The mechanism is mature and understood by every contract filler, so a transfer between machines of the same family is routine"
+   ],
+   "watch_outs": [
+    "Neither source read states a tamping force, a fill weight or a weight variation, so the operating window cannot be taken from the record and has to be found on the product",
+    "Bed depth is the hidden variable: up to about 40 mm is stated and the plug density depends on how uniformly that bed is kept",
+    "Pin count differs by an order of magnitude between a development machine and a production one, and nothing here says how the setting transfers",
+    "Fill weight is set by five successive tamps, so a fault at any one station shows up only in the final weight"
+   ],
+   "failure_modes": [
+    "Weight drift as the bed level falls between refills",
+    "Plug too loose to transfer, so powder is lost between the disc and the body",
+    "Plug too dense, which slows disintegration and release",
+    "Capsule body splitting or telescoping at the transfer station",
+    "Segregation in the bed, which the plug cannot correct"
+   ],
+   "control": "Bed level and tamping force, with capsule weight as the only published output check. The level sensor is set at 2 to 8 mm from the surface; the force is measured through load cells of a preferred 250 lb capacity at each station. **A MEASURED FORCE VALUE APPEARS IN NEITHER DOCUMENT**, so a plant instrumenting this route is generating the data the record never published.",
+   "safety": "Dust, containment and cross-contamination, not chemistry. A potent compound filled dry needs containment at the hopper, the bed and the transfer station, and no source read states an exposure limit, an air change rate or a containment class. The bed is an open powder surface by design.",
+   "first_tests": [
+    "Fit load cells and record tamping force against fill weight on your own powder, because neither patent publishes that relationship",
+    "Run a hopper from full to empty and weigh capsules from the start, middle and end to see what bed level costs",
+    "Compare the same setting on a three-pin and a high-pin-count station before assuming the transfer",
+    "Measure plug density and disintegration together, since the two move against each other"
+   ],
+   "patents": {
+    "note": "Two patents read, both expired, and together they are the clearest instance in this library of a mature route whose public record is a mechanism description with the operating numbers left out.",
+    "examples": [
+     {
+      "number": "US 3,921,681 A",
+      "title": "Apparatus for filling hard gelatin capsules or the like with powder",
+      "assignee": "Robert Bosch Verpackungsmaschinen GmbH (EXPIRED)",
+      "year": 1973,
+      "url": "https://patents.google.com/patent/US3921681A/en"
+     },
+     {
+      "number": "US 4,864,876 A",
+      "title": "Instrumentation of a dosing-disc capsule machine",
+      "assignee": "Warner-Lambert Company (EXPIRED)",
+      "year": 1988,
+      "url": "https://patents.google.com/patent/US4864876A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us3921681",
+    "us4864876"
+   ]
+  },
+  {
+   "id": "liquid-fill-hard-capsule-band-seal",
+   "name": "Liquid fill into a hard capsule with a band seal",
+   "summary": "Fill a melt or an oil into a two-piece hard capsule and close the joint with a polymer band painted round the cap edge. It is the one route in this family whose central specification is a solution viscosity, and the band chemistry is published in more detail than the sealing machine.",
+   "unit_ops": [
+    "melt or liquid preparation and holding",
+    "volumetric dosing into the capsule body",
+    "cap placement and locking",
+    "band application round the cap edge",
+    "band drying",
+    "leak inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Machines are named by model in the source read and no plant is: LIQFIL super 80 and 150 and LIQFILsuperFS for filling, HICAPSEAL 40 and 100 for banding. Worked fills are about 270 mg of polyethylene glycol 400 in a size 2 capsule and about 600 mg of Gelucire in a size 0.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 3,
+    "note": "THE SPECIFICATION IS A VISCOSITY BAND AND IT IS PUBLISHED PROPERLY: **sealing solution 100 to 5,500 mPa.s on a B-type viscometer, preferably 125 to 5,400 and then 150 to 5,300.** Composition: high molecular weight polyvinylpyrrolidone (100,000 to 4,000,000) at 40 to 100 per cent of the seal, low molecular weight (10,000 to 80,000) up to 90 per cent, a vinylpyrrolidone-vinyl acetate copolymer at 40 to 100 per cent with a monomer ratio of 4:1 to 1:4 and 3:2 preferred, and a polyvinyl alcohol copolymer at 0.1 to 60 per cent. In solution: 3 to 35 per cent of the high molecular weight grades, 8 to 40 of the low, 0 to 22.5 of the PVA copolymer, in water and alcohol each 10 to 90 per cent at a ratio of about 1:4 to 4:1 with about 2:3 preferred. Seal temperature 10 to 60 C, preferably 20 to 40. **SEAL WIDTH 1.5 TO 5.0 mm CENTRED ON THE CAP EDGE, APPLIED ONCE OR TWICE ROUND THE CIRCUMFERENCE**, over a fitting overlap of about 4.5 to 6.5 mm, about 4.0 to 6.0 for a size 4. A screening run at 25 per cent solids placed Plasdone S-630, PVP K25 and PVP K90 below the 5,500 ceiling and judged a polyethylene oxide unsuitable. **NO THROUGHPUT, NO BAND THICKNESS AS APPLIED IN PRODUCTION, NO PAN SPEED, NO PRODUCTION DRYING TIME OR TEMPERATURE - and no leak percentage for most formulations**, only an adhesion test run for about 60 min."
+   },
+   "strengths": [
+    "Takes a liquid or a melt without a shell-forming step, so the dose form is decoupled from the shell chemistry",
+    "The band is specified as a measurable solution property, a viscosity on a named instrument, which transfers between plants",
+    "Low fill weights are routine: a worked example is about 270 mg into a size 2",
+    "A leaking capsule is detectable before it leaves the line, unlike a weight fault in a powder fill"
+   ],
+   "watch_outs": [
+    "No leak rate is published for most of the formulations screened, so the record shows what seals and not how often it fails",
+    "Band drying in production has no time or temperature anywhere; the only drying figure is a 60 min adhesion test",
+    "Alcohol is 10 to 90 per cent of the sealing solution, which is a flammable solvent applied in an open pan",
+    "The fitting overlap differs by capsule size and the seal must be centred on the cap edge, so a size change is a mechanical setup change"
+   ],
+   "failure_modes": [
+    "Leakers where the band does not bridge the joint, which is the route's defining defect",
+    "Band splitting on drying when the solution is too high in solids",
+    "Fill migrating into the joint before the band is applied, which stops it adhering",
+    "Capsule shell softening where the fill is a solvent for it"
+   ],
+   "control": "Solution viscosity first, then seal geometry. Hold 150 to 5,300 mPa.s on a B-type viscometer, apply at 20 to 40 C, lay a band 1.5 to 5.0 mm wide centred on the cap edge, once or twice round, and leak test. **THE OUTPUT CHECK THAT MATTERS, A LEAK RATE, IS THE ONE THE DOCUMENT DOES NOT PUBLISH.**",
+   "safety": "Alcohol at up to 90 per cent of the sealing solution makes the banding station the flammable part of an otherwise dry line, and no flash point, extraction rate or area classification appears in the source read. A melt fill held hot is a burn and a thermal degradation risk with no hold time stated.",
+   "first_tests": [
+    "Measure your sealing solution's viscosity on the stated instrument type before anything else, because that is the published specification",
+    "Run a dye leak test on a full batch and report the leaker rate, since the patent will not give you one",
+    "Dry a banded batch at two conditions and compare adhesion, because production drying has no published window",
+    "Hold the fill at temperature for a shift and check whether it attacks the shell"
+   ],
+   "patents": {
+    "note": "One patent read, CEASED - the sixth time in this library that the ceased document carries the fullest process detail. It also describes two non-gelatin shell-forming routes, treated as a separate route here.",
+    "examples": [
+     {
+      "number": "WO 2006/070578 A1",
+      "title": "Band seal for hard capsule",
+      "assignee": "Qualicaps Co Ltd (CEASED)",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/WO2006070578A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2006070578"
+   ]
+  },
+  {
+   "id": "non-gelatin-hard-shell-pin-dipping",
+   "name": "Non-gelatin hard shell by pin dipping",
+   "summary": "Dip heated steel pins into a polymer solution, pull a film, gel it and strip the halves. Changing the polymer away from gelatin changes the dip temperature and the gelling step, and those two numbers are the whole of the published difference.",
+   "unit_ops": [
+    "polymer solution preparation with a gelling agent",
+    "pin heating to the dip temperature",
+    "dipping and film pulling",
+    "gelation by cooling or by heating after gelation",
+    "drying on the pins",
+    "stripping, cutting and joining"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "None named. The source read is a capsule maker's own patent and describes the shell-forming solutions without naming a plant or a line.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "waste_typical": 7,
+    "note": "TWO SHELL CHEMISTRIES WITH ALMOST THE SAME WINDOW, WHICH IS ITSELF THE FINDING: a polyvinyl alcohol copolymer at 5 to 30 wt per cent, preferably 6 to 25 and then 7 to 20, dipped at a PIN TEMPERATURE OF 30 TO 80 C, preferably 35 to 70 and then 40 to 60; and pullulan at 5 to 30 wt per cent, preferably 7.5 to 27.5 and then 10 to 25, dipped at about the same 30 to 80 C. A gelling agent at 0.01 to 10 wt per cent, dip solution viscosity about 100 to 5,000 mPa.s, and gelation by cooling or by heating to 40 to 80 C AFTER gelation. Capsule sizes 00, 0, 1, 2, 3, 4 and 5. **NO PIN DWELL TIME, NO WITHDRAWAL SPEED, NO FILM THICKNESS, NO DRYING TIME OR HUMIDITY, NO TARGET SHELL MOISTURE AND NO THROUGHPUT** - so the record gives the bath and says nothing about the motion that makes the film."
+   },
+   "strengths": [
+    "Avoids gelatin, which removes the animal-origin question and the cross-linking that gelatin shells suffer on storage",
+    "Dip solution viscosity is published, about 100 to 5,000 mPa.s, so the bath can be specified",
+    "The same equipment family makes the full size range from 00 to 5",
+    "Gelation can be driven by cooling or by a post-gelation heat step, which gives two ways to tune the film"
+   ],
+   "watch_outs": [
+    "The pin motion is not in the record: no dwell, no withdrawal speed and no film thickness, and film thickness is what the shell is",
+    "No drying time, humidity or target shell moisture anywhere, although shell moisture governs brittleness and seal quality",
+    "A dip temperature window of 30 to 80 C is 50 degrees wide and the preferences narrow it only to 40 to 60",
+    "Both polymers are specified over the same 5 to 30 per cent range, so the document does not say what to change when switching between them"
+   ],
+   "failure_modes": [
+    "Film too thin at the dome, which is where a dipped shell fails first",
+    "Pinholes from bath contamination or bubbles",
+    "Shells too dry and brittle to join, or too wet and tacky to strip",
+    "Dimensional drift that stops cap and body fitting within the 4.0 to 6.5 mm overlap the banding route needs"
+   ],
+   "control": "Solution concentration, viscosity and pin temperature. Hold 7 to 20 per cent polymer for the PVA copolymer or 10 to 25 per cent for pullulan, 100 to 5,000 mPa.s, and dip at 40 to 60 C. Beyond the bath there is nothing published to control: film thickness, dwell and drying are all absent and must be set on the machine.",
+   "safety": "An aqueous bath at up to 80 C with heated pins; no solvent and no notable chemical hazard appears in the source read. Nothing is published on the dryer's air handling, which is where a dipping line's energy and its microbiological risk both sit.",
+   "first_tests": [
+    "Measure film thickness at the dome and the wall at your chosen pin temperature, because the record gives neither",
+    "Fix a drying condition and measure shell moisture, then test joining and banding at two moisture levels",
+    "Run both polymers at the same concentration and compare, since the patent gives them the same range",
+    "Check cap and body fit against the overlap the sealing route needs before scaling the bath"
+   ],
+   "patents": {
+    "note": "One patent read, CEASED. It was written to claim a band seal and its shell-forming examples are the more transferable half, which is a reminder to read the whole of a document rather than its title.",
+    "examples": [
+     {
+      "number": "WO 2006/070578 A1",
+      "title": "Band seal for hard capsule",
+      "assignee": "Qualicaps Co Ltd (CEASED)",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/WO2006070578A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2006070578"
+   ]
+  },
+  {
+   "id": "rotary-die-softgel-gelatin",
+   "name": "Rotary die softgel encapsulation in gelatin",
+   "summary": "Cast two gelatin ribbons, run them between counter-rotating dies with a heated wedge between, inject the fill as the pockets close, and dry the capsules for days. The route that makes nearly every softgel is described in this family only in the background sections of the documents that try to replace it.",
+   "unit_ops": [
+    "gel mass preparation and melting",
+    "ribbon casting on cooled drums",
+    "ribbon feed to the rotary dies",
+    "fill injection through the wedge",
+    "die cutting and seam forming",
+    "tumble drying then tray drying",
+    "inspection and sizing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No plant is named in either source read. The route exists in these documents as the reference case the challengers measure themselves against.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 10,
+    "note": "**EVERY NUMBER FOR THIS ROUTE IN THIS FAMILY COMES FROM A DOCUMENT TRYING TO REPLACE IT, WHICH IS THE INCUMBENT-IN-THE-BACKGROUND PATTERN FOR THE SEVENTH TIME IN THIS LIBRARY.** From US 2012/0049410 A1: a conventional spreader box can cast a gel mass only up to ABOUT 20,000 TO 25,000 cps, gelatin melts are typically held no longer than 96 h, a remelt takes 8 TO 15 h OF HEATING to reach 60 C, and the clean room runs at about 20 PER CENT RELATIVE HUMIDITY. From US 2016/0136101 A1: casting drums for gelatin ribbon run at 18 TO 22 C and the rotary die rim is 0.60 mm. **NO RIBBON THICKNESS, NO WEDGE TEMPERATURE, NO DIE SPEED, NO FILL TEMPERATURE, NO DRYING TIME, NO TARGET SHELL MOISTURE AND NO THROUGHPUT IS STATED FOR THE GELATIN ROUTE ANYWHERE IN EITHER SOURCE.** The 96 hour hold and the 8 to 15 hour remelt are the two most useful figures, because they are what the schedule is built around."
+   },
+   "strengths": [
+    "The most widely installed softgel route, so capacity can be bought rather than built",
+    "Gelatin's thermal reversibility means a ribbon or an off-specification mass can be remelted rather than scrapped",
+    "Seam formation and fill injection happen in one pass at the die, so the fill never sees an open shell",
+    "A deep base of filling machines and tooling across contract manufacturers"
+   ],
+   "watch_outs": [
+    "Viscosity is the real ceiling: a conventional spreader box tops out at about 20,000 to 25,000 cps, which decides what gel masses are castable at all",
+    "A melt held past about 96 h is conventionally discarded, so the schedule, not the equipment, sets the batch size",
+    "A remelt costs 8 to 15 h of heating before the line can run, which is most of a shift",
+    "Almost no operating number for this route is published anywhere in the family; the whole window sits with equipment makers and fillers"
+   ],
+   "failure_modes": [
+    "Seam leakage, the route's defining defect, with no published seal strength or leak rate to design against",
+    "Ribbon thickness drift, which changes shell weight and seam thickness together",
+    "Gelatin cross-linking on storage, which slows dissolution without changing anything visible",
+    "Over-drying to brittleness or under-drying to deformation, with no target moisture published"
+   ],
+   "control": "Gel mass viscosity and temperature, ribbon casting drum temperature, and time. Keep the mass castable, which means under about 20,000 to 25,000 cps on a spreader box, cast on drums at 18 to 22 C, and track the melt's age against the 96 h convention. **THE SEAM, WHICH IS WHAT FAILS, HAS NO PUBLISHED MEASUREMENT IN EITHER SOURCE.**",
+   "safety": "A hot gel mass and a clean room at about 20 per cent relative humidity; the hazards are thermal and ergonomic rather than chemical. Where the fill is an oil or a solvent the fill room carries that hazard, and neither source read states a flash point, an extraction rate or an area classification.",
+   "first_tests": [
+    "Measure your gel mass viscosity at the casting temperature and compare it with the 20,000 to 25,000 cps spreader box ceiling before choosing equipment",
+    "Section capsules and measure seam and shell thickness before and after drying, because nobody publishes it for gelatin",
+    "Age a melt to 96 h and encapsulate from it, to see whether the convention is conservative on your formulation",
+    "Time a remelt on your own kettle: 8 to 15 h is the published range and it sets the recovery cost of any stoppage"
+   ],
+   "patents": {
+    "note": "No patent claims this route. Both documents read describe it only as the thing they improve on, so every figure above is a background figure and should be treated as a competitor's account of the incumbent.",
+    "examples": [
+     {
+      "number": "US 2012/0049410 A1",
+      "title": "Apparatus and process for making soft gel capsules",
+      "assignee": "Individual inventors (ABANDONED)",
+      "year": 2010,
+      "url": "https://patents.google.com/patent/US20120049410A1/en"
+     },
+     {
+      "number": "US 2016/0136101 A1",
+      "title": "Gastro-resistant soft shell capsule and process for its manufacture",
+      "assignee": "Swiss Caps Rechte und Lizenzen AG (ABANDONED)",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US20160136101A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20120049410",
+    "us20160136101"
+   ]
+  },
+  {
+   "id": "extruded-shell-film-high-viscosity",
+   "name": "Extruded shell film for high viscosity masses",
+   "summary": "Replace the spreader box with a heated extrusion die so that a gel mass five times too thick to cast can still be made into a ribbon. The whole case rests on one comparison of viscosities and the document states almost nothing else.",
+   "unit_ops": [
+    "shell composition mixing at 45 to 65 C",
+    "extrusion through a heated die above the melting point",
+    "cooling by at least 10 C to solidify the film",
+    "ribbon feed to the rotary dies",
+    "encapsulation and drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "None. The source read is an abandoned application assigned to individual inventors with no plant, line or run named.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "waste_typical": 8,
+    "note": "**ONE COMPARISON CARRIES THE WHOLE ROUTE: ABOUT 70,000 TO 130,000 cps CASTABLE BY EXTRUSION AGAINST ABOUT 20,000 TO 25,000 cps FOR A CONVENTIONAL SPREADER BOX - roughly five times the viscosity.** The rest of the window: solution held at about 45 to 65 C before extrusion; the die body heated 1 to 15 C above the film composition's melting point; the extrudate cooled by AT LEAST 10 C to solidify; polymer solids 45 to 75 per cent by weight, preferably 50 to 70; polyethylene glycol softener of molecular weight 250 to 600. Running below 45 C is claimed to preserve gelatin Bloom strength, stated as 160 at 180 Bloom. **NO RIBBON THICKNESS, NO DIE GAP, NO LINE SPEED, NO THROUGHPUT, NO DRYING CONDITION, NO SHELL MOISTURE, NO SEAL STRENGTH AND NO REJECT RATE - the only statement about rejects is 'extremely few'**, which is a claim and not a measurement."
+   },
+   "strengths": [
+    "Opens the formulation space above the spreader box ceiling, from about 25,000 to about 130,000 cps",
+    "Higher polymer solids, 45 to 75 per cent, means less water to remove in drying",
+    "Lower holding temperature is claimed to protect gelatin Bloom strength, which the long remelts of the conventional route degrade",
+    "Keeps the rotary die downstream unchanged, so only the ribbon-making step is new"
+   ],
+   "watch_outs": [
+    "The route exists on paper only: the application is abandoned and contains no worked run",
+    "No ribbon thickness or die gap is given, so the one dimension the extruder exists to control is unpublished",
+    "A reject claim of 'extremely few' with no number is the weakest kind of evidence in this library",
+    "Die body heating is specified relative to a melting point the document does not state for any composition"
+   ],
+   "failure_modes": [
+    "Die lines and thickness variation across the ribbon width, the characteristic extrusion defect",
+    "Premature gelation in the die at a composition whose melting point is misjudged",
+    "Insufficient cooling, so the ribbon will not release or carries its heat into the die rolls",
+    "Loss of Bloom strength anyway if the mass is held longer than the process assumes"
+   ],
+   "control": "Temperature relative to the composition's melting point, and viscosity. Hold the solution at 45 to 65 C, heat the die 1 to 15 C above the melting point, cool the extrudate by at least 10 C, and work in the 70,000 to 130,000 cps band. **FILM THICKNESS, THE OUTPUT THIS STEP EXISTS TO SET, IS NOT MEASURED ANYWHERE IN THE DOCUMENT.**",
+   "safety": "A heated die handling a hot aqueous polymer melt; the hazards are thermal. Nothing is published on pressure, on relief or on what happens if the die blocks, which on a high-viscosity extruder is the question a safety review asks first.",
+   "first_tests": [
+    "Measure your composition's melting point before setting any die temperature, because the whole specification is relative to it",
+    "Cast the same mass through a spreader box and through a die and compare ribbon thickness variation across the width",
+    "Measure Bloom strength before and after the process, since the claimed benefit is that it is preserved",
+    "Count rejects and report a rate, which the document never does"
+   ],
+   "patents": {
+    "note": "One patent application read, ABANDONED and assigned to individual inventors. Its single useful contribution is the viscosity comparison; everything a plant would need to build it is missing.",
+    "examples": [
+     {
+      "number": "US 2012/0049410 A1",
+      "title": "Apparatus and process for making soft gel capsules",
+      "assignee": "Individual inventors (ABANDONED)",
+      "year": 2010,
+      "url": "https://patents.google.com/patent/US20120049410A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20120049410"
+   ]
+  },
+  {
+   "id": "starch-gellan-gastro-resistant-soft-capsule",
+   "name": "Starch and gellan gastro-resistant soft capsule",
+   "summary": "Replace gelatin with high acyl gellan and starch so that the shell itself resists stomach acid and no coating is needed. It is the only route in this family that publishes seam thickness before and after drying, and the only one whose process has a hard floor: below 89 degrees the gel sets in the pipe.",
+   "unit_ops": [
+    "suspension mixing and heating to 96 to 99 C",
+    "holding above 92 C in a closed system",
+    "slit die casting onto warm drums",
+    "rotary die encapsulation with a wider rim",
+    "pre-drying on a covered belt",
+    "tumble drying to a residual-moisture target",
+    "disintegration testing in acid and in buffer"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "None named. The source read is a capsule maker's abandoned application with five numbered batches and no plant.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 10,
+    "note": "**THE PROCESS HAS A FLOOR AND THE DOCUMENT STATES IT PLAINLY: BELOW 89 C GELLAN STARTS TO GEL, so the suspension must be held at a minimum of 92 C in a closed system and is heated to 96 to 99 C, with one example at 98 C.** Everything else in the family is a preference; this is a wall. Composition: high acyl gellan 5 to 8 per cent w/w, low acyl 0 to 3, starch 50 to 70, plasticiser 20 to 40, with batch 1 at 6.57 per cent high acyl, 0.90 low acyl, 0.19 sodium citrate, 30.05 glycerol and 62.28 starch before water, and 46.76 per cent purified water after it. **CASTING DRUMS AT 20 TO 50 C AGAINST 18 TO 22 C FOR GELATIN, AND A ROTARY DIE RIM OF 0.75 mm AGAINST 0.60 - the tooling changes with the chemistry.** Ribbon 0.40 to 0.45 mm in four batches and 0.20 to 0.25 mm in one. Pre-dried at ambient on a covered belt of at least 2 m at about 0.02 m/s, then tumble dried to a residual residual aw below 35 per cent, **with no drying time and no tumbler temperature.** Seam and shell thickness, mean of ten, batch 1: seam 397 and 350 micrometres before drying against 228 and 201 after; shell 461 and 390 before against 277 and 233 after - **SO DRYING TAKES ABOUT 42 PER CENT OFF THE SEAM AND ABOUT 40 PER CENT OFF THE WALL.** Hardness after drying 5.6 to 6.8 N across five batches with relative standard deviations of 1.1 to 2.5 per cent. Disintegration: the thin 0.20 to 0.25 mm ribbon disintegrated in phosphate buffer within five min and the thick 0.40 to 0.45 mm one took more than 40 min, while both resisted simulated gastric fluid for 60 min. **NO PERCENTAGE RELEASED AT pH 1.2, NO FILL WEIGHT, NO THROUGHPUT AND NO BATCH SIZE.**"
+   },
+   "strengths": [
+    "Gastro-resistance is in the shell, so no enteric coating step, no coating suite and no coating material",
+    "The only route here that publishes seam thickness before and after drying, which is the measurement the whole family lacks",
+    "Hardness is reported with a relative standard deviation of 1.1 to 2.5 per cent across five batches, which is a real consistency claim",
+    "No gelatin, so no animal origin and no cross-linking on storage"
+   ],
+   "watch_outs": [
+    "Below 89 C the gel sets, so every heated surface, pipe and pump between the kettle and the die has to stay above 92 C or the line blocks",
+    "Ribbon thickness is the release control and the window is narrow: 0.20 to 0.25 mm disintegrates in five min and 0.40 to 0.45 mm takes over forty min",
+    "Tooling is not interchangeable with gelatin - a 0.75 mm die rim against 0.60 and drums at 20 to 50 C against 18 to 22",
+    "Drying has a target, a residual aw below 35 per cent, and no time or temperature to reach it"
+   ],
+   "failure_modes": [
+    "Gelation in the feed line or the slit die when a surface falls below 89 C",
+    "Release failure from a ribbon at the wrong end of the thickness band",
+    "Seam weakness, since drying takes about 42 per cent off the seam and the record gives no seal strength",
+    "Starch retrogradation on storage, which nothing in the record measures"
+   ],
+   "control": "Temperature above the gelling floor, then ribbon thickness. Hold a minimum of 92 C in a closed system from the 96 to 99 C melt to the die, cast on drums at 20 to 50 C, set the ribbon at 0.40 to 0.45 mm for a gastro-resistant capsule, and dry to a residual aw below 35 per cent. Check with disintegration in acid then buffer, and with hardness, which this record shows to be reproducible to within a few per cent.",
+   "safety": "A suspension held above 92 C throughout, so hot surfaces and trace heating are everywhere on the line and a loss of heating is a process failure before it is a safety one. No solvent and no notable chemical hazard appears in the source read; nothing is published on the closed system's venting.",
+   "first_tests": [
+    "Trace every surface between the kettle and the die and prove it holds above 92 C before running any mass",
+    "Make ribbon at both published thicknesses and run disintegration on each, because that single dimension decides the release",
+    "Section capsules and measure seam thickness before and after drying on your own equipment, against the 42 per cent shrinkage published here",
+    "Test hardness across five batches and compare the relative standard deviation with the 1.1 to 2.5 per cent reported"
+   ],
+   "patents": {
+    "note": "One patent application read, ABANDONED for failure to respond to an office action in 2018. It is the best-quantified document in this family on the product side and the only one that reports the same dimension before and after drying.",
+    "examples": [
+     {
+      "number": "US 2016/0136101 A1",
+      "title": "Gastro-resistant soft shell capsule and process for its manufacture",
+      "assignee": "Swiss Caps Rechte und Lizenzen AG (ABANDONED)",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US20160136101A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20160136101"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The dose is a powder or granule and the shell is a standard hard capsule",
+   "prefer": "dosing-disc-tamping-powder-fill",
+   "why": "The most widely installed route there is, and neither defining patent states a force, a speed or a fill weight. Instrument the tamping stations yourself: the Warner-Lambert patent specifies 250 lb load cells and reports no measured force at all."
+  },
+  {
+   "if": "The dose is a liquid or a melt and you want to avoid shell-forming altogether",
+   "prefer": "liquid-fill-hard-capsule-band-seal",
+   "why": "Fill a hard capsule and band the joint; the specification is a solution viscosity of 150 to 5,300 mPa.s applied at 20 to 40 C in a band 1.5 to 5.0 mm wide. The record publishes no leak rate, so measure yours on a full batch."
+  },
+  {
+   "if": "You need a hard shell without gelatin",
+   "prefer": "non-gelatin-hard-shell-pin-dipping",
+   "why": "A polyvinyl alcohol copolymer at 7 to 20 per cent or pullulan at 10 to 25, both dipped at 40 to 60 C, at a bath viscosity of about 100 to 5,000 mPa.s. The pin motion, film thickness and drying are all absent, and film thickness is the shell."
+  },
+  {
+   "if": "The dose is an oil or a lipid and you want a soft capsule on installed capacity",
+   "prefer": "rotary-die-softgel-gelatin",
+   "why": "Capacity can be bought rather than built, and the route's limits are schedule limits: a melt held no more than about 96 h and a remelt of 8 to 15 h. Check your gel mass against the 20,000 to 25,000 cps spreader box ceiling first."
+  },
+  {
+   "if": "The gel mass is too viscous for a spreader box",
+   "prefer": "extruded-shell-film-high-viscosity",
+   "why": "About 70,000 to 130,000 cps against about 20,000 to 25,000, which is five times the viscosity. The application is abandoned and contains no worked run, no ribbon thickness and no reject rate, so treat it as a direction rather than a process."
+  },
+  {
+   "if": "The product must survive stomach acid without a coating",
+   "prefer": "starch-gellan-gastro-resistant-soft-capsule",
+   "why": "High acyl gellan at 5 to 8 per cent with 50 to 70 per cent starch, cast at 0.40 to 0.45 mm. Trace-heat the whole line above 92 C before you start, because below 89 C the gel sets where it stands."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A measured tamping force against fill weight",
+   "why_thin": "**A PATENT EXISTS FOR INSTRUMENTING A DOSING DISC MACHINE AND IT PUBLISHES NO FORCE.** US 4,864,876 A specifies load cells of a preferred 250 lb capacity at five stations and says the effect of force on fill weight 'may also be studied'. The route that fills most of the world's hard capsules therefore has no public force-weight relationship at all.",
+   "source": "us4864876"
+  },
+  {
+   "idea": "A leak rate for a band-sealed hard capsule",
+   "why_thin": "WO 2006/070578 A1 specifies the band chemistry to four decimal places of composition and a viscosity band on a named instrument, and reports NO PERCENTAGE OF LEAKERS for most of the formulations it screens. Leakage is the defect the band exists to prevent, and the only quantified test is a 60 min adhesion measurement on a cast film.",
+   "source": "wo2006070578"
+  },
+  {
+   "idea": "Ribbon thickness and seam strength for a gelatin softgel",
+   "why_thin": "Not one document read states a ribbon thickness, a wedge temperature, a die speed or a seal strength for the gelatin route. The only ribbon thickness in the family, 0.20 to 0.45 mm, belongs to a gellan and starch shell, and the only gelatin tooling figure anywhere is a 0.60 mm die rim quoted by that same challenger.",
+   "source": "us20160136101"
+  },
+  {
+   "idea": "Throughput for any route in this family",
+   "why_thin": "**SIX ROUTES AND NOT ONE CAPSULE-PER-HOUR FIGURE.** Machines are named by model - LIQFIL super 80 and 150, HICAPSEAL 40 and 100 - and the numbers in those names are the closest thing to a rate in the whole family. A plant sizing a capsule line cannot do it from these documents.",
+   "source": "wo2006070578"
+  },
+  {
+   "idea": "Drying time and temperature for a soft capsule",
+   "why_thin": "Every soft capsule route here specifies a drying TARGET and no drying CONDITION: a residual aw below 35 per cent after a belt of at least 2 m at about 0.02 m/s, with the tumbler's time and temperature absent. The gelatin route has neither a target nor a condition. Drying is the longest step in a softgel plant and the least documented.",
+   "source": "us20160136101"
+  },
+  {
+   "idea": "Target shell moisture for a dipped hard capsule",
+   "why_thin": "Shell moisture governs whether a hard capsule joins, bands and survives storage, and the pin-dipping record gives no drying time, no humidity and no moisture figure. It specifies the bath thoroughly and says nothing about the state of the shell that comes off the pin.",
+   "source": "wo2006070578"
+  },
+  {
+   "idea": "Energy per thousand capsules",
+   "why_thin": "THE NINTH FAMILY RUNNING WITH NO ENERGY FIGURE, after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate and biochar. Here the hole is specific and large: a gelatin remelt is stated as 8 to 15 h of heating to reach 60 C, and nothing says what that costs or how often it happens.",
+   "source": "us20120049410"
+  },
+  {
+   "idea": "What a capsule size change costs in time and waste",
+   "why_thin": "The record shows that size changes the geometry - a fitting overlap of about 4.5 to 6.5 mm for most sizes and 4.0 to 6.0 for a size 4, across seven sizes from 00 to 5 - and nowhere states a changeover time, a setup waste or a first-pass yield after a change. That is the fifth family in a row with no changeover waste figure.",
+   "source": "wo2006070578"
+  }
+ ],
+ "source_list": {
+  "us3921681": {
+   "title": "Apparatus for filling hard gelatin capsules or the like with powder (US 3,921,681 A)",
+   "publisher": "Robert Bosch Verpackungsmaschinen GmbH, via Google Patents",
+   "year": 1973,
+   "date": "1973-05-02",
+   "url": "https://patents.google.com/patent/US3921681A/en"
+  },
+  "us4864876": {
+   "title": "Instrumentation of a dosing-disc capsule machine (US 4,864,876 A)",
+   "publisher": "Warner-Lambert Company, via Google Patents",
+   "year": 1988,
+   "date": "1988-06-02",
+   "url": "https://patents.google.com/patent/US4864876A/en"
+  },
+  "wo2006070578": {
+   "title": "Band seal for hard capsule (WO 2006/070578 A1)",
+   "publisher": "Qualicaps Co Ltd, via Google Patents",
+   "year": 2004,
+   "date": "2004-12-28",
+   "url": "https://patents.google.com/patent/WO2006070578A1/en"
+  },
+  "us20120049410": {
+   "title": "Apparatus and process for making soft gel capsules (US 2012/0049410 A1)",
+   "publisher": "Carlos Salazar Altamar and others, via Google Patents",
+   "year": 2010,
+   "date": "2010-07-19",
+   "url": "https://patents.google.com/patent/US20120049410A1/en"
+  },
+  "us20160136101": {
+   "title": "Gastro-resistant soft shell capsule and process for its manufacture (US 2016/0136101 A1)",
+   "publisher": "Swiss Caps Rechte und Lizenzen AG, via Google Patents",
+   "year": 2013,
+   "date": "2013-06-21",
+   "url": "https://patents.google.com/patent/US20160136101A1/en"
+  }
+ }
+}

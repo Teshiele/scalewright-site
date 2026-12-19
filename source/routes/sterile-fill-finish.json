@@ -1,0 +1,749 @@
+{
+ "family": "sterile-fill-finish",
+ "title": "Sterile fill and finish",
+ "challenge": "Fill a sterile product into a container without losing sterility, potency or yield, and prove it to a regulator. The whole family turns on one branch: if the product survives an autoclave, you sterilise the sealed unit and sterility is a property of the thing itself; if it does not, you have to build an environment that is sterile and keep it that way while a container is open in it. Almost no modern biologic survives the autoclave, so eight of the nine routes here are answers to the second question, and they differ mainly in how far they push people away from the open container - from a gowned operator at a bench, to a glove port, to a robot, to a container that is never open at all.",
+ "industries": [
+  "pharma",
+  "medtech",
+  "synbio"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A first sterile-product plant usually discovers that it bought a filling machine and needed a decontamination cycle. The cost of this family is not the filling - it is the time the suite spends not filling, because an enclosure is being decontaminated, aerated and tested between campaigns. The published record is almost silent on exactly that: two of the nine records name their sterilant and state no dose at all, the blow-fill-seal record's sweep and purge together are at least twice its exposure time, and no record anywhere in the family states an aeration time. Meanwhile this is the liveliest patent field this library has worked - three of the nine documents are still in force, where most families here are read entirely from expired and lapsed records. Read it for the one comparison that is fully quantified, and for which routes publish nothing.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "terminal-sterilisation-after-filling",
+   "name": "Terminal sterilisation after filling",
+   "summary": "The container is filled and closed in a clean but not aseptic line, then the sealed unit is sterilised as a whole in an autoclave under counter-pressure. Sterility is a property of the finished unit rather than of the room it was filled in, which is why regulators prefer it wherever the product survives the cycle. Most biologics do not survive it, and that single fact is why the other eight routes in this family exist.",
+   "unit_ops": [
+    "Clean-fill the container and close it",
+    "Load the sealed units into the chamber",
+    "Heat under counter-pressure so the container does not burst or the plunger does not move",
+    "Hold at temperature until the prescribed lethality is reached",
+    "Cool under continuing counter-pressure to a safe unload temperature",
+    "Unload, inspect and leak-test"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The route itself is universal for small-volume parenterals that tolerate heat; the record read is a prefilled-syringe method that exists to stop the plunger moving during the cycle."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "The one record states its target temperature to a tenth of a degree, 121.5 C, and never states how long it holds there. It works the overpressure out from the vapour pressure of water: 29.89 psia at 121.5 C on top of 14.69 psia ambient, with a 4.76 psia increment from the heated gas, giving 49.34 psia total or about 34.65 psig. Fill volume 10 to 200 cc or more, example headspace 1 cc against a plunger displacement of 0.324 cc, and the unload is held until about 100 C. The dwell time, the F0 target, the heating and cooling rates, the chamber overpressure setting and the batch size are all absent."
+   },
+   "strengths": [
+    "Sterility is proven on the sealed unit, not inferred from the environment it was filled in",
+    "The regulator's preferred route wherever the product tolerates it, so the validation argument is the shortest in the family",
+    "No sterilant residue question, because the sterilant is the product's own water",
+    "Operator contact before closure is far less critical than on any aseptic route"
+   ],
+   "watch_outs": [
+    "Almost no biologic survives the cycle, which is why this route is unavailable to most modern pipelines",
+    "A prefilled syringe will push its own plunger out unless the chamber is pressurised against it, and the record's whole invention is that counter-pressure",
+    "The lethality target is the number the route is bought for and the record does not state one",
+    "Container closure integrity is tested after a thermal and pressure excursion, not before it"
+   ],
+   "failure_modes": [
+    "Plunger creep or stopper lift during heat-up, breaking closure integrity",
+    "Product degradation that only shows at stability, not at release",
+    "Cold spots in a dense load that never reach the prescribed lethality",
+    "Glass breakage on cooling when counter-pressure is released too early"
+   ],
+   "control": "On chamber temperature and a calculated overpressure, with lethality accumulated against a prescribed value the record never gives. Honest control adds load-probe thermocouples and a biological indicator in the worst position, neither of which the record mentions.",
+   "safety": "A pressure vessel at about 2.4 bar absolute holding glass containers, cycled many times a day. The record is a method patent about plunger movement and says nothing about door interlocks, relief sizing or the consequence of a glass failure inside a loaded chamber.",
+   "first_tests": [
+    "Probe the coldest position in a full load and accumulate lethality there, not at the drain",
+    "Cycle twenty syringes and measure plunger movement against the calculated counter-pressure",
+    "Run stability on cycled product, because release testing will not show what the heat did"
+   ],
+   "patents": {
+    "note": "One record, and it is a prefilled-syringe method rather than a claim on terminal sterilisation itself. It expired for fees and is free to use.",
+    "examples": [
+     {
+      "number": "US 5,439,643 A",
+      "title": "Method and apparatus for terminal sterilization",
+      "assignee": "Richard T. Liebert (no corporate assignee named on the record read)",
+      "year": 1995,
+      "status": "Expired, fee related; anticipated expiration 2013-11-03",
+      "url": "https://patents.google.com/patent/US5439643",
+      "what": "Terminal sterilisation of filled and sealed syringes at 121.5 C under a calculated counter-pressure of about 34.65 psig, unloaded at about 100 C, with no dwell time or F0 target stated."
+     }
+    ]
+   },
+   "sources": [
+    "us5439643"
+   ]
+  },
+  {
+   "id": "aseptic-filling-open-cleanroom",
+   "name": "Aseptic filling in a conventional cleanroom",
+   "summary": "Gowned operators work in a Grade A unidirectional airflow zone inside a Grade B room, filling sterilised containers with sterile-filtered product. It is the route most of the world's injectables are still made by, and it is the only route in this family with no patent of its own: it survives in the record only as the thing the other eight were invented to replace.",
+   "unit_ops": [
+    "Sterilise containers and closures, and sterile-filter the product",
+    "Gown and enter through airlocks",
+    "Set up the filling machine in the Grade A zone",
+    "Fill, stopper and cap under unidirectional airflow",
+    "Monitor viable and non-viable particles throughout",
+    "Inspect, label and release against a media-fill history"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "No record in this family claims this route. It is described only in the background sections of the barrier, isolator and blow-fill-seal patents, each of which exists because people in the room are the contamination source."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "The only process number anyone publishes for this route belongs to the step a replacement wanted rid of: steam sterilisation of the product path in place at 110 to 125 C, described in the blow-fill-seal record as cumbersome and time-consuming for larger open volumes, with the protective shroud sanitised separately. Air change rate, airflow velocity, room pressure cascade, gowning qualification and contamination rate are all absent from every record in the family."
+   },
+   "strengths": [
+    "Flexible: the same room fills vials, syringes and cartridges with a changeover rather than a new machine",
+    "Every regulator and every contract manufacturer knows it, so there is no qualification novelty to argue",
+    "Intervention is possible when something goes wrong, which no closed route allows",
+    "Capital is lower than an isolator line and far lower than a robotic one"
+   ],
+   "watch_outs": [
+    "The operator is the contamination source and the route's whole quality system is written to manage that",
+    "Each manual intervention is a documented risk event, and a line that needs many interventions will not pass a media fill",
+    "Gowning, training and environmental monitoring are a permanent headcount cost that the closed routes convert into capital",
+    "No record states this route's contamination rate, so its benchmark has to come from your own media fills"
+   ],
+   "failure_modes": [
+    "An intervention that breaks unidirectional airflow over an open container",
+    "Gowning or behaviour drift that shows first as an adverse environmental monitoring trend",
+    "Media fill failure that invalidates every batch back to the last passing fill",
+    "Glove or garment shedding at a stoppering station"
+   ],
+   "control": "On environmental monitoring, airflow velocity and pressure cascade, and on a documented intervention list. The published record states none of these values for this route; they come from pharmacopoeial guidance and from your own qualification.",
+   "safety": "Operators work beside moving machinery in restrictive garments with limited vision and hearing. The potent-product case adds an exposure problem that an open cleanroom answers badly, which is a second and separate argument for the closed routes.",
+   "first_tests": [
+    "Count and classify every intervention in one shift before buying any equipment, because that count decides whether a closed route pays",
+    "Smoke-study the airflow over the open container at the stoppering station, not at the filling needle",
+    "Run a media fill at the intervention rate you actually expect, not a quiet one"
+   ],
+   "patents": {
+    "note": "THE INCUMBENT HAS NO PATENT. Nothing in this family claims conventional aseptic filling; it is reached only through the comparisons drawn by the routes that replace it. That is the sixth time this library has met that pattern, after solvent lamination, sponge-and-dough, lysine conjugation, roll refining and shell moulding.",
+    "examples": []
+   },
+   "sources": [
+    "us5525295",
+    "us10335507"
+   ]
+  },
+  {
+   "id": "barrier-isolation-steam-and-peroxide",
+   "name": "Barrier isolation decontaminated with steam and hydrogen peroxide",
+   "summary": "The filling zone is enclosed in a sealed barrier that is decontaminated as a unit before production, using saturated steam at near-atmospheric pressure with hydrogen peroxide injected into it. It is the only route in this family whose record states a measured kill against a time with a named organism, and it states it on both sides of its own comparison.",
+   "unit_ops": [
+    "Seal the barrier and bring the enclosure and its filters up to temperature with hot air",
+    "Admit steam at a slight positive pressure",
+    "Inject hydrogen peroxide into the steam at a metered rate",
+    "Hold for the exposure period",
+    "Sweep out the sterilant and cool the enclosure",
+    "Fill under the barrier with no personnel inside it"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "The record's assignee line runs TL Systems to Despatch Industries to Syntegon Packaging Technology, which is the aseptic-filling machine line rather than a user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "THE RICHEST EFFICACY RECORD IN THE FAMILY. Steam alone took about 35 minutes for roughly a thousand-fold reduction of Bacillus macerans from an initial population of about 3e10. Steam with peroxide took under 15 minutes for more than a hundred-thousand-fold reduction of Bacillus stearothermophilus from more than ten million. Superheated steam at 250 F needed just under 30 minutes for the same hundred-thousand-fold figure. Peroxide is injected at 40 to 70 mg per minute per litre of chamber volume, tested as a 35 per cent solution fed at 100 to 200 mL/min. Hot air above about 100 C and preferably 120 C brings filters to at least about 100 C and the interior to at least about 70 C first; steam runs about 2 lb per square foot per hour at about a quarter of an inch of water column above atmospheric."
+   },
+   "strengths": [
+    "The only route here with a published log reduction against a published time, so its cycle can be argued from the record",
+    "More than fifty times the kill in under half the time, from adding peroxide to steam that was already running",
+    "Steam reaches surfaces that a vapour phase alone struggles to wet, including the filter faces",
+    "No operators inside the enclosure during production"
+   ],
+   "watch_outs": [
+    "The record gives an injection rate and no aeration time at all, and aeration is what decides whether the suite runs one batch a day or two",
+    "Bringing filters to 100 C and the interior to 70 C before steam is a prerequisite the cycle will fail silently without",
+    "Absolute chamber volume is never stated, so the mg/min/litre rate cannot be turned into a dose without measuring your own enclosure",
+    "A quarter of an inch of water column is the only pressure figure anywhere in the record"
+   ],
+   "failure_modes": [
+    "Condensate pooling that leaves a cold wet surface the cycle never sterilises",
+    "Peroxide adsorbed on filter media that keeps outgassing into production air",
+    "A heat-up step cut short, so the steam condenses instead of sterilising",
+    "Seal or glove-port leak that the pressure instrumentation is too coarse to catch"
+   ],
+   "control": "On enclosure and filter temperature before admission, peroxide injection rate per litre of chamber volume, and exposure time, verified with biological indicators of the two species the record names. Aeration endpoint has to be set from your own residual measurement, because the record gives none.",
+   "safety": "Saturated steam above 100 C inside an enclosure people reach into through ports, plus concentrated hydrogen peroxide metered from a 35 per cent solution. The record states neither a residual peroxide limit for re-entry nor an exposure limit for the operator.",
+   "first_tests": [
+    "Run biological indicators of both named species at the worst position, with steam alone and with peroxide added, and reproduce the 35-minute and 15-minute comparison on your own enclosure",
+    "Measure your enclosure's free volume before converting 40 to 70 mg/min/litre into a dose",
+    "Measure residual peroxide at the filter face, not in the middle of the chamber, and time the decay"
+   ],
+   "patents": {
+    "note": "One record, expired and free to use, and it is the most quantitative document in the family. The assignee has changed twice since grant.",
+    "examples": [
+     {
+      "number": "US 5,525,295 A",
+      "title": "Barrier isolation system",
+      "assignee": "TL Systems Corp (later Despatch Industries LP, then Syntegon Packaging Technology Inc)",
+      "year": 1996,
+      "status": "Expired, lifetime; anticipated expiration 2013-06-11",
+      "url": "https://patents.google.com/patent/US5525295",
+      "what": "Decontamination of a sealed filling barrier with saturated steam plus metered hydrogen peroxide, with measured log reductions and times for two indicator organisms on both sides of the comparison."
+     }
+    ]
+   },
+   "sources": [
+    "us5525295"
+   ]
+  },
+  {
+   "id": "isolator-filling-vhp-decontamination",
+   "name": "Isolator filling with vaporised hydrogen peroxide",
+   "summary": "A rigid sealed isolator holds the whole filling zone at a controlled pressure, is decontaminated with vaporised hydrogen peroxide, and is worked through glove ports. It is now the default for new aseptic lines, and the record read for it is the emptiest document in this library: it states no numeric value for any process parameter at all.",
+   "unit_ops": [
+    "Load containers, closures and change parts into the isolator",
+    "Seal and pressurise",
+    "Distribute vaporised hydrogen peroxide through the isolator and its filters",
+    "Hold for the exposure period",
+    "Aerate until residual peroxide falls below the product limit",
+    "Fill through glove ports, with transfers through rapid-transfer ports or an e-beam tunnel"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The record is an apparatus patent from an equipment maker and names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "EP 2 517 735 B1 STATES NO NUMBER ANYWHERE. Peroxide concentration, exposure time, aeration time, air change rate, pressure setpoint, temperature and cycle time are each given as 'a predetermined' value and nothing more. Its background is the only substance in it: hydrogen peroxide adsorbs onto HEPA filter media, so excess decontaminant has to be supplied, which it calls inefficiency; and supplying gas without passing the intake filter leaves that filter inadequately decontaminated. HEPA appears as an example and ULPA only in the background. There is no measured efficacy and no log-reduction data."
+   },
+   "strengths": [
+    "The hard physical separation that an open cleanroom only approximates, with a measurable pressure differential across it",
+    "Lower running cost than a Grade B room once it is qualified, because the gowned headcount goes",
+    "A dry sterilant, so no condensate and no cold wet surfaces to argue about",
+    "Now the regulator's expectation for a new line, which shortens the qualification argument"
+   ],
+   "watch_outs": [
+    "The filters adsorb the sterilant, so the dose that reaches the surfaces is not the dose that was injected - the record names this and quantifies nothing",
+    "Aeration to a residual limit is the step that sets the suite's throughput and no record in this family states a time for it",
+    "Glove integrity is the whole barrier and glove testing is a production constraint",
+    "A change part that was not in the isolator when the cycle ran has to come in through a port, and every port is a risk event"
+   ],
+   "failure_modes": [
+    "Peroxide outgassing from filter media or elastomers into filled product",
+    "A shadowed surface that the vapour never reaches at dose",
+    "Glove pinhole found at the end of a batch rather than the start",
+    "Loss of pressure differential during a transfer"
+   ],
+   "control": "On peroxide concentration, exposure time, pressure differential and residual at aeration endpoint - every one of which this record declines to specify. In practice the cycle is set by biological indicators and chemical indicators at the worst positions and then fixed.",
+   "safety": "Vaporised hydrogen peroxide at a concentration the record never states, inside an enclosure people put their hands into through gloves. The re-entry limit is the number that matters and it is absent.",
+   "first_tests": [
+    "Place biological indicators in the shadowed positions and behind the filter face, and set the cycle from them, because the record will give you nothing",
+    "Measure residual peroxide decay to your product's limit and treat that time as the real cycle length",
+    "Pressure-decay and glove-test the isolator before any media fill, and again after"
+   ],
+   "patents": {
+    "note": "One record, not in force, and it is the least quantitative document this library has read. Its value is its background, which names the filter-adsorption problem without measuring it.",
+    "examples": [
+     {
+      "number": "EP 2 517 735 B1",
+      "title": "Isolator",
+      "assignee": "PHC Holdings Corp",
+      "year": 2020,
+      "status": "Not in force; anticipated expiration 2032-04-26",
+      "url": "https://patents.google.com/patent/EP2517735B1/en",
+      "what": "Isolator with decontaminant gas supplied through the intake filter so the filter itself is decontaminated, with every process value given as 'a predetermined' quantity and none stated."
+     }
+    ]
+   },
+   "sources": [
+    "ep2517735"
+   ]
+  },
+  {
+   "id": "blow-fill-seal-nitrogen-dioxide",
+   "name": "Blow-fill-seal with nitrogen dioxide sterilisation of the product path",
+   "summary": "The container is extruded, blown, filled and sealed in one machine in a continuous cycle, so the container never exists as an open empty unit. The record read is about replacing the steam sterilisation of that machine's product path with gaseous nitrogen dioxide at ambient temperature, and it is the only active patent in this family's core.",
+   "unit_ops": [
+    "Extrude a parison of hot polymer",
+    "Blow the container against the mould under a sterile air shroud",
+    "Fill through the open neck",
+    "Seal the neck in the same mould",
+    "Decontaminate the product path and shroud with nitrogen dioxide between campaigns",
+    "Sweep and purge residual gas with warm air before production"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Weiler Engineering is a blow-fill-seal machine builder; the record names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 2,
+    "note": "The only record in the family that states a sterility assurance level as its target: 1e-6. Nitrogen dioxide at 10 to 20 mg/L, in contact for at least 20 minutes and 20 to 30 in one embodiment, at 18 to 30 C and preferably ambient, with relative humidity held at 50 to 75 per cent. Residual gas is swept out with air at at least 50 C (about 122 F) for at least 20 minutes and preferably 30 to 45, then purged for at least 20 minutes with air at about 65 C. System pressure is typically not above 150 Pa. One HEPA filter is called adequate and two or more in parallel preferred. What it replaces is in its own background: steam sterilisation of the product path at 110 to 125 C, called cumbersome and time-consuming for larger open volumes, with the shroud sanitised separately."
+   },
+   "strengths": [
+    "Sterilisation at ambient temperature, so the product path does not have to be built to take 125 C steam",
+    "The container is formed, filled and closed in one cycle, so there is no open container to protect and no separate container sterilisation",
+    "The only route here with a stated sterility assurance level rather than a log reduction",
+    "A single HEPA filter is called adequate, which is a lighter air system than any barrier route"
+   ],
+   "watch_outs": [
+    "Humidity is a cycle parameter, not an ambient condition: 50 to 75 per cent relative humidity is part of the dose",
+    "The purge is longer than the sterilisation - at least 20 minutes of sweep plus at least 20 minutes of purge against at least 20 minutes of contact, so the cycle is at least three times its exposure",
+    "No gas or blower flow rate is given anywhere, so the mg/L cannot be turned into a consumption figure",
+    "Nothing in the record states a residual nitrogen dioxide limit in the filled product"
+   ],
+   "failure_modes": [
+    "Residual nitrogen dioxide carried into the first filled containers",
+    "Humidity outside the 50 to 75 per cent band, so a cycle that looks complete has not delivered the dose",
+    "Polymer or additive incompatibility with the sterilant at the product contact surface",
+    "Parison temperature drift that changes wall thickness and so container closure integrity"
+   ],
+   "control": "On nitrogen dioxide concentration, contact time, temperature and relative humidity, then on sweep and purge time and temperature. System pressure is held at or below about 150 Pa. The record gives no sensor setpoints and no validation data beyond the 1e-6 target.",
+   "safety": "Nitrogen dioxide is acutely toxic by inhalation and the record gives no exposure limit, no leak detection requirement and no re-entry criterion - only a purge time. That is the route's largest documentary gap.",
+   "first_tests": [
+    "Measure residual nitrogen dioxide in the first filled containers of a campaign, not in the chamber air",
+    "Hold humidity at the band edges and repeat the biological indicator challenge at each",
+    "Measure the gas consumed per cycle, because the record gives a concentration and no flow"
+   ],
+   "patents": {
+    "note": "One record and it is ACTIVE to 2035, the only live patent on a core step in this family. Treat its cycle as a competitive fact, not only as a method.",
+    "examples": [
+     {
+      "number": "US 10,335,507 B2",
+      "title": "Sterilization system for a blow/fill/seal machine",
+      "assignee": "Weiler Engineering Inc",
+      "year": 2019,
+      "status": "Active; adjusted expiration 2035-08-16",
+      "url": "https://patents.google.com/patent/US10335507B2/en",
+      "what": "Nitrogen dioxide decontamination of a blow-fill-seal product path and shroud at ambient temperature and controlled humidity, targeting a 1e-6 sterility assurance level, with a sweep and purge longer than the exposure."
+     }
+    ]
+   },
+   "sources": [
+    "us10335507"
+   ]
+  },
+  {
+   "id": "closed-vial-laser-reseal",
+   "name": "Closed vial filled through a resealable wall",
+   "summary": "The container arrives closed and already sterile, is pierced by a needle through a resealable portion, filled, and the puncture is welded shut with a laser. Nothing is ever open, so there is no aseptic environment to maintain around an open container at all - the sterile boundary is the container wall and a half-second laser pulse.",
+   "unit_ops": [
+    "Receive or mould the container closed, with a penetrable and resealable portion",
+    "Cauterise the pierce site with a laser or a hot surface before the needle enters",
+    "Pierce with a lubricated needle and fill",
+    "Withdraw the needle so the elastomer closes behind it",
+    "Weld the pierce site with a near-infrared laser absorbed by a pigment in the material",
+    "Inspect the seal"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "Medinstill and its Intact licensees are the only parties on the record; the patent names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "THE ONLY RECORD IN THE FAMILY THAT TIES A LOG REDUCTION TO A MACHINE SETTING. Laser cauterisation of the pierce site runs at about 15 to 30 W effective, and about 20 W or more gives about a six-log reduction in bio-burden, in a cycle of about half a second, at 10.6 micrometres for CO2 or 1.06 for YAG. The reseal is a different laser: about 980 nm at under about 30 W and preferably 8 to 10 W for about 2 seconds, with embodiments at 1.5 and 1 second, into a region about 0.10 inch across, absorbed by 0.3 to 0.6 weight per cent of a dark grey colorant. Direct heat cauterisation uses a surface at about 250 to 300 C for the same six logs. The needle is about 15 gauge, about 0.072 inch, with a tip included angle of about 15 to 25 degrees and preferably about 20, lubricated with about 0.4 to 1 weight per cent silicone. Container dimensions, fill volumes, filling rates and the direct-heat cycle time are all absent."
+   },
+   "strengths": [
+    "No open container at any point, so the whole argument about room grade, airflow and interventions does not arise",
+    "Six logs in half a second at the only point where the sterile boundary is broken",
+    "The seal and the kill are both machine settings with published values, which almost nothing else here can say",
+    "The container can be moulded, closed and sterilised in one place and filled in another"
+   ],
+   "watch_outs": [
+    "The container is a specified formulation, not a commodity: a styrene block copolymer blend with a pigment loading the reseal laser depends on",
+    "A colorant at 0.3 to 0.6 per cent in a product contact wall is an extractables question the record does not address",
+    "No fill volume, filling rate or throughput is stated anywhere, so the route's line rate cannot be read from the record",
+    "The route is pilot-maturity in a trade where the regulator's comfort is itself a cost"
+   ],
+   "failure_modes": [
+    "An incomplete weld that passes visual inspection and fails container closure integrity at stability",
+    "Pigment distribution variation, so the same laser setting welds differently across a batch",
+    "Coring: elastomer fragments carried into the product by the needle",
+    "Silicone lubricant migrating into a sensitive biologic"
+   ],
+   "control": "On laser power and dwell at both stations, on needle geometry, and on the pigment loading of the incoming container. Container closure integrity testing after welding is the release test, and the record does not name a method.",
+   "safety": "Two laser stations, one at roughly 50 W CO2, in a production machine - a Class 4 beam enclosure question the patent does not discuss. The hot-surface alternative runs at 250 to 300 C.",
+   "first_tests": [
+    "Weld at the stated 8 to 10 W and test container closure integrity at the limits of your pigment specification, not at its nominal",
+    "Challenge the cauterisation step at 15, 20 and 30 W and confirm the six logs yourself",
+    "Test for coring and for extractables from the colorant on your own product"
+   ],
+   "patents": {
+    "note": "One record, expired for fees in 2021 and free to use, and it is the most specified document in the family: two laser settings, a needle geometry, a lubricant loading and a material blend.",
+    "examples": [
+     {
+      "number": "US 8,631,838 B2",
+      "title": "Device with penetrable and resealable portion and related method",
+      "assignee": "Medinstill Development LLC",
+      "year": 2014,
+      "status": "Expired, fee related; anticipated expiration 2021-02-12",
+      "url": "https://patents.google.com/patent/US8631838",
+      "what": "Closed container filled by needle through a resealable wall, with the pierce site cauterised for about six logs in about half a second and then laser-welded at 980 nm in about 1 to 2 seconds."
+     }
+    ]
+   },
+   "sources": [
+    "us8631838"
+   ]
+  },
+  {
+   "id": "robotic-gloveless-filling",
+   "name": "Gloveless robotic filling in a sealed enclosure",
+   "summary": "A robot inside a sealed, decontaminated enclosure handles containers and closures that arrive in pre-sterilised nests, with no glove ports and no human reach at all. It removes the last human contact from the aseptic core, and the record for it states almost nothing about how it runs.",
+   "unit_ops": [
+    "Load sealed tubs of nested containers and closures into the enclosure",
+    "Decontaminate the enclosure and the tub surfaces",
+    "Open the tubs inside the enclosure",
+    "Pick, fill and close with the robot, taking stoppers from a disc of concentric recesses",
+    "Weigh in process",
+    "Pass the finished nest out"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Vanrx Pharmasystems is the assignee; the record names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "THE EMPTIEST PROCESS RECORD IN THE FAMILY AFTER THE ISOLATOR PATENT, AND IT IS STILL ACTIVE. Its only quantity is the stopper disc's five generally concentric rings of recesses, which is a storage layout and not a process value. Steam, ethylene oxide and hydrogen peroxide vapour are each named as sterilants with no concentration, no cycle and no exposure time. Robot speed, throughput, air velocity, chamber pressure, process times and the number of containers in a nest are all absent."
+   },
+   "strengths": [
+    "No gloves, so the commonest breach route on an isolator line is designed out entirely",
+    "Pre-sterilised nested components remove container washing, depyrogenation and closure sterilisation from the suite",
+    "A small enclosure decontaminates faster and costs less to filter than a room",
+    "Changeover between vials, syringes and cartridges is a recipe rather than a rebuild"
+   ],
+   "watch_outs": [
+    "Nothing can be reached by hand, so a jam is a cycle abort and the recovery is a full re-decontamination",
+    "The record publishes no throughput, so the line rate has to come from the vendor and be witnessed",
+    "Pre-sterilised nests move the sterility assurance to a supplier and its tub seal",
+    "The patent is active to 2029, so the route is a licence question as well as an engineering one"
+   ],
+   "failure_modes": [
+    "A dropped or mis-picked container that the robot cannot clear",
+    "Tub seal breach found only after the nest is inside the enclosure",
+    "Fill weight drift that in-process weighing catches late in a nest",
+    "Vision or gripper misalignment after a format change"
+   ],
+   "control": "On in-process weight and on the decontamination cycle, with every setpoint absent from the record. The honest control is a witnessed factory acceptance test at the rate you intend to run.",
+   "safety": "A robot inside a sealed enclosure removes the operator exposure problem almost entirely; the residual hazard is the decontaminant and the enclosure's own interlocks, neither of which the record describes.",
+   "first_tests": [
+    "Witness a run at your intended rate and count aborts per thousand containers, because the record gives you no rate at all",
+    "Challenge the tub-surface decontamination at the seal line, which is the one surface the route depends on",
+    "Time a full recovery from a jam, because that is the real availability number"
+   ],
+   "patents": {
+    "note": "One record and it is ACTIVE to 2029, the second live patent in this family. It is also one of the two least quantitative.",
+    "examples": [
+     {
+      "number": "US 11,630,801 B2",
+      "title": "Robotic filling systems and methods",
+      "assignee": "Vanrx Pharmasystems Inc",
+      "year": 2023,
+      "status": "Active; adjusted expiration 2029-02-26",
+      "url": "https://patents.google.com/patent/US11630801",
+      "what": "Gloveless robotic filling in a sealed enclosure with nested pre-sterilised components and a stopper disc of five concentric rings, with no process value stated."
+     }
+    ]
+   },
+   "sources": [
+    "us11630801"
+   ]
+  },
+  {
+   "id": "single-use-disposable-isolator-line",
+   "name": "Single-use disposable isolator line",
+   "summary": "Instead of a rigid stainless isolator that is cleaned and decontaminated between campaigns, the line is a chain of two to ten flexible, pre-sterilised disposable isolators joined by large sealed connectors. The enclosure is consumed with the batch, so the decontamination cycle is replaced by a purchase order.",
+   "unit_ops": [
+    "Receive the flexible isolators pre-sterilised",
+    "Inflate and integrity-test each through a 0.22 micron filter",
+    "Join the isolators with large sealed connectors",
+    "Hold the interior at a set pressure difference to the room",
+    "Carry out mixing, filling and closing in successive isolators",
+    "Discard the enclosure with the batch"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "Pall Life Science Belgium is the assignee; the record names no user."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 98,
+    "waste_typical": 3,
+    "note": "The only record in the family that offers a NEGATIVE pressure option for a sterile line: 10 to 50 mbar above the outside, or 1 to 20 mbar below it. A line is 2 to 10 isolators. Connector openings run from 0.5 cm to 2 m per side or diameter, with the wider side at least 15 cm. The environment is ISO Class 5 at cleanliness level 200 to IEST-STD-CC1246D, and the inflation filter is 0.22 micron. Mixing isolators are up to 5 litres at small scale and 5 to 200 litres at large scale. No sterilisation time, temperature, vapour dose or gamma dose is given, and no flow rate, fill volume, filling speed, throughput or cycle time."
+   },
+   "strengths": [
+    "No decontamination cycle at all between campaigns, so changeover is unpacking rather than a validated cycle",
+    "Cross-contamination between products is designed out, because the contact surface is thrown away",
+    "A negative-pressure option, which no other route here offers, for a product that is also a hazard",
+    "Capital is low and the line can be reconfigured between two and ten stages"
+   ],
+   "watch_outs": [
+    "Sterility assurance moves entirely to the supplier's irradiation, and the record states no gamma dose",
+    "A flexible enclosure's integrity is an inflation test, and the record gives no test duration or acceptance criterion",
+    "Consumable cost per batch replaces a capital cost, which inverts the economics at high utilisation",
+    "Demo maturity: no user is named in the record and no throughput is published"
+   ],
+   "failure_modes": [
+    "A pinhole or seam failure found at inflation, or worse, not found",
+    "Connector mating that traps a non-sterile surface in the flow path",
+    "Film incompatibility or extractables into the product",
+    "Static or film relaxation that moves the pressure differential during a long fill"
+   ],
+   "control": "On pressure differential to the room, within 10 to 50 mbar positive or 1 to 20 mbar negative, and on the inflation integrity test. Incoming sterility is certified, not measured on site.",
+   "safety": "The negative-pressure option exists because the product may be the hazard. Against that, the enclosure is a film: a breach is both a sterility and a containment event at once, and the record sets no response.",
+   "first_tests": [
+    "Inflate and hold three enclosures to your own acceptance criterion and measure the leak rate, because the record sets none",
+    "Test extractables from the film on your own formulation before anything else",
+    "Price the consumable per batch at your real utilisation and compare it with a rigid isolator's cycle time"
+   ],
+   "patents": {
+    "note": "One record and it is ACTIVE to 2031, the third live patent in this family - a notably live field compared with the rest of this library.",
+    "examples": [
+     {
+      "number": "US 9,079,319 B2",
+      "title": "Disposable production line",
+      "assignee": "Pall Life Science Belgium BVBA",
+      "year": 2015,
+      "status": "Active; expiration shown as 2031-03-26",
+      "url": "https://patents.google.com/patent/US9079319",
+      "what": "A line of 2 to 10 pre-sterilised flexible isolators joined by large connectors, held 10 to 50 mbar above or 1 to 20 mbar below the surrounding room, with mixing isolators from 5 to 200 litres."
+     }
+    ]
+   },
+   "sources": [
+    "us9079319"
+   ]
+  },
+  {
+   "id": "lyophilisation-loading-and-unloading",
+   "name": "Freeze drying in vials, with automatic loading and unloading",
+   "summary": "Vials are filled and partly stoppered, loaded onto the freeze dryer's shelves, dried under vacuum, stoppered inside the chamber and unloaded. The dryer is the longest-occupied asset in the suite and the loading step is where its aseptic exposure is concentrated, which is why the record read is about the loading and not the drying.",
+   "unit_ops": [
+    "Fill and partly insert the lyophilisation stopper",
+    "Load the shelves through a door, by row, from a cooled transfer table",
+    "Freeze, then dry under vacuum, then dry again at a deeper vacuum",
+    "Stopper fully by collapsing the shelves inside the chamber",
+    "Unload onto the formatting table",
+    "Cap, inspect and leak-test"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The assignee line runs Leybold through FINN-AQUA and AMSCO to GEA Lyophil, which is the freeze-dryer builder rather than a user."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "THE ONLY RECORD IN THE FAMILY THAT STATES WHAT A BATCH IS WORTH: up to 100,000 bottles in one batch, often exceeding a million German marks, which the patent itself converts to about 580,000 US dollars. Supplemental drying runs at about 1e-3 mbar. The main drying pressure is printed on the page with its exponent garbled, so it is recorded here as unreadable rather than repaired - a number that cannot be read is not a number. Placement surfaces, transfer tables and the formatting table may be cooled below 0 C; the conveyor belt is about three times the container diameter. Shelf dimensions, containers per shelf, loading and unloading rates, cycle times, drying temperatures and durations, inert gas pressure and bore sizes are all absent."
+   },
+   "strengths": [
+    "Stoppering happens inside the chamber, so the open container is never exposed to the room after drying",
+    "A single asset holds the batch, so in-process variability is low once the cycle is set",
+    "Automatic row loading removes the operators who would otherwise reach over open vials",
+    "Cooled transfer surfaces hold the product below 0 C from the filler to the shelf"
+   ],
+   "watch_outs": [
+    "The dryer's cycle length sets the suite's throughput, and no record here states a drying time",
+    "A batch worth more than half a million dollars sits in one chamber, so the failure mode is total, not proportional",
+    "Loading is the aseptic exposure and the record is about mechanism, not about environmental protection",
+    "The route's own main drying pressure is unreadable on the published page"
+   ],
+   "failure_modes": [
+    "Vial breakage or tip-over during row loading, inside the chamber",
+    "Stopper not fully seated at collapse, so the vial loses closure integrity",
+    "Shelf-to-shelf or edge-to-centre heat transfer variation producing a non-uniform cake",
+    "Loss of vacuum or a condenser overload mid-cycle, taking the whole batch"
+   ],
+   "control": "On shelf temperature, chamber pressure and product temperature through the cycle, none of which this record states. Loading is controlled by row position and by the temperature of the cooled transfer surfaces.",
+   "safety": "A large vacuum chamber with a moving shelf stack that collapses on stoppering - a crush hazard inside the chamber at the one moment people must not be in it. The record does not discuss interlocks.",
+   "first_tests": [
+    "Map shelf temperature edge to centre on a full load before setting any cycle",
+    "Load one shelf and count breakages and tip-overs per thousand vials",
+    "Measure residual moisture across the load, not at one position"
+   ],
+   "patents": {
+    "note": "One record, expired and free to use, and it is the only document in the family that prices a batch. Its assignee passed from Leybold through FINN-AQUA and AMSCO to GEA Lyophil.",
+    "examples": [
+     {
+      "number": "US 5,129,162 A",
+      "title": "Method and apparatus for loading and unloading containers from freeze-drying equipment",
+      "assignee": "Leybold AG (now GEA Lyophil GmbH)",
+      "year": 1992,
+      "status": "Expired, lifetime; anticipated expiration 2010-04-09",
+      "url": "https://patents.google.com/patent/US5129162",
+      "what": "Row-by-row automatic loading and unloading of up to 100,000 bottles per freeze-drying batch from cooled transfer surfaces, with the main drying pressure's exponent garbled on the published page."
+     }
+    ]
+   },
+   "sources": [
+    "us5129162"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Your product survives 121 C for long enough to reach the prescribed lethality",
+   "prefer": "terminal-sterilisation-after-filling",
+   "why": "Sterility becomes a property of the sealed unit rather than of the room, which is the shortest regulatory argument in the family. Note that the one record states 121.5 C and never states how long it holds there, so the dwell and the F0 target are yours to set."
+  },
+  {
+   "if": "You are filling many products in small campaigns and need to intervene when things go wrong",
+   "prefer": "aseptic-filling-open-cleanroom",
+   "why": "It is the only route that allows a human to reach in. Count your interventions in one shift first: that count, not the capital cost, is what decides whether a closed route pays."
+  },
+  {
+   "if": "You want a decontamination cycle you can argue from a published log reduction",
+   "prefer": "barrier-isolation-steam-and-peroxide",
+   "why": "It is the only record in the family with a measured kill against a time for a named organism, on both sides of its own comparison - 35 minutes for three logs with steam alone against under 15 minutes for more than five with peroxide added. Its aeration time is still missing."
+  },
+  {
+   "if": "You are building a new conventional line and want the route the regulator expects",
+   "prefer": "isolator-filling-vhp-decontamination",
+   "why": "It is now the default. Expect the record to give you nothing: the patent read states no concentration, no time and no pressure, so the cycle comes from your own biological indicators and the aeration endpoint from your own residual measurement."
+  },
+  {
+   "if": "Your product is a simple liquid in a plastic container and you want no open container at all",
+   "prefer": "blow-fill-seal-nitrogen-dioxide",
+   "why": "Forming, filling and sealing in one cycle, with product-path sterilisation at ambient temperature instead of 125 C steam. Budget the cycle at three times its exposure: the sweep and purge are each at least as long as the 20-minute contact."
+  },
+  {
+   "if": "You need the highest sterility assurance at the moment the boundary is broken and can specify your own container",
+   "prefer": "closed-vial-laser-reseal",
+   "why": "It is the only route whose kill is tied to a machine setting - about 20 W or more for about six logs in half a second. The price is a specified container formulation with a pigment loading in the product-contact wall, and pilot maturity."
+  },
+  {
+   "if": "Gloves are your biggest breach risk and your volumes come in nests",
+   "prefer": "robotic-gloveless-filling",
+   "why": "It designs out the commonest isolator failure entirely. But the record publishes no throughput and no cycle, and the patent is in force to 2029, so witness the rate and treat the licence as part of the decision."
+  },
+  {
+   "if": "You run many different products in short campaigns and cross-contamination is the controlling risk",
+   "prefer": "single-use-disposable-isolator-line",
+   "why": "The contact surface is discarded with the batch, so there is no decontamination cycle between products, and it is the only route here that offers a negative-pressure option. Sterility assurance moves to your supplier and the record states no irradiation dose."
+  },
+  {
+   "if": "Your product must be dried after filling",
+   "prefer": "lyophilisation-loading-and-unloading",
+   "why": "Stoppering inside the chamber keeps the open container away from the room. Plan around the dryer, not the filler: it is the asset that sets the suite's throughput, and it is also where up to 100,000 vials of one batch sit in one place."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Specific energy per thousand units filled, for any route in this family",
+   "why_thin": "THE TENTH FAMILY RUNNING WITH AN ENERGY HOLE, after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate, drying and freezing. Here it is sharp because two of the routes are decontamination cycles that hold an enclosure above 100 C for half an hour at a time, and a third sweeps and purges with warm air for three quarters of an hour, and not one record states a duty.",
+   "source": "us5525295"
+  },
+  {
+   "idea": "Throughput, in containers an hour, for any of the nine routes",
+   "why_thin": "NOT ONE RECORD IN THE FAMILY STATES A LINE RATE, although line rate is the entire commercial argument between a cleanroom, an isolator and a robot. The robotic record is active, published in 2023, and gives no rate at all; the blow-fill-seal record states its target sterility assurance level and no machine throughput.",
+   "source": "us11630801"
+  },
+  {
+   "idea": "Aeration time to a residual sterilant limit",
+   "why_thin": "The step that decides whether a suite runs one batch a day or two, and NO RECORD GIVES IT. The barrier patent gives a peroxide injection rate per litre and no aeration; the isolator patent names filter adsorption as the reason excess decontaminant must be supplied and then quantifies neither the excess nor the removal; the blow-fill-seal patent gives sweep and purge times and no residual limit in the product.",
+   "source": "ep2517735"
+  },
+  {
+   "idea": "Media fill result, or any contamination rate, for any route",
+   "why_thin": "The trade's own sterility test is a media fill with an accepted contamination rate, and every one of these nine routes is qualified by one. NOT ONE RECORD MENTIONS A MEDIA FILL OR STATES A CONTAMINATION RATE, so the only route whose performance can be compared with another's is the pair in the barrier patent's own biological-indicator table.",
+   "source": "us5525295"
+  },
+  {
+   "idea": "Reject rate and yield, for any route",
+   "why_thin": "A rejected vial of biologic is among the most expensive scrap in manufacturing, and the only record that puts a value on filled product is the freeze-dryer loading patent, which prices a batch of up to 100,000 bottles at often more than a million German marks and never states how many of them are lost. Breakage, cosmetic reject and fill-weight reject appear nowhere.",
+   "source": "us5129162"
+  },
+  {
+   "idea": "Fill-weight accuracy for any filling route",
+   "why_thin": "Dose accuracy is the product specification, and no record in the family states a fill-volume tolerance. The robotic record mentions in-process weighing as a step and gives no acceptance band; the terminal-sterilisation record gives a fill volume range of 10 to 200 cc and no accuracy at all.",
+   "source": "us5439643"
+  },
+  {
+   "idea": "Changeover and set-up time between products",
+   "why_thin": "A fill-finish suite's utilisation is decided by changeover plus the decontamination cycle that follows it, and the disposable-line patent's entire argument is that it removes that cycle. It states 2 to 10 isolators and no set-up time, and nothing else in the family states one either.",
+   "source": "us9079319"
+  },
+  {
+   "idea": "Residual sterilant limit in the filled product",
+   "why_thin": "Two routes put a reactive gas through the product path - hydrogen peroxide and nitrogen dioxide - and NEITHER RECORD STATES A PPM LIMIT IN THE PRODUCT. The blow-fill-seal patent gives a purge time and a purge temperature, which is a hold time standing in for a specification, exactly as the hydrocarbon botanical-extraction route did with its 48-hour vacuum purge.",
+   "source": "us10335507"
+  }
+ ],
+ "source_list": {
+  "us5439643": {
+   "title": "Method and apparatus for terminal sterilization (US 5,439,643 A)",
+   "publisher": "Richard T. Liebert (no corporate assignee named on the record read), via Google Patents",
+   "year": 1995,
+   "date": "1995-08-08",
+   "url": "https://patents.google.com/patent/US5439643"
+  },
+  "us5525295": {
+   "title": "Barrier isolation system (US 5,525,295 A)",
+   "publisher": "TL Systems Corp, via Google Patents",
+   "year": 1996,
+   "date": "1996-06-11",
+   "url": "https://patents.google.com/patent/US5525295"
+  },
+  "us10335507": {
+   "title": "Sterilization system for a blow/fill/seal machine (US 10,335,507 B2)",
+   "publisher": "Weiler Engineering Inc, via Google Patents",
+   "year": 2019,
+   "date": "2019-07-02",
+   "url": "https://patents.google.com/patent/US10335507B2/en"
+  },
+  "ep2517735": {
+   "title": "Isolator (EP 2 517 735 B1)",
+   "publisher": "PHC Holdings Corp, via Google Patents",
+   "year": 2020,
+   "date": "2020-11-25",
+   "url": "https://patents.google.com/patent/EP2517735B1/en"
+  },
+  "us8631838": {
+   "title": "Device with penetrable and resealable portion and related method (US 8,631,838 B2)",
+   "publisher": "Medinstill Development LLC, via Google Patents",
+   "year": 2014,
+   "date": "2014-01-21",
+   "url": "https://patents.google.com/patent/US8631838"
+  },
+  "us11630801": {
+   "title": "Robotic filling systems and methods (US 11,630,801 B2)",
+   "publisher": "Vanrx Pharmasystems Inc, via Google Patents",
+   "year": 2023,
+   "date": "2023-04-18",
+   "url": "https://patents.google.com/patent/US11630801"
+  },
+  "us9079319": {
+   "title": "Disposable production line (US 9,079,319 B2)",
+   "publisher": "Pall Life Science Belgium BVBA, via Google Patents",
+   "year": 2015,
+   "date": "2015-07-14",
+   "url": "https://patents.google.com/patent/US9079319"
+  },
+  "us5129162": {
+   "title": "Method and apparatus for loading and unloading containers from freeze-drying equipment (US 5,129,162 A)",
+   "publisher": "Leybold AG, via Google Patents",
+   "year": 1992,
+   "date": "1992-07-14",
+   "url": "https://patents.google.com/patent/US5129162"
+  }
+ }
+}

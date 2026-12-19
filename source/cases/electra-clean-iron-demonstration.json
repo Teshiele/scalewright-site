@@ -1,0 +1,108 @@
+{
+ "slug": "electra-clean-iron-demonstration",
+ "title": "Electra: 214 million dollars raised for a demonstration iron plant whose capacity the company has never published, while its funder prints the targets it does not",
+ "org": "Electra, Boulder, Colorado, with an ARPA-E award under the ROSIE programme",
+ "tech": "Low-temperature iron electrowinning: an acid-base generator makes sulfuric acid and sodium hydroxide electrochemically to leach iron ore into ferrous hydroxide, and a second cell stack electrowins iron metal from it at about the temperature of a cup of coffee rather than in a blast furnace",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "2025",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "what-went-right",
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Two documents about the same company, and between them they publish an exact complement of each other's silences. The company's own release of 24 April 2025 announces a 186 million dollar Series B taking total funding to 214 million, names fifteen investors in the body including two of the largest iron ore miners and two steelmakers, states 99 per cent iron purity, and says construction of a demonstration plant in Colorado starts later that year to produce clean iron \"for partner testing and qualification\", with a commercial plant targeted by the end of the decade. It states no capacity for that demonstration plant, no operating temperature, no ore grade, no emissions figure, no cost figure beyond the word cost-effective, no headcount and no start-up date. ARPA-E's own project description for the same company's 2.87 million dollar award under the ROSIE programme publishes the other half: a target of green steel with 80 per cent lower greenhouse gas emissions at half the cost of existing fossil-fuel processes, and a two-stack process description. It states no capacity either, and it prints no ore grade, purity or energy figure for this project, although the same page carries exactly those numbers for sibling awards: 1 kilogram an hour of over 98 per cent pure iron for 100 hours at the University of Nevada Las Vegas, 46 per cent lower energy and 81 per cent lower emissions at Limelight Steel, 35 and 88 per cent carbon dioxide reductions at Argonne, operation below 600 degrees at Penn State. So the funder prints the performance targets and no money, the company prints the money and no performance, and neither of them prints the number a gate B decision actually turns on.",
+ "timeline": [
+  [
+   "Undated, ARPA-E ROSIE programme",
+   "ARPA-E awards Electra, Boulder, Colorado, 2,874,596 dollars for \"Low-Temperature Green Ironmaking from Unconventional Feedstocks\", targeting green steel with 80 per cent lower greenhouse gas emissions at half the cost of existing fossil-fuel-based processes."
+  ],
+  [
+   "2024",
+   "Electra signs memoranda of understanding with ZF Group and Interfer Edelstahl Group, described in the later release only as \"last year\"."
+  ],
+  [
+   "24 April 2025",
+   "Electra announces a 186 million dollar Series B, total funding to date 214 million dollars, with fifteen investors named in the release including BHP Ventures, Rio Tinto, Roy Hill, Nucor and Yamato Kogyo."
+  ],
+  [
+   "Later in 2025",
+   "Construction of the Colorado demonstration plant is to begin, per the same release, to make clean iron for partner testing and qualification."
+  ],
+  [
+   "By the end of the decade",
+   "A commercial plant is targeted, with no year given."
+  ]
+ ],
+ "lessons": [
+  "When a company and its public funder both describe the same technology, read both and list what each one omits. Here the omissions are complementary: the funder has the emissions and cost targets and no money figure, the company has the money and no performance figure. Either document alone reads as complete.",
+  "A funder that prints a capacity, a purity and an energy figure for every sibling award and none for yours has told you something, for the second time in this library after Sublime Systems. On the same ARPA-E page one project promises a kilogram an hour of over 98 per cent pure iron for a hundred hours and another promises operation below 600 degrees.",
+  "A demonstration plant announced without a tonnage is a gate B decision with its central number missing. The release says what the plant is for - partner testing and qualification - which is the right purpose, and never says how much it will make, so nobody outside can judge whether the step from it to a commercial plant is one step or three.",
+  "Having your customers and your ore suppliers on the cap table is a real asset and a real constraint. Two miners, two steelmakers and a tier-one automotive supplier are named here, which makes qualification easier and makes it harder to change feedstock, specification or route later without renegotiating with your own shareholders.",
+  "\"The temperature of a cup of coffee\" is a line a funder will print and a plant cannot be designed from. Neither document read states a single operating temperature, and the only numeric temperature anywhere on the funder's page belongs to a different project."
+ ],
+ "questions": [
+  "What tonnage will our demonstration plant make, and have we ever put that number in a public document?",
+  "What does our public funder publish about us that we do not publish about ourselves, and what do we publish that they do not?",
+  "If our investors are also our customers and our ore suppliers, what change to the process would require their consent, and have we listed those changes?",
+  "What ore grade does the process actually accept, and is that specification written down anywhere outside the laboratory?",
+  "Between a demonstration plant for partner qualification and a commercial plant by the end of the decade, what is the intermediate scale, and if there is none, which gate are we proposing to skip?"
+ ],
+ "chapters": [
+  7,
+  10,
+  14
+ ],
+ "sources": [
+  {
+   "title": "Electra announces 186 million dollar Series B funding round to scale clean iron production",
+   "publisher": "Electra, via GlobeNewswire",
+   "date": "2025-04-24",
+   "url": "https://natlawreview.com/press-releases/electra-announces-186m-series-b-funding-round-scale-clean-iron-production"
+  },
+  {
+   "title": "ARPA-E project descriptions, Revolutionizing Ore to Steel to Impact Emissions (ROSIE): Low-Temperature Green Ironmaking from Unconventional Feedstocks",
+   "publisher": "US Department of Energy, Advanced Research Projects Agency - Energy",
+   "date": "2025-04-01",
+   "url": "https://arpa-e.energy.gov/sites/default/files/2025-04/ARPA-E%20Project%20Descriptions_ROSIE_R25.1.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "Electra",
+  "clean iron",
+  "iron electrowinning",
+  "low-temperature ironmaking",
+  "green steel",
+  "ARPA-E",
+  "ROSIE",
+  "demonstration plant",
+  "Boulder Colorado",
+  "ferrous hydroxide",
+  "acid-base generator"
+ ],
+ "lesson": "The company's release prints 214 million dollars raised and 99 per cent purity with no plant capacity, and its funder prints an 80 per cent emissions target at half the cost with no money and no capacity either.",
+ "metrics": {
+  "nameplate": "not-built",
+  "capital_raised_usd_m": 214,
+  "public_money": "yes",
+  "note": "EVERY FIGURE HERE COMES FROM ONE OF THE TWO SOURCES AND THE TWO DO NOT OVERLAP ON A SINGLE QUANTITY. From Electra's own release of 24 April 2025: a 186 million dollar Series B, 214 million dollars total funding to date (coded as capital_raised_usd_m), 99 per cent iron purity, nearly 10 per cent of global carbon dioxide emissions attributed to iron and steelmaking, fifteen investors named in the body and three more plus one in the boilerplate, memoranda with ZF Group and Interfer Edelstahl Group signed \"last year\", demonstration plant construction in Colorado starting \"later this year\" and a commercial plant \"by the end of the decade\". IT STATES NO CAPACITY FOR THE DEMONSTRATION PLANT, NO OPERATING TEMPERATURE, NO ORE GRADE, NO EMISSIONS REDUCTION, NO COST FIGURE, NO HEADCOUNT AND NO START-UP DATE. From ARPA-E's ROSIE project descriptions: an award of 2,874,596 dollars to ELECTRA, Boulder, CO, for Low-Temperature Green Ironmaking from Unconventional Feedstocks, targeting green steel with 80 per cent lower greenhouse gas emissions at half the cost of existing fossil-fuel-based processes, with NO ORE GRADE, NO PURITY, NO ENERGY FIGURE AND NO COST PER TONNE for this project - while printing 1 kg an hour of over 98 per cent pure iron for 100 hours (UNLV), 46 per cent lower energy and 81 per cent lower emissions (Limelight Steel), 35 and 88 per cent carbon dioxide reductions (Argonne), over 60 per cent lower total steel emissions (Tufts) and operation below 600 C (Penn State) for siblings on the same page. public_money is coded yes on the ARPA-E award. NO COST FIGURE IS CODED: 214 million dollars is capital raised, not money spent on an asset, and no plant cost is published anywhere. The 80 per cent and half-cost figures are TARGETS in a funder's project description, not measurements, and are deliberately not coded as metrics. ARPA-E's own web project page for the same award was fetched and returned METADATA ONLY, with no award amount, no dates and no status, so the ROSIE document is the usable form of that record. The DOE Office of Clean Energy Demonstrations Industrial Demonstrations Program page was also fetched, last updated 1 December 2026, and DOES NOT MENTION ELECTRA, so no Industrial Demonstrations award is attributed here."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "slug": "apiject-prefilled-injector",
+ "title": "ApiJect: a three-billion-dose plant announced before the product had a licence",
+ "org": "ApiJect Systems Corp.",
+ "tech": "Blow-fill-seal prefilled single-dose injectors for vaccines",
+ "sector": "pharma",
+ "country": "United States",
+ "years": "2020-2021",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "timing",
+  "policy",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "In 2020 the United States committed close to 1.3 billion dollars in loans and contracts to ApiJect so that prefilled single-dose injectors could be made at a scale no one had made them at before. The DFC approved a 590 million dollar loan on 19 November 2020, covering 75 per cent of the capital cost of a North Carolina plant designed for up to 3 billion doses a year. A year later none of it had turned into product: GAO reported that DFC had completed no loan at all under the programme, the plant site was cleared and graded with no construction start date, the device had no FDA approval, and no syringes had been made. The capacity decision had been taken before the regulatory and customer gates it depended on.",
+ "timeline": [
+  [
+   "End of January 2020",
+   "HHS contract of up to 453 million dollars; 1.3 million dollars invoiced against it by April 2021."
+  ],
+  [
+   "May 2020",
+   "Department of Defense contract of up to 251 million dollars, with 138 million set aside, which the Pentagon said would enable more than 100 million prefilled syringes by the end of 2020."
+  ],
+  [
+   "14 May 2020",
+   "Executive Order 13922 gives DFC its Defense Production Act lending authority, with DoD bearing the programme costs."
+  ],
+  [
+   "19 November 2020",
+   "DFC approves a loan of up to 590 million dollars, 75 per cent of project capital cost, for a North Carolina facility of up to 3 billion doses a year, closing subject to due diligence and final agreements."
+  ],
+  [
+   "April 2021",
+   "Loan still not finalised; about 197 million dollars of private capital still to be raised; no syringes made; no FDA approval; the plant site cleared and graded with no construction start date."
+  ],
+  [
+   "Mid-October 2021",
+   "GAO reports that DFC had completed none of its Defense Production Act loans, from 178 applications received by DFC and DoD."
+  ]
+ ],
+ "lessons": [
+  "An approved loan is not money: the DFC award closed subject to due diligence and final agreements, and a year later nothing had closed.",
+  "Capacity cannot run ahead of the licence. The plant was sized for 3 billion doses a year while the device had no FDA approval.",
+  "Public announcements of capacity are made in doses and delivered in equipment. The Pentagon's figure was capacity to make 100 million syringes; the company's own position was that it had committed to capacity, not to volume.",
+  "Check whether your customers want the thing: one named vaccine maker said that even with approval the format would have no effect on its output."
+ ],
+ "questions": [
+  "Is our funding approved or drawn, and what conditions stand between the two?",
+  "Which regulatory approval has to exist before this capacity is worth anything, and when will it exist?",
+  "Has a customer said in writing that this format changes their output?",
+  "Are we reporting capacity or delivery, and does our funder know which?"
+ ],
+ "lesson": "An approved loan is not money, and a plant sized before the licence exists is a bet on a gate nobody has passed.",
+ "chapters": [
+  3,
+  7,
+  12
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence"
+ ],
+ "keywords": [
+  "prefilled syringe",
+  "blow-fill-seal",
+  "vaccine delivery",
+  "Defense Production Act",
+  "DFC loan",
+  "scale-up before approval",
+  "capacity announcement",
+  "FDA approval",
+  "single-dose injector"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Figures from the sources only. DFC loan approved at up to USD 590m on 19 Nov 2020, 75 per cent of project capital cost, with the remaining 25 per cent from a private raise led by Jefferies; about USD 197m of that private capital was still to be raised in April 2021 and the loan had not closed. Separately a DoD contract of up to USD 251m with USD 138m set aside, and an HHS contract of up to USD 453m against which USD 1.3m had been invoiced; federal funds set aside across all of it were reported as USD 147.6m. No capital spend on the plant is coded because the facility was not built: the site was cleared and graded with no construction start date. Designed capacity up to 3 billion doses a year, described as a monthly capacity equal to full US population coverage, and able to handle 15 different products at once. GAO's November 2021 report states that no DFC Defense Production Act loan had been completed as of mid-October 2021 out of 178 applications received by DFC and DoD, and that DFC had invoiced DoD about USD 1.4m in administrative costs. Outcome is coded too-early-to-call because the sourced record stops in 2021: these sources do not say whether the loan later closed, whether the plant was built or whether the device was approved."
+ },
+ "sources": [
+  {
+   "title": "DFC Approves $590 Million Loan to ApiJect to Expand Infrastructure and Deliver Critical Vaccines in Response to the COVID-19 Pandemic",
+   "publisher": "U.S. International Development Finance Corporation",
+   "date": "2020-11-19",
+   "url": "https://www.dfc.gov/media/press-releases/dfc-approves-590-million-loan-apiject-expand-infrastructure-and-deliver"
+  },
+  {
+   "title": "U.S. International Development Finance Corporation: Actions Needed to Improve Management of Defense Production Act Loan Program (GAO-22-104511, highlights)",
+   "publisher": "U.S. Government Accountability Office",
+   "date": "2021-11-01",
+   "url": "https://www.gao.gov/assets/d22104511high.pdf"
+  },
+  {
+   "title": "The Trump admin awarded a firm $1.3 billion to make Covid vaccine syringes. Where are the syringes?",
+   "publisher": "NBC News",
+   "date": "2021-04-21",
+   "url": "https://www.nbcnews.com/health/health-care/trump-administration-awarded-firm-1-3-billion-make-covid-vaccine-n1263872"
+  }
+ ],
+ "checked": "2026-12-18"
+}

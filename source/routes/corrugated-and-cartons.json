@@ -1,0 +1,630 @@
+{
+ "family": "corrugated-and-cartons",
+ "title": "Corrugated board and folding cartons",
+ "challenge": "Convert board at speed to a box that performs in a warehouse, not just in a specification.",
+ "industries": [
+  "food and drink",
+  "consumer goods",
+  "e-commerce and logistics",
+  "pharma",
+  "advanced materials"
+ ],
+ "updated": "2026-12-18",
+ "why_it_matters": "A box plant looks like the least technical process in this library and it fails for a reason that is pure physics: THE BOARD'S STRENGTH IS SET IN ONE NIP AND THEN SPENT, A FEW PER CENT AT A TIME, BY EVERY MACHINE THAT TOUCHES IT AFTERWARDS. Popil (2012) puts numbers on it: edge crush is the dominant predictor of stacking performance, and at 60 per cent of original caliper about 83 per cent of that crush strength remains, with about 16 per cent lost in the fluted medium itself, while only 10 to 15 per cent of the medium's length is visibly folded, so the damage is mostly invisible. Edge crush also falls about 6.2 per cent per decade of strain rate, which is why he suggests a safety factor of 2 for a one-month stacking load. The second physics problem is water. US 8,398,802 B2 (Coater Services, 2013) states that heat causes brittle fractures in paper and that moisture applied after heating is too late to repair the damage, that an overheated web can dry to 2 per cent moisture or less, and that corrugators are designed to heat paper to at least 125 C with 150 C not uncommon, while running over a 60 to 1 speed range from about 5 to over 300 m/min. No conditioning system follows that range, which is why a corrugator makes different board at different speeds on the same recipe. The engineering consequence is that three things are being designed at once and only one of them is on the drawing: the flute, the moisture balance that decides warp, and the converting allowance that decides whether the box the customer specified is the box they receive.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "single-facer-flute-forming",
+   "name": "Flute forming on a single facer",
+   "summary": "The medium is softened with steam, pressed between two meshing corrugating rolls to set the flute, glued on the flute tips and married to one liner. Everything that decides the board's strength happens in this one nip, in a fraction of a second, and nothing downstream can put it back.",
+   "unit_ops": [
+    "medium preconditioning and steam shower",
+    "corrugating roll nip",
+    "glue unit on flute tips",
+    "pressure roll or belt marriage to the single-face liner",
+    "bridge accumulation"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal in corrugated board production. US 8,398,802 B2 (Coater Services, 2013) describes the installed base it is trying to improve on: corrugators designed to heat paper to at least 125 C at maximum speed, with 150 C not uncommon, running from about 5 m/min at start-up to about 300 m/min or more, a speed range it puts at 60 to 1.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "The unit operation is a century old and the process novelty is zero for a conventional board. What moves a project back into novel territory is a new medium (recycled, lightweight or non-wood), because the whole thermal and moisture recipe was tuned for the furnish the machine was commissioned on.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Enormously productive: one nip converts two webs into structural board continuously, with no batch step anywhere in the line",
+    "The flute geometry is set by tooling, so the product's structural performance is repeatable once the rolls are right",
+    "The bridge between single facer and double backer buffers the two halves of the machine, so a short stop upstream does not stop the glue line"
+   ],
+   "watch_outs": [
+    "Heat weakens paper. US 8,398,802 B2 states plainly that heat causes brittle fractures and that moisture applied after heating is too late to repair the damage, and that an overheated web can be dried to 2 per cent moisture or less",
+    "Moisture is the control variable and it is usually run too low: that patent raises the medium from a conventional 4 to 5 weight per cent up to about 6 to 9 per cent, with 7 to 8 preferred",
+    "A corrugator cannot follow its own speed range. Over a 60 to 1 ratio the heat input per metre of web changes by the same factor, and the conditioning system is the thing that cannot keep up",
+    "Corrugating roll wear changes flute height gradually and nobody notices until the board fails a crush test"
+   ],
+   "failure_modes": [
+    "Brittle medium cracking at the flute tip, which shows up as low flat crush and cannot be corrected by more glue",
+    "High-low flutes from worn rolls or uneven nip loading, so part of the board carries the load and part of it does not",
+    "Flute fracture or leaning at start-up and shut-down, which is why restart waste dominates a short-order plant",
+    "Glue starvation on the tips at high speed, giving a single-face web that looks right and delaminates in the double backer"
+   ],
+   "control": "Medium moisture entering the labyrinth and the steam shower rate, roll surface temperature, nip loading, and glue gap on the tips. The measurement that matters is web moisture at the nip rather than roll temperature, which is the argument of the Coater Services patent: it conditions the web before the heat rather than after it, and claims heating to about 100 C or less with conditioning liquid at about 25 to 95 C.",
+   "safety": "Steam at boiler pressure, about 14 bar and 200 C in that patent's description of conventional practice, feeding rolls and hot plates that an operator has to reach past. The hazards are burns, the in-running nip between two meshing rolls, and paper dust. None of this is exotic and all of it is why guarding and lock-off discipline is the whole safety case on a corrugator.",
+   "patents": {
+    "note": "The flute geometry and the machine layout are long public. What is still claimed is conditioning: where moisture is added relative to the heat, and how the system follows a changing line speed.",
+    "examples": [
+     {
+      "number": "US8398802B2",
+      "title": "Method for moisture and temperature control in corrugating operation",
+      "assignee": "Coater Services Inc (later Intpro LLC)",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8398802"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure moisture across the web entering the nip, not at the reel, and at both ends of the speed range you intend to run",
+    "Run a flat crush and pin adhesion set at the lowest and highest line speed on the same roll of medium, so you separate furnish from machine",
+    "Profile flute height across the roll face before you blame the furnish for a crush result",
+    "Measure restart waste in metres, because on short orders it is a larger cost line than the starch"
+   ],
+   "sources": [
+    "us8398802",
+    "popil-2012"
+   ]
+  },
+  {
+   "id": "double-backer-glue-line",
+   "name": "Double backer: heat, pressure and the warp that follows",
+   "summary": "The single-face web is glued on its exposed flute tips, married to the second liner and carried over a long hot plate section under belt pressure until the starch gels. The board leaves flat or it leaves warped, and warp is decided by a moisture difference between two liners that nobody can see.",
+   "unit_ops": [
+    "glue unit on the single-face web",
+    "preheaters on both liners",
+    "hot plate section under belt or weight-roll pressure",
+    "cooling section",
+    "slitter-scorer and cut-off"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal. The Coater Services patent gives the conventional glue application it is trying to beat, about 15.3 g/m2, and reports its own example at about 4.7 g/m2, a 69.28 per cent reduction, with downstream web tension under 2 pli against a conventional 2 to 3 pli.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "No new unit operation and no new chemistry. The balance that is never proven before commissioning is water: how much is carried in by the adhesive and how much leaves on the hot plates, which is the whole warp problem.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Heat and pressure do the bonding, so there is no cure time, no oven and no intermediate store",
+    "Adhesive consumption is small against the board's value, which is why the industry tolerated a high application rate for decades",
+    "Board leaves the line sheeted, stacked and ready to convert, with no work in progress between board making and printing"
+   ],
+   "watch_outs": [
+    "Warp is a moisture imbalance between the two liners and it appears hours after the board is made, when the stack has equilibrated",
+    "Over-gluing is the cheapest-looking fix for a bond problem and the most expensive one: the Coater Services patent attributes 40 to 50 per cent starch savings and 30 to 60 per cent energy savings to taking water out rather than putting glue in",
+    "Hot plate contact is the longest dwell on the machine and the hardest to change, so speed is usually limited by the glue line and not by the single facer",
+    "The water put in by the adhesive has to come out somewhere, and a lightweight board has less fibre to absorb it"
+   ],
+   "failure_modes": [
+    "Warp in any of its directions, which makes board that is dimensionally perfect and will not feed into a printer",
+    "Green bond failure, where the starch gels but has not developed strength, so the board delaminates in the slitter",
+    "Washboarding, where the liner draws down between flutes under heat and pressure and ruins print quality later",
+    "Crush at the pull rolls and transfer, which Popil (2012) lists among the converting operations that remove caliper"
+   ],
+   "control": "Hot plate temperature profile, belt pressure, glue gap and glue viscosity, and preheater wrap on each liner. Warp is corrected by changing wrap, which is to say by changing how much moisture each liner has lost, and that is why the two preheaters are a process control and not a utility.",
+   "safety": "Hot plates at steam temperature along tens of metres of machine, with a belt running over them, and an in-running nip at every transfer. Starch dust in the glue kitchen is combustible. The event that hurts people is reaching into the glue line while it runs.",
+   "patents": {
+    "note": "Claims cluster on adhesive application, web conditioning and warp correction rather than on the hot plate section itself, which has barely changed.",
+    "examples": [
+     {
+      "number": "US8398802B2",
+      "title": "Method for moisture and temperature control in corrugating operation",
+      "assignee": "Coater Services Inc (later Intpro LLC)",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/US8398802"
+     }
+    ]
+   },
+   "first_tests": [
+    "Make board, stack it, and measure warp 24 hours later, not at the cut-off, because that is when the customer will see it",
+    "Measure glue application weight in g/m2 rather than setting the gap by eye, and then see whether the bond survives a lower one",
+    "Measure caliper before and after the glue line to quantify crush, since Popil's figures make caliper loss directly a strength loss",
+    "Record liner moisture on both sides at the reel stand and correlate it with warp over a week of production"
+   ],
+   "sources": [
+    "us8398802",
+    "popil-2012"
+   ]
+  },
+  {
+   "id": "two-part-carrier-starch",
+   "name": "Two-part carrier starch adhesive, the Stein-Hall system",
+   "summary": "A small fraction of the starch is cooked with caustic into a gelatinised carrier, which suspends a much larger fraction of raw starch. The carrier holds the raw grains in place until the hot plates gelatinise them, so the bond forms at a temperature the machine can supply.",
+   "unit_ops": [
+    "carrier cook tank with caustic addition",
+    "main mix tank",
+    "borax addition",
+    "viscosity and gel point testing",
+    "glue circulation to the glue units"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard corrugating adhesive worldwide. US 3,355,307 A (Corn Products, 1967) describes it as the conventional two-component system and states its cost: it needs special mixing and holding machines, a cooking step and a two-tank arrangement, which is precisely what that patent sets out to remove.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "A cook step, a second tank and a tested property (gel point) that has to be hit every batch. For a new plant this is one real process step with a quality specification, not a utility, and it should be scored as such.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Very high solids at a workable viscosity, so little water is carried into the board and the glue line can run fast",
+    "Gel point is adjustable, which is the single most useful control a board maker has: it moves where on the hot plate the bond forms",
+    "The raw materials are cheap, globally available and food-grade benign"
+   ],
+   "watch_outs": [
+    "Gel point has to be measured, not assumed. US 3,355,307 A gives the working window as 135 to 160 F with 144 to 152 F preferred, and Stein-Hall viscosity of 20 to 90 seconds with 25 to 40 preferred",
+    "Caustic and borax are both doing chemistry, and getting the caustic in too fast cooks the carrier past where it was meant to stop",
+    "The mix has a working life. Viscosity drifts in the tank and a glue that was right at the start of a shift is not right at the end",
+    "Two tanks and a cook mean the glue kitchen is a plant in its own right, with its own downtime, and it stops the corrugator when it stops"
+   ],
+   "failure_modes": [
+    "Gel point too high, so the starch never gelatinises on the plates and the board delaminates; too low and it gels in the glue unit",
+    "Carrier under-cooked, so the raw starch settles out of suspension and the glue unit runs rich then lean",
+    "Viscosity drift through a shift, which shows up as a bond that was fine this morning and is not fine now",
+    "Borax overdose, which raises tack and viscosity together and can make a glue that will not pump"
+   ],
+   "control": "Gel point and Stein-Hall viscosity on every batch, caustic addition rate, borax dose, and solids. The plant runs on two bench tests, and a corrugator without a working glue laboratory is running blind whatever its instrumentation says.",
+   "safety": "Caustic soda at strength in an open tank is the real hazard in a board mill and it is routinely underestimated because the rest of the process is benign. Starch dust is combustible and the cook tank is hot. Eye protection in the glue kitchen is not a formality.",
+   "patents": {
+    "note": "The Stein-Hall system itself is long out of patent. Live claims sit on carrier substitutes, pre-blended carrier starches, modified and wheat B starches, and on the mixing equipment that prepares the glue.",
+    "examples": [
+     {
+      "number": "US3355307A",
+      "title": "Single mix starch adhesive",
+      "assignee": "Corn Products Company",
+      "year": 1967,
+      "url": "https://patents.google.com/patent/US3355307"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run gel point and Stein-Hall viscosity on three consecutive batches before you trust any bond result from the machine",
+    "Hold a batch in the tank for the length of a real shift and re-test it, so you know the working life rather than guessing it",
+    "Test the bond at the gel point extremes of your window, not the middle, since that is where the plant will actually sit",
+    "Check the starch supply's own variability: the same recipe on a different crop year is a different glue"
+   ],
+   "sources": [
+    "us3355307",
+    "us8398802"
+   ]
+  },
+  {
+   "id": "single-mix-alkaline-starch",
+   "name": "Single-mix alkaline starch, with no cooked carrier",
+   "summary": "All the starch goes in raw and caustic soda is reacted directly with the slurry under controlled conditions until the mix itself develops the carrying properties, then the reaction is stopped with alum or borax. One tank, no cook.",
+   "unit_ops": [
+    "single mix tank",
+    "controlled caustic addition",
+    "reaction hold",
+    "stopper addition",
+    "viscosity and gel point testing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "US 3,355,307 A (Corn Products, 1967) claims it, and its examples set out the whole recipe: 10 to 40 per cent solids with 12 to 30 preferred, caustic additions of 10 to 30 g against 250 to 1,050 g of starch, pH 8 to 13 with 11 to 12.5 preferred, reaction at 70 to 165 F with examples running 103 to 124 F, caustic solution fed at 170 to 180 F into a slurry at 95 to 110 F, caustic added over two minutes, reaction times from 60 seconds to not more than one hour, stopper then mixed for about five minutes, 11 g borax or about 1.4 to 5 g alum as the stopper, gel point 135 to 160 F with 144 to 152 preferred, and Stein-Hall viscosity 20 to 90 seconds with 25 to 40 preferred. Its Example IX ran at 400 to 500 ft/min.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "It removes a step rather than adding one, which is why it screens better than the two-part system. The novelty that remains is control: a timed chemical reaction in a single tank, where the two-part route has a cook anyone can see finishing.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "One tank and no cook, so the glue kitchen is simpler, cheaper and has fewer things to go wrong",
+    "No carrier means no carrier to under-cook, which removes the most common glue kitchen fault",
+    "The patent claims viscosity stability, which is the property a two-part mix loses through a shift"
+   ],
+   "watch_outs": [
+    "The reaction is timed and stopped, so the control is a clock and a stopper rather than a visible cook, and the window is not generous: the claim caps the reaction at one hour",
+    "Caustic is now doing the whole job, at pH 11 to 12.5, which raises both the chemical hazard and the sensitivity to dosing error",
+    "Alum and borax are not interchangeable stoppers and the patent uses them in very different quantities",
+    "Maturity is lower than the two-part route everywhere, so operator familiarity and supplier support are thinner"
+   ],
+   "failure_modes": [
+    "Over-reaction before the stopper goes in, giving a viscosity the glue unit cannot handle",
+    "Under-reaction, so the raw starch has nothing holding it and settles out",
+    "Gel point drifting outside the 144 to 152 F preferred window, with the same delamination or premature gelling consequences as the two-part route",
+    "Stopper dosed on the wrong basis, which is easy because the alum and borax quantities differ by nearly an order of magnitude"
+   ],
+   "control": "Caustic addition rate, reaction temperature and time, pH, and the stopper dose, verified by the same two bench tests as the two-part route. The patent's numbers say where to start; the tank's own mixing and heat loss decide whether those numbers reproduce.",
+   "safety": "More caustic doing more work, at higher pH, in a single vessel. The exotherm of caustic into water is the hazard that catches a new plant, which is why the patent feeds caustic solution already at 170 to 180 F into a cooler slurry rather than adding solid caustic.",
+   "patents": {
+    "note": "The original claim is long expired. The live art in no-cook and reduced-cook adhesives is in carrier substitutes and pre-blended starches rather than in alkaline reaction itself.",
+    "examples": [
+     {
+      "number": "US3355307A",
+      "title": "Single mix starch adhesive",
+      "assignee": "Corn Products Company",
+      "year": 1967,
+      "url": "https://patents.google.com/patent/US3355307"
+     }
+    ]
+   },
+   "first_tests": [
+    "Reproduce the patent's gel point window in your own tank before changing anything, because heat loss and mixing differ and the recipe is temperature-sensitive",
+    "Establish the reaction time to stopper in your vessel at the batch size you intend to run, not at bench scale",
+    "Run the mix for a full shift in the glue unit and measure viscosity hourly to test the stability claim",
+    "Compare flat crush and pin adhesion against your two-part benchmark on the same board grade, since that is the only comparison that matters"
+   ],
+   "sources": [
+    "us3355307"
+   ]
+  },
+  {
+   "id": "rotary-die-and-anvil",
+   "name": "Rotary die cutting against a covered anvil",
+   "summary": "A cylinder carrying steel cutting and creasing rule rotates against a urethane-covered anvil, cutting the blank at line speed. The anvil cover is a consumable and the machine's output dimension changes as it wears.",
+   "unit_ops": [
+    "die cylinder with steel rule",
+    "urethane-covered anvil",
+    "anvil grinding or cover change",
+    "speed trim and length control",
+    "blank stripping"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard on every flexo folder gluer and rotary die cutter. US 6,913,566 B2 (Sun Automation, 2005) gives the numbers the industry runs on: urethane anvil blankets 0.420 to 0.300 inch initial thickness and 10 to 20 inch wide, a die cylinder running diameter of 21.000 inches in its preferred embodiment, a fine anvil speed adjustment of plus or minus 3 per cent preferred and up to plus or minus 5 per cent, and the wear rate that matters, 0.001 inch of anvil ground off per 10,000 corrugated sheets. US 5,174,186 A (Mitsubishi Heavy Industries, 1992) gives the knife bite into a soft-cut shock absorber as usually 1.0 to 2.5 mm, against prior-art anvil tape of about 0.01 to 0.02 mm.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "A mature converting step with a well-understood consumable. Nothing here is novel; what a new plant underestimates is the consumable cost and the set-up labour, neither of which is process risk.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Cuts complex shapes at full line speed, in register with print, in one pass",
+    "The die is cheap to replace and the geometry lives in the tooling rather than in the machine",
+    "Wear is gradual and predictable: a measured 0.001 inch per 10,000 sheets is a maintenance schedule, not a surprise"
+   ],
+   "watch_outs": [
+    "The output dimension drifts with the anvil. As the cover wears the anvil diameter drops, its surface speed changes and the cut length changes with it, which US 6,913,566 B2 says was previously corrected by trial and error",
+    "Order changes used to mean hand-applying tape to the anvil, which the Mitsubishi patent calls slow and unsafe, and set-up still dominates the economics of short runs",
+    "Hard anvils make knife gap and parallelism hard to set; soft shock absorbers make punch length vary. There is no setting that avoids both",
+    "Crush at the die, listed by Popil among the converting operations that remove caliper, costs strength that the board specification assumed was there"
+   ],
+   "failure_modes": [
+    "Incomplete cut or nicked blanks when the rule no longer reaches through the cover evenly",
+    "Blank length out of tolerance as the anvil wears, with nothing in the process telling anyone until a customer's case packer jams",
+    "Crease damage, where the creasing rule cuts rather than folds and the box fails at the score",
+    "Cover failure in service, which stops the line and takes the order's remaining set-up with it"
+   ],
+   "control": "Anvil speed trim against the measured blank length, anvil grinding interval against sheet count, and knife bite. The trim is the live control: the patent's K override factor from minus 50 to plus 50 and its constants of 0.0006 and 0.001 exist precisely to let an operator hit a length on a worn anvil.",
+   "safety": "A rotating cylinder carrying exposed steel rule, with an in-running nip the width of the machine. The incidents in this operation happen at set-up and at order change, which is the hour the patent's own background describes as hand work on a machine that should be stopped.",
+   "patents": {
+    "note": "The die cutter is public art. What is claimed is the anvil interface: removable films, cover construction, and the control scheme that compensates for wear.",
+    "examples": [
+     {
+      "number": "US5174186A",
+      "title": "Anvil surface for a rotary die cutter",
+      "assignee": "Mitsubishi Heavy Industries Ltd",
+      "year": 1992,
+      "url": "https://patents.google.com/patent/US5174186A/en"
+     },
+     {
+      "number": "US6913566B2",
+      "title": "Size adjustment of corrugated boards in a box making machine",
+      "assignee": "Sun Automation Inc",
+      "year": 2005,
+      "url": "https://patents.google.com/patent/US6913566"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure blank length against anvil age across a cover's whole life, so the drift is a known curve rather than a trial-and-error correction",
+    "Measure caliper loss through the die against the incoming board, because that loss is subtracted from the box's rated strength",
+    "Time a real order change, including anvil work, and use that number in the plant's minimum economic order quantity",
+    "Record cover life in sheets, not in weeks, since the only variable that consumes it is sheet count"
+   ],
+   "sources": [
+    "us6913566",
+    "us5174186",
+    "popil-2012"
+   ]
+  },
+  {
+   "id": "direct-flexo-on-board",
+   "name": "Printing direct on corrugated board, flexo or inkjet",
+   "summary": "Ink is laid straight onto the board's outer liner, in line with converting or on a dedicated press. The limit is not the ink, it is the board: pressure that would give a clean dense print crushes the flutes under it.",
+   "unit_ops": [
+    "sheet feeder",
+    "print stations with anilox or inkjet heads",
+    "drying or pinning",
+    "varnish or coating station",
+    "stacker"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Flexo direct printing is the industry default. US 5,032,424 A (MEC Process Coating, 1991, expired 1995 for non-payment) describes a five-press line, numbered 2 to 6, with ink and varnish film thickness of at least 1.5 to 2.25 lb per thousand square feet of printed area, sheets held horizontal throughout and flat during drying, for example on a vacuum table.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Flexo on board is routine. A single-pass inkjet line on corrugated is not, and a project that assumes the digital route screens like the flexo one is scoring the wrong process.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "No lamination step, so no second substrate, no adhesive and no delamination mode",
+    "Prints in line with converting, so a blank comes off the machine printed, cut, folded and glued",
+    "Digital single pass removes plates and makes a short run economic, which is the direction the whole sector is moving"
+   ],
+   "watch_outs": [
+    "Printing pressure has to stay below the board's crush threshold. US 5,032,424 A states the constraint exactly: the board resists bending but its liners crush under pressure, so print pressure must stay below crushing levels",
+    "The liner undulates from flute crest to crest, which that patent says its process tolerates and which is the reason fine screens and small type are hard on corrugated",
+    "Heat warps the sheet, so it has to be held flat while the ink dries",
+    "Each sheet stays horizontal, so ink cannot flow by gravity and the whole transfer has to be engineered"
+   ],
+   "failure_modes": [
+    "Crush under the print nip, which takes strength out of a box whose grade was chosen on an uncrushed figure",
+    "Washboarding showing through as banding in solid areas, which no ink change fixes",
+    "Warp after drying, so a printed sheet will not feed the folder gluer",
+    "Register loss between colours on a substrate whose own dimensions move with moisture"
+   ],
+   "control": "Print nip pressure first, then ink film weight, then drying energy. The pressure is the process variable that is also a structural variable, which is what makes this route different from printing on anything else.",
+   "safety": "Water-based inks and coatings make this the least hazardous operation in the plant. The real exposures are solvent where UV or solvent systems are used, drying energy, and the nips.",
+   "patents": {
+    "note": "Direct flexo is public art and this patent has expired. The live claims are in single-pass inkjet on board: priming, pinning, white laydown and head-to-substrate distance over an undulating liner.",
+    "examples": [
+     {
+      "number": "US5032424A",
+      "title": "Process for printing on corrugated paper board",
+      "assignee": "MEC Process Coating Corp",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US5032424"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure caliper and flat crush on the printed sheet against the unprinted board, at the pressure that gives acceptable print",
+    "Print the worst case you have promised, a fine screen or small reverse type, on the actual board grade before quoting it",
+    "Test warp after drying on a full stack, not on a single sheet",
+    "If the route is digital, prove head life and nozzle recovery on paper dust rather than on the vendor's demonstration substrate"
+   ],
+   "sources": [
+    "us5032424",
+    "popil-2012"
+   ]
+  },
+  {
+   "id": "litho-laminate-carton",
+   "name": "Litho print then laminate to board",
+   "summary": "The graphic is printed offset on a thin paper sheet, then that sheet is glued to the corrugated board. The print never touches the flutes and never takes the board's crush limit, at the price of a second substrate, a laminator and a delamination mode.",
+   "unit_ops": [
+    "offset sheet printing",
+    "adhesive application to liner or sheet",
+    "laminating nip",
+    "stacking and conditioning",
+    "die cutting of the laminated blank"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for retail-ready and shelf-display packaging where print quality decides the sale. No numbers for the lamination step itself appear in the patent record read for this family, which is a gap named below rather than filled.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "A second substrate, a second adhesive and a conditioning step, each with its own moisture balance. The route is mature but it is genuinely one step longer than direct print, and a plant that quotes it as if it were direct print loses money on it.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "Print quality is decided on a flat paper sheet, so screens, metallics and photographic images are all available",
+    "The board sees no print pressure at all, so the crush that direct printing causes does not happen",
+    "The two steps can be bought separately, so a converter can start by buying printed sheets rather than an offset press"
+   ],
+   "watch_outs": [
+    "Two webs with different moisture responses are glued together, which is the warp problem of the double backer repeated at a different scale",
+    "The laminated sheet still has to be die cut, so the converting crush and anvil wear of the rotary route apply on top",
+    "Waste is higher than direct print because a spoiled blank now carries two substrates and two processes",
+    "Delamination at the edge is a failure mode direct printing simply does not have"
+   ],
+   "failure_modes": [
+    "Delamination of the printed sheet, usually at a cut edge or a score, and usually after the pack has been handled",
+    "Warp from the moisture the lamination adhesive adds to one side only",
+    "Bubbling or orange peel where the adhesive film is uneven over the flute profile",
+    "Register loss between the printed sheet and the die, which scraps a blank that has already been printed"
+   ],
+   "control": "Laminating adhesive weight, nip pressure, and conditioning time before die cutting. The conditioning hold is the control most often skipped under schedule pressure and the one that decides warp.",
+   "safety": "Offset inks, washes and solvents on the print side, and the usual nips on the laminator. The combination makes this the route with the widest chemical inventory in a board plant.",
+   "patents": {
+    "note": "No patent read for this family covers the lamination step, so nothing is claimed here on the evidence held. Treat the gap as unread rather than as an absence of art.",
+    "examples": []
+   },
+   "first_tests": [
+    "Make laminated board, condition it for the time your schedule actually allows, and measure warp then",
+    "Test edge delamination on a die cut blank after a drop and a handling cycle, not on a flat sheet",
+    "Measure total waste across print, lamination and die cutting together, because that is the number that decides whether the route pays",
+    "Compare the finished pack's compression against the same board direct printed, since the laminate adds a layer and the direct route removes caliper"
+   ],
+   "sources": [
+    "popil-2012"
+   ]
+  },
+  {
+   "id": "board-grade-by-ect",
+   "name": "Choosing the board combination against the stacking requirement",
+   "summary": "Not a machine but the decision every box order turns on: which liners and medium, in which flute, to meet a stacking load. It is a route because getting it wrong is the commonest and most expensive failure in the sector, and because the laboratory numbers it rests on are weaker than they look.",
+   "unit_ops": [
+    "board specification",
+    "edge crush and flat crush testing",
+    "box compression testing",
+    "conditioning at standard humidity"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Universal practice. Popil (2012) gives the quantitative basis: edge crush test is the dominant predictor of vertical box stacking performance, after McKee and co-authors (1963), with measured ECT in his studies mostly between about 3 and 17 kN/m, and his own maximum-load model ECT of about 0.7 times the quantity two times the liner short-span compression plus alpha times the medium's, where alpha, the take-up factor, is typically 1.42 for C-flute. A 42-26C board had an expected ECT of 8.9 kN/m, consistent with measurement for spans under 60 mm.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "note": "No process at all, so the RAND screen barely applies. It is listed because the decision sits upstream of every route above and a wrong grade cannot be recovered by any of them.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Two cheap bench tests, edge crush and flat crush, carry most of the predictive power for stacking",
+    "The relationship is quantified well enough to specify a grade before any board is made",
+    "The take-up factor makes the medium's contribution explicit, which stops a specifier treating it as packaging for the liners"
+   ],
+   "watch_outs": [
+    "Crush in converting is subtracted from the rated strength and nobody books it. Popil reports ECT retention of about 83 per cent at 60 per cent of original caliper, roughly a 17 per cent loss, and estimates about 16 per cent loss in the fluted medium's compression strength",
+    "Only 10 to 15 per cent of the fluted medium's length is visibly and irreversibly folded by crushing, so most of the damage is invisible on inspection",
+    "Load duration matters and is routinely ignored: ECT drops about 6.2 per cent per decade of strain rate, and Popil suggests a safety factor of 2 on ECT for a one-month stacking load",
+    "Lightweight boards show lower than expected ECT, so the model is least reliable exactly where the cost pressure pushes"
+   ],
+   "failure_modes": [
+    "A box that passes its specification and collapses in a warehouse, because the specification was a laboratory number at a laboratory strain rate",
+    "Grade downgauged on an ECT calculation that assumed no converting crush",
+    "Humidity in a real warehouse, against a test conditioned at standard humidity, with no published figure in the record read for how much compression that costs",
+    "Interflute buckling at long spans, which is the mechanism Popil's whole paper is about and which simple models miss"
+   ],
+   "control": "ECT and flat crush on the board as delivered to the customer, not as it left the corrugator, with a stated safety factor for the intended stacking duration. The useful discipline is to test the converted blank, because every machine between the glue line and the pallet takes caliper out.",
+   "safety": "No process hazard. The safety consequence is downstream: a stack that fails in a warehouse is a crushing hazard to the people working beside it, which is the argument for Popil's factor of 2 rather than for a sharper pencil.",
+   "patents": {
+    "note": "The testing methods are standards, not patents. Patent activity in this area is in board constructions, such as multi-wall combinations, rather than in the prediction itself.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure ECT on the finished blank as well as on the board, and use the difference as the plant's converting crush allowance",
+    "Apply a strain-rate correction for the real stacking duration before accepting a grade, using Popil's 6.2 per cent per decade as the starting point",
+    "Run a real stack test at the humidity of the customer's warehouse, because the published record read here does not give that correction",
+    "Check whether your board is in the lightweight region where measured ECT falls below the model, before relying on the model to downgauge"
+   ],
+   "sources": [
+    "popil-2012"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A new plant choosing its first glue kitchen, with no experienced glue operator",
+   "prefer": "single-mix-alkaline-starch",
+   "why": "One tank and no cook removes the fault that most often stops a new corrugator, an under-cooked carrier, at the price of a timed reaction instead of a visible one."
+  },
+  {
+   "if": "An established plant with a glue laboratory and long runs of one grade",
+   "prefer": "two-part-carrier-starch",
+   "why": "The two-part system is what every supplier, operator and machine is tuned for, and gel point gives finer control of where the bond forms on the hot plates."
+  },
+  {
+   "if": "Board failing flat crush or pin adhesion and the answer so far has been more glue",
+   "prefer": "single-facer-flute-forming",
+   "why": "US 8,398,802 B2 attributes 40 to 50 per cent starch savings to conditioning the web before the heat, and says moisture applied after heating cannot repair brittle fracture."
+  },
+  {
+   "if": "Board that is dimensionally right and will not feed a printer",
+   "prefer": "double-backer-glue-line",
+   "why": "Warp is a moisture imbalance between the two liners, corrected at the preheaters, and it appears in the stack hours after the board is made."
+  },
+  {
+   "if": "Retail display packaging where print quality decides the sale",
+   "prefer": "litho-laminate-carton",
+   "why": "The graphic is printed on a flat sheet, so the board never takes print pressure and no screen or finish is off the table."
+  },
+  {
+   "if": "Short runs, many versions, and plate cost dominating the order",
+   "prefer": "direct-flexo-on-board",
+   "why": "Single-pass digital on the same line removes plates entirely, but score it as a novel step rather than as conventional flexo."
+  },
+  {
+   "if": "Blank length drifting out of tolerance through a cover's life",
+   "prefer": "rotary-die-and-anvil",
+   "why": "Anvil wear of 0.001 inch per 10,000 sheets changes surface speed and cut length; the speed trim exists to correct it, and grinding interval should be set on sheet count."
+  },
+  {
+   "if": "A box that passed its specification and collapsed in the customer's warehouse",
+   "prefer": "board-grade-by-ect",
+   "why": "Converting crush and load duration are both subtracted from the rated figure and neither is in the test: about 17 per cent at 60 per cent caliper, and 6.2 per cent per decade of strain rate."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "How much box compression is lost to warehouse humidity",
+   "why_thin": "Popil (2012) notes that moisture equilibration affects valid test results and gives no figure for compression lost to humidity, although every real stack sits above standard conditioning.",
+   "source": "popil-2012"
+  },
+  {
+   "idea": "Score and die-cut damage quantified as a strength loss",
+   "why_thin": "Popil names transfer press rolls, die cutting, scoring and slitting as sources of crushing and quantifies none of them, so the converting allowance every specifier needs has no published number.",
+   "source": "popil-2012"
+  },
+  {
+   "idea": "Warp, delamination and bond failure rates on a production corrugator",
+   "why_thin": "US 8,398,802 B2 quantifies starch, energy, waste, productivity and basis weight savings in percentages and gives no warp, delamination or bond failure rate at all, although warp is the defect its own conditioning argument rests on.",
+   "source": "us8398802"
+  },
+  {
+   "idea": "Hot plate contact time and nip pressure in engineering units",
+   "why_thin": "That patent describes nip pressure only as relatively high and gives no steam-drum contact time in seconds, although dwell on the plates is what limits line speed.",
+   "source": "us8398802"
+  },
+  {
+   "idea": "Anvil cover hardness and cutting rule penetration",
+   "why_thin": "US 5,174,186 A gives knife bite into a soft-cut absorber as 1.0 to 2.5 mm and states no cover hardness, no cover thickness, no speed and no cover life, although the cover is the machine's main consumable.",
+   "source": "us5174186"
+  },
+  {
+   "idea": "Print speed, ink viscosity and drying for direct printing on board",
+   "why_thin": "US 5,032,424 A gives ink and varnish film thickness and then no print speed, no ink viscosity, no drying temperature or time and no caliper loss, so the pressure limit it correctly identifies is never quantified.",
+   "source": "us5032424"
+  },
+  {
+   "idea": "Starch gelatinisation temperature on the machine rather than in the beaker",
+   "why_thin": "The gel point window of 135 to 160 F comes from a bench test; neither patent read gives the temperature the starch actually reaches on the hot plates, which is what decides where the bond forms.",
+   "source": "us3355307"
+  },
+  {
+   "idea": "Lamination adhesive weight, nip pressure and conditioning time for litho-laminated board",
+   "why_thin": "No patent read for this family covers the lamination step, so the route with the highest waste and the only delamination mode has no published process numbers here at all.",
+   "source": "us5032424"
+  },
+  {
+   "idea": "Specific energy per tonne of board by route",
+   "why_thin": "US 8,398,802 B2 claims 30 to 60 per cent energy savings and gives no energy figure per tonne, so the comparison between conditioning strategies rests on percentages against an unstated base.",
+   "source": "us8398802"
+  }
+ ],
+ "source_list": {
+  "us8398802": {
+   "title": "Method for moisture and temperature control in corrugating operation (US 8,398,802 B2)",
+   "publisher": "Coater Services Inc (later Intpro LLC), US Patent and Trademark Office",
+   "year": 2013,
+   "url": "https://patents.google.com/patent/US8398802"
+  },
+  "us3355307": {
+   "title": "Single mix starch adhesive (US 3,355,307 A)",
+   "publisher": "Corn Products Company, US Patent and Trademark Office",
+   "year": 1967,
+   "url": "https://patents.google.com/patent/US3355307"
+  },
+  "us5174186": {
+   "title": "Anvil surface for a rotary die cutter (US 5,174,186 A)",
+   "publisher": "Mitsubishi Heavy Industries Ltd, US Patent and Trademark Office",
+   "year": 1992,
+   "url": "https://patents.google.com/patent/US5174186A/en"
+  },
+  "us5032424": {
+   "title": "Process for printing on corrugated paper board (US 5,032,424 A)",
+   "publisher": "MEC Process Coating Corp, US Patent and Trademark Office",
+   "year": 1991,
+   "url": "https://patents.google.com/patent/US5032424"
+  },
+  "us6913566": {
+   "title": "Size adjustment of corrugated boards in a box making machine (US 6,913,566 B2)",
+   "publisher": "Sun Automation Inc, US Patent and Trademark Office",
+   "year": 2005,
+   "url": "https://patents.google.com/patent/US6913566"
+  },
+  "popil-2012": {
+   "title": "Overview of recent studies at IPST on corrugated board edge compression strength: testing methods and effects of interflute buckling",
+   "publisher": "BioResources 7(2) 2553-2581 (Popil, Institute of Paper Science and Technology, Georgia Tech)",
+   "year": 2012,
+   "url": "https://bioresources.cnr.ncsu.edu/BioRes_07/BioRes_07_2_2553_Popil_Overview_Edge_Compression_Buckling_1006.pdf"
+  }
+ }
+}

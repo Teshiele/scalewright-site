@@ -1,0 +1,121 @@
+{
+ "slug": "clariant-lignoflag-podari",
+ "title": "LIGNOFLAG at Podari: a 60,000 tonne cellulosic ethanol flagship that never published a ramp-up number",
+ "org": "Clariant Produkte (Deutschland) GmbH, coordinating the LIGNOFLAG flagship under the Bio-Based Industries Joint Undertaking",
+ "tech": "Cellulosic ethanol from agricultural residues, with on-site enzyme production and a lignin-fired combined heat and power plant",
+ "sector": "fuels",
+ "country": "Romania",
+ "years": "2017-2023",
+ "stage": "first-plant",
+ "gate": "D",
+ "gates_at_risk": [
+  "E"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "policy",
+  "what-went-right"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "LIGNOFLAG built a commercial cellulosic ethanol plant at Podari in Romania, designed for 60,000 tonnes a year, inside a six-year European flagship project costing EUR 34,936,215 with an EU contribution of EUR 24,738,840 across nine participants. By the end of the project the public record says construction was completed, the plant was commissioned, operational start had happened, operational staff had been hired and trained, five technology licences had been sold, Shell was named as the recipient of the first cellulosic ethanol delivery, and more than two million working hours had passed without a lost-time accident. It also says that ramp-up toward continuous operation at design capacity was ongoing. Nowhere does it say that design capacity was reached. There is no production volume, no operating-hour figure, no uptime number and no operating headcount in the public file, and no problem or delay is described anywhere in it - the only open item named is certification of the vinasse fertiliser by-product, which had preliminary approval. For a reader at gate D, the case is a study in what a successfully delivered flagship still does not tell you.",
+ "timeline": [
+  [
+   "1 June 2017",
+   "The LIGNOFLAG project starts, grant agreement 709606, under call H2020-BBI-JTI-2015-01 and topic BBI.VC1.F1, as an innovation action with nine participants. Total cost EUR 34,936,215 and an EU contribution of EUR 24,738,840. The objective states a flagship capacity of 60,000 tonnes a year."
+  ],
+  [
+   "During the project",
+   "The plant is built at Podari, Romania. GETEC is contracted to build, own and operate the lignin-fired combined heat and power plant. More than two million working hours pass without a lost-time accident."
+  ],
+  [
+   "During the project",
+   "Construction completion, commissioning and operational start are all recorded as done. Hiring and training of operational staff is completed; no headcount is given."
+  ],
+  [
+   "During the project",
+   "Five technology licences are sold. Shell is named as the recipient of the first cellulosic ethanol delivery. Certification of the vinasse fertiliser by-product is still in progress with preliminary approval."
+  ],
+  [
+   "31 May 2023",
+   "The project closes with ramp-up toward continuous operation at design capacity described as ongoing. The reporting does not state that design capacity was reached."
+  ]
+ ],
+ "lessons": [
+  "A flagship can report construction, commissioning, operational start, staff, licences and a first customer, and still not report whether the plant makes what it was designed to make.",
+  "\"Ramp-up ongoing\" at the close of a six-year project is a fact about the plant, not a formality: the reporting period ended before the ramp did.",
+  "Technology licences sold are evidence that others believe the process, not evidence that this plant reached its rate; the two are often presented together.",
+  "Two million working hours without a lost-time accident is a safety record, not an operating-hours figure, and the two are easy to confuse in a flagship's own summary.",
+  "A public file can describe no problem and no delay at all across six years of first-of-a-kind construction, which says more about what is published than about what happened.",
+  "A by-product's regulatory approval can be the last open item on a plant whose main product already has a buyer: the vinasse fertiliser certification outlasted the project.",
+  "The money in a European flagship is published to the euro and the output is not published at all, so diligence has to ask for the operating data separately and in writing."
+ ],
+ "questions": [
+  "What did this plant actually produce last year, and against which design rate?",
+  "How many hours did it run, and what was the downtime by cause?",
+  "If ramp-up is still ongoing when the funding period ends, who pays for the rest of it?",
+  "Are the licences we are counting as validation tied to plants that are themselves running at rate?",
+  "Which of the numbers in this summary are safety records, and which are operating records?",
+  "What is the approval status of every by-product we need to sell or dispose of, and what happens to the plant economics if one is refused?",
+  "If no problem or delay appears anywhere in six years of public reporting, what should we be asking for that nobody has published?"
+ ],
+ "lesson": "A flagship can report construction, commissioning, operational start, staff, licences and a first customer, and still never report whether the plant makes what it was designed to make.",
+ "chapters": [
+  10,
+  11,
+  12
+ ],
+ "tools": [
+  "tea",
+  "diligence",
+  "checklists"
+ ],
+ "keywords": [
+  "LIGNOFLAG",
+  "cellulosic ethanol",
+  "Clariant",
+  "sunliquid",
+  "Podari",
+  "Romania",
+  "lignocellulosic feedstock",
+  "agricultural residues",
+  "wheat straw",
+  "Bio-Based Industries Joint Undertaking",
+  "BBI JU",
+  "flagship plant",
+  "biorefinery",
+  "ramp-up",
+  "technology licence",
+  "lignin CHP",
+  "vinasse"
+ ],
+ "sources": [
+  {
+   "title": "Commercial flagship plant for bioethanol production involving a bio-based value chain built on lignocellulosic feedstock (LIGNOFLAG, grant agreement 709606)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2025-09-01",
+   "url": "https://cordis.europa.eu/project/id/709606"
+  },
+  {
+   "title": "LIGNOFLAG: periodic reporting (grant agreement 709606)",
+   "publisher": "CORDIS, European Commission",
+   "date": "2024-09-03",
+   "url": "https://cordis.europa.eu/project/id/709606/reporting"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "A gate D case in which every procedural milestone of commissioning is recorded as complete and the one question gate D asks - does the plant run steadily, and is downtime tracked by cause - cannot be answered from the public file at all. Ramp-up toward design capacity is described as ongoing at the close of the project and no production, operating-hour or uptime figure is published anywhere.",
+ "metrics": {
+  "public_money": "yes",
+  "note": "NO nameplate VALUE IS CODED although a design capacity IS published: the project page's objective gives 60,000 tonnes a year, and the reporting describes ramp-up toward continuous operation at design capacity as ONGOING without ever stating that it was reached, so neither reached nor partly nor never can be supported. Money, in EUROS and not converted, so no USD cost metric is coded: total cost EUR 34,936,215 and an EU contribution of EUR 24,738,840 under call H2020-BBI-JTI-2015-01, topic BBI.VC1.F1, an innovation action with nine participants. Dates: 1 June 2017 to 31 May 2023. NO production volume, NO operating hours, NO uptime, NO commissioning dates and NO operating headcount are published; hiring and training of operational staff is recorded as completed with no number. The figure of more than two million working hours without a lost-time accident is a SAFETY RECORD AND NOT AN OPERATING-HOURS FIGURE. Commercial items: five technology licences sold, Shell named as the recipient of the first cellulosic ethanol delivery, GETEC contracted to build, own and operate the lignin-fired CHP plant, and certification of the vinasse fertiliser by-product in progress with preliminary approval. NO problem and NO delay is described anywhere in the reporting."
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "slug": "verily-glucose-sensing-contact-lens",
+ "title": "Verily's glucose-sensing contact lens: a correlation that was never there",
+ "org": "Verily Life Sciences (Alphabet), with Alcon, the eye care division of Novartis",
+ "tech": "A soft contact lens carrying a miniature glucose sensor and antenna, intended to read glucose from tear fluid continuously and without a needle",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2014-2018",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "scientist"
+ ],
+ "topics": [
+  "customers"
+ ],
+ "summary": "Google announced a contact lens that would measure glucose in tears, and signed Alcon to develop it. Four years later Verily's own chief technical officer wrote that the clinical work had shown there was insufficient consistency in the correlation between tear glucose and blood glucose, naming interference from biomolecules in tears and the difficulty of reaching the steady-state conditions a reliable tear reading needs. The device worked; the biology underneath it did not support the measurement. Two other smart lens programmes, for presbyopia and for cataract recovery, continued. The case is the clearest gate A failure in the library where nothing was wrong with the engineering.",
+ "timeline": [
+  [
+   "2014",
+   "Google announces the glucose-sensing smart lens and a development agreement with Alcon, Novartis's eye care division."
+  ],
+  [
+   "2016",
+   "Novartis and Google begin backtracking on the early timeline projections, per contemporaneous reporting."
+  ],
+  [
+   "November 2018",
+   "Verily's chief technical officer Brian Otis publishes a blog post putting the glucose-sensing lens on hold, citing insufficient consistency in the tear-to-blood glucose correlation."
+  ],
+  [
+   "16 November 2018",
+   "The decision is reported; the accommodating lens and the intraocular lens programmes are stated to continue."
+  ],
+  [
+   "29 November 2018",
+   "IEEE Spectrum reports that the companies could not get consistently accurate results from the device in clinical testing."
+  ]
+ ],
+ "lessons": [
+  "The question at gate A is not whether the device can measure what it measures, but whether what it measures tracks what the user needs to know.",
+  "A measurable signal and a clinically useful signal are different claims, and only the second one has a market.",
+  "Four years and a multinational partner did not surface a correlation problem that sat underneath the whole programme, which says the validating experiment was not the first experiment."
+ ],
+ "questions": [
+  "Does the quantity we can measure correlate with the quantity the user actually cares about, in the population we will sell to, under real conditions?",
+  "What would the cheapest experiment be that could kill this programme, and why have we not run it yet?",
+  "If the signal is indirect, what is interfering with it, and have we measured the interference rather than assumed it away?"
+ ],
+ "lesson": "A measurable signal is not a useful signal; prove the correlation before you build the device.",
+ "chapters": [
+  2,
+  3,
+  4
+ ],
+ "tools": [
+  "diligence"
+ ],
+ "keywords": [
+  "glucose sensing",
+  "contact lens",
+  "tear glucose",
+  "continuous glucose monitoring",
+  "diabetes",
+  "Verily",
+  "Alcon",
+  "smart lens",
+  "biosensor",
+  "correlation"
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "note": "THIS CASE HAS NO NUMBERS AND THE ABSENCE IS THE RECORD'S MOST USEFUL FEATURE. Verily's own statement, as quoted in both sources, gives NO correlation coefficient, NO sample size, NO number of clinical subjects, NO accuracy figure and NO tear glucose concentration - only the words 'insufficient consistency'. Neither source states a development cost, a headcount, a milestone payment under the Alcon agreement, or a date for the agreement itself beyond the year 2014. IEEE Spectrum of 29 November 2018 explicitly gives no figures for tear versus blood glucose, for the correlation, or for the sensor design. So the most-reported smart device of its decade was retired on a qualitative statement, and the public record contains nothing a later team could use to decide whether the problem was the lens, the tears or the patients. nameplate is coded not-built because no production of any kind was begun. No capital_raised is coded: the programme was funded inside Alphabet and no source states an amount."
+ },
+ "sources": [
+  {
+   "title": "Why Alphabet's Glucose Sensor Failed",
+   "publisher": "IEEE Spectrum (Institute of Electrical and Electronics Engineers), Emily Waltz",
+   "date": "2018-11-29",
+   "url": "https://spectrum.ieee.org/why-alphabets-glucose-sensor-failed"
+  },
+  {
+   "title": "Alphabet's Verily shelves glucose-sensing contact lens project with Novartis",
+   "publisher": "MobiHealthNews, Jonah Comstock, quoting Verily chief technical officer Brian Otis's own blog post",
+   "date": "2018-11-16",
+   "url": "https://www.mobihealthnews.com/news/alphabets-verily-shelves-glucose-sensing-contact-lens-project-novartis"
+  }
+ ],
+ "checked": "2026-12-19"
+}

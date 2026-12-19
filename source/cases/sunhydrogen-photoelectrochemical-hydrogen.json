@@ -1,0 +1,101 @@
+{
+ "slug": "sunhydrogen-photoelectrochemical-hydrogen",
+ "title": "SunHydrogen: sixteen years, a hundred million dollars and no customer specification",
+ "org": "SunHydrogen, Inc. (formerly HyperSolar)",
+ "tech": "Photoelectrochemical water splitting: a nanoparticle panel that makes hydrogen from sunlight and water directly, without a separate electrolyser",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2009-2025",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "timing",
+  "unit-economics",
+  "scale-physics"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "scientist",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "SunHydrogen has been developing a panel that splits water with sunlight since 2009. By its own filings it has never had revenue, has accumulated a hundred million dollars of losses, employs nine people and has not completed a commercial-scale prototype. The case is here because the company's own disclosure is unusually honest about the gate it has not passed, and because the arithmetic of its published results shows exactly where the scale question sits: efficiency is reported at a hundred square centimetres and at twelve hundred, and not at the device nineteen thousand square centimetres across that the company calls its largest to date.",
+ "timeline": [
+  [
+   "18 February 2009",
+   "Incorporated in Nevada as HyperSolar."
+  ],
+  [
+   "14 November 2011",
+   "Earliest patent provisional application stated in the filings."
+  ],
+  [
+   "Year to 30 June 2023",
+   "No revenue; accumulated deficit 82.0 million dollars; largest prototype 1.5 square feet; the filing says it is uncertain when a commercial-scale prototype will be completed."
+  ],
+  [
+   "Year to 30 June 2025",
+   "No revenue; net loss 8.2 million dollars; accumulated deficit 100.1 million dollars; nine employees; a 1.92 square metre reactor module is the largest single-module device to date; pilots above 25 and 30 square metres are designed and not built."
+  ]
+ ],
+ "lessons": [
+  "Efficiency measured on a coupon is not a result at panel scale, and the honest tell is which area the number is quoted at.",
+  "A target cost is not a cost model: a figure with no achieved value behind it tells an investor nothing about the gate.",
+  "A development company can be entirely candid in its filings and still be read as nearly commercial by everyone outside them."
+ ],
+ "questions": [
+  "At what area was our headline efficiency measured, and what is it at the largest device we have built?",
+  "Do we have a cost model with achieved numbers in it, or only a target?",
+  "Has any customer seen and signed off on a specification for what we would sell?"
+ ],
+ "lesson": "Efficiency measured on a coupon is not a result at panel scale, and the honest tell is which area the number is quoted at.",
+ "chapters": [
+  1,
+  2,
+  6
+ ],
+ "tools": [
+  "tea",
+  "diligence"
+ ],
+ "keywords": [
+  "photoelectrochemical",
+  "green hydrogen",
+  "solar to hydrogen",
+  "water splitting",
+  "development stage",
+  "accumulated deficit",
+  "scale-up",
+  "efficiency"
+ ],
+ "sources": [
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended June 30, 2025",
+   "publisher": "SunHydrogen, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2025-09-15",
+   "url": "https://www.sec.gov/Archives/edgar/data/1481028/000121390025087311/ea0256289-10k_sunhydro.htm"
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended June 30, 2023",
+   "publisher": "SunHydrogen, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2023-09-27",
+   "url": "https://sec.gov/Archives/edgar/data/1481028/000121390023081088/f10k2023_sunhydrogen.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "Sixteen years in and the gate A questions are still open: no specification a customer has seen, no achieved cost, and no efficiency reported at the largest device built.",
+ "metrics": {
+  "capital_raised_usd_m": 100.1,
+  "years_to_first_plant": 16,
+  "nameplate": "never",
+  "note": "BOTH NUMBERS IN THIS CASE ARE FROM THE COMPANY'S OWN FILINGS AND BOTH ARE STATED AGAINST SOMETHING MISSING. The money: no revenue in any year since incorporation on 18 February 2009; net loss of 8,226,307 dollars in the year to 30 June 2025; accumulated deficit 100,078,550 dollars at that date, against 81,971,040 two years earlier - so about 18 million dollars spent in two years by nine full-time employees. The capital_raised figure above is the accumulated deficit, which is spend and not raise; it is used because the filings state no separate raise total. THE SCALE: efficiency above 10 per cent at 100 square centimetres, about 9 per cent for 1,200 square centimetre modules described as 'close to 10 per cent', a 1 square metre panel assembled from nine of those modules, and a 1.92 square metre reactor module called the largest single-module device to date WITH NO EFFICIENCY STATED FOR IT. Pilots above 25 and above 30 square metres are designed and not built. THE COST: a target of 2.50 dollars a kilogramme of hydrogen and NO ACHIEVED PRODUCTION COST ANYWHERE. The 2023 filing reports photocurrent density of 13.2 mA/cm2 per substrate and NO solar-to-hydrogen efficiency at all, and says the company is 'uncertain at this time' when a commercial-scale prototype will be completed. No throughput, no hydrogen output in kilogrammes and no plant cost is published."
+ }
+}

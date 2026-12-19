@@ -80,9 +80,11 @@
    "url": "https://www.csb.gov/csb-finds-t2-laboratories-explosion-caused-by-failure-of-cooling-system-resulting-in-runaway-chemical-reaction-report-notes-company-did-not-recognize-hazards-of-chemical-process/"
   }
  ],
- "checked": "2026-12-15",
- "gate_note": "The process went from small batches to a production reactor without the thermal hazard evidence that scale-up demands.",
+ "checked": "2026-12-19",
+ "gate_note": "The bench programme never reached the temperature at which the batch could run away, and the plant scaled the batch up after it already had.",
  "metrics": {
-  "fatalities": 4
+  "fatalities": 4,
+  "nameplate": "never",
+  "note": "Read from the primary record this case already cited but had never been mined: US Chemical Safety Board report 2008-3-I-FL, Board voting copy of 15 September 2009. The reactor was a 2,450 gallon batch vessel BUILT IN 1962 for 1,200 psig and refurbished in 2001 with its maximum allowable working pressure cut to 600 psig; the rupture disk was 4 inch and, on employees' account, set at 400 psig. The CSB calculated that relieving the runaway before the second exotherm would have needed a disk set at 75 psig, so the relief was more than five times too stiff. Closed-cell VSP2 tests burst at about 1,512 to 1,788 psig and the second exotherm rose at about 32,000 psig a minute, which no relief path on that vessel could have followed. The temperature ladder: sodium melts at 210 F and the agitator starts; heating stops near 300 F; cooling starts near 360 F; the wanted exotherm is about 350 F; and the second, unwanted exotherm between sodium and diglyme begins above 390 F. The owner had tested in a one-litre glass reactor and never above 380 F, so the runaway lived ten degrees past the top of the bench programme. The accident was BATCH 175, with the first full-scale batch on 9 January 2004; three of the first ten batches had unexpected exotherms and batch 5 ran away, and the batch size was nonetheless raised by a third at batch 42 on 28 July 2005. Each batch took about 48 hours and by December 2007 the plant ran three a week. Cooling capacity was more than ten times the hot oil heating capacity, which is why cooling looked adequate. Energy released was equivalent to about 1,400 lb of TNT, with debris to a mile, damage within a quarter mile and window damage to 1,700 feet; 4 killed and 32 injured, 28 of them members of the public. A design consultant recommended a HAZOP during scale-up and the CSB found no evidence one was ever done, and no rupture disk sizing document could be produced."
  }
 }

@@ -1,0 +1,96 @@
+{
+ "slug": "benson-hill-asset-light",
+ "title": "Benson Hill: two crush plants bought to close the loop, both sold inside five months",
+ "org": "Benson Hill, Inc.",
+ "tech": "Proprietary soybean genetics with owned soy crush and processing, then licensed genetics alone",
+ "sector": "food-ag",
+ "country": "United States",
+ "years": "2023-2024",
+ "stage": "plant-two",
+ "gate": "E",
+ "outcome": "pivoted",
+ "failures": [
+  "unit-economics",
+  "financing",
+  "market"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "summary": "Benson Hill built a closed-loop model around its own soybean genetics, owning soy crush and processing at Seymour, Indiana and Creston, Iowa. It sold the Seymour crush assets in October 2023 and the whole Creston soy processing business in February 2024 for gross proceeds of $72 million, retiring its senior debt and moving to what it called an asset-light model. By September 2024 it held $14.4 million of cash and marketable securities against a quarterly net loss from continuing operations of $21.9 million.",
+ "timeline": [
+  [
+   "October 2023",
+   "White River Soy Processing purchases the Seymour, Indiana crush assets; no price stated."
+  ],
+  [
+   "November 2023",
+   "About half of the senior loan paid down."
+  ],
+  [
+   "14 February 2024",
+   "Creston, Iowa soy processing business sold to White River Soy Processing for gross proceeds of $72 million; senior debt facility retired; about 55 Creston employees continue under the new owner."
+  ],
+  [
+   "30 September 2024",
+   "Cash and marketable securities $14.4 million."
+  ],
+  [
+   "12 November 2024",
+   "Q3 shareholder letter: revenue $34.1 million, net loss from continuing operations $21.9 million, adjusted EBITDA $(12.6) million, capital expenditure $0.1 million."
+  ]
+ ],
+ "lessons": [
+  "A closed-loop model is a capital structure as much as a strategy: unwinding it took divesting the processing assets, retiring the debt and selling through a harvest already in the ground.",
+  "Plant sales can be announced as a strategic shift and still be a debt event. The release that announced the $72 million sale led on retiring the term loan.",
+  "Revenue can rise while the business shrinks: Q3 2024 revenue was up 45 per cent on residual grain sales from a business being wound out.",
+  "Capital expenditure of $0.1 million in a quarter tells you the company has stopped building, whatever the strategy is called."
+ ],
+ "questions": [
+  "If we own processing to close the loop, what is the plan for the debt that bought it?",
+  "Which of our revenue lines are residual rather than recurring?",
+  "What would our business be worth if we licensed the technology and owned nothing?",
+  "Is our capital expenditure consistent with the growth we are describing?"
+ ],
+ "chapters": [
+  5,
+  9,
+  13
+ ],
+ "metrics": {
+  "nameplate": "reached",
+  "note": "Read from two of the company's own filed documents, 19 Dec 2026: the release of 14 February 2024 and the shareholder letter of 12 November 2024. **THE SALE PRICE IS THE ONLY LARGE FIGURE EITHER DOCUMENT PRINTS, AND IT IS A DISPOSAL RATHER THAN A PLANT COST: gross proceeds of $72 million for the Creston soy processing business, stated as subject to deferred payments, seller financing, holdbacks and other adjustments.** No purchase price is anywhere in the record, so no cost_plan or cost_final is coded; a disposal price is not a plant cost. **NEITHER DOCUMENT STATES A CAPACITY FOR EITHER PLANT** - Creston is described only as \"equipped to produce soy meal and oil, as well as food-grade soy white flake, flour, and grits\" - so nameplate is coded reached on the plants having operated and sold product, with no rate to attach to it. The Seymour crush assets were sold in October 2023 with NO PRICE STATED. Q3 2024: revenue $34.1 million against $23.5 million, up 45 per cent and attributed mainly to residual grain sales; net loss from continuing operations $21.9 million against $17.6 million; adjusted EBITDA $(12.6) million; capital expenditure $0.1 million; free cash flow loss $17.1 million; cash and marketable securities $14.4 million at 30 September 2024. The letter states NO headcount, NO capacity and NO contracted acreage - its 450,000 acres for 2025 is a plan, not an acreage under contract. Going-concern language appears only in the forward-looking statements, citing the ability to fund operations through the end of 2024. CIK 1830210."
+ },
+ "sources": [
+  {
+   "title": "Benson Hill Successfully Retires Term Loan Facility, Divests Iowa Processing Operation For $72 Million (Exhibit 99.1)",
+   "publisher": "Benson Hill, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2024-02-14",
+   "url": "https://www.sec.gov/Archives/edgar/data/1830210/000183021024000012/ex991bhilcrestonsalexloanp.htm"
+  },
+  {
+   "title": "Third Quarter 2024 Shareholder Letter (Exhibit 99.2)",
+   "publisher": "Benson Hill, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2024-11-12",
+   "url": "https://www.sec.gov/Archives/edgar/data/1830210/000183021024000151/ex992bhilq32024sharehold.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "soybean",
+  "crush plant",
+  "closed loop",
+  "asset light",
+  "divestiture",
+  "seed licensing",
+  "animal feed",
+  "term loan"
+ ],
+ "lesson": "A closed-loop model is a capital structure as much as a strategy, and unwinding one is a debt event dressed as a shift.",
+ "topics": [
+  "money",
+  "customers"
+ ]
+}

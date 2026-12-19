@@ -1,0 +1,97 @@
+{
+ "slug": "susteon-dac-sorbent",
+ "title": "Susteon's catalysed DAC sorbent: the target regeneration temperature that was never tested",
+ "org": "Susteon Inc., with the University of Wyoming and SoCalGas",
+ "tech": "Amine (polyethyleneimine on silica) direct air capture sorbent with an ionic liquid catalyst added to speed CO2 uptake and release",
+ "sector": "carbon",
+ "country": "United States",
+ "years": "2020-2022",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "policy",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A DOE-funded laboratory project to make direct air capture cheaper by adding a small amount of an ionic liquid catalyst to a standard amine-on-silica sorbent. The catalysed sorbent roughly doubled CO2 capacity at breakthrough and raised the adsorption rate by about 40 per cent, and the team reported that it met all major technical objectives. The point of the catalyst was to let the sorbent regenerate at about 85 degrees C so that waste heat could be used and amine oxidation and water loss reduced, and the published cycling results were measured at 110 degrees C rather than 85. The cost saving was a projection from a preliminary process design, not a measured result.",
+ "timeline": [
+  [
+   "1 October 2020",
+   "DOE award DE-FE0031965 begins, USD 799,687 of DOE funding against USD 200,000 of cost share."
+  ],
+  [
+   "15 August 2022",
+   "Results presented at the DOE and NETL Carbon Management Project Review: capacity at breakthrough 9.49 weight per cent against 4.91 uncatalysed, adsorption rate 0.014 against 0.010 mol/kg/min, desorption rate stable over 20 cycles, all desorption tested at 110 degrees C."
+  ],
+  [
+   "30 September 2022",
+   "Award period of performance ends; remaining work listed as process design, material and energy balances, environment, health and safety analysis and the final technology maturation plan."
+  ]
+ ],
+ "lessons": [
+  "A sorbent's selling point is its regeneration temperature, so test at that temperature and not at a convenient one.",
+  "A doubled capacity in a breakthrough test is not a doubled capacity in a plant: the cycle, not the single pass, is what a process buys.",
+  "A projected cost reduction from a preliminary design is a hypothesis to be funded, not a result to be quoted.",
+  "Twenty cycles is a laboratory number. The sorbent lifetime that decides direct air capture economics is measured in thousands."
+ ],
+ "questions": [
+  "Have we tested the material at the condition our economics assume, or at the condition the rig can reach?",
+  "Is our headline number a single-pass capacity or a cyclic working capacity?",
+  "How many cycles have we actually run, and what is the degradation rate between them?",
+  "Which of our cost savings are measured and which are modelled?"
+ ],
+ "lesson": "A sorbent's selling point is its regeneration temperature, so test at that temperature and not at a convenient one.",
+ "chapters": [
+  1,
+  4,
+  6
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "direct air capture",
+  "sorbent",
+  "amine",
+  "polyethyleneimine",
+  "ionic liquid catalyst",
+  "regeneration temperature",
+  "cyclic capacity",
+  "DOE award",
+  "NETL",
+  "carbon removal cost"
+ ],
+ "sources": [
+  {
+   "title": "Low Regeneration Temperature Sorbents for Direct Air Capture of CO2 (project review presentation, DE-FE0031965)",
+   "publisher": "US Department of Energy, National Energy Technology Laboratory",
+   "date": "2022-08-15",
+   "url": "https://netl.doe.gov/sites/default/files/netl-file/22CM_CDR15_Zhou.pdf"
+  },
+  {
+   "title": "Low Regeneration Temperature Sorbents for Direct Air Capture of CO2 (final report record, DOE-Susteon-DAC-2022-1)",
+   "publisher": "US Department of Energy Office of Scientific and Technical Information",
+   "date": "2022-09-30",
+   "url": "https://www.osti.gov/biblio/1906132"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A laboratory gate A result: the material did what was claimed in a breakthrough test, and the condition the economics depend on was not tested.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "DOE award DE-FE0031965 ran 1 October 2020 to 30 September 2022 with USD 799,687 of DOE funding against USD 200,000 of cost share. Measured against the uncatalysed sorbent at 100 ppm catalyst: breakthrough time 5,800 against 3,000 seconds, CO2 capacity at breakthrough 9.49 against 4.91 weight per cent, adsorption rate 0.014 against 0.010 mol/kg/min, cyclic working capacity reported up to 11 weight per cent, desorption rate about 1.1e-4 g CO2 per g sorbent per second stable over 20 cycles. The stated target was regeneration at about 85 degrees C; the reported desorption testing was at 110 degrees C and no result at 85 is given. Projected against a baseline: capital cost down 36.8 per cent, fixed operating cost down 0.9, variable operating cost down 11.9 and capture cost down 19.4 per cent, with no dollar per tonne figure; the final report record cites current direct air capture cost as over USD 200 a tonne and a path below USD 100 as a projection dependent on scale-up. No plant cost is coded: a laboratory award is not a plant cost."
+ }
+}

@@ -90,11 +90,18 @@
    "publisher": "Scientific American",
    "date": "2000-07-05",
    "url": "https://www.scientificamerican.com/article/blue-chip-2000-07-05/"
+  },
+  {
+   "title": "Crystal growth method for gallium nitride-based compound semiconductor (US 5,290,393)",
+   "publisher": "Nichia Chemical Industries Ltd., now Nichia Corp., via Google Patents",
+   "url": "https://patents.google.com/patent/US5290393",
+   "date": "1994-03-01"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The decision to produce rested on a growth process the company built itself.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "PRIMARY RECORD ADDED 19 DEC 2026: Nichia's own patent, US 5,290,393, sole inventor Shuji Nakamura, filed 28 January 1992 with a Japanese priority of 31 January 1991 and granted 1 March 1994, expired. **IT CARRIES THE MEASURED COMPARISON THE POPULAR ACCOUNTS ONLY DESCRIBE, AND THE CONTROL SITS IN THE SAME DOCUMENT: a gallium nitride buffer gave a carrier concentration of 4 x 10^16 per cubic centimetre and a mobility of about 600 cm2 per volt second, against 1 x 10^18 and about 90 for the aluminium nitride buffer the field was using.** That is a mobility nearly seven times better and a background carrier concentration more than twenty times lower, measured against a named control rather than against a reputation. The window is published in full: a buffer of 0.001 to 0.5 micrometres, preferred 0.01 to 0.2, grown at 200 to 900 C, preferred 400 to 800, then epitaxy at 900 to 1150 C. Worked example 1 is a complete run - a hydrogen bake at 1,060 C for 10 minutes, cooling to 500 C, trimethylgallium at 2.7 x 10^-5 moles a minute for one minute to lay a 0.02 micrometre buffer, a ramp to 1,020 C and 5.4 x 10^-5 moles a minute for sixty minutes to grow 4 micrometres of gallium nitride, on a 2 inch substrate turning at 5 rpm, with hydrogen and nitrogen at 10 litres a minute each from the subpipe and ammonia at 4 litres a minute with hydrogen at 1 from the reaction pipe. **THE GROWTH RATE OF ABOUT 4 MICROMETRES AN HOUR IS ARITHMETIC FROM TWO PRINTED FIGURES AND IS NOT ITSELF PRINTED**, so it is named here and not coded. The p-type examples reach hole concentrations of 2.0 and 3.5 x 10^15 per cubic centimetre at mobilities of 9.4 and 8.5, and electron beam treatment at 5 kV over about 0.2 micrometres lifts a carrier concentration to 4.6 x 10^18 at 0.3 ohm centimetres. The document's own claims of improvement are \"100 times or more\" and \"nearly 1,000 times\". **NO PLANT COST, NO CAPACITY, NO WAFER OUTPUT AND NO HEADCOUNT APPEARS ANYWHERE**, so nothing financial was coded; a 2 inch substrate is the only figure in it that speaks to scale. A note on naming: the two-flow reactor that the accounts of this work describe is a DIFFERENT filing and this document never uses the phrase, describing instead a low-temperature buffer followed by higher-temperature epitaxy."
  }
 }

@@ -69,6 +69,18 @@
  ],
  "sources": [
   {
+   "title": "The First Room-Temperature Ambient-Pressure Superconductor (arXiv:2307.12008v1)",
+   "publisher": "Sukbae Lee, Ji-Hoon Kim and Young-Wan Kwon, via arXiv",
+   "date": "2023-07-22",
+   "url": "https://arxiv.org/abs/2307.12008"
+  },
+  {
+   "title": "Synthesis and characterisation of LK-99 (arXiv:2308.03823)",
+   "publisher": "Ivan Timokhin, Chuhongxu Chen, Ziwei Wang, Qian Yang and Artem Mishchenko, via arXiv",
+   "date": "2023-08-07",
+   "url": "https://arxiv.org/abs/2308.03823"
+  },
+  {
    "title": "Room-temperature superconductor LK-99 fails replication tests",
    "publisher": "Physics World",
    "date": "2023-08-15",
@@ -87,6 +99,10 @@
    "url": "https://chemistry.illinois.edu/news/2023-08-23/prashant-jain-helps-unravel-lk-99-superconductor-mystery"
   }
  ],
- "checked": "2026-12-15",
- "gate_note": "The lab claim failed independent replication within weeks."
+ "checked": "2026-12-19",
+ "gate_note": "The lab claim failed independent replication within weeks.",
+ "metrics": {
+  "nameplate": "never",
+  "note": "The two primary records are the preprints themselves, sixteen days apart, and reading them beside each other is the whole case. THE CLAIM (arXiv 2307.12008 v1, submitted 22 July 2023, Lee, Kim and Kwon): a critical temperature of at least 400 K, that is 127 C, at ambient pressure, attributed to a LATTICE VOLUME SHRINKAGE OF 0.48 PER CENT from copper substituting for lead on the Pb(2) site. Its abstract says a critical current and a critical magnetic field were measured AND GIVES NEITHER VALUE, and states no synthesis temperature or method - so the record that went viral published one number for the effect and none for the limits a buyer would need. There was never a version two. THE REPLICATION (arXiv 2308.03823, submitted 7 August 2023, Timokhin, Chen, Wang, Yang and Mishchenko): solid-state synthesis from lanarkite and copper phosphide precursors, characterisation and transport measurements, and no sign of superconductivity in any sample. So the interval between an extraordinary claim and a competent independent null result was SIXTEEN DAYS, which is the figure to quote whenever somebody argues that waiting for the second laboratory costs too much time."
+ }
 }

@@ -1,0 +1,106 @@
+{
+ "slug": "rio-tinto-jadar-lithium",
+ "title": "Jadar: $2.4 billion committed before the permits existed",
+ "org": "Rio Tinto",
+ "tech": "Jadarite lithium-borate mine and chemical plant",
+ "sector": "water-minerals",
+ "country": "Serbia",
+ "years": "2004–2022",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "policy",
+  "partner"
+ ],
+ "roles": [
+  "board",
+  "investor",
+  "policy",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence"
+ ],
+ "summary": "Rio Tinto committed $2.4 billion to the Jadar lithium-borates project in July 2021, on a release that in the same breath said the project remained subject to receiving all relevant approvals, permits and licences, and listed the exploitation licence, regulatory approvals and the environmental impact assessment as next steps. In January 2022 the Government of Serbia cancelled the spatial plan and revoked all related permits. By 23 February 2022 Rio Tinto had stopped reporting an ore reserve for Jadar at all: a probable reserve of 16.6 million tonnes went to nil, while the mineral resource grew to 143.5 million tonnes. The rock did not change. The permission did.",
+ "timeline": [
+  [
+   "February 2020",
+   "The exploration licence reaches the end of its life; Rio Tinto applies for a retention licence over 61.5 square kilometres."
+  ],
+  [
+   "6 January 2021",
+   "The retention permit becomes void when the mining licence application is submitted."
+  ],
+  [
+   "27 July 2021",
+   "Rio Tinto commits $2.4 billion, targeting construction start in 2022, first saleable production in 2026 and full production in 2029, subject to all approvals, permits and licences."
+  ],
+  [
+   "January 2022",
+   "The Government of Serbia cancels the spatial plan and revokes all related permits."
+  ],
+  [
+   "23 February 2022",
+   "Rio Tinto tells the ASX it will no longer report an ore reserve for Jadar. The probable reserve of 16.6 Mt at 1.81 per cent Li2O and 13.4 per cent B2O3 becomes nil."
+  ]
+ ],
+ "lessons": [
+  "A final investment decision taken before the licence is a decision to spend money on a permission you do not have.",
+  "Read the conditional sentence in your own announcement. This one named the exploitation licence, the regulatory approvals and the environmental impact assessment as still to come.",
+  "A reserve is a legal statement, not a geological one. The resource here grew while the reserve went to zero in the same notice.",
+  "Social and political consent is a gate, and it is not passed by engineering work.",
+  "An innovative method can be a liability as well as an asset: dry stacking of tailings was offered as the answer to the tailings dam question, and it did not settle the objection."
+ ],
+ "questions": [
+  "Which permissions do we not yet hold, and what exactly does our board paper say about them?",
+  "Would our reserve statement survive the loss of a permit?",
+  "Who in the host community and the host government has to agree, and have we asked them?",
+  "What would we write off if consent were withdrawn tomorrow?",
+  "Are we treating an innovative waste method as an argument rather than as a risk?"
+ ],
+ "lesson": "A reserve is a permission as much as a rock.",
+ "chapters": [
+  7,
+  9
+ ],
+ "keywords": [
+  "Jadar",
+  "lithium",
+  "jadarite",
+  "Serbia",
+  "permits",
+  "ore reserve",
+  "spatial plan",
+  "final investment decision"
+ ],
+ "gate_note": "Gate C asks whether the final investment decision can be defended. Here the decision was announced while the exploitation licence, the regulatory approvals and the environmental impact assessment were all still listed as next steps, and six months later the host government cancelled the spatial plan and revoked the permits. The gate was not failed on cost or technology; it was taken before the condition it depended on.",
+ "sources": [
+  {
+   "title": "Rio Tinto commits funding for Jadar lithium project",
+   "publisher": "Rio Tinto",
+   "date": "2021-07-27",
+   "url": "https://www.riotinto.com/news/releases/2021/Rio-Tinto-commits-funding-for-Jadar-lithium-project"
+  },
+  {
+   "title": "Notice to ASX: Jadar Ore Reserves and Mineral Resources",
+   "publisher": "Rio Tinto (notice to the Australian Securities Exchange)",
+   "date": "2022-02-23",
+   "url": "https://www.riotinto.com/-/media/Content/Documents/Invest/Reserves-and-resources/2021/RT-Jadar-reserves-resources-2021.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "metrics": {
+  "capital_raised_usd_m": 2400,
+  "public_money": "no",
+  "nameplate": "not-built",
+  "note": "The $2.4 billion is CAPITAL COMMITTED BY THE COMPANY in July 2021, not capital spent and not a plant cost: no figure for spend to date appears in either source, and no impairment is mentioned in the February 2022 notice. Design output at full ramp-up in 2029 was stated as about 58,000 tonnes a year of lithium carbonate, 160,000 tonnes of boric acid in B2O3 units and 255,000 tonnes of sodium sulphate, over a 40-year mine life aiming at 2.3 million tonnes of lithium carbonate in total. First saleable production was targeted for 2026 and construction start for 2022. NO CAPITAL INTENSITY OR COST PER TONNE IS PUBLISHED in either source. The reserve movement is the case's real number: a probable ore reserve of 16.6 million tonnes at 1.81 per cent Li2O and 13.4 per cent B2O3 was replaced by nil, while the total mineral resource rose from 139.2 to 143.5 million tonnes at 1.80 per cent Li2O and 14.4 per cent B2O3, with significant tonnage moving from inferred to indicated. Nothing is built, so no nameplate, ramp or delay figure is coded, and the 2026 and 2029 dates are targets rather than outcomes."
+ }
+}

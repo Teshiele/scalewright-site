@@ -657,7 +657,7 @@
    "id": "surfactants-and-detergents",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Surfactants and detergents",
    "challenge": "Sulfonate, ethoxylate or ferment a surfactant, then blend and pack it without foam, colour or odour surprises.",
    "sectors": [
@@ -669,7 +669,7 @@
    "id": "lubricants-and-greases",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Lubricants and greases",
    "challenge": "Blend base oils and additives, or saponify a grease, to a specification that a machine builder will approve.",
    "sectors": [
@@ -682,7 +682,7 @@
    "id": "peroxides-and-oxidants",
    "group": "reaction",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Hydrogen peroxide and other oxidants",
    "challenge": "Make, concentrate, stabilise and ship an oxidiser that decomposes if you look at it wrongly.",
    "sectors": [
@@ -694,7 +694,7 @@
    "id": "enzymatic-biocatalysis",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Enzymatic biocatalysis",
    "challenge": "Replace a chemical step with an enzyme, then keep the enzyme alive, recovered and cheap enough at tonnes.",
    "sectors": [
@@ -707,7 +707,7 @@
    "id": "enzyme-production",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Industrial enzyme production and formulation",
    "challenge": "Ferment, recover and formulate an enzyme that holds its activity through drying, shipping and the customer's process.",
    "sectors": [
@@ -720,7 +720,7 @@
    "id": "peptide-manufacture",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Peptide manufacture (solid phase and liquid phase)",
    "challenge": "Move a peptide off the synthesiser onto a column and a reactor, with solvent use and purity both deciding the cost.",
    "sectors": [
@@ -731,7 +731,7 @@
    "id": "oligonucleotide-manufacture",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Oligonucleotide manufacture",
    "challenge": "Scale phosphoramidite chemistry and purification for a drug, with solvent volumes and a purity spec that punish every extra base.",
    "sectors": [
@@ -743,7 +743,7 @@
    "id": "plasmid-and-mrna",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Plasmid DNA and mRNA manufacture",
    "challenge": "Make, purify and fill nucleic acid at the scale a vaccine or therapy needs, with capsid, LNP and endotoxin limits to meet.",
    "sectors": [
@@ -752,21 +752,10 @@
    ]
   },
   {
-   "id": "vaccine-manufacture",
-   "group": "bio",
-   "wave": 2,
-   "status": "queued",
-   "title": "Vaccine drug substance manufacture",
-   "challenge": "Grow, inactivate or express an antigen reproducibly, and hold sterility, potency and cold chain from bioreactor to vial.",
-   "sectors": [
-    "pharma"
-   ]
-  },
-  {
    "id": "antibiotics-and-fermented-api",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Antibiotics and fermented active ingredients",
    "challenge": "Run a classical fermentation API at commodity cost, with downstream recovery and solvent recycling deciding the margin.",
    "sectors": [
@@ -778,7 +767,7 @@
    "id": "probiotics-and-live-biotherapeutics",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Probiotics and live biotherapeutics",
    "challenge": "Grow, concentrate and dry a living organism that must still be alive, and countable, at the end of shelf life.",
    "sectors": [
@@ -791,7 +780,7 @@
    "id": "bioconjugation-and-adc",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Bioconjugation and antibody-drug conjugates",
    "challenge": "Join a potent payload to an antibody with a reproducible ratio, in containment, and purify what you made.",
    "sectors": [
@@ -802,7 +791,7 @@
    "id": "sterile-fill-finish",
    "group": "bio",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Sterile fill and finish",
    "challenge": "Fill a sterile product into vials, syringes or cartridges without losing sterility, potency or yield, under regulator scrutiny.",
    "sectors": [
@@ -814,7 +803,7 @@
    "id": "lyophilisation",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Freeze drying and lyophilisation",
    "challenge": "Design a cycle that survives the move from a lab dryer to a production shelf without collapsing the cake or the schedule.",
    "sectors": [
@@ -826,7 +815,7 @@
    "id": "spray-drying-and-granulation",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Spray drying and granulation",
    "challenge": "Turn a solution or slurry into a flowable powder with the particle size, moisture and density a customer specifies.",
    "sectors": [
@@ -840,7 +829,7 @@
    "id": "tablet-compression-and-coating",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Tablet compression and coating",
    "challenge": "Keep content uniformity, hardness and dissolution as the press runs faster and the blend gets bigger.",
    "sectors": [
@@ -851,7 +840,7 @@
    "id": "capsules-and-softgels",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Capsule filling and softgel encapsulation",
    "challenge": "Fill a dose reproducibly into a shell that is itself a process, with fill weight and seal as the two failure modes.",
    "sectors": [
@@ -863,7 +852,7 @@
    "id": "emulsions-and-semisolids",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Emulsions, creams and semisolids",
    "challenge": "Make an emulsion that does not separate, in a vessel where shear and heat transfer change with every scale-up.",
    "sectors": [
@@ -876,7 +865,7 @@
    "id": "aerosols-and-propellants",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Aerosol and propellant filling",
    "challenge": "Fill a pressurised product with a flammable propellant to a delivered-dose specification.",
    "sectors": [
@@ -888,7 +877,7 @@
    "id": "milling-and-micronisation",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Milling and micronisation",
    "challenge": "Hit a particle size distribution without heat, charge, dust explosion or amorphous content ruining the product.",
    "sectors": [
@@ -902,7 +891,7 @@
    "id": "high-shear-dispersions",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "High-shear mixing and dispersions",
    "challenge": "Break agglomerates and keep them broken, with energy input per litre that does not survive the jump in vessel size.",
    "sectors": [
@@ -915,7 +904,7 @@
    "id": "metal-powder-atomisation",
    "group": "particles",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Metal powder atomisation",
    "challenge": "Make spherical powder with the size cut, oxygen content and flow that a printer or press will accept, and sell the off-cut.",
    "sectors": [
@@ -928,7 +917,7 @@
    "id": "extrusion-compounding",
    "group": "forming",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Plastics compounding and extrusion",
    "challenge": "Disperse filler or additive into a polymer melt on a twin screw, and hold the same properties from a 16 mm lab line to a tonne an hour.",
    "sectors": [
@@ -941,7 +930,7 @@
    "id": "injection-moulding-scale-up",
    "group": "forming",
    "wave": 2,
-   "status": "queued",
+   "status": "deep",
    "title": "Injection moulding scale-up",
    "challenge": "Take a part from prototype tool to multi-cavity production without warping, sinking or a cycle time that kills the price.",
    "sectors": [
@@ -1664,6 +1653,17 @@
    ]
   },
   {
+   "id": "vaccine-manufacture",
+   "group": "bio",
+   "wave": 2,
+   "status": "queued",
+   "title": "Vaccine drug substance manufacture",
+   "challenge": "Grow, inactivate or express an antigen reproducibly, and hold sterility, potency and cold chain from bioreactor to vial.",
+   "sectors": [
+    "pharma"
+   ]
+  },
+  {
    "id": "solid-liquid-separation",
    "group": "separation",
    "wave": 3,
@@ -2355,7 +2355,7 @@
    "id": "controlled-release-coating",
    "group": "particles",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Controlled release coating",
    "challenge": "Spray a film that meters the dose over hours, and prove it still does after two years.",
    "sectors": [
@@ -2366,7 +2366,7 @@
    "id": "radiopharmaceuticals",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Radiopharmaceutical manufacture",
    "challenge": "Make, test and ship a product that is decaying while you work, in a licensed hot cell.",
    "sectors": [
@@ -2379,7 +2379,7 @@
    "id": "controlled-substances",
    "group": "reaction",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Controlled substance manufacture",
    "challenge": "Make a scheduled compound under licence, with security, reconciliation and destruction as production steps.",
    "sectors": [
@@ -2390,7 +2390,7 @@
    "id": "blood-and-plasma-products",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Plasma fractionation and blood products",
    "challenge": "Fractionate a donated biological feedstock whose supply you do not control, to several products at once.",
    "sectors": [
@@ -2401,7 +2401,7 @@
    "id": "tissue-and-biomaterials",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Tissue products and biomaterials",
    "challenge": "Process biological material into an implantable product, with sourcing, viral safety and sterilisation all binding.",
    "sectors": [
@@ -2413,7 +2413,7 @@
    "id": "insect-and-alternative-protein",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Insect and alternative protein production",
    "challenge": "Rear, process and dry a living feedstock to a protein spec, where the biology, not the plant, sets the rate.",
    "sectors": [
@@ -2425,7 +2425,7 @@
    "id": "mycelium-and-biomaterials",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Mycelium and grown materials",
    "challenge": "Grow a material to shape and density, with contamination and drying as the two failure modes.",
    "sectors": [
@@ -2438,7 +2438,7 @@
    "id": "biopolymers-pha-pla",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Biopolymers: PLA, PHA and bio-based plastics",
    "challenge": "Ferment or polymerise a bio-based plastic that must then run on equipment built for fossil resin.",
    "sectors": [
@@ -2451,7 +2451,7 @@
    "id": "biochar-and-pyrolysis-solids",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Biochar and solid pyrolysis products",
    "challenge": "Carbonise biomass to a product with a market, where feedstock variability and emissions decide permits.",
    "sectors": [
@@ -2464,7 +2464,7 @@
    "id": "thermal-processing-retort",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Retort, canning and thermal processing",
    "challenge": "Deliver a lethality without destroying the food, and validate it for every pack size you make.",
    "sectors": [
@@ -2475,7 +2475,7 @@
    "id": "aseptic-and-uht",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Aseptic processing and UHT",
    "challenge": "Sterilise product and pack separately and join them without letting anything in, for months of shelf life.",
    "sectors": [
@@ -2487,7 +2487,7 @@
    "id": "high-pressure-processing",
    "group": "particles",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "High pressure processing",
    "challenge": "Use pressure instead of heat, within a vessel cycle and a pack format that limit what you can sell.",
    "sectors": [
@@ -2498,7 +2498,7 @@
    "id": "freezing-and-cold-chain",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Freezing, chilling and cold chain",
    "challenge": "Freeze fast enough to protect texture, and hold the chain through everyone else's handling.",
    "sectors": [
@@ -2510,7 +2510,7 @@
    "id": "drying-and-dehydration",
    "group": "particles",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Food drying and dehydration",
    "challenge": "Take water out to a safe activity without cooking the colour and flavour away.",
    "sectors": [
@@ -2521,7 +2521,7 @@
    "id": "confectionery-and-chocolate",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Chocolate and confectionery processing",
    "challenge": "Temper, deposit and cool to a gloss and snap that a degree of temperature can ruin.",
    "sectors": [
@@ -2532,7 +2532,7 @@
    "id": "bakery-processing",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Industrial bakery processing",
    "challenge": "Scale a dough whose behaviour changes with every flour delivery, on a line that will not wait.",
    "sectors": [
@@ -2543,7 +2543,7 @@
    "id": "beverage-filling-carbonation",
    "group": "particles",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Beverage carbonation and filling",
    "challenge": "Fill thousands of containers an hour without losing gas, gaining oxygen or letting anything in.",
    "sectors": [
@@ -2554,7 +2554,7 @@
    "id": "juice-and-puree-processing",
    "group": "bio",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Juice, puree and concentrate processing",
    "challenge": "Press, clarify and concentrate a seasonal crop, with enzymes and heat deciding yield and flavour.",
    "sectors": [
@@ -2565,7 +2565,7 @@
    "id": "infant-formula",
    "group": "particles",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Infant formula manufacture",
    "challenge": "Hit a nutritional specification exactly, in the most heavily regulated food category there is.",
    "sectors": [
@@ -2577,7 +2577,7 @@
    "id": "botanical-extraction",
    "group": "separation",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Botanical and cannabinoid extraction",
    "challenge": "Extract, winterise and distil a plant product to a potency spec, with solvent safety and testing as the bottleneck.",
    "sectors": [
@@ -2589,7 +2589,7 @@
    "id": "flexible-packaging-printing",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Flexible packaging printing and lamination",
    "challenge": "Print, laminate and slit a web whose barrier, seal and ink migration all have to pass.",
    "sectors": [
@@ -2602,7 +2602,7 @@
    "id": "corrugated-and-cartons",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Corrugated board and folding cartons",
    "challenge": "Convert board at speed to a box that performs in a warehouse, not just in a specification.",
    "sectors": [
@@ -2614,7 +2614,7 @@
    "id": "metal-cans-and-closures",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Metal cans, aerosols and closures",
    "challenge": "Draw, coat and seam a container at hundreds a minute, where the coating is as critical as the metal.",
    "sectors": [
@@ -2626,7 +2626,7 @@
    "id": "glass-containers",
    "group": "thermal",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Glass container forming",
    "challenge": "Form and anneal containers continuously, where a mould change costs a shift and a cooling fault costs the lot.",
    "sectors": [
@@ -2639,7 +2639,7 @@
    "id": "blister-and-pharma-packaging",
    "group": "forming",
    "wave": 3,
-   "status": "queued",
+   "status": "deep",
    "title": "Blister packaging and pharmaceutical packing",
    "challenge": "Form, fill, seal and serialise a pack that has to prove its barrier and its identity.",
    "sectors": [

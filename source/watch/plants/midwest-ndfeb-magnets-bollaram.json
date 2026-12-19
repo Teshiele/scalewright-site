@@ -1,0 +1,67 @@
+{
+ "slug": "midwest-ndfeb-magnets-bollaram",
+ "name": "Midwest Advanced Materials sintered NdFeB magnet plant",
+ "org": "Midwest Advanced Materials Private Limited, a subsidiary of Midwest Energy Limited",
+ "tech": "Integrated sintered neodymium-iron-boron magnet production: alloy making, milling to powder, aligning the particles in a magnetic field, pressing, high-temperature sintering, heat treatment, machining and coating",
+ "sector": "materials",
+ "country": "India",
+ "place": "IDA Bollaram, Hyderabad, Telangana",
+ "lat": 17.54,
+ "lon": 78.32,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "500 tonnes a year in the first phase, with expansion planned, as reported by Business Recorder and The Deep Tech In. No furnace count, no press tonnage, no grade range and no yield figure have been published.",
+ "target": "A domestic supply of sintered magnets for Indian electric vehicle and industrial motor makers, with capacity expansion beyond the first 500 tonnes a year stated but not sized or dated",
+ "watch": [
+  "feedstock",
+  "quality",
+  "ramp-up",
+  "unit-economics",
+  "policy"
+ ],
+ "why": "India's first commercial-scale integrated plant for sintered neodymium-iron-boron magnets, a product the country has almost entirely imported. It qualifies as a first plant for this process in a new region. The interesting part of a magnet plant is not the sintering furnace but the alignment step: particles have to be oriented in a magnetic field before pressing, and how well that is done sets the magnet's grade. A first plant has to prove it can hold grade batch after batch with feedstock it does not control, in a trade where the customer specification is the magnet's energy product rather than its weight.",
+ "updates": [
+  {
+   "date": "2026-12-14",
+   "status": "operating",
+   "text": "Business Recorder reported the plant inaugurated on Monday 14 December 2026 at the Industrial Development Area in Bollaram on the outskirts of Hyderabad, as India's first commercial-scale rare earth magnet plant, making sintered neodymium-iron-boron magnets for electric vehicles and industrial motors. Initial capacity is 500 tonnes a year with plans to expand. No investment figure is given in this report.",
+   "src": [
+    "brecorder-midwest-2026"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "status": "operating",
+   "text": "The Deep Tech In recorded the plant as belonging to Midwest Advanced Materials Private Limited, a subsidiary of Midwest Energy Limited, formerly Midwest Gold, with a first phase of 500 tonnes a year and an investment of about 250 crore rupees, inaugurated on 14 December 2026 per a BSE filing. It sets out the process steps - alloy, milling, magnetic alignment, pressing, sintering, heat treatment, machining and coating - and notes that the Union Cabinet approved the national scheme behind it in November 2025.",
+   "src": [
+    "deeptechin-midwest-2026"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "brecorder-midwest-2026",
+   "title": "India opens first commercial-scale rare earth magnet plant",
+   "publisher": "Business Recorder",
+   "date": "2026-12-14",
+   "url": "https://brecorder.com/news/40453573/india-opens-first-commercial-scale-rare-earth-magnet-plant"
+  },
+  {
+   "id": "deeptechin-midwest-2026",
+   "title": "Midwest Energy opens a Rs 250 crore plant near Hyderabad, India's first commercial-scale maker of sintered rare earth magnets",
+   "publisher": "The Deep Tech In",
+   "date": "2026-12-18",
+   "url": "https://thedeeptechin.substack.com/p/midwest-energy-opens-a-250-crore"
+  }
+ ],
+ "vendor": "The 500 tonnes a year, the about 250 crore rupee investment and the first commercial-scale claim are the company's own, reported by the press.",
+ "seats": {
+  "investor": "About 250 crore rupees for 500 tonnes a year of first-phase capacity, against a national scheme approved in November 2025. No offtake agreement and no price are published.",
+  "board": "Inaugurated December 2026. Before counting the expansion, ask what grade of magnet has actually been shipped and to whom.",
+  "cto-founder": "An integrated plant, from alloy to coating, in a country that imported the product. The integration is the bet, and every step is a place to lose grade.",
+  "engineer": "Alignment in a magnetic field before pressing is the step that sets the magnet's energy product. No press tonnage, field strength or furnace count is published.",
+  "scientist": "Sintered magnet performance is set by particle orientation and grain boundary chemistry, neither of which appears in any published figure for this plant.",
+  "policy": "A first plant built under a national scheme approved a year earlier, in the one material where import dependence has become an industrial policy question worldwide."
+ },
+ "checked": "2026-12-19"
+}

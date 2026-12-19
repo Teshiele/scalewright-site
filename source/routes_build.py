@@ -59,8 +59,8 @@ def route_text(d, r):
     rd = r['rand']
     pats = '; '.join(f'{x["number"]} "{x["title"]}"' + (f' ({x["assignee"]})' if x.get('assignee') else '') for x in r['patents']['examples'])
     return (f'Process route for {d["title"].lower()}: {r["name"]}. {r["summary"]}\n'
-            f'Unit operations: {", ".join(r["unit_ops"])}. Maturity: {MAT[r["maturity"]]}. Where it runs: {r["commercial_examples"]}\n'
-            f'RAND pioneer performance screen with typical inputs (new steps {rd["new_steps_typical"]}, proven balances {rd["balances_pct_typical"]}%, waste {rd.get("waste_typical", 1)}/5, solids {"yes" if rd["solids"] else "no"}): '
+            f'Units: {", ".join(r["unit_ops"])}. Maturity: {MAT[r["maturity"]]}. Where it runs: {r["commercial_examples"]}\n'
+            f'RAND pioneer performance screen with typical inputs (new unit count {rd["new_steps_typical"]}, proven balances {rd["balances_pct_typical"]}%, waste {rd.get("waste_typical", 1)}/5, solids {"yes" if rd["solids"] else "no"}): '
             f'about {perf_label(r["rand_perf"])} of design output in the second half-year. {rd["note"]}\n'
             f'Strengths: {"; ".join(r["strengths"])}.\nWatch-outs: {"; ".join(r["watch_outs"])}.\nHow it fails: {"; ".join(r["failure_modes"])}.\n'
             f'Control: {r["control"]}\nSafety: {r["safety"]}\nPatents: {r["patents"]["note"]}' + (f' Examples: {pats}.' if pats else '') +

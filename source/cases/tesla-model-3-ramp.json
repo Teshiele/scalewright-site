@@ -42,6 +42,10 @@
   [
    "June 2018",
    "Reaches about 5,000 cars a week, helped by a new assembly line in a tent."
+  ],
+  [
+   "October 2018",
+   "Tesla reports Model 3 production averaging about 4,300 a week for the third quarter, below the 5,000 reached in a single week in June."
   ]
  ],
  "lessons": [
@@ -98,14 +102,26 @@
    "publisher": "Tesla, Inc.",
    "date": "2018-07-02",
    "url": "https://ir.tesla.com/press-release/tesla-q2-2018-vehicle-production-and-deliveries"
+  },
+  {
+   "title": "Form 8-K, Exhibit 99.1: second quarter 2018 update letter to shareholders",
+   "publisher": "Tesla, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2018-08-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459018016465/tsla-ex991_6.htm"
+  },
+  {
+   "title": "Form 8-K, Exhibit 99.1: third quarter 2018 update letter to shareholders",
+   "publisher": "Tesla, Inc., filed with the US Securities and Exchange Commission",
+   "date": "2018-10-24",
+   "url": "https://www.sec.gov/Archives/edgar/data/1318605/000156459018024902/tsla-ex991_6.htm"
   }
  ],
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "gate_note": "The line was built and producing; reaching rate took a year of fixes and a change of approach.",
  "metrics": {
   "ramp_months": 12,
   "delay_years": 0.5,
   "nameplate": "reached",
-  "note": "Tesla's target was 5,000 Model 3 a week by the end of 2017. Its own quarterly production release of 2 July 2018 reports 28,578 Model 3 built in the second quarter of 2018, a 5,000 a week rate achieved in the quarter, and a next target of 6,000 a week by late August 2018. That is about six months after the original date and about twelve months after production started in July 2017. The public record gives no separate capital cost for the Model 3 line, so no cost is coded."
+  "note": "Tesla's target was 5,000 Model 3 a week by the end of 2017. Its own quarterly production release of 2 July 2018 reports 28,578 Model 3 built in the second quarter of 2018, a 5,000 a week rate achieved in the quarter, and a next target of 6,000 a week by late August 2018. That is about six months after the original date and about twelve months after production started in July 2017. The public record gives no separate capital cost for the Model 3 line, so no cost is coded. Two update letters filed with the SEC carry the Model 3 production numbers. The second-quarter 2018 letter gives 28,578 Model 3 built in the quarter, 18,440 delivered, 11,166 in transit, 5,031 built in the last seven days, and a next target of 6,000 a week. The third-quarter letter gives average Model 3 production of about 4,300 a week excluding planned shutdowns, with 5,300 in the last week, 56,065 delivered and Model 3 gross margin above 20 per cent. SO THE 5,000 A WEEK RATE WAS ONE WEEK, AND THE FOLLOWING QUARTER AVERAGED BELOW IT. The second-quarter letter also calls the tent line GA4, \"our new General Assembly line for Model 3\", responsible for about 20 per cent of Model 3 output in that week, and never uses the word tent; neither letter mentions automation or robots."
  }
 }

@@ -1,0 +1,760 @@
+{
+ "family": "freezing-and-cold-chain",
+ "title": "Freezing and cold chain",
+ "challenge": "Freezing is the one unit operation that has to work through its own product. Heat leaves across a layer that is already frozen, and that layer conducts worse than the stuff it replaced, so the route is decided by how you get the first heat out and how you handle the gradient the surface sets up before the core has moved at all. Every route here is an answer to the same question - how do you beat the boundary layer, the frozen crust, or both - and the answers run from pressing the product against cold metal to pressurising it to 150 megapascals so the whole piece nucleates at once. The chain does not end at the freezer: a load that leaves at specification and arrives warm has failed in the same way.",
+ "industries": [
+  "food-ag",
+  "chemicals",
+  "synbio",
+  "medtech"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A first frozen-product plant usually discovers that a core temperature and a surface temperature are different things, and that it has been buying the second. The published record in this family is almost entirely machines: belt widths, nozzle plenums, plate stacks and drive barrels, with the air temperature, the residence time and the throughput left out. Two records are the exception and they sit at opposite ends - a cryogenic tunnel that publishes the gradient inside a shrimp, and a pressure vessel that publishes every process condition at 140 millimetres of diameter. The routes below are ordered by how the heat leaves: through metal, through air, through jets, through boiling cryogen, and finally not through the surface at all.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "plate-and-contact-batch",
+   "name": "Plate and contact freezing in blocks",
+   "summary": "The product is pressed between refrigerated metal plates, so heat leaves by conduction through the pack rather than through a layer of moving air. It is the densest and most energy-efficient way to freeze anything that can be made into a flat regular block, and it is a batch route in a trade that otherwise runs continuous.",
+   "unit_ops": [
+    "Fill cartons or pans to a set block thickness",
+    "Load the plates, by hand on a block freezer or automatically on a packaged-goods freezer",
+    "Close the stack and apply contact pressure",
+    "Circulate refrigerant through the plates until the core reaches the target",
+    "Open the stack, release the blocks, unload and store"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Stal Samifi's automatic platefreezer is the one record in this family that claims the route itself; everything earlier is described in its background section as manual block freezing."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 99,
+    "waste_typical": 1,
+    "note": "The route is old and almost nothing about its thermal performance is published. The only number in the record is a contact pressure of about 0.5 kg per square centimetre, with the plate temperature, the refrigerant, the block thickness and the capacity all left out and the freezing time given as 'a few hours'. A route whose whole argument is conduction publishes no plate temperature."
+   },
+   "strengths": [
+    "Heat leaves through metal, not through air, so there is no fan load and no boundary layer to beat",
+    "Highest product density per cubic metre of freezer of any route here",
+    "A block is its own package and travels and stacks well",
+    "Almost no dehydration loss, because the surface is enclosed"
+   ],
+   "watch_outs": [
+    "The route only works on a regular flat shape; an irregular product cannot be frozen this way at all",
+    "Contact is everything, so an underfilled carton or a bulged pack freezes slowly and unevenly and nothing on the outside shows it",
+    "Labour: the record's own reason to exist is that block freezing had to be loaded and unloaded by hand",
+    "Batch, so the plant runs on cycles and the freezer is the drumbeat of the line"
+   ],
+   "failure_modes": [
+    "Core never reaches specification because the pack lost contact with one plate",
+    "Cycle time set by the worst pack in the stack, not the average",
+    "Hydraulic or spacer failure that drops a stack onto product",
+    "Throughput collapses when fill weight drifts and block thickness goes with it"
+   ],
+   "control": "On elapsed time and a plate refrigerant temperature. The record states neither. A core probe in one block per stack is the honest control and the record does not mention one.",
+   "safety": "Ammonia or another refrigerant inside the plates, inside the room where people load them; crush hazard between plates on every cycle; manual handling of frozen blocks. The patent is an apparatus record about automating the loading, and says nothing about the guarding that automation needs.",
+   "first_tests": [
+    "Probe the core of the best-filled and the worst-filled pack in the same stack and compare",
+    "Weigh twenty cartons off the filler and plot the spread in block thickness, not the mean",
+    "Measure the plate surface temperature at the inlet and outlet end of one plate"
+   ],
+   "patents": {
+    "note": "One record claims the route and it is an apparatus patent about loading, not about freezing. US 4,907,421 A lapsed for non-payment of maintenance fees in 1994, four years after grant, and is free to use.",
+    "examples": [
+     {
+      "number": "US 4,907,421 A",
+      "title": "Automatic platefreezer, with horizontal freezing plates, suitable to apply pressure on the product during normal freezing operations",
+      "assignee": "Stal Samifi SpA",
+      "year": 1990,
+      "status": "Expired, fee related, lapsed 1994 for non-payment of maintenance fees",
+      "url": "https://patents.google.com/patent/US4907421",
+      "what": "Horizontal plate freezer that applies about 0.5 kg per square centimetre to the product; plates change level in a few seconds and the stack lowers in about a minute, against a total freezing time of 'a few hours'."
+     }
+    ]
+   },
+   "sources": [
+    "us4907421"
+   ]
+  },
+  {
+   "id": "air-blast-tunnel-and-carton",
+   "name": "Air-blast tunnel and carton freezing",
+   "summary": "Cold air is blown over product on a straight belt, on racks or in cartons in a room, until the core is frozen. It is the default route of the industry and the one every other route in this family measures itself against, and no patent in the family claims it.",
+   "unit_ops": [
+    "Load the belt, rack or room",
+    "Blow refrigerated air over or through the load with fans",
+    "Hold for a residence time set by the slowest item",
+    "Unload, check a core temperature, move to cold store",
+    "Defrost the evaporators on a fixed schedule"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "No patent in this family claims the route. It exists in the record only as the thing being replaced - the impingement record calls out conventional mechanical freezing at about thirteen minutes for a raw hamburger patty, and the cryogenic record calls out fan-driven cocurrent vapour and its backmixing."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "The fifth incumbent in this library reachable only through its replacements' background sections, after sponge-and-dough baking, solvent-based lamination, lysine conjugation and roll refining with batch conching. The only numbers anyone puts on it are a competitor's: about thirteen minutes to freeze a raw hamburger patty, and roughly five times the residence time of an impingement belt. Its own dehydration loss, its air velocity, its specific energy and its throughput appear nowhere in this family's record."
+   },
+   "strengths": [
+    "Takes any shape, any size, any packaging, with no handling change",
+    "Lowest capital of the continuous routes and the easiest to extend",
+    "Well understood by every maintenance team in the trade",
+    "Tolerates a mixed product run better than any engineered route here"
+   ],
+   "watch_outs": [
+    "A stagnant boundary layer at the product surface insulates it, which is the whole premise of the impingement routes",
+    "Fans and motors themselves add heat: the BOC record puts fan and motor load at up to 30 per cent of a freezer's heat load",
+    "Air short-circuits round a badly loaded rack, so the last cartons finish hours after the first",
+    "Dehydration loss is paid in product weight and is rarely measured"
+   ],
+   "failure_modes": [
+    "Specification met on average and missed on the pallet in the corner",
+    "Weight loss that nobody attributes to the freezer",
+    "Evaporator blinded with frost between scheduled defrosts, so capacity falls through the shift",
+    "Residence time lengthened to cover the worst case, which halves the plant's output"
+   ],
+   "control": "On air temperature and a clock. A core probe in the slowest position is the honest control and is the exception.",
+   "safety": "Refrigerant charge in an occupied room; fan guarding; frozen floors; a confined space when anyone enters a blast room. None of it is in this family's published record, because the route has no published record.",
+   "first_tests": [
+    "Probe the core at four positions in the load at the same time and plot the spread",
+    "Weigh the same product in and out across a shift and put a number on the dehydration loss",
+    "Measure air velocity at the product surface, not at the fan"
+   ],
+   "patents": {
+    "note": "THERE IS NO PATENT CLAIMING AIR-BLAST FREEZING IN THIS FAMILY'S RECORD. Every figure available for it was published by a competitor making a case against it.",
+    "examples": []
+   },
+   "sources": [
+    "us5551251",
+    "us4852358"
+   ]
+  },
+  {
+   "id": "spiral-belt-mechanical",
+   "name": "Spiral belt freezing",
+   "summary": "A single belt climbs a helix inside an insulated enclosure, so a long residence time fits in a small footprint on one continuous belt with one infeed and one discharge. It is the standard route wherever the product needs more than a few minutes and the floor is expensive.",
+   "unit_ops": [
+    "Load the belt at the infeed tier",
+    "Carry the product up or down the helix through refrigerated air",
+    "Discharge at the far tier, at a quarter, half, three-quarter or full turn",
+    "Wash down and defrost on a scheduled stop"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The record read claims a spiral freezer scalable from large lines down to a compact machine; large-scale spiral freezers are named in it as the known art."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "The record is a mechanical and hygiene patent, not a process one. It states belt widths from about 100 mm to 3.7 m, a woven belt open area above 85 per cent, about eight paddles on the drive barrel and about 34 concurrent paddle-flight contacts on a four-and-a-quarter-turn helix - AND NO AIR TEMPERATURE, NO AIR VELOCITY, NO RESIDENCE TIME, NO REFRIGERATION DUTY AND NO THROUGHPUT. The one performance argument it makes is that hot components sitting inside the enclosure waste cooling capacity, and it quantifies neither the waste nor the saving."
+   },
+   "strengths": [
+    "Long residence time in a small footprint, which is why it exists",
+    "One belt end to end, so no transfer and no product damage between stages",
+    "Open belt gives airflow through the product and eases washdown",
+    "Scales by adding tiers rather than floor length"
+   ],
+   "watch_outs": [
+    "The belt is the machine: a tracking or tension fault stops the whole freezer",
+    "Hygiene lives or dies on the geometry, and the record's own claims are about removing perpendicular intersections so it can be cleaned",
+    "Frost builds in a tall enclosure and the defrost stop is production time, which this record does not discuss at all",
+    "Residence time is set by belt speed, which sets throughput, so quality and output are the same dial"
+   ],
+   "failure_modes": [
+    "Belt stall or derail with a full load of part-frozen product on it",
+    "Short-weight or soft core at the fast end of a belt-speed change",
+    "Hygiene failure in a corner nobody can reach, which is why the geometry claims exist",
+    "Capacity decay through the shift as the evaporators ice"
+   ],
+   "control": "Belt speed and air temperature. Core temperature at discharge is the honest control and the record does not mention measuring it.",
+   "safety": "Entrapment at the drive barrel and the belt edge; refrigerant inside a tall enclosed space; working at height inside the enclosure for cleaning. The record is an apparatus patent and addresses none of them.",
+   "first_tests": [
+    "Probe the core at discharge at three belt speeds and find where the specification actually breaks",
+    "Measure the air temperature at the top and bottom tier at the same moment",
+    "Time a full defrost and washdown and count it as lost production, not as maintenance"
+   ],
+   "patents": {
+    "note": "The record claims the enclosure, the belt and the drive, not the freezing. Every route's patents dict here needs reading with that in mind: in cold chain the patents are mostly machines.",
+    "examples": [
+     {
+      "number": "US 6,976,369 B2",
+      "title": "Spiral freezer, refrigeration delivery, enclosure and drive",
+      "assignee": "Robert G. Nothum, Jr. (later Nothum Manufacturing Co.)",
+      "year": 2005,
+      "status": "Expired, lifetime, anticipated 2023-01-09",
+      "url": "https://patents.google.com/patent/US6976369",
+      "what": "Spiral freezer with the refrigeration machinery moved out of the enclosure, a woven belt above 85 per cent open area, belt widths about 0.1 to 3.7 m, and a donut-shaped interior claimed for cleanability."
+     }
+    ]
+   },
+   "sources": [
+    "us6976369"
+   ]
+  },
+  {
+   "id": "fluidised-bed-iqf",
+   "name": "Fluidised-bed individually quick frozen",
+   "summary": "Subfreezing air is blown up through a shallow bed of small pieces hard enough to float them, so each piece is surrounded by moving cold air and freezes separately rather than in a lump. It is the route behind almost every bag of loose peas, diced vegetable or berry.",
+   "unit_ops": [
+    "Size and dewater the pieces",
+    "Feed a shallow bed onto a perforated deck",
+    "Blow subfreezing air up through the bed in a first conditioning stage to take out sensible heat",
+    "Carry the conditioned bed, deeper, through a second stage for the latent heat",
+    "Discharge free-flowing, screen out clusters, pack"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The record read is a divisional improving on an earlier dual-conveyor individually-quick-frozen system, which it names as the practice in use."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "THE EMPTIEST RECORD IN THE FAMILY. US 4,301,659 A states NO air temperature, NO air velocity, NO bed depth, NO product size, NO freezing time, NO throughput and NO product temperature in or out. It calls the air 'subfreezing' and says the velocity 'increases rapidly', and claims the apparatus is more efficient, less costly and occupies less space than prior freezers without quantifying any of the three. The one substantive statement in it is a failure mode: caking persists in the first stage, and beans and strawberries need different conditioning."
+   },
+   "strengths": [
+    "Product comes out free-flowing and can be packed to any weight later",
+    "Very fast on small pieces, because every surface sees moving air",
+    "No mechanical handling of part-frozen product, so little breakage",
+    "Capacity scales with deck area"
+   ],
+   "watch_outs": [
+    "Only works on a narrow band of piece size, density and surface wetness, and the record says so by naming beans against strawberries",
+    "Surface moisture causes caking in the first stage, which is the failure the record exists to fix",
+    "Fluidisation is a balance: too little and the bed caps, too much and the product is carried over",
+    "A product change is a conditioning change, and nothing published tells you what to change it to"
+   ],
+   "failure_modes": [
+    "Clusters through to the packer, screened out as waste",
+    "Bed capping and a wet lump going into the second stage",
+    "Carryover of light product into the air system",
+    "Dehydration of the smallest fraction while the largest is still unfrozen"
+   ],
+   "control": "Fan speed and bed depth, set by eye. Nothing in the record is measured.",
+   "safety": "Dust and carryover in the air circuit; refrigerant in the evaporators; frozen surfaces underfoot. Not addressed in the record.",
+   "first_tests": [
+    "Screen the discharge and weigh the cluster fraction, which is the only honest measure of whether the route is working",
+    "Run the smallest and the largest piece in the product mix through the same setting and probe both",
+    "Measure bed depth and the pressure drop across it before trusting any setting"
+   ],
+   "patents": {
+    "note": "A granted apparatus patent with no process numbers in it at all. Expired lifetime, anticipated 1999.",
+    "examples": [
+     {
+      "number": "US 4,301,659 A",
+      "title": "Fluidized freezing",
+      "assignee": "Refrigeration Engineering Corp.",
+      "year": 1981,
+      "status": "Expired, lifetime, anticipated 1999-12-05",
+      "url": "https://patents.google.com/patent/US4301659",
+      "what": "Fluidised freezer with a short first stage taking out sensible heat and a deeper second stage for the latent heat; improves on a dual-conveyor individually-quick-frozen system in which caking persisted in the first stage."
+     }
+    ]
+   },
+   "sources": [
+    "us4301659"
+   ]
+  },
+  {
+   "id": "impingement-mechanical",
+   "name": "Mechanical impingement belt",
+   "summary": "Instead of blowing air along the tunnel, jets of cold air are fired straight at the product from above and below, breaking the insulating boundary layer at the surface. On a thin flat product it reaches cryogenic-like speed on ordinary ammonia refrigeration.",
+   "unit_ops": [
+    "Feed thin flat product onto a straight belt",
+    "Fire jets at the surface from plenums above and below",
+    "Freeze the surface and then the core in one pass",
+    "Discharge, check core temperature, pack"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "York Food Systems' impingement freezer, later Frigoscandia and JBT; the record states it can replace a straight-line cryogenic tunnel in a similar layout."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "THE BEST-NUMBERED COMPARISON IN THE FAMILY, and every number in it is a time rather than a condition. Jet velocity 6,500 to 7,500 feet a minute at the product surface. A raw hamburger patty freezes in about two to three minutes against about thirteen in conventional mechanical freezing, and the route is about a fifth of the residence time of a spiral. Belt 27 inches wide, 26 usable; a module typically 15 feet long with two direct-drive centrifugal fans; conventional two-stage ammonia. NO AIR TEMPERATURE IS STATED ANYWHERE, no nozzle diameter, pitch or standoff, no belt speed, no throughput and no measured dehydration for the invention itself - although the figure it quotes against cryogenic freezing, about 0.5 per cent yield loss on raw patties, is a dehydration figure."
+   },
+   "strengths": [
+    "Cryogenic-like speed on mechanical refrigeration, which is the whole commercial case",
+    "No expendable gas, so operating cost is a fraction of a cryogenic tunnel",
+    "Short residence time means less dehydration and better yield than a slow mechanical route",
+    "Drops into the footprint a cryogenic straight-belt tunnel already occupies"
+   ],
+   "watch_outs": [
+    "Thin and flat only: the record never states a thickness in measurable units and the route does not work on a thick item",
+    "Jet velocity above 6,500 feet a minute means fan power, and fan power is heat load inside the freezer",
+    "Nozzle geometry exists only in the drawings, so the thing that makes the route work is not in the text",
+    "Jets can blow light product off the belt"
+   ],
+   "failure_modes": [
+    "Crust formed and core soft, which passes the surface check and fails the core",
+    "Product displaced or deformed by the jets",
+    "Capacity lost when nozzles frost over",
+    "Yield argument lost when the route is run slower than designed to cover a thicker product"
+   ],
+   "control": "Belt speed against a surface or core temperature at discharge. Air temperature is not stated in the record, which makes the published comparison difficult to reproduce.",
+   "safety": "Ammonia charge; high-velocity air and the noise with it; belt entrapment. Not addressed.",
+   "first_tests": [
+    "Probe the core, not the surface, at the discharge of every belt speed you intend to run",
+    "Measure jet velocity at the product surface rather than at the plenum",
+    "Weigh in and out and put a number on dehydration, since the record publishes one only for the route it is beating"
+   ],
+   "patents": {
+    "note": "A granted record with a real comparison in it and no operating conditions. Expired lifetime, anticipated 2015. The assignment chain runs York Food Systems to York International to Frigoscandia to FMC to John Bean Technologies.",
+    "examples": [
+     {
+      "number": "US 5,551,251 A",
+      "title": "Impingement freezer",
+      "assignee": "York Food Systems Inc. (later Frigoscandia, JBT)",
+      "year": 1996,
+      "status": "Expired, lifetime, anticipated 2015-02-08",
+      "url": "https://patents.google.com/patent/US5551251",
+      "what": "Impingement freezer at 6,500 to 7,500 ft/min jet velocity at the product surface on two-stage ammonia; about two to three minutes for a raw patty against about thirteen conventional, and about a fifth of a spiral's residence time."
+     }
+    ]
+   },
+   "sources": [
+    "us5551251"
+   ]
+  },
+  {
+   "id": "cryogenic-combination-tunnel",
+   "name": "Cryogenic immersion with staged vapour",
+   "summary": "The product is dipped briefly in a liquid cryogen to set a crust, then carried through staged cold vapour to take the rest of the heat out and equalise. It exists because a single long immersion puts too much of the cooling into one bath and cracks the product.",
+   "unit_ops": [
+    "Pre-cool the feed if it is above about 40 F",
+    "Immerse briefly in liquid cryogen to set a surface crust",
+    "Carry through an intermediate vapour zone",
+    "Equalise the core against the surface in a final zone",
+    "Discharge, check core, pack"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Union Carbide's cryogenic combination tunnel freezer, later held by Praxair Technology; the single-immersion-then-cocurrent-vapour route it replaces is named in its background."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THE FAMILY WHOSE RECORD STATES WHAT THE PRODUCT ITSELF DOES, and the numbers are all surface-to-core gradients. Liquid nitrogen at -320 F (-196 C). Prior-art shrimp at 15 seconds' immersion reach a tip of about -191 F (-124 C) with an unfrozen isotherm still between +28 and +35 F and parts below -50 F; the invention's five-second first immersion gives a tip of about -58 F (-50 C), and the shrimp equalises at about 0 F (-18 C). A liquid cryogen is defined as one boiling below about 0 F. Pre-cooling thresholds: articles above about 40 F may need it, vegetables at 70 F are pre-cooled to 40 F, and sausages go in directly up to 130 F. At least about half the cryogen's cooling capacity is used boiling at first contact. NOT STATED: nitrogen consumption per kilogramme, belt speed, throughput, fan speeds, intermediate-zone residence time, or any zone or vapour temperature."
+   },
+   "strengths": [
+    "Fastest surface freeze available, because the medium boils at -196 C",
+    "Short residence and an enclosed surface, so dehydration loss is the lowest of the continuous routes",
+    "A crust set in seconds lets a soft or sticky product be handled",
+    "Small footprint for the duty"
+   ],
+   "watch_outs": [
+    "Expendable gas: the record of the route it competes with cites cryogenic operating cost as the reason mechanical impingement exists",
+    "Thermal cracking and embrittlement of small sections is the named failure of the single-immersion route, not a theoretical risk",
+    "A crust is not a frozen product: the prior-art example has parts below -50 F and an unfrozen isotherm in the same shrimp",
+    "Feed temperature matters enough that the record gives three different pre-cooling rules for three products"
+   ],
+   "failure_modes": [
+    "Cracked or shattered thin sections from too much cooling at first contact",
+    "Crust set, core unfrozen, product passed on a surface reading",
+    "Nitrogen cost per tonne that nobody budgeted, because no record publishes a consumption figure",
+    "Backmixing in a fan-driven vapour zone, which the background names as a prior-art fault"
+   ],
+   "control": "Immersion dwell and zone layout. The record publishes neither a zone temperature nor a residence time, so the control variables are the ones it withholds.",
+   "safety": "ASPHYXIATION. Liquid nitrogen at -196 C in an enclosed space displaces oxygen, and cold burns and embrittled materials come with it. Neither record in this route's pair addresses oxygen monitoring, and a plant adopting the route has to design that in from outside the literature.",
+   "first_tests": [
+    "Section a frozen piece and find the unfrozen isotherm, rather than probing one point",
+    "Measure nitrogen consumed per kilogramme of product, which no published source will give you",
+    "Run the coldest and warmest feed temperature you will ever see and compare the cracking"
+   ],
+   "patents": {
+    "note": "Two records read. The Union Carbide one carries the gradients; the BOC one carries the problem statement and no numbers at all - it states the trade-off between exhaust temperature and the jet velocity needed for heat transfer, that fans and motors can be up to 30 per cent of a freezer's heat load, and that nozzles frost with cryogenic refrigerants, while stating no velocity, temperature, geometry, time or throughput.",
+    "examples": [
+     {
+      "number": "US 4,852,358 A",
+      "title": "Cryogenic combination tunnel freezer",
+      "assignee": "Union Carbide Corporation (later Praxair Technology)",
+      "year": 1989,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/US4852358",
+      "what": "Cryogenic combination tunnel: a five-second first immersion to a tip of about -58 F in place of a fifteen-second immersion to about -191 F, then staged vapour to an equalised 0 F."
+     },
+     {
+      "number": "US 5,740,678 A",
+      "title": "Impingement jet freezer and method",
+      "assignee": "The BOC Group, Inc. (later Messer LLC)",
+      "year": 1998,
+      "status": "Expired, lifetime, anticipated 2015-05-24",
+      "url": "https://patents.google.com/patent/US5740678",
+      "what": "Impingement jet freezer with cryogenic vaporiser bundles in two or more zones; names the exhaust-temperature against jet-velocity trade-off and the 30 per cent fan and motor heat load, and publishes no operating values."
+     }
+    ]
+   },
+   "sources": [
+    "us4852358",
+    "us5740678"
+   ]
+  },
+  {
+   "id": "crust-freeze-dip-and-kiln",
+   "name": "Crust-freeze dip and rotating kiln",
+   "summary": "Wet small pieces are dipped in liquid cryogen only long enough to freeze the surface film, then tumbled in a cold rotating kiln so they finish separately instead of sticking together. It exists because the mechanical fix for clumping broke the product.",
+   "unit_ops": [
+    "Dip the pieces in liquid cryogen for a few seconds to freeze the surface moisture",
+    "Transfer to a rotating kiln held cold",
+    "Tumble through the kiln until the core is frozen and the pieces stay separate",
+    "Discharge free-flowing and pack"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Air Products' route for surface-moist articles - carrots, celery, clams, scallops, rice, noodles - named against a conventional tunnel freezer that works well only on essentially dry particles."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "The dip times are the useful part and they are product-specific: liquid nitrogen for about 5.5 to 14 seconds - cauliflower 14, broccoli 10, diced vegetables 7.5, rice 6 - then about 5 to 7 minutes in the kiln, with claim 1 stating 5 to 15 seconds through the second section and the tables giving minutes. Average kiln temperature -100 to -50 WITH NO UNIT PRINTED ON THE PAGE READ. Dehydration loss reduced by 35 per cent without serious clumping. NOT STATED: crust thickness or any measurable crust criterion, product size, bed depth, gas velocity, kiln rotation speed, cryogen flow rate, throughput, or any final core temperature."
+   },
+   "strengths": [
+    "The only route here aimed squarely at surface-moist product, which is the product every other route handles badly",
+    "Published dip times for named products, which almost nothing else in this family gives",
+    "Replaces a mechanical cluster-breaker that damaged the product",
+    "Dehydration improvement is stated as a number"
+   ],
+   "watch_outs": [
+    "The claim and the examples disagree on the second-stage time by two orders of magnitude - 5 to 15 seconds in claim 1 against 5 to 7 minutes in the table",
+    "The kiln temperature band is printed without a unit, so the record's central condition cannot be read with confidence",
+    "A crust criterion is the thing that makes the route work and no crust thickness or test is stated",
+    "Cryogen consumption is the operating cost and no flow rate is published"
+   ],
+   "failure_modes": [
+    "Clumping in the kiln because the dip was short for that day's surface wetness",
+    "Over-dipped pieces that shatter in the tumble",
+    "Mechanical damage in the kiln to a soft product such as a scallop",
+    "A dip time carried over from one product to another with a different surface film"
+   ],
+   "control": "Dip dwell and kiln residence, product by product. Nothing in the record is controlled on a measurement.",
+   "safety": "Liquid cryogen and oxygen displacement, as in the immersion route; rotating kiln entrapment. Not addressed in the record.",
+   "first_tests": [
+    "Screen the discharge and weigh the cluster fraction at three dip times for the actual product",
+    "Measure the surface moisture of the feed, because it is the variable the dip time is set against",
+    "Settle the unit on the kiln temperature with the vendor before designing anything around it"
+   ],
+   "patents": {
+    "note": "A granted record whose claim and whose examples state the same residence time in different orders of magnitude. Expired lifetime, anticipated 2011. The contradiction is recorded, not resolved.",
+    "examples": [
+     {
+      "number": "US 5,168,723 A",
+      "title": "Method and apparatus for individually quick freezing small surface moist articles",
+      "assignee": "Air Products and Chemicals, Inc.",
+      "year": 1992,
+      "status": "Expired, lifetime, anticipated 2011-11-07",
+      "url": "https://patents.google.com/patent/US5168723",
+      "what": "Liquid-cryogen dip of about 5.5 to 14 seconds followed by a cold rotating kiln, for surface-moist pieces that clump in a conventional tunnel; 35 per cent less dehydration loss without serious clumping."
+     }
+    ]
+   },
+   "sources": [
+    "us5168723"
+   ]
+  },
+  {
+   "id": "pressure-shift-freezing",
+   "name": "Pressure-shift freezing",
+   "summary": "The product is cooled under high pressure, where water stays liquid well below zero, and then the pressure is released: the whole piece nucleates at once and freezes to fine crystals from the inside rather than from the surface inwards. It is the only route in this family that does not rely on conducting heat through the frozen layer.",
+   "unit_ops": [
+    "Load the product into a treating container inside a pressure chamber",
+    "Pressurise, typically within a minute",
+    "Cool under pressure until the product sits below its atmospheric freezing point",
+    "Release the pressure within a minute, so the whole mass nucleates together",
+    "Finish freezing to storage temperature at atmospheric pressure"
+   ],
+   "maturity": "lab",
+   "commercial_examples": [
+    "Kobe Steel's pressure vessel work; the record's examples are laboratory scale - a treating container 140 mm in internal diameter inside a 200 mm chamber."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 1,
+    "note": "THE RICHEST NUMBERS IN THE FAMILY AND THE SMALLEST SCALE. 1,500 kgf/cm2 (about 147 MPa) for soybean curd, 2,000 (about 196 MPa) for juice, 1,000 (about 98 MPa) in a comparison; pressurise and depressurise within one minute each; hold 15 minutes, 5 minutes, or at least 25 minutes with ice alone against 7 minutes with a eutectic potassium chloride solution at the same pressure. The freezing point of water falls to about -15 C at 1,500 kgf/cm2; the curd goes in at 5 C, rises to 7 C on pressurisation, reaches about -8 C at the centre, returns to about 0 C on release and is then frozen to -20 C at atmospheric pressure. Vessel 140 mm internal diameter, 25 mm wall, ten tiers of trays; samples 8x8x2 cm and 10x10x3.5 cm; juice 5 litres; 40 ice sticks of 8 mm by 160 mm, 320 g. Microbial: 10^5/ml E. coli inoculated, 2x10^1/ml surviving in the juice test and none detected with the ice sticks. NOT STATED: a numeric ice crystal size, a release rate in MPa per second, a full production cycle time, throughput, energy use, or the vessel's internal volume."
+   },
+   "strengths": [
+    "The whole piece nucleates at once, so crystal size does not depend on distance from the surface",
+    "Freezes products that cannot be frozen conventionally at all - the record names soybean curd, agar and konjak",
+    "A measured microbial reduction comes with it, which no other route here offers",
+    "Not limited by the thermal conductivity of the frozen layer, which is the limit on every other route"
+   ],
+   "watch_outs": [
+    "About 150 to 200 MPa in a food plant is a different engineering problem from a freezer, and the record is a pressure-vessel patent",
+    "The whole gain is lost if the vessel wall cannot get the heat out: the record dismisses the earlier pressure-depressurisation method as of no practical use for exactly that reason, needing an extremely long cooling time",
+    "Batch, and every number published is at 140 mm diameter",
+    "The ice-crystal claim that justifies the route is stated as 'fine ice crystals' with no size"
+   ],
+   "failure_modes": [
+    "Cooling under pressure takes so long that the route loses to a plate freezer on cycle time",
+    "Scale-up by vessel diameter, which makes the heat-transfer problem worse rather than better",
+    "Pressure vessel certification and cycle-life as the real project, not the freezing",
+    "A quality claim with no measured crystal size behind it"
+   ],
+   "control": "Pressure, hold time and the temperature of the pressure medium. This is the only route in the family whose record controls on measured values throughout.",
+   "safety": "Stored energy at about 150 to 200 MPa, which is a major-hazard problem in its own right, plus cycle-life of the vessel in a wet food environment. The record is a pressure-equipment patent and discusses the equipment, not the plant.",
+   "first_tests": [
+    "Measure the time to cool the centre under pressure at the diameter you actually intend to build, not at 140 mm",
+    "Section and image the ice crystals, because the record does not publish a size",
+    "Price the vessel and its certification before any process work"
+   ],
+   "patents": {
+    "note": "The one record in this family whose numbers are process conditions rather than machine dimensions - and it is a high-pressure vessel patent from a steel company, not a freezer patent. Expired lifetime, anticipated 2014.",
+    "examples": [
+     {
+      "number": "US 5,475,983 A",
+      "title": "Method and apparatus for treating material under pressure",
+      "assignee": "Kobe Steel Ltd.",
+      "year": 1995,
+      "status": "Expired, lifetime, anticipated 2014-06-27",
+      "url": "https://patents.google.com/patent/US5475983",
+      "what": "Cool under 1,000 to 2,000 kgf/cm2, hold, then release within a minute so the whole mass nucleates; soybean curd to about -8 C at the centre at 1,500 kgf/cm2, against about four hours by the prior pressure method."
+     }
+    ]
+   },
+   "sources": [
+    "us5475983"
+   ]
+  },
+  {
+   "id": "transport-pull-down-control",
+   "name": "Transport pull-down and cold-chain control",
+   "summary": "Freezing is only half the job: the load has to be brought down and held through transport, and the control that does it behaves differently during the initial pull-down from the way it behaves in steady state. It is the one route in this family that is about the product after the freezer.",
+   "unit_ops": [
+    "Load the container or trailer, often warm",
+    "Run the unit at full capacity in pull-down against the return air",
+    "Switch to steady-state control on discharge air once the thresholds are met",
+    "Hold at setpoint through the journey",
+    "Record the temperature history"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Thermo King's pull-down control for transport refrigeration; the record names earlier systems that treat initial pull-down the same as steady state."
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "A control patent with thresholds and no plant. Pull-down ends when discharge air is more than 10 degrees below setpoint, or when return air is less than setpoint plus 1 degree. Floor temperature about 33 F in claim 13. A safety cut-off when the time integral of floor temperature minus discharge temperature exceeds 150 degree-minutes. Example setpoint 34 degrees. NOT STATED: sampling intervals, cooling capacity, compressor or engine speeds, modulation step sizes, sensor accuracy, any measured pull-down time, or any test data at all."
+   },
+   "strengths": [
+    "It is the only route here that addresses what happens to the product after it leaves the plant",
+    "The thresholds are explicit and reproducible, which almost nothing else in this family is",
+    "A 150 degree-minute integral is a real, auditable safety limit",
+    "Costs nothing per tonne once the unit is specified"
+   ],
+   "watch_outs": [
+    "Which sensor governs changes during the run, and a control that treats pull-down as steady state - which the record says the prior art does - either overshoots or never gets there",
+    "All the thresholds are in unnamed degrees; the floor temperature of 33 F fixes the scale by implication only",
+    "No measured pull-down time is published anywhere in the record, so the improvement it claims is unquantified",
+    "It controls air, not product: a frozen load's core moves far slower than the discharge sensor"
+   ],
+   "failure_modes": [
+    "A load that never reaches specification because the unit left pull-down on a discharge reading while the core was warm",
+    "Chill damage to a sensitive load from running full capacity too long",
+    "A temperature record that is accurate about the air and silent about the pallet",
+    "Setpoint discipline lost at every door opening on a multi-drop run"
+   ],
+   "control": "Return air during pull-down, discharge air in steady state, with explicit switching thresholds and a degree-minute integral as a cut-off. The only route in the family with a published control strategy.",
+   "safety": "Refrigerant in a sealed container; a cut-off that exists because running at full capacity against a cold floor can damage the load. Operator asphyxiation risk in a closed container is not in the record.",
+   "first_tests": [
+    "Put a probe in the core of a pallet in the worst position and compare it with the discharge sensor through a full pull-down",
+    "Time the pull-down on a real load, since the record publishes no figure",
+    "Check the temperature history against the product specification, not against the setpoint"
+   ],
+   "patents": {
+    "note": "The only control patent in this family and the only route whose numbers are setpoints. Expired lifetime.",
+    "examples": [
+     {
+      "number": "US 5,295,364 A",
+      "title": "Refrigeration pull-down technique",
+      "assignee": "Thermo King Corporation",
+      "year": 1994,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/US5295364",
+      "what": "Pull-down control that ends when discharge air is more than 10 degrees below setpoint or return air is within 1 degree of it, with a 150 degree-minute floor-to-discharge integral as a cut-off."
+     }
+    ]
+   },
+   "sources": [
+    "us5295364"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Your product is a regular flat block and energy cost matters most",
+   "prefer": "plate-and-contact-batch",
+   "why": "Heat leaves through metal instead of air, so there is no fan load and no boundary layer - but the record publishes no plate temperature and no freezing time, so take both from the vendor and verify them."
+  },
+  {
+   "if": "You have a mixed product list and no settled specification yet",
+   "prefer": "air-blast-tunnel-and-carton",
+   "why": "It is the only route that takes any shape, any size and any packaging with no handling change, which is what a plant that does not yet know its product needs. Pay for it in residence time and in weight loss you should measure from day one."
+  },
+  {
+   "if": "You need a long residence time and the floor is expensive",
+   "prefer": "spiral-belt-mechanical",
+   "why": "A helix puts minutes of residence into a small footprint on one belt with one infeed and one discharge. The belt is then the single point of failure for the whole freezer."
+  },
+  {
+   "if": "The product is small, dry-surfaced pieces that must be free-flowing in the bag",
+   "prefer": "fluidised-bed-iqf",
+   "why": "Every piece sees moving air and comes out separate. It works over a narrow band of size, density and surface wetness, and the record's own example of that band is beans against strawberries."
+  },
+  {
+   "if": "The product is thin and flat and you want cryogenic speed without buying gas",
+   "prefer": "impingement-mechanical",
+   "why": "The one route with a published comparison that is both fast and mechanical: about two to three minutes for a raw patty against about thirteen, on two-stage ammonia. Confirm your product's thickness is genuinely in range, because the record never states one."
+  },
+  {
+   "if": "The product is soft, sticky or delicate and must be handled immediately",
+   "prefer": "cryogenic-combination-tunnel",
+   "why": "A crust set in seconds at -196 C makes an unhandleable product handleable. Budget the nitrogen - no record in this family publishes a consumption figure - and design the oxygen monitoring yourself."
+  },
+  {
+   "if": "The pieces are small and wet on the surface and clump in anything else",
+   "prefer": "crust-freeze-dip-and-kiln",
+   "why": "It is the only route aimed at surface-moist product, with published dip times by product and a stated 35 per cent reduction in dehydration loss. Settle the kiln temperature unit and the second-stage time with the vendor first, because the record contradicts itself on both."
+  },
+  {
+   "if": "The product cannot be frozen conventionally at all, or crystal size decides the product",
+   "prefer": "pressure-shift-freezing",
+   "why": "The whole piece nucleates on release, so crystal size stops depending on distance from the surface - the only route here not limited by conduction through the frozen layer. Everything published is at 140 mm diameter and the vessel, not the freezing, is the project."
+  },
+  {
+   "if": "Your product leaves the plant frozen and arrives warm",
+   "prefer": "transport-pull-down-control",
+   "why": "The published thresholds are explicit and the failure is specific: a control that treats pull-down like steady state leaves the air at setpoint and the pallet core behind."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Specific energy per tonne frozen, for any route in this family",
+   "why_thin": "THE NINTH FAMILY RUNNING WITH AN ENERGY HOLE, after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate and drying - and here it is pointed, because the one quantified energy statement in the whole family is that fans and motors can be up to 30 per cent of a freezer's heat load, which is an argument against a route rather than a figure for one. The spiral record's stated reason to exist is that hot machinery inside the enclosure wastes cooling capacity, and it quantifies neither the waste nor the saving.",
+   "source": "us5740678"
+  },
+  {
+   "idea": "Cryogen consumed per kilogramme of product",
+   "why_thin": "Both cryogenic records state what the cryogen does and neither states how much of it is used. The Union Carbide record goes as far as saying at least about half the cooling capacity is spent boiling at first contact, which is a split of a quantity it never gives. Operating cost is the whole case against cryogenic freezing and nobody on either side publishes the number.",
+   "source": "us4852358"
+  },
+  {
+   "idea": "Dehydration loss for the route being sold",
+   "why_thin": "The pattern runs through the family: a record publishes the weight loss of the route it is beating and not its own. The impingement record quotes about 0.5 per cent yield loss for cryogenic freezing of raw patties and gives no figure for itself; the crust-freeze record gives a 35 per cent reduction against an unstated base.",
+   "source": "us5551251"
+  },
+  {
+   "idea": "Any measurable crust criterion",
+   "why_thin": "Three routes here work by setting a crust before freezing the core - cryogenic immersion, crust-freeze and impingement - and not one source states a crust thickness, a crust test or a time-temperature endpoint for it. The only thing approaching it is the prior-art shrimp with an unfrozen isotherm between +28 and +35 F while parts of the same piece are below -50 F.",
+   "source": "us4852358"
+  },
+  {
+   "idea": "Throughput for any continuous route",
+   "why_thin": "The fourth family in a row with no throughput anywhere. Every continuous record here describes a line and none states its rate: the impingement record gives a belt width and a module length and no belt speed; the spiral record gives belt widths from 0.1 to 3.7 m and no speed; the fluidised record gives nothing at all. Residence time and belt speed together would give throughput and no record publishes both.",
+   "source": "us6976369"
+  },
+  {
+   "idea": "What a product change costs on a freezer",
+   "why_thin": "The fluidised record names the problem exactly - beans and strawberries need different conditioning - and then publishes no conditioning for either. Nothing in the family states waste per changeover or the time to re-settle a freezer on a new product, although a mixed-product plant pays that bill every day.",
+   "source": "us4301659"
+  },
+  {
+   "idea": "Ice crystal size",
+   "why_thin": "The entire quality argument for fast freezing is crystal size, and the only record in the family that measures product properties at all describes its own product as having 'fine ice crystals' with no dimension. No source here states a crystal size for any route, so the quality claim that justifies the whole family is unmeasured in it.",
+   "source": "us5475983"
+  },
+  {
+   "idea": "Core temperature as a published endpoint",
+   "why_thin": "Only two records state where the product finishes: about 0 F equalised in the cryogenic tunnel and -20 C at atmospheric pressure after a pressure shift. Every other route is specified on air temperature and a clock, and the crust-freeze record states no final core temperature at all.",
+   "source": "us5168723"
+  },
+  {
+   "idea": "Defrost as lost production",
+   "why_thin": "Frost blinding an evaporator is the commonest reason a freezer's capacity falls through a shift, and the spiral record - the one route where enclosure height makes it worst - does not mention frost or defrost at all. No source in the family states a defrost interval, a defrost method or the production time it costs.",
+   "source": "us6976369"
+  }
+ ],
+ "source_list": {
+  "us4907421": {
+   "title": "Automatic platefreezer, with horizontal freezing plates, suitable to apply pressure on the product during normal freezing operations (US 4,907,421 A)",
+   "publisher": "Stal Samifi SpA, via Google Patents",
+   "year": 1990,
+   "date": "1990-03-13",
+   "url": "https://patents.google.com/patent/US4907421"
+  },
+  "us6976369": {
+   "title": "Spiral freezer, refrigeration delivery, enclosure and drive (US 6,976,369 B2)",
+   "publisher": "Robert G. Nothum, Jr. (later Nothum Manufacturing Co.), via Google Patents",
+   "year": 2005,
+   "date": "2005-12-20",
+   "url": "https://patents.google.com/patent/US6976369"
+  },
+  "us4301659": {
+   "title": "Fluidized freezing (US 4,301,659 A)",
+   "publisher": "Refrigeration Engineering Corp., via Google Patents",
+   "year": 1981,
+   "date": "1981-11-24",
+   "url": "https://patents.google.com/patent/US4301659"
+  },
+  "us5551251": {
+   "title": "Impingement freezer (US 5,551,251 A)",
+   "publisher": "York Food Systems Inc. (later Frigoscandia, JBT), via Google Patents",
+   "year": 1996,
+   "date": "1996-09-03",
+   "url": "https://patents.google.com/patent/US5551251"
+  },
+  "us4852358": {
+   "title": "Cryogenic combination tunnel freezer (US 4,852,358 A)",
+   "publisher": "Union Carbide Corporation (later Praxair Technology), via Google Patents",
+   "year": 1989,
+   "date": "1989-08-01",
+   "url": "https://patents.google.com/patent/US4852358"
+  },
+  "us5740678": {
+   "title": "Impingement jet freezer and method (US 5,740,678 A)",
+   "publisher": "The BOC Group, Inc. (later Messer LLC), via Google Patents",
+   "year": 1998,
+   "date": "1998-04-21",
+   "url": "https://patents.google.com/patent/US5740678"
+  },
+  "us5168723": {
+   "title": "Method and apparatus for individually quick freezing small surface moist articles (US 5,168,723 A)",
+   "publisher": "Air Products and Chemicals, Inc., via Google Patents",
+   "year": 1992,
+   "date": "1992-12-08",
+   "url": "https://patents.google.com/patent/US5168723"
+  },
+  "us5475983": {
+   "title": "Method and apparatus for treating material under pressure (US 5,475,983 A)",
+   "publisher": "Kobe Steel Ltd., via Google Patents",
+   "year": 1995,
+   "date": "1995-12-19",
+   "url": "https://patents.google.com/patent/US5475983"
+  },
+  "us5295364": {
+   "title": "Refrigeration pull-down technique (US 5,295,364 A)",
+   "publisher": "Thermo King Corporation, via Google Patents",
+   "year": 1994,
+   "date": "1994-03-22",
+   "url": "https://patents.google.com/patent/US5295364"
+  }
+ }
+}

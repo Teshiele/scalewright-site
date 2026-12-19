@@ -1,0 +1,755 @@
+{
+ "family": "drying-and-dehydration",
+ "title": "Drying and dehydration",
+ "challenge": "Water is cheap to buy and expensive to remove. Almost every scale-up that makes a solid ends in a dryer, and the dryer is usually the largest energy consumer, the longest residence time and the step with the least published engineering in the whole plant. The routes differ by which way the heat goes in, what carries it, and whether the water leaves as vapour into something you vent or as condensate you can weigh.",
+ "industries": [
+  "food-ag",
+  "chemicals",
+  "materials",
+  "synbio",
+  "medtech"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A dryer is where a first plant usually discovers that its product is not one product. Within-batch spread, case hardening and the difference between a clock and a moisture reading are what separate a specification met on average from a specification met. The routes here are ordered by how the heat arrives - over the surface in air, through the bed in a forced field, from a liquid, from inside by microwave, or not as heat at all in the osmotic case - and that ordering matters more for scale-up than the equipment names do. The family's own record is unusually poor: two of nine routes publish no numbers at all, the only energy comparison read belongs to a laundry dryer, and the one record that tabulates efficiency for food publishes the table as an image.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "tray-and-cabinet-batch",
+   "name": "Tray and cabinet batch drying",
+   "summary": "Product is spread on trays, the trays go into a cabinet or a truck, and heated air is blown over or through them until the batch reaches its target moisture. It is the oldest route and still the commonest for small volumes and for anything that cannot be handled in bulk.",
+   "unit_ops": [
+    "Prepare and size the pieces",
+    "Load trays by hand to a set loading per square metre",
+    "Heat and circulate air through or over the stack",
+    "Hold to target moisture, usually on time rather than on a measurement",
+    "Unload, equalise in bins, pack"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "No patent in this family claims the route. It is reached only through the background sections of the records that replace it, which name tray and cabinet drying as the practice being improved on."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "Nothing in the route is new and nobody who runs it publishes anything about it. No source in this family states a tray loading, an air velocity, a bed depth, a batch time or an energy figure for it. The only quantified statement about it anywhere is comparative: the USDA centrifugal record claims two to three times the evaporative efficiency of a conventional belt dryer, and the belt dryer is itself the industrial replacement for the tray cabinet."
+   },
+   "strengths": [
+    "Any product, any batch size, no minimum run",
+    "Capital is low and a cabinet can be built locally",
+    "A batch can be opened, inspected and sampled part way through",
+    "No conveying, so fragile or sticky pieces survive"
+   ],
+   "watch_outs": [
+    "Loading per square metre is set by habit and is rarely measured, so the same cabinet dries at different rates on different days",
+    "Air short-circuits round a badly loaded stack and the trays at the end of the path finish hours after the ones at the start",
+    "Case hardening if the air is too hot early, which stops the rest of the water leaving",
+    "The batch is usually judged on elapsed time, not on a moisture reading"
+   ],
+   "failure_modes": [
+    "Within-batch spread: the specification is met on average and missed on a third of the trays",
+    "Microbial failure in the slow part of the stack, where the product sits warm and wet for longest",
+    "Re-wetting after unloading, because the batch was not equalised before packing",
+    "A labour cost that does not fall with volume, because loading and unloading are manual"
+   ],
+   "control": "On elapsed time and an air temperature setpoint, almost everywhere. Weight loss on a sample tray is the honest control and is the exception rather than the rule.",
+   "safety": "Dust in the loading and unloading area where dried product is handled; hot surfaces; a confined space when staff enter a truck dryer. Nothing in this family's record addresses any of them.",
+   "first_tests": [
+    "Weigh three trays from the front, middle and back of the stack at the same time and plot the spread, not the mean",
+    "Measure the air velocity at four points across the stack face before trusting any drying curve",
+    "Run one batch to a moisture reading rather than a clock and compare the two end points"
+   ],
+   "patents": {
+    "note": "THERE IS NO PATENT CLAIMING TRAY AND CABINET DRYING. The route is reached only through the background sections of the records that replace it, the same pattern this library has now found in sponge-and-dough baking, solvent-based lamination, lysine conjugation and roll refining with batch conching.",
+    "examples": []
+   },
+   "sources": [
+    "us4479310",
+    "us3500552"
+   ]
+  },
+  {
+   "id": "tunnel-and-belt-continuous",
+   "name": "Continuous tunnel and multi-belt drying",
+   "summary": "Product is fed onto a perforated belt, or a stack of belts, and carried through heated zones. The belt speed sets the residence time and each zone can in principle run at its own temperature and air direction.",
+   "unit_ops": [
+    "Feed to an even bed depth across the belt width",
+    "Pass through successive heated zones, air up or down through the bed",
+    "Transfer between belts, which turns the bed over",
+    "Cool at the exit",
+    "Equalise and pack"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "US 4,479,310 A describes a five-level belt dryer with an odd number of belts and a single thermostat, presented as a simpler alternative to a two-circuit recirculating design."
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "The record read for this route STATES NO NUMBER OF ANY KIND. No air temperature, no air velocity, no bed depth, no moisture in or out, no residence time, no throughput and no energy figure, although its whole argument against the design it cites is that the design is energy-heavy. Residence time is set by belt speed and the setpoint by one thermostat, and neither is given a value."
+   },
+   "strengths": [
+    "Throughput scales with belt width and length, not with labour",
+    "Transfer between belts turns the bed and evens out the drying",
+    "Zones can be run as a falling temperature profile, gentler at the end",
+    "The route most dried vegetable, herb and fruit volume actually runs through"
+   ],
+   "watch_outs": [
+    "A single thermostat means one setpoint for a dryer whose zones have different duties",
+    "Bed depth across the belt width is the uncontrolled variable and nothing in the record states one",
+    "Fines fall through the belt and are lost or burn on the floor of a hot zone",
+    "Air short-circuits through a thin patch in the bed and the rest of the bed stops drying"
+   ],
+   "failure_modes": [
+    "Burn-on in the first zone where the bed is wet and heavy",
+    "Belt tracking and tearing, which stops the line rather than slowing it",
+    "A product that leaves the last zone above specification because the belt was sped up to clear a backlog",
+    "Energy use that nobody measures, because the dryer is sized on throughput and run on a thermostat"
+   ],
+   "control": "Belt speed for residence time and a thermostat for heater output. The record names both and quantifies neither.",
+   "safety": "Hot zones, moving belts and nip points at every transfer; dust at the feed and the discharge. The record addresses none of these.",
+   "first_tests": [
+    "Measure bed depth at five points across the belt width at full feed rate and record the spread",
+    "Put a logging probe through the dryer on the belt and read the actual zone profile rather than the setpoints",
+    "Weigh the fines caught under each zone over an hour"
+   ],
+   "patents": {
+    "note": "US 4,479,310 A is the only belt-drying record read in full for this family and it is EXPIRED for non-payment of fees, lapsed 1 November 1992. It is an apparatus and control-layout patent with no process data at all.",
+    "examples": [
+     {
+      "number": "US 4,479,310 A",
+      "title": "Continuous dehydration device and process",
+      "assignee": "No assignee named on the record read (inventor Francois Duc)",
+      "year": 1984,
+      "status": "Expired, fee related, lapsed 1992-11-01",
+      "url": "https://patents.google.com/patent/US4479310"
+     }
+    ]
+   },
+   "sources": [
+    "us4479310",
+    "us3500552"
+   ]
+  },
+  {
+   "id": "centrifugal-fluidised-bed",
+   "name": "Centrifugal fluidised bed drying",
+   "summary": "Pieces are held against the wall of a rotating perforated basket by centrifugal force while hot air is blown through the bed from the outside. The artificial gravity lets the air go much faster than it could in a static bed without blowing the product away.",
+   "unit_ops": [
+    "Feed continuously into a spinning perforated basket",
+    "Blow hot air radially through the bed against the centrifugal field",
+    "Hold for a few minutes, the pieces tumbling in a thin layer",
+    "Discharge over the lip and finish in a conventional bin or belt"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "US 3,500,552 A is a United States Department of Agriculture record with four worked examples on carrots, apples and popcorn. The largest basket described is six inches across with seventy-five square inches of drying surface."
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THIS FAMILY WITH A PUBLISHED DRYING EFFICIENCY: 12 pounds of water an hour per square foot on carrots and 13.7 on apples, against a conventional belt dryer the same record says it beats by two to three times on efficiency and by four to five times on evaporative capacity. Continuous carrots: 13.2 lb/h in, 6.6 lb/h out at 79.5 per cent moisture, 200 rpm, air at 205 F and 216 cubic feet a minute, about five minutes residence, 50 per cent weight loss. Apples: 13 lb/h, 250 rpm (about five times gravity), 220 F, about 500 cfm. Popcorn: 6 lb/h, 200 rpm, 380 F. Batch carrots: 1.2 lb at 88.2 per cent moisture, 375 rpm for ten minutes, 203 F, 370 cfm, 70 per cent weight loss. Plenum about 5 inches of water above atmospheric. Puffing air 350 to 1,000 F. NO AIR VELOCITY IN LENGTH PER TIME ANYWHERE - only volumetric flow - and NO ENERGY FIGURE, NO MOTOR RATING AND NO SCALE ABOVE SIX INCHES."
+   },
+   "strengths": [
+    "Two to three times the evaporative efficiency of a belt dryer on the record's own comparison",
+    "Residence time in minutes rather than hours, so the hold-up in the dryer is small",
+    "High air velocity without elutriating the product, which is the whole point of the artificial gravity",
+    "Runs continuously and takes a falling feed rate without a dead bed"
+   ],
+   "watch_outs": [
+    "Every figure in the record comes from a six-inch basket; nothing says what happens at a metre",
+    "Rotation is quoted in rpm and the field that matters is the acceleration, which changes with diameter at the same rpm",
+    "Air flow is given volumetrically, so the superficial velocity through the bed cannot be computed from the record",
+    "At 350 to 1,000 F the same machine puffs rather than dries, and the record does not say where the boundary is"
+   ],
+   "failure_modes": [
+    "Attrition: a tumbling bed at five times gravity abrades soft fruit and makes fines",
+    "Wall build-up of sugary material at the basket surface, which then blocks the perforations",
+    "Feed angle and rotation interact, and the record specifies the feed pipe at 35 to 45 degrees counter to rotation without saying what happens outside that",
+    "Scale-up by rpm instead of by acceleration, which is the commonest way to lose a centrifugal process"
+   ],
+   "control": "Rotation speed, air temperature and air volume, with residence time set by feed rate against basket volume. Nothing in the record is controlled on a measurement of the product.",
+   "safety": "A spinning basket at up to 375 rpm with a hot air feed at up to 1,000 F; dust explosion risk wherever dried pieces are fluidised at that temperature. The record discusses neither.",
+   "first_tests": [
+    "Convert every published rpm to an acceleration at your own basket diameter before specifying anything",
+    "Measure superficial air velocity through the bed, which the record does not give, and compare it with the terminal velocity of your smallest piece",
+    "Screen the discharge for fines after one hour and compare with the feed"
+   ],
+   "patents": {
+    "note": "US 3,500,552 A is a government research patent, EXPIRED, and it publishes its comparison against the incumbent in the open in a way a company patent in this library almost never does. The same pattern appeared in botanical extraction with the Canadian Minister of Environment's microwave record.",
+    "examples": [
+     {
+      "number": "US 3,500,552 A",
+      "title": "Method and apparatus for drying foods",
+      "assignee": "United States of America as represented by the Secretary of Agriculture",
+      "year": 1970,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/US3500552A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us3500552"
+   ]
+  },
+  {
+   "id": "heat-pump-dehumidified-closed-loop",
+   "name": "Heat pump dehumidified closed-loop drying",
+   "summary": "The drying air runs in a closed loop. Instead of being vented, it is cooled below its dew point over the evaporator of a heat pump, the condensate is drained, and the dried air is reheated over the condenser and sent back to the product. The latent heat of the water removed is recovered instead of thrown away.",
+   "unit_ops": [
+    "Circulate air over or through the product",
+    "Cool the return air below dew point over the evaporator",
+    "Drain liquid condensate",
+    "Reheat the dried air over the condenser",
+    "Return to the product; vent only to control the loop"
+   ],
+   "maturity": "demo",
+   "commercial_examples": [
+    "WO 2004/113809 A1 models a system removing 390 kilogrammes of water an hour from a paste fed at 25 per cent solids. US 4,603,489 A is a laundry drum, not a food dryer, and is the only record read in this family that publishes an energy comparison."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 1,
+    "note": "THE ONLY ENERGY NUMBERS IN THE WHOLE FAMILY AND THEY ARE NOT FOR FOOD. US 4,603,489 A, a clothes dryer: coefficient of performance typically 1.5 to 2.5, worked at 2; a conventional dryer drawing 19,000 BTU/h against about 4,500 for the heat pump at COP 2 and a theoretical requirement of about 9,000; 1.5 hours against about 1 hour for the same load, so THE ENERGY IS WON AND THE TIME IS LOST. Loop conditions: inlet about 145 F at about 20 per cent relative humidity, return 75 F saturated, evaporator outlet 55 F saturated. The food record, WO 2004/113809 A1, gives drying gas 25 to 90 C, 390 kg/h of water, feed 25 per cent solids (300 per cent moisture dry basis) to 80 per cent solids (25 per cent dry basis), and a second case 30 to 83 per cent - AND ITS EFFICIENCY COMPARISON IS AN IMAGE, so the table that would settle the energy question cannot be read from the page."
+   },
+   "strengths": [
+    "Recovers the latent heat of evaporation instead of venting it, which is where almost all the energy in a conventional dryer goes",
+    "Low drying temperature, 25 to 90 C in the food record, without the long times a cold conventional dryer needs",
+    "No vapour plume and no vented odour, which matters for a plant with neighbours",
+    "The water comes off as liquid condensate and can be measured directly, so the dryer has a real-time moisture balance that no vented dryer has"
+   ],
+   "watch_outs": [
+    "The food record's own efficiency table is published as an image and cannot be read as text",
+    "The energy figures that do exist are for a laundry drum; nobody in this family publishes energy per kilogramme of water for a food dryer",
+    "Longer drying time at the same load than a vented dryer, which the laundry record states plainly",
+    "Heat pump duty is set by the condensing rate, so a loop sized for a wet feed is oversized for the second half of the batch"
+   ],
+   "failure_modes": [
+    "Loop humidity climbing because the evaporator is undersized, which stops drying entirely rather than slowing it",
+    "Fouling of the evaporator by volatiles and fines carried in the loop, which no vented dryer suffers",
+    "Compressor overheating when the loop runs hot, which is the specific failure the laundry record's cited prior art needed an external coil to avoid",
+    "Condensate handling: the water removed is a wet waste stream carrying product solids"
+   ],
+   "control": "Condensing rate at the evaporator, measured as condensate flow, plus air temperature at the product inlet. The food record names a drying gas temperature band and no humidity control value at all.",
+   "safety": "Refrigerant charge in a food plant; condensate as a microbiologically active waste stream. Neither record addresses either.",
+   "first_tests": [
+    "Weigh the condensate against the product weight loss for a whole batch; if they do not close, the loop is leaking or the product is holding water you have not accounted for",
+    "Measure the loop relative humidity at the product inlet and outlet, which neither record states, and find where the evaporator stops keeping up",
+    "Run the same product on a vented dryer and the loop and compare kilowatt-hours per kilogramme of water, because nobody has published it"
+   ],
+   "patents": {
+    "note": "WO 2004/113809 A1 IS CEASED, with its Australian, Canadian and European counterparts abandoned or withdrawn, and it is the detailed one for food. THE CEASED-DOCUMENT PATTERN HOLDS A FIFTH TIME in this library, after peptides, botanical extraction, probiotics, bakery and bioconjugation. US 4,603,489 A is expired and is a laundry patent, recorded here for its energy comparison and labelled as such.",
+    "examples": [
+     {
+      "number": "WO 2004/113809 A1",
+      "title": "Dehumidifier drier for pastes, liquors and aggregate materials",
+      "assignee": "Delta S Technologies Ltd",
+      "year": 2004,
+      "status": "Ceased; AU, CA and EP counterparts abandoned or withdrawn",
+      "url": "https://patents.google.com/patent/WO2004113809A1/en"
+     },
+     {
+      "number": "US 4,603,489 A",
+      "title": "Heat pump closed loop drying",
+      "assignee": "No assignee named on the record read (inventor Michael Goldberg)",
+      "year": 1986,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/US4603489"
+     }
+    ]
+   },
+   "sources": [
+    "wo2004113809",
+    "us4603489"
+   ]
+  },
+  {
+   "id": "superheated-steam-continuous",
+   "name": "Continuous superheated steam drying",
+   "summary": "The drying medium is steam above its saturation temperature instead of air. There is no oxygen in the chamber, the vapour leaving the product is the same substance as the medium, and the exhaust is steam that can be condensed or recompressed rather than vented as a humid air stream.",
+   "unit_ops": [
+    "Pass product continuously into a steam-filled duct through a seal that keeps air out and steam in",
+    "Dry in superheated steam, typically around 100 to 125 C at atmospheric pressure",
+    "Bleed surplus steam, which is the water removed, from the top of the duct",
+    "Pass out through the exit seal",
+    "Cool in air or in a vacuum variant below 100 C"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "AU 676764 B2 describes a stratified duct in which a steam layer sits above an air layer and the interface itself acts as the seal. No commercial food plant is named in the record read."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 1,
+    "note": "THE RECORD IS ALL THERMODYNAMIC STATE AND NO PROCESS. It gives the specific volumes at the stratification interface - 100 C and 1.37 cubic metres a kilogramme at the layer, 1.67 in pure steam above it, 1.08 in air below it, 1.00 in the lower duct at 75 C, about 1.79 near the top at about 125 C, with ambient air taken as 25 C at 70 per cent relative humidity - AND NO THROUGHPUT, NO RESIDENCE TIME, NO CONVEYOR SPEED, NO MOISTURE IN OR OUT, NO STEAM VELOCITY, NO ABSOLUTE PRESSURE FOR THE VACUUM VARIANT AND NO MEASURED RESULT OF ANY KIND. The whole invention is a seal, and the seal is specified as a density difference."
+   },
+   "strengths": [
+    "No oxygen in the chamber, so no oxidative damage and no fire or dust explosion path",
+    "The exhaust is steam, so the latent heat can be recovered by condensing or recompressing it instead of being vented in humid air",
+    "Above the inversion point superheated steam dries faster than air at the same temperature",
+    "A vacuum variant brings the steam temperature below 100 C for heat-sensitive product"
+   ],
+   "watch_outs": [
+    "The entire difficulty is the seal at inlet and outlet, and the record's argument is with three earlier seal designs rather than with any drying performance",
+    "A water seal cannot be used for anything water damages, and the record says so of the design it cites",
+    "An open natural-heat seal needs carefully balanced airflows and hoods, by the record's own account",
+    "Nothing in the record says what the product comes out like"
+   ],
+   "failure_modes": [
+    "Air ingress, which destroys the oxygen-free argument and the heat recovery at once",
+    "Steam escape at the exit, which is both a loss and a hazard",
+    "Condensation on cold product at entry, so the first thing the dryer does is wet the feed",
+    "Stratification collapse if the duct geometry or the flows move, since the seal is a density difference and not a mechanical barrier"
+   ],
+   "control": "The position of the steam-air interface in the duct, held by the geometry and the vent rate. No setpoint, no sensor and no control band is named in the record.",
+   "safety": "Steam at 100 to 125 C in a duct a product passes through, with the seal being the only thing keeping it in. The record discusses damage to the goods and not the risk to people.",
+   "first_tests": [
+    "Instrument the duct for the interface position before running any product, because that is the whole invention",
+    "Measure oxygen in the chamber at the product entry under full feed",
+    "Weigh condensate at the cold end against the vent steam, which the record never balances"
+   ],
+   "patents": {
+    "note": "AU 676764 B2 IS CEASED (anticipated expiration 2014). It is a seal patent dressed as a drying patent: the claims and the description are about keeping air out and steam in, and there is no drying data.",
+    "examples": [
+     {
+      "number": "AU 676764 B2",
+      "title": "Method and apparatus for continuous drying in superheated steam",
+      "assignee": "Heat Win Ltd",
+      "year": 1997,
+      "status": "Ceased",
+      "url": "https://patents.google.com/patent/AU676764B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "au676764"
+   ]
+  },
+  {
+   "id": "refractance-window-thin-film",
+   "name": "Refractance window thin-film drying on hot water",
+   "summary": "A thin film of puree is spread on a plastic belt floating on hot water. The water carries the heat, the plastic is transparent to the infrared that does the work, and the product dries at a temperature well below the water's because the evaporating water keeps it cool.",
+   "unit_ops": [
+    "Concentrate or receive puree",
+    "Spread to a controlled film thickness on a floating plastic belt",
+    "Float the belt on water held just below boiling",
+    "Dry across the trough, the product temperature held by evaporation",
+    "Peel from a release sheet and mill or flake"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "US 4,631,837 A, whose current assignee is a winery, worked the route to fruit leather and to a tomato concentrate. It is the patent behind the Refractance Window name."
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THE FAMILY WHOSE PRODUCT TEMPERATURE IS LOWER THAN ITS HEATING MEDIUM BY DESIGN AND BOTH ARE PUBLISHED: water close to 100 C at sea level, kept just below boiling, with the pulp at ABOUT 80 TO 90 C. Film 3-mil polyester, release sheet polyethylene at 0.5 to 1.5 mils, pulp 1/8 to 3/16 inch thick, water about 1 inch deep, trough about 12 metres, about 2.5 hours to fruit-leather dryness, and the water drops only ABOUT 3 C from inlet to outlet across the whole trough. Tomato juice to 50 per cent in about 1.5 hours. NO BELT SPEED, NO THROUGHPUT, NO FINAL MOISTURE AS A NUMBER AND NO ENERGY FIGURE."
+   },
+   "strengths": [
+    "Product temperature 10 to 20 C below the heating medium, held there by evaporation rather than by control",
+    "Water as the heat carrier means a very even surface temperature - the record's three-degree drop across twelve metres is the proof",
+    "Short exposure and low product temperature, so colour and heat-sensitive actives survive better than in a drum or a tunnel",
+    "Works on purees and concentrates that no air dryer handles well"
+   ],
+   "watch_outs": [
+    "Film thickness is the whole process and the record gives a range of nearly two to one",
+    "The 2.5 hours is to fruit-leather dryness, not to a powder specification, and no final moisture is stated",
+    "The belt is a consumable: a 3-mil polyester film carrying hot product over and over",
+    "No belt speed is given anywhere, so the residence time cannot be designed from the record"
+   ],
+   "failure_modes": [
+    "Thickness variation across the belt width, which becomes a moisture variation the mill cannot fix",
+    "Film damage or creasing, which lets product reach the water and contaminates the whole trough",
+    "Sticking at the peel, which the record addresses with a separate release sheet rather than by process",
+    "Water quality in the trough, which is a food-contact utility nobody in the record specifies"
+   ],
+   "control": "Water temperature just below boiling and film thickness at the spreader. Product temperature is not controlled; it is a consequence of evaporation and is quoted as a range.",
+   "safety": "An open trough of water near boiling with a moving belt over it, and steam above it. The record does not discuss operator exposure.",
+   "first_tests": [
+    "Map film thickness across the belt width at the spreader and correlate it with moisture at the peel",
+    "Measure product surface temperature along the trough and confirm the gap to the water, because the gap is the route's whole claim",
+    "Run the belt to failure on your own product and cost the consumable per tonne"
+   ],
+   "patents": {
+    "note": "US 4,631,837 A is EXPIRED (anticipated expiration 2005). The record's argument with its own prior art is about heat loss from an uncovered heated carrier, which earlier designs solved with an inspection and control station - a labour cost rather than a process fix.",
+    "examples": [
+     {
+      "number": "US 4,631,837 A",
+      "title": "Method and apparatus for drying fruit pulp and the like",
+      "assignee": "Richard E. Magoon; current assignee E. & J. Gallo Winery",
+      "year": 1986,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/US4631837"
+     }
+    ]
+   },
+   "sources": [
+    "us4631837"
+   ]
+  },
+  {
+   "id": "osmotic-infusion-predehydration",
+   "name": "Osmotic infusion as a pre-dehydration step",
+   "summary": "Water is drawn out of the fruit by a concentrated sugar bath rather than by heat, and sugar moves in the other way. The bath is reconcentrated continuously, so the driving force is held constant instead of falling as the batch proceeds. Thermal drying afterwards has much less water to remove.",
+   "unit_ops": [
+    "Prepare and optionally degas the fruit under vacuum",
+    "Circulate a concentrated sugar bath past the fruit, feeding and bleeding to hold the concentration",
+    "Reconcentrate the bled syrup in a flash evaporator and return it",
+    "Hold to a target soluble solids and water activity in the fruit",
+    "Drain, cool, pack or dry further"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "EP 0 130 660 B1 holds the bath at 62 to 67 per cent and runs an example at 65 to 67 Brix, 48.9 C, for 110 minutes."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 92,
+    "waste_typical": 2,
+    "note": "THE SHARPEST TIME COMPARISON IN THE FAMILY: 110 MINUTES AGAINST 10 DAYS TO 2 WEEKS for the conventional practice the record names, and the difference is not heat but holding the bath concentration constant. Syrup solids 30 to 84 per cent, preferably 65 to 75; fructose 35 to 100 per cent of the sugar, preferably 42 to 90; bath held at 62 to 67 and dropping to 55 to 65 on first contact; 15.5 to 65.5 C, preferably 26.7 to 66.5, example 48.9; fruit to bath 0.1:1 to 0.75:1, preferably about 0.5:1; end point 32 to 58 per cent water-soluble solids, preferably 35 to 50, most preferably 40 to 45; WATER ACTIVITY 0.96 DOWN TO 0.82, preferably 0.96 to 0.85; syrup in and out 7.57 to 34.1 cubic decimetres a minute; reconcentration to at least 70 Brix at about 85.5 C under 26 to 27 inches of mercury, leaving at 26.7 C; pectinase about 437.5 g per 3,785 cubic decimetres, HALVING VISCOSITY FROM ABOUT 0.1 TO ABOUT 0.05 PASCAL SECONDS; optional degassing at 20 to 30 inches of mercury for 2 to 4 cycles; 1 to 3 hours for sliced strawberries, apples and peaches; optional drying afterwards to 15 to 28 per cent moisture. THE RECORD CONTRADICTS ITSELF: claim 7 gives 80 to 125 C where the description gives those figures in Fahrenheit, and 132 to 170 cubic decimetres a minute where the example gives 151.4."
+   },
+   "strengths": [
+    "Removes water without heat, so colour, flavour and structure survive better than in any thermal first stage",
+    "Holding the bath concentration constant turns a two-week practice into a two-hour one",
+    "Water activity is an endpoint the route actually controls, which almost nothing else in this family does",
+    "The syrup is recovered and reconcentrated, so the sugar is not a single-use consumable"
+   ],
+   "watch_outs": [
+    "The product is not the same product: it has gained sugar and 32 to 58 per cent soluble solids is a formulation change, not a drying result",
+    "Mass balance is genuinely two-way and a weight loss figure means nothing without knowing the solids gained",
+    "The reconcentration duty is the real energy cost and the record states no energy figure for it",
+    "Viscosity rises as fruit solids accumulate in the bath, which is why the record doses an enzyme"
+   ],
+   "failure_modes": [
+    "Shrivel if the bath is too concentrated and a slow infusion if it is too weak, which is the trade the whole invention exists to manage",
+    "Microbial growth in a warm sugar bath at water activities above 0.85",
+    "Syrup carrying fruit solids fouling the flash evaporator",
+    "An endpoint read as Brix in the bath rather than as soluble solids in the fruit, which are not the same measurement"
+   ],
+   "control": "Bath concentration held between 62 and 67 per cent by feed and bleed against continuous reconcentration, with the fruit's water-soluble solids and water activity as the endpoint.",
+   "safety": "A flash evaporator under 26 to 27 inches of mercury with syrup at 85.5 C; a vacuum degassing step. The record does not treat either as a hazard.",
+   "first_tests": [
+    "Measure the solids gained as well as the water lost, and present the result as both, because a weight loss alone is not a yield",
+    "Hold the bath at a fixed concentration for a whole run and compare with a batch allowed to fall, which is the invention in one experiment",
+    "Read water activity in the fruit rather than Brix in the bath at the end point"
+   ],
+   "patents": {
+    "note": "EP 0 130 660 B1 is EXPIRED (anticipated expiration 2004). It states the incumbent's own time, 10 days to 2 weeks, which is the kind of figure the incumbent never publishes about itself - the same pattern as the peptide coupling yield and the chocolate conche.",
+    "examples": [
+     {
+      "number": "EP 0 130 660 B1",
+      "title": "Process for infusing fruits",
+      "assignee": "Rich Products Corporation",
+      "year": 1990,
+      "status": "Expired, lifetime",
+      "url": "https://patents.google.com/patent/EP0130660B1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep0130660"
+   ]
+  },
+  {
+   "id": "microwave-vacuum",
+   "name": "Microwave vacuum drying",
+   "summary": "Microwaves put the energy into the water inside the piece while a vacuum lets that water boil at a low temperature. The drive is volumetric rather than from the surface inwards, so the piece puffs instead of case hardening, and there is no hot air at all.",
+   "unit_ops": [
+    "Load onto a conveyor or into trays inside a vacuum chamber",
+    "Pull vacuum to the operating pressure",
+    "Apply microwave power, usually cycled, while the water boils out",
+    "Carry through successive chambers or hold to the end point",
+    "Break vacuum, cool and pack under low humidity"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "US 9,958,203 B2 describes four-generator modules at 1,200 watts each and reports final moistures on beef, Brussels sprouts, peas, egg white, two enzymes, a Lactobacillus and skim milk."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "waste_typical": 2,
+    "note": "THE ONLY ACTIVE PATENT IN THIS FAMILY - anticipated expiration 2030 - AND THE ONLY ROUTE THAT PUBLISHES A LIST OF FINAL MOISTURES WITHOUT PUBLISHING A SINGLE STARTING ONE. Final moisture: beef chunks 1.02 per cent, Brussels sprouts 4.66, green peas 4.59, egg white 1.76, lipase 3.06, amylase 2.60, Lactobacillus 2.9, skim milk 2.05, lipase in vials 3.47. Vacuum about 0.01 to 100 Torr, preferably 0.1 to 30, examples at 0.1, 35 and about 0.15 or less. Power 1,200 W a generator, 4.8 kW peak a four-generator module, average 652 to 1,532 W in batch tests. Times about 0.5 to 2 hours in general, 96 to 230 minutes in the batch tests. Generators cycled 5 seconds on and 2 off; spacing 12 inches between rows and 6 within a row; chamber 14.5 by 27 by 28 inches; belt 0.01 to 1 centimetre a second. NO POWER DENSITY, NO PRODUCT TEMPERATURE, NO STARTING MOISTURE AND NO THROUGHPUT IN MASS PER TIME."
+   },
+   "strengths": [
+    "Volumetric heating, so the inside dries first and the piece puffs rather than case hardens",
+    "Low product temperature at low pressure, which the record argues retains oxidation- and heat-sensitive components",
+    "Much faster than air drying and much cheaper than freeze drying, which are the two routes it is positioned against",
+    "Dries biologicals - two enzymes and a Lactobacillus in the record's own examples - not only foods"
+   ],
+   "watch_outs": [
+    "Arcing is the characteristic failure of the route and the record reports no arcing rate and no measured reduction",
+    "No product temperature is stated anywhere, although the whole claim is that the product stays cool",
+    "No power density, so the record cannot be scaled from: the power is per generator and the load is not stated",
+    "One published time, 905 hours for a lipase run, is almost certainly a typographical error and is recorded as read"
+   ],
+   "failure_modes": [
+    "Arcing and burning at a dry spot, where the remaining water has gone and the field has nowhere to go",
+    "Runaway: a dry region absorbs differently, heats faster and burns while the rest of the load is still wet",
+    "Non-uniform field across a chamber of that geometry, which is why the generators are spaced and cycled",
+    "Vacuum integrity on a conveyor system, which is the same seal problem as the superheated steam route in a different form"
+   ],
+   "control": "Vacuum pressure and cycled microwave power, with time as the end point. No product measurement is used in the record at all.",
+   "safety": "Microwave power in a vacuum chamber, where a leak path is both an energy hazard and a plasma risk; arcing in a dry food load. The record treats arcing as a quality problem rather than a safety one.",
+   "first_tests": [
+    "Put a fibre-optic probe in the load and find the real product temperature, which no record states",
+    "Measure the starting moisture, because the published final moistures are uninterpretable without it",
+    "Run to the point where the load begins to arc and record the moisture at which it starts, since that is the route's operating limit"
+   ],
+   "patents": {
+    "note": "US 9,958,203 B2 is ACTIVE, a divisional with 2010 priority and an anticipated expiration of 2030 - THE ONLY LIVE PATENT IN THIS FAMILY. Read it as a competitive fact as well as a method.",
+    "examples": [
+     {
+      "number": "US 9,958,203 B2",
+      "title": "Microwave vacuum-drying of organic materials",
+      "assignee": "Enwave Corporation",
+      "year": 2018,
+      "status": "Active; anticipated expiration 2030-10-25",
+      "url": "https://patents.google.com/patent/US9958203B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us9958203"
+   ]
+  },
+  {
+   "id": "vacuum-oil-contact-puffing",
+   "name": "Two-stage vacuum drying and puffing in hot oil",
+   "summary": "Hot oil under vacuum is the heat carrier instead of air. A first stage takes fresh fruit down to a damp solid at moderate vacuum, and a second stage at a harder vacuum boils the remaining water out fast enough to puff the piece open.",
+   "unit_ops": [
+    "Slice and load into a vacuum vessel of hot oil",
+    "Stage A: about 50 torr at 80 to 95 C, down to 15 to 25 per cent moisture",
+    "Transfer, or feed commercially dried fruit directly",
+    "Stage B: 5 to 20 torr at about 85 C, down to about 2 per cent, the piece puffing as it goes",
+    "De-oil, cool and pack"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "US 4,769,249 A names a Giant Raisin Puffer with up to seventeen trays and a rate of up to six tons an hour of raisins."
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "waste_typical": 2,
+    "note": "THE ONLY ROUTE IN THIS FAMILY WITH A COMMERCIAL THROUGHPUT FIGURE: UP TO SIX TONS AN HOUR OF RAISINS in a machine with up to seventeen trays. Stage A about 50 torr (50 to 100 in one passage) at about 85 C, 80 to 95 in the description and 80 to 100 in the claims, under an hour, taking fresh fruit from 80 to 90 per cent moisture to 15 to 25. Stage B 5 to 20 torr in the description and 5 to 25 in the claims, about 85 C, 1 to 2 hours (1 to 3 in another passage), to about 2 per cent final moisture. Impeller 50 to 150 rpm. Single-stage apple chips at about 90 per cent oil to 10 per cent apple by weight. Slices under 1/8 inch for delicate apple, chunks over 3/16 handled more roughly. NO BULK DENSITY, NO REHYDRATION TIME, NO EXPERIMENTAL DATA, NO ENERGY FIGURE AND NO OIL UPTAKE IN THE PRODUCT."
+   },
+   "strengths": [
+    "A throughput the rest of this family does not publish: tons an hour, not grammes in a basket",
+    "Oil transfers heat far better than air, so the stage times are short for a 2 per cent end point",
+    "Low pressure keeps the boiling temperature down, so the piece puffs rather than browns",
+    "Takes commercially dried fruit at 15 to 25 per cent straight into the second stage, so it can sit on top of an existing dryer"
+   ],
+   "watch_outs": [
+    "The product has been in oil at a nine-to-one ratio and the record states no oil uptake at all",
+    "The two stages have different vacuum duties and the record's description and claims disagree on both bands",
+    "Nothing about the puffed structure is measured: no bulk density and no rehydration time",
+    "Oil at 85 C under 5 torr for hours is an oxidation and polymerisation duty the record never addresses"
+   ],
+   "failure_modes": [
+    "Oil degradation over repeated batches, which changes the heat transfer and the flavour and is not measured anywhere",
+    "Collapse instead of puffing if the second stage vacuum is reached too slowly",
+    "Oil carry-over into the product, which turns a dried fruit into a fried one in the eyes of a label",
+    "De-oiling as the real bottleneck, which the record passes over in a phrase"
+   ],
+   "control": "Vacuum level per stage and oil temperature, with dwell time as the end point. Nothing is controlled on a product measurement.",
+   "safety": "Hot oil under vacuum with an impeller, and a vacuum break into a hot oil vessel. The record discusses handling of delicate slices and not the oil hazard.",
+   "first_tests": [
+    "Measure oil uptake in the finished piece, which the record never states and which decides what the product can be called",
+    "Track peroxide value in the oil over twenty batches",
+    "Measure bulk density and rehydration time, the two properties the puff is supposed to deliver and neither of which is published"
+   ],
+   "patents": {
+    "note": "US 4,769,249 A is EXPIRED for non-payment, lapsed 6 September 1992, and names no assignee - the inventor cites his own earlier patent 4,566,376. A patent with no assignee is recorded as such rather than attributed by inference.",
+    "examples": [
+     {
+      "number": "US 4,769,249 A",
+      "title": "Process for dehydrating and puffing food particles",
+      "assignee": "No assignee named on the record read (inventor Wells A. Webb)",
+      "year": 1988,
+      "status": "Expired, fee related, lapsed 1992-09-06",
+      "url": "https://patents.google.com/patent/US4769249"
+     }
+    ]
+   },
+   "sources": [
+    "us4769249"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are drying a puree or a concentrate and colour matters",
+   "prefer": "refractance-window-thin-film",
+   "why": "It is the only route in the family that publishes a product temperature below its heating medium and holds it there by evaporation rather than by control - 80 to 90 C under water just below boiling, with the water dropping only about three degrees across twelve metres."
+  },
+  {
+   "if": "You need a 2 per cent end point on a piece and have the volume to justify a vacuum vessel",
+   "prefer": "vacuum-oil-contact-puffing",
+   "why": "It is the only route here that publishes a commercial rate, up to six tons an hour, and it takes commercially dried fruit at 15 to 25 per cent straight into its second stage. Measure the oil uptake first, which the record never states."
+  },
+  {
+   "if": "The product is heat sensitive or biological and the volume is modest",
+   "prefer": "microwave-vacuum",
+   "why": "The only route whose record dries enzymes and a Lactobacillus as well as foods, and the only live patent in the family. Expect to find the product temperature yourself, because the record states none."
+  },
+  {
+   "if": "Energy per kilogramme of water removed is the number your board will ask about",
+   "prefer": "heat-pump-dehumidified-closed-loop",
+   "why": "It is the only route that recovers the latent heat instead of venting it, and the only one whose condensate can be weighed directly to close a moisture balance in real time. Be warned that the food record's efficiency table is published as an image and the only readable energy comparison in the family is for a clothes dryer."
+  },
+  {
+   "if": "Oxidation during drying is the failure you are trying to avoid",
+   "prefer": "superheated-steam-continuous",
+   "why": "There is no oxygen in the chamber at all, and the exhaust is steam rather than humid air, so the latent heat can be recovered. Budget the whole project for the inlet and outlet seal, which is what the record is actually about."
+  },
+  {
+   "if": "You want to remove half the water before you heat anything",
+   "prefer": "osmotic-infusion-predehydration",
+   "why": "Holding a sugar bath at a constant 62 to 67 per cent turns a practice the record describes as taking 10 days to 2 weeks into a 110-minute one, at a water activity down to 0.82. Remember the product gains sugar, so report the solids gained alongside the water lost."
+  },
+  {
+   "if": "You are moving off trays and want the smallest machine for a given duty",
+   "prefer": "centrifugal-fluidised-bed",
+   "why": "The only published drying efficiency in the family, 12 to 13.7 pounds of water an hour per square foot, with a residence time in minutes. Convert every published rpm to an acceleration at your own diameter before you specify anything, because every number in the record comes from a six-inch basket."
+  },
+  {
+   "if": "Throughput and a low capital bill are what decide it",
+   "prefer": "tunnel-and-belt-continuous",
+   "why": "It is what most dried vegetable, herb and fruit volume runs through, and it scales on belt width rather than on labour. Accept that you are buying a machine whose published record states no air temperature, velocity, bed depth, residence time or energy figure."
+  },
+  {
+   "if": "The volume is small, the product is fragile, or you need to open the batch and look",
+   "prefer": "tray-and-cabinet-batch",
+   "why": "No minimum run, low capital and nothing to convey. Measure the spread between the front and the back of the stack from the first batch, because the within-batch spread rather than the mean is what will fail your specification."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Energy per kilogramme of water removed, for any food dryer",
+   "why_thin": "THE EIGHTH FAMILY RUNNING WITH AN ENERGY HOLE, after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery and chocolate - and in this family it is indefensible, because drying is the energy step. The only readable energy comparison read for this family is for a CLOTHES DRYER (19,000 BTU/h conventional against about 4,500 at a coefficient of performance of 2). The one food record that tabulates efficiency, WO 2004/113809 A1, publishes the table as an image.",
+   "source": "us4603489"
+  },
+  {
+   "idea": "Within-batch and across-belt moisture spread",
+   "why_thin": "Every route is specified on a single end-point moisture and not one source in the family states a spread, a standard deviation or a sampling plan. The failure that actually happens in a first plant is a specification met on average and missed on a third of the trays, and nothing in the published record of any route addresses it.",
+   "source": "us4479310"
+  },
+  {
+   "idea": "Starting moisture for the microwave vacuum route",
+   "why_thin": "US 9,958,203 B2 publishes nine final moistures to two decimal places and NOT ONE STARTING MOISTURE, which makes every one of them uninterpretable as a drying result. It is the cleanest example in the library of a precise number that cannot be used.",
+   "source": "us9958203"
+  },
+  {
+   "idea": "Product temperature in microwave vacuum drying",
+   "why_thin": "The route's whole claim is that heat-sensitive material survives, and no product temperature appears anywhere in the record. The power is given per generator and the load is not stated, so no power density can be computed either.",
+   "source": "us9958203"
+  },
+  {
+   "idea": "Oil uptake in vacuum oil-contact puffing",
+   "why_thin": "The product sits in oil at about nine parts oil to one of fruit and the record states no uptake in the finished piece, no peroxide value and no de-oiling performance. That single missing number decides whether the output is a dried fruit or a fried one.",
+   "source": "us4769249"
+  },
+  {
+   "idea": "Waste and off-specification product at start-up and changeover",
+   "why_thin": "THE FIFTH FAMILY IN A ROW with this hole, after flexible packaging, botanical extraction, bakery and chocolate. A dryer loses its money while it comes up to temperature and at every product change, and no source in this family states a figure for either.",
+   "source": "us4479310"
+  },
+  {
+   "idea": "Superficial air velocity through a bed, in any route",
+   "why_thin": "The centrifugal record gives volumetric flow in cubic feet a minute and no area-normalised velocity; the belt record gives nothing. Velocity against the terminal velocity of the smallest piece is the single calculation that decides whether a fluidised route works, and it cannot be done from any source here.",
+   "source": "us3500552"
+  },
+  {
+   "idea": "Belt and film consumable life in refractance window drying",
+   "why_thin": "The route runs hot product over a 3-mil polyester film with a separate polyethylene release sheet, and the record states no life, no replacement interval and no cost per tonne for either. It is the one route in the family whose running cost is dominated by a consumable nobody has costed.",
+   "source": "us4631837"
+  },
+  {
+   "idea": "What a superheated steam dryer actually produces",
+   "why_thin": "AU 676764 B2 states specific volumes at the stratification interface to three figures and no throughput, residence time, moisture in or out, or measured result of any kind. The invention is a seal and the drying is assumed.",
+   "source": "au676764"
+  }
+ ],
+ "source_list": {
+  "us3500552": {
+   "title": "Method and apparatus for drying foods (US 3,500,552 A)",
+   "publisher": "United States of America as represented by the Secretary of Agriculture, via Google Patents",
+   "year": 1970,
+   "date": "1970-03-17",
+   "url": "https://patents.google.com/patent/US3500552A/en"
+  },
+  "us4479310": {
+   "title": "Continuous dehydration device and process (US 4,479,310 A)",
+   "publisher": "Francois Duc, no assignee named on the record read, via Google Patents",
+   "year": 1984,
+   "date": "1984-10-30",
+   "url": "https://patents.google.com/patent/US4479310"
+  },
+  "au676764": {
+   "title": "Method and apparatus for continuous drying in superheated steam (AU 676764 B2)",
+   "publisher": "Heat Win Ltd, via Google Patents",
+   "year": 1997,
+   "date": "1997-03-20",
+   "url": "https://patents.google.com/patent/AU676764B2/en"
+  },
+  "us4631837": {
+   "title": "Method and apparatus for drying fruit pulp and the like (US 4,631,837 A)",
+   "publisher": "Richard E. Magoon, current assignee E. & J. Gallo Winery, via Google Patents",
+   "year": 1986,
+   "date": "1986-12-30",
+   "url": "https://patents.google.com/patent/US4631837"
+  },
+  "ep0130660": {
+   "title": "Process for infusing fruits (EP 0 130 660 B1)",
+   "publisher": "Rich Products Corporation, via Google Patents",
+   "year": 1990,
+   "date": "1990-11-28",
+   "url": "https://patents.google.com/patent/EP0130660B1/en"
+  },
+  "us9958203": {
+   "title": "Microwave vacuum-drying of organic materials (US 9,958,203 B2)",
+   "publisher": "Enwave Corporation, via Google Patents",
+   "year": 2018,
+   "date": "2018-05-01",
+   "url": "https://patents.google.com/patent/US9958203B2/en"
+  },
+  "us4769249": {
+   "title": "Process for dehydrating and puffing food particles (US 4,769,249 A)",
+   "publisher": "Wells A. Webb, no assignee named on the record read, via Google Patents",
+   "year": 1988,
+   "date": "1988-09-06",
+   "url": "https://patents.google.com/patent/US4769249"
+  },
+  "wo2004113809": {
+   "title": "Dehumidifier drier for pastes, liquors and aggregate materials (WO 2004/113809 A1)",
+   "publisher": "Delta S Technologies Ltd, via Google Patents",
+   "year": 2004,
+   "date": "2004-12-29",
+   "url": "https://patents.google.com/patent/WO2004113809A1/en"
+  },
+  "us4603489": {
+   "title": "Heat pump closed loop drying (US 4,603,489 A)",
+   "publisher": "Michael Goldberg, no assignee named on the record read, via Google Patents",
+   "year": 1986,
+   "date": "1986-08-05",
+   "url": "https://patents.google.com/patent/US4603489"
+  }
+ }
+}

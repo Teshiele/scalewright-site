@@ -1,0 +1,81 @@
+{
+ "slug": "vow-factory-one-sydney",
+ "name": "Vow Factory 1, Alexandria",
+ "org": "Vow",
+ "tech": "Cultivated (cell-cultured) Japanese quail meat grown in food-grade cell culture reactors",
+ "sector": "food-ag",
+ "country": "Australia",
+ "place": "Alexandria, Sydney, New South Wales",
+ "lat": -33.9,
+ "lon": 151.19,
+ "status": "operating",
+ "gate": "D",
+ "capacity": "Company claim of up to 30 tonnes of cultivated meat a year at opening; a 20,000 litre food-grade cell culture reactor, designed and built in-house",
+ "target": "Supply Forged cultivated quail to Australian venues following the FSANZ approval",
+ "case": "",
+ "watch": [
+  "policy",
+  "market",
+  "ramp-up"
+ ],
+ "why": "The first commercial-scale cultivated meat plant in Australia and, on the company's claim, the Southern Hemisphere. It was built and opened nearly three years before the regulator allowed the product to be sold, which is the clearest instance on this map of a plant waiting on an approval.",
+ "updates": [
+  {
+   "date": "2022-10-04",
+   "status": "operating",
+   "text": "Vow opened Factory 1 at Alexandria in Sydney for commercial production of its first product, with a company claim of as much as 30 tonnes of cultivated meat a year. A Factory 2, said to be about 100 times larger, was in development for completion in the second half of 2024.",
+   "src": [
+    "agfn-2022-10"
+   ]
+  },
+  {
+   "date": "2022-10-05",
+   "status": "operating",
+   "text": "Vow described Factory 1 as the largest cultivated meat facility in Australia and the Southern Hemisphere, with a team then above 60 people. The report carried the claim without independent verification.",
+   "src": [
+    "vegc-2022-10"
+   ]
+  },
+  {
+   "date": "2025-06-18",
+   "status": "operating",
+   "text": "Food Standards Australia New Zealand approved sale of Vow's cultivated Japanese quail after a multi-year safety assessment, requiring an amendment to the Food Standards Code, with sales expected in dozens of venues within weeks. The Sydney facility was reported as running a 20,000 litre food-grade cell culture reactor, with a 538 kg harvest in May and more than 818 kg of quail produced in a single week across multiple harvests.",
+   "src": [
+    "fm-2025-06"
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "id": "agfn-2022-10",
+   "title": "Vow unveils southern hemisphere's 'largest' cultivated meat facility, plans Singapore launch",
+   "publisher": "AgFunderNews",
+   "date": "2022-10-04",
+   "url": "https://agfundernews.com/vow-unveils-southern-hemispheres-largest-cultivated-meat-facility-plans-singapore-launch"
+  },
+  {
+   "id": "vegc-2022-10",
+   "title": "Vow opens largest cultivated meat facility in the Southern Hemisphere",
+   "publisher": "vegconomist",
+   "date": "2022-10-05",
+   "url": "https://vegconomist.com/cultivated-cell-cultured-biotechnology/cultivated-meat/vow-opens-largest-cultivated-meat-facility-southern-hemisphere/"
+  },
+  {
+   "id": "fm-2025-06",
+   "title": "Cultivated meat approved for sale in Australia",
+   "publisher": "Food Manufacture",
+   "date": "2025-06-18",
+   "url": "https://www.foodmanufacture.co.uk/Article/2025/06/18/cultivated-meat-approved-for-sale-in-australia"
+  }
+ ],
+ "vendor": true,
+ "checked": "2026-12-18",
+ "seats": {
+  "investor": "A plant that ran for nearly three years before it could sell into its home market. The capital was committed against a regulatory outcome, not a market one.",
+  "board": "The approval, not the factory, was the gate. If your product needs a novel-food clearance, the build schedule and the dossier schedule are the same schedule.",
+  "cto-founder": "A 20,000 litre reactor designed and built in-house, because the equipment did not exist to buy. Weigh that against the time it costs before committing to it.",
+  "engineer": "Harvest figures are the honest measure here: 538 kg in May 2025 and more than 818 kg in one week later, against a claimed 30 tonnes a year. Read the weekly number, not the nameplate.",
+  "scientist": "Quail rather than beef or chicken, which keeps the cell line and the sensory claim inside what the process can actually deliver.",
+  "policy": "FSANZ took a multi-year assessment and an amendment to the Food Standards Code. That duration is the single biggest variable for any cultivated protein plant in this region."
+ }
+}

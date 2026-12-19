@@ -1,0 +1,113 @@
+{
+ "slug": "battery500-pouch-cells",
+ "title": "Battery500 at 450 Wh/kg: the energy target met and the cycle target eight-tenths missed",
+ "org": "Battery500 Consortium, led by Pacific Northwest National Laboratory with General Motors, four national laboratories and ten universities",
+ "tech": "Lithium metal and high-nickel pouch cells aimed at 500 watt hours per kilogram, built and cycled at multi-ampere-hour size rather than in coin cells",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2021-2026",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "scale-physics",
+  "ramp-up",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "investor",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "A USD 75 million consortium set up to prove 500 watt hours per kilogram in real pouch cells rather than in coin cells, with up to 1,000 deep cycles and a path well below USD 100 a kilowatt hour. By its fourth year the energy target was close: 450 Wh/kg lithium metal pouch cells had been tested at the lead laboratory and then independently at General Motors, and 500 Wh/kg cells were in test. The cycle life was 186 cycles in one plot and 140 in the other, against a target of 1,000, and the consortium wrote plainly that the lithium metal anode problems had not been completely resolved. The 5 to 10 ampere-hour cell size the programme exists to reach was still future work, and a reviewer of one of its own sub-projects said scaling there would need further collaborations.",
+ "timeline": [
+  [
+   "1 October 2021",
+   "Battery500 Phase II begins, USD 75 million of DOE funding across a five-year programme, targeting up to 500 Wh/kg, up to 1,000 deep cycles and 5 to 10 ampere-hour cells."
+  ],
+  [
+   "3-6 June 2024",
+   "Status reported at the Vehicle Technologies Office Annual Merit Review in Arlington, Virginia: the programme 53 per cent complete, 450 Wh/kg lithium metal pouch cells tested at the lead laboratory in 2023 and at General Motors in 2024, 500 Wh/kg cells fabricated and in initial cycling, and cycle counts of 186 and 140 against the 1,000-cycle target."
+  ],
+  [
+   "15 January 2025",
+   "The review's results report is published with the reviewers' comments on the consortium's projects, including that the move to 5 to 10 ampere-hour pouch cells will need additional collaborations and that one team should have run more cycles."
+  ],
+  [
+   "30 September 2026",
+   "Scheduled end of Phase II, with scale-up to 5 to 10 ampere-hours, cost analysis and independent industry validation listed as work still to come."
+  ]
+ ],
+ "lessons": [
+  "A specific energy target and a cycle life target are not two measures of the same progress: a cell can reach the first while missing the second by a factor of five.",
+  "Independent validation at a carmaker is the most valuable line in a battery programme's report, and it validates the energy, not the life.",
+  "The cell size a programme exists to prove is the last thing it gets to, because specific energy rises with cell size and so does the incentive to report the small one.",
+  "A consortium that writes down that its central problem is not resolved is telling you where the next five years of money goes.",
+  "Deep cycles are the unit that matters: counting shallow cycles makes a lithium metal cell look like a product."
+ ],
+ "questions": [
+  "Which of our targets are we near, and which are we out by a multiple rather than a margin?",
+  "Has anyone outside our own laboratory built and tested our cell, and what exactly did they measure?",
+  "At what cell size did we get our headline number, and what does the number become at the size we intend to sell?",
+  "Are the cycles we quote deep cycles at the depth of discharge our customer will use?",
+  "What is our cost per kilowatt hour today, as opposed to the target in the programme description?"
+ ],
+ "lesson": "A specific energy target and a cycle life target are not two measures of the same progress: a cell can reach the first while missing the second by a factor of five.",
+ "chapters": [
+  1,
+  4,
+  6
+ ],
+ "tools": [
+  "decision-paper"
+ ],
+ "keywords": [
+  "lithium metal anode",
+  "pouch cell",
+  "specific energy",
+  "Wh/kg",
+  "deep cycles",
+  "cycle life",
+  "Battery500",
+  "coulombic efficiency",
+  "ampere-hour scale-up",
+  "independent validation",
+  "cost per kilowatt hour",
+  "offtake"
+ ],
+ "sources": [
+  {
+   "title": "Progress and Status of Battery500 Consortium Phase II (project bat317, 2024 Annual Merit Review, held 3-6 June 2024)",
+   "publisher": "US Department of Energy, Vehicle Technologies Office",
+   "date": "2024-06-03",
+   "url": "https://www1.eere.energy.gov/vehiclesandfuels/downloads/2024_AMR/BAT317_Liu_2024_o.pdf"
+  },
+  {
+   "title": "2024 VTO Annual Merit Review Results Report, chapter 1, Battery R&D (reviewer comments)",
+   "publisher": "US Department of Energy, Vehicle Technologies Office",
+   "date": "2025-01-15",
+   "url": "https://www.energy.gov/sites/default/files/2025-01/01_-_Battery_R&D.pdf"
+  },
+  {
+   "title": "2024 Annual Merit Review Report (meeting dates and report publication date)",
+   "publisher": "US Department of Energy",
+   "date": "2025-01-15",
+   "url": "https://www.energy.gov/cmei/vehicles/articles/2024-annual-merit-review-report"
+  }
+ ],
+ "checked": "2026-12-18",
+ "gate_note": "A gate B result reported honestly: the pouch cells exist and were validated outside the laboratory, and the life and the cell size that would make them a product are both still ahead.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Phase II runs 1 October 2021 to 30 September 2026 with a DOE share of USD 75 million in total, USD 15 million received in FY2023 and USD 15 million for FY2024; no cost share is stated in the deck and no award number is given, only project ID bat317. Targets: up to 500 Wh/kg in pouch cells, up to 1,000 deep cycles, 5 to 10 ampere-hour cells, lithium deposition coulombic efficiency above 99.9 per cent at full-cell level, and cost well below USD 100 a kilowatt hour. Reported at 53 per cent complete: 450 Wh/kg lithium metal pouch cells tested at Pacific Northwest National Laboratory in FY2023 and at General Motors in FY2024; 500 Wh/kg nickel-manganese-cobalt pouch cells fabricated with initial cycling marked complete; cycle counts of 186 in the laboratory plot and 140 in the General Motors plot; a FY2024 milestone of more than 100 cycles for lithium-sulfur and lithium-SPAN pouch cells up to 300 Wh/kg marked on track. No achieved cell capacity is given against the 5 to 10 ampere-hour target and the chart axis runs to about 6 ampere-hours; no result is reported against the coulombic efficiency target or the cost target. The deck states that lithium metal anode problems have not been completely resolved and lists scale-up to 5 to 10 ampere-hours, cost analysis and independent industry validation as future work. Areal capacity, electrolyte to capacity ratio and lithium excess, the three numbers that decide whether a lithium metal pouch cell is realistic, are not stated. The reviewer comments cited are from sibling Battery500 projects in the same report, bat364 and bat362, not from bat317 itself. No plant cost is coded: a research consortium is not a plant."
+ }
+}
