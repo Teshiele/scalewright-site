@@ -1,0 +1,605 @@
+{
+ "family": "juice-and-puree-processing",
+ "title": "Juice, puree and concentrate processing",
+ "challenge": "Getting juice out of fruit without losing the colour, the aroma and the flavour it was bought for, and then removing most of its water without losing them again.",
+ "industries": [
+  "food and beverage",
+  "ingredients",
+  "agricultural processing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A juice plant has two kill steps and one water-removal step, and every one of them trades shelf life against the thing the customer tastes. The published record is unusually frank about where the damage happens and unusually silent about what it costs: the browning that matters happens in the minutes after the crusher, the aroma leaves with the first vapour in the evaporator, and the quality penalty of thermal pasteurisation is published only by the people selling alternatives to it. Three of the eight routes here are cold routes that exist for one reason, to avoid heat, and each one is limited by something other than the plant - osmotic pressure, membrane cut-off, or how much ultraviolet light the juice lets through.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "hot-crush-and-enzymatic-depectinisation",
+   "name": "Hot crush, then enzymatic depectinisation",
+   "summary": "Fruit is crushed into steam so the pulp reaches 80 to 92 C within one to three minutes, which kills the browning enzymes before they work, then vacuum-cooled and hydrolysed with pectinase and amylase so the juice will filter.",
+   "unit_ops": [
+    "steam crushing",
+    "vacuum cooling",
+    "coring and fine milling",
+    "enzymatic hydrolysis tank",
+    "decanting"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard train for clear apple and pear juice concentrate. The patent read is a Chinese university filing rather than an operator's account, so no plant is named here.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "Vacuum cooling is the step a plant usually does not already have. Mass balances close well on sugar and badly on polyphenols, which is what this route is bought to protect."
+   },
+   "strengths": [
+    "Stops enzymatic browning at the one moment it matters. The patent states about 83 per cent of browning happens within minutes of crushing.",
+    "Removes the resin decolourisation step that cold crushing makes necessary.",
+    "The published time and temperature trade against each other on a stated line, T = -t/3 + 96, so an operator can pick a hold that suits the heater."
+   ],
+   "watch_outs": [
+    "Heat held too long gives a cooked taste; the patent reports slow cooling producing exactly that.",
+    "Steam pressure of 0.12 to 0.25 MPa must land the pulp in the window within one to three minutes, so the crusher and the steam supply are sized together.",
+    "Enzyme dose spans more than a tenfold range in the worked examples (pectinase 60 to 800 ppm), so the dose is a property of the fruit, not of the process."
+   ],
+   "failure_modes": [
+    "Browning that is not caught at the crusher cannot be removed later without a resin step.",
+    "Under-hydrolysis leaves pectin that blinds the ultrafiltration membrane downstream.",
+    "Vacuum cooling that does not reach below 40 C in one to two minutes puts hot pulp into the enzyme tank and denatures the enzyme."
+   ],
+   "control": "Pulp temperature at the crusher outlet and the time to reach it; iodine and alcohol tests for starch and pectin before filtration, as the older clarification patent specifies. Vacuum level 0.075 to 0.09 MPa and brine below -4 C.",
+   "safety": "Live steam into a crushing chamber and a vacuum vessel on the same line. Dust is not the hazard here; scald and implosion risk are.",
+   "patents": {
+    "note": "One recent filing was read in full. It is listed as ceased, so it is a free description of the method.",
+    "examples": [
+     {
+      "number": "WO2018018358A1",
+      "title": "Preparation process for clear apple juice concentrate",
+      "assignee": "Jiangnan University",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/WO2018018358A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Crush a few kilogrammes into steam and measure the time to 85 C, then hold for the time the line gives and compare colour against a cold-crushed control.",
+    "Titrate the pectinase dose on your own fruit; do not carry a dose across varieties.",
+    "Measure polyphenol retention, not only colour."
+   ],
+   "sources": [
+    "wo2018018358",
+    "us4109017"
+   ]
+  },
+  {
+   "id": "warm-settling-clarification-with-fining",
+   "name": "Warm settling clarification with gelatin and silica",
+   "summary": "Pectin and starch are broken down at 35 to 55 C and the juice is then settled at the same temperature with gelatin, silica sol and bentonite, so the batch never has to be cooled for settling.",
+   "unit_ops": [
+    "pectinase dosing",
+    "glucamylase dosing",
+    "fining",
+    "warm settling tank",
+    "racking"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The classical clarification step in apple and pear juice plants. The patent read is from an enzyme maker; no operator is named on it.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "No new steps if the plant already settles. The sludge is the waste stream and the patent gives no figure for it."
+   },
+   "strengths": [
+    "Settles in about two hours against four hours or overnight for cold settling, and the patent states plant capacity is approximately doubled.",
+    "Removes the cooling and reheating duty that a cold settle forces on the line.",
+    "A shorter warm hold is less exposed to yeast growth than a long cold one, which the patent names as a prior-art risk."
+   ],
+   "watch_outs": [
+    "The enzymes must tolerate the settling temperature; the patent's whole argument is that the prior art's amylase was stable only to about 30 C.",
+    "Starch must be gone before settling or the juice opacifies later. The endpoint is an iodine test, not a time.",
+    "Fining doses are given as examples and narrow ranges only: gelatin 8 to 20 g/hl, silica sol 50 to 200 ml/hl, bentonite at 50 g/hl with no range at all."
+   ],
+   "failure_modes": [
+    "Residual starch, giving haze weeks after the batch passed.",
+    "Over-fining, which strips body and leaves protein in the juice.",
+    "Settling above 55 C, outside the claimed window, where the patent's own limit sits."
+   ],
+   "control": "Iodine test negative for starch and alcohol test negative for pectin before settling; temperature held between 35 and 55 C, with the shortest settle at 45 to 55 C.",
+   "safety": "Bentonite and silica sol are dusty or alkaline handling problems rather than process hazards. The route itself is benign.",
+   "patents": {
+    "note": "The one patent read here expired in 1996, so the method is free to use.",
+    "examples": [
+     {
+      "number": "US4109017A",
+      "title": "Method for clarification of fruit juice",
+      "assignee": "Roehm GmbH Darmstadt",
+      "year": 1978,
+      "url": "https://patents.google.com/patent/US4109017A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run a settling series at 35, 45 and 55 C on your own juice and time the clarity, because the patent says the shortest settle sits at the top of the range.",
+    "Confirm your enzyme's temperature stability independently of the supplier's claim.",
+    "Check for late haze after four weeks, not after the batch."
+   ],
+   "sources": [
+    "us4109017",
+    "wo2018018358"
+   ]
+  },
+  {
+   "id": "multi-effect-falling-film-evaporation",
+   "name": "Multi-effect falling-film evaporation to concentrate",
+   "summary": "Clarified juice is concentrated to 50 to 70 Brix in a four-effect falling-film evaporator whose effects run at falling temperatures, so most of the water leaves at well under 60 C.",
+   "unit_ops": [
+    "four-effect falling-film evaporator",
+    "vapour recompression or steam feed",
+    "condensate handling",
+    "aroma stripping (separate)"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default concentration route for apple, orange and grape juice worldwide.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Water balances close almost exactly. What does not close is aroma: it leaves with the vapour and the published record gives no recovery figure."
+   },
+   "strengths": [
+    "The stated effect temperatures fall from 45-55 C to 20-30 C, so the last and largest water removal happens cold.",
+    "Reaches 50 to 70 Brix in one train, which no membrane route in this family claims.",
+    "Multi-effect operation reuses the vapour, which is why it has survived every alternative."
+   ],
+   "watch_outs": [
+    "Aroma leaves with the first vapour and has to be recovered in a separate unit, which none of the sources here costs.",
+    "The published record for this family states no steam consumption, no residence time and no evaporator area, so the energy case must be built from vendor data and marked as vendor data.",
+    "Fouling on the tubes sets the real cycle length and is not described in any source read."
+   ],
+   "failure_modes": [
+    "Thermal damage in the hottest effect if the first-effect temperature is pushed to raise capacity.",
+    "Scale and pectin fouling shortening the run between cleans.",
+    "Losing the aroma fraction entirely because the stripping column was treated as an afterthought."
+   ],
+   "control": "Per-effect temperature and the outlet Brix. Refractive index on the product is the one measurement every plant has.",
+   "safety": "Vacuum vessels and hot condensate. No chemical hazard.",
+   "patents": {
+    "note": "Evaporation itself is far out of patent. The filing read here claims a train around it, not the evaporator.",
+    "examples": [
+     {
+      "number": "WO2018018358A1",
+      "title": "Preparation process for clear apple juice concentrate",
+      "assignee": "Jiangnan University",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/WO2018018358A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure what the aroma fraction is worth before sizing the evaporator, because the stripping column decides whether the plant sells one product or two.",
+    "Get the steam figure in writing from the vendor and mark it as a vendor claim.",
+    "Run a fouling trial on your own juice to find the cycle length."
+   ],
+   "sources": [
+    "wo2018018358",
+    "us4959237"
+   ]
+  },
+  {
+   "id": "two-stage-reverse-osmosis-concentration",
+   "name": "Two-stage reverse osmosis concentration",
+   "summary": "Juice is concentrated by membrane rather than by heat: a high-rejection stage above 95 per cent salt rejection removes water, and a deliberately leaky low-rejection stage pushes past the Brix ceiling while letting flavour pass into a permeate that is recycled rather than discarded.",
+   "unit_ops": [
+    "microfiltration or ultrafiltration",
+    "high-rejection RO stage",
+    "low-rejection RO stage",
+    "permeate recycle",
+    "blending"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Juice concentration by membrane is practised, but no operating plant is named in the patent read, which is a chemical company's filing.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Three unfamiliar steps for a plant that evaporates today, and a permeate recycle loop that has to be designed rather than bolted on. Flux and recovery are not published anywhere in the source, so a balance cannot be closed from the literature."
+   },
+   "strengths": [
+    "Keeps the juice below 15 C, preferably 8 to 10 C, where the patent says aroma compounds are affected above 40 C.",
+    "The two-stage arrangement is claimed to reach 52 to 63 Brix retentate, against a prior-art RO limit the patent itself puts at 25 to 30 Brix, or about 42 Brix at 1500 psig.",
+    "A 50 Brix product is stated stable at -4 C for at least twelve months."
+   ],
+   "watch_outs": [
+    "Trans-membrane pressure above about 1000 psig, preferably 1500 to 2000 psig, is a different class of equipment from a water RO skid.",
+    "The osmotic pressure of 60 to 65 Brix juice is given as 3000 to 4000 psig, so the route has a hard ceiling the patent does not pretend to pass.",
+    "NOT ONE FLUX OR RECOVERY FIGURE is given, so the membrane area cannot be estimated from this record."
+   ],
+   "failure_modes": [
+    "Pectin fouling, named in the patent beside osmotic pressure and viscosity as what limits RO concentration.",
+    "Flavour lost into a discarded permeate, which is the failure the low-rejection stage exists to prevent.",
+    "Gel layers on the ultrafiltration step holding aroma back in the retentate."
+   ],
+   "control": "Salt rejection measured on a defined test (800 psig, 30 per cent conversion, 30,000 ppm NaCl, 25 C), feed temperature, and Brix at each stage.",
+   "safety": "High-pressure liquid at up to 2000 psig. The hazard is stored energy in the housings, not the juice.",
+   "patents": {
+    "note": "The patent read expired in 2009, so the two-stage arrangement is free. Membrane supply is the commercial constraint now, not the process patent.",
+    "examples": [
+     {
+      "number": "US4959237A",
+      "title": "Reverse osmosis concentration of juice products with improved flavor",
+      "assignee": "E. I. du Pont de Nemours and Co",
+      "year": 1990,
+      "url": "https://patents.google.com/patent/US4959237A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure flux on your own juice at the design Brix before anything else; the literature will not give it to you.",
+    "Establish the fouling rate from pectin, after depectinisation and before it.",
+    "Compare the blended product's flavour against an evaporated control, blind."
+   ],
+   "sources": [
+    "us4959237",
+    "ep0685174"
+   ]
+  },
+  {
+   "id": "nanofiltration-aroma-concentration",
+   "name": "Cold nanofiltration of the aroma water phase",
+   "summary": "The watery aroma phase is concentrated tenfold through a very tight membrane of about 100 Daltons at 15 C and 40 bar, instead of being distilled at 80 to 150 C.",
+   "unit_ops": [
+    "aroma phase separation",
+    "tight nanofiltration",
+    "retentate recirculation"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "No operating installation is named in the source. The worked example is a 1000 kg batch on four tubes.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 1,
+    "note": "A small unit beside an existing evaporator. The balance is weak because the source gives no aroma recovery per cent at all."
+   },
+   "strengths": [
+    "Runs at 5 to 20 C, preferably 12 to 18 C, against 80 to 150 C for distillation, which the patent says degrades heat-sensitive volatiles.",
+    "A tenfold concentration is demonstrated in the worked example on 1000 kg of orange juice water phase.",
+    "Deliberately holds pressure to 15 to 50 bar, preferring 35 to 45, because the patent states above 50 bar may damage delicate aroma molecules and raises temperature as well."
+   ],
+   "watch_outs": [
+    "Membrane cut-off of 100 to 200 Daltons, preferably at or below 150, is near the molecular weight of the aroma compounds themselves, which the RO patent puts at about 30 to 155 - so the separation is between molecules of almost the same size.",
+    "The source gives no recovery per cent, no flux and no cycle time, so the unit cannot be sized from it.",
+    "Seventeen membranes in each of four 3.6 metre tubes is a laboratory or pilot geometry, not a plant."
+   ],
+   "failure_modes": [
+    "Losing the lightest aroma compounds through the membrane, since they sit below the cut-off.",
+    "Pressure crept up to gain flux, which the patent says damages the product it is protecting.",
+    "Temperature rise from pumping, which is the same failure by another route."
+   ],
+   "control": "Feed temperature and trans-membrane pressure, both held inside narrow published windows. Water content of the product, stated as at least 50 and preferably at least 90 per cent.",
+   "safety": "Modest pressures in stainless tubes. No notable hazard.",
+   "patents": {
+    "note": "The filing read is shown as expired, so the method is free. It is also the only source in this family for a cold aroma route.",
+    "examples": [
+     {
+      "number": "EP0685174A2",
+      "title": "Juice and juice aroma concentrate production",
+      "assignee": "Britannia Natural Products Ltd",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/EP0685174A2"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run your own aroma phase at 40 bar and 15 C and measure what comes through, compound by compound.",
+    "Compare against the plant's existing stripping column on the same feed.",
+    "Establish whether the product is sold as an aroma or returned to the concentrate, because that decides the specification."
+   ],
+   "sources": [
+    "ep0685174",
+    "us4959237"
+   ]
+  },
+  {
+   "id": "htst-thermal-pasteurisation",
+   "name": "High-temperature short-time pasteurisation",
+   "summary": "Juice is heated in a tubular steriliser to about 80 to 95 C for twenty to fifty seconds, or 85 C for fifteen to twenty seconds in the older citrus practice, then cooled and filled.",
+   "unit_ops": [
+    "plate or tube heat exchanger",
+    "holding tube",
+    "cooling",
+    "filling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The route almost all shelf-stable and chilled juice is made by. Every alternative in this family defines itself against it.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 1,
+    "note": "Nothing new for a plant that has it. Yield is not the question; quality loss is, and the figures for that come from the patents attacking the route."
+   },
+   "strengths": [
+    "Published conditions are specific and widely used: 62 C for 30 minutes or 85 C for 15 to 20 seconds in one source, 80 to 95 C for 20 to 50 seconds in another.",
+    "Inactivates both microbes and enzymes in one step, which no cold route in this family does.",
+    "The equipment and its validation are familiar to every regulator and insurer."
+   ],
+   "watch_outs": [
+    "THE QUALITY PENALTY IS ONLY EVER PUBLISHED BY ITS COMPETITORS. The figures held here - flavour and phenolic antioxidants down more than 50 per cent, enzymes down 50 to 100 per cent, up to 30 per cent fewer nutrients - are from a patent selling a cold alternative and should be read as such.",
+    "One source states aroma compounds are affected above 40 C, far below any pasteurisation temperature.",
+    "Citrus practice is described as harsher than it needs to be, with 80 to 85 C for 10 to 20 seconds said to suffice."
+   ],
+   "failure_modes": [
+    "Cooked notes, which one source reports directly from slow cooling.",
+    "Over-processing to cover an uncertain microbial load, which costs quality for no measured gain.",
+    "Loss of the volatile fraction, which then has to be added back."
+   ],
+   "control": "Holding-tube temperature and residence time, with diversion on low temperature. A 5-log reduction of the target pathogen under HACCP is the published bar.",
+   "safety": "Hot surfaces and steam. The familiar hazard set.",
+   "patents": {
+    "note": "Out of patent as a process. It appears in these sources only as the prior art the filings argue against.",
+    "examples": [
+     {
+      "number": "WO2011098653A1",
+      "title": "Procedure for the obtainment of pasteurised juices through homogenisation at high pressure",
+      "assignee": "Consejo Superior de Investigaciones Cientificas",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/WO2011098653A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure your own flavour and phenolic loss rather than taking either side's published figure.",
+    "Find the lowest condition that still gives the 5-log reduction on your product, instead of inheriting a recipe.",
+    "Trial cooling rate separately from heating, because one source blames the cooked taste on slow cooling."
+   ],
+   "sources": [
+    "wo2011098653",
+    "us20190059419",
+    "wo2018018358",
+    "us4109017"
+   ]
+  },
+  {
+   "id": "high-pressure-homogenisation-pasteurisation",
+   "name": "High-pressure homogenisation as the pasteurisation step",
+   "summary": "Juice is forced through a homogenising valve at 80 to 180 MPa, which heats it about 35 to 37 degrees in passing and holds it there for ten to fifteen seconds before cooling, inactivating microbes and most of the pectin methylesterase without a heater.",
+   "unit_ops": [
+    "sieving and pulp fractionation",
+    "high-pressure homogeniser",
+    "short hold",
+    "rapid cooling"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "No commercial installation is named. The source is a Spanish national research council filing, now ceased.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "A homogeniser at 150 MPa and a pulp split are both new to a juice line. The source gives no flow rate, so throughput cannot be estimated."
+   },
+   "strengths": [
+    "Outlet temperature of about 57 to 59 C in the worked examples, well under the roughly 70 C at which the source says fresh flavour degrades.",
+    "Pectin methylesterase falls from 0.95 to 0.09 nkat/ml in one example and 1.10 to 0.11 in the other, a figure the heat route's own patents do not publish for themselves.",
+    "At least two months of refrigerated shelf life at 3 C is claimed."
+   ],
+   "watch_outs": [
+    "THE SOURCE CONCEDES ITS OWN LIMIT: it cites earlier work that high-pressure homogenisation alone stabilises microbes but not enzymes, which is why the pulp is split and the heavy fraction is pasteurised at 80 C for 15 seconds anyway.",
+    "No flow rate and no number of passes beyond one or two stages, so the machine cannot be sized.",
+    "No microbial log reduction is stated anywhere - only qualitative stability."
+   ],
+   "failure_modes": [
+    "Enzyme activity surviving in the pulp fraction, which the process design admits by heating that fraction separately.",
+    "Outlet temperature above 60 C if the inlet is not held in the 20 to 35 C window, losing the whole advantage.",
+    "Valve wear at 150 MPa, which no source here mentions and which is the obvious maintenance exposure."
+   ],
+   "control": "Inlet temperature, homogenisation pressure, the 5 to 30 second hold before cooling, and PME activity measured in nkat/ml on the product.",
+   "safety": "150 MPa of stored energy in a small volume. This is the most hazardous machine in the family by a wide margin.",
+   "patents": {
+    "note": "The filing read is listed as ceased, with an anticipated expiration already past, so the method is free. A ceased patent is a detailed description and a barrier to nobody.",
+    "examples": [
+     {
+      "number": "WO2011098653A1",
+      "title": "Procedure for the obtainment of pasteurised juices through homogenisation at high pressure",
+      "assignee": "Consejo Superior de Investigaciones Cientificas",
+      "year": 2011,
+      "url": "https://patents.google.com/patent/WO2011098653A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure PME activity before and after on your own juice, because that is the only quantity this route publishes about itself.",
+    "Establish the flow rate the machine actually holds at 150 MPa, which the source does not give.",
+    "Decide early whether the pulp will be split, since that choice brings a heater back onto the line."
+   ],
+   "sources": [
+    "wo2011098653"
+   ]
+  },
+  {
+   "id": "uv-c-cold-pasteurisation-in-series",
+   "name": "UV-C cold pasteurisation through columns in series",
+   "summary": "Chilled juice is pumped in turbulent flow through a series of thin-gap UV-C columns, each giving about a second of exposure, so the dose is built up by adding columns rather than by slowing the flow.",
+   "unit_ops": [
+    "coarse filtration",
+    "chilling",
+    "UV-C columns in series",
+    "cold aseptic filling"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The applicant's own cold-pressed juice operation. The equipment is described as modified commercial cider units connected in series.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 1,
+    "note": "The columns and the cold chain are the new parts. The route's limit is optical, not mechanical, so a balance tells you less here than a transmittance measurement."
+   },
+   "strengths": [
+    "Juice never exceeds 50 F and preferably stays at or below 35 F, so neither heat nor pressure touches it.",
+    "Shelf life claimed from at least 25 to at least 120 days refrigerated, with worked examples at 35, 39, 52, 60 and 90 days, against about 5 days for untreated cold-pressed juice.",
+    "Dose is added by putting another column in line, which is an unusually cheap way to scale a kill step."
+   ],
+   "watch_outs": [
+    "THE ROUTE IS LIMITED BY WHAT THE JUICE LETS THROUGH, NOT BY THE PLANT. The source says vitamin C absorbs UV so citrus is limited to under 20 per cent of the blend, and calls carrot or beet juice very difficult if not impossible.",
+    "Suspended particles shadow the organisms, so the pre-filtration at 1000 to 100 micron is part of the kill step, not housekeeping.",
+    "The equipment maker is reported to have said its units would not work for non-apple juices; running them in series was the applicant's workaround, not the vendor's design."
+   ],
+   "failure_modes": [
+    "Overexposure, which the source says harms colour, taste and nutrition - so more dose is not safely more kill.",
+    "A blend reformulated upward in citrus or pigment, quietly destroying the validated dose.",
+    "Flow falling out of turbulence; the source holds Reynolds number above 2,200 for a reason."
+   ],
+   "control": "Applied dose in mJ/cm2 (claims from at least 40 to at least 120; examples applied 120 to 500 and absorbed 60 to 120), flow rate, gap and path length, Reynolds number above 2,200, and a 5-log reduction under HACCP.",
+   "safety": "UV-C exposure to operators and ozone around the lamps. Peracetic acid at 80 to 120 ppm is used on the bottles, which is a separate chemical handling job.",
+   "patents": {
+    "note": "Granted and active, which makes this the only route in the family with a live patent on it. Check it before designing a series-column line.",
+    "examples": [
+     {
+      "number": "US10986852B2",
+      "title": "Systems and methods of making cold processed juice beverages",
+      "assignee": "Juicedelivery dba Solti LLC (listed assignee Sol Ti Inc)",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/US20190059419A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the UV transmittance of your actual recipe, not of its base juice, and do it again after every reformulation.",
+    "Validate the dose against the target pathogen in your own juice; the published doses span 11 to 500 mJ/cm2 depending on what is being measured.",
+    "Hold a shelf-life trial to the claimed length, because the claim range here runs from 25 to 120 days."
+   ],
+   "sources": [
+    "us20190059419"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Clear apple or pear concentrate, browning is the main risk",
+   "prefer": "hot-crush-and-enzymatic-depectinisation",
+   "why": "About 83 per cent of browning happens within minutes of crushing, so the only place to stop it is at the crusher."
+  },
+  {
+   "if": "The plant already settles but the settling tank is the bottleneck",
+   "prefer": "warm-settling-clarification-with-fining",
+   "why": "Settling warm cuts about four hours or an overnight stand to roughly two, and the patent states capacity approximately doubles."
+  },
+  {
+   "if": "Concentrate to 50 Brix or above and energy is available",
+   "prefer": "multi-effect-falling-film-evaporation",
+   "why": "No membrane route in this family claims to pass the Brix a four-effect evaporator reaches, and most of the water leaves below 60 C."
+  },
+  {
+   "if": "Flavour matters more than the last few Brix and the product is sold chilled",
+   "prefer": "two-stage-reverse-osmosis-concentration",
+   "why": "It keeps the juice at 8 to 10 C, but accept a ceiling: 60 to 65 Brix corresponds to an osmotic pressure of 3000 to 4000 psig."
+  },
+  {
+   "if": "You are selling the aroma as a product in its own right",
+   "prefer": "nanofiltration-aroma-concentration",
+   "why": "It concentrates the aroma phase tenfold at 15 C instead of distilling it at 80 to 150 C - but size the unit from your own trial, because the source publishes no recovery figure."
+  },
+  {
+   "if": "Shelf-stable product, broad distribution, regulator-facing",
+   "prefer": "htst-thermal-pasteurisation",
+   "why": "It is the only route here that inactivates microbes and enzymes in one step with validation everybody already accepts."
+  },
+  {
+   "if": "Chilled citrus where pectin methylesterase is the problem",
+   "prefer": "high-pressure-homogenisation-pasteurisation",
+   "why": "It is the only route that publishes its own enzyme inactivation, from about 1.0 to about 0.1 nkat/ml - but plan for the pulp fraction to be heated anyway."
+  },
+  {
+   "if": "Cold-pressed juice, short chilled chain, no heat and no pressure acceptable",
+   "prefer": "uv-c-cold-pasteurisation-in-series",
+   "why": "Dose is added by adding columns. Check first that your recipe passes light: citrus is limited to under 20 per cent and pigmented juices may be impossible."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "What a scale step costs in flux on real juice, at the design Brix",
+   "why_thin": "The two-stage RO patent publishes rejection, pressure, temperature and Brix at every stage and NOT ONE FLUX OR RECOVERY FIGURE, so membrane area cannot be estimated from the literature at all.",
+   "source": "us4959237"
+  },
+  {
+   "idea": "Aroma recovery per cent for any concentration route",
+   "why_thin": "The aroma nanofiltration patent's entire purpose is aroma recovery and it states no recovery percentage; the evaporation route publishes none either.",
+   "source": "ep0685174"
+  },
+  {
+   "idea": "Specific energy per tonne of water removed",
+   "why_thin": "No source read in this family states a steam consumption, an evaporator area or an energy figure of any kind, although energy is the evaporator's whole commercial argument.",
+   "source": "wo2018018358"
+  },
+  {
+   "idea": "Microbial log reduction for high-pressure homogenisation",
+   "why_thin": "The filing claims microbial stability qualitatively and gives a quantitative enzyme figure instead; no log reduction appears anywhere in it.",
+   "source": "wo2011098653"
+  },
+  {
+   "idea": "Flow rate and valve life at 150 MPa",
+   "why_thin": "The high-pressure homogenisation source gives pressures, temperatures and hold times and no flow rate and no number of passes beyond 'one or two stages', so the machine cannot be sized or maintained from the record.",
+   "source": "wo2011098653"
+  },
+  {
+   "idea": "Yield, for any route in this family",
+   "why_thin": "The clear apple juice concentrate filing states a full train from crusher to 70 Brix and gives no yield at all; the clarification patent gives none either.",
+   "source": "wo2018018358"
+  },
+  {
+   "idea": "Waste and sludge per batch from fining",
+   "why_thin": "Gelatin, silica sol and bentonite doses are published to the gramme per hectolitre and the sludge they produce is not quantified anywhere.",
+   "source": "us4109017"
+  },
+  {
+   "idea": "UV transmittance of real commercial blends",
+   "why_thin": "The UV route's limit is optical and the source gives absorbed dose ranges but no transmittance for any named recipe, only the warning that citrus must stay under 20 per cent.",
+   "source": "us20190059419"
+  }
+ ],
+ "source_list": {
+  "wo2018018358": {
+   "title": "Preparation process for clear apple juice concentrate (WO 2018/018358 A1)",
+   "publisher": "Google Patents (Jiangnan University)",
+   "year": 2018,
+   "url": "https://patents.google.com/patent/WO2018018358A1/en"
+  },
+  "us4109017": {
+   "title": "Method for clarification of fruit juice (US 4,109,017 A)",
+   "publisher": "Google Patents (Roehm GmbH Darmstadt)",
+   "year": 1978,
+   "url": "https://patents.google.com/patent/US4109017A/en"
+  },
+  "us4959237": {
+   "title": "Reverse osmosis concentration of juice products with improved flavor (US 4,959,237 A)",
+   "publisher": "Google Patents (E. I. du Pont de Nemours and Co)",
+   "year": 1990,
+   "url": "https://patents.google.com/patent/US4959237A/en"
+  },
+  "ep0685174": {
+   "title": "Juice and juice aroma concentrate production (EP 0 685 174 A2)",
+   "publisher": "Google Patents (Britannia Natural Products Ltd)",
+   "year": 1995,
+   "url": "https://patents.google.com/patent/EP0685174A2"
+  },
+  "wo2011098653": {
+   "title": "Procedure for the obtainment of pasteurised juices through homogenisation at high pressure (WO 2011/098653 A1)",
+   "publisher": "Google Patents (Consejo Superior de Investigaciones Cientificas)",
+   "year": 2011,
+   "url": "https://patents.google.com/patent/WO2011098653A1/en"
+  },
+  "us20190059419": {
+   "title": "Systems and methods of making cold processed juice beverages (US 2019/0059419 A1, granted as US 10,986,852 B2)",
+   "publisher": "Google Patents (Juicedelivery dba Solti LLC)",
+   "year": 2019,
+   "url": "https://patents.google.com/patent/US20190059419A1/en"
+  }
+ }
+}
