@@ -91,11 +91,18 @@
    "publisher": "Lightwave",
    "date": "",
    "url": "https://www.lightwaveonline.com/network-design/article/16670917/through-a-glass-brightly-making-the-first-low-loss-optical-fiber"
+  },
+  {
+   "title": "Method of producing optical waveguide fibers (US 3,711,262)",
+   "publisher": "Corning Glass Works, via Google Patents",
+   "url": "https://patents.google.com/patent/US3711262A/en",
+   "date": "1973-01-16"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "Success at scale depended on years of process work and customer trials after the breakthrough.",
  "metrics": {
-  "nameplate": "reached"
+  "nameplate": "reached",
+  "note": "PRIMARY RECORD ADDED 19 DEC 2026: Corning's own patent, US 3,711,262, filed 11 May 1970 by Donald B. Keck and Peter C. Schultz and granted 16 January 1973, expired. **AND THE FINDING IS AN ABSENCE AT THE CENTRE OF THE STORY: THE PATENT THAT FOUNDED THE OPTICAL FIBRE INDUSTRY PUBLISHES NO ATTENUATION FIGURE AT ALL.** There is no dB per kilometre anywhere in it; its only statement about the property the whole programme was judged on is qualitative, \"propagation of one light mode, namely HE mode, without excessive attenuation\". The famous 20 dB per kilometre is a company announcement and a journal claim, not a number in the document that protects the method. What the patent does publish is the recipe, in full: a core of about 3 microns in a fibre of about 100 microns, a total-to-core diameter ratio of 10:1 to 300:1 against 8:7 in the prior art it cites, cladding index 1.4584 against core 1.466, a maximum core radius of 1.5 microns for single-mode operation at a cutoff of 2.405, soot of about 94.75 per cent fused silica and 5.25 per cent titanium oxide laid about 20 microns thick and sintered at about 1450 C, drawn at about 1900 C, then heat treated at 800 C in oxygen for about three hours, with a general window of 500 to 1000 C for at least 30 minutes. The liquid precursor is about 53 per cent silicon tetrachloride and 47 per cent titanium tetrachloride held at about 35 C. **SO THE DOCUMENT SPECIFIES EVERY CONDITION AND MEASURES NONE OF THE RESULT**, which is the reverse of the pattern this library usually finds. No plant cost, no capacity, no production rate and no date of first commercial fibre is stated anywhere in it, so no cost, delay or ramp figure was coded."
  }
 }
