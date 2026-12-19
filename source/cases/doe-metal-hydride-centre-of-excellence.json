@@ -1,0 +1,113 @@
+{
+ "slug": "doe-metal-hydride-centre-of-excellence",
+ "title": "Metal hydrides: $44.9 million, 94 material systems, and the best one desorbs at 530 degrees",
+ "org": "US Department of Energy Metal Hydride Center of Excellence, directed from Sandia National Laboratories",
+ "tech": "Reversible solid-state hydrogen storage in metal hydrides, borohydrides, destabilised hydride mixtures and nanoconfined hydrides, for on-board vehicle refuelling",
+ "sector": "hydrogen",
+ "country": "United States",
+ "years": "2005-2010",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "A",
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics"
+ ],
+ "roles": [
+  "scientist",
+  "policy",
+  "cto-founder",
+  "investor"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "The attraction of a metal hydride is that it takes hydrogen in and gives it back, so a tank could be refilled rather than replaced. From March 2005 to June 2010 the Department of Energy funded a centre at Sandia to find one that would do it inside a car, with eleven universities, six national laboratories and four industrial partners taking part and $44.9 million spent over six fiscal years. The centre explored 94 material systems, screened over 20 million reactions theoretically, published 279 papers and filed 13 patents. It also found the wall. Magnesium borohydride gave back about 12 weight per cent of hydrogen, the best reversible figure in the programme and close to its theoretical 14.8 - and it desorbed at 530 degrees Celsius, which is not a temperature a vehicle can supply. The materials that released hydrogen at a usable 180 to 200 degrees held 5 to 8 weight per cent before any tank was wrapped around them. Nanoconfining magnesium hydride in a carbon aerogel made it about 17 times faster and held 9 to 16 weight per cent in the pores, and the confinement itself is inert mass. The companion sorption centre, summarised by DOE in the same month, down-selected more than a hundred pathways and reached more than 8.5 weight per cent only at about 80 kelvin.",
+ "timeline": [
+  [
+   "March 2005",
+   "Work begins, directed from Sandia National Laboratories with eleven universities, six national laboratories and four industrial partners."
+  ],
+  [
+   "FY2005-FY2010",
+   "Funding runs from $5.0 million in a half year to $10.7 million in FY2009, $44.9 million in total."
+  ],
+  [
+   "Over the programme",
+   "94 material systems are explored, over 50 borohydride systems investigated, about 20 destabilised systems developed and over 20 million reactions screened theoretically."
+  ],
+  [
+   "June 2010",
+   "The programme ends."
+  ],
+  [
+   "February 2012",
+   "Sandia publishes the final report, SAND2012-0786."
+  ],
+  [
+   "April 2012",
+   "DOE's Fuel Cell Technologies Program publishes executive summaries for the hydrogen storage materials centres together."
+  ]
+ ],
+ "lessons": [
+  "Reversibility and temperature are the same question: the best reversible capacity in this programme, about 12 weight per cent, came back only at 530 degrees, and a car cannot supply that heat.",
+  "Read a capacity with its temperature attached or it means nothing: the materials that released hydrogen near 200 degrees held 5 to 8 weight per cent, not 12.",
+  "Making a material faster is not the same as making it hold more, and nanoconfinement buys rate with mass: a 17-fold rate gain comes with a scaffold the tank must also carry.",
+  "Cycling is where a storage material is found out - bulk lithium borohydride retained under 30 per cent of capacity after three cycles against a target of about 80, and the programme's targets asked for 1,000 cycles.",
+  "A programme can publish 279 papers, 13 patents and 94 material systems and still not produce one that meets the system target it was funded to meet; count the targets met, not the outputs produced."
+ ],
+ "questions": [
+  "At what temperature does our material give the hydrogen back, and can the application supply that heat?",
+  "What is our capacity after ten cycles, not after one, and against what retention target?",
+  "How much inert mass does our rate improvement add, and what is the capacity of the whole assembly?",
+  "How many material systems have we examined, and how many are still alive against the system target rather than the material target?"
+ ],
+ "chapters": [
+  1,
+  2,
+  6
+ ],
+ "keywords": [
+  "hydrogen storage",
+  "metal hydride",
+  "magnesium borohydride",
+  "lithium borohydride",
+  "nanoconfinement",
+  "carbon aerogel",
+  "Sandia National Laboratories",
+  "Center of Excellence",
+  "reversibility",
+  "cycle life",
+  "gravimetric capacity",
+  "Department of Energy",
+  "down-selection"
+ ],
+ "lesson": "A storage capacity without its release temperature and its cycle count is not a result; this programme's best number came back only at 530 degrees.",
+ "checked": "2026-12-19",
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "capital_raised_usd_m": 44.9,
+  "note": "From Sandia's final report SAND2012-0786 (February 2012) and DOE's Executive Summaries for the Hydrogen Storage Materials Centers of Excellence (Fuel Cell Technologies Program, April 2012). FUNDING, which the chemical hydrogen storage centre never published: FY2005 $5.0m for a half year, FY2006 $6.3m, FY2007 $8.6m, FY2008 $9.3m, FY2009 $10.7m, FY2010 $5.0m for a half year, $44.9m in total; coded as capital_raised because it is programme money, not plant cost, and no plant was built. PARTNERS: the executive summary section lists 21 institutions, the acknowledgements refer to 18 and the partners section describes eleven universities, six national laboratories and four industrial partners - THE SAME REPORT GIVES THREE DIFFERENT COUNTS AND NONE IS CODED AS THE NUMBER. OUTPUT: 94 material systems explored, over 50 borohydride systems, about 20 destabilised systems, over 20 million reactions screened theoretically, 279 publications with about one third collaborative, 13 patents. MEASURED CAPACITIES: magnesium borohydride about 12 weight per cent reversible against a theoretical 14.8, desorbing isothermally at 530 C with an enthalpy of 40 kJ/mol H2; 2LiNH2/MgH2 5 weight per cent releasing at 180 C with a 20 bar equilibrium pressure and 264 reversible cycles; LiMgN about 8 weight per cent releasing near 200 C, enthalpy 32 kJ/mol H2, rehydrogenated at 240 C under 138 bar or at 160 C under 138 bar for 6 hours when doped; lithium alanate nearly 7 weight per cent off-board, regenerated at 100 bar and room temperature with a well-to-tank efficiency approaching 60 per cent; magnesium hydride in a carbon aerogel 9 to 16 weight per cent in the pores and about 17 times faster than bulk ball-milled material at 252 C in 13 nm pores; lithium azide with 20 per cent nitrogen 10.5 weight per cent at about 250 C. CYCLING: bulk lithium borohydride retained less than 30 per cent of capacity after three cycles against a confined figure as high as 70 and a target of about 80. TARGETS as printed in the report's table: 2010 system gravimetric 2 kWh/kg (0.06 kg H2/kg), volumetric 1.5 kWh/L (0.045 kg H2/L), system cost $4 per kWh net ($133 per kg H2), cycle life 1,000, fill time 3 minutes for 5 kg, fuel purity 99.99 per cent dry basis, maximum delivery pressure 100 atm absolute, operating ambient -30 to 50 C; the 2015 column asks for 3 kWh/kg, 2.7 kWh/L, $2 per kWh and 1,500 cycles. NO DOWN-SELECT COUNT IS GIVEN NUMERICALLY in the part of the report read - it names discontinued systems and a list of materials examined near programme end without totalling either. THE COMPANION SORPTION CENTRE, from the April 2012 DOE document: more than a hundred pathways or materials down-selected, over 200 peer-reviewed papers with more than 25 per cent multi-institutional, more than 40 patents submitted or received, specific surface area above 5,100 m2/g with excess capacity near 7 weight per cent at 77 K and about 50 bar, gravimetric capacity raised from about 5 to more than 8.5 weight per cent at about 80 K and volumetric from about 15 to more than 35 g/L at the same temperature, low-density frameworks at best under about 30 g/L, hydrogen spillover above 30 g/L and above 4 weight per cent at ambient temperature below 200 bar, and measurement samples of 1 to 200 mg. DOE's own wording for the sorption centre is that it developed sorbents that COULD BE USED TO CONSTRUCT systems meeting the 2010 targets of 4.5 weight per cent and 28 g/L - a statement about potential, not a measured system result. NOT PUBLISHED ANYWHERE IN EITHER SOURCE READ: a system cost estimate of its own, a tank mass, a delivered capacity for any complete assembly, a cost per kilogram of any material, a materials down-select total for the metal hydride centre, and any figure at all for the final 20,000 characters of the report, which were beyond the fetch limit."
+ },
+ "sources": [
+  {
+   "title": "Final Report for the DOE Metal Hydride Center of Excellence (SAND2012-0786)",
+   "publisher": "Sandia National Laboratories, via OSTI",
+   "year": 2012,
+   "date": "2012-02-01",
+   "url": "https://www.osti.gov/servlets/purl/1035335"
+  },
+  {
+   "title": "Executive Summaries for the Hydrogen Storage Materials Centers of Excellence",
+   "publisher": "Fuel Cell Technologies Program, Office of Energy Efficiency and Renewable Energy, US Department of Energy",
+   "year": 2012,
+   "date": "2012-04-01",
+   "url": "https://www1.eere.energy.gov/hydrogenandfuelcells/pdfs/executive_summaries_h2_storage_coes.pdf"
+  }
+ ]
+}
