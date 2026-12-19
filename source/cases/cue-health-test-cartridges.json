@@ -1,0 +1,115 @@
+{
+ "slug": "cue-health-test-cartridges",
+ "title": "Cue Health: automated cartridge lines and no published capacity",
+ "org": "Cue Health Inc.",
+ "tech": "Molecular diagnostic test cartridges and readers made on the company's own automated production lines",
+ "sector": "medtech",
+ "country": "United States",
+ "years": "2020-2024",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "market",
+  "unit-economics",
+  "quality"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Cue Health built its own vertically integrated, automated production for molecular test cartridges, sold them through the pandemic, and wound down in 2024. Two things in its own filings are worth a reader's time. The first is an absence: a company whose entire proposition was in-house automated manufacturing publishes no throughput, no cartridges a year and no line count anywhere in its last annual report, only the phrase 'fully automated production pods'. The second is a sequence: the same report records a net loss of USD 373.5m, a workforce cut from 726 to 479 people in a single month, and a statement that the company was still undertaking facility improvements including the development of additional production pods. Three months later the regulator issued a warning letter about the authorisation its marketed cartridge relied on, and the company paused sales of it.",
+ "timeline": [
+  [
+   "5 March 2021",
+   "Emergency use authorisation EUA 210180 issued for the home-use COVID-19 test."
+  ],
+  [
+   "March 2023",
+   "Authorisation issued for a molecular test to detect the mpox virus."
+  ],
+  [
+   "June 2023",
+   "De Novo authorisation received for the molecular COVID-19 test."
+  ],
+  [
+   "August 2023",
+   "A new contract worth USD 28.3m awarded by BARDA."
+  ],
+  [
+   "31 December 2023",
+   "726 full-time employees; net loss for the year USD 373.5m; accumulated deficit USD 591.5m."
+  ],
+  [
+   "January 2024",
+   "Workforce reduction plan undertaken; 479 full-time employees by 31 January."
+  ],
+  [
+   "9 May 2024",
+   "Warning letter issued regarding the emergency use authorisation for the COVID-19 test cartridge."
+  ],
+  [
+   "to 16 May 2024",
+   "Sales and distribution of the marketed cartridge voluntarily and temporarily paused; two directors resign; the annual meeting is adjourned; the quarterly report is filed late, the company citing its workforce reductions."
+  ]
+ ],
+ "lessons": [
+  "A manufacturer whose investment case is its own automated lines should be asked for a figure those lines produce; 'fully automated production pods' is an architecture, not an output.",
+  "Building more capacity and cutting a third of the workforce in the same quarter is a decision about what the company believes demand will do, and the two moves point opposite ways.",
+  "Where one product depends on an emergency authorisation, that authorisation is a single point of failure for the whole plant, and it can be withdrawn faster than a line can be repurposed."
+ ],
+ "questions": [
+  "What does one of our production lines actually make in a week, and is that number in anything we have published?",
+  "If the authorisation our main product sells under were paused tomorrow, what would the equipment make instead?",
+  "Who is the customer behind the largest share of our revenue, and what happens to the plant if they stop buying?"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "note": "NO CAPACITY FIGURE IS PUBLISHED ANYWHERE IN THE ANNUAL REPORT READ HERE - no cartridges a year or a month, no line or pod count, no floor area and no utilisation - although in-house automated manufacturing was the company's central claim; the only descriptions are 'fully automated production pods' and 'in-house, vertically-integrated and automated manufacturing facilities'. nameplate is therefore LEFT OUT rather than coded, because there is no stated nameplate to judge performance against. Net losses of USD 373.5m for 2023 and USD 194.1m for 2022, with an accumulated deficit of USD 591.5m at 31 December 2023; none of these is a plant cost and no capital expenditure figure was readable in the text available, so no cost was coded. Revenue for 2023 and 2022 was not readable in the sections retrieved; the only revenue fact available is a concentration one - a single non-government enterprise customer accounted for approximately 52 per cent of total revenue in both years. public_money coded yes on the stated BARDA contract of USD 28.3m awarded in August 2023; the amount is an award, not a measure of what was drawn. Headcount: 726 full-time employees at 31 December 2023 and 479 at 31 January 2024."
+ },
+ "chapters": [
+  10,
+  12,
+  19
+ ],
+ "tools": [
+  "checklists"
+ ],
+ "sources": [
+  {
+   "title": "Cue Health Inc. Form 10-K for the fiscal year ended December 31, 2023",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2024-03-13",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628945/000162894524000048/hlth-20231231.htm"
+  },
+  {
+   "title": "Cue Health Inc. Form 8-K reporting the FDA warning letter, director resignations and late quarterly filing",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "date": "2024-05-16",
+   "url": "https://www.sec.gov/Archives/edgar/data/1628945/000162894524000082/hlth-20240512.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "molecular diagnostics",
+  "test cartridges",
+  "automated manufacturing",
+  "production pods",
+  "emergency use authorisation",
+  "warning letter",
+  "BARDA",
+  "workforce reduction",
+  "customer concentration",
+  "SEC filing"
+ ],
+ "lesson": "A company that sells its own automated manufacturing should be able to state what those lines produce."
+}
