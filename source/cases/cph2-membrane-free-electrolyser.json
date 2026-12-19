@@ -1,0 +1,114 @@
+{
+ "slug": "cph2-membrane-free-electrolyser",
+ "title": "CPH2's 1 MW electrolyser was destroyed on its own final acceptance test",
+ "org": "Clean Power Hydrogen plc",
+ "tech": "Membrane-free alkaline electrolyser (MFE220, 1 MW)",
+ "sector": "hydrogen",
+ "country": "United Kingdom",
+ "years": "2026",
+ "stage": "first-plant",
+ "gate": "C",
+ "gates_at_risk": [
+  "B",
+  "D"
+ ],
+ "outcome": "pivoted",
+ "failures": [
+  "safety",
+  "scale-physics",
+  "financing",
+  "partner"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "safety",
+  "money",
+  "ip"
+ ],
+ "summary": "CPH2's whole proposition was an alkaline electrolyser with no membrane, and the unit that was to prove it at 1 MW was destroyed in the third and final factory acceptance test at the company's own test site at Rossington, near Doncaster. The company's announcement of 29 May 2026 says an unexpected error triggered a standard shutdown and that the shutdown itself caused significant equipment damage; shares were suspended from AIM at 7:30 that morning at the company's request. Three weeks later, on 22 June, the company said its initial assessment was that a hydrogen-oxygen mixture had ignited during an automated depressurisation, causing a loss of containment, that nobody was hurt, and that its membrane-free stack and separators were not the cause. It stopped manufacturing the MFE220 altogether, said it would become capital-light and licence its intellectual property instead, and disclosed that its cash reached only to mid-July 2026. Both the chief executive and the chair resigned. The technology the company had spent years defending was exonerated by its own investigation; the thing that destroyed the machine was the routine sequence that was meant to make it safe.",
+ "timeline": [
+  [
+   "29 May 2026",
+   "Third and final factory acceptance test on the 1 MW MFE220 at Rossington. An unexpected error triggers a standard shutdown, and the shutdown causes significant equipment damage. All operations suspended."
+  ],
+  [
+   "29 May 2026, 7:30",
+   "Shares suspended from AIM at the company's own request. The equity raise already in discussion is paused."
+  ],
+  [
+   "22 June 2026",
+   "Initial assessment: a hydrogen-oxygen mixture ignited during an automated depressurisation, causing loss of containment. No injuries. The membrane-free stack and separators are stated not to be the cause."
+  ],
+  [
+   "22 June 2026",
+   "Manufacturing of the MFE220 stopped; the company moves to a capital-light research and licensing model and seeks manufacturing partners on non-binding terms."
+  ],
+  [
+   "22 June 2026",
+   "Cash stated to last only to mid-July 2026. Jonathan Duffy steps down as chief executive and Christopher Train as chair, effective after the next fundraise; Richard Scott named chief executive."
+  ],
+  [
+   "By 31 August 2026",
+   "Date by which the board expects to approve a root cause analysis and technical report. The unit stays non-operational until then."
+  ]
+ ],
+ "lessons": [
+  "The shutdown sequence is part of the plant. CPH2's own account is that the damage came from an automated depressurisation, not from the process it was protecting.",
+  "Exonerating your core technology does not save the company. The stack was cleared and the manufacturing programme stopped anyway, because the money ran out before the root cause report was due.",
+  "A single first-of-a-kind unit is a single point of failure for the whole business. There was no second machine, so the test that destroyed the unit also suspended the shares.",
+  "Acceptance testing is where first-of-a-kind risk concentrates, and it is the last point at which it is still cheap to find."
+ ],
+ "questions": [
+  "Have we HAZOP'd the shutdown and depressurisation sequences with the same rigour as the normal operating case?",
+  "If our one prototype were destroyed tomorrow, how many weeks of cash would we have left?",
+  "Where can hydrogen and oxygen mix in our design during an abnormal sequence, and what proves they cannot?",
+  "Does our insurance cover the unit, and how long will an interim payment take against our cash runway?"
+ ],
+ "lesson": "The shutdown sequence is part of the plant: CPH2's own account is that an automated depressurisation, not the process it protected, destroyed its only 1 MW unit.",
+ "chapters": [
+  9,
+  10
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "hydrogen",
+  "electrolyser",
+  "membrane-free",
+  "factory acceptance test",
+  "FAT",
+  "loss of containment",
+  "AIM suspension",
+  "licensing pivot",
+  "CPH2",
+  "Clean Power Hydrogen"
+ ],
+ "metrics": {
+  "nameplate": "never",
+  "fatalities": 0,
+  "public_money": "no",
+  "note": "The unit was rated 1 MW and never completed its third and final factory acceptance test, so nameplate is coded never. Fatalities are coded zero on the company's own statement that no personnel were injured. NO CAPITAL COST FOR THE UNIT, NO HYDROGEN OUTPUT, NO PURITY AND NO EFFICIENCY FIGURE APPEARS IN EITHER ANNOUNCEMENT - the 29 May release describes the technology only as producing high purity hydrogen and medical-grade oxygen, with no number attached, so nothing about the machine's performance can be coded at all. The only quantities the company publishes about itself are its intellectual property and its runway: 16 patents granted across 12 jurisdictions with 17 pending, licensing arrangements with three companies covering twelve countries, and cash to mid-July 2026. The suspended share price of 13.60 pence is a market quotation, not a company figure, and no capital raised total is stated in either release, so capital_raised_usd_m is left out. Public money is coded no because neither announcement mentions any grant, loan or guarantee; absence in two releases is weaker evidence than a statement, and that limit is recorded here rather than resolved."
+ },
+ "sources": [
+  {
+   "title": "1MW MFE220 Factory Acceptance Test Update",
+   "publisher": "Clean Power Hydrogen plc (RNS announcement), via London South East",
+   "date": "2026-05-29",
+   "url": "https://www.lse.co.uk/rns/1mw-mfe220-factory-acceptance-test-update-n2owmh5w5mbvyc4.html"
+  },
+  {
+   "title": "Further Operational Update",
+   "publisher": "Clean Power Hydrogen plc (RNS announcement), via London South East",
+   "date": "2026-06-22",
+   "url": "https://www.lse.co.uk/rns/CPH2/further-operational-update-fqg4o1rar3eae0q.html"
+  }
+ ],
+ "checked": "2026-12-19"
+}
