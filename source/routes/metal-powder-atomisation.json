@@ -1,0 +1,503 @@
+{
+ "family": "metal-powder-atomisation",
+ "title": "Metal powder atomisation",
+ "challenge": "Make spherical powder with the size cut, oxygen content and flow that a printer or press will accept, and sell the off-cut.",
+ "industries": [
+  "additive manufacturing",
+  "aerospace and turbines",
+  "medical implants",
+  "press-and-sinter automotive parts",
+  "thermal spray and brazing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Every route here makes powder across a wide size range and the customer buys one narrow band of it. Zhang et al. (2025) put the recovery of the 15-53 um band that laser powder bed fusion wants at only 30-35 per cent, and the four routes they compare range from about 70 per cent below 53 um down to 15 per cent or less. So the number that decides a powder business is not the tonnes atomised but the tonnes inside the cut, and the second number is what the rest is sold for. RAND's pioneer plant study found that plants handling solids performed markedly worse than those handling only liquids and gases, which is the class every powder plant belongs to.",
+ "evidence_ids": [
+  "rand-pioneer-cost",
+  "csb-dust-2006"
+ ],
+ "routes": [
+  {
+   "id": "viga-close-coupled",
+   "name": "Vacuum induction melting with close-coupled inert gas atomisation (VIGA)",
+   "summary": "Melt the charge in a ceramic-lined induction furnace under vacuum, pour through a drainage tube, and break the stream with argon or nitrogen jets sited close to the tube exit.",
+   "unit_ops": [
+    "vacuum induction furnace",
+    "drainage tube (tundish nozzle)",
+    "close-coupled gas die",
+    "cyclone and filter collection",
+    "sieving and classification"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default route for steels, nickel superalloys and cobalt-chrome sold into powder bed fusion. Zhang et al. (2025) summarise VIGA as 0-180 um with about 70 per cent below 53 um, sphericity 85-90 per cent and oxygen 200-1400 ppm.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "A powder plant is a solids plant, which is the worst class in the RAND pioneer study. The mass balance that matters is not metal in against metal out but metal in against metal inside the size cut you can sell.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "Highest reported fine-powder recovery of the gas routes: Zhang et al. (2025) cite >70 per cent at or below 53 um for a superalloy with sphericity at or above 0.90",
+    "Takes scrap, ingot and revert, so feedstock is cheap compared with wire or machined rods",
+    "Alloy chemistry is set in the furnace, so one line serves many grades"
+   ],
+   "watch_outs": [
+    "The drainage tube is the bottleneck. Li (in Zhang et al. 2025) reports an optimal inner diameter of 4.5 mm with recovery above 50 per cent, and frequent blockage below 4.5 mm",
+    "Ceramic contact means ceramic inclusions; a single refractory particle can fail a flight-critical part",
+    "Argon consumption dominates the operating bill and is the first thing a techno-economic model gets wrong",
+    "Zhang et al. (2025) name rough surfaces, satellites and hollow particles as VIGA's characteristic defects"
+   ],
+   "failure_modes": [
+    "Freeze-off in the drainage tube part way through a heat, losing the whole charge",
+    "Gas entrapment giving hollow particles that only show up as porosity in a finished part",
+    "Size distribution drifting across a campaign as the tube erodes, so early and late drums do not match"
+   ],
+   "control": "Gas pressure, superheat and the gas-to-metal ratio set the median size. Guo (in Zhang et al. 2025) moved a TC4 mean from 130.95 um to 93.66 um by raising pressure from 5.0 to 7.0 MPa. Measure every drum for size distribution, oxygen and apparent density, and keep a retained sample.",
+   "safety": "Fine iron powder is combustible and the record is unambiguous. The CSB's final report on Hoeganaes (January 2012) covers three accidents in 2011 at one iron powder plant that killed five workers and injured three; it found that fine iron powder had accumulated over years, that the company knew from its own testing that the powder was combustible, and that powder handling equipment was not adequately sealed. Test the product's explosibility before start-up and design the housekeeping in, not on.",
+   "patents": {
+    "note": "The furnace and die geometry are long out of patent; current filings sit on nozzle and plenum arrangements. Check the exact nozzle geometry a vendor proposes rather than the method.",
+    "examples": []
+   },
+   "first_tests": [
+    "A single heat at pilot scale sieved into every cut you intend to sell, reported as mass in each cut, not as a median",
+    "Oxygen and nitrogen on each cut, because the fines carry most of the surface and most of the oxygen",
+    "Drainage tube wear measured after a set number of heats",
+    "Explosibility screening on the finest cut and on the collector fines"
+   ],
+   "sources": [
+    "zhang-2025",
+    "orozco-2025",
+    "csb-hoeganaes-2012"
+   ]
+  },
+  {
+   "id": "eiga-ceramic-free",
+   "name": "Electrode induction melting gas atomisation (EIGA)",
+   "summary": "Feed a rotating pre-alloyed bar into an induction coil so it melts off its own tip and drips straight into the gas jets, with no crucible and no ceramic in the path.",
+   "unit_ops": [
+    "bar feed and rotation",
+    "conical induction coil",
+    "free-falling melt stream",
+    "gas die",
+    "collection and sieving"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for titanium and reactive alloys sold into medical and aerospace additive manufacturing. Sun et al. (2017) give feed rods of 25-70 mm, expandable to 90 mm or 120 mm.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "note": "The bar has to be made first, so the route carries an upstream melting and forging step that the balance usually leaves out.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "No crucible, so no ceramic inclusions - the reason it exists",
+    "Takes any alloy that can be cast and machined into a bar",
+    "Sun et al. (2017) report gas atomisation oxygen pickup controlled within 100-500 ppm"
+   ],
+   "watch_outs": [
+    "Recovery is materially worse than VIGA: Zhang et al. (2025) put EIGA at 30-45 per cent below 53 um against VIGA's 70 per cent, and oxygen at 1000-1500 ppm against 200-1400",
+    "The published oxygen range for EIGA overlaps the 0.2 wt per cent limit that medical titanium buyers work to, so the inlet bar's own oxygen matters as much as the process",
+    "Sun et al. (2017) name a relatively high argon flow rate as an EIGA limitation",
+    "Zhang et al. (2025) report composition segregation and satellite defects"
+   ],
+   "failure_modes": [
+    "The melt-off rate and the feed rate drift apart, so the stream stutters and the size distribution widens",
+    "Coarse particles come out porous, which no sieve catches",
+    "An alloy that segregates on casting gives a bar whose chemistry varies along its length, and so does the powder"
+   ],
+   "control": "Melt power and feed rate set the stream, gas pressure sets the break-up. Chen (in Zhang et al. 2025) reports droplet mass peaking at 60 kW over a 55-70 kW range with sphericity up to 98 per cent, and Jiang reports recovery rising from 26 per cent at 25 kW to 42 per cent at 40 kW on TA15. Jin reports 6.0 MPa giving a 48.6 um mean and 40.8 per cent fine recovery on TC4.",
+   "safety": "Reactive metal powder in air. Handle under inert cover, earth everything, and treat the collector fines as the hazard rather than the product.",
+   "patents": {
+    "note": "Equipment patents are held by a small number of furnace builders. Verify what a quoted machine is licensed to do before signing.",
+    "examples": []
+   },
+   "first_tests": [
+    "Oxygen on the bar and on each powder cut from the same bar, so the pickup is separated from the inlet",
+    "Recovery below 53 um measured on three bars, not one",
+    "Section the coarse cut and count internal porosity",
+    "Chemistry along the length of a bar against the chemistry of the powder it produced"
+   ],
+   "sources": [
+    "sun-2017",
+    "zhang-2025"
+   ]
+  },
+  {
+   "id": "free-fall-gas",
+   "name": "Free-fall gas atomisation",
+   "summary": "The melt stream falls a distance before meeting the gas, which makes the nozzle simple and hard to block but gives a wide size distribution.",
+   "unit_ops": [
+    "melting furnace",
+    "tundish",
+    "free-fall gas nozzle",
+    "collection and sieving"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Long used for solder, brazing alloys and coarse powder where a wide distribution is acceptable. Sun et al. (2017) report sizes up to 500 um.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Cheap and robust equipment; the economics live entirely in what you can do with the off-cut.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "The nozzle is far from the melt, so blockage is rare and runs are long",
+    "Lowest capital of the inert gas routes",
+    "Suits coarse cuts for thermal spray, brazing and electron beam processes"
+   ],
+   "watch_outs": [
+    "Sun et al. (2017) put fine-powder recovery at only around 15 per cent with a reasonable gas-to-metal ratio, which is the single number that decides whether this route can serve an additive customer",
+    "Satellites are characteristic, and they are what spoils spreading",
+    "Possible porosity in the coarse fraction and possible ceramic contamination from the tundish"
+   ],
+   "failure_modes": [
+    "A business model built on the fine cut when 85 per cent of the output is coarse",
+    "Satellited powder that passes a sieve and fails on the machine",
+    "Coarse porosity carried into a part and found only on inspection"
+   ],
+   "control": "Gas-to-metal ratio and the fall distance. Raising the ratio shifts the distribution finer at a direct gas cost, so the control question is an economic one: the marginal argon against the marginal kilogram inside the cut.",
+   "safety": "As for any metal powder plant: combustible dust, inert handling, and the Hoeganaes finding that accumulation over years is the real hazard rather than any single operation.",
+   "patents": {
+    "note": "Out of patent. Nothing to clear.",
+    "examples": []
+   },
+   "first_tests": [
+    "Full sieve analysis reported as mass in each cut with the gas-to-metal ratio stated beside it",
+    "Satellite count on the target cut by image analysis",
+    "A written answer to where the coarse 85 per cent is sold, with a named buyer"
+   ],
+   "sources": [
+    "sun-2017"
+   ]
+  },
+  {
+   "id": "plasma-wire-atomisation",
+   "name": "Plasma atomisation of wire",
+   "summary": "Feed wire into converging plasma jets that melt and break it in one step, giving the most spherical powder of any route.",
+   "unit_ops": [
+    "wire feed",
+    "plasma torches",
+    "atomisation chamber",
+    "cooling and collection",
+    "sieving"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for titanium and refractory alloys where sphericity carries a premium. Sun et al. (2017) report plasma temperature around 10,000 K and cooling at 10-1000 degrees C/s.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 75,
+    "note": "The wire is the hidden step. Drawing a reactive alloy to wire is itself a scale-up problem and the published reviews treat the wire as given.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "Sphericity around 95 per cent in Zhang et al. (2025) with oxygen below 1000 ppm",
+    "Sun et al. (2017) report fine-powder recovery greater than 40 per cent for Ti-6Al-4V, better than every route here except VIGA",
+    "No crucible and no rotating mass, so the equipment is comparatively simple to maintain"
+   ],
+   "watch_outs": [
+    "Energy is the objection. Orozco et al. (2025) put plasma atomisation at 200-400 kWh/kg against 15-50 for gas and 5-15 for water, a difference of more than an order of magnitude",
+    "Wire feedstock is expensive and only exists for alloys someone has already learned to draw",
+    "Zhang et al. (2025) name high wire cost, process complexity and large energy use together, and Orozco et al. add limited material flexibility and size distribution control"
+   ],
+   "failure_modes": [
+    "An alloy that cannot be drawn to wire at any price, which ends the route before the plant is designed",
+    "Electricity price moving under a plant whose unit economics assumed a cheap grid",
+    "Coarse particles coming out porous despite near-perfect outward sphericity"
+   ],
+   "control": "Gas-to-feed ratio, wire feed rate and nozzle geometry. Zeng (in Zhang et al. 2025) cut the median from 70 um to 40 um by redesigning the nozzle; Dai reports a wire feed of 10-100 g/min at 19-32 g/(kW.h) of power; Sun et al. (2017) report Ti64 recovery rising from 39.9 to 59.6 per cent when the gas-to-metal ratio went from 8.7 to 12.9 and the standoff fell from 25 mm to 19 mm.",
+   "safety": "High voltage, high temperature and reactive metal powder on one skid. Interlock the torch and the inert handling together rather than separately.",
+   "patents": {
+    "note": "This is the one route in the family with live and specific equipment patents, held mainly by one Canadian company. Clear the nozzle and preheat arrangement before building anything.",
+    "examples": [
+     {
+      "number": "US11772159B2",
+      "title": "Method and apparatus for the production of high purity spherical metallic powders from a molten feedstock",
+      "assignee": "PyroGenesis Canada Inc",
+      "year": 2023,
+      "url": "https://patents.google.com/patent/US11772159B2/en"
+     },
+     {
+      "number": "US12172217B2",
+      "title": "Plasma apparatus for the production of high quality spherical powders at high capacity",
+      "assignee": "PyroGenesis Canada Inc",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/US12172217B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measured energy per kilogram of saleable powder, not per kilogram atomised",
+    "Wire supply tested as a supply chain: who draws it, at what price, and what happens if they stop",
+    "Recovery inside the target cut on three wire lots",
+    "Internal porosity on the coarse fraction"
+   ],
+   "sources": [
+    "sun-2017",
+    "zhang-2025",
+    "orozco-2025"
+   ]
+  },
+  {
+   "id": "prep-centrifugal",
+   "name": "Plasma rotating electrode process and centrifugal atomisation",
+   "summary": "Spin a bar at high speed while a plasma torch melts its end, so centrifugal force throws off droplets that freeze in flight without ever touching a gas jet or a wall.",
+   "unit_ops": [
+    "bar spindle and drive",
+    "plasma torch",
+    "large-diameter chamber",
+    "collection",
+    "sieving"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used where cleanliness decides, in turbine disc superalloys and some medical titanium. Sun et al. (2017) report rod diameters of 89 mm or 63.5 mm at 3000-15,000 rpm.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "note": "A high-value, low-recovery route. The balance is dominated by what happens to the coarse majority.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "The cleanest and roundest powder in the family: Zhang et al. (2025) give sphericity 98 per cent and oxygen 50-800 ppm, the lowest oxygen of any route here, and Yang reports 99.6 per cent sphericity with oxygen at 0.05 per cent on a titanium aluminide",
+    "No gas jet, so no satellites and no entrapped gas porosity",
+    "No crucible, so no ceramic inclusions"
+   ],
+   "watch_outs": [
+    "Recovery below 53 um is at or under 15 per cent in Zhang et al. (2025), and Li reports 11.6 per cent at or below 44 um; Sun et al. (2017) report recovery rising only to about 16 per cent with a 100 mm rod at 30,000 rpm",
+    "Typical mean size is 80-120 um, which is an electron beam and thermal spray cut, not a laser powder bed cut",
+    "Zhang et al. (2025) name high equipment cost alongside the low fine recovery",
+    "Spinning a hot 100 mm bar at 30,000 rpm is a mechanical problem in its own right"
+   ],
+   "failure_modes": [
+    "Buying the route for a laser powder bed market it cannot serve",
+    "Spindle or bearing failure taking the line out for weeks",
+    "Bar chemistry varying along its length, since the bar is made the same way as for EIGA"
+   ],
+   "control": "Rotation speed, plasma current, gas flow and the torch standoff. Tao (in Zhang et al. 2025) reports 14,000 r/min, 1200 A, 80 L/min and a 10 mm standoff giving a 50-100 um product on a nickel superalloy, and Li suggests starting at 800-1000 A.",
+   "safety": "Stored rotational energy is the hazard that is specific to this route, on top of the metal powder hazards every route in the family shares.",
+   "patents": {
+    "note": "Recent filings are process recipes for particular alloys rather than the apparatus. Search by alloy, not by method.",
+    "examples": [
+     {
+      "number": "US12083602B2",
+      "title": "Preparation method of titanium alloy powders",
+      "assignee": "Southwest Jiaotong University",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/US12083602B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Recovery inside your target cut, stated before anything else is discussed",
+    "Oxygen on the product against the bar",
+    "Inclusion count against the specification the end customer actually audits",
+    "A named route to market for the coarse majority"
+   ],
+   "sources": [
+    "sun-2017",
+    "zhang-2025"
+   ]
+  },
+  {
+   "id": "water-atomisation",
+   "name": "Water atomisation",
+   "summary": "Break the melt stream with high-pressure water instead of gas, which is cheap and fast and gives irregular, oxidised particles.",
+   "unit_ops": [
+    "melting furnace",
+    "tundish",
+    "water jet ring",
+    "dewatering",
+    "drying and reduction anneal",
+    "milling and sieving"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The volume route for press-and-sinter iron and steel powder, the industry the CSB investigated at Hoeganaes, and increasingly tried for binder jetting. Orozco et al. (2025) put it at 5-15 kWh/kg against 15-50 for gas.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Mature and well understood for structural parts. Everything new here is downstream: whether an irregular powder can be spread, printed or pressed to the density a buyer wants.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Cheapest and least energy-intensive route in the family by a wide margin",
+    "High throughput, and the equipment is ordinary",
+    "ORNL's 2024 binder jet study reached about 99.2 and 99.3 per cent relative density on sintered H13 from water-atomised powder, so irregular shape did not prevent dense parts"
+   ],
+   "watch_outs": [
+    "Oxygen is a different order of magnitude. ORNL measured 0.488, 0.441 and 0.441 wt per cent on three water-atomised H13 powders, against the 100-500 ppm that Sun et al. (2017) report for gas atomisation - roughly a factor of ten to forty",
+    "None of ORNL's three powders flowed through a Hall flow meter at all, which rules out the spreading-sensitive machines",
+    "Irregular shape lowers green density, and ORNL links that to distortion or poorer densification in sintering",
+    "ORNL found small chemistry differences between the three powders changed sinterability, with delamination appearing at 105 per cent binder saturation on all three"
+   ],
+   "failure_modes": [
+    "Specifying the powder on size and chemistry and discovering it will not spread",
+    "A reduction anneal that does not get the oxygen down far enough for the alloy's properties",
+    "Sintering schedules carried over from gas-atomised powder, which ORNL found suboptimal: its powder C slumped at the temperature used"
+   ],
+   "control": "Water pressure, stream geometry and the drying and reduction step. Then control the thing that actually decides the sale: measure green density and sintered density on the buyer's own geometry rather than on a bar.",
+   "safety": "Fine iron powder is the material behind the CSB's Hoeganaes report, in which three accidents in 2011 killed five workers. Hydrogen in the reduction anneal added the explosion on 27 May, from a corroded furnace pipe. Monitor for combustible gas at the furnace and design the powder handling to be sealed.",
+   "patents": {
+    "note": "The core method and the low-density variants date to the 1970s and 1980s and are expired. Nothing to clear on the method; vendor nozzle designs may still be protected.",
+    "examples": []
+   },
+   "first_tests": [
+    "Oxygen before and after the reduction anneal, on each cut",
+    "Hall and Carney flow, and accept that a failure to flow is data rather than a bad sample",
+    "Green and sintered density on the customer's own part, with the shrinkage recorded",
+    "Combustible gas monitoring and a sealed-equipment review before start-up"
+   ],
+   "sources": [
+    "ornl-h13-2024",
+    "sun-2017",
+    "orozco-2025",
+    "csb-hoeganaes-2012"
+   ]
+  },
+  {
+   "id": "plasma-spheroidisation",
+   "name": "Plasma spheroidisation of irregular or recovered powder",
+   "summary": "Pass angular powder - hydride-dehydride, machining swarf or an off-cut from another route - through a plasma so each particle melts and re-freezes as a sphere at the same size.",
+   "unit_ops": [
+    "powder feeder",
+    "induction or arc plasma",
+    "quench and collection",
+    "classification"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used to upgrade hydride-dehydride titanium and to round off angular feeds. Sun et al. (2017) note the particle size does not change, so the output size equals the feed size.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Bolted on to an existing powder business rather than built as a plant, which is why it is the cheapest way to test whether a size cut has a market.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Decouples size from shape: you choose the cut by sieving the feed, then make it round",
+    "Turns an angular feed and a coarse off-cut into saleable material, which is the one lever that improves every other route's economics",
+    "Sun et al. (2017) report near 100 per cent recovery for the related gas-phase spheroidisation route"
+   ],
+   "watch_outs": [
+    "Sun et al. (2017) name dependence on a low-oxygen feed powder as the limitation: the plasma rounds the particle, it does not clean it",
+    "Oxygen sits on the surface, so the finer the feed the worse the starting point",
+    "Throughput per unit is low and the economics only work on a high-value cut"
+   ],
+   "failure_modes": [
+    "A feed whose oxygen is already above the alloy's limit, so a round particle is still a reject",
+    "Partial melting, giving particles that look round and are not fully dense",
+    "Treating it as a rescue for powder that failed for a reason the plasma cannot touch"
+   ],
+   "control": "Feed rate against plasma power, and residence time in the hot zone. Sun et al. (2017) give a recycled-powder oxygen limit of higher than 0.2 wt per cent as the point at which the material is out, which makes inlet oxygen the control variable rather than an inlet property.",
+   "safety": "Plasma and reactive powder together; the hazards are those of plasma atomisation with a smaller inventory.",
+   "patents": {
+    "note": "Apparatus patents overlap heavily with plasma atomisation. Clear both together.",
+    "examples": []
+   },
+   "first_tests": [
+    "Oxygen on the feed and on the product, to prove the plasma neither cleans nor adds",
+    "Sectioned particles to confirm full melting rather than a rounded shell",
+    "Flow and apparent density against virgin powder of the same cut",
+    "Energy per kilogram against the price premium the rounding earns"
+   ],
+   "sources": [
+    "sun-2017"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Steel, nickel or cobalt alloy for laser powder bed fusion, and ceramic inclusions are tolerable",
+   "prefer": "viga-close-coupled",
+   "why": "Best reported recovery inside the fine cut at the lowest feedstock cost; watch the drainage tube and the argon bill."
+  },
+  {
+   "if": "Titanium or another reactive alloy where a ceramic inclusion fails the part",
+   "prefer": "eiga-ceramic-free",
+   "why": "No crucible in the path. Accept 30-45 per cent fine recovery and oxygen near the medical limit, and control the inlet bar."
+  },
+  {
+   "if": "Sphericity carries a real price premium and electricity is cheap",
+   "prefer": "plasma-wire-atomisation",
+   "why": "95 per cent sphericity and over 40 per cent fine recovery, at 200-400 kWh/kg and only for alloys that exist as wire."
+  },
+  {
+   "if": "Inclusion count and oxygen decide, and the market wants 45-106 um",
+   "prefer": "prep-centrifugal",
+   "why": "Lowest oxygen and no satellites, but 15 per cent or less below 53 um, so do not buy it for a laser market."
+  },
+  {
+   "if": "Press-and-sinter or binder jet parts where cost per kilogram decides",
+   "prefer": "water-atomisation",
+   "why": "A third of the energy of gas atomisation. Prove green and sintered density on the customer's own part before relying on it, and expect no Hall flow."
+  },
+  {
+   "if": "You already run a route and the off-cut has no buyer",
+   "prefer": "plasma-spheroidisation",
+   "why": "It changes shape, not size or chemistry, so it only pays where the feed's oxygen is already inside the limit."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published figure for recovery inside the sold cut, per route, measured the same way",
+   "why_thin": "Zhang et al. (2025) compile the only side-by-side table, and Sun et al. (2017) note there is no data on fine titanium powder recovery for close-coupled gas atomisation at all.",
+   "source": "zhang-2025"
+  },
+  {
+   "idea": "How many reuse cycles a powder really survives, by alloy and machine",
+   "why_thin": "Shanbhag and Vlasea measured oxygen rising 37 per cent over three cycles on plasma-atomised Ti-6Al-4V and fitted a trend predicting the 0.2 wt per cent limit at five to six cycles; it is one alloy on one machine.",
+   "source": "shanbhag-reuse"
+  },
+  {
+   "idea": "Throughput and cost per kilogram published beside the recovery figures",
+   "why_thin": "Three reviews read for this family give recovery, sphericity and oxygen and none gives throughput in kg/h or cost per kg; plasma is described only as low productivity.",
+   "source": "orozco-2025"
+  },
+  {
+   "idea": "Whether an irregular, non-flowing powder can be qualified for a spreading machine",
+   "why_thin": "ORNL built dense binder jet parts from powder that would not flow through a Hall funnel at all, which sits oddly with every specification written around flow.",
+   "source": "ornl-h13-2024"
+  }
+ ],
+ "source_list": {
+  "sun-2017": {
+   "title": "Review of the Methods for Production of Spherical Ti and Ti Alloy Powder",
+   "publisher": "JOM 69(10) (Sun, Fang, Zhang and Xia)",
+   "year": 2017,
+   "url": "https://link.springer.com/content/pdf/10.1007%2Fs11837-017-2513-5.pdf"
+  },
+  "zhang-2025": {
+   "title": "Research Progress on the Preparation Technology of Spherical Alloy Powders for Laser Additive Manufacturing",
+   "publisher": "Materials 18(14):3385 (Zhang, Guo, Qing and Liu)",
+   "year": 2025,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12298921/"
+  },
+  "orozco-2025": {
+   "title": "Review on Atomization of Metals",
+   "publisher": "Solid Freeform Fabrication 2025, 36th International SFF Symposium, pp. 1389-1409 (Orozco, McCoy, Li, Ramoni and Bendaouia)",
+   "year": 2025,
+   "url": "https://utw10945.utweb.utexas.edu/sites/default/files/2025/96%20Review%20on%20Atomization%20of%20Metals.pdf"
+  },
+  "ornl-h13-2024": {
+   "title": "Water Atomized H13 Tool Steel Powders for Binder Jet Additive Manufacturing (ORNL/TM-2024/3247)",
+   "publisher": "Oak Ridge National Laboratory (Lim, Rahman and Nandwana)",
+   "year": 2024,
+   "url": "https://info.ornl.gov/sites/publications/Files/Pub208476.pdf"
+  },
+  "shanbhag-reuse": {
+   "title": "Powder reuse cycles in electron beam powder bed fusion - Variation of powder characteristics",
+   "publisher": "Shanbhag and Vlasea (University of Waterloo), arXiv 2107.09845",
+   "year": 2021,
+   "url": "https://arxiv.org/pdf/2107.09845"
+  },
+  "csb-hoeganaes-2012": {
+   "title": "CSB Releases Final Investigation Report on Three Accidents at the Hoeganaes Iron Powder Facility in Gallatin, Tennessee",
+   "publisher": "U.S. Chemical Safety Board",
+   "year": 2012,
+   "url": "https://www.csb.gov/csb-releases-final-investigation-report-on-three-accidents-at-the-hoeganaes-iron-powder-facility-in-gallatin-tennessee/"
+  }
+ }
+}
