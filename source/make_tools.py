@@ -81,7 +81,7 @@ td{{vertical-align:top;border-bottom:1px solid #E2DFD7;padding:5px 6px}}tr{{brea
 def doc(kicker, title, meta, body):
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>
 <div class="top"><div><p class="k">First of a Kind &middot; {kicker}</p><h1>{title}</h1></div><div class="meta">{meta}</div></div>
-{body}<div class="ft"><span>Free to copy and use. From First of a Kind, free to read at teshiele.com/read</span><span>Teshiele Devprasad</span></div></body></html>'''
+{body}<div class="ft"><span>Free to copy and use. From First of a Kind, free to read at firsttonne.com/read</span><span>Teshiele Devprasad</span></div></body></html>'''
 
 # ---- PDFs from the Toolkit ----
 tea = section(TK, r'^## Tool 1\..*$')
@@ -94,7 +94,7 @@ gates_html = re.sub(r'<h3>Gate ([A-E])\. ', r'<h3><span class="l">\1</span>Gate 
 
 pdfs = {}
 pdfs['tea-starter-template'] = doc('Toolkit, Tool 1', 'TEA <em>starter</em> template', 'What it costs to make it,<br>and how sure you are',
-    md2html(tea).replace('<ol>', '<ol class="big">') + '<p style="margin-top:10px;color:#5F6269">A working spreadsheet version of this template is free at teshiele.com/tools.</p>')
+    md2html(tea).replace('<ol>', '<ol class="big">') + '<p style="margin-top:10px;color:#5F6269">A working spreadsheet version of this template is free at firsttonne.com/tools.</p>')
 dil_html = md2html(dil).replace('<ol>', '<ol class="big">')
 pdfs['diligence-quick-list'] = doc('Toolkit, Tool 3', 'Diligence <em>quick list</em>', 'Twelve questions that separate<br>a scale-up story from a plan', dil_html)
 pdfs['ai-tool-map'] = doc('Toolkit, Tool 4', 'AI tool map <em>by stage</em>', 'Where AI helps scale-up,<br>and where it misleads', md2html(ai))
@@ -140,7 +140,7 @@ for h, t in items:
     elif h in ('What has to be true', 'Evidence for each'):
         for i in range(1, 6): d.add_paragraph(f'Assumption {i}: ')
     else: d.add_paragraph('')
-d.add_paragraph('Free to copy and use. From First of a Kind by Teshiele Devprasad, free to read at teshiele.com/read').runs[0].font.size = Pt(8)
+d.add_paragraph('Free to copy and use. From First of a Kind by Teshiele Devprasad, free to read at firsttonne.com/read').runs[0].font.size = Pt(8)
 d.save(f'{OUT}/first-of-a-kind_decision-paper.docx')
 
 # ---- TEA starter template, working spreadsheet ----
@@ -165,7 +165,7 @@ lines = ['TEA starter template · First of a Kind, Toolkit Tool 1', '',
  '2. Scale capital with the six-tenths rule only for screening (Ch 10), and label it a Class 5 estimate.',
  '3. Update the TEA at every gate. A TEA that hasn\'t changed since the pitch deck is a brochure.', '',
  'Simplifications: one main product, costs per tonne, capital recovered with a capital recovery factor (no tax, no inflation, no working capital). Good for screening and comparing cases, not for a bankable model.', '',
- 'Free to copy and use. From First of a Kind by Teshiele Devprasad, free to read at teshiele.com/read']
+ 'Free to copy and use. From First of a Kind by Teshiele Devprasad, free to read at firsttonne.com/read']
 for i, t in enumerate(lines, 1):
     c = rm.cell(i, 1, t); c.alignment = Alignment(wrap_text=True)
     if i == 1: c.font = Font(bold=True, size=14)

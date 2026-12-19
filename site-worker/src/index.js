@@ -7,10 +7,10 @@ import { isJobsPath, jobsPage } from './jobs.js';
 
 const HOME = 'firsttonne.com';
 
-// Old and spare domains that forward to firsttonne.com, path kept.
+// Old and spare domains that forward to firsttonne.com, path kept. teshiele.com left this list on 19 Dec 2026:
+// Tesh is reusing that domain for something else.
 const FORWARD_HOSTS = new Set([
   'www.firsttonne.com',
-  'teshiele.com', 'www.teshiele.com',
   'firstton.com', 'www.firstton.com',
   'scalewrightadvisory.com', 'www.scalewrightadvisory.com',
 ]);
