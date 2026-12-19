@@ -74,15 +74,16 @@
    "url": "https://www.hse.gov.uk/comah/sragtech/caseflixboroug74.htm"
   },
   {
-   "title": "The Flixborough disaster: report of the court of inquiry",
-   "publisher": "IChemE (reproduced)",
+   "title": "The Flixborough Disaster: Report of the Court of Inquiry",
+   "publisher": "Court of Inquiry, Department of Employment (HMSO), reproduced by IChemE",
    "date": "1975",
    "url": "https://www.icheme.org/media/17752/the-flixborough-disaster-report-of-the-court-of-inquiry.pdf"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The plant was running at scale; a rushed modification put a new, unreviewed piece of design into it.",
  "metrics": {
-  "fatalities": 28
+  "fatalities": 28,
+  "note": "Read from the Court of Inquiry's own report, 19 Dec 2026, which is already cited here: the figures below are the report's, not trade reporting's. DEATHS 28, all on site, and the report states that nobody outside the works was killed; 36 others on site injured, and the police casualty bureau recorded 53 people off site with hundreds more minor injuries not recorded. DAMAGE OFF SITE IS COUNTED IN BUILDINGS AND NOT IN MONEY: a preliminary survey counted 1,821 houses and 167 shops and factories damaged to some degree, including 72 of 79 houses in Flixborough, 73 of 77 in Amcotts, 644 of 756 in Burton-upon-Stather and 786 in Scunthorpe. NO TOTAL COST OF THE DAMAGE IS STATED ANYWHERE IN THE REPORT, so none is coded. THE ONE MONEY FIGURE IS THE BUILD, NOT THE LOSS: Phase 2 cost \"some GBP 15m\" and was completed in 1972, taking the works from about 20,000 tons a year of caprolactam to about 70,000. It is left in pounds and not converted, because the report gives no exchange date, and it is NOT coded as a plant cost because it is the cost of the expansion rather than of the plant that failed. The report states no quantity of cyclohexane released and no plant inventory, so the release cannot be sized from it. THE SEQUENCE IS THE PART WORTH CARRYING, AND IT IS FIVE DAYS LONG: Reactor No. 5 showed a crack on the evening of 27 March 1974, the 20-inch bypass around it was completed by the evening of 29 March, the reactor was lifted out at about 2 am on 30 March, and the plant was back on stream by about 4 am on 1 April - a modification designed, built and commissioned in under three days. The explosion followed on 1 June 1974 at about 4.53 pm, two months later. Nypro was formed in 1964 and production began in 1967. Normal operation was at least 8.8 kg/cm2 and about 155 C with safety valves set at 11 kg/cm2; on the morning of 1 June pressure reached about 9.2 kg/cm2. The hydraulic thrust on the bellows at working pressure was about 38 tonnes against an axial stiffness of 2,800 to 3,300 lbf/in, which is the whole mechanical case in two numbers. The explosion was estimated at roughly 15 to 45 tons of TNT equivalent, a range the report does not narrow. The hearings opened on 9 September 1974 and ran 70 days. The report states no output figure, so whether the works ever reached its 70,000 ton design is not answerable from it and nameplate is left out."
  }
 }
