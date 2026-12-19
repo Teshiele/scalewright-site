@@ -1,0 +1,553 @@
+{
+ "family": "aerosols-and-propellants",
+ "title": "Aerosol and propellant filling",
+ "challenge": "Fill a pressurised product with a flammable propellant to a delivered-dose specification.",
+ "industries": [
+  "personal care and household aerosols",
+  "pharmaceutical inhalers",
+  "coatings and technical sprays",
+  "food aerosols",
+  "medical and wound sprays"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "An aerosol plant is the only kind in this library that ships its own pressure vessel to a consumer, and the dose is delivered by a valve rather than by an operator. **THE RULING OF THE FAMILY IS THAT THE ROUTES WHICH MAKE ALMOST EVERY AEROSOL PUBLISH NO RATE AND NO TOLERANCE, WHILE THE ONE ROUTE THAT PUBLISHES BOTH A YIELD AND A CONSISTENCY COMPARISON IS AN ABANDONED PHARMACEUTICAL APPLICATION.** Cold filling and pressure filling are each described only well enough to say what is wrong with them; the single published line rate in the family, 15 to 30 containers a minute, belongs to a piece of ultrasonic equipment, and the single published yield, above 90 per cent, belongs to an inhaler process that was given up. A plant choosing between these routes can read in detail the two it will probably not use and must take the two it will from a machine builder.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "cold-fill-chilled-charge",
+   "name": "Cold filling: chill the product and pour the propellant in open",
+   "summary": "The concentrate and the liquefied propellant are both chilled below the propellant's boiling point, poured into an open can, and the valve is crimped on afterwards, so the can is never pressurised during the fill.",
+   "unit_ops": [
+    "concentrate compounding",
+    "refrigeration of concentrate and propellant",
+    "open-can product charge",
+    "open-can propellant charge",
+    "valve placement and crimping",
+    "warm-water bath test",
+    "weight check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The older of the two general-purpose routes and still used for non-aqueous products. **NO PATENT READ FOR THIS FAMILY CLAIMS IT** - it appears only in the background of the pressure-filling patent that replaces it.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 4,
+    "note": "**THE INCUMBENT IS KNOWN ONLY THROUGH ITS REPLACEMENT'S COMPLAINT, THE NINTH TIME THIS LIBRARY HAS FOUND THAT PATTERN.** US 2,641,399 describes cold filling in order to say what is wrong with it - with an aqueous product \"the product freezes and the mixing of the product and the propellant is prevented\", and a siphon tube cannot be pushed into frozen contents - and it publishes NO chill temperature, NO pour rate, NO propellant loss to evaporation and NO cycle time for the route it is arguing against. What a plant must add is refrigeration and a cold room; the number nobody publishes is how much propellant boils off between the chiller and the crimper, which is both the material loss and the flammable atmosphere."
+   },
+   "strengths": [
+    "The can is open and at atmospheric pressure during the fill, so the filling head is simple and the valve is crimped on a container that has never been pressurised",
+    "Propellant and concentrate can be dosed by volume into an open can, which suits very small runs and development work",
+    "No gassing head, no stem seal and no vacuum step, so there is less to go wrong mechanically than in any pressure route"
+   ],
+   "watch_outs": [
+    "The route is unsuitable for aqueous products: US 2,641,399 states plainly that the product freezes and then will not mix with the propellant",
+    "Every open surface of chilled propellant is evaporating into the room, and no document read quantifies the loss",
+    "Moisture from room air condenses and freezes on cold cans and cold product, and the record names icing without measuring it",
+    "**NO SOURCE READ GIVES A CHILL TEMPERATURE FOR THIS ROUTE**, so the central setpoint of the incumbent process has no published value"
+   ],
+   "failure_modes": [
+    "Aqueous concentrate freezes in the can and the propellant sits on top unmixed, giving a pack that sprays propellant first and product later",
+    "Water ice from condensation enters the can and later blocks the valve or corrodes the seam",
+    "Propellant boil-off builds a flammable atmosphere at the filling line, which is a room hazard rather than a product defect",
+    "Fill weight drifts because chilled liquid density changes with temperature and the dose is volumetric"
+   ],
+   "control": "Concentrate and propellant temperature, can temperature, and net weight after crimping. Treat net weight as the only real check: nothing upstream of the scale measures what stayed in the can.",
+   "safety": "A cold room holding open vessels of liquefied flammable propellant. The flammable atmosphere is the dominant hazard and it is created by the process rather than by a fault. Oxygen displacement and cold-surface contact are secondary.",
+   "first_tests": [
+    "Weigh propellant into the chiller and weigh the finished cans, because no record read publishes the boil-off between them",
+    "Run the actual concentrate cold before buying refrigeration: if it is aqueous, this route is already ruled out",
+    "Measure condensation on a cold can over a full shift in the humidity the plant really has"
+   ],
+   "patents": {
+    "note": "Expired. The route itself is not claimed anywhere read; the only document that describes it is the one that replaces it, so the freedom-to-operate question for cold filling is about the equipment, not the method.",
+    "examples": [
+     {
+      "number": "US 2,641,399",
+      "title": "Method for charging liquid products and volatile propellants into pressure containers",
+      "assignee": "Carter Products, Inc.",
+      "year": 1953,
+      "url": "https://patents.google.com/patent/US2641399"
+     }
+    ]
+   },
+   "sources": [
+    "us2641399"
+   ]
+  },
+  {
+   "id": "pressure-fill-through-the-valve",
+   "name": "Pressure filling: crimp the valve first, then push propellant through it",
+   "summary": "Concentrate is dosed into the open can, the valve is crimped on, the air is drawn out and liquefied propellant is forced through the valve stem under pressure into the sealed can.",
+   "unit_ops": [
+    "concentrate charge",
+    "valve placement",
+    "crimping",
+    "evacuation",
+    "through-the-valve propellant charge",
+    "warm-water bath test",
+    "weight check",
+    "actuator fitting"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The general-purpose route for aqueous and non-aqueous products alike, and the one the gassing and inhaler patents below all build on.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 3,
+    "note": "**THE ONE PUBLISHED EVACUATION FIGURE IN THE FAMILY COMES FROM A 1953 PATENT AND IT IS A DEEP VACUUM: the can is evacuated \"for instance 1 inch of mercury absolute\", which is about 3.4 kPa.** The same document gives product at roughly 100 to 200 psi gauge and propellant at about 200 to 400 psi gauge, with a propellant vapour pressure of about 40 psi gauge at a 70 to 72 F room. What a plant must add is a crimper, a vacuum station and a gassing head; the figure a plant most needs - **how long the propellant charge takes, and therefore the line rate** - is not in any general-purpose document read."
+   },
+   "strengths": [
+    "Aqueous products can be filled, which cold filling cannot do",
+    "The can is sealed before any propellant enters, so propellant is only ever inside a closed container",
+    "The propellant charge is metered into a sealed can, so dose accuracy does not depend on an open-air pour"
+   ],
+   "watch_outs": [
+    "The propellant has to pass the valve stem and gasket, and the same geometry that seals the pack in service resists the fill",
+    "Air left in the can after evacuation becomes permanent headspace pressure and changes the spray through life",
+    "**NO GENERAL-PURPOSE SOURCE READ STATES A CHARGE TIME OR A LINE RATE**, so the route that makes most aerosols publishes no throughput"
+   ],
+   "failure_modes": [
+    "Incomplete evacuation leaves air in the can and the delivered dose drifts over the pack's life",
+    "The valve gasket is deformed by the gassing head and the pack weeps at the stem afterwards",
+    "Crimp dimensions drift and the pack fails the bath test downstream, after the propellant is already inside",
+    "Propellant forces its way between the gasket and the side of the valve stem, which US 7,730,911 names in its own words for a standard valve"
+   ],
+   "control": "Vacuum reached before gassing, propellant charge weight, crimp height and crimp diameter, and the warm-bath test. The crimp is the control point because it is the last thing that can be adjusted before the can is pressurised.",
+   "safety": "Liquefied flammable propellant under a few hundred psi in a line that ends at a consumable container. A deflagration risk exists wherever propellant leaks at the gassing head, and the warm-water bath is a deliberate overpressure test on a filled can.",
+   "first_tests": [
+    "Measure the vacuum actually reached at line speed, not at rest",
+    "Time one propellant charge on the real valve, because the valve, not the pump, sets the rate",
+    "Run crimp height and diameter as a capability study before any production trial"
+   ],
+   "patents": {
+    "note": "Expired. The underlying method is long out of patent; current filings sit on the fill head, the stem seal and the valve rather than on the route.",
+    "examples": [
+     {
+      "number": "US 2,641,399",
+      "title": "Method for charging liquid products and volatile propellants into pressure containers",
+      "assignee": "Carter Products, Inc.",
+      "year": 1953,
+      "url": "https://patents.google.com/patent/US2641399"
+     },
+     {
+      "number": "US 3,336,720",
+      "title": "Method of and apparatus for filling aerosol containers",
+      "assignee": "Egon Johann Honisch (individual inventor)",
+      "year": 1967,
+      "url": "https://patents.google.com/patent/US3336720A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us2641399",
+    "us3336720"
+   ]
+  },
+  {
+   "id": "concurrent-product-and-propellant-charge",
+   "name": "Charge product and propellant together into the same can",
+   "summary": "Product and propellant are introduced into the pressure-tight can at the same time, the propellant starting after the product has begun and ending before it finishes, so the two mix as they enter and the product never freezes.",
+   "unit_ops": [
+    "can evacuation",
+    "simultaneous product and propellant charge",
+    "overlap timing",
+    "valve seal",
+    "bath test",
+    "weight check"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Claimed in 1953 and expired since 1970; described as a way of filling aqueous products that cold filling cannot handle.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 3,
+    "note": "**THE ONLY WORKED FIGURE IN THE DOCUMENT IS A TRIGGER POINT, NOT A QUANTITY: the propellant starts when the can reaches \"about 22 inches of mercury absolute\" or when about half the product charge has entered.** Everything else is a range - product 100 to 200 psi gauge, propellant 200 to 400, an optional product preheat to about 90 F, a gas-generator heater at about 250 F - and the ratio of product to propellant is given only as \"at least several times as great\". **NO FILL WEIGHT AND NO PROPELLANT VOLUME IS PRINTED ANYWHERE**, so the route cannot be sized from its own patent."
+   },
+   "strengths": [
+    "Mixing happens during the charge, so no separate agitation or shaking step is needed to disperse the propellant",
+    "An aqueous product can be filled without chilling it to the point where it freezes",
+    "The overlap can be triggered off a pressure reading the line already takes"
+   ],
+   "watch_outs": [
+    "The overlap is specified as a pressure or a fraction of the charge and never as a time, so it cannot be set from a timer",
+    "Two charges running at once means two sources of weight error in the same can",
+    "The route is old and thinly documented: one patent, one trigger figure, and no worked example of a finished pack"
+   ],
+   "failure_modes": [
+    "The overlap starts too late and the product has already stratified, giving the same unmixed pack the cold route produces",
+    "Either charge runs long and the can is over-filled, with no way to correct it once sealed",
+    "The propellant line entrains product back up it when the two pressures cross"
+   ],
+   "control": "Can pressure during the charge, the overlap trigger, and both charge weights. The patent's own control variable is can pressure, which is why a plant copying it needs a pressure reading on every head rather than on the manifold.",
+   "safety": "Flammable propellant at up to about 400 psi gauge entering a can that already holds product, with a heated gas generator at about 250 F in the same system. Heat and flammable liquid in one skid is the hazard to design out.",
+   "first_tests": [
+    "Prove the overlap trigger on the real product, because the pressure at which half the product has entered depends on its viscosity",
+    "Weigh both charges separately on the same can before trusting a combined net weight",
+    "Check for back-flow into the propellant line at the crossover"
+   ],
+   "patents": {
+    "note": "Expired since 1970. The method claim is free; nothing read suggests a live filing on concurrent charging.",
+    "examples": [
+     {
+      "number": "US 2,641,399",
+      "title": "Method for charging liquid products and volatile propellants into pressure containers",
+      "assignee": "Carter Products, Inc.",
+      "year": 1953,
+      "url": "https://patents.google.com/patent/US2641399"
+     }
+    ]
+   },
+   "sources": [
+    "us2641399"
+   ]
+  },
+  {
+   "id": "ultrasonic-gassing-soluble-propellant",
+   "name": "Ultrasonic gassing with carbon dioxide or nitrous oxide",
+   "summary": "A soluble gas is charged through the valve into an aqueous product while an ultrasonic horn agitates the contents, so the gas dissolves in seconds instead of needing a long shake or a repeated charge.",
+   "unit_ops": [
+    "concentrate charge",
+    "valve crimping",
+    "through-the-valve gas charge",
+    "ultrasonic agitation during charge",
+    "weight check",
+    "bath test"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Equipment route from a filling-machine builder; the patent names its own power supply and converter by model rather than naming a plant.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 3,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY THAT PUBLISHES A THROUGHPUT, AND IT IS PER HEAD: 15 to 30 containers a minute through the valve.** It is also the only one with a worked charge: a 12 oz container of 70 per cent isopropyl alcohol took a 7 g carbon dioxide charge through the valve in 1.5 seconds at 20 kHz with thorough saturation. Supply conditions are 70 F at 350 psi gauge for carbon dioxide and typically the same for nitrous oxide; charges run 50 to 550 cc into containers of 2 to 20 oz; the horn works at 20 to 100 kilocycles on a Branson 187 P 1500 W supply with a Branson 803 converter. **AND THE NUMBER THAT WOULD JUSTIFY THE EQUIPMENT IS MISSING: no reject rate, no fill-weight tolerance and no comparison against gassing without the horn.**"
+   },
+   "strengths": [
+    "A soluble gas replaces a liquefied flammable propellant, which removes the dominant fire hazard from the pack",
+    "The one published rate in this family belongs to this route: 15 to 30 containers a minute per head",
+    "Saturation happens during the charge, so the long post-fill shake that soluble-gas packs otherwise need is avoided"
+   ],
+   "watch_outs": [
+    "Carbon dioxide and nitrous oxide packs lose pressure as they empty, which the route does not address and the patent does not measure",
+    "The ultrasonic horn is specified over a five-fold frequency range, 20 to 100 kilocycles, with only the bottom of that range worked",
+    "**NO REJECT RATE AND NO FILL TOLERANCE IS PUBLISHED**, so the case for the equipment rests on a single saturation claim",
+    "The named power supply and converter are a vendor's own models; treat the equipment list as a vendor specification rather than a process requirement"
+   ],
+   "failure_modes": [
+    "The product is saturated at the valve and not in the body of the can, so the pack sprays gas-rich then gas-poor",
+    "Cavitation from the horn heats or shears a sensitive product, which the record never tests",
+    "A charge that does not dissolve stays as headspace gas and the pack behaves like a compressed-gas pack with a short life"
+   ],
+   "control": "Gas charge weight, horn frequency and dwell, and product temperature. The patent's own evidence is a saturation observation rather than a measurement, so a plant should define its own dissolved-gas check.",
+   "safety": "High-pressure gas at 350 psi gauge rather than a flammable liquid, which is the point of the route. Nitrous oxide is an oxidiser and an anaesthetic, so leak detection matters for reasons unrelated to fire.",
+   "first_tests": [
+    "Measure dissolved gas at the top and the bottom of a filled can, because uniform saturation is the route's whole claim",
+    "Spray a pack down to empty and record how the delivered dose falls as pressure drops",
+    "Run the horn on the real product and check for heating or shear damage"
+   ],
+   "patents": {
+    "note": "Expired, fee related, with an anticipated expiration of 2009. The claims cover ultrasonic agitation during a through-the-valve gas charge; the route is now free, and the equipment named in it is a vendor's own.",
+    "examples": [
+     {
+      "number": "US 4,999,976",
+      "title": "Means and method for ultrasonic gassing of aerosols",
+      "assignee": "Kartridg Pak Co. (now BWI KartridgPak Co.)",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US4999976"
+     }
+    ]
+   },
+   "sources": [
+    "us4999976"
+   ]
+  },
+  {
+   "id": "bag-on-valve-barrier-pack",
+   "name": "Bag-on-valve: product in a welded bag, propellant outside it",
+   "summary": "A laminate bag is welded to the valve, product is filled through the valve stem into the bag and the propellant is charged into the can around the bag, so the two never touch and the pack sprays in any orientation.",
+   "unit_ops": [
+    "bag and valve assembly",
+    "valve crimping",
+    "propellant charge into the can annulus",
+    "product charge through the stem into the bag",
+    "stem position locking",
+    "bath test",
+    "weight check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The barrier route behind saline sprays, wound sprays and preservative-free sprays; the patent is a valve maker's and was granted in 2010.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 5,
+    "note": "**A PATENT WHOSE WHOLE SUBJECT IS FILLING PUBLISHES NO FILLING NUMBER: there is no pressure, no temperature, no fill weight, no propellant quantity, no vacuum level, no cycle time, no line rate and no leak-test figure anywhere in it.** The only process-related dimensions are geometric - sealing surfaces \"at an angle of twenty degrees to the vertical\" and two spring-loaded slides \"for example positions one hundred and eighty degrees apart\". What a plant must add is bag welding, a separate propellant charge into the annulus and a stem-locking fill head, and not one of those has a published setpoint."
+   },
+   "strengths": [
+    "Product and propellant never meet, so a preservative-free or oxygen-sensitive product can be sprayed",
+    "The pack sprays upside down and empties almost completely, which no conventional dip-tube pack does",
+    "Nitrogen can replace a flammable propellant because the gas never has to dissolve in the product"
+   ],
+   "watch_outs": [
+    "**THE PATENT NAMES ITS OWN WORST FAILURE AND LEAVES IT UNMEASURED:** with a standard valve, propellant \"also can force its way between gasket 21 and the side of valve stem 15\", which puts propellant inside the bag",
+    "The stem must be held precisely during the fill, because without locking \"the stem position can fluctuate under the pressure of product entering the valve stem\"",
+    "The bag is a welded laminate and its weld is a quality attribute nobody in this family quantifies",
+    "Filling through a stem into a bag is slower than filling an open can, and no rate is published for either side of that comparison"
+   ],
+   "failure_modes": [
+    "Propellant passes the stem gasket and enters the bag, contaminating a product whose selling point is that it contains no propellant",
+    "The bag weld fails under the annulus pressure and the pack empties into itself",
+    "The stem shifts during the product charge and the fill weight misses",
+    "The bag folds against the valve and the last portion of product cannot be expelled, the opposite of the route's own claim"
+   ],
+   "control": "Stem position during the fill, propellant charge weight into the annulus, product weight into the bag, and the bath test. Two separate charges mean two separate weight checks; a single net weight hides which side is wrong.",
+   "safety": "Propellant pressurised in the annulus around a polymer bag holding the product. Nitrogen use removes the fire case and introduces an asphyxiation case in a filling room.",
+   "first_tests": [
+    "Test for propellant inside the bag on the real valve, since the patent names that leak path itself",
+    "Weigh the annulus charge and the bag charge separately",
+    "Empty a pack inverted and weigh the residue, because complete evacuation is the route's main claim"
+   ],
+   "patents": {
+    "note": "Expired, fee related, with an adjusted expiration of 2024. The claims are on the fill head and the stem lock rather than on the bag pack itself, and valve geometry in this field is densely filed - check the valve, not the route.",
+    "examples": [
+     {
+      "number": "US 7,730,911 B2",
+      "title": "Means and method for filling bag-on-valve aerosol barrier packs",
+      "assignee": "Precision Valve Corp. / Deutsche Praezisions-Ventil GmbH",
+      "year": 2010,
+      "url": "https://patents.google.com/patent/US7730911"
+     }
+    ]
+   },
+   "sources": [
+    "us7730911"
+   ]
+  },
+  {
+   "id": "two-stage-concentrate-then-propellant-mdi",
+   "name": "Two-stage inhaler filling: concentrate first, propellant second",
+   "summary": "A drug concentrate is compounded in one vessel, dosed into the can or the valve, and the liquefied propellant is added as a second charge, which is the conventional route for a pressurised inhaler.",
+   "unit_ops": [
+    "drug micronisation",
+    "concentrate compounding",
+    "concentrate charge",
+    "valve crimping",
+    "propellant charge",
+    "leak test",
+    "quarantine hold",
+    "spray and dose testing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The conventional inhaler route, described in the background of the single-vessel patent that replaces it.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 8,
+    "note": "**THE INCUMBENT IS AGAIN KNOWN THROUGH ITS CHALLENGER, AND HERE THE CHALLENGER MEASURED IT: fine-particle results for the two-stage route ran 57.2 to 124 per cent of target against 91.5 to 101 per cent for the single-vessel route.** That is a published consistency comparison, which almost nothing in this library has, and it is the only quantitative statement about the two-stage route in any document read. Its named defect is physical rather than chemical: the background states that the two-stage method \"resulted in particle size growth of the drug while the concentrate was being filled\"."
+   },
+   "strengths": [
+    "It is the established route and the one most existing inhaler plants are built around",
+    "Concentrate can be made, tested and held before any propellant is committed to it",
+    "The two charges can be separated in time, so a propellant shortage does not stop compounding"
+   ],
+   "watch_outs": [
+    "**THE DRUG GROWS DURING THE FILL**: the one document that measures this route reports particle size growth while the concentrate is being filled",
+    "Its fine-particle spread, 57.2 to 124 per cent, is more than twice as wide as the single-vessel route's",
+    "Nothing read publishes a batch size, a yield or a loss figure for the two-stage route itself"
+   ],
+   "failure_modes": [
+    "Particle growth between compounding and filling, so the delivered fine-particle dose drifts across a batch",
+    "Concentrate settles in the holding vessel and the first and last cans of a batch differ",
+    "The second charge is made against a can whose first charge was already out of specification"
+   ],
+   "control": "Particle size of the drug substance, concentrate uniformity, and fine-particle dose on cans taken from the start, the middle and the end of the batch. Sampling position is the control, because the defect is a drift rather than a shift.",
+   "safety": "Micronised drug powder in an inhalation plant, flammable or high-vapour-pressure propellant, and a pressurised compounding vessel. Containment and fire are separate cases that share a room.",
+   "first_tests": [
+    "Measure the drug's particle size before and after the concentrate fill, which is where the published defect sits",
+    "Pull cans from the beginning, middle and end of one batch and compare fine-particle dose",
+    "Record the concentrate hold time and test whether it changes the result"
+   ],
+   "patents": {
+    "note": "The route is described in the background of an abandoned application and is not claimed by it. Inhaler filling is heavily filed on valves, actuators and formulations rather than on this sequence.",
+    "examples": [
+     {
+      "number": "US 2004/0042973 A1",
+      "title": "Process for producing metered dose inhaler formulations",
+      "assignee": "Schering Corp. (now Merck Sharp and Dohme LLC)",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/US20040042973A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20040042973"
+   ]
+  },
+  {
+   "id": "single-vessel-one-stage-mdi-fill",
+   "name": "Single-vessel inhaler filling: compound everything, then fill once",
+   "summary": "Drug, surfactant, alcohol and propellant are mixed in one pressurised compounding vessel and the finished formulation is filled through the valve in a single charge, so the drug never sits in a concentrate waiting to be filled.",
+   "unit_ops": [
+    "drug micronisation",
+    "alcohol premix and homogenisation",
+    "chilled single-vessel compounding under pressure",
+    "nitrogen flush",
+    "one-stage through-the-valve fill",
+    "crimping",
+    "leak test",
+    "quarantine hold",
+    "spray and dose testing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "An abandoned application from a pharmaceutical company; the route is described with worked batches rather than with a named plant.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 4,
+    "note": "**THE RICHEST PROCESS RECORD IN THE FAMILY BY A WIDE MARGIN, AND THE ONLY ONE THAT REPORTS A YIELD: above 90 per cent, against up to about 30 per cent loss without the vapour addition.** The window is specified end to end: compounding room at or below 70 F and at or below 60 per cent relative humidity, premix cooled to 0 plus or minus 5 C, a nitrogen-flushed system chilled to about minus 20 C with recorded vessel temperatures of minus 11.1, minus 12.5 and minus 13.3 C, a compounding vessel rated to at least 100 psig with a safety valve and held at 30 to 40 psi, a propellant vessel filled to about 25 per cent of capacity and vaporised at about 70 psi, and a fill stage at at least 30 psi. **AND THE RECOVERY RULE IS THE ONE NOBODY ELSE WRITES DOWN: leftover active above 0.5 per cent of the batch charge is re-added rather than written off.**"
+   },
+   "strengths": [
+    "**IT PUBLISHES A MEASURED CONSISTENCY GAIN, WHICH IS RARE ANYWHERE IN THIS LIBRARY: fine-particle results of 91.5 to 101 per cent against 57.2 to 124 per cent for the two-stage route**",
+    "The drug never waits in a concentrate, so \"the particle size growth of the drug on manufacturing/filling is eliminated\" in the document's own words",
+    "Yield above 90 per cent against up to about 30 per cent loss without the vapour addition, which is a direct material saving",
+    "The whole window is published: temperatures, pressures, humidity, flush time, homogenisation time and fill weights"
+   ],
+   "watch_outs": [
+    "The application is ABANDONED, so the detail is free to read and the route carries no proprietor to ask",
+    "One printed temperature is \"0 plus or minus 100 C\", which is almost certainly a typographical error for plus or minus 10 C; recorded, not corrected",
+    "Everything after compounding depends on holding a chilled, pressurised vessel, so a cooling failure spoils a whole batch rather than a few cans",
+    "The leak test is one can in 500, which is a sampling plan rather than a hundred per cent check"
+   ],
+   "failure_modes": [
+    "The vessel warms and the formulation flashes, taking propellant and dose with it",
+    "Moisture enters above 60 per cent relative humidity and the suspension changes before it is filled",
+    "A can passes a 1-in-500 leak test and the batch still contains leakers",
+    "The alcohol rinse recovers less than the process assumes and the batch is under-dosed"
+   ],
+   "control": "Vessel temperature and pressure, room temperature and humidity, homogenisation time, nitrogen flush, crimp height 5.7 plus or minus 0.1 mm and crimp diameter 17.7 plus or minus 0.1 mm, fill weight about 16 g plus or minus 0.3 g into a 15 ml can, and ten cans taken from the beginning, middle and end of the batch. **A LAGGERING HOLD OF AT LEAST TEN DAYS SITS BETWEEN FILLING AND RELEASE, WHICH IS A SCHEDULING CONSTRAINT RATHER THAN A SETPOINT.**",
+   "safety": "A pressurised compounding vessel rated to at least 100 psig with a safety valve, a chilled flammable alcohol and propellant system, micronised drug in an inhalation facility, and a leak test that warms filled cans in a 55 to 60 C bath for 5 to 10 minutes.",
+   "first_tests": [
+    "Reproduce the chilled vessel temperature at the plant's real ambient, because the published window is narrow and the recorded values sit below the target",
+    "Measure fine-particle dose at 0, 3.5, 24 and 48 hour holds as the document does, since that is where the two routes separate",
+    "Weigh the alcohol rinse recovery before assuming the 0.5 per cent re-addition rule applies",
+    "Check crimp height and diameter capability against plus or minus 0.1 mm before any batch"
+   ],
+   "patents": {
+    "note": "ABANDONED, which is the familiar pattern in this library - the most detailed document in a family is often the one that was given up. The claims are to a single-vessel process for inhaler formulations; the detail is readable and the route is unencumbered by this filing.",
+    "examples": [
+     {
+      "number": "US 2004/0042973 A1",
+      "title": "Process for producing metered dose inhaler formulations",
+      "assignee": "Schering Corp. (now Merck Sharp and Dohme LLC)",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/US20040042973A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "us20040042973"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Your product is aqueous and you are filling a general-purpose consumer aerosol",
+   "prefer": "pressure-fill-through-the-valve",
+   "why": "Cold filling is ruled out in writing for aqueous product - US 2,641,399 says it freezes and then will not mix - and pressure filling is the route every later document in this family builds on. Budget for a crimper, a vacuum station and a gassing head, and expect to get your line rate from the machine builder rather than from any public record."
+  },
+  {
+   "if": "You want to take the flammable propellant out of the pack entirely",
+   "prefer": "ultrasonic-gassing-soluble-propellant",
+   "why": "It is the only route here that both replaces the liquefied propellant with a soluble gas and publishes a rate: 15 to 30 containers a minute per head, with a worked 7 g carbon dioxide charge in 1.5 seconds. Test the delivered dose from full to empty yourself, because a soluble-gas pack loses pressure as it empties and the patent never measures it."
+  },
+  {
+   "if": "The product cannot touch the propellant - preservative-free, oxygen-sensitive or a wound spray",
+   "prefer": "bag-on-valve-barrier-pack",
+   "why": "It is the only route that keeps them apart and it sprays inverted. Go in knowing the patent names its own leak path: propellant can force its way between the gasket and the valve stem, and no document read measures how often."
+  },
+  {
+   "if": "You are filling a pressurised inhaler and dose consistency decides the product",
+   "prefer": "single-vessel-one-stage-mdi-fill",
+   "why": "It is the only route in this family with a published consistency comparison - fine-particle results of 91.5 to 101 per cent against 57.2 to 124 for the conventional two-stage route - plus a yield above 90 per cent and a fully specified window. Plan the ten-day laggering hold into the schedule before you plan the line."
+  },
+  {
+   "if": "You are making development batches or very small runs of a non-aqueous product",
+   "prefer": "cold-fill-chilled-charge",
+   "why": "The can is open at atmospheric pressure, the equipment is the simplest here and volumes can be dosed by hand. Weigh propellant in and cans out from the first trial, because no source read publishes how much boils off between the chiller and the crimper, and that loss is also the flammable atmosphere in the room."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A line rate for any general-purpose aerosol filling route",
+   "why_thin": "**THE ONLY THROUGHPUT FIGURE IN THE FAMILY, 15 TO 30 CONTAINERS A MINUTE PER HEAD, BELONGS TO AN ULTRASONIC GASSING ATTACHMENT RATHER THAN TO A FILLING ROUTE.** Cold filling, pressure filling, concurrent charging and bag-on-valve publish no rate at all, and the bag-on-valve patent - whose entire subject is a filling machine - publishes no time of any kind. A plant cannot size a line, a crimper or a bath from any public document read for this family.",
+   "source": "us4999976"
+  },
+  {
+   "idea": "Propellant loss between the chiller and the crimper on a cold-fill line",
+   "why_thin": "The document that describes cold filling describes it in order to replace it, and it names freezing and siphon-tube trouble without measuring either. **NO SOURCE READ GIVES A CHILL TEMPERATURE, A POUR RATE OR AN EVAPORATION LOSS**, so the incumbent route's material balance and its room hazard are the same missing number.",
+   "source": "us2641399"
+  },
+  {
+   "idea": "A measured leak rate at the valve stem during pressure filling",
+   "why_thin": "**THE BAG-ON-VALVE PATENT NAMES THE LEAK PATH IN ITS OWN WORDS - propellant \"can force its way between gasket 21 and the side of valve stem 15\" - AND THEN PUBLISHES NO FREQUENCY, NO QUANTITY AND NO TEST.** The only leak check anywhere in the family is a pharmaceutical sampling plan, one can in 500 warmed in a 55 to 60 C bath for 5 to 10 minutes, which is a release test rather than a process measurement.",
+   "source": "us7730911"
+  },
+  {
+   "idea": "Energy per thousand cans",
+   "why_thin": "**THE ELEVENTH FAMILY RUNNING WITH NO ENERGY FIGURE, and here it is specific: refrigeration to about minus 20 C, a compounding vessel held under pressure, a nitrogen flush of about fifteen minutes and a warm-water bath are all energy-dominated duties, and not one document read states a consumption for any of them.**",
+   "source": "us20040042973"
+  },
+  {
+   "idea": "What a changeover costs on an aerosol line",
+   "why_thin": "**THE SEVENTH FAMILY IN A ROW WITH NO CHANGEOVER FIGURE**, and an aerosol line changes propellant, product, can size, valve and actuator. No source read gives a purge volume, a setup loss, a first-pass yield or a time for any of those changes, although the propellant purge is both a material loss and a flammable release.",
+   "source": "us4999976"
+  },
+  {
+   "idea": "Delivered dose from full to empty for a soluble-gas pack",
+   "why_thin": "Carbon dioxide and nitrous oxide packs lose pressure as they are used, which is the known weakness of replacing a liquefied propellant. The ultrasonic gassing patent demonstrates saturation at the fill and says nothing about the spray at ten per cent remaining, so the route's own trade-off is unmeasured in its defining document.",
+   "source": "us4999976"
+  }
+ ],
+ "source_list": {
+  "us2641399": {
+   "title": "Method for charging liquid products and volatile propellants into pressure containers (US 2,641,399)",
+   "publisher": "Carter Products, Inc., via Google Patents",
+   "year": 1953,
+   "date": "1953-06-09",
+   "url": "https://patents.google.com/patent/US2641399"
+  },
+  "us3336720": {
+   "title": "Method of and apparatus for filling aerosol containers (US 3,336,720)",
+   "publisher": "Egon Johann Honisch (individual inventor), via Google Patents",
+   "year": 1967,
+   "date": "1967-08-22",
+   "url": "https://patents.google.com/patent/US3336720A/en"
+  },
+  "us4999976": {
+   "title": "Means and method for ultrasonic gassing of aerosols (US 4,999,976)",
+   "publisher": "Kartridg Pak Co., now BWI KartridgPak Co., via Google Patents",
+   "year": 1991,
+   "date": "1991-03-19",
+   "url": "https://patents.google.com/patent/US4999976"
+  },
+  "us20040042973": {
+   "title": "Process for producing metered dose inhaler formulations (US 2004/0042973 A1)",
+   "publisher": "Schering Corp., now Merck Sharp and Dohme LLC, via Google Patents",
+   "year": 2004,
+   "date": "2004-03-04",
+   "url": "https://patents.google.com/patent/US20040042973A1/en"
+  },
+  "us7730911": {
+   "title": "Means and method for filling bag-on-valve aerosol barrier packs (US 7,730,911 B2)",
+   "publisher": "Precision Valve Corp. and Deutsche Praezisions-Ventil GmbH, via Google Patents",
+   "year": 2010,
+   "date": "2010-06-08",
+   "url": "https://patents.google.com/patent/US7730911"
+  }
+ }
+}
