@@ -7,7 +7,9 @@
    "country": "India",
    "sector": "food-ag",
    "why": "HELD: FAILS THE NAMED-SITE TEST, the LARS failure again. AgFunderNews of 15 December 2025 gives the location only as 'Gujarat, India', which is a state and not a site, and gives NO capacity in litres or tonnes and no plant-specific investment. Its COO calls it a 'first-of-its-kind precision fermentation facility at this scale'. Initial operations expected in the second half of 2026 with a controlled ramp into 2027. A later run should look for an Indian regulatory or state-industry filing that names the district or town; everything else about the project is published.",
-   "source": "https://agfundernews.com/perfect-day-says-gujarat-facility-on-track-for-2026-start-2027-ramp-up-for-recombinant-whey-protein"
+   "source": "https://agfundernews.com/perfect-day-says-gujarat-facility-on-track-for-2026-start-2027-ramp-up-for-recombinant-whey-protein",
+   "checked": "2026-12-19",
+   "blocked": "FAILS THE NAMED-SITE TEST. Two dated sources were read in full and neither names the site, the city or the district. Perfect Day's own release of 30 November 2022 names only the acquired company, Sterling Biotech Limited, and places its India team in Gujarat, Karnataka and Tamil Nadu, with no facility location, no capacity and no cost. AgFunderNews of 15 December 2025 gives initial operations in the second half of 2026 and a controlled ramp into 2027, and again no city and no capacity. A state is not a named site and lat/lon cannot be coded without inferring one, so the plant stays a candidate until a source prints the site."
   },
   {
    "name": "GW-level perovskite module production line (Extreme Energy / Extreme Electric Solar)",
@@ -39,7 +41,9 @@
    "country": "Israel",
    "sector": "food-ag",
    "why": "REJECTED 19 Dec 2026: NO NAMED SITE ANYWHERE. The company's own PR Newswire release of 17 January 2024 says only that 'the facility allows Imagindairy access to production at more than 100,000 liters of fermentation capacity' and gives no town and no country for it, placing only the company itself in Haifa, Israel. It also says the lines were ACQUIRED AND OPERATED rather than built, which fails the first-commercial-plant test as well. A COMPANY'S OWN RELEASE CAN NAME A CAPACITY AND WITHHOLD THE PLANT, and 100,000 litres of acquired capacity is a tolling arrangement described as a facility.",
-   "source": "https://www.greenqueen.com.hk/?p=70292"
+   "source": "https://www.greenqueen.com.hk/?p=70292",
+   "checked": "2026-12-19",
+   "blocked": "FAILS THE NAMED-SITE TEST AND MAY NOT BE A PLANT OF ITS OWN. The company's own release of 17 January 2024 says the production lines are newly owned with more than 100,000 litres of fermentation capacity and a planned tripling within one to two years, and DOES NOT SAY WHERE THEY ARE - the dateline is San Francisco and Haifa and the location of the lines is never stated. No cost, no output quantity and no start date; the FDA GRAS no-questions letter is the only dated regulatory fact. Needs a source that names the site before it can be added."
   }
  ]
 }
