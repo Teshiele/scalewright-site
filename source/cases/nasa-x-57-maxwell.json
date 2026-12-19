@@ -1,0 +1,134 @@
+{
+ "slug": "nasa-x-57-maxwell",
+ "title": "X-57 Maxwell: a $40 million demonstrator that cost $87 million and never flew",
+ "org": "NASA, Aeronautics Research Mission Directorate, with Electric Power Systems and other contractors",
+ "tech": "All-electric distributed propulsion on a modified light twin aircraft, built as a flight demonstrator",
+ "sector": "mobility",
+ "country": "United States",
+ "years": "2016-2023",
+ "stage": "lab",
+ "gate": "A",
+ "gates_at_risk": [
+  "B"
+ ],
+ "outcome": "shut-down",
+ "failures": [
+  "scale-physics",
+  "unit-economics",
+  "partner",
+  "leadership",
+  "what-went-right"
+ ],
+ "roles": [
+  "engineer",
+  "scientist",
+  "policy",
+  "board"
+ ],
+ "topics": [
+  "money",
+  "team",
+  "safety"
+ ],
+ "summary": "NASA set out in 2016 to fly an all-electric aircraft, the X-57 Maxwell, built by modifying an Italian Tecnam P2006T in four steps: a baseline flight, then electric motors and batteries, then an optimised wing with wingtip motors, then distributed electric propulsion for high lift. The first estimate was $40 million and all four modifications were to be demonstrated by December 2020. By August 2022, $87 million had been spent against a budget of $99 million through FY2023, with another $64 million needed to finish by 2027. NASA's own Inspector General put the cause not in the physics but in the contracting and the organisation: a fixed-price contract awarded to a contractor with little systems-engineering experience, insufficient NASA oversight and staffing, no design standards for the electric motor, no fee incentive for on-time delivery, and integration complexity that had been underestimated. Battery packs warmed up during discharge and were redesigned; electromagnetic interference during integration was fixed with filters; the cruise motor controllers reached 98 per cent efficiency and the propellers turned under electric power on the ground. In June 2023 NASA announced that operations would close by September 2023 without a first flight, and the fourth modification - the distributed propulsion that was the point of the aircraft - was dropped. What the programme delivered was knowledge: airworthiness process shared with regulators, and technical publications on batteries, electromagnetic interference and motor controller design.",
+ "timeline": [
+  [
+   "FY2015-2018",
+   "The planned development period. The project is estimated at $40 million in 2016, with all four modifications to be demonstrated by December 2020."
+  ],
+  [
+   "May 2018",
+   "The planned date for the first flight of Modification II, the configuration with electric motors and batteries."
+  ],
+  [
+   "Through 2020-2022",
+   "Lithium-ion battery packs are found to warm up during discharge with a risk of overheating; the redesigned system is shown to stay within safe limits. Electromagnetic interference affects onboard systems during integration and is fixed with filters. Cruise motor controllers reach 98 per cent efficiency and pass thermal testing; the propellers turn under electric power in ground testing."
+  ],
+  [
+   "August 2022",
+   "$87 million has been incurred, against a total budget of $99 million through FY2023. Finishing by 2027 would need about another $64 million."
+  ],
+  [
+   "17 May 2023",
+   "NASA's Office of Inspector General publishes IG-23-014 on the agency's electrified aircraft propulsion efforts, naming the fixed-price contract, the contractor's systems-engineering inexperience, insufficient NASA oversight and staffing, the absence of design standards for the motor, the lack of a fee incentive for on-time delivery, and underestimated integration complexity."
+  ],
+  [
+   "23 June 2023",
+   "NASA announces that X-57 operations will close by September 2023, citing several challenges to safe flight including late mechanical issues and a shortage of critical components, and that the closure will not include a first flight."
+  ],
+  [
+   "September 2023",
+   "Operations end. Modification IV, the distributed electric propulsion the aircraft existed to demonstrate, is dropped. The aircraft never flies under electric power."
+  ]
+ ],
+ "lessons": [
+  "A demonstrator's budget is an estimate of integration work, not of components: this one's cost more than doubled while the individual pieces - motors, controllers, propellers - largely worked.",
+  "A fixed-price contract does not transfer risk to a contractor who cannot carry it; NASA's own audit names the contractor's lack of systems-engineering experience as a cause, and the agency paid for it anyway.",
+  "A contract with no fee incentive for on-time delivery buys no schedule, and an eighteen-month programme that ran seven years is what that looks like.",
+  "Where no design standard exists for a component, somebody has to write the airworthiness case before the component can fly, and that work belongs in the schedule from the start.",
+  "Thin oversight staffing on the customer's side is a programme risk in its own right, not an economy.",
+  "A demonstrator can produce real knowledge and still fail: the publications, the airworthiness process and the battery findings all survived an aircraft that never left the ground.",
+  "Dropping the last modification drops the hypothesis: an electric aircraft that never flew distributed propulsion tested nothing about distributed propulsion.",
+  "Deciding not to spend another $64 million to finish is a defensible gate decision; the failure was the seven years that led to it, not the stop."
+ ],
+ "questions": [
+  "Is our cost estimate an estimate of the integration work, or an estimate of the parts list?",
+  "Does the contractor we are about to hold to a fixed price have the systems-engineering capability to carry that risk, and what happens to us if they do not?",
+  "Does our contract pay anyone anything for being on time?",
+  "Which components in our design have no applicable standard, and who is writing the case that they are safe?",
+  "How many of our own people are on this programme, and is that number set by the work or by the budget line?",
+  "If we never get to the final configuration, what have we actually learned, and is it worth what we are about to spend?",
+  "What are the kill criteria for this demonstrator, and were they written down when the money was approved?"
+ ],
+ "lesson": "A demonstrator's budget is an estimate of integration work, not of components: this one's cost more than doubled while the individual pieces largely worked, and the aircraft never flew.",
+ "chapters": [
+  2,
+  4,
+  10
+ ],
+ "tools": [
+  "decision-paper",
+  "diligence",
+  "scorecard"
+ ],
+ "keywords": [
+  "X-57",
+  "X-57 Maxwell",
+  "NASA",
+  "electric aircraft",
+  "distributed electric propulsion",
+  "electrified aircraft propulsion",
+  "flight demonstrator",
+  "Tecnam P2006T",
+  "systems engineering",
+  "fixed-price contract",
+  "airworthiness",
+  "lithium-ion battery",
+  "electromagnetic interference",
+  "cost overrun",
+  "programme termination"
+ ],
+ "sources": [
+  {
+   "title": "NASA's Electrified Aircraft Propulsion Research and Development Efforts (IG-23-014)",
+   "publisher": "Office of Inspector General, National Aeronautics and Space Administration",
+   "date": "2023-05-17",
+   "url": "https://oig.nasa.gov/wp-content/uploads/2023/12/ig-23-014.pdf"
+  },
+  {
+   "title": "X-57 Project Creates Paths Toward Electric Aviation",
+   "publisher": "NASA",
+   "date": "2023-06-23",
+   "url": "https://www.nasa.gov/feature/x-57-project-creates-paths-toward-electric-aviation"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "A gate A case about the honest list of what changes with scale. Every individual subsystem worked or was made to work, and the programme still failed, because the integration of those subsystems into a flyable aircraft had been estimated at $40 million and seven years later had consumed $87 million without a flight. The audit that explains it is about contracting, oversight and standards rather than about electric propulsion.",
+ "metrics": {
+  "cost_plan_usd_m": 40,
+  "cost_final_usd_m": 87,
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "THE PROJECT WAS TERMINATED, NOT FINISHED, so the $87 million is money spent when it stopped rather than a final cost, and NO cost_growth_pct is coded although the Inspector General states the cost will be about 150 per cent more than originally estimated. Figures as printed in IG-23-014: a first estimate of $40 million in 2016; $87 million incurred as of August 2022; a total budget of $99 million through FY2023; about another $64 million needed to finish by 2027, which NASA judged not justified. Schedule: development planned for FY2015 to FY2018 with all four modifications demonstrated by December 2020, and the Modification II first flight scheduled for May 2018 and never made, so NO delay_years is coded - there was no actual start of operation to measure against. nameplate is coded not-built because the demonstrator never flew. The report's figures for the separate Electrified Powertrain Flight Demonstration project - a budget of $445.6 million for FY2020 to FY2027, a preliminary life-cycle estimate of $311.8 million to $469.4 million, contracts of $179 million to GE and $74.3 million to magniX, and an estimated 247-day delay with a $40 million overrun of which NASA would share $20 million - belong to that project and are NOT part of this case's cost. No headcount, no battery energy and no aircraft mass figure is published in either source."
+ }
+}
