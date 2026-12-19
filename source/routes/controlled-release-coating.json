@@ -1,0 +1,476 @@
+{
+ "family": "controlled-release-coating",
+ "title": "Controlled-release coating",
+ "challenge": "Make a dose come out slowly, or late, or at a steady rate, by putting a barrier around it that behaves the same way in every tablet of every lot.",
+ "industries": [
+  "pharma",
+  "nutraceuticals",
+  "animal-health"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A release profile is a product claim, and in this family the claim is carried by a film a few tens of micrometres thick or by a hole under a millimetre wide. Both are made in the last unit before packing, after the active has already been bought and compressed, so a barrier that is wrong writes off a finished lot rather than a batch of intermediate. The published practice also makes an uncomfortable point about moving from a laboratory machine to a production one: Langner's group reports that the sensible method is to prove the film thickness on small lots and then interrupt the larger run as soon as that thickness is reached, which is an admission that the recipe does not carry across by itself.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "aqueous-dispersion-wurster-coat",
+   "name": "Aqueous polymer dispersion in a Wurster fluid bed",
+   "summary": "Pellets or granules are fluidised and sprayed from below through a Wurster insert with a water-borne polymer dispersion, then held warm so the latex particles knit into a continuous film.",
+   "unit_ops": [
+    "fluidise",
+    "bottom spray",
+    "dry in bed",
+    "temper"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard route for extended-release pellets filled into capsules or compressed into tablets; Langner's laboratory lots used a Glatt GPCG 1.1 with a Wurster inlet.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "Water carries the polymer, so the heat duty is the water duty: almost all the energy goes into evaporating the carrier rather than into the film. Solids handled: pellets 0.2 to 1.5 mm.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No solvent inventory and no solvent recovery",
+    "Film thickness tracks the sprayed amount closely enough to be watched during the run",
+    "The widest body of published practice of any route here"
+   ],
+   "watch_outs": [
+    "A latex film is not finished when the spraying stops: Langner tempered pellets for one hour at 30 C in a tray dryer, and an undertempered film keeps changing in the pack",
+    "Souza measured actual mass gains of 4.1 to 10.6 per cent against a theoretical 11 per cent, so the charged amount is not the applied amount",
+    "Process air was raised through the run, 40 to 60 cubic metres an hour, as the bed grew heavier"
+   ],
+   "failure_modes": [
+    "Film that keeps knitting in storage, so release drifts between release testing and shelf life",
+    "Agglomeration when the droplet dries too slowly and two pellets touch while tacky",
+    "Spray drying in flight when the droplet dries before it lands, giving a porous film that releases early"
+   ],
+   "control": [
+    "Langner reports film thickness as the thing to control, reaching 16.1 micrometres at the highest polymer content, with median particle size grown to 232.2 micrometres; the paper suggests proving thickness on laboratory lots and then stopping the larger run once that thickness is seen",
+    "Spray nozzle 1.0 mm, cap at 2.5 marks, lower cylinder 20 mm above the bottom plate (Langner)",
+    "Souza ran two inlet air temperatures, 55 and 65 C, with a 60 C centre point, at 2.0 bar absolute atomisation and 5.4 to 6.6 g a minute"
+   ],
+   "safety": [
+    "Water-borne, so no flammable atmosphere in the bed; the hazard is dust from the uncoated cores and the filter",
+    "A bed of fine organic cores is a combustible dust and the filter shake is the moment it is airborne"
+   ],
+   "patents": {
+    "note": "The polymer dispersions themselves are long-established and sold as catalogue products; the live estate here sits in equipment and in particular release profiles rather than in the method.",
+    "examples": []
+   },
+   "first_tests": [
+    "Coat three lots at different polymer contents, as Langner did at 6.5, 10.5 and 16.1 per cent, and measure film thickness on each",
+    "Hold half of each lot untempered and release-test both, which separates film knitting from formulation",
+    "Weigh the bed before and after and compare the mass gain with the amount charged"
+   ],
+   "sources": [
+    "langner-2024",
+    "souza-2014"
+   ]
+  },
+  {
+   "id": "organic-solvent-film-coat",
+   "name": "Polymer dissolved in organic solvent",
+   "summary": "The same film polymers are dissolved rather than dispersed, sprayed, and the solvent driven off, so the film forms as the solvent leaves instead of by latex knitting.",
+   "unit_ops": [
+    "dissolve polymer",
+    "spray",
+    "evaporate solvent",
+    "recover or abate solvent"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Still used where a polymer has no water-borne form, or where the core cannot meet water.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "A solvent plant brings its own recovery or abatement train, which is a second plant beside the coater. Solids handled: pellets and tablets.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "The film is finished when the solvent has left, so there is no tempering step and no knitting in storage",
+    "Suits cores that water would dissolve or hydrolyse"
+   ],
+   "watch_outs": [
+    "Residual solvent becomes a specification of its own on every lot",
+    "The whole bed is a flammable atmosphere while spraying",
+    "Recovery or abatement is usually the larger half of the capital"
+   ],
+   "failure_modes": [
+    "Residual solvent above specification, which is found after the lot is made",
+    "Ignition in the bed",
+    "Film porosity left behind by fast solvent loss"
+   ],
+   "control": [
+    "Measure residual solvent on every lot, not on a sample of lots",
+    "Inert the bed and prove the oxygen reading before spraying"
+   ],
+   "safety": [
+    "Solvent and fine organic dust together: inerting is not optional and the oxygen reading is the permit to spray",
+    "Static in a fluid bed is the ignition source to design out"
+   ],
+   "patents": {
+    "note": "Method long in the public domain; the obstacles are regulatory and environmental rather than patent.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run the oxygen trace for a whole lot before trusting an inerting arrangement",
+    "Hold lots for three months and re-test residual solvent"
+   ],
+   "sources": [
+    "langner-2024"
+   ]
+  },
+  {
+   "id": "elementary-osmotic-pump",
+   "name": "Elementary osmotic pump with a drilled orifice",
+   "summary": "A core of drug and an osmotic agent is coated with a water-permeable but solute-tight membrane and a single orifice is drilled through it; water drawn in pushes saturated solution out at a near-constant rate.",
+   "unit_ops": [
+    "compress core",
+    "coat membrane",
+    "drill orifice",
+    "inspect and reject"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Almoshari describes the elementary pump as the base of the family, with the orifice in the sub-millimetre range cut by a 10.6 micrometre CO2 laser beam.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "The release rate is set by the membrane and the orifice, not by the formulation, so the drilling step is a release-rate step and belongs under the same control as the coating. Solids handled: tablet cores.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "Release is near zero-order and largely independent of stomach contents and of pH",
+    "The two things that set the rate, membrane and orifice, are both measurable on the finished tablet"
+   ],
+   "watch_outs": [
+    "Almoshari gives the optimum orifice as 600 micrometres to 1 mm, and the elementary pump section 0.5 to 1.5 mm, so the published window is itself wide and each product must find its own",
+    "Zero-order delivery arrives late: the same review states a half-hour to one-hour lag before continuous delivery begins",
+    "A film defect is a dose dump rather than a cosmetic fault"
+   ],
+   "failure_modes": [
+    "Orifice drifting in diameter across a long run, which moves the release rate with it",
+    "Membrane defects, which the review names as a risk where the coating process performs poorly",
+    "Drilling through the membrane into the core"
+   ],
+   "control": [
+    "Measure orifice diameter on a sample from every tray, not every lot",
+    "Drill, then release-test, then re-drill at a second diameter on the same coated cores to separate membrane from orifice"
+   ],
+   "safety": [
+    "A focused laser and a moving tablet track: the guards and the interlocks are the design, and dust in the beam path is both a fire risk and a drift source"
+   ],
+   "patents": {
+    "note": "Drilling equipment and the tricks that keep the laser out of the core have been patented repeatedly; both verified examples are now expired, so the method is free to practise while specific release profiles may not be.",
+    "examples": [
+     {
+      "number": "US6809288B2",
+      "title": "Laser drilling system and method",
+      "assignee": "Osmotica Corp (now listed to Acella Pharmaceuticals LLC and Osmotica Pharmaceutical Corp)",
+      "year": "2004",
+      "url": "https://patents.google.com/patent/US6809288B2/en"
+     },
+     {
+      "number": "US7011850B2",
+      "title": "Dosage forms having a barrier layer to laser ablation",
+      "assignee": "Alza Corp",
+      "year": "2006",
+      "url": "https://patents.google.com/patent/US7011850B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Drill one tray at three diameters inside the published window and release-test each",
+    "Hold back the undrilled coated cores from every development lot, so a later question about the membrane can be answered without making more"
+   ],
+   "sources": [
+    "almoshari-2022"
+   ]
+  },
+  {
+   "id": "push-pull-osmotic-pump",
+   "name": "Push-pull bilayer osmotic pump",
+   "summary": "A bilayer core puts the drug in one layer and a swelling push layer behind it inside the same membrane, so a poorly soluble drug is expelled as a suspension rather than a solution.",
+   "unit_ops": [
+    "compress bilayer core",
+    "coat membrane",
+    "drill orifice on the drug face",
+    "inspect and orient"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Almoshari gives the split as 60 to 80 per cent of the tablet for the drug compartment and 20 to 40 per cent for the osmotic compartment, with carbopol at 20 to 40 per cent in the push layer.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 93,
+    "note": "Every tablet must be drilled on the correct face, so orientation becomes a unit of its own between coating and drilling. Solids handled: bilayer tablet cores.",
+    "waste_typical": 2
+   },
+   "strengths": [
+    "Carries drugs that will not dissolve enough for an elementary pump",
+    "Keeps the near-constant release of the family"
+   ],
+   "watch_outs": [
+    "The same review calls the drilling technique complicated and the system's price high",
+    "Two layers mean two blends, two feeders and a layer-mass control on top of everything the elementary pump needs",
+    "Drilling the wrong face delivers the push layer"
+   ],
+   "failure_modes": [
+    "Face misidentified at drilling, which is a silent failure until release testing",
+    "Layer separation at the interface",
+    "Push layer swelling pressure splitting the membrane instead of pushing through the orifice"
+   ],
+   "control": [
+    "Measure layer mass separately during the compression run, not only total tablet mass",
+    "Image every tablet at the drilling stage rather than sampling"
+   ],
+   "safety": [
+    "As the elementary pump, with the added trap that a mis-oriented tablet looks finished"
+   ],
+   "patents": {
+    "note": "The bilayer arrangement and its drilling are the most heavily patented part of this family; the two verified examples above are both expired.",
+    "examples": []
+   },
+   "first_tests": [
+    "Compress twenty bilayer cores, split them, and weigh each layer",
+    "Run the orientation step with deliberately mixed faces and count what the inspection stage catches"
+   ],
+   "sources": [
+    "almoshari-2022"
+   ]
+  },
+  {
+   "id": "controlled-porosity-osmotic",
+   "name": "Controlled-porosity membrane, no drilling",
+   "summary": "Water-soluble pore formers are blended into the membrane so that the orifices form by themselves when the tablet meets water, which removes the drilling step altogether.",
+   "unit_ops": [
+    "compress core",
+    "coat membrane with pore former",
+    "dry"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Almoshari reports pore formers such as sorbitol, urea and sodium chloride, with materials able to produce 5 to 95 per cent pores and pore sizes of 10 to 100 micrometres described as beneficial.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "Removing the laser removes a whole machine, an inspection stage and a reject stream; what replaces it is a membrane recipe that has to be right. Solids handled: tablet cores.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No laser, no orientation and no drilled-tablet inspection",
+    "The release path is spread over the whole surface rather than one hole, so a single defect matters less"
+   ],
+   "watch_outs": [
+    "The published pore window is extremely wide, 5 to 95 per cent, which means the review is describing what is possible rather than what to use",
+    "Pore formation now depends on the coating uniformity across the batch rather than on a measurable hole",
+    "No orifice to measure means no cheap release-rate check on the finished tablet"
+   ],
+   "failure_modes": [
+    "Membrane that leaches too fast and releases early",
+    "Pore former segregating in the coating liquid",
+    "Batch-to-batch release drift with no single dimension to blame"
+   ],
+   "control": [
+    "Release-test more tablets per lot than a drilled pump needs, because there is no dimensional surrogate",
+    "Section coated tablets and look at the pores rather than inferring them"
+   ],
+   "safety": [
+    "Water-borne coating, so the bed hazards of the first route apply and nothing else"
+   ],
+   "patents": {
+    "note": "Specific pore-former systems appear in the patent record; nothing was verified for this family, so nothing is listed.",
+    "examples": []
+   },
+   "first_tests": [
+    "Coat one core lot at three pore-former levels and release-test each",
+    "Take tablets from the top and bottom of the bed in the same lot and compare them"
+   ],
+   "sources": [
+    "almoshari-2022"
+   ]
+  },
+  {
+   "id": "hot-melt-coating",
+   "name": "Hot-melt coating with a lipid or wax",
+   "summary": "A molten lipid is sprayed onto warm cores and sets on contact, so there is no carrier to evaporate and no drying duty at all.",
+   "unit_ops": [
+    "melt and hold",
+    "spray hot",
+    "solidify",
+    "condition"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for taste masking and for moisture barriers where a water-borne film would wet the core.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "No solvent and no water, so the energy goes into keeping the line hot rather than into drying; the nozzle and every line to it must stay above the melting point. Solids handled: pellets and granules.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No drying step, so the shortest route in this family",
+    "Nothing to evaporate means nothing to recover or abate",
+    "Suits cores that must not meet water"
+   ],
+   "watch_outs": [
+    "The whole liquid path is a heated path and a cold spot becomes a blockage",
+    "Lipids change crystal form after coating, so the film can keep changing for weeks",
+    "Release is sensitive to the body temperature of the bed in a way a polymer film is not"
+   ],
+   "failure_modes": [
+    "Nozzle blockage mid-lot",
+    "Release drift as the lipid recrystallises in the pack",
+    "Soft agglomerates where the bed ran too warm"
+   ],
+   "control": [
+    "Trace every heated line and alarm on the coldest point, not the setpoint",
+    "Condition lots deliberately and release-test at intervals until the profile stops moving"
+   ],
+   "safety": [
+    "Hot liquid at height in a fluidised bed; burns rather than fire are the main hazard, with the dust risk of the cores unchanged"
+   ],
+   "patents": {
+    "note": "Equipment for heated spraying is patented by its builders; nothing verified, so nothing listed.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a lot and hold samples for eight weeks, release-testing weekly, before believing any profile",
+    "Map the line temperature with the melt flowing, not with the line empty"
+   ],
+   "sources": [
+    "langner-2024"
+   ]
+  },
+  {
+   "id": "press-coated-core-in-tablet",
+   "name": "Press-coated core in a tablet",
+   "summary": "A finished core is centred in a die and a second powder is compressed around it, so the barrier is a compressed layer rather than a sprayed film.",
+   "unit_ops": [
+    "compress core",
+    "centre core in die",
+    "compress outer layer"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Used for delayed release and for separating two incompatible drugs in one tablet.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "The barrier is made on a press rather than in a coater, so a site with tabletting already has the machine and needs the tooling and the core-placing head. Solids handled: tablet cores and powder.",
+    "waste_typical": 1
+   },
+   "strengths": [
+    "No liquid, no drying and no film knitting",
+    "Barrier thickness is set by mass, which a press already measures",
+    "Two incompatible materials can share one tablet"
+   ],
+   "watch_outs": [
+    "Core centring is the whole problem: an off-centre core gives a thin wall on one side and releases there first",
+    "Press output falls well below plain tabletting because of the placing step",
+    "The compressed barrier is not as tight as a sprayed film, so delays are shorter"
+   ],
+   "failure_modes": [
+    "Off-centre core, which looks like a normal tablet",
+    "Capping between the core and the outer layer",
+    "Core crushed during the outer compression"
+   ],
+   "control": [
+    "Section tablets from across the run and measure wall thickness on both sides",
+    "Weigh core and finished tablet separately so the outer mass is known per tablet"
+   ],
+   "safety": [
+    "A press hazard rather than a coating hazard: dust containment at the die and the usual noise and trapping points"
+   ],
+   "patents": {
+    "note": "Press-coating tooling and core-placing arrangements are patented by press builders; nothing verified, so nothing listed.",
+    "examples": []
+   },
+   "first_tests": [
+    "Make one lot and section fifty tablets to get a wall-thickness distribution, not a mean",
+    "Deliberately offset the placing head and learn what the release profile does"
+   ],
+   "sources": [
+    "almoshari-2022"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The core cannot meet water",
+   "prefer": "hot-melt-coating or organic-solvent-film-coat",
+   "why": "Both avoid an aqueous carrier; the melt route avoids a solvent train as well."
+  },
+  {
+   "if": "A near-constant rate is the product claim",
+   "prefer": "elementary-osmotic-pump",
+   "why": "Membrane and orifice set the rate, and both can be measured on the finished tablet."
+  },
+  {
+   "if": "The drug is poorly soluble and a constant rate is still wanted",
+   "prefer": "push-pull-osmotic-pump",
+   "why": "The push layer expels a suspension, which a solution-based pump cannot do."
+  },
+  {
+   "if": "A laser and its inspection stage are out of reach",
+   "prefer": "controlled-porosity-osmotic",
+   "why": "Pore formers make the openings in water and remove the drilling unit entirely."
+  },
+  {
+   "if": "The site already runs tabletting and has no coater",
+   "prefer": "press-coated-core-in-tablet",
+   "why": "The barrier is compressed, so the existing press and new tooling replace a coating suite."
+  },
+  {
+   "if": "The product is an extended-release pellet for a capsule",
+   "prefer": "aqueous-dispersion-wurster-coat",
+   "why": "It is the route with the widest published practice and the clearest in-run thickness check."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "No published test says when a latex film has finished knitting. Langner tempered for one hour at 30 C and Souza held pellets in the bed for five minutes after spraying, with no curing step reported at all - a difference of more than an order of magnitude in thermal history, with no stated way to tell which a given film needs.",
+   "why_thin": "Curing conditions are reported as what the authors did, not as what the film required, and neither paper measures the end point directly.",
+   "source": "langner-2024"
+  },
+  {
+   "idea": "The gap between charged and applied polymer is published and unexplained. Souza measured 4.1 to 10.6 per cent actual mass gain against a theoretical 11 per cent, so between a tenth and two thirds of the polymer did not end up on the pellets, and the paper does not account for where it went.",
+   "why_thin": "Losses to the filter, to the walls and to spray drying in flight are not separated in any of the sources read.",
+   "source": "souza-2014"
+  },
+  {
+   "idea": "The published orifice and pore windows are too wide to design from. Almoshari gives 600 micrometres to 1 mm in one section and 0.5 to 1.5 mm in another for the same orifice, and 5 to 95 per cent for pore formers, which describes what has been done rather than what to do.",
+   "why_thin": "A comprehensive review collects every reported value; nobody publishes the narrow window a particular product settled on.",
+   "source": "almoshari-2022"
+  },
+  {
+   "idea": "One review calls these systems easy to formulate, operate and set up at size, and in its own tables calls the push-pull drilling technique complicated and the system expensive. Both statements are in the same paper.",
+   "why_thin": "Introductions summarise the family's promise and tables record its practice; the two are rarely reconciled.",
+   "source": "almoshari-2022"
+  }
+ ],
+ "source_list": {
+  "langner-2024": {
+   "title": "Influence of Polymer Film Thickness on Drug Release from Fluidized Bed Coated Pellets and Intended Process and Product Control",
+   "publisher": "Pharmaceutics 16(10) 1307",
+   "year": "2024",
+   "url": "https://www.mdpi.com/1999-4923/16/10/1307"
+  },
+  "souza-2014": {
+   "title": "Film Coating of Nifedipine Extended Release Pellets in a Fluid Bed Coater with a Wurster Insert",
+   "publisher": "BioMed Research International 2014, article 520758",
+   "year": "2014",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3976946/"
+  },
+  "almoshari-2022": {
+   "title": "Osmotic Pump Drug Delivery Systems - A Comprehensive Review",
+   "publisher": "Pharmaceuticals 15(11) 1430",
+   "year": "2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9697821/"
+  }
+ }
+}
