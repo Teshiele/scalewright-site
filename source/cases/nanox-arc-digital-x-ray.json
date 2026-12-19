@@ -1,0 +1,130 @@
+{
+ "slug": "nanox-arc-digital-x-ray",
+ "title": "Nanox: a fifteen-thousand-unit plan and dozens of machines",
+ "org": "Nano-X Imaging Ltd.",
+ "tech": "A digital X-ray source built on silicon MEMS chips in place of a heated filament, used in the Nanox.ARC multi-source tomographic imaging system and sold on a pay-per-scan model",
+ "sector": "medtech",
+ "country": "Israel",
+ "years": "2019\u20132025",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "A",
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "unit-economics",
+  "market",
+  "financing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "Nano-X Imaging began operations on 3 September 2019 and by the end of 2025 had an accumulated deficit of 448.8 million dollars, a 2025 net loss of 75.0 million and, in its own words, \"dozens\" of Nanox.ARC systems produced. The 2022 annual report had carried a final deployment of 15,000 systems in its forward-looking statements. Both filings are worth reading together because what they do not contain is the same in each: no numeric specification of the digital X-ray source appears in either - no tube current, no voltage, no emitter count, no exposure time - and no cost or price per unit or per scan is stated anywhere, only a \"target price per scan\". The filings are candid about it. The 2025 report says manufacturing cost may be higher than expected and may not reach the low costs its models need, that scale-up may take longer than expected, that the source has not been tested over extended periods and that \"no meaningful data exists\" on long-term durability, safety and effectiveness, and that most deployed systems have not yet generated revenue. The business this depends on, Nanox Imaging Network, is described as a proof-of-concept phase with a small number of sites in various stages of setup.",
+ "timeline": [
+  [
+   "20 December 2018",
+   "Nano-X Imaging Ltd. is incorporated in Israel."
+  ],
+  [
+   "3 September 2019",
+   "Operations begin."
+  ],
+  [
+   "May 2020",
+   "A three-year manufacturing contract with FoxSemicon (FITI) is in place, alongside a Korean facility; no capacity figure is stated."
+  ],
+  [
+   "November 2021",
+   "Zebra (Nanox AI), USARAD and MDWEB are acquired."
+  ],
+  [
+   "Fiscal 2022",
+   "Net loss about 113.2 million dollars and operating cash outflow 43.4 million; the filing says \"we have produced several Nanox.ARC units\" and its forward-looking statements name a final deployment of 15,000 systems."
+  ],
+  [
+   "Fiscal 2023",
+   "Net loss 60.8 million dollars; accumulated deficit 320.2 million."
+  ],
+  [
+   "Fiscal 2024",
+   "Net loss 53.5 million dollars; accumulated deficit 373.7 million."
+  ],
+  [
+   "November 2025",
+   "Vaso Healthcare IT Corp., now Nanox Health IT Inc., is acquired."
+  ],
+  [
+   "31 December 2025",
+   "Net loss 75.0 million dollars; accumulated deficit 448.8 million; working capital 50.0 million against 64.7 a year earlier; \"dozens\" of systems produced to date and United States capital-expenditure distribution agreements for about 360 systems over the next two to three years."
+  ]
+ ],
+ "lessons": [
+  "A deployment number in a forward-looking statement is not a plan with a gate behind it. Fifteen thousand systems appeared in the 2022 annual report and dozens had been produced by the end of 2025, and nothing in either filing reconciles the two.",
+  "A pay-per-scan business moves the whole commercial risk onto utilisation, and the filing says plainly that most deployed systems have not yet generated revenue. The machine being installed is not the same event as the machine earning.",
+  "Durability is a gate B question and the filings answer it with an absence: the source \"has not been tested over extended periods of time\" and \"no meaningful data exists\" on long-term durability, safety and effectiveness - six years after operations began.",
+  "A cost model with no cost in it cannot be checked. Across two annual reports there is a target price per scan and no stated cost or price per unit or per scan, while the filing simultaneously warns that manufacturing cost may not reach the low costs its models need.",
+  "Four acquisitions in four years around a device that has not reached commercial-scale production is a change of business, not a scale-up of the original one, and a board should ask which of the two it is funding."
+ ],
+ "questions": [
+  "What is the measured life of our critical component, and over how many hours, at the largest build we have made?",
+  "What is our actual manufactured cost per unit today, and what does the cost model assume it falls to and on what evidence?",
+  "How many units have we produced, how many are installed, and how many are earning, as three separate numbers?",
+  "If our revenue depends on utilisation rather than on sale, what utilisation are installed units actually achieving?",
+  "Are the acquisitions we are making accelerating the core product, or replacing it as the business?"
+ ],
+ "chapters": [
+  3,
+  7,
+  12
+ ],
+ "sources": [
+  {
+   "title": "Form 20-F, annual report for the fiscal year ended 31 December 2025",
+   "publisher": "Nano-X Imaging Ltd., filed with the US Securities and Exchange Commission",
+   "date": "2026-01-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001795251/000121390026050191/ea0282652-20f_nanox.htm"
+  },
+  {
+   "title": "Form 20-F, annual report for the fiscal year ended 31 December 2022",
+   "publisher": "Nano-X Imaging Ltd., filed with the US Securities and Exchange Commission",
+   "date": "2023-01-01",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001795251/000121390023034133/f20f2022_nanoximaging.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "medical imaging",
+  "X-ray",
+  "cold cathode",
+  "MEMS",
+  "digital X-ray source",
+  "tomosynthesis",
+  "Nanox",
+  "Nanox.ARC",
+  "pay per scan",
+  "manufacturing cost",
+  "deployment",
+  "20-F"
+ ],
+ "lesson": "Fifteen thousand systems in the forward-looking statements, dozens produced, and no published specification for the source itself.",
+ "metrics": {
+  "nameplate": "partly",
+  "public_money": "no",
+  "note": "All figures are from the company's own Forms 20-F for fiscal 2022 and fiscal 2025; the date field on each source is the fiscal year end rather than a filing date, because the filing date was not visible in the text read. Incorporated 20 December 2018, operations began 3 September 2019. Net loss 75.0 million dollars in 2025, 53.5 in 2024, 60.8 in 2023 and about 113.2 in 2022. Accumulated deficit 448.8 million dollars at the end of 2025, 373.7 in 2024, 320.2 in 2023. Operating cash flow minus 40.8 million in 2025, minus 36.6 in 2024, minus 44.8 in 2023 and minus 43.4 in 2022. Working capital 50.0 million in 2025, 64.7 in 2024, 73.1 in 2023; shareholders' equity 139.7 million in 2025, 189.1 in 2024, 195.5 in 2023; 69,590,228 ordinary shares outstanding at 31 December 2025. A sales agreement of up to 100 million dollars had raised 46.1 million by the end of 2025. United States capital-expenditure distribution agreements cover about 360 systems over the next two to three years, against \"dozens\" produced to date and \"several\" units produced by the end of 2022, and a final deployment of 15,000 systems named in the 2022 forward-looking statements. NOT STATED IN EITHER FILING AS READ: revenue, cash balance, employee count, units installed, manufacturing capacity, any cost or price per unit or per scan, and any numeric specification of the source - no tube current, voltage, emitter count or exposure time. Nameplate is recorded as partly because systems are produced and deployed while the filing states that commercial-scale production has not been reached and that most deployed systems have not yet generated revenue. Money is in United States dollars as filed."
+ },
+ "tools": [
+  "checklists",
+  "diligence",
+  "tea"
+ ]
+}

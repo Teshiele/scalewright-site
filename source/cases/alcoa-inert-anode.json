@@ -1,0 +1,129 @@
+{
+ "slug": "alcoa-inert-anode",
+ "title": "Alcoa's inert anode: a pilot cell built before the metal met specification",
+ "org": "Alcoa Inc., under a cooperative agreement with the US Department of Energy",
+ "tech": "A non-consumable (inert) anode for aluminium smelting, replacing the carbon anode that is burnt away in the Hall-Heroult cell, together with a wetted drained cathode",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "1998\u20132001",
+ "stage": "pilot",
+ "gate": "A",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "scale-physics",
+  "quality",
+  "unit-economics",
+  "what-went-right"
+ ],
+ "roles": [
+  "scientist",
+  "engineer",
+  "cto-founder",
+  "policy"
+ ],
+ "topics": [
+  "money",
+  "customers"
+ ],
+ "summary": "The prize is one of the largest in industrial chemistry: take the carbon anode out of an aluminium cell and the cell stops making carbon dioxide and starts making oxygen. Alcoa's Phase III final report to the Department of Energy, covering August 1998 to July 2001, records a pilot cell designed for 1,000 to 5,000 amperes against commercial cells of 150,000 to 250,000, and the honest reading of it is that the programme built that pilot before gate A had been passed. The metal was the specification and the metal did not meet it: the proposed commercial limits are below 0.15 per cent iron, 0.03 per cent nickel and 0.10 per cent copper, and the best bench run reported about 0.26 per cent iron with iron and nickel above commercial levels in several runs. The anode wore too fast for the life it needed, the first pilot run lasted six hours and sludging stopped a proper current-efficiency measurement, and the cathode may not have been wetted by the aluminium at all. The energy case is real and was never in dispute - about 5.52 kilowatt-hours a pound against about 7.2 for a typical United States Hall cell - which is exactly what makes this case useful: an attractive number at the plant level does not pass a gate that asks what the customer will accept.",
+ "timeline": [
+  [
+   "August 1998",
+   "Phase III begins under cooperative agreement DE-FC07-98ID13666 with the Department of Energy's Idaho Operations Office."
+  ],
+  [
+   "Bench work",
+   "Cermet anodes run at about 60 and 120 amperes; one 265-hour test and one 120-hour prototype run in which 6 millimetres of anode diameter is lost. Current density reaches 0.33 to 0.5 amperes a square centimetre against a target of at least 0.8."
+  ],
+  [
+   "Anode connections",
+   "Cracks form around metal inserts; a spring-loaded mechanical connection runs 95 hours at bench scale and is carried to the pilot anodes, although the first pilot set still uses diffusion-welded connections."
+  ],
+  [
+   "Anode production",
+   "Seven anodes are made for the horizontal pilot run, four to install and three as spares. The 27 per cent copper composition is avoided because of corrosion."
+  ],
+  [
+   "First pilot run",
+   "Total cell voltage drop of 2.95 to 3.67 volts against a 3.8 volt target; current efficiency estimated at 78 to 87 per cent over six hours, with sludging preventing a full measurement, against 88 to 92 at bench and a target above 93."
+  ],
+  [
+   "Cathodes",
+   "Preliminary pilot results suggest the cement and the titanium diboride-graphite cathode may not have been well wetted by aluminium and may have partly oxidised during heat-up."
+  ],
+  [
+   "January 2001",
+   "A separate Department of Energy fact sheet on another developer's inert-anode ceramic reports no measured results and names a pilot-scale cell as the next step, which places the whole class, not just this programme, short of a demonstration."
+  ],
+  [
+   "July 2001",
+   "The Phase III period ends."
+  ],
+  [
+   "5 November 2001",
+   "The final technical progress report DOE/ID/13666-1 is issued, revised 7 May 2002."
+  ]
+ ],
+ "lessons": [
+  "Gate A asks whether a customer has seen a specification, and in a metals business the customer's specification is the metal. Alcoa's own proposed commercial limits were below 0.15 per cent iron, 0.03 per cent nickel and 0.10 per cent copper, and the best bench run was about 0.26 per cent iron - so the product was out of specification before any question of cells, anodes or capital arose.",
+  "An energy saving at the pot is not a cost model. About 5.52 kilowatt-hours a pound against about 7.2 is a large and genuine number, and the programme's own economics were 5 to 7 cents a pound of cash saving EXCLUDING CAPITAL, against a 25 per cent return target - so the figure that decides the project was the one left out.",
+  "A six-hour pilot run is a commissioning event, not a result. Current efficiency came out at 78 to 87 per cent and sludging stopped it being measured properly, while the bench numbers it was meant to confirm were 88 to 92 per cent. A pilot that cannot measure the thing the bench measured has moved the programme backwards.",
+  "Consumable life is a scale-up question and it was the binding one here: a target anode life of 1,000 days against a measured wear of about 0.62 to 1.8 centimetres a year, with 6 millimetres of diameter lost in 120 hours at 120 amperes. The report's own conclusion is that vertical plate anodes would wear out and destabilise the cell.",
+  "The cathode is the half nobody talks about. Preliminary pilot results suggest the aluminium may not have wetted the cathode and that it may have partly oxidised during heat-up, and the report calls cost-effective cathodes essential for industrial use and says a scale-up development programme is needed for them - a second unsolved problem inside the solution to the first."
+ ],
+ "questions": [
+  "What is our customer's specification for the product itself, written as numbers, and where does our best result sit against every line of it?",
+  "Does our cost case include capital, and what is the return when it does?",
+  "What is the required life of every consumable in the cell, and what is the measured life at the largest scale we have run?",
+  "Did the pilot measure the same quantities as the bench, to the same confidence, and if not, why not?",
+  "Which part of the system is a second unsolved problem that our main result depends on?"
+ ],
+ "chapters": [
+  3,
+  4,
+  10
+ ],
+ "sources": [
+  {
+   "title": "Phase III Advanced Anodes and Cathodes Utilized in Energy Efficient Aluminum Production Cells, final technical progress report (DOE/ID/13666-1, cooperative agreement DE-FC07-98ID13666)",
+   "publisher": "Alcoa Inc., for the US Department of Energy Idaho Operations Office (OSTI 794978)",
+   "date": "2001-11-05",
+   "url": "https://www.osti.gov/servlets/purl/794978"
+  },
+  {
+   "title": "Novel Ceramic Composition for Hall-Heroult Cell Anode Application, project fact sheet (Order I-AL-757)",
+   "publisher": "US Department of Energy, Office of Industrial Technologies, Energy Efficiency and Renewable Energy; developer Advanced Refractory Technologies, Inc.",
+   "date": "2001-01-01",
+   "url": "https://www1.eere.energy.gov/manufacturing/resources/aluminum/pdfs/advreftech.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "keywords": [
+  "aluminium",
+  "aluminum smelting",
+  "inert anode",
+  "Hall-Heroult",
+  "cermet",
+  "wetted drained cathode",
+  "Alcoa",
+  "Department of Energy",
+  "metal purity",
+  "anode wear",
+  "current efficiency",
+  "pilot cell"
+ ],
+ "lesson": "The energy case was real and the metal was out of specification, and the programme built a pilot cell anyway.",
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "All figures are from the Phase III final report DOE/ID/13666-1 of 5 November 2001, revised 7 May 2002, covering August 1998 to July 2001; no DOE or cost-share amount is stated in the text read, so no funding figure is coded. Pilot cell designed for 1,000 to 5,000 amperes against commercial cells of 150 to 250 kiloamperes; earlier cermet tests at about 60 and 120 amperes; one pilot module ran at 2.5 times nominal current. Current density 0.33 to 0.5 amperes a square centimetre at bench against a target of at least 0.8. First pilot run total voltage drop 2.95 to 3.67 volts against a 3.8 volt target. Current efficiency 78 to 87 per cent over six hours at pilot, sludging preventing a full measurement, against 88 to 92 at bench and a target above 93. Energy about 5.52 kilowatt-hours a pound against about 7.2 for a typical United States Hall cell, about 23 per cent at the pot and about 30 per cent overall; a smelting-energy target of 12.1 kilowatt-hours a kilogramme against a 15.8 baseline; Phase I cited 1.7 kilowatt-hours a pound of potential saving. Anode wear estimated at 1.8 centimetres a year, a bench anode at 0.62, and 6 millimetres of diameter lost in 120 hours at 120 amperes, against a target anode life of 1,000 days. Test durations 265 hours, 120 hours, up to 96 hours and 6 hours. Proposed commercial metal limits below 0.15 per cent iron, 0.03 per cent nickel and 0.10 per cent copper; best bench run about 0.26 per cent iron, 0.012 copper, 0.022 nickel, with iron and nickel above commercial levels in several runs; silver addition lowered copper. Anode plates 14 by 6 by 1 inch; a cermet prototype 15 centimetres in diameter by 20 high; a spring-loaded anode connection ran 95 hours. Phase I estimated 5 to 7 cents a pound of cash saving EXCLUDING CAPITAL against a 25 per cent return target, with industry-wide estimates of 440 million dollars a year, 0.22 quadrillion BTU a year and 6 million tons a year of carbon dioxide avoided directly - all of which are estimates, not results. Nameplate is recorded as not-built because no commercial cell was built; the report does not claim one and describes a commercial concept rather than a proven process. Money left in the report's own units and not converted. A second, contemporaneous Department of Energy fact sheet of January 2001 covers a DIFFERENT developer, Advanced Refractory Technologies, Inc., on the same problem, and is cited for the class-level picture rather than for Alcoa's cell: it reports no measured results, lists its final report as still to be prepared, and states its figures as projections - more than 90 per cent of the energy tied to anode production, theoretically higher than 25 per cent of current use from fewer anode changes, up to 20 per cent of smelting energy with inert anodes, ceramic cathodes and a drained cell together, and anode replacement intervals stretching from several weeks to one or more years. Its own next step is assessment in a pilot-scale cell. Two independent developers in the same year both had an energy projection and no commercial cell."
+ },
+ "tools": [
+  "checklists",
+  "tea"
+ ]
+}
