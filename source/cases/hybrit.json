@@ -5,7 +5,7 @@
  "tech": "Hydrogen direct reduction of iron ore for fossil-free steel",
  "sector": "heavy-industry",
  "country": "Sweden",
- "years": "2016–2021",
+ "years": "2016–2023",
  "stage": "pilot",
  "gate": "C",
  "gates_at_risk": [
@@ -42,17 +42,23 @@
   [
    "August 2021",
    "First fossil-free steel delivered to Volvo."
+  ],
+  [
+   "13 December 2023",
+   "The Swedish Energy Agency grants state aid through the Industrial Leap for a demonstration plant making fossil-free sponge iron at the existing LKAB site in Gällivare, designed for 1.35 million tonnes a year at full operation, with EUR 108 million from the EU Innovation Fund for the demonstration phase."
   ]
  ],
  "lessons": [
   "Put every link of the value chain in the room: ore, power and steel.",
   "A first named customer turns a pilot into a story buyers believe.",
-  "Pilot results prove chemistry; they do not yet prove the cost of the full plant."
+  "Pilot results prove chemistry; they do not yet prove the cost of the full plant.",
+  "Read who the money is actually paid to: the agency granted SEK 3.1 billion to the mining company and SEK 3.6 million to the development joint venture that carries the technology's name."
  ],
  "questions": [
   "Which partners do we need from upstream and downstream to make the pilot meaningful?",
   "Who is our first named customer, and what will they take?",
-  "What does the pilot still not tell us about cost at full scale?"
+  "What does the pilot still not tell us about cost at full scale?",
+  "In our consortium, which entity receives the money, and is it the one carrying the technical risk?"
  ],
  "lesson": "Put every link of the value chain in the room.",
  "chapters": [
@@ -80,6 +86,12 @@
  ],
  "sources": [
   {
+   "title": "Hybrit is granted SEK 3.1 billion",
+   "publisher": "Swedish Energy Agency (Energimyndigheten)",
+   "date": "2023-12-13",
+   "url": "https://www.energimyndigheten.se/en/news/2023/hybrit-is-granted-sek-3.1-billion/"
+  },
+  {
    "title": "The world’s first fossil-free steel ready for delivery",
    "publisher": "SSAB",
    "date": "2021-08",
@@ -102,6 +114,7 @@
  "gate_note": "The pilot cleared its technical bar; the next gate is the first commercial plant and its cost.",
  "metrics": {
   "public_money": "yes",
-  "nameplate": "not-built"
+  "nameplate": "not-built",
+  "note": "THE PRIMARY RECORD IS THE FUNDING AGENCY'S OWN, and it is about the demonstration plant rather than the pilot this case covers: the Swedish Energy Agency, 13 December 2023, grants state aid under the Industrial Leap for a fossil-free sponge iron demonstration plant on the premises of the existing LKAB plant in Gällivare, with a stated design of 1.35 MILLION TONNES A YEAR AT FULL OPERATION and an expected cut of about 1.8 million tonnes of carbon emissions a year. THE SPLIT OF THE MONEY IS THE FINDING: LKAB RECEIVES SEK 3.1 BILLION AND HYBRIT DEVELOPMENT AB RECEIVES SEK 3.6 MILLION - a thousandfold difference between the mining company that will own the plant and the joint venture that carries the technology's name. EUR 108 million comes from the EU Innovation Fund for the demonstration phase. Figures left in SEK and EUR and NOT converted. THE AGENCY STATES NO TOTAL INVESTMENT, no capital cost, no timetable, no start-up date and no conditions on the aid beyond that it is meant to \"close the financing gap\", and its own director general calls it the single largest financial decision the agency has made. So the public record gives the design rate and the subsidy and NOT the cost of the plant. nameplate stays not-built: no source states that any plant has reached a design rate."
  }
 }
