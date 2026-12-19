@@ -96,9 +96,15 @@
    "publisher": "US Securities and Exchange Commission",
    "date": "2016",
    "url": "https://www.sec.gov/litigation/litreleases/lr-23655"
+  },
+  {
+   "title": "KiOR, Inc. Form 10-K for the fiscal year ended December 31, 2013",
+   "publisher": "US Securities and Exchange Commission (EDGAR)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1418862/000143774914004398/kior20131231_10k.htm",
+   "date": "2014-03-17"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The decision to build a commercial plant rested on yields that small-scale units had not shown they could hold.",
  "metrics": {
   "cost_final_usd_m": 215,
@@ -107,6 +113,6 @@
   "min": [
    "cost_final_usd_m"
   ],
-  "note": "Design yield about 67 gallons per tonne of wood; achieved roughly 20 to 40."
+  "note": "Design yield about 67 gallons per tonne of wood; achieved roughly 20 to 40 (Fortune). THE COMPANY'S OWN FORM 10-K FOR 2013 PUTS A DESIGN CAPACITY AND A WRITE-OFF BESIDE EACH OTHER AND NO PRODUCTION VOLUME BETWEEN THEM: Columbus, Mississippi was designed for up to 13 million gallons of cellulosic diesel and gasoline a year from a biomass nameplate of 500 bone dry tons a day; first diesel shipments came in March 2013 and first gasoline in June 2013, output 'gradually increased' and NEVER REACHED STEADY STATE, and the filing states NO ANNUAL PRODUCTION FIGURE AND NO ACHIEVED GALLONS PER BONE DRY TONNE AT ALL - yield is described only as 'lower than expected', with the product mix given instead (gasoline rising from 37 to 61 per cent of liquid product). $218 million of plant and equipment at 31 December 2013 against a $185.0 million impairment of the facility, so about five sixths of the asset was written off; no total cost for the plant itself is stated anywhere, which is why cost_final_usd_m stays a lower bound. Net loss $347.5 million in 2013 against $96.4 million in 2012, accumulated deficit $574.3 million, total assets $86.1 million, and substantial doubt about going concern. public_money rests on the Mississippi Development Authority loan of $69.4 million with semi-annual payments of $1.9 million, and the filing expects to MISS the $500.0 million plant and equipment investment requirement due by 31 December 2015, which would itself be a default. Operations at Columbus were temporarily discontinued in January 2014 and the plant brought to an idle state, with no next facility expected to start construction before the second half of 2015. No DOE funding figure appears in the text read."
  }
 }
