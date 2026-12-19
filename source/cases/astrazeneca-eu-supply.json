@@ -5,7 +5,7 @@
  "tech": "Viral vector vaccine made through a network of contract manufacturers",
  "sector": "pharma",
  "country": "United Kingdom, Belgium and European Union",
- "years": "2020–2021",
+ "years": "2020–2022",
  "stage": "first-plant",
  "gate": "D",
  "gates_at_risk": [],
@@ -26,30 +26,44 @@
  "timeline": [
   [
    "August 2020",
-   "The EU signs a supply agreement with AstraZeneca."
+   "The EU signs a supply agreement with AstraZeneca for 300 million doses, with an option on 100 million more."
   ],
   [
    "January 2021",
    "AstraZeneca warns of a large first-quarter shortfall, citing low yields at a European plant."
   ],
   [
-   "March 2021",
-   "Reports say second-quarter deliveries may also fall well short."
+   "Q1 2021",
+   "120 million doses were due under the agreement; about 30 million arrive."
   ],
   [
-   "April 2021",
-   "The European Commission sues AstraZeneca over the shortfalls."
+   "March and April 2021",
+   "The European Commission brings two cases under Belgian law over late delivery."
+  ],
+  [
+   "June 2021",
+   "The Brussels Court of First Instance finds an intentional breach, orders 50 million doses by 27 September 2021 and sets a penalty of EUR 10 for each dose not delivered."
+  ],
+  [
+   "End June 2021",
+   "About a third of contracted volumes have been delivered."
+  ],
+  [
+   "3 September 2021",
+   "A new delivery schedule through March 2022 is agreed, with more binding obligations, and the Commission withdraws its compensation claims."
   ]
  ],
  "lessons": [
   "Biological yields at a new site can differ widely from the lead site; plan supply on the worst site.",
   "Promise supply on demonstrated output, not on the plan.",
-  "Contract wording on “best efforts” matters most when things go wrong."
+  "Contract wording on “best efforts” matters most when things go wrong.",
+  "A court can set a price for a missed delivery even where the contract does not."
  ],
  "questions": [
   "What yield has each of our sites actually demonstrated?",
   "Are our delivery promises based on proven output or on targets?",
-  "What exactly does our supply contract commit us to if yields fall short?"
+  "What exactly does our supply contract commit us to if yields fall short?",
+  "If a court set a penalty for each unit we failed to deliver, what would the exposure be?"
  ],
  "lesson": "Promise supply on demonstrated output, not on the plan.",
  "chapters": [
@@ -73,6 +87,12 @@
  ],
  "sources": [
   {
+   "title": "EU COVID-19 vaccine procurement: Sufficient doses secured after initial challenges, but performance of the process not sufficiently assessed (Special report 19/2022)",
+   "publisher": "European Court of Auditors",
+   "date": "2022-09-12",
+   "url": "https://op.europa.eu/webpub/eca/special-reports/covid19-vaccines-19-2022/en/"
+  },
+  {
    "title": "European Union warns AstraZeneca over reduction in vaccine shipments",
    "publisher": "NPR",
    "date": "2021-01-26",
@@ -91,9 +111,10 @@
    "url": "https://www.aljazeera.com/news/2021/4/26/eu-sues-astrazeneca-over-alleged-covid-19-vaccine-supply-failures"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "Supply was promised across a new manufacturing network before every site had proven its yield.",
  "metrics": {
-  "nameplate": "partly"
+  "nameplate": "partly",
+  "note": "No cost figure for this case is in the public record. The European Court of Auditors states 300 million doses contracted in August 2020 with an option on 100 million more; 120 million doses due in the first quarter of 2021 against about 30 million delivered; and about a third of contracted volumes delivered by the end of June 2021. Price per dose for this contract is not published: the report gives only a weighted average of about EUR 15 a dose across all eleven EU contracts, which is not this contract's price and is a euro figure, not converted. The EUR 10 a dose the Brussels court set in June 2021 is a penalty for non-delivery, not a price. The report's totals of 4,625 million doses and close to EUR 71 billion are for all eleven contracts together and must not be read as this one's."
  }
 }

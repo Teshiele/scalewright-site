@@ -34,8 +34,16 @@
    "Founded in California."
   ],
   [
+   "September 2020",
+   "ARPA-E awards $19,883,951 under the SCALEUP programme's Fast-Track stage for Domestic Manufacturing of Sodium-Ion Batteries: a 30-fold scale-up of its Prussian blue electrode cells to 18,000 battery trays a year."
+  ],
+  [
+   "November 2020",
+   "The DOE categorical exclusion record names three project sites: Natron in Santa Clara, California, the MSU Bioeconomy Institute in Holland, Michigan, and Sanmina in Kenosha, Wisconsin, with a target of 1,500 battery systems a month, stated as 4 MWh a year."
+  ],
+  [
    "2024",
-   "Opens a commercial-scale line in Michigan with an ARPA-E award towards the upgrade; announces a $1.4 billion North Carolina factory."
+   "Opens a commercial-scale line in Michigan; announces a $1.4 billion North Carolina factory."
   ],
   [
    "September 2025",
@@ -75,6 +83,18 @@
  ],
  "sources": [
   {
+   "title": "DOE Announces $24 Million for Commercial Scaling of Battery and Methane Detection Technologies",
+   "publisher": "US Department of Energy",
+   "date": "2020-09-16",
+   "url": "https://www.energy.gov/articles/doe-announces-24-million-commercial-scaling-battery-and-methane-detection-technologies"
+  },
+  {
+   "title": "Categorical Exclusion Determination Form, CX-270597: Natron Energy, Inc. — Domestic Manufacturing of Sodium-Ion Batteries",
+   "publisher": "US Department of Energy, Advanced Research Projects Agency – Energy",
+   "date": "2020-11",
+   "url": "https://www.energy.gov/sites/default/files/2020/11/f80/CX-270597.pdf"
+  },
+  {
    "title": "Natron’s failure may not spell doom for sodium-ion batteries",
    "publisher": "IEEE Spectrum",
    "date": "2025-10-06",
@@ -93,11 +113,12 @@
    "url": "https://www.manufacturingdive.com/news/sodium-ion-battery-natron-energy-shutters-halts-nc-factory-plans/759479"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The first commercial line could not build sales fast enough to fund the next step.",
  "metrics": {
   "public_money": "yes",
   "nameplate": "never",
-  "note": "Planned North Carolina factory: $1.4 billion for up to 14 GWh a year; never built."
+  "capital_raised_usd_m": 19.9,
+  "note": "The $19.9m is the ARPA-E SCALEUP award of $19,883,951 announced on 16 September 2020, which is public money and not capital raised from investors; Natron's private funding total is not in either primary record. The scale step the award paid for is stated two ways in two DOE documents and they agree: 18,000 battery trays a year in the award announcement, and 1,500 battery systems a month, given as 4 MWh a year, in the categorical exclusion form, both described as about a 30-fold increase. The tray is an 8 kilowatt, 50 volt unit for data centres, and the performance claims beside it, up to twice the power density and ten times the cycle life of existing products, are the company's claims carried in a DOE release. Planned North Carolina factory: $1.4 billion for up to 14 GWh a year; never built, and that figure comes from trade reporting, not from a primary record."
  }
 }
