@@ -1,0 +1,105 @@
+{
+ "slug": "solugen-bioforge-marshall",
+ "title": "Solugen's second plant: ten times the scale, in three identical trains",
+ "org": "Solugen, Inc., with the U.S. Department of Energy",
+ "tech": "Enzymatic and chemical oxidation of sugars to gluconic and glucaric acids",
+ "sector": "synbio",
+ "country": "United States",
+ "years": "2023-2028",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "C",
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "financing",
+  "timing",
+  "what-went-right"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder",
+  "policy"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Solugen's first plant, Bioforge One in Houston, is recorded in the regulator's file at 7,000 metric tons a year, in a quoted statement from the company correcting a figure ten times larger. Plant two, Bioforge Marshall in Minnesota, is designed for 75 kilotonnes a year, and the way it gets there is the point: three modular trains of 25 kilotonnes each, built in phases from 2024 to 2028, each able to make any of the four products. The money changed shape too. The Department of Energy's own study of first-of-a-kind projects records that Solugen funded Bioforge One with its Series B equity round and refinanced it once it was operating, which is the pattern that study describes across the sector, with debt arriving only after a plant runs.",
+ "timeline": [
+  [
+   "9 August 2023",
+   "In an email in the state regulator's file, the company corrects the Houston plant's capacity to 7,000 metric tons a year rather than 70,000."
+  ],
+  [
+   "January 2024",
+   "Federal environmental assessment published for Bioforge Marshall: 75 kilotonnes a year from three 25 kilotonne modular trains, on about 34 acres, with full production expected in 2028."
+  ],
+  [
+   "March 2024",
+   "Final environmental assessment and finding of no significant impact posted; the agency notes that posting is not a recommendation to issue a loan."
+  ],
+  [
+   "November 2024",
+   "Federal portfolio study names Solugen's first plant as equity-funded and later refinanced once operational."
+  ]
+ ],
+ "lessons": [
+  "A tenfold step between plant one and plant two is survivable if the step is taken in identical trains rather than in one line.",
+  "The first plant is usually bought with equity and refinanced once it runs; debt is a reward for operating, not a way to build.",
+  "A capacity figure in a regulator's file can be a correction of a public claim, and the correction is the real number."
+ ],
+ "questions": [
+  "Is plant two one big line or several copies of something we have already run?",
+  "Are we assuming debt for a plant that has never operated?",
+  "Which published capacity for our first plant do our investors believe?"
+ ],
+ "lesson": "A tenfold step between plant one and plant two is survivable if the step is taken in identical trains rather than in one line.",
+ "chapters": [
+  10,
+  11
+ ],
+ "tools": [
+  "tea",
+  "scorecard"
+ ],
+ "keywords": [
+  "glucaric acid",
+  "gluconic acid",
+  "modular trains",
+  "plant two",
+  "project finance",
+  "Bioforge",
+  "Marshall Minnesota",
+  "loan guarantee"
+ ],
+ "metrics": {
+  "public_money": "yes",
+  "nameplate": "not-built",
+  "note": "Plant one is recorded at 7,000 metric tons a year and plant two is designed for 75 kilotonnes a year in three trains of 25, a step of about ten times. NO LOAN OR CONDITIONAL COMMITMENT AMOUNT AND NO TOTAL PROJECT COST IS STATED IN ANY OF THE THREE RECORDS READ, and the agency's own page says that posting the environmental documents is not a recommendation to issue a loan, so no capital figure is coded and the outcome of the loan is not established here. The environmental assessment contradicts itself on the fourth phase: the solids unit is 16 kilotonnes a year in one table and 25 in another, and that disagreement is recorded rather than resolved. The Houston capacity comes from a quoted company email in the state regulator's file rather than from the company's own publication. Construction runs in phases from the second quarter of 2024 to the fourth quarter of 2028, with about 110 full-time equivalents in construction and up to 200 workers at peak, and about 38 operating staff initially rising to about 56. The federal portfolio study of November 2024 gives the sector-wide money shape rather than this project's: loan-to-value of 20 to 60 per cent for early deployments against about 80 per cent common in solar, debt service coverage of 1.5 to 2.0 times or more for first-of-a-kind projects against 1.2 to 1.5 for late deployment, contingency at 25 to 30 per cent of final project costs, about double mature infrastructure, and corporate equity investors expecting 20 to 30 per cent returns. Those are the study's figures for the class, not for Solugen."
+ },
+ "sources": [
+  {
+   "title": "Environmental Assessment and Draft Finding of No Significant Impact, Solugen, Inc., Bioforge Marshall Project (DOE/EA-2246)",
+   "publisher": "U.S. Department of Energy, Loan Programs Office",
+   "date": "2024-01-31",
+   "url": "https://www.energy.gov/sites/default/files/2024-01/Solugen%20LPO%20EA%201-31-24.pdf"
+  },
+  {
+   "title": "EA-2246: Final Environmental Assessment and FONSI, Solugen, Inc., Bioforge Marshall Project",
+   "publisher": "U.S. Department of Energy, Office of Energy Dominance Financing",
+   "date": "2024-03-01",
+   "url": "https://www.energy.gov/edf/ea-2246-final-environmental-assessment-and-fonsi-solugen-inc-bioforgetm-marshall-project"
+  },
+  {
+   "title": "Learning from Case Studies: Financing and Development Approaches from Recent First-of-a-Kind Projects",
+   "publisher": "U.S. Department of Energy, Office of Clean Energy Demonstrations",
+   "date": "2024-11-30",
+   "url": "https://www.energy.gov/sites/default/files/2024-11/FOAK%20Financing%20and%20Development%20Approaches_112024_vf.pdf"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "Plant one was equity-funded and refinanced once running; plant two takes a tenfold step in identical trains."
+}
