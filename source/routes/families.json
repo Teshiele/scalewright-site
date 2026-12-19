@@ -752,17 +752,6 @@
    ]
   },
   {
-   "id": "vaccine-manufacture",
-   "group": "bio",
-   "wave": 2,
-   "status": "queued",
-   "title": "Vaccine drug substance manufacture",
-   "challenge": "Grow, inactivate or express an antigen reproducibly, and hold sterility, potency and cold chain from bioreactor to vial.",
-   "sectors": [
-    "pharma"
-   ]
-  },
-  {
    "id": "antibiotics-and-fermented-api",
    "group": "bio",
    "wave": 2,
@@ -1661,6 +1650,17 @@
     "pharma",
     "chemicals",
     "food-ag"
+   ]
+  },
+  {
+   "id": "vaccine-manufacture",
+   "group": "bio",
+   "wave": 2,
+   "status": "queued",
+   "title": "Vaccine drug substance manufacture",
+   "challenge": "Grow, inactivate or express an antigen reproducibly, and hold sterility, potency and cold chain from bioreactor to vial.",
+   "sectors": [
+    "pharma"
    ]
   },
   {
