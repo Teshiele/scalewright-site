@@ -1,0 +1,488 @@
+{
+ "family": "tissue-and-biomaterials",
+ "title": "Tissue products and biomaterials",
+ "challenge": "Process biological material into an implantable product, with sourcing, viral safety and sterilisation all binding.",
+ "industries": [
+  "orthopaedic and dental grafting",
+  "cardiovascular implants",
+  "wound care and haemostats",
+  "regenerative medicine",
+  "tissue banking"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Every other family in this library starts with a feedstock you can order. This one starts with donated or slaughtered material whose supply is finite, whose quality is not yours to set, and about half of whose mass leaves during processing. **THE RULING OF THE FAMILY IS THAT THESE DOCUMENTS SPECIFY THE CHEMISTRY AND REFUSE TO MEASURE THE PRODUCT: the decellularisation record gives every buffer, inhibitor and nuclease with a range and a worked value and prints NO residual genetic material figure and NO mechanical number; the collagen sponge record gives concentrations, pH windows and a crosslinker loading and prints NO pore size and NO density; the growth-factor patent is named for proteins it never puts a concentration to; and two of the five report no measure of bone formation at all.** The one record that does measure both sides is the sterilisation patent, and what it measures is a log reduction and the compression strength of a one centimetre cube. A manufacturer can therefore copy the recipe from the public record and will have to invent every acceptance test.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "low-concentration-detergent-decellularisation",
+   "name": "Take the cells out at a twentieth of the usual detergent, and find out that the window is narrower than the record can say",
+   "summary": "Tissue is held in a hypotonic buffer with protease inhibitors, then in sodium dodecyl sulphate at 0.03 to 0.1 per cent by volume rather than the 1 per cent or more of earlier practice, washed repeatedly, and finished with nucleases so that no cellular genetic material is left in the matrix.",
+   "unit_ops": [
+    "hypotonic buffer soak with protease inhibitors",
+    "low-concentration detergent incubation with shaking",
+    "three-fold wash with inhibitors",
+    "three-fold wash without inhibitors",
+    "nuclease incubation at 37 degrees",
+    "three further wash rounds",
+    "cryoprotectant transfer for storage"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The basis of the decellularised heart valve and vascular matrix products on the market. The record read is **expired, anticipated expiration 2022-05-20**, so the method is free; the tissue sourcing and the regulatory file are the real barriers.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 25,
+    "note": "**THE CENTRAL CLAIM IS A TWENTY-FOLD REDUCTION IN DETERGENT - 0.03 TO 0.1 PER CENT SDS, PREFERRED, AGAINST A STATED PRIOR PRACTICE OF 1 PER CENT OR MORE - AND THE DOCUMENT CONTRADICTS ITSELF ON WHERE THE FLOOR IS.** Its detailed description says the tissue was fully decellularised at 0.03 per cent and that cells were retained below 0.05, then later that 0.02 is the concentration below which decellularisation does not occur. **THREE DIFFERENT FLOORS IN ONE DOCUMENT, UNRESOLVED**, so the operating window is somewhere inside 0.02 to 0.05 and nobody has published which. Sodium deoxycholate is the alternative at 0.5 to 2.0 per cent, with 0.5 worked. The rest is specified properly: hypotonic Tris at 10 mM, pH 8, with a preferred range above 7.0 up to 10.0; wash buffer 0.15 M sodium chloride and 0.05 M Tris at pH 7.6; EDTA 1 to 100 mM, typically 10; aprotinin 1 to 100 KIU, typically 10; DNase I 5 to 100 ug/ml, typically 20, with RNase A 0.1 to 10, typically 1, at 37 C. Durations 8 to 20 h preferably 14, then 20 to 28 preferably 24, then 4 to 6 - so about two days of soaking per lot. **AND THE TWO RESULTS THAT WOULD PROVE IT ARE BOTH ABSENT: NO RESIDUAL GENETIC MATERIAL FIGURE AND NO MECHANICAL NUMBER.** The record states that biomechanical assessment showed no significant deleterious effects and prints not one value, on a product whose whole function is to bear load."
+   },
+   "strengths": [
+    "A twenty-fold lower detergent concentration is the difference between a matrix that can be washed clean and one that carries residue into a patient",
+    "Every buffer, inhibitor and nuclease is specified with a range and a worked value, which is rare in this library",
+    "The method is expired and widely used, so the obstacle is the tissue supply and the regulatory file rather than the chemistry",
+    "Protease inhibitors in the early washes protect the matrix proteins the product is made of, and they are dosed rather than merely recommended"
+   ],
+   "watch_outs": [
+    "**THE DOCUMENT GIVES THREE DIFFERENT FLOORS FOR ITS OWN KEY VARIABLE** and does not resolve them, so the window has to be found again in your own tissue",
+    "No residual genetic material figure is published, and that is the acceptance test a regulator will set",
+    "No mechanical result is printed at all, only an assurance that there was no significant deleterious effect",
+    "About two days of soaking per lot with many manual wash rounds is a labour and a contamination exposure the record never counts"
+   ],
+   "failure_modes": [
+    "Detergent a little too low leaves cells in the deeper layers and the lot fails its residual test after two days of work",
+    "Detergent a little too high strips the matrix proteins and the piece fails mechanically with no visible change",
+    "Nuclease that does not penetrate the thicker regions leaves genetic material in the centre of an otherwise clean piece",
+    "Wash rounds performed by hand drift between operators, and the only evidence of the drift is a lot that fails release"
+   ],
+   "control": "Detergent concentration measured rather than made up, residual genetic material per dry mass, and a mechanical check on every lot. Treat the detergent concentration as the critical variable and verify it analytically, because the published floor is given three different ways.",
+   "safety": "Human or animal tissue handling with the transmissible disease controls that implies, plus detergent and nuclease handling. The record addresses viral safety nowhere.",
+   "first_tests": [
+    "Find your own detergent floor between 0.02 and 0.05 per cent on your own tissue, because the record gives three answers",
+    "Measure residual genetic material per dry mass from the first lot: it is the acceptance test and the document publishes none",
+    "Pull a mechanical test alongside every decellularisation trial, since the published reassurance carries no number"
+   ],
+   "patents": {
+    "note": "Expired - lifetime, anticipated expiration 2022-05-20 as printed. The claimed matter is the low detergent concentration combined with the inhibitor and nuclease sequence. Freedom to operate on the device is a separate question from the method.",
+    "examples": [
+     {
+      "number": "EP 1 392 372 B1",
+      "title": "Decellularisation of matrices",
+      "assignee": "University of Leeds",
+      "year": 2009,
+      "url": "https://patents.google.com/patent/EP1392372B1"
+     }
+    ]
+   },
+   "sources": [
+    "ep1392372"
+   ]
+  },
+  {
+   "id": "column-flow-demineralisation",
+   "name": "Demineralise bone in a flowing column instead of a stirred pot, and get a time you can actually quote",
+   "summary": "Bone is packed into a column and acid is pumped through it at a measured flow rate, so the spent acid leaves continuously, the acid front advances predictably, and the end point arrives in minutes rather than being discovered by sampling.",
+   "unit_ops": [
+    "bone cleaning and sizing",
+    "ethanol wash through the column",
+    "water rinse",
+    "acid flow through the packed bed",
+    "water wash to neutrality",
+    "freeze drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The way demineralised bone matrix is made at the larger tissue banks. The record read is **expired**, so the apparatus and the method are both free.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 45,
+    "waste_typical": 50,
+    "note": "**THIS IS THE ONLY RECORD IN THE FAMILY THAT PUBLISHES A COMPLETE PROCESSING TIME WITH THE FLOW RATE THAT PRODUCED IT: ABOUT 82 MINUTES AT 3.7 ml/min, WITH DEMINERALISATION ESSENTIALLY COMPLETE BY 300 ml OF ACID ON ABOUT 90 g OF BONE** - and the ethanol wash before it takes about 100 minutes, so the wash is longer than the reaction. Acid 0.5N hydrochloric, with the bag material rated to 1.0N. Columns: a preferred dental-bone column 7.5 cm high and 21.5 cm in diameter taking a normal 300 to 400 g; a worked 30 cm by 1.4 cm column of 52 ml; a worked 60 cm by 2.5 cm. Flow rates are given per fluid and they are not the same - ethanol 1.2 ml/min, water 6.8, acid 0.95 falling to 0.43, a final water wash at 0.19 in one example. **THE END POINT IS DEFINED AS UNDER 5 PER CENT CALCIUM BY WEIGHT.** Particle size 250 to 700 um for dental bone against a bag pore of about 225 um. Room temperature throughout, apparatus rated 0 to 38 C. **AND THE MASS LOSS IS THE FIGURE WORTH CARRYING BECAUSE IT SIZES EVERYTHING DOWNSTREAM: 7.336 g to 5.793 g and 5.266 g to 1.922 g across lyophilisation in one example, and about 90 g in to 40.33 g freeze-dried in another - so roughly half to two thirds of the starting mass leaves.** Four columns are shown running in parallel with no rate attached, and no osteoinductivity result is reported at all."
+   },
+   "strengths": [
+    "A measured flow rate and a measured completion time make the step schedulable, which a stirred soak sampled by hand never is",
+    "Spent acid leaves continuously, so the acid strength at the bone face does not fall away as the reaction proceeds",
+    "The end point is a stated specification, under 5 per cent calcium by weight, rather than an operator's judgement",
+    "Columns run in parallel on the same pump house, and the record shows four of them"
+   ],
+   "watch_outs": [
+    "**ROUGHLY HALF TO TWO THIRDS OF THE STARTING MASS LEAVES**, and a tissue bank's input is donated and finite",
+    "The flow rate differs for every fluid in the sequence and the record never explains why, so the schedule is five different pump settings",
+    "Bone of 250 to 700 um against a bag pore of about 225 um means the fines retention depends on a margin nobody characterises",
+    "No osteoinductivity result is reported anywhere, so the product property the graft is used for is unmeasured in its own process patent"
+   ],
+   "failure_modes": [
+    "Channelling through the packed bed leaves an under-demineralised core that the calcium specification on a composite sample will not find",
+    "Fines blind the retention bag, the pressure rises and the acid front stops where it stands",
+    "A pump that drifts low stretches an 82 minute reaction across a shift and over-exposes the first part of the bed",
+    "Residual acid left by a short water wash damages the matrix proteins slowly and silently after the lot has passed"
+   ],
+   "control": "Acid flow rate, cumulative acid volume per gram of bone, residual calcium by weight on a depth sample, and dry mass out against wet mass in. Sample at depth, not on the composite, because channelling is the failure this geometry invites.",
+   "safety": "Hydrochloric acid pumped through a column with human tissue in it: acid handling, and the transmissible disease controls that tissue processing requires. The record addresses neither.",
+   "first_tests": [
+    "Measure residual calcium at the inlet, middle and outlet of the bed, because the specification is a number and channelling is a geometry",
+    "Weigh dry mass out against wet mass in on the first ten lots: the record shows a loss of half to two thirds and your input is donated",
+    "Put an osteoinductivity assay on the product early, since this document measures none"
+   ],
+   "patents": {
+    "note": "Expired - lifetime, anticipated expiration 2011-03-05 as printed. The claimed matter is the column geometry and the flow-through operation. Later demineralisation patents are not all expired - see the staged-acid route in this family.",
+    "examples": [
+     {
+      "number": "US 5,275,954 A",
+      "title": "Process for demineralization of bone using column extraction",
+      "assignee": "LifeNet Health",
+      "year": 1994,
+      "url": "https://patents.google.com/patent/US5275954"
+     }
+    ]
+   },
+   "sources": [
+    "us5275954"
+   ]
+  },
+  {
+   "id": "staged-acid-exchange-demineralisation",
+   "name": "Change the acid every hour or two and judge the end point by squeezing the piece",
+   "summary": "Bone is stirred in hydrochloric acid that is replaced every one to four hours, pieces are pulled for testing every five to ninety minutes, and the lot is finished when a piece can be compressed to between 5 and 60 per cent of its original shape under a stated force rather than when a clock says so.",
+   "unit_ops": [
+    "bone sizing to 2 mm or larger constructs",
+    "stirred acid demineralisation",
+    "spent acid exchange every one to four hours",
+    "periodic piece removal and compression test",
+    "wash to neutrality",
+    "optional oxidative conditioning",
+    "freeze drying"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Marketed demineralised bone matrix products that advertise retained growth factors. **THE RECORD IS ACTIVE, STATED AS EXPIRING 2028-05-30**, so this is the one route in the family with a live obstacle in front of it.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": true,
+    "balances_pct_typical": 50,
+    "waste_typical": 45,
+    "note": "**THE INTERESTING THING ABOUT THIS ROUTE IS THAT ITS END POINT IS MECHANICAL RATHER THAN CHEMICAL: pieces are processed until they compress to 5 TO 60 PER CENT OF ORIGINAL SHAPE UNDER 10 TO 1,000 GRAMS-FORCE PER SQUARE CENTIMETRE** - a hundred-fold force range against a twelve-fold deformation range, which is a test specified so loosely that two operators could both be in specification and disagree. The chemical specification underneath it is tighter than the column route's: **UNDER 2 PER CENT RESIDUAL CALCIUM BY WEIGHT against under 5.** Acid 0.3 to 2.0 M hydrochloric; stirring about 4 to 10 h with spent acid replaced every 1 to 4 h; pieces pulled every 5 to 90 minutes; constructs 2 mm to several centimetres; 1 to 300 g of bone in 10 to 4,500 ml of acid. **NO TEMPERATURE IS PRINTED FOR THE DEMINERALISATION AT ALL** - the only range on the page, minus 20 to 50 C, belongs to the oxidative step - which on an acid reaction whose rate doubles with every few degrees is the gap that matters most. **AND THE GROWTH FACTORS THE WHOLE PATENT IS NAMED FOR HAVE NO NUMBER: BMP-2, BMP-4 and BMP-7 appear ONLY IN FIGURES, with the text stating comparisons rather than concentrations, and no osteoinductivity result at all.**"
+   },
+   "strengths": [
+    "A mechanical end point measures the property the surgeon handles, which a calcium assay does not",
+    "Replacing the acid keeps the strength at the bone face up, so the later part of the reaction does not stall",
+    "A tighter residual specification than the column route, under 2 per cent against under 5",
+    "It is explicitly written around keeping the growth factors in, which is the product claim the market pays for"
+   ],
+   "watch_outs": [
+    "**THE COMPRESSION TEST IS SPECIFIED ACROSS A HUNDRED-FOLD FORCE RANGE AND A TWELVE-FOLD DEFORMATION RANGE**, which is wide enough that it is not really a specification",
+    "**NO TEMPERATURE IS PRINTED FOR THE ACID REACTION**, although it governs the rate and the protein damage together",
+    "Active to 2028-05-30 as printed, so this is a licensing question before it is an engineering one",
+    "The growth factor claim is supported by figures and comparisons and not by a single printed concentration"
+   ],
+   "failure_modes": [
+    "A warm room makes the reaction run fast and the matrix proteins are damaged before the compression test is reached",
+    "Acid exchanged on the clock rather than on a measurement over-processes the early pieces and under-processes the late ones",
+    "Compression judged by hand drifts, and the lot that passes one operator fails the next one's hand",
+    "Oxidative conditioning raises extracted growth factors and nothing in the record says what it does to the matrix"
+   ],
+   "control": "Residual calcium by weight, acid molarity at each exchange, room temperature logged, and a compression test performed on an instrument rather than by hand. Pin the force and the deformation yourself: the published ranges are too wide to transfer.",
+   "safety": "Acid handling, ozone where the oxidative step is used, and tissue processing controls. Ozone is a respiratory hazard the record does not discuss.",
+   "first_tests": [
+    "Log the room temperature against every lot, because the record publishes none for the reaction and it is the dominant variable",
+    "Narrow the compression test to one force and one deformation before any production work",
+    "Measure growth factor content on your own product, since the patent that is named for them prints no concentration"
+   ],
+   "patents": {
+    "note": "**ACTIVE, stated as expiring 2028-05-30.** The claimed matter is the staged acid exchange with the compression end point and the growth factor preservation. Treat this as a freedom-to-operate question rather than a process choice.",
+    "examples": [
+     {
+      "number": "US 8,992,964 B2",
+      "title": "Process for demineralization of bone matrix with preservation of natural growth factors",
+      "assignee": "Bacterin International Inc",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US8992964"
+     }
+    ]
+   },
+   "sources": [
+    "us8992964"
+   ]
+  },
+  {
+   "id": "oxidative-conditioning-of-bone-matrix",
+   "name": "Ozone raises the growth factors you can extract and hydrogen peroxide lowers them, and neither comparison carries a number",
+   "summary": "Demineralised bone matrix is treated with ozone, which the record states increases the quantity of bone morphogenetic proteins recoverable from it, while hydrogen peroxide is stated to decrease them, so the choice of oxidant decides the product's headline property.",
+   "unit_ops": [
+    "demineralised matrix transfer",
+    "ozone exposure between minus 20 and 50 degrees",
+    "rinse",
+    "extraction and immunoassay",
+    "freeze drying"
+   ],
+   "maturity": "lab",
+   "commercial_examples": "No commercial use is identified in the record read. It sits inside an active patent as a dependent refinement rather than as a product in its own right.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 10,
+    "note": "**THE WHOLE ROUTE IS A DIRECTION WITHOUT A MAGNITUDE, AND IT IS WORTH RECORDING FOR EXACTLY THAT REASON: OZONE IS STATED TO INCREASE AND HYDROGEN PEROXIDE TO DECREASE THE BONE MORPHOGENETIC PROTEINS EXTRACTED, MEASURED BY IMMUNOASSAY, AND NOT ONE CONCENTRATION IS PRINTED.** BMP-2, BMP-4 and BMP-7 appear only in figures. The one quantitative thing on the page is an operating window of **minus 20 to 50 C**, a span of seventy degrees for a step whose purpose is a controlled chemical modification. No ozone concentration, no exposure duration, no gas flow, no liquid-to-solid ratio for the treatment, and **no osteoinductivity result**, which is the property a surgeon buys and the only one that would settle whether more extractable protein is better. **TWO OXIDANTS ARE COMPARED AND THE COMPARISON IS DIRECTIONAL, SO THE ROUTE TELLS YOU WHICH WAY TO GO AND NOT HOW FAR.**"
+   },
+   "strengths": [
+    "It identifies an oxidant that moves the product's headline property in the right direction, which narrows the experimental field",
+    "The negative result is as useful as the positive one: hydrogen peroxide, a common tissue processing oxidant, is stated to move it the wrong way",
+    "The step is short and sits after demineralisation, so it can be tested without disturbing the rest of the sequence",
+    "Immunoassay of the extract is a cheap and repeatable read-out to develop against"
+   ],
+   "watch_outs": [
+    "**NOT ONE CONCENTRATION, DURATION OR FLOW IS PUBLISHED**, so the route is a hypothesis rather than a method",
+    "A seventy degree operating window is not a setpoint and nothing in the record narrows it",
+    "More extractable protein is not demonstrated to mean more bone formation, and no osteoinductivity result appears",
+    "Ozone attacks the matrix proteins as readily as it conditions them, and the record says nothing about what it costs the structure"
+   ],
+   "failure_modes": [
+    "Over-exposure degrades the matrix while the immunoassay still reads higher, so the measurement improves as the product worsens",
+    "Ozone generated to no stated concentration varies between runs and the result cannot be reproduced",
+    "A cold end of the window gives no reaction at all and the lot passes through unchanged",
+    "The oxidant leaves residues that the subsequent sterilisation step then interacts with, untested"
+   ],
+   "control": "Ozone concentration and exposure duration, both of which you will have to set, plus extracted protein by immunoassay and a structural check. Measure the matrix as well as the extract: the published comparison looks only at what comes out.",
+   "safety": "Ozone is acutely toxic by inhalation and requires generation, containment and destruction equipment. The record names the gas and not one control measure.",
+   "first_tests": [
+    "Set an ozone concentration and a duration, because the record sets neither, and bracket them before anything else",
+    "Run a structural measurement alongside every immunoassay so that degradation is not read as improvement",
+    "Put an osteoinductivity assay at the end of the ladder: extractable protein is a proxy and nothing in the record validates it"
+   ],
+   "patents": {
+    "note": "**ACTIVE, stated as expiring 2028-05-30**, as part of the same document as the staged-acid route. The oxidative conditioning appears as a worked example rather than as the principal claim.",
+    "examples": [
+     {
+      "number": "US 8,992,964 B2",
+      "title": "Process for demineralization of bone matrix with preservation of natural growth factors",
+      "assignee": "Bacterin International Inc",
+      "year": 2015,
+      "url": "https://patents.google.com/patent/US8992964"
+     }
+    ]
+   },
+   "sources": [
+    "us8992964"
+   ]
+  },
+  {
+   "id": "additive-dosed-supercritical-co2-sterilisation",
+   "name": "Sterilise at fifty degrees in carbon dioxide with a drop of acid, and the drop is what does the work",
+   "summary": "The product is held in supercritical carbon dioxide between about 1,000 and 3,500 psi at 25 to 60 degrees with a small volume of an acidic additive, cycled between two pressures, so that a six log reduction is reached at a temperature a protein product survives.",
+   "unit_ops": [
+    "loading into a pressure vessel",
+    "additive dosing at thousandths of a per cent by volume",
+    "pressurisation and heating",
+    "pressure cycling with agitation",
+    "flushing cycles",
+    "depressurisation at a controlled rate"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used by tissue banks that cannot irradiate a product without ruining it. The record read is **expired**, so the method is free; the vessel and the validation are the investment.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "waste_typical": 2,
+    "note": "**THE FINDING IS THAT THE CARBON DIOXIDE BARELY WORKS ON ITS OWN AND THE ADDITIVE IS THE WHOLE PROCESS: A WATER-ONLY CONTROL GAVE 1.0 LOG REDUCTION AND THE SAME RUN WITH TRIFLUOROACETIC ACID GAVE 6.4.** Peracetic acid is stated to be effective from about 0.005 per cent by volume while acetic acid typically needs about 1.0 or more - **A TWO HUNDRED FOLD DIFFERENCE IN REQUIRED DOSE BETWEEN TWO ADDITIVES**, against a general range of 0.001 to 2.0 per cent. Worked log reductions: 6.2 to 6.9 with trifluoroacetic acid, 6.0 to 6.9 with cycled acetic acid, 6.0 to 7.2 with acetic acid at constant pressure, 6.5 to 7.2 with peracetic acid. **AND THE CONTROL EXPERIMENT THAT MATTERS MOST IS THE DOSING SCHEDULE: acetic acid added ONCE rather than at every cycle gave only 4.5 to 4.7, which is below a sterility claim** - so the additive has to be replenished, not merely present. Conditions: 1,000 to 3,500 psi generally, with worked runs at 2,000 psi held 40 min then dropped to 1,100 at 300 psi/min, and 3,000 to 1,500 cycling; 25 to 60 C generally, 50 and 60 worked; 20 minutes to 12 hours generally; three to six cycles plus three flushing cycles; agitation 1 to 5 minutes. One worked rate: **14.24 minutes per single log reduction.** Bone at 1 x 1 x 0.5 cm came through sterilised with **no reduction in compression strength**, which is the only product property measured. **THE VESSEL IS 600 ml, ABOUT 8 INCHES BY 2.5 INCHES INSIDE DIAMETER - A LABORATORY VESSEL - AND NO THROUGHPUT, PRODUCTION BATCH OR COST FIGURE APPEARS ANYWHERE.** Spores of two Bacillus species were the challenge organisms."
+   },
+   "strengths": [
+    "A six log reduction at 50 to 60 degrees, which a collagen or growth-factor-bearing product can survive and gamma irradiation often is not",
+    "Bone came through with no reduction in compression strength, stated as a measured result rather than an assurance",
+    "The additive requirement is quantified against a control, so the mechanism is clear and the dose can be engineered",
+    "Both the cycled and the constant-pressure forms reached six logs, so the equipment need not cycle if the dosing is right"
+   ],
+   "watch_outs": [
+    "**ADDED ONCE INSTEAD OF EVERY CYCLE, THE SAME ADDITIVE GAVE ONLY 4.5 TO 4.7 LOGS**, which is a failed sterilisation, so the dosing schedule is the process",
+    "Peracetic and acetic acid differ two hundred fold in required dose, and substituting one for the other on availability would fail",
+    "Everything published is from a 600 ml laboratory vessel, so the mass transfer in a production vessel is unproven in this record",
+    "Only compression strength was measured on the product; nothing is said about the proteins a soft tissue product is made of"
+   ],
+   "failure_modes": [
+    "Additive that partitions away from the product surface leaves a sterilised vessel and an unsterilised graft",
+    "Depressurisation faster than the stated 300 psi per minute drives dissolved gas out of the matrix and tears it",
+    "A load packed too densely shadows the inner pieces and the biological indicators in the outer ones still pass",
+    "Peracetic acid decomposing in storage drops the real dose below the effective threshold with no change to the recipe"
+   ],
+   "control": "Additive mass dosed per cycle, pressure and temperature traces, depressurisation rate, and a spore challenge in the worst position in the load. Treat additive replenishment per cycle as a critical parameter, because that is the variable the record shows failing.",
+   "safety": "A pressure vessel at up to 3,500 psi containing a strong organic acid, with a rapid depressurisation step. Peracetic acid is a strong oxidiser and an inhalation hazard, and the record addresses none of this.",
+   "first_tests": [
+    "Prove the dosing schedule before the dose: once-only addition is published as failing at the same total quantity",
+    "Put spore challenges in the most shadowed position of a full load, not in a free tube, since all the published work used 1 ml tubes",
+    "Measure the product property your product is sold on, because the only one measured here is the compression strength of bone"
+   ],
+   "patents": {
+    "note": "Expired - lifetime as printed. The claimed matter is the additive-containing supercritical carbon dioxide sterilant. A later apparatus patent from the same assignee may not be expired; check the machine separately from the method.",
+    "examples": [
+     {
+      "number": "US 7,108,832 B2",
+      "title": "Sterilization methods and apparatus which employ additive-containing supercritical carbon dioxide sterilant",
+      "assignee": "NovaSterilis Inc",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US7108832"
+     }
+    ]
+   },
+   "sources": [
+    "us7108832"
+   ]
+  },
+  {
+   "id": "freeze-structured-collagen-sponge",
+   "name": "Build the pore structure by freezing, and crosslink while the ice is still there",
+   "summary": "A dilute collagen dispersion is acidified, shock frozen, and crosslinked in the frozen state so that the ice crystals set the pore architecture, giving a sponge whose structure is made by the freezing rather than by any later forming operation.",
+   "unit_ops": [
+    "collagen dispersion in water",
+    "enzymatic or alkaline conditioning",
+    "acidification",
+    "crosslinker addition",
+    "shock freezing",
+    "crosslinking in the frozen state",
+    "drying",
+    "splitting to thickness"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Collagen sponges and haemostats in wound care and surgery. The record read is **expired, anticipated expiration 2000-09-02**.",
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 88,
+    "waste_typical": 8,
+    "note": "**THE ROUTE'S PREMISE IS THAT THE ICE MAKES THE PORES, AND THE DOCUMENT THEREFORE OMITS THE ONE THING THAT WOULD LET ANYONE REPRODUCE THEM: THERE IS NO FREEZING RATE. The material is 'quickly cooled', shock frozen at minus 20 to minus 40 C, and that is all** - against a crosslinking range of about minus 5 to minus 60, preferably minus 5 to minus 40, and one worked example frozen overnight at minus 25. **AND THE RESULT IS MISSING ON BOTH SIDES: NO PORE SIZE AND NO DENSITY ARE PRINTED ANYWHERE**, on a sponge whose entire function is its pore structure; the only description of the product is that it is very soft and velour-like. Composition and chemistry are specified: dispersion 0.5 to 3.0 per cent by weight with 2.2 worked; pH 2 to 3.5 for crosslinking, about 3 to 4 before the tanning agent and rising to about 4 to 6 during freezing, with shock freezing at pH 2.5 to 3.5; enzymatic conditioning at pH 9 to 13 or 2 to 5, up to 35 C and preferably about 30; crosslinker about 2 mol per cent, worked as 2 per cent hexamethylene diisocyanate on dry weight; product split to 2 mm. **NO FREEZE DRYING SHELF TEMPERATURE OR VACUUM, NO CROSSLINKING DURATION, NO STRENGTH AND NO ABSORBENCY FIGURE**, so the record specifies the liquid and says almost nothing about the solid it becomes."
+   },
+   "strengths": [
+    "The pore structure is made by a physical step that costs nothing but refrigeration, rather than by a forming tool",
+    "Crosslinking in the frozen state fixes the architecture before it can collapse on drying",
+    "The chemistry is fully specified, with concentrations, pH windows and a worked crosslinker loading",
+    "A dilute dispersion at 0.5 to 3.0 per cent means the raw material cost per sponge is small relative to the processing"
+   ],
+   "watch_outs": [
+    "**NO FREEZING RATE IS PUBLISHED**, and the freezing rate is what sets the pore size the product is bought for",
+    "No pore size and no density are printed, so there is no specification to aim at or verify against",
+    "The pH moves during freezing, from about 3 to 4 up to about 4 to 6, and the record states the movement without controlling it",
+    "The crosslinker in the worked example is a diisocyanate, which brings residual monomer and handling questions a modern file will ask about"
+   ],
+   "failure_modes": [
+    "Freezing slower than intended grows large crystals, the pores come out coarse and the sponge loses its handling character",
+    "Freezing faster than intended gives a dense skin that the product cannot absorb through",
+    "pH drifting outside the window during freezing leaves the crosslinking incomplete across part of the block",
+    "Drying that partially melts the structure collapses the pores while the chemistry still passes every test"
+   ],
+   "control": "Freezing rate at the block centre, pH logged through the freeze rather than at the start, pore size and density on the finished sponge, and residual crosslinker. Measure the freezing rate: it is the variable the record omits and the one that sets the product.",
+   "safety": "Diisocyanate handling is a respiratory sensitisation hazard and the record discusses it nowhere. Cold working and acid handling are the other exposures.",
+   "first_tests": [
+    "Instrument the freezing rate at the centre of a full block, because the record calls it quick cooling and gives no number",
+    "Establish your own pore size and density specification from the first trial, since none is published",
+    "Measure residual crosslinker in the product before anything else, given the chemistry the worked example uses"
+   ],
+   "patents": {
+    "note": "Expired - lifetime, anticipated expiration 2000-09-02 as printed. The claimed matter is crosslinking in the frozen state. The product's regulatory file, not the method, is the barrier.",
+    "examples": [
+     {
+      "number": "US 4,320,201 A",
+      "title": "Method for making collagen sponge for medical and cosmetic uses",
+      "assignee": "Carl Freudenberg KG",
+      "year": 1982,
+      "url": "https://patents.google.com/patent/US4320201"
+     }
+    ]
+   },
+   "sources": [
+    "us4320201"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making a matrix from whole tissue and need the cells out without wrecking it",
+   "prefer": "low-concentration-detergent-decellularisation",
+   "why": "It is the only fully specified decellularisation sequence in the family and the detergent reduction it claims is twenty-fold. Find your own floor between 0.02 and 0.05 per cent, because the document gives three different answers, and write your own residual and mechanical tests, because it publishes neither."
+  },
+  {
+   "if": "You are demineralising bone in quantity and need a schedulable step",
+   "prefer": "column-flow-demineralisation",
+   "why": "It is the only record that publishes a completion time with the flow rate that produced it, about 82 minutes at 3.7 ml/min, and an end point specification of under 5 per cent calcium. Sample at depth rather than on a composite: a packed bed channels."
+  },
+  {
+   "if": "Your product is sold on retained growth factors",
+   "prefer": "staged-acid-exchange-demineralisation",
+   "why": "It is written around keeping them and it holds a tighter residual specification, under 2 per cent calcium. It is also active to 2028-05-30, publishes no reaction temperature and puts no concentration to the proteins it is named for, so treat it as a licensing question and a measurement programme at once."
+  },
+  {
+   "if": "You need to sterilise a protein product that irradiation would destroy",
+   "prefer": "additive-dosed-supercritical-co2-sterilisation",
+   "why": "Six logs at 50 to 60 degrees with bone showing no loss of compression strength, and the additive economics are published. Validate the dosing schedule first: the same additive added once instead of every cycle gave 4.5 logs, which is a failure."
+  },
+  {
+   "if": "You are building a porous collagen product rather than processing tissue",
+   "prefer": "freeze-structured-collagen-sponge",
+   "why": "The ice sets the architecture, so the forming cost is refrigeration. You will have to instrument the freezing rate and set your own pore size and density, as the record publishes none of the three."
+  },
+  {
+   "if": "You are trying to raise the recoverable protein content of a bone matrix",
+   "prefer": "oxidative-conditioning-of-bone-matrix",
+   "why": "It names an oxidant that moves the property the right way and one that moves it the wrong way, which narrows the field. Everything else is yours to establish: no concentration, no duration and a seventy degree window."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Viral inactivation and the sourcing controls that sit in front of it",
+   "why_thin": "**THE FAMILY'S OWN CHALLENGE NAMES VIRAL SAFETY AS ONE OF THREE BINDING CONSTRAINTS AND NOT ONE OF THE FIVE DOCUMENTS ADDRESSES IT.** No inactivation step, no log reduction against a viral challenge, no donor screening, no quarantine period, no traceability requirement. The sterilisation record challenges bacterial spores only. For a product made of human or animal tissue this is the constraint that closes a company rather than delays it, and the public process record is silent on it from end to end.",
+   "source": "us7108832"
+  },
+  {
+   "idea": "Donor or carcass yield and what it takes to fill an order",
+   "why_thin": "The one record that weighs anything shows **roughly half to two thirds of the starting mass leaving during processing**, and no document in the family states how many grafts come from a donor, what fraction of incoming material is rejected on inspection, or how much input an order of a given size requires. **THIS IS THE RAW MATERIAL CONSTRAINT THAT HAS NO SUBSTITUTE AND NO SUPPLIER, and the public record gives a manufacturer no basis at all for planning around it.**",
+   "source": "us5275954"
+  },
+  {
+   "idea": "What any of these routes does to the matrix proteins",
+   "why_thin": "Four of the six routes expose structural protein to a detergent, a strong acid, an oxidant or a crosslinker, and **THE ONLY MECHANICAL MEASUREMENT IN THE WHOLE FAMILY IS THE COMPRESSION STRENGTH OF A ONE CENTIMETRE CUBE OF BONE AFTER STERILISATION.** The decellularisation record says there was no significant deleterious effect and prints no value; the collagen record describes its product as very soft and velour-like. A soft tissue implant is a mechanical device and the family measures it once.",
+   "source": "ep1392372"
+  },
+  {
+   "idea": "Terminal sterilisation dose against product damage",
+   "why_thin": "Gamma irradiation is how most of this industry sterilises and **NO DOCUMENT READ GIVES A DOSE, A DOSE RATE, A TEMPERATURE DURING IRRADIATION OR A DAMAGE CURVE.** The supercritical route exists precisely because irradiation harms these products, and it argues the case without ever quoting the dose it is avoiding. The trade-off between sterility assurance and retained function is the central decision in a tissue product and neither side of it is published.",
+   "source": "us7108832"
+  },
+  {
+   "idea": "Energy, water and effluent for a tissue processing suite",
+   "why_thin": "**THE TWELFTH FAMILY IN A ROW WITH NO ENERGY FIGURE, and here the water and effluent gaps are as large.** The decellularisation route runs about two days of soaking with nine or more wash rounds; the column route pumps litres of hydrochloric acid and then washes to neutrality; the sponge route freezes and dries a dilute aqueous dispersion. Nothing in any record states a water consumption, an effluent quantity, a refrigeration duty or a cleanroom air change rate, although a cleanroom suite is the dominant fixed cost of this business.",
+   "source": "us4320201"
+  }
+ ],
+ "source_list": {
+  "ep1392372": {
+   "title": "Decellularisation of matrices (EP 1 392 372 B1)",
+   "publisher": "University of Leeds, via Google Patents",
+   "year": 2009,
+   "date": "2009-03-04",
+   "url": "https://patents.google.com/patent/EP1392372B1"
+  },
+  "us5275954": {
+   "title": "Process for demineralization of bone using column extraction (US 5,275,954 A)",
+   "publisher": "LifeNet Health, via Google Patents",
+   "year": 1994,
+   "date": "1994-01-04",
+   "url": "https://patents.google.com/patent/US5275954"
+  },
+  "us8992964": {
+   "title": "Process for demineralization of bone matrix with preservation of natural growth factors (US 8,992,964 B2)",
+   "publisher": "Bacterin International Inc, via Google Patents",
+   "year": 2015,
+   "date": "2015-03-31",
+   "url": "https://patents.google.com/patent/US8992964"
+  },
+  "us7108832": {
+   "title": "Sterilization methods and apparatus which employ additive-containing supercritical carbon dioxide sterilant (US 7,108,832 B2)",
+   "publisher": "NovaSterilis Inc, via Google Patents",
+   "year": 2006,
+   "date": "2006-09-19",
+   "url": "https://patents.google.com/patent/US7108832"
+  },
+  "us4320201": {
+   "title": "Method for making collagen sponge for medical and cosmetic uses (US 4,320,201 A)",
+   "publisher": "Carl Freudenberg KG, via Google Patents",
+   "year": 1982,
+   "date": "1982-03-16",
+   "url": "https://patents.google.com/patent/US4320201"
+  }
+ }
+}
