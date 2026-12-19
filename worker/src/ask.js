@@ -49,7 +49,7 @@ const BOOK_PER_CHAPTER = 1;
 // Pick a varied set of passages: book text, cases, evidence and numbers, within a character budget.
 export function retrieve(query, context, routeJob, seat) {
   const ranked = search(query);
-  const quota = { book: 12, case: 5, evidence: 5, gate: 2, bench: 1, route: 0, scope: 3, plant: 2, patent: 2 };
+  const quota = { book: 12, case: 5, evidence: 5, gate: 2, bench: 1, route: 0, scope: 3, plant: 3, patent: 2 };
   const picked = [], seen = new Set();
   const push = (i) => { if (!seen.has(i)) { seen.add(i); picked.push(i); } };
   if (context && context.kind === 'case' && BY_SLUG[context.slug]) {

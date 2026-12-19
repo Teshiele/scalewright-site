@@ -1,0 +1,509 @@
+{
+ "family": "emulsions-and-semisolids",
+ "title": "Emulsions, creams and semisolids",
+ "challenge": "Make an emulsion that does not separate, in a vessel where shear and heat transfer change with every scale-up.",
+ "industries": [
+  "cosmetics and personal care",
+  "pharmaceutical topicals",
+  "food and beverage",
+  "agrochemical formulation",
+  "contract manufacturing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "An emulsion is two liquids held apart by a film, and every route here is an argument about where the energy to make that film comes from: a homogeniser, a temperature change, a pressure drop through a membrane, or a blade sweeping droplets off a pore. The six routes read split cleanly into the ones that publish a product specification and the ones that publish a machine. **AND THE HONEST SUMMARY OF THE FAMILY IS THAT THE ROUTE MAKING ALMOST EVERY CREAM ON SALE HAS NO PUBLISHED PERFORMANCE RECORD AT ALL - no cycle time, no energy, no droplet size, no yield - while the routes that measure themselves carefully are the ones nobody has built at scale.** The one number every plant needs is in a document arguing against the incumbent: in a batch over five tonnes, a ten degree temperature change takes hours.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "hot-batch-vacuum-emulsification",
+   "name": "Hot batch emulsification in a vacuum homogeniser",
+   "summary": "Heat both phases to seventy or eighty degrees, homogenise them together, then cool the whole batch to discharge temperature. It makes most of the world's creams and lotions and it exists in the record only as the thing the newer processes are measured against.",
+   "unit_ops": [
+    "oil phase melting and holding",
+    "water phase heating",
+    "combining under a rotor-stator homogeniser",
+    "vacuum deaeration",
+    "jacketed cooling with sweep agitation",
+    "cold addition of sensitive actives",
+    "discharge and filling"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No plant and no line is named in any source read. The published scale is a batch mass: over 5,000 kg, with the heating duty described rather than specified.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 97,
+    "waste_typical": 4,
+    "note": "**THE ONE FIGURE THE INCUMBENT'S OWN CRITICS PUBLISH IS THE ONE THAT DECIDES WHETHER A PLANT CAN MAKE MONEY: IN A BATCH OVER 5,000 kg A TEN DEGREE TEMPERATURE CHANGE IS, IN THE PATENT'S WORDS, SIGNIFICANT AND OFTEN TAKES HOURS.** The route heats everything to 70 to 80 C, homogenises there for the equivalent of three passes, and cools to 25 to 35 C for discharge, so the cycle is dominated by the jacket rather than by the emulsification. **NO CYCLE TIME, NO ENERGY FIGURE, NO BATCH-TO-BATCH DROPLET SIZE AND NO YIELD APPEARS IN ANY SOURCE READ** - the most widely practised route in this family has no published performance record of its own, the sixth time this library has found the incumbent only in a challenger's background."
+   },
+   "strengths": [
+    "Works on almost any emulsifier system without reformulating, which is why it is the default",
+    "One vessel does melting, emulsifying, cooling and holding, so the plant is simple and well understood",
+    "Heat gives low viscosity during mixing, so the homogeniser does less work than it would cold",
+    "Vacuum removes entrained air, which decides the look of a cream and is hard to fix later"
+   ],
+   "watch_outs": [
+    "The cycle is a heat-transfer problem, not a mixing problem: the published statement is that ten degrees on a five tonne batch takes hours",
+    "Heat-sensitive actives, fragrances and sunscreens cannot be present during the hot stage and have to be added on the cooling curve, which the record treats as a separate problem",
+    "Scale changes shear and heat transfer together and no source read states a scale-up rule, a tip speed or a power per unit volume for this route",
+    "Every batch is its own experiment because no droplet size, viscosity or yield specification is published for the route anywhere"
+   ],
+   "failure_modes": [
+    "Separation or creaming in storage, which the challenger documents describe by Stokes behaviour rather than measure",
+    "Over-homogenisation, which raises viscosity and traps air",
+    "Fragrance and active loss at the hot stage",
+    "A cooling curve too fast or too slow, which changes crystal structure in the fatty phase and so the feel of the product",
+    "Batch-to-batch drift that no published in-process measurement would catch"
+   ],
+   "control": "Temperature and time. The published window is 70 to 80 C for emulsification, the equivalent of three theoretical homogeniser passes, and 25 to 35 C at discharge. **THE SOURCE THAT STATES THAT WINDOW IS A PATENT ARGUING AGAINST THE ROUTE**, and it gives no stirrer speed, no homogeniser setting, no cooling rate and no in-process check.",
+   "safety": "Hot aqueous and fatty phases under vacuum at 70 to 80 C, with the usual hot-surface and hot-liquid exposure and a vacuum vessel to design for collapse. No source read states a temperature limit for any ingredient, a relief basis or an operator exposure control.",
+   "first_tests": [
+    "Measure your own cooling curve on the real batch mass before assuming the cycle time, because the only published statement is that it takes hours",
+    "Record droplet size at the end of homogenisation and after cooling on three consecutive batches, since nothing in the record tells you what to expect",
+    "Add the heat-sensitive components at two different temperatures on the cooling curve and measure what survives"
+   ],
+   "patents": {
+    "note": "No patent read claims this route; it appears only in the background and comparative passages of documents that replace it. The temperatures, the three-pass equivalent and the five tonne heating statement all come from the phase inversion application, and the 40 to 75 C prior-art homogenising range from the continuous one.",
+    "examples": [
+     {
+      "number": "WO 2019/195361 A1",
+      "title": "Processing of personal care emulsions using phase inversion temperature methods",
+      "assignee": "Johnson and Johnson Consumer Inc, current assignee listed as Kenvue Brands LLC (CEASED)",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/WO2019195361A1/en"
+     },
+     {
+      "number": "DE 10208265 A1",
+      "title": "Continuous production of cosmetic and dermatological compositions containing temperature-sensitive components",
+      "assignee": "Beiersdorf AG (CEASED; refusal decision final 6 December 2012)",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/DE10208265A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2019195361",
+    "de10208265"
+   ]
+  },
+  {
+   "id": "phase-inversion-temperature-one-pot",
+   "name": "One-pot emulsification through the phase inversion temperature",
+   "summary": "Bring the phases together so that the mixture lands in the temperature band where the emulsifier changes which phase it prefers, and let the inversion itself make the droplets. The energy that would have gone into shear comes out of the thermodynamics instead.",
+   "unit_ops": [
+    "oil phase heating",
+    "water phase heating to a lower temperature",
+    "combining to land inside the inversion band",
+    "gentle agitation through the band",
+    "cooling to discharge"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant is named. The worked example is a lotion at 30 per cent oil phase and 65 per cent water, with the inversion band placed at 60 to 65 C.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 5,
+    "note": "**THE ROUTE'S WHOLE CLAIM IS ENERGY AND CYCLE TIME AND NEITHER IS QUANTIFIED ANYWHERE IN THE DOCUMENT: it says only 'significant energy savings' and 'reduced' cycle times.** What it does publish is the arithmetic that decides whether the route is available at all. The oil phase goes in at 75 to 80 C and the water at 55 to 60 C so that the mixture lands at 60 to 65 C; the inversion temperature must sit **at least 20 C above storage temperature** for the product to be stable, and **PIT PROCESSING IS IMPRACTICAL ABOVE 80 C**, so the usable band is narrow at both ends. **AND THE ROUTE SIMPLY IS NOT AVAILABLE FOR MANY FORMULATIONS: one worked lotion at 1.0 per cent Ceteareth-20 and cetearyl alcohol HAD AN INVERSION TEMPERATURE POSSIBLY ABOVE 100 C AND THE TEST WAS STOPPED AT 100.**"
+   },
+   "strengths": [
+    "The emulsification energy comes from the inversion rather than from the homogeniser, so the shear duty falls",
+    "Heating only one phase to the top temperature cuts the heat that has to be put in and taken out again",
+    "Droplet sizes in the nanoemulsion range of 20 to 100 nm are reachable without high pressure",
+    "The inversion band is a property of the formulation, so once measured it transfers between vessels better than a mixer setting does"
+   ],
+   "watch_outs": [
+    "The route depends on a formulation property, not a machine setting: if the inversion temperature is above 100 C there is no process, and the document shows exactly that case",
+    "Stability requires the inversion temperature at least 20 C above storage, so a product shipped into a hot climate narrows the window further",
+    "Surfactant level has an optimum rather than a floor - the hexadecane-water example peaks between 1.5 and 2 per cent - so more emulsifier can make the route worse",
+    "The classical method shakes at ideally 2 to 4 C below the inversion temperature, a tolerance no plant thermometer and no large batch will hold uniformly"
+   ],
+   "failure_modes": [
+    "Mixture lands outside the band and no inversion occurs, giving a coarse emulsion that then has to be homogenised anyway",
+    "Inversion temperature too close to storage temperature, so the product inverts on a warm shelf",
+    "Local temperature variation in a large vessel, so part of the batch inverts and part does not",
+    "Emulsifier level pushed past its optimum, flattening the inversion",
+    "A measured inversion temperature from a small sample that does not hold at plant scale"
+   ],
+   "control": "The temperature of each phase at the point of combining, chosen so the mixture lands in the measured band. Published values: oil phase 75 to 80 C, water 55 to 60 C, band 60 to 65 C, cool to about 25 to 40 C in claim 1 and 25 to 35 C typically; the reduced-temperature benefit applies when the inversion temperature is below 75 C. **THE CONTROLLED VARIABLE IS A FORMULATION PROPERTY MEASURED OFFLINE, AND THE DOCUMENT GIVES NO IN-PROCESS WAY TO SEE THE INVERSION HAPPEN.**",
+   "safety": "Lower peak temperature than the hot batch route and the same materials, so the hazard is reduced rather than changed. Nothing in the source read states an ingredient temperature limit or a relief basis.",
+   "first_tests": [
+    "Measure the inversion temperature of your own formulation first and stop if it is above 80 C, because the route does not exist above that",
+    "Check the gap between the inversion temperature and the hottest storage your product will see, against the 20 C rule",
+    "Sweep emulsifier level through its optimum rather than upward, since the published peak is between 1.5 and 2 per cent",
+    "Put thermocouples at three heights in the real vessel and see whether the 2 to 4 C tolerance is achievable at all"
+   ],
+   "patents": {
+    "note": "One published application read, by Johnson and Johnson Consumer, legal status ceased with an anticipated expiration in 2020 - the ceased-document pattern again, and here the ceased document is the one that states the incumbent's heating problem most clearly. It quantifies the inversion arithmetic and never quantifies the saving it is claimed for.",
+    "examples": [
+     {
+      "number": "WO 2019/195361 A1",
+      "title": "Processing of personal care emulsions using phase inversion temperature methods",
+      "assignee": "Johnson and Johnson Consumer Inc, current assignee listed as Kenvue Brands LLC (CEASED)",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/WO2019195361A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "wo2019195361"
+   ]
+  },
+  {
+   "id": "conductivity-tracked-phase-inversion",
+   "name": "Phase inversion tracked by electrical conductivity",
+   "summary": "Run the same inversion, but find the band by watching conductivity fall as the continuous phase changes from water to oil, then cool at a fixed rate and judge the result by yield point. It is the only route in this family with both an in-process measurement and a published product specification.",
+   "unit_ops": [
+    "conductivity sweep to locate the inversion band",
+    "emulsification through the band",
+    "brief hold at temperature",
+    "controlled cooling",
+    "polymer or consistency generator addition",
+    "yield point measurement after storage"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant is named. Twelve worked runs are tabulated, mixing between 60 and 96 C, each with a measured yield point.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 96,
+    "waste_typical": 5,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY WHERE THE INVERSION IS SEEN RATHER THAN ASSUMED, AND THE INSTRUMENT IS A CONDUCTIVITY PROBE: above the inversion the mixture reads more than 1 mS/cm and below it under 0.1 mS/cm, a factor of ten either side of a band that is itself only 2 to 8 C wide.** The sweep is run at about 0.5 C/min. **AND IT IS THE ONLY ROUTE WITH A PUBLISHED PRODUCT SPECIFICATION RATHER THAN A PROCESS SETTING: a yield point of at least 5 Pa, preferably 10 to 50 Pa, measured after 24 hours at 20 C - against well below 0.1 Pa for a microemulsion.** The twelve runs return 1.3 to 43 Pa, so the route's own examples include failures against its own floor, which is unusually honest."
+   },
+   "strengths": [
+    "The inversion band is located by measurement, not by trial, and the measurement is cheap and continuous",
+    "A published cooling rate of about 2 C per minute, which almost nothing else in this family states",
+    "A pass or fail product criterion - yield point of at least 5 Pa - rather than an appearance judgement",
+    "The emulsifier window is specified by chemistry (HLB 11 to 15, 8 to 16 mol ethoxylation) rather than by brand"
+   ],
+   "watch_outs": [
+    "The inversion band is 2 to 8 C wide and the published bands sit as high as 81 to 91 C, so a plant may be holding a narrow window near the top of its heating range",
+    "Two of the twelve worked runs return yield points below the patent's own 5 Pa floor, and the document does not say why",
+    "The thickening polymer is added at 30 to 80 C, a fifty degree window on a step that sets the final rheology",
+    "Conductivity depends on the water phase's dissolved salts, so a formulation change can move the measurement without moving the process"
+   ],
+   "failure_modes": [
+    "Cream too thin, which the yield point catches only after 24 hours of storage",
+    "Polymer added at the wrong temperature, giving lumps or lost thickening",
+    "Cooling faster than about 2 C per minute, changing the fatty crystal structure",
+    "Conductivity probe fouled by the fatty phase, so the band is missed",
+    "A microemulsion formed instead of a cream, which the yield point distinguishes at well below 0.1 Pa"
+   ],
+   "control": "Conductivity to find and confirm the inversion, then cooling rate, then yield point as the released specification. Published values: heating sweep about 0.5 C/min, inversion band 2 to 8 C wide, about 1 minute at 95 C in every example, cooling about 2 C per minute, polymer mixed in at 30 to 80 C, yield point measured after 24 hours at 20 C. **THE OUTPUT CHECK IS A DAY LATE, SO THE IN-PROCESS MEASUREMENT AND THE RELEASE MEASUREMENT ARE NOT THE SAME QUANTITY.**",
+   "safety": "A brief hold at 95 C in every example, so the hot-liquid exposure is higher than the phase inversion route and similar to the hot batch route. No source read states a relief basis, an ingredient limit or a vapour control.",
+   "first_tests": [
+    "Run a conductivity sweep at about 0.5 C/min on your own formulation and record the band width, because 2 to 8 C decides how tightly the plant must hold temperature",
+    "Cool two batches at 1 and 4 C per minute and compare yield point, since the published rate is about 2",
+    "Measure yield point after 24 hours and after a week, because the record stops at 24 hours",
+    "Change the water phase's salt content and see whether the conductivity band moves without the process changing"
+   ],
+   "patents": {
+    "note": "One patent read, expired, with twelve worked runs and a tabulated yield point for each. It is the most measurement-led document in this family and the only one that publishes a release specification; its own examples include results below its stated floor.",
+    "examples": [
+     {
+      "number": "US 6,086,787 A",
+      "title": "Process for the production of oil-in-water creams",
+      "assignee": "Henkel AG and Co KGaA, current assignee listed as Cognis IP Management GmbH (EXPIRED - LIFETIME)",
+      "year": 2000,
+      "url": "https://patents.google.com/patent/US6086787"
+     }
+    ]
+   },
+   "sources": [
+    "us6086787"
+   ]
+  },
+  {
+   "id": "continuous-inline-cold-homogenisation",
+   "name": "Continuous inline emulsification with cold homogenising",
+   "summary": "Premix the phases hot, drop the temperature below forty degrees by injecting the cooler water phase, add the heat-sensitive components, and only then homogenise. The sensitive ingredients never see the hot stage, and the published throughput is three times the conventional plant's.",
+   "unit_ops": [
+    "hot premix of the precursors",
+    "inline combining with cooler aqueous phase",
+    "dosing of temperature-sensitive components",
+    "inline homogenising at reduced temperature",
+    "final cooling to discharge"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant is named, but the figures are plant figures: prior-art installations are described at about 3 t/h and the route is claimed at up to 10 t/h, with worked runs at 2, 2.5, 3.2 and 3.5 t/h.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 6,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY THAT PUBLISHES A THROUGHPUT, AND IT PUBLISHES THE INCUMBENT'S TOO: ABOUT 3 TONNES AN HOUR FOR A CONVENTIONAL PLANT AGAINST UP TO 10 CLAIMED HERE, WITH THE WORKED RUNS AT 2 TO 3.5.** So the examples sit at or below the prior art and the three-fold figure is a claim, not a demonstration - record it as a claim. The second number is the one an engineer needs and nobody else gives: **THE TEMPERATURE RISE ACROSS THE HOMOGENISER IS 2 TO 60 C**, with worked rises of 2 to 10 and 7 to 11 - the machine puts in enough energy to heat the product it is trying to keep cold, and the whole point of the route is the temperature at that step."
+   },
+   "strengths": [
+    "Heat-sensitive components are added after cooling and before homogenising, so they are dispersed without being cooked",
+    "Homogenising at 20 to 50 C, preferably 28 to 40, against a stated prior-art 40 to 75",
+    "Continuous operation, so there is no five tonne batch to heat and cool",
+    "A measured droplet size appears in one example at 103.5 nm, in the nanoemulsion range"
+   ],
+   "watch_outs": [
+    "The three-fold throughput gain is a claim: the worked examples run at 2 to 3.5 t/h, which brackets the prior art rather than beating it",
+    "**THE HOMOGENISER CAN RAISE THE PRODUCT BY UP TO 60 C**, which can put a cold process back into the hot range it exists to avoid",
+    "Example temperatures are inconsistent with the route's own premise - one emulsion is recorded at 93.1 C and cooled to 61.2 - so the document's examples do not all sit inside its claims",
+    "No pressure, no shear rate, no residence time and no equipment dimension appears anywhere, so the homogeniser is specified only by its outlet temperature",
+    "The patent was refused, with the decision final in December 2012, so the claims as filed did not stand"
+   ],
+   "failure_modes": [
+    "Temperature rise across the homogeniser degrading the sensitive component just added",
+    "Inadequate dispersion at low temperature, where viscosity is high and the machine does more work for less result",
+    "Dosing error in a continuous line, which is a whole production run rather than a batch",
+    "Sunscreen or active stratifying between dosing and homogenising",
+    "Fouling of the inline homogeniser at reduced temperature, with no published cleaning interval"
+   ],
+   "control": "The temperature at each inline step. Published values: precursors premixed at 40 to 100 C, preferably 50 to 90; mixture brought below 40 C by adding cooler aqueous phase; homogenising at 20 to 50 C, preferably 28 to 40; product optionally cooled to at most 28 to 30 C; rise across the homogeniser 2 to 60 C. Example mixer speeds of 150, 500, 1,000 and 1,400 rpm are given without saying which unit they belong to. **THE ONLY IN-PROCESS MEASUREMENT IMPLIED IS A THERMOMETER.**",
+   "safety": "A hot premix at up to 100 C feeding a continuous line, so the inventory at temperature is small but the line is always live. The sun protection factor claim of up to 40 and more is a product claim, not a process safety statement. No relief basis, no cleaning regime and no containment appears in the source read.",
+   "first_tests": [
+    "Measure the temperature rise across your own homogeniser before trusting the cold process, because the published range tops out at 60 C",
+    "Run the line at 3 t/h and at the claimed 10 and compare droplet size, since the examples never reach the claim",
+    "Dose a known-labile active and assay it before and after the homogeniser",
+    "Establish a cleaning interval, which the document does not address at all"
+   ],
+   "patents": {
+    "note": "One published application read, by Beiersdorf, ceased, with a refusal decision that became final on 6 December 2012. It is the only document in this family that prints tonnes an hour, for its own route and for the prior art, and its own worked throughputs do not reach its claim.",
+    "examples": [
+     {
+      "number": "DE 10208265 A1",
+      "title": "Continuous production of cosmetic and dermatological compositions containing temperature-sensitive components",
+      "assignee": "Beiersdorf AG (CEASED; refusal decision final 6 December 2012)",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/DE10208265A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "de10208265"
+   ]
+  },
+  {
+   "id": "premix-membrane-emulsification",
+   "name": "Premix membrane emulsification through an asymmetric membrane",
+   "summary": "Make a coarse emulsion by any means, then push it through a layered membrane so that the droplets are broken to the size of the finest pores. The patent read measures what happens when the same membrane is used the wrong way round, and the answer is a factor of about ninety.",
+   "unit_ops": [
+    "coarse emulsion preparation",
+    "pressurised feed through the membrane",
+    "collection of the fine emulsion",
+    "membrane cleaning and back-flush"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "No plant is named; the route appears in one worked example at 30 C with 10 per cent dispersed phase and 2 per cent surfactant.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 93,
+    "waste_typical": 8,
+    "note": "**THE FINDING IS A DIRECTION, AND IT IS THE MOST STRIKING SINGLE MEASUREMENT IN THIS FAMILY: THE SAME ASYMMETRIC MEMBRANE PASSES 186 kg/m2/h/bar COARSE-TO-FINE AND ONLY 2.1 kg/m2/h/bar FINE-TO-COARSE - about eighty-nine times less if it is plumbed the wrong way round.** The structure that produces it is published: a coarse first layer of 1 to 20 micrometre pores and 0.1 to 10 mm thick, a dispersing layer of 0.01 to 5 micrometre pores and 1 to 200 micrometres thick, with the example at a 3 micrometre layer about 1 mm thick and a 60 nanometre layer about 20 micrometres thick over two intermediate layers. **THE PRESSURE RANGE, HOWEVER, IS 0.1 TO 1000 BAR - FOUR ORDERS OF MAGNITUDE - AND THE EXAMPLE USES 1 TO 5 BAR**, so the claimed window says almost nothing and the worked window is narrow."
+   },
+   "strengths": [
+    "Droplet size is set by the membrane rather than by a mixer setting, so it does not change with vessel size",
+    "Mean droplet diameter of 50 nm to 100 micrometres, with 100 nm to 50 micrometres preferred, from a low-pressure operation",
+    "The throughput figure is published per unit area and per bar, which is the form a plant can scale from",
+    "A coarse emulsion made on any existing equipment can feed it, so the route is an addition rather than a replacement"
+   ],
+   "watch_outs": [
+    "Plumb the membrane the wrong way round and throughput falls about eighty-nine fold - a commissioning error with no visible symptom other than a slow line",
+    "The claimed pressure range of 0.1 to 1000 bar and temperature range of 0 to 500 C are so wide as to be uninformative; only the example's 1 to 5 bar at 30 C is real",
+    "No number of passes is stated, so whether one pass is enough is unknown from the record",
+    "No fouling rate, no cleaning cycle and no membrane life appears anywhere, and a membrane that makes emulsions is a membrane that blinds",
+    "The application was withdrawn, so the claims never issued"
+   ],
+   "failure_modes": [
+    "Membrane blinding, which shows first as falling throughput at constant pressure",
+    "Wetting of the membrane by the dispersed phase, which destroys droplet control",
+    "Coarse feed too coarse for the dispersing layer, so the pores do the work of a homogeniser and foul",
+    "Pressure raised to recover throughput, which widens the droplet distribution",
+    "Mechanical failure of a thin dispersing layer at the upper end of the claimed pressure range"
+   ],
+   "control": "Transmembrane pressure difference at a fixed membrane and temperature, with throughput per unit area as the observed output: 0.1 to 1000 bar claimed, 0.5 to 100 preferred, 1 to 50 more preferred, 1 to 5 bar in the example at 30 C. **THROUGHPUT PER UNIT AREA PER BAR IS THE ONLY PUBLISHED PERFORMANCE MEASURE, AND IT IS ALSO THE FOULING INDICATOR**, so one number serves as both the rating and the alarm.",
+   "safety": "A pressurised liquid filtration duty with no heat and no reaction. The hazard is mechanical: the claimed envelope reaches 1000 bar and 500 C while the example runs at 1 to 5 bar and 30 C, and no source read states a design basis for anything in between.",
+   "first_tests": [
+    "Confirm the flow direction against the membrane's layer order before the first run, because the penalty is about eighty-nine fold and silent",
+    "Run at constant pressure and watch throughput per unit area fall, which is the only fouling measurement the route offers",
+    "Find how many passes your own coarse emulsion needs, since the record states none",
+    "Establish membrane life and cleaning on your own formulation, which the document does not address"
+   ],
+   "patents": {
+    "note": "One published application read, by BASF, status withdrawn. It publishes a directional throughput comparison that no other document in this family attempts, and a claimed operating envelope four orders of magnitude wide around a single worked point.",
+    "examples": [
+     {
+      "number": "EP 1 666 130 A1",
+      "title": "Process for producing a fine emulsion from a coarse emulsion",
+      "assignee": "BASF SE (WITHDRAWN)",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/EP1666130A1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep1666130"
+   ]
+  },
+  {
+   "id": "swept-membrane-emulsification",
+   "name": "Swept membrane emulsification with vanes at the pore face",
+   "summary": "Grow droplets at the mouths of a porous surface and sweep them off with blades held a fraction of a millimetre away, so the size is set by the pore and the detachment rather than by bulk shear. The geometry is specified to a tenth of a millimetre and almost nothing else is.",
+   "unit_ops": [
+    "dispersed phase feed to the porous surface",
+    "droplet growth at the pore mouths",
+    "mechanical sweeping by vanes",
+    "collection of the continuous phase stream",
+    "downstream polymerisation where the droplets are a bead precursor"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "No plant and no line is named. The only downstream condition given is a polymerisation at generally about 50 to 90 C, optionally 90 to 150, where the droplets become copolymer beads.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 94,
+    "waste_typical": 7,
+    "note": "**THE DOCUMENT SPECIFIES THE GEOMETRY TO A TENTH OF A MILLIMETRE AND THE PROCESS NOT AT ALL. The gap between the sweeping surface and the porous face is within 1 mm, more preferably within 0.5 or 0.1 mm; the vanes number 2 to 20; the collective sweeping area is less than half, and in some embodiments less than one twenty-fifth, of the porous area.** Pore sizes run 1 to 500 micrometres with 15 to 50 preferred and the droplets come out in the same ranges, which is the route's whole proposition. **AND THERE IS NO TRANSMEMBRANE PRESSURE, NO FLUX, NO ROTATION SPEED IN ANY UNIT, NO DISPERSED PHASE FRACTION AND NO THROUGHPUT ANYWHERE - the route that claims uniformity publishes no rate at which it can be had.** The only uniformity figure is for the finished beads: at least 90 volume per cent within 0.9 to 1.1 times the average diameter."
+   },
+   "strengths": [
+    "Droplet size tracks pore size over a 1 to 500 micrometre range, so the product is designed in the hardware",
+    "Sweeping detaches droplets without putting shear through the whole fluid, so the distribution stays narrow",
+    "A hard uniformity criterion exists downstream: at least 90 volume per cent within 0.9 to 1.1 times the average",
+    "Metal membranes with 10 to 250 micrometre pores are named, so the porous element is an engineerable part rather than a consumable film",
+    "It is the one document in this family with an active legal status, so the art is live rather than lapsed"
+   ],
+   "watch_outs": [
+    "A gap specified to within 0.1 mm against a porous face is a tolerance that wear, thermal growth and fouling all attack",
+    "No rotation speed is given in any unit, so the sweeping condition cannot be reproduced from the record",
+    "No pressure, flux or throughput, so the route cannot be sized at all from what is published",
+    "The uniformity figure belongs to polymerised beads, not to the emulsion, so it is a downstream result standing in for a process measurement",
+    "The sweeping area is deliberately a small fraction of the porous area, which means most of the surface is unswept at any instant and the record does not say what that costs"
+   ],
+   "failure_modes": [
+    "Vane contact with the porous surface, destroying both",
+    "Gap opening with wear or temperature, so droplets grow before detachment and the distribution widens",
+    "Pore blockage, which the record gives no way to detect",
+    "Coalescence after detachment in the collection stream",
+    "Dispersed phase wetting the porous surface, after which pore size no longer sets droplet size"
+   ],
+   "control": "Geometry: pore size, vane count and the gap to the porous face. Published values: pores 1 to 500 micrometres, preferably 15 to 50; membrane 0.05 to 10 mm thick; 2 to 20 equally spaced vanes; gap within 1 mm, preferably within 0.5 or 0.1 mm; sweeping area under half the porous area. **THE PROCESS VARIABLES THAT WOULD NORMALLY BE CONTROLLED - PRESSURE, FLUX, SPEED - ARE NOT STATED, SO THE ROUTE AS PUBLISHED IS A MACHINE DESCRIPTION WITH NO OPERATING POINT.**",
+   "safety": "Mechanical rather than chemical: close-clearance rotating vanes against a porous element, and a downstream polymerisation at 50 to 90 C or up to 150. No source read states a monomer hazard, an inerting requirement or a relief basis for the polymerisation.",
+   "first_tests": [
+    "Measure the gap cold and hot and after a hundred hours, because the specification is 0.1 mm and nothing in the record says it holds",
+    "Establish your own pressure and flux at a fixed pore size, since the document gives neither",
+    "Compare droplet span against the bead uniformity criterion, to see whether the downstream figure really reports the emulsion",
+    "Run until the pores blind and find out what the first symptom is"
+   ],
+   "patents": {
+    "note": "One patent read, granted and shown as active, assigned to Dow Global Technologies and Rohm and Haas. It is the only live document in this family and the most completely dimensioned; it states no operating point at all.",
+    "examples": [
+     {
+      "number": "US 9,393,532 B2",
+      "title": "Swept membrane emulsification",
+      "assignee": "Dow Global Technologies LLC and Rohm and Haas Co (ACTIVE)",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/US9393532B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us9393532"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are making an ordinary cream or lotion and the formulation is fixed",
+   "prefer": "hot-batch-vacuum-emulsification",
+   "why": "It works on any emulsifier system and the plant is well understood. Measure your own cooling curve first: the only published statement about its cycle is that ten degrees on a five tonne batch takes hours, so the jacket, not the homogeniser, sets your capacity."
+  },
+  {
+   "if": "Energy and cycle time are the problem and you can reformulate",
+   "prefer": "phase-inversion-temperature-one-pot",
+   "why": "The inversion does the work the homogeniser would. Measure the inversion temperature before committing: above 80 C there is no process, and it must sit at least 20 C above the hottest storage the product will see."
+  },
+  {
+   "if": "You want the inversion route but need an in-process measurement and a release specification",
+   "prefer": "conductivity-tracked-phase-inversion",
+   "why": "The only route here where the inversion is seen rather than assumed - above 1 mS/cm to below 0.1 across a band 2 to 8 C wide - and the only one with a published product criterion, a yield point of at least 5 Pa after 24 hours."
+  },
+  {
+   "if": "The product carries heat-sensitive actives and the volume justifies a continuous line",
+   "prefer": "continuous-inline-cold-homogenisation",
+   "why": "Sensitive components go in after cooling and before homogenising, at 28 to 40 C against a prior-art 40 to 75. Treat the three-fold throughput as a claim: the worked runs are 2 to 3.5 t/h against a prior art of about 3, and the homogeniser itself can add up to 60 C."
+  },
+  {
+   "if": "Droplet size has to be narrow and must not change with scale",
+   "prefer": "premix-membrane-emulsification",
+   "why": "Size is set by the pore, not the mixer, and the throughput is published per unit area and per bar so it scales arithmetically. Check the flow direction at commissioning: the same membrane passes 186 kg/m2/h/bar one way and 2.1 the other."
+  },
+  {
+   "if": "You need monodisperse droplets as a precursor to a solid particle",
+   "prefer": "swept-membrane-emulsification",
+   "why": "The only live art in the family and the most completely dimensioned - pores 15 to 50 micrometres, vanes 2 to 20, gap within 0.1 mm. You will have to establish pressure, flux and speed yourself, because the patent states none of them."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A cycle time or an energy figure for the route that makes almost every cream",
+   "why_thin": "**THE INCUMBENT APPEARS ONLY IN ITS CHALLENGERS' BACKGROUNDS, FOR THE SIXTH TIME IN THIS LIBRARY, AND WHAT THEY PUBLISH ABOUT IT IS A COMPLAINT RATHER THAN A MEASUREMENT: in a batch over 5,000 kg a ten degree change is 'significant, often hours'.** No cycle time, no kilowatt-hours, no batch-to-batch droplet size and no yield for hot batch emulsification appears in any source read, so the most practised route in the family cannot be compared with any of the others on its own numbers.",
+   "source": "wo2019195361"
+  },
+  {
+   "idea": "The energy saving the phase inversion route is sold on",
+   "why_thin": "The whole claim of the route is 'significant energy savings' and 'reduced' cycle times, **AND NEITHER IS GIVEN A NUMBER ANYWHERE IN THE DOCUMENT**, although the same document quantifies the inversion band, the storage margin, the surfactant optimum and the droplet ranges to the nanometre. The one quantity the buyer is being sold is the one left unquantified.",
+   "source": "wo2019195361"
+  },
+  {
+   "idea": "A throughput the examples actually reach",
+   "why_thin": "The continuous route is the only one in the family that prints tonnes an hour, and **IT CLAIMS UP TO 10 t/h AGAINST A PRIOR ART OF ABOUT 3 WHILE ITS OWN WORKED RUNS SIT AT 2, 2.5, 3.2 AND 3.5** - at or below the prior art. The three-fold gain is therefore a claim with no demonstration behind it in the document, and the patent was refused.",
+   "source": "de10208265"
+  },
+  {
+   "idea": "Membrane life, fouling rate and cleaning",
+   "why_thin": "Both membrane routes are judged on droplet size and neither says anything about how long the membrane lasts, how fast it blinds or how it is cleaned - and a membrane whose job is to make emulsions is a membrane that fouls. In one of them throughput per unit area is simultaneously the rating and the only fouling indicator, with no published baseline to compare against.",
+   "source": "ep1666130"
+  },
+  {
+   "idea": "An operating point for the swept membrane",
+   "why_thin": "**A GRANTED AND ACTIVE PATENT SPECIFIES A GAP TO WITHIN 0.1 mm, A VANE COUNT AND A SWEPT-AREA FRACTION, AND STATES NO PRESSURE, NO FLUX, NO ROTATION SPEED, NO DISPERSED PHASE FRACTION AND NO THROUGHPUT.** Its only uniformity figure belongs to polymerised beads rather than to the emulsion. The machine is fully described and the process is absent.",
+   "source": "us9393532"
+  },
+  {
+   "idea": "What a scale change does to shear and heat transfer together",
+   "why_thin": "The family's stated challenge is that shear and heat transfer both change with scale, and **NOT ONE SOURCE READ STATES A TIP SPEED, A POWER PER UNIT VOLUME, A HEAT TRANSFER COEFFICIENT OR ANY SCALE-UP RULE.** The nearest thing to a scale statement in six documents is the five tonne heating remark and four mixer speeds in rpm whose vessels are never identified.",
+   "source": "de10208265"
+  }
+ ],
+ "source_list": {
+  "wo2019195361": {
+   "title": "Processing of personal care emulsions using phase inversion temperature methods (WO 2019/195361 A1)",
+   "publisher": "Johnson and Johnson Consumer Inc, via Google Patents",
+   "year": 2019,
+   "date": "2019-10-10",
+   "url": "https://patents.google.com/patent/WO2019195361A1/en"
+  },
+  "us6086787": {
+   "title": "Process for the production of oil-in-water creams (US 6,086,787 A)",
+   "publisher": "Henkel AG and Co KGaA, via Google Patents",
+   "year": 2000,
+   "date": "2000-07-11",
+   "url": "https://patents.google.com/patent/US6086787"
+  },
+  "de10208265": {
+   "title": "Continuous production of cosmetic and dermatological compositions containing temperature-sensitive components (DE 10208265 A1)",
+   "publisher": "Beiersdorf AG, via Google Patents",
+   "year": 2003,
+   "date": "2003-09-11",
+   "url": "https://patents.google.com/patent/DE10208265A1/en"
+  },
+  "ep1666130": {
+   "title": "Process for producing a fine emulsion from a coarse emulsion (EP 1 666 130 A1)",
+   "publisher": "BASF SE, via Google Patents",
+   "year": 2006,
+   "date": "2006-06-07",
+   "url": "https://patents.google.com/patent/EP1666130A1/en"
+  },
+  "us9393532": {
+   "title": "Swept membrane emulsification (US 9,393,532 B2)",
+   "publisher": "Dow Global Technologies LLC and Rohm and Haas Co, via Google Patents",
+   "year": 2016,
+   "date": "2016-07-19",
+   "url": "https://patents.google.com/patent/US9393532B2/en"
+  }
+ }
+}
