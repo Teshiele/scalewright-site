@@ -1,0 +1,661 @@
+{
+ "family": "beverage-filling-carbonation",
+ "title": "Beverage carbonation and filling",
+ "challenge": "Fill thousands of containers an hour without losing gas, gaining oxygen or letting anything in.",
+ "industries": [
+  "beverages",
+  "brewing",
+  "dairy and juice",
+  "bottled water",
+  "contract packing"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A beverage line is bought as a rate and runs as a compromise between three things that fight each other: dissolved gas, dissolved oxygen and sterility. Every route on this page is a different settlement between them, and each is paid for somewhere else - in a chiller, in bottle weight, in a sterile room, in a tunnel full of hot water, or in a gramme of liquid nitrogen. RAND's study of 44 pioneer process plants found that plants performed well below design at start-up, and a filling line shows that in the plainest possible form: the nameplate rate is a foaming limit, and foaming is a property of the product and the temperature, not of the machine.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "tank-carbonation-batch",
+   "name": "Batch tank carbonation, then fill",
+   "summary": "The incumbent. Deaerated, chilled water and syrup are pumped into a pressurised carbonator tank against a CO2 headspace, held until the gas dissolves, and drawn off to the filler as a finished, pre-mixed product. The one public efficiency figure for this route comes from a patent written to replace it: a tank carbonator reaches about 95 per cent mixing efficiency, which that patent calls about the best a tank carbonator can achieve, at a CO2 charge of about 6 to 7 standard volumes of gas per volume of water.",
+   "unit_ops": [
+    "water treatment and deaeration",
+    "chilling",
+    "syrup blending",
+    "pressurised carbonator tank",
+    "CO2 charging",
+    "hold",
+    "transfer to filler bowl"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The default on most soft drink and beer bottling lines, from craft scale to high-speed plants",
+    "Dispensing equipment, where the carbonator tank is the small pressure vessel inside the machine"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 90,
+    "waste_typical": 1,
+    "note": "Nothing in this route is new to a plant that already bottles. The published numbers are about the gas, not the plant: about 6 to 7 standard volumes of CO2 per volume of water, and about 95 per cent mixing efficiency as the practical ceiling, both from the tankless patent's own description of the route it replaces. NO SOURCE READ FOR THIS FAMILY STATES A CARBONATION LEVEL IN GRAMMES PER LITRE FOR A FINISHED PACK, a hold time in the tank, or a CO2 loss per hectolitre."
+   },
+   "strengths": [
+    "A buffer volume between the process and the filler, so a filler stop does not stop the whole line",
+    "Carbonation can be checked and corrected in the tank before anything is packed",
+    "Familiar to every engineer, every vendor and every auditor in the trade"
+   ],
+   "watch_outs": [
+    "Carbonation here is a batch property, so a wrong charge is a wrong tank, not a wrong bottle",
+    "The route needs chilling, and chilling is the largest single energy demand on most beverage lines",
+    "Every change of product means emptying, cleaning and recharging the tank"
+   ],
+   "failure_modes": [
+    "A product change that leaves the previous flavour in the tank and the first pallets off-spec",
+    "Carbonation drift across a long run as syrup temperature moves and nobody retrims the charge",
+    "Dissolved oxygen picked up upstream that no amount of CO2 in the tank removes"
+   ],
+   "control": "CO2 headspace pressure against water temperature, which together set the equilibrium dissolved gas, plus an in-line carbonation meter on the way to the filler. The real control decision is when to release the tank: the hold is there so the gas reaches equilibrium, and shortening it to keep the filler fed is how a line ships under-carbonated product.",
+   "safety": "A pressure vessel holding a liquid under several bar of CO2, so relief sizing and CO2 asphyxiation risk in a pit or a low enclosure are the two hazards to design for. CO2 is heavier than air and collects at floor level.",
+   "patents": {
+    "note": "The tank route itself is far off patent. The useful patents are the ones written to escape it, because they are where the route's own numbers are published. The patent cited here is EXPIRED FOR FEES, so it is a free and detailed description of both routes and a barrier to nobody.",
+    "examples": [
+     {
+      "number": "US5842600A",
+      "title": "Tankless beverage water carbonation process and apparatus",
+      "assignee": "Standex International Corp",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5842600"
+     }
+    ]
+   },
+   "first_tests": [
+    "Read carbonation at the filler, not in the tank, and compare the two across a full run",
+    "Check dissolved oxygen before the tank: the tank cannot fix what arrives dissolved",
+    "Time a full product changeover with cleaning, and cost the lost production against a tankless route",
+    "Log the chilling duty for the carbonation step alone, so the energy argument has a number"
+   ],
+   "sources": [
+    "us5842600"
+   ]
+  },
+  {
+   "id": "inline-carbonation-on-demand",
+   "name": "In-line carbonation on demand, no carbonator tank",
+   "summary": "Water and CO2 are brought together as they flow, in a venturi, a corrugated pipe or a static mixer, and the drink is carbonated at the rate the filler takes it. The published variants differ most in whether they still need chilling: the venturi form runs on pump pressure of about 200 to 300 psi with CO2 entering at about 100 to 120 psi, and reports 69 per cent mixing at the venturi rising to about 95 per cent along the discharge line; a later corrugated-pipe form claims at least 5 and up to 8 grammes of CO2 per litre AT ROOM TEMPERATURE, and exists specifically to remove the cooling unit.",
+   "unit_ops": [
+    "water treatment and deaeration",
+    "high-pressure pump",
+    "venturi or corrugated-pipe contactor",
+    "flow restrictor",
+    "an in-line carbonation reading",
+    "direct feed to filler"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Dispensing and point-of-use equipment, where tankless carbonation is ordinary",
+    "Beverage lines that blend and carbonate in line rather than in a tank; the sources read here are equipment patents and do not name a bottling plant"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 50,
+    "waste_typical": 1,
+    "note": "The gas balance is the uncertain half. The venturi patent gives a pump delivery of about 280 psi, about 84 gallons an hour for a one-drink sequential duty, and 69 per cent mixing efficiency at the venturi against about 95 per cent at the discharge line. The corrugated-pipe patent gives pipe pressures of 6 to 10 bar, an internal diameter of 5 to 25 mm, a length of at least 0.8 m and under 5 m, a restrictor gap of 0.1 to 0.4 mm, and at least 5 g/L achieved at room temperature. NEITHER STATES A THROUGHPUT A BOTTLING LINE WOULD RECOGNISE, so the scale step from a dispenser to a filler is unsupported by the public record."
+   },
+   "strengths": [
+    "No pressure vessel to clean, so a product change is a flush rather than a drain-and-recharge",
+    "Carbonation can be trimmed within a run instead of between tanks",
+    "The corrugated-pipe form claims carbonation at room temperature, which if it held at line scale would remove the chiller"
+   ],
+   "watch_outs": [
+    "Carbonation now follows flow, so every filler stop and start is a carbonation transient",
+    "There is no buffer: an upstream fault reaches the pack immediately",
+    "The pressure drop across the contactor is the whole design, and the later patent criticises static mixers for exactly that drop"
+   ],
+   "failure_modes": [
+    "Under-carbonated bottles at the start of every run while the line reaches steady flow",
+    "A restrictor gap of fractions of a millimetre that fouls or scales and shifts carbonation without alarming",
+    "A dispenser-scale result that does not reproduce at line flow, because the contact length was sized for litres a minute"
+   ],
+   "control": "Flow and CO2 mass flow held in ratio, with an in-line carbonation reading closing the loop. The control problem of this route is transients rather than setpoint: the setpoint is easy and the first and last minutes of a run are not.",
+   "safety": "High-pressure water and gas lines rather than a vessel, so the hazard moves from relief sizing to line and fitting integrity. CO2 collecting at low level remains the asphyxiation risk.",
+   "patents": {
+    "note": "An active field, and the two patents read here are a generation apart and disagree about what the problem is: the 1996 venturi patent wants to remove the tank, and the 2014 corrugated-pipe patent wants to remove the chiller and the static mixer. Google Patents shows no grant year on the later record, so NO YEAR IS STATED HERE. Read both before costing a tankless line, because each describes the other's route in its own background.",
+    "examples": [
+     {
+      "number": "US11219874B2",
+      "title": "In-line carbonation of water-base beverages",
+      "assignee": "Luxembourg Patent Company S.A. (assignment recorded to Rotarex S.A.)",
+      "year": null,
+      "url": "https://patents.google.com/patent/US11219874B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Trend carbonation through a start, a stop and a restart, not at steady flow",
+    "Gauge the pressure drop across the contactor at full line flow and cost the pump duty against the chiller it claims to replace",
+    "Run the room-temperature claim at your own water temperature and your own target gas level before believing it",
+    "Check what a fouled restrictor does to carbonation, and whether anything on the line would notice"
+   ],
+   "sources": [
+    "us5842600",
+    "us11219874"
+   ]
+  },
+  {
+   "id": "counterpressure-isobaric-filling",
+   "name": "Counter-pressure (isobaric) filling of carbonated drinks",
+   "summary": "The container is sealed to the filling valve, pressurised with CO2 to roughly the pressure of the product, filled while gas returns to the bowl, then snifted down to atmospheric before the valve releases. The Krones patent read here puts the counter-pressure at about 3 to 4 bar and argues for a free full stream with no flow guide tube inside the bottle, with the stream occupying 35 to 70 per cent of the bottleneck cross section, preferably about 45 to 50 per cent - 14 to 15 mm of stream in a 21 mm mouth.",
+   "unit_ops": [
+    "container rinse",
+    "seal to filling valve",
+    "evacuation and CO2 purge",
+    "counter-pressurisation",
+    "fill with return gas",
+    "settle",
+    "snift to atmospheric",
+    "cap"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Essentially every glass and can line running beer, soft drinks or sparkling water",
+    "PET lines for carbonated soft drinks"
+   ],
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": false,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "Counter-pressure pressures and stream geometry are published; the things that decide whether a line makes money are not. The patent gives about 3 to 4 bar of counter-pressure and the stream fractions above, AND STATES NO FILL TIME, NO DISSOLVED OXYGEN PICKUP, NO CONTAINERS PER HOUR AND NO CO2 CONSUMPTION PER CONTAINER. The gas a counter-pressure filler vents at every snift is the route's real operating cost and no source read here puts a number on it."
+   },
+   "strengths": [
+    "Keeps gas in solution during filling, which no other filling route does for a carbonated product",
+    "The purge step is where oxygen is removed, so the pack can start lower in oxygen than the product was",
+    "Known to every filler vendor, with spare parts and trained technicians everywhere"
+   ],
+   "watch_outs": [
+    "Foaming is the governing constraint, and it gets worse as the product gets warmer and the line gets faster",
+    "Snift losses are continuous and invisible: the CO2 you paid to dissolve is vented a fraction at a time",
+    "The seal between container and valve is the whole route; a lip defect becomes a fill fault"
+   ],
+   "failure_modes": [
+    "Over-foaming at speed, so the line is slowed and the nameplate rate is never reached",
+    "Low fills from a gas return path that chokes as speed rises",
+    "Oxygen pickup through an inadequate purge that nobody measures until shelf life fails"
+   ],
+   "control": "Valve timings - purge, pressurise, fill, settle, snift - set against product temperature and the bowl pressure. The best-held variable is temperature: a colder product forgives a faster valve, which is why this route and the chiller arrive together.",
+   "safety": "Glass under several bar of gas pressure in a machine that moves it quickly; container guarding and burst protection are the hazard, and CO2 build-up around the filler enclosure the second.",
+   "patents": {
+    "note": "The valve geometry is a live patent field even though the route is a century old. NOTE THE LEGAL STATUS BEFORE READING THIS ONE AS A COMPETITIVE FACT: the US application cited here was ABANDONED for failure to respond to an office action, so it is a published description of the method and a barrier to nobody.",
+    "examples": [
+     {
+      "number": "US20060283518A1",
+      "title": "Counter-pressure filling device and method of counter-pressure filling",
+      "assignee": "Krones AG",
+      "year": 2006,
+      "url": "https://patents.google.com/patent/US20060283518A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Fill at your worst case product temperature, not your target, and find the speed at which foaming starts",
+    "Test total package oxygen, not dissolved oxygen in the product, because the purge is what you are testing",
+    "Total the CO2 into the filler for an hour and compare it with the CO2 that leaves in the packs",
+    "Run the containers you will actually buy: lip and finish tolerance decides seal and therefore fill"
+   ],
+   "sources": [
+    "us20060283518"
+   ]
+  },
+  {
+   "id": "volumetric-flowmeter-filling",
+   "name": "Electronic volumetric filling by flow meter",
+   "summary": "Instead of filling to a level set by a vent tube, each valve meters a measured volume and closes. Magnetically inductive meters are the usual choice and the KHS patent read here is about their weakness rather than their strength: the meters are designed for continuous flow over minutes or hours, and the greatest inaccuracies fall at the start and end of each fill, which on a bottling line is almost all of it. The patent works at fill rates of 500 ml in 10, 5 or even under 2 seconds, and at solids contents of 10 to 60 per cent by weight.",
+   "unit_ops": [
+    "product supply",
+    "per-valve flow meter",
+    "proportional or on-off valve",
+    "fill",
+    "close on measured volume",
+    "cap"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Juice, dairy, still drinks and products with particulates, where a vent tube would block",
+    "Carbonated lines where portion accuracy matters more than level appearance"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "The patent gives a flow speed of more than 1 m/s, fill rates of 500 ml in under 5 and under 2 seconds, 50 to 150 ml in under 5 seconds, and solids of 10 to 60 per cent by weight. IT STATES NO FILL ACCURACY AS A PERCENTAGE - the page says only 'high level of precision' - and no pressures at all. A route sold on accuracy whose own patent publishes no accuracy figure is a route to test, not to buy on paper."
+   },
+   "strengths": [
+    "Delivers a metered volume, so the declared content is controlled directly rather than inferred from a level",
+    "Nothing enters the container, which suits products with pulp, fibres or pieces",
+    "Each valve can be trimmed individually, so one bad valve does not set the line"
+   ],
+   "watch_outs": [
+    "Meter error is concentrated at the start and end of each fill, which is the whole of a two-second fill",
+    "Solids change the measurement, and the patent concedes these meters were impractical with solids before it",
+    "A metered volume and a level customers recognise are not the same thing: containers vary"
+   ],
+   "failure_modes": [
+    "Systematic under- or over-fill that passes every valve-level check because no valve is wrong relative to the others",
+    "Drift as product conductivity changes with recipe, which a magnetically inductive meter reads as volume",
+    "Visible level variation between bottles that is metrologically correct and commercially unacceptable"
+   ],
+   "control": "Volume per fill, trimmed per valve against a checkweigher, with the meter zero checked at each product change. The control question is what the meter is actually measuring: conductivity, temperature and solids all move the reading before the volume moves.",
+   "safety": "A low-hazard route in itself; the hazards are the line's, not the valve's.",
+   "patents": {
+    "note": "Filler vendors patent the measuring and valve geometry, not the idea. The patent cited here is listed as EXPIRED - FEE RELATED, and is the clearest published account of why flow-meter filling is hard rather than why it is good.",
+    "examples": [
+     {
+      "number": "US9637254B2",
+      "title": "Method, filling system and filling element for filling containers",
+      "assignee": "KHS GmbH",
+      "year": 2017,
+      "url": "https://patents.google.com/patent/US9637254"
+     }
+    ]
+   },
+   "first_tests": [
+    "Checkweigh several hundred consecutive fills and look at the distribution, not the mean",
+    "Fill your real product, with its real solids, at your real fill time, and compare the meter against a checkweigher",
+    "Change recipe and see whether the meter needs re-zeroing, then decide who will do that on every changeover",
+    "Show the filled containers to whoever signs off the pack: a correct volume at a varying level has sunk lines before"
+   ],
+   "sources": [
+    "us9637254"
+   ]
+  },
+  {
+   "id": "hot-fill-vacuum-panel",
+   "name": "Hot filling into heat-set containers with vacuum panels",
+   "summary": "Still product is pasteurised in line, filled hot, capped hot so the headspace sterilises the closure, then cooled - and the cooling pulls a vacuum the container has to absorb. The Yoshino patent read here measures what that costs: a 500 ml bottle filled at 89 C and cooled to 22 C, with the labelled bottle absorbing 8.07 ml of headspace change against 11.62 ml for the comparison design, and the liquid level in the labelled comparison bottle sitting 28.3 per cent lower than designed.",
+   "unit_ops": [
+    "in-line pasteurisation",
+    "hot fill at about 89 C",
+    "cap hot",
+    "invert for closure sterilisation",
+    "controlled cooling",
+    "label"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Juices, teas and sports drinks in PET worldwide",
+    "Any still beverage whose shelf life is bought with heat rather than with an aseptic room"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "waste_typical": 2,
+    "note": "The thermal numbers are published and the mechanical ones are not: 89 C fill, 22 C cooled, 500 ml, and the headspace and level changes above. THE PATENT STATES NO PANEL DIMENSIONS, NO WALL THICKNESS AND NO INTERNAL PRESSURE, so the vacuum the container must absorb is described by its consequences rather than by a number. A hot-fill project is a container project; budget the preform and heat-set development, not the filler."
+   },
+   "strengths": [
+    "Shelf-stable product without an aseptic zone, a steriliser or a clean room",
+    "The closure is sterilised by the product itself when the bottle is inverted",
+    "Simple to audit: the kill step is a temperature and a time, both measurable"
+   ],
+   "watch_outs": [
+    "Every bottle is heavier and more expensive than a cold-fill bottle, for the whole life of the product",
+    "The shrink label constricts the panels further and can stop them restoring, which is exactly what the patent is about",
+    "Heat changes flavour and colour, and the heat is applied to the finished product"
+   ],
+   "failure_modes": [
+    "Panelling and distorted bottles that pass the filler and fail on the shelf",
+    "A liquid level that does not return when the cap is opened, so product splashes out of the neck",
+    "A label applied before the bottle has finished cooling, locking in a deformation"
+   ],
+   "control": "Fill temperature, hold and the cooling profile, with bottle geometry doing the rest. The decisive control point is the labeller's position relative to the cooler, because the patent's whole finding is that labelling a bottle that is still moving deforms it.",
+   "safety": "Product at close to 90 C in an open filling zone, so scalding is the hazard, with steam and hot-surface burns around the pasteuriser.",
+   "patents": {
+    "note": "The container, not the process, is what is patented in hot filling, and the container patents are where the process numbers are published. The one cited here is EXPIRED - LIFETIME, so the geometry is free to use and the measurement method is free to copy.",
+    "examples": [
+     {
+      "number": "US6513669B2",
+      "title": "Bottle for hot filling use, equipped with vacuum absorption panels in the body portion",
+      "assignee": "Yoshino Kogyosho Co., Ltd.",
+      "year": 2003,
+      "url": "https://patents.google.com/patent/US6513669B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Fill, cap, cool and label the real bottle, then open it and watch the level: that is the patent's own test",
+    "Track headspace change rather than panel deflection, because headspace is what moves the level",
+    "Test with the shrink label on and off, and treat the difference as a design input",
+    "Cost the extra resin per bottle over a year of volume before comparing hot fill with aseptic"
+   ],
+   "sources": [
+    "us6513669"
+   ]
+  },
+  {
+   "id": "aseptic-cold-fill",
+   "name": "Aseptic cold filling into chemically sterilised containers",
+   "summary": "The product is sterilised in line and cooled, the container and closure are sterilised separately, and the two meet in a sterile zone. The industry's usual steriliser is hydrogen peroxide, and the Suntory patent read here exists because peroxide adsorbs onto PET and will not leave: removing it with hot air and warm water is costly in utilities, and cutting the dose weakens the kill. Its answer is a plasma treatment at 500 to 1,500 W for 0.5 to 3.0 seconds, which it reports decomposing about 60 per cent of the peroxide.",
+   "unit_ops": [
+    "UHT or HTST product sterilisation",
+    "cooling",
+    "container sterilisation with hydrogen peroxide",
+    "peroxide removal (hot air, water rinse, or plasma)",
+    "closure sterilisation",
+    "fill in sterile zone",
+    "cap in sterile zone"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Low-acid and sensitive drinks in PET - teas, dairy drinks, flavoured waters",
+    "Any product where hot filling would ruin the flavour or the bottle cost"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 45,
+    "waste_typical": 3,
+    "note": "The patent gives plasma output of 500 to 1,500 W, injection of 0.5 to 3.0 seconds, carrier gas at 5 to 10 kgf of 90 to 95 per cent nitrogen with 5 to 10 per cent argon or helium, nozzle holes of 2 to 8 mm, a 500 mL bottle, and about 60 per cent peroxide decomposition. IT STATES NO PEROXIDE CONCENTRATION, NO LOG REDUCTION AND NO BOTTLES PER HOUR, so the kill the route is bought for is not in the public record at all - only the clean-up afterwards."
+   },
+   "strengths": [
+    "No heat on the finished product, so flavour and colour survive and the bottle can be light",
+    "Works for low-acid products that hot filling cannot make safe",
+    "Container weight is a cold-fill weight, which pays back on every pack for the product's life"
+   ],
+   "watch_outs": [
+    "The sterile zone is the asset, and it is only sterile between sterilisations in place",
+    "Residual peroxide is a regulated residue and the patent says PET holds onto it",
+    "Three sterilisation systems - product, container, closure - each with its own validation and its own way to fail"
+   ],
+   "failure_modes": [
+    "A loss of sterility nobody detects until positive samples appear weeks later, by which time the stock has shipped",
+    "Residual peroxide above limit because the removal step was trimmed to save utilities",
+    "Downtime that is not production: every intervention in a sterile zone means another sterilisation in place before filling restarts"
+   ],
+   "control": "Validated kill at each of the three sterilisation points, sterile-zone air and pressure monitoring, and residual peroxide on finished packs. The economic control variable is interventions: each one buys a sterilisation cycle, so the line's real rate is set by how often someone has to open it.",
+   "safety": "Concentrated hydrogen peroxide handling and vapour exposure, plus the plasma or hot-air equipment. The product-side hazard is UHT steam and pressure.",
+   "patents": {
+    "note": "Aseptic filling is a dense and current patent field, and the beverage companies patent as hard as the machine builders. The one cited here is listed as ACTIVE with an anticipated expiry in 2034, so unlike most sources on this page it is a live barrier as well as a description.",
+    "examples": [
+     {
+      "number": "EP2866844B1",
+      "title": "Pet bottle sterilization apparatus and sterilization method",
+      "assignee": "Suntory Beverage and Food Ltd",
+      "year": 2016,
+      "url": "https://patents.google.com/patent/EP2866844B1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Validate the container sterilisation with your own bottle and your own organism before believing any machine figure",
+    "Assay residual peroxide on finished packs after the removal step you will actually run, not the one in the brochure",
+    "Count the interventions on a comparable line for a week and convert them into sterilisation cycles and lost hours",
+    "Price the utilities for peroxide removal separately: that is the cost the patent was written about"
+   ],
+   "sources": [
+    "ep2866844"
+   ]
+  },
+  {
+   "id": "fill-then-tunnel-pasteurise",
+   "name": "Fill cold, then pasteurise in the pack through a tunnel",
+   "summary": "The pack is the pasteuriser. Sealed containers travel through a tunnel of spray decks that heat them, hold them and cool them, so the kill happens after the closure is on and recontamination is impossible. The Krones patent read here is about the decks rather than the kill: spraying pipes of 55 to 65 mm on the lower deck and 43 to 53 mm on the upper, mean flow not above 4 m/s and preferably not above 3, pour deviation across pipes of not more than 10 per cent and preferably 5, and a difference between decks of not more than 20 per cent.",
+   "unit_ops": [
+    "cold fill",
+    "seal",
+    "tunnel heating zones",
+    "hold zone",
+    "cooling zones",
+    "dry off"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Beer in glass and cans, worldwide",
+    "Low-alcohol and no-alcohol drinks, which need a harder kill than beer"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "The patent publishes the hydraulics and not the process: pipe diameters, flow speeds and pour-amount deviations as above. IT STATES NO PASTEURISATION UNITS, NO TEMPERATURES BEYOND 'HEATED WATER', NO RESIDENCE TIME, NO WATER OR ENERGY CONSUMPTION AND NO PACKS PER HOUR. The number the whole route is specified by - PU delivered - is absent from the only tunnel patent read here, which is worth knowing before a vendor quotes one."
+   },
+   "strengths": [
+    "The kill is after sealing, so no post-process contamination route exists",
+    "Tolerant of product and pack changes: the tunnel treats whatever goes through it",
+    "Easy for an auditor to understand and for a plant to prove"
+   ],
+   "watch_outs": [
+    "Heat is applied to the finished pack, so flavour damage is irreversible and pack-specific",
+    "Water and energy consumption are large and the tunnel is usually the line's biggest utility user",
+    "Uneven spray is the characteristic fault, and the patent exists because deposits build where flow is weak"
+   ],
+   "failure_modes": [
+    "Cold spots that under-pasteurise a lane while the average PU looks right",
+    "A line stop with packs inside, which over-pasteurises everything in the hot zone",
+    "Deposits in pipe ends and nozzles that cut flow gradually, so PU drifts down without an alarm"
+   ],
+   "control": "PU delivered, calculated from measured pack temperature against time, with the spray deck balance as the thing that keeps it uniform. The real control is the stop: a tunnel is safe at speed and damaging at standstill, so the stoppage policy matters more than the setpoint.",
+   "safety": "Hot water and steam, a long enclosed conveyor, and scalding risk at any access point. Glass breakage inside a hot tunnel is the usual incident.",
+   "patents": {
+    "note": "Tunnel patents are about water distribution and cleaning, not about microbiology. The one cited here is listed as ACTIVE with an expiry in 2034. Read the hydraulics claims rather than the process claims: that is where the published numbers are.",
+    "examples": [
+     {
+      "number": "US9894924B2",
+      "title": "Pasteurization tunnel and pasteurization method for beverage packs",
+      "assignee": "Krones AG",
+      "year": 2018,
+      "url": "https://patents.google.com/patent/US9894924B2/pt"
+     }
+    ]
+   },
+   "first_tests": [
+    "Map PU with loggers in packs across every lane and every deck, not at one position",
+    "Log PU during a simulated line stop, which is the condition that damages product",
+    "Sub-meter the tunnel's water and energy separately from the rest of the line",
+    "Inspect pipe ends and nozzles after a month and see whether the flow balance has moved"
+   ],
+   "sources": [
+    "us9894924"
+   ]
+  },
+  {
+   "id": "nitrogen-dose-and-seam",
+   "name": "Liquid nitrogen dosing and seaming of lightweight containers",
+   "summary": "A still product in a thin-walled can or bottle has no internal pressure to hold its shape, so a drop of liquid nitrogen is dosed into the headspace just before closing and evaporates into pressure. The cryogen patent read here doses about 0.8 to 1.0 g per container to about 14 to 20 psia at 400 to 2,000 containers a minute and holds dose accuracy to about plus or minus 5 per cent, and reports about 85 per cent or more reduction in container anomalies for hot-filled juice in 16.5 oz cans. The closing half is the double seam, whose tightness the 1978 Continental patent measures through seaming force - on the order of 700 pounds for a conventional beverage can.",
+   "unit_ops": [
+    "fill",
+    "liquid nitrogen dose into headspace",
+    "cap or seam immediately",
+    "nitrogen evaporation and pressurisation",
+    "seam inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Still drinks, juices and water in thin-walled cans and lightweight PET",
+    "Hot-filled products where the dose both pressurises and inerts the headspace"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "waste_typical": 2,
+    "note": "The cryogen patent is unusually numerate: 0.8 to 1.0 g per container, doser range 0.01 to 20 g/s, 14 to 20 psia in the container, 400 to 2,000 containers a minute, plus or minus 5 per cent dose accuracy, orifice holes of 0.75 to 1.0 mm, hot-fill temperature 60 to 96 C, LN2 consumption about 3.5 to 4.5 cubic feet an hour. AND IT STATES NO HEADSPACE OXYGEN FIGURE AT ALL, although inerting is half of what the dose is for. The seaming patent states a force and NO SEAM DIMENSIONS, ROLL CLEARANCES OR CANS PER MINUTE."
+   },
+   "strengths": [
+    "Turns a flimsy container into a pressurised one for the price of a gramme of nitrogen",
+    "The same dose displaces headspace oxygen, so shelf life improves with no extra step",
+    "Dose can be trimmed per product without changing the container"
+   ],
+   "watch_outs": [
+    "The dose has to land in the headspace and stay there: splashed cryogen is lost and the container is under-pressurised",
+    "Nozzles freeze and clog, and the patent says heaters alone have not reliably prevented it",
+    "Seam quality is tested destructively, so the sample that proves the seam is the sample you cannot sell"
+   ],
+   "failure_modes": [
+    "Panelled or misshapen containers downstream of capping because the dose splashed instead of settling",
+    "A frozen nozzle that doses nothing for a stretch of containers, which look normal until they are handled",
+    "Seam tightness that drifts while the seamer warms up, which the 1978 patent names as a dimensional variation problem"
+   ],
+   "control": "Dose mass per container against line speed, with container internal pressure checked downstream, and seam tightness followed by seaming force rather than by cutting cans. The patent's argument is precisely that force can be measured without destroying the can, which is what makes continuous seam control possible.",
+   "safety": "Cryogenic liquid at the filling line - cold burns, oxygen displacement in enclosures, and brittle fracture of anything the spill touches. Nitrogen is an asphyxiant and the dosing point is usually inside a guarded machine.",
+   "patents": {
+    "note": "Two different patent ages meet in this route. The seaming patent cited here is EXPIRED - LIFETIME since 1998, and the cryogen dosing application read alongside it was ABANDONED, so neither is a barrier; both are free descriptions of how the step is controlled. Current barriers in this route sit with the dosing-equipment vendors.",
+    "examples": [
+     {
+      "number": "US4205617A",
+      "title": "Double seam tightness control",
+      "assignee": "Continental Group Inc",
+      "year": 1980,
+      "url": "https://patents.google.com/patent/US4205617A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Read internal pressure on finished containers across a run, not dose setting at the doser",
+    "Check headspace oxygen as well, because the patent does not and it is half the reason for the dose",
+    "Run the nozzle through a deliberate stop-start and see whether it freezes",
+    "Correlate seaming force against destructive seam teardowns on your own seamer before trusting force alone"
+   ],
+   "sources": [
+    "us20060010886",
+    "us4205617"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "A carbonated drink in glass or cans, any volume",
+   "prefer": "tank-carbonation-batch with counterpressure-isobaric-filling",
+   "why": "The pair is the trade default, the buffer protects the line, and every vendor and auditor knows it."
+  },
+  {
+   "if": "Frequent product changes and no room for a carbonator tank",
+   "prefer": "inline-carbonation-on-demand",
+   "why": "Changeover becomes a flush, and carbonation can be trimmed inside a run - but test the start and stop transients before buying the rate."
+  },
+  {
+   "if": "A still product with pulp, fibre or pieces, or a declared volume that must be exact",
+   "prefer": "volumetric-flowmeter-filling",
+   "why": "Nothing enters the container and the volume is measured directly; budget a checkweigher, because the patent publishes no accuracy figure."
+  },
+  {
+   "if": "A shelf-stable still drink, high acid, and no appetite for a sterile zone",
+   "prefer": "hot-fill-vacuum-panel",
+   "why": "The kill is a temperature and a time. You pay for it in bottle weight on every pack, for the life of the product."
+  },
+  {
+   "if": "A low-acid or heat-sensitive product, and volume enough to carry a sterile zone",
+   "prefer": "aseptic-cold-fill",
+   "why": "No heat on the product and a light bottle, at the cost of three validated sterilisation systems and a line whose real rate is set by interventions."
+  },
+  {
+   "if": "Beer, or a low-alcohol drink needing a harder kill, already filled cold",
+   "prefer": "fill-then-tunnel-pasteurise",
+   "why": "Post-seal kill removes the recontamination route entirely. Expect the tunnel to be the line's largest utility user and to punish every line stop."
+  },
+  {
+   "if": "A still product in a thin-walled can or lightweight bottle",
+   "prefer": "nitrogen-dose-and-seam",
+   "why": "A gramme of nitrogen buys both the pressure that holds the container's shape and the inerting that extends its life."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "What a counter-pressure filler actually costs in CO2 per hectolitre",
+   "why_thin": "No source read for this family states CO2 consumption per container, per hectolitre or per snift, although the vented gas is the route's continuous operating cost.",
+   "source": "us20060283518"
+  },
+  {
+   "idea": "Whether room-temperature in-line carbonation scales from a dispenser to a filler",
+   "why_thin": "The corrugated-pipe patent claims at least 5 g/L at room temperature with no cooling unit, and states no throughput a bottling line would recognise.",
+   "source": "us11219874"
+  },
+  {
+   "idea": "Fill accuracy of flow-meter filling at two-second fill times",
+   "why_thin": "The KHS patent names the start and end of each fill as where the error is, works at 500 ml in under 2 seconds, and publishes no accuracy figure for either.",
+   "source": "us9637254"
+  },
+  {
+   "idea": "Pasteurisation units delivered against water and energy consumed",
+   "why_thin": "The tunnel patent read here publishes pipe diameters and flow speeds and states no PU, no temperature, no residence time and no consumption.",
+   "source": "us9894924"
+  },
+  {
+   "idea": "Headspace oxygen after liquid nitrogen dosing",
+   "why_thin": "The dosing patent gives dose mass, container pressure, line speed and dose accuracy, and no headspace oxygen figure, although inerting is half the reason for the dose.",
+   "source": "us20060010886"
+  },
+  {
+   "idea": "A published log reduction for chemical bottle sterilisation",
+   "why_thin": "The aseptic patent read here publishes the plasma conditions and the peroxide decomposition and states no peroxide concentration and no log reduction, so the kill itself is absent from the public record.",
+   "source": "ep2866844"
+  }
+ ],
+ "source_list": {
+  "us5842600": {
+   "title": "Tankless beverage water carbonation process and apparatus (US 5,842,600 A)",
+   "publisher": "Standex International Corp, via Google Patents",
+   "year": 1998,
+   "date": "1998-12-01",
+   "url": "https://patents.google.com/patent/US5842600"
+  },
+  "us11219874": {
+   "title": "In-line carbonation of water-base beverages (US 11,219,874 B2)",
+   "publisher": "Luxembourg Patent Company S.A., assignment recorded to Rotarex S.A., via Google Patents",
+   "year": null,
+   "url": "https://patents.google.com/patent/US11219874B2/en"
+  },
+  "us20060283518": {
+   "title": "Counter-pressure filling device and method of counter-pressure filling (US 2006/0283518 A1)",
+   "publisher": "Krones AG, via Google Patents",
+   "year": 2006,
+   "date": "2006-12-21",
+   "url": "https://patents.google.com/patent/US20060283518A1/en"
+  },
+  "us9637254": {
+   "title": "Method, filling system and filling element for filling containers (US 9,637,254 B2)",
+   "publisher": "KHS GmbH, via Google Patents",
+   "year": 2017,
+   "date": "2017-05-02",
+   "url": "https://patents.google.com/patent/US9637254"
+  },
+  "us6513669": {
+   "title": "Bottle for hot filling use, equipped with vacuum absorption panels in the body portion (US 6,513,669 B2)",
+   "publisher": "Yoshino Kogyosho Co., Ltd., via Google Patents",
+   "year": 2003,
+   "date": "2003-02-04",
+   "url": "https://patents.google.com/patent/US6513669B2/en"
+  },
+  "ep2866844": {
+   "title": "Pet bottle sterilization apparatus and sterilization method (EP 2 866 844 B1)",
+   "publisher": "Suntory Beverage and Food Ltd, via Google Patents",
+   "year": 2016,
+   "date": "2016-08-31",
+   "url": "https://patents.google.com/patent/EP2866844B1/en"
+  },
+  "us9894924": {
+   "title": "Pasteurization tunnel and pasteurization method for beverage packs (US 9,894,924 B2)",
+   "publisher": "Krones AG, via Google Patents",
+   "year": 2018,
+   "date": "2018-02-20",
+   "url": "https://patents.google.com/patent/US9894924B2/pt"
+  },
+  "us20060010886": {
+   "title": "Liquid cryogen dosing system with nozzle for pressurizing and inerting containers (US 2006/0010886 A1)",
+   "publisher": "Inventor Eric Clamage; a later assignment to Intercontinental Great Brands LLC is recorded, which Google Patents marks as possibly inaccurate. Via Google Patents",
+   "year": 2006,
+   "date": "2006-01-19",
+   "url": "https://patents.google.com/patent/US20060010886"
+  },
+  "us4205617": {
+   "title": "Double seam tightness control (US 4,205,617 A)",
+   "publisher": "Continental Group Inc, via Google Patents",
+   "year": 1980,
+   "date": "1980-06-03",
+   "url": "https://patents.google.com/patent/US4205617A/en"
+  }
+ }
+}
