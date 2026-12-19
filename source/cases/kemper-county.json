@@ -5,7 +5,7 @@
  "tech": "Lignite gasification with carbon capture (IGCC)",
  "sector": "carbon",
  "country": "United States",
- "years": "2010–2017",
+ "years": "2010\u20132017",
  "stage": "first-plant",
  "gate": "C",
  "gates_at_risk": [
@@ -33,7 +33,7 @@
    "Construction begins on a first-of-a-kind integrated gasification plant with carbon capture."
   ],
   [
-   "2012–2016",
+   "2012\u20132016",
    "Repeated delays and cost increases as the integrated systems are built and commissioned."
   ],
   [
@@ -91,19 +91,25 @@
    "publisher": "US Department of Energy",
    "date": "",
    "url": "https://www.energy.gov/node/920171"
+  },
+  {
+   "title": "Form 10-Q for the quarterly period ended June 30, 2017 (Southern Company and Mississippi Power Company combined filing)",
+   "publisher": "US Securities and Exchange Commission",
+   "date": "2017-08-02",
+   "url": "https://www.sec.gov/Archives/edgar/data/92122/000009212217000065/so_10qx6302017.htm"
   }
  ],
- "checked": "2026-12-15",
+ "checked": "2026-12-19",
  "gate_note": "The investment decision committed to a large, highly integrated first plant with many unproven elements at once.",
  "metrics": {
   "cost_plan_usd_m": 2400,
-  "cost_final_usd_m": 7500,
+  "cost_final_usd_m": 7380,
   "public_money": "yes",
   "nameplate": "never",
   "approx": [
-   "cost_plan_usd_m",
-   "cost_final_usd_m"
+   "cost_plan_usd_m"
   ],
-  "cost_growth_pct": 212
+  "cost_growth_pct": 208,
+  "note": "From the Form 10-Q for the quarter ended 30 June 2017, which is the filing that closed the gasifier out. The construction cost cap was $2.88 billion. The total cost estimate at suspension was about $7.38 billion, net of $137 million of additional Department of Energy grants received on 8 April 2016, of which about $5.95 billion was subject to that cap - so costs ran $3.07 billion pre-tax ($1.89 billion after tax) above the cap through 31 May 2017. Charges: $196 million pre-tax in the second quarter through 31 May, $305 million pre-tax year to date, then a further $2.8 billion pre-tax ($2.0 billion after tax) in June 2017 for the gasification portions and the lignite mine, giving $3.0 billion pre-tax for the quarter and $3.1 billion for the half year. CUMULATIVE CHARGES SINCE THE PROJECT STARTED, THROUGH 30 JUNE 2017: $6.0 BILLION PRE-TAX, $3.9 BILLION AFTER TAX, with a further $100 million to $200 million pre-tax of possible cancellation costs. Actual costs not reflected in rates at 30 June 2017 were about $3.3 billion, $0.5 billion of it combined cycle and $2.8 billion gasification; the combined cycle itself cost about $1.3 billion of which $0.8 billion was in rates. Sequence: Mississippi Power notified the Mississippi Public Service Commission on 28 JUNE 2017 that it would begin suspending operations and start-up on the gasifier, while the combined cycle had been running since AUGUST 2014 - so the plant produced power for nearly three years on natural gas before the gasifier was given up. The Commission's settlement order of 6 July 2017 asked for no rate increase for customers, the removal of all cost risk from the gasifier and related assets, and a certificate limited to a natural gas facility. The $2.4 billion plan figure is from the earlier sources and is approximate; cost growth is computed against it. The filing states NO first syngas date, NO refund amount, no final settlement and no workforce reduction."
  }
 }
