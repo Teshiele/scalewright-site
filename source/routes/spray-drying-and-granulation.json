@@ -1,0 +1,740 @@
+{
+ "family": "spray-drying-and-granulation",
+ "title": "Spray drying and granulation",
+ "challenge": "A solution has to become a free-flowing, non-dusting, non-caking solid, and the two things that decide whether it does - how big the particle ends up and how much of the product is dust - are set in the first fraction of a second, inside a cloud nobody can see into. Every route in this family is a different answer to the same question: where in the plant do you put the step that makes the particle bigger?",
+ "industries": [
+  "pharma-dosage",
+  "food-ingredients",
+  "nutraceuticals",
+  "fine-chemicals",
+  "home-care",
+  "animal-health"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "This is the most widely used particle-forming family in industry and the one where the incumbent route is least documented. Single-stage co-current spray drying has no patent of its own anywhere in this record; it appears only in the background and comparison arms of the documents written to replace it, and the one place it is measured it comes last on every property that matters. On a single 4.3 metre dryer, the same feed at the same 180 C inlet gave 20 per cent of its mass below 114 micrometres and 60 seconds of flowability as a single-stage powder, and 4 per cent and 27 seconds once a fluid bed, a 10 per cent fines return and 4 per cent re-wet water were added. The two numbers to carry out of the family are both counter-intuitive and both come from that one patent: returning MORE fines made the powder worse, not better, and the re-wet water a plant adds back fell from the 8 to 10 per cent of older practice to a claimed 4 to 5 per cent while the product improved. Alongside them sits the only route whose set point is a material property rather than a machine setting - cool, solvent-rich drying for amorphous dispersions, where the outlet temperature is fixed against the glass transition temperature - and the only in-line product measurement in the whole family, which is a roller compactor inferring ribbon tensile strength from the sound of its own mill.",
+ "evidence_ids": [],
+ "routes": [
+  {
+   "id": "single-stage-cocurrent-spray-drying",
+   "name": "Single-stage co-current spray drying",
+   "summary": "Feed is atomised into a hot gas stream moving the same way as the droplets, and the powder leaves the cone dry. It is the route most spray-dried powder in the world is made by, and it has no patent of its own in this family: it exists only in the background and comparison sections of the patents that replace it.",
+   "unit_ops": [
+    "feed preparation and concentration",
+    "atomisation by rotary wheel or pressure nozzle",
+    "co-current hot-gas drying in a conical chamber",
+    "cyclone or bag collection",
+    "pneumatic conveying and packing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No source read states a named plant or output for this route. The two dryer-builder patents describe it as the state of the art their own work improves on, and the sizes that appear beside it in those documents are the examples' own: a 4.3 m diameter chamber with 3 m of cylindrical height and a 50 degree cone, a 250 mm centrifugal atomiser at 12,500 rpm, and an inlet gas temperature of 180 C.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "Every number attached to this route is borrowed from a challenger's baseline. US 5,773,061 A's single-stage arm gives a 180 C inlet, 54 per cent total solids at 70 C, and a resulting powder with 20 per cent of its mass below 114 micrometres, an untapped bulk density of 0.34 and a flowability of 60 seconds - the worst flow and the finest dust of any arm in that patent. NO SOURCE STATES THIS ROUTE'S THROUGHPUT, ENERGY OR YIELD. The outlet temperature, which is the single variable that decides both product moisture and thermal damage, is not stated anywhere in the family for the single-stage case."
+   },
+   "strengths": [
+    "It is one vessel and one gas circuit, so the capital cost and the number of things that can go wrong are both at their lowest in the family.",
+    "Every powder plant, every contract drier and every validation package already knows it.",
+    "Feed solids, inlet temperature and atomiser speed are the only levers, which makes it fast to commission and easy to staff."
+   ],
+   "watch_outs": [
+    "The powder it makes is the finest and the worst-flowing in the family on the one comparison that exists: 20 per cent below 114 micrometres and 60 seconds flowability against 4 per cent and 27 seconds for the two-stage arm on the same dryer.",
+    "A powder that dusts is a powder that segregates in the bag and loses yield to the baghouse, and neither cost appears in any source.",
+    "The whole product is dried to final moisture in the chamber, so the outlet temperature has to be high enough to finish the job and the heat-sensitive fraction pays for it."
+   ],
+   "failure_modes": [
+    "Wall deposits in the cone, which no source in this family quantifies although two patents are about chamber gas flow.",
+    "Fines carried to the collector and lost, with no recovery step.",
+    "A product that cakes because the last few per cent of moisture were driven off at a temperature the product could not take."
+   ],
+   "control": "Inlet temperature, feed rate and atomiser speed are set and the outlet temperature is read as the result. Nothing measures the particle. Practitioners infer moisture from the outlet temperature and confirm it off-line hours later, which means a drifting feed solids content is discovered after a shift's worth of powder has been made. None of the sources read states an outlet temperature set point, a moisture specification or a sampling interval for this route.",
+   "safety": "A dust cloud of dried organic powder inside a hot vessel with an ignition source is the defining hazard of the family, and NOT ONE of the seven patents read states a minimum ignition energy, a dust explosion class, a vent area or an inerting condition. US 10,383,941 B2 is the only document that touches the atmosphere at all, and then only to recycle solvent vapour in nitrogen for a different reason. Treat the silence as a gap in the record, not as evidence of a low hazard.",
+   "first_tests": [
+    "Run the feed at its intended solids content and measure the particle size distribution and the fraction below 100 micrometres, because that fraction is what the two-stage routes exist to fix.",
+    "Measure flowability and bulk density on the same sample, and keep them as the baseline every later route is argued against.",
+    "Measure the mass that reaches the baghouse rather than the cyclone, as a yield figure, before anyone quotes a yield."
+   ],
+   "patents": {
+    "note": "THE INCUMBENT HAS NO PATENT IN THIS FAMILY - the tenth time this library has met that pattern, after solvent lamination, sponge and dough, lysine conjugation, roll refining, shell moulding, cold high pressure processing, open-cleanroom aseptic filling, conventional shelf lyophilisation and indirect plate-and-tubular UHT. Everything precise about single-stage spray drying in the record belongs to a document written to replace it.",
+    "examples": []
+   },
+   "sources": [
+    "us5773061",
+    "us6711831"
+   ]
+  },
+  {
+   "id": "two-stage-drying-with-integrated-fluid-bed",
+   "name": "Two-stage drying with an integrated fluid bed in the cone",
+   "summary": "The chamber dries the droplet to a surface-dry particle and stops; a fluidised bed built into the bottom of the cone takes the last moisture out at a much lower temperature. The powder spends seconds in the hot zone and minutes in the warm one.",
+   "unit_ops": [
+    "atomisation into the drying chamber",
+    "partial drying in the hot gas",
+    "internal fluidised bed in the cone",
+    "external fluid bed for final drying and cooling",
+    "collection and packing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,773,061 A's examples run on a dryer 4.3 m in diameter with a 1.1 m internal bed carrying a 0.4 m fluidised layer, and an external bed with 1.25 square metres of sieve plate; the internal bed is fluidised at 0.5 m/s and the external bed's three sections at 1.0, 0.4 and 0.4 m/s. No named plant or commercial output appears in any source read.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The measured gain, from the patent's own comparison on one dryer: fines below 114 micrometres fall from 20 per cent to 4, untapped bulk density rises from 0.34 to 0.47, tapped from 0.43 to 0.59, flowability improves from 60 seconds to 27, and final moisture lands at 1.6 against 2.0 per cent - all at the same 180 C inlet and 54 per cent feed solids. THE UNITS ON THE PARTICLE SIZE AND MOISTURE COLUMNS ARE NOT PRINTED IN THE PATENT and have not been assumed here. No throughput, no energy and no capital figure appears anywhere."
+   },
+   "strengths": [
+    "It moves the last and most damaging part of drying out of the hot chamber, so a heat-sensitive product can be taken to a lower final moisture.",
+    "The bed is also where cooling happens, so the powder reaches the bag at a temperature that will not cake.",
+    "It is the platform the agglomeration routes below are built on; buying it buys the option on them."
+   ],
+   "watch_outs": [
+    "Two more fluidised beds mean two more air circuits, two more plenum plates and two more things to clean.",
+    "The internal bed is spouted by the gas returning from the after-treatment zone, and US 6,711,831 B1 exists because that return gas can disturb the spout - a failure mode whose only published cure is a change of pipework geometry.",
+    "A bed that defluidises leaves a wet, hot heap in the cone of a dryer, which is the worst place in the plant for one."
+   ],
+   "failure_modes": [
+    "Defluidisation of the internal bed when the particle becomes too wet or too coarse.",
+    "Disturbance of the spout by returning fines-laden gas, named in US 6,711,831 B1 as the problem it solves.",
+    "Plenum plate blinding, which no source quantifies."
+   ],
+   "control": "Internal and external bed inlet temperatures are the new levers; US 5,773,061 A's examples set them as sets written '80/105/20' and '20/20/20' WITH NO UNITS PRINTED. Fluidising velocities are stated in m/s and are the real control variable, because they set whether the bed is fluidised at all. The patent gives no measurement of bed moisture and no control loop.",
+   "safety": "The same dust hazard as the single-stage route, now in three vessels instead of one, and still with no ignition energy, vent area or inerting condition stated in any source read. The internal bed adds a hot, dense, fluidised powder inventory at the bottom of the chamber, which is a larger quantity of hot powder in one place than the single-stage route ever holds.",
+   "first_tests": [
+    "Measure the particle moisture entering the internal bed, because that single number decides whether the bed fluidises.",
+    "Run the dryer at the intended fluidising velocities with the real powder, not with a surrogate, and watch for channelling.",
+    "Compare fines, bulk density and flowability against the single-stage baseline on the same feed, which is the comparison the patent itself makes."
+   ],
+   "patents": {
+    "note": "One patent and it is the richest document in the family. US 5,773,061 A states its arms as a table and the table is the comparison: four examples with a rotary atomiser and four with high-pressure nozzles, each run as single-stage, fines-return, re-wet and combined.",
+    "examples": [
+     {
+      "number": "US 5,773,061 A",
+      "title": "Method and apparatus for making agglomerated product",
+      "assignee": "APV Anhydro AS, current assignee SPX Flow Technology Danmark AS",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5773061"
+     }
+    ]
+   },
+   "sources": [
+    "us5773061",
+    "us6711831"
+   ]
+  },
+  {
+   "id": "fines-return-agglomeration",
+   "name": "Fines return agglomeration",
+   "summary": "A controlled fraction of the collected fine powder is blown back into the atomising zone, where the fines stick to wet droplets and leave as larger, free-flowing clusters. The lever is how much comes back, and the patent that measures it says less is more.",
+   "unit_ops": [
+    "atomisation",
+    "fines collection at the cyclone or bag",
+    "pneumatic return of a metered fines fraction to the spray zone",
+    "two-stage drying",
+    "collection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,773,061 A's examples return fines at 30 per cent in one arm and 10 per cent in another, through pipes at 15 and 12 m/s, with nozzles angled 20 degrees from vertical. No named plant appears in any source read.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "**THE NUMBER TO CARRY OUT OF THIS FAMILY: A 30 PER CENT FINES RETURN PRODUCED A WORSE POWDER THAN A 10 PER CENT ONE ON THE SAME DRYER.** US 5,773,061 A's Example 1 returns 30 per cent of fines at 15 m/s and still leaves 20 per cent of the product below 114 micrometres, with a bulk density of 0.34 and 60 seconds flowability; Example 3 returns 10 per cent at 12 m/s with 4 per cent water and reaches 5 per cent fines, 0.43 bulk density and better flow. The claims put the preferred window at 5 to 15 per cent and cap it below 40. Returning more fines does not make bigger particles; it floods the spray zone and makes more fines."
+   },
+   "strengths": [
+    "It uses material the plant already has and already paid to dry, so the yield argument is immediate.",
+    "No new unit operation beyond a pipe, a valve and a blower.",
+    "The particle it makes is larger and denser than the single-stage particle without any added water."
+   ],
+   "watch_outs": [
+    "More is worse, and the only published measurement says so plainly: the window is narrow and sits low.",
+    "The return velocity matters as much as the rate - 15 m/s against 12 m/s separates the patent's worst arm from its best, and no source explains the mechanism.",
+    "Returning fines means recirculating whatever the fines have picked up, including any thermal damage from their first pass."
+   ],
+   "failure_modes": [
+    "Over-return, which produces the fines it was meant to remove.",
+    "Plugging of the return line when the fines are damp.",
+    "Attrition in the return line, which makes new fines out of the ones being returned."
+   ],
+   "control": "The metered return rate as a percentage of product, and the conveying velocity. Both are stated in US 5,773,061 A and neither is tied to a measurement of the product - the patent reports the resulting particle size and fines fraction off-line, after the run. There is no in-line particle measurement anywhere in this family.",
+   "safety": "A pneumatic line full of dried organic fines moving at 12 to 15 m/s is a dust hazard with a motive force behind it, and the patent states no earthing, inerting or ignition-energy requirement. As everywhere else in this family, read the silence as a gap.",
+   "first_tests": [
+    "Run the return at 10 per cent before trying 30, because the published comparison says the lower rate wins.",
+    "Vary conveying velocity at a fixed return rate, since the patent's arms differ in both at once and nothing separates the two effects.",
+    "Measure fines fraction and flowability as the pair, not particle size alone."
+   ],
+   "patents": {
+    "note": "One patent, and its claims are where the window is: claim 5 gives 5 to 15 per cent fines return and claim 6 caps it under 40 per cent.",
+    "examples": [
+     {
+      "number": "US 5,773,061 A",
+      "title": "Method and apparatus for making agglomerated product",
+      "assignee": "APV Anhydro AS, current assignee SPX Flow Technology Danmark AS",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5773061"
+     }
+    ]
+   },
+   "sources": [
+    "us5773061"
+   ]
+  },
+  {
+   "id": "rewet-fluid-bed-agglomeration",
+   "name": "Re-wet agglomeration in the fluid bed",
+   "summary": "Water is sprayed onto the dry powder in a fluidised bed so the particles stick together, and the cluster is dried again. It is how instant powders are made, and the whole argument is how little water you can get away with.",
+   "unit_ops": [
+    "spray drying to a dry powder",
+    "re-wetting with water or binder solution in the fluid bed",
+    "agglomeration and re-drying",
+    "cooling and sizing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "US 5,773,061 A's examples add 11, 5 and 4 per cent water in the fluid bed; its background names 8 to 10 per cent as what prior re-wet practice used. No named plant appears in any source read.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 2,
+    "note": "**THE SECOND NUMBER TO CARRY: THE WATER ADDED BACK FELL FROM 8 TO 10 PER CENT IN THE PRIOR PRACTICE TO 4 TO 5 PER CENT IN THE CLAIMS, AND THE PRODUCT GOT BETTER.** Example 2 adds 11 per cent water and reaches 15 per cent fines with 0.40 bulk density; Example 4 adds 4 per cent with a 10 per cent fines return and reaches 4 per cent fines, 0.47 untapped and 0.59 tapped bulk density, 1.6 moisture and 27 seconds flowability - the best arm in the patent. **EVERY KILOGRAMME OF WATER ADDED BACK IS A KILOGRAMME THAT HAS TO BE EVAPORATED TWICE**, and no source in this family states the energy cost of doing so."
+   },
+   "strengths": [
+    "It makes a powder that wets and disperses, which is what an instant product is sold on - wettability of 10 to 15 on the IDF scale in the patent's examples.",
+    "It can be retrofitted to an existing dryer as an external bed without touching the chamber.",
+    "Binder can be carried in the re-wet liquid, which gives a second formulation lever."
+   ],
+   "watch_outs": [
+    "Water added after drying is water paid for twice, and the published trend is firmly towards adding less of it.",
+    "A wet bed is a bed that can defluidise, and this one is wet on purpose.",
+    "Mechanical stability of the cluster is the property that decides whether the agglomerate survives packing and transport; the patent reports it as a number between 72 and 86 WITH NO UNITS AND NO METHOD STATED."
+   ],
+   "failure_modes": [
+    "Over-wetting and bed collapse.",
+    "Agglomerates that break back to fines in the bag, which the stability number is meant to catch and which no source ties to a transport test.",
+    "Microbiological growth in a warm, damp bed, named nowhere in the sources."
+   ],
+   "control": "Water addition rate as a percentage of product, bed fluidising velocity and bed inlet temperature. US 5,773,061 A gives the first two as numbers and the third as unit-free sets. Nothing measures the agglomerate in-line; mechanical stability, flowability and wettability are all off-line laboratory tests reported after the run.",
+   "safety": "Wet powder in a warm fluidised bed is the one part of this family where the dust hazard is lowest and the biological one is highest, and no source read states a cleaning regime, a hold time or a water quality requirement.",
+   "first_tests": [
+    "Start at 4 to 5 per cent water, which is the claimed window, rather than at the 8 to 10 per cent of older practice.",
+    "Measure mechanical stability and define the method before quoting the number, because the patent does not.",
+    "Run a packing and transport simulation on the agglomerate, since the property that matters is whether the cluster survives the journey."
+   ],
+   "patents": {
+    "note": "One patent, whose claims give 4 to 5 per cent re-wet water and cap it under 8 per cent - below the 8 to 10 per cent its own background attributes to prior practice.",
+    "examples": [
+     {
+      "number": "US 5,773,061 A",
+      "title": "Method and apparatus for making agglomerated product",
+      "assignee": "APV Anhydro AS, current assignee SPX Flow Technology Danmark AS",
+      "year": 1998,
+      "url": "https://patents.google.com/patent/US5773061"
+     }
+    ]
+   },
+   "sources": [
+    "us5773061"
+   ]
+  },
+  {
+   "id": "cool-dense-spray-drying-amorphous-dispersions",
+   "name": "Cool, solvent-rich spray drying for amorphous dispersions",
+   "summary": "A drug and a polymer are dissolved in an organic solvent and sprayed into a gas that is deliberately cooler and wetter than a food dryer's, with a high gas-to-solution ratio. The target is not a dry powder but a glass, and the outlet temperature is set against the glass transition rather than against a moisture specification.",
+   "unit_ops": [
+    "dissolution of drug and polymer in organic solvent",
+    "high-pressure nozzle atomisation",
+    "co-current drying in a closed-loop nitrogen circuit",
+    "cyclone and baghouse collection",
+    "condenser recovery of solvent",
+    "secondary drying to residual solvent specification"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The patent describes two dryer sizes by their own geometry: a chamber about 2.6 m high and 1.2 m in diameter for 10 to 90 kg/h of solution with about 30 to 35 seconds of gas residence, and one about 2.7 m high and 2.6 m in diameter for 400 to 500 kg/h. It names a Niro PSD-2 as the equipment for the smaller case. No named commercial plant or product appears in the text read.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "**THIS IS THE ONLY ROUTE IN THE FAMILY WHOSE CENTRAL SPECIFICATION IS A MATERIAL PROPERTY RATHER THAN A SET POINT: the outlet temperature must sit below the dispersion's glass transition temperature, and at most about 20 C above it, with Tg at least 40 C and preferably at least 60 C at 50 per cent relative humidity.** Inlet 60 to 200 C, preferably 100 to 130 C and below 150 C; outlet 5 to 25 C below the solvent's boiling point and at least 10 to 30 C above its dewpoint. Gas 400 to 600 m3/h on the small dryer and 2,000 to 2,500 on the large one, at a gas-to-spray ratio of at least 4 and preferably 4.5 m3/kg. Nozzle pressure about 40 to 55 bar at 50 to 90 kg/h and 140 to 210 bar at 400 to 500 kg/h. Solids at least 3, preferably 5 or 10 per cent, in a range of 0.2 to 30. Drying to 10 per cent residual solvent in under 1 second and typically under 0.1; particle residence at least 20 seconds; residual solvent under 3 per cent preferred. Particles 5 to 80 micrometres with a span of at most 2.5 and a density above 0.2 g/cc."
+   },
+   "strengths": [
+    "It is the only route here that states its endpoint as a measurable material property, which makes scale-up a calculation rather than a trial.",
+    "The window is published in full: inlet, outlet, gas ratio, nozzle pressure against feed rate, solids, droplet span, particle span, density and residual solvent.",
+    "The closed solvent loop recovers the solvent and the patent states the condenser conditions, 15 to 30 per cent solvent vapour kept in the recycled gas with an acetone dewpoint of about minus 20 to 25 C."
+   ],
+   "watch_outs": [
+    "Cooler and wetter is the opposite of a food drier's instinct, and the patent is explicit that conventional practice uses very hot gas. An engineer who turns the inlet up destroys the glass.",
+    "An organic solvent at 84 per cent of the feed, in a hot vessel, under nitrogen, is a different plant from a water-based dryer and a different permit.",
+    "The route is specified in ranges and preferences rather than worked examples in the part of the document read; the examples section was beyond the fetch limit."
+   ],
+   "failure_modes": [
+    "Outlet temperature above Tg, which gives a sticky or partly crystalline product rather than an amorphous one.",
+    "Outlet temperature below the solvent dewpoint, which re-condenses solvent onto the powder.",
+    "Residual solvent above specification, which the patent addresses with a secondary drying step it does not quantify."
+   ],
+   "control": "Outlet temperature read against the product's own glass transition, which is the only in-family example of a set point tied to a material property. Gas-to-spray ratio is specified as a ratio rather than two independent flows, which makes it scale. Nozzle pressure is specified AGAINST feed rate in two bands, which is the clearest scale-up statement anywhere in this family.",
+   "safety": "An organic solvent spray in a hot chamber under a nitrogen loop, with 5 to 50 per cent solvent vapour in the recycled gas. The patent states the vapour concentration and the condenser temperatures and STATES NO OXYGEN LIMIT, NO LOWER EXPLOSIVE LIMIT AND NO INERTING SPECIFICATION, which is the most consequential silence in the family given it is the only route that uses a flammable solvent by design.",
+   "first_tests": [
+    "Measure the dispersion's Tg at 50 per cent relative humidity before choosing any temperature, because every other set point is derived from it.",
+    "Fix the gas-to-spray ratio, not the gas flow, when moving between dryer sizes.",
+    "Measure residual solvent at the chamber exit and again after secondary drying, as two separate numbers."
+   ],
+   "patents": {
+    "note": "One patent and it is the only one in the family still in force: US 10,383,941 B2 is listed as active and expiring in 2028, and the page notes the family has litigation. **THE IN-FORCE PATENT IS AGAIN THE BEST-SPECIFIED ROUTE**, as it was in the aseptic and UHT family.",
+    "examples": [
+     {
+      "number": "US 10,383,941 B2",
+      "title": "Spray drying processes for forming solid amorphous dispersions of drugs and polymers",
+      "assignee": "Bend Research Inc, current assignee Lonza Bend Inc",
+      "year": 2019,
+      "url": "https://patents.google.com/patent/US10383941"
+     }
+    ]
+   },
+   "sources": [
+    "us10383941"
+   ]
+  },
+  {
+   "id": "spray-dryer-with-piped-aftertreatment-gas-return",
+   "name": "Spray dryer with piped after-treatment gas return",
+   "summary": "An apparatus route rather than a process one: the particle-laden gas leaving the after-treatment bed is brought back into the chamber through pipes instead of a ring-shaped slit at the cone wall, so it does not disturb the spouting of the internal fluid bed.",
+   "unit_ops": [
+    "atomisation",
+    "drying chamber with internal spouted fluid bed",
+    "after-treatment bed",
+    "piped return of particle-laden gas",
+    "filtration"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "No plant, output or product appears in the document. The patent's only quantities are that the returned gas may be up to 50 per cent of the drying and fluidising gas, and that a return pipe outlet should sit no closer than 1.5 pipe-cylinder diameters from the nearest filter cylinder.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "**THE EMPTIEST DOCUMENT IN THE FAMILY, AND IT IS WORTH KEEPING AS A SHAPE: AN APPARATUS PATENT CAN BE GRANTED ON GEOMETRY WITH NONE OF THE PROCESS THE GEOMETRY EXISTS TO DELIVER.** It has no examples section at all. No inlet or outlet temperature, no air flow, no atomisation pressure, no feed solids, no particle size, no moisture, no residence time, no throughput and no chamber dimension. The same emptiness was recorded for US 5,514,390 A in the chocolate family and US 5,156,878 A in the same one."
+   },
+   "strengths": [
+    "It names a real failure mode - returning gas disturbing the spout of an internal bed - that no process patent in the family mentions.",
+    "The fix is geometric and therefore cheap to specify once, with no operating window to hold.",
+    "It bounds the return: up to 50 per cent of the drying and fluidising gas."
+   ],
+   "watch_outs": [
+    "Nothing in the document tells a buyer what the dryer will make or at what rate.",
+    "The prior art it names, WO 97/14288 and EP 749560, is cited with no numbers either, so the improvement is not quantified against anything.",
+    "It is expired for fee-related reasons, with a lapse recorded in 2008, so it is a method to read and not a position to work around."
+   ],
+   "failure_modes": [
+    "Spout disturbance, which is the problem rather than a mode of this route's own.",
+    "Deposition in the return pipes, not addressed.",
+    "Filter cylinder fouling, which the 1.5-diameter rule is meant to avoid and which no measurement supports."
+   ],
+   "control": "None stated. The document gives a geometric rule and a gas fraction and no set point, no measurement and no loop.",
+   "safety": "Not addressed anywhere in the document.",
+   "first_tests": [
+    "Before buying geometry, measure whether the internal bed's spout is actually being disturbed, because that is the only thing this route fixes.",
+    "Measure the returned gas fraction, since the patent caps it at 50 per cent and nothing else bounds it.",
+    "Ask the vendor for the process window, because the patent does not contain one."
+   ],
+   "patents": {
+    "note": "One patent, expired for fee-related reasons with a lapse recorded in 2008. Its value to a reader is the failure mode it names, not the geometry it claims.",
+    "examples": [
+     {
+      "number": "US 6,711,831 B1",
+      "title": "Process and an apparatus for spray drying",
+      "assignee": "Niro AS, current assignee GEA Process Engineering AS",
+      "year": 2004,
+      "url": "https://patents.google.com/patent/US6711831"
+     }
+    ]
+   },
+   "sources": [
+    "us6711831"
+   ]
+  },
+  {
+   "id": "fluid-bed-top-spray-granulation-with-mechanical-breakup",
+   "name": "Fluid-bed top-spray granulation with mechanical break-up",
+   "summary": "Binder solution is sprayed onto a fluidised powder bed while rotating blades continuously break up the granules that have grown too large, so the bed sits just above the point where build-up and break-down balance. The claim is time rather than product: a shorter cycle than ordinary fluid-bed spray granulation.",
+   "unit_ops": [
+    "charging the powder bed",
+    "fluidisation",
+    "top-spraying of binder solution",
+    "mechanical break-up by rotating blades",
+    "drying in the same vessel",
+    "discharge and sizing"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The patent's single example granulates 130 kg of lactose with 11.4 kg of colloidal silicic acid, using a binder of 5 kg gelatin and 1.2 kg glycerin in 40 litres of water. No named plant or product appears.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "The example's window: fluidising air 70 C while spraying and 100 C while drying, at 2,500 m3/h; binder sprayed at 10 litres a minute at 3.5 atmospheres of atomising air, with the binder liquid itself at 70 C; blades at 1,800 rpm for 15 minutes, with claim 4 giving 1,000 to 4,000 rpm. Final granulate 1.5 per cent moisture, 168 ml per 100 g, screened at 1.5 mm, with 5 per cent below 0.1 mm and 10 per cent between 1 and 1.6 mm. **THE ONLY CLAIM OF BENEFIT IS A TIME SAVING AND IT IS GIVEN AS A PERCENTAGE WITH NO ABSOLUTE: 44 per cent in the example and 30 to 70 per cent in general, against a conventional fluidised-bed spray granulation whose own duration is never stated.** A percentage saving on an unstated baseline cannot be planned against."
+   },
+   "strengths": [
+    "Granulation and drying happen in one vessel, so there is no wet transfer and no second dryer.",
+    "The break-up blades give a direct handle on the top of the size distribution, which spraying alone does not.",
+    "The whole operating window is published as one worked example, which is more than most routes here offer."
+   ],
+   "watch_outs": [
+    "The benefit is stated only as a saving against a baseline the document never gives.",
+    "Blades inside a bed of wet granules are a wear and contamination surface, and the patent says nothing about either.",
+    "Air throughput is given in m3/h with no bed area, so the superficial velocity - the number that actually decides fluidisation - cannot be recovered from the record."
+   ],
+   "failure_modes": [
+    "Over-wetting and bed collapse when spraying outruns drying.",
+    "Attrition to fines if the blades run faster than the growth rate supports.",
+    "Blade fouling with wet binder."
+   ],
+   "control": "Air temperature switched between a spraying value and a drying value, spray rate, atomising air pressure, and blade speed as the size control. Nothing measures the granule in-line; the size distribution is a sieve analysis after the fact.",
+   "safety": "A fluidised organic powder bed with a mechanical agitator inside it, sprayed with an aqueous binder. The patent states no ignition energy, no earthing requirement and no vent provision, and the blades are a mechanical ignition source that the document never acknowledges.",
+   "first_tests": [
+    "Establish your own conventional baseline cycle time first, because the patent's 44 per cent saving has nothing behind it otherwise.",
+    "Measure the bed's superficial velocity, which the patent's 2,500 m3/h does not give without a bed area.",
+    "Run a blade-speed series at a fixed spray rate, since those are the two levers that fight each other."
+   ],
+   "patents": {
+    "note": "One patent, expired, whose claim 4 gives the blade speed window of 1,000 to 4,000 rpm.",
+    "examples": [
+     {
+      "number": "US 4,073,838 A",
+      "title": "Granulating process",
+      "assignee": "Boehringer Ingelheim GmbH",
+      "year": 1978,
+      "url": "https://patents.google.com/patent/US4073838A/en"
+     }
+    ]
+   },
+   "sources": [
+    "us4073838"
+   ]
+  },
+  {
+   "id": "continuous-twin-screw-wet-granulation",
+   "name": "Continuous twin-screw wet granulation with belt drying",
+   "summary": "Powder and granulating liquid are metered into a twin-screw extruder fitted with mixing and chopping elements, and the wet granule leaves continuously onto a dryer belt. The batch disappears; the mass in process at any moment is a few kilogrammes.",
+   "unit_ops": [
+    "gravimetric powder feed",
+    "liquid metering",
+    "twin-screw wet granulation with a combing mixer and chopper",
+    "continuous belt drying, by hot air, radio frequency or microwave",
+    "milling and blending",
+    "tableting"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "The patent's two examples run a granulator at 11.4 and 10.5 kg/h of powder with 8.64 and 3.2 kg/h of liquid, giving 18.2 and 14.5 to 15.1 kg/h of wet granule. One example dries on a 24 inch belt carrying a bed 22 inches wide and 1 inch deep at 0.26 feet a minute. No named plant appears.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 98,
+    "waste_typical": 1,
+    "note": "**THE SHARPEST CONTRAST IN THE FAMILY IS BETWEEN THE TWO EXAMPLES OF THIS ONE PATENT: the same machine ran at a liquid-to-powder ratio of about 0.76 and at about 0.30, leaving the granule at 13.6 and 22.9 per cent moisture respectively - THE WETTER GRANULE CAME FROM THE DRIER RECIPE.** The patent prints both pairs and never reconciles them, and neither ratio is stated in the document as a ratio; both are computed here from its own feed rates and flagged as such. Screws 16 to 135 mm with examples at 18, 27, 34 and 50 mm; length to diameter 20:1 to 60:1, 28:1 in one embodiment; screws at 177 and 200 rpm drawing 19 and 35 per cent of maximum torque; granulation at room temperature with a 26 C setpoint. Drying bed 75 to 105 C within about a 30 degree range, residence from several minutes to a few hours; radio frequency at 27.12 and 40.56 MHz, microwave at 915 and 2450 MHz. **NO GRANULE SIZE IS STATED NUMERICALLY ANYWHERE.**"
+   },
+   "strengths": [
+    "The in-process inventory is small enough that a deviation costs kilogrammes rather than a batch.",
+    "Screw configuration, screw speed and liquid rate are independent levers, which a high-shear bowl does not offer.",
+    "Torque is a real-time signal and the patent reports it, at 19 and 35 per cent of maximum, which is the closest thing to in-line measurement in this family."
+   ],
+   "watch_outs": [
+    "The two examples disagree in a way the document never explains, so the liquid-to-powder relationship cannot be read off the patent.",
+    "Throughput of 14 to 18 kg/h is a development rate, and nothing in the record says what the route does at plant scale.",
+    "The dryer, not the granulator, is where the continuous claim is won or lost: a belt at 0.26 feet a minute is a long machine."
+   ],
+   "failure_modes": [
+    "Liquid maldistribution along the barrel, giving a bimodal granule.",
+    "Screw fouling and torque rise, which the 19 and 35 per cent figures bound but do not characterise.",
+    "A dryer that cannot keep up, which turns a continuous line into a queue."
+   ],
+   "control": "Screw speed and torque are read continuously; feed rates are metered. Moisture is the controlled variable and the patent states a tolerance of 0 to 10 per cent after drying, with one example going 13.6 to 1.0 and the other 22.9 to under 2.0. The frequencies for radio frequency and microwave drying are stated and the power is not.",
+   "safety": "A twin-screw machine is a confined mechanical hazard rather than a dust one, and the patent states no interlock, no pressure rating and no cleaning regime. Radio frequency and microwave drying introduce a radiation containment requirement that the document names no standard for.",
+   "first_tests": [
+    "Determine your own liquid-to-powder relationship, because the patent's two examples cannot both be right about it.",
+    "Measure granule size distribution, which the patent never states, before comparing with a batch granulation.",
+    "Size the dryer first; the granulator is the easy half."
+   ],
+   "patents": {
+    "note": "One patent, expired for fee-related reasons. Its screw and element geometry is specified in detail and its product is not.",
+    "examples": [
+     {
+      "number": "US 6,499,984 B1",
+      "title": "Continuous production of pharmaceutical granulation",
+      "assignee": "Warner Lambert Co LLC",
+      "year": 2002,
+      "url": "https://patents.google.com/patent/US6499984"
+     }
+    ]
+   },
+   "sources": [
+    "us6499984"
+   ]
+  },
+  {
+   "id": "roller-compaction-dry-granulation",
+   "name": "Roller compaction with in-line ribbon strength control",
+   "summary": "Powder is squeezed between two counter-rotating rolls into a ribbon and the ribbon is milled to granule, with no liquid and no drying. The patent in the record is not about making the ribbon but about measuring it: inferring ribbon tensile strength in-line from the sound and vibration of the milling unit.",
+   "unit_ops": [
+    "powder feed and de-aeration by screw",
+    "compaction between rolls",
+    "ribbon break-up",
+    "milling through a screen",
+    "blending and tableting"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "No plant or product appears. The patent's calibration procedure pre-breaks tablets through a 4 mm screen and mills through a 1 mm screen, and stores calibration tablets at 40 per cent relative humidity and 25 C.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "**THE ONE NUMBER IN THE WHOLE FAMILY THAT IS A PRODUCT SPECIFICATION RATHER THAN A MACHINE SETTING: RIBBON TENSILE STRENGTH, WITH A PREFERRED WINDOW OF ABOUT 0.5 TO 2.0 MPa AND A MOST PREFERRED 0.5 TO 1.2 MPa for a material that bonds well, and a lower limit of about 0.3 to 0.5 MPa for one that bonds poorly.** The sensing resolution is specified at 0.1 MPa and preferably 0.05. **AND THE SECOND FINDING IS A NEGATIVE ONE WORTH AS MUCH: GAP FLUCTUATIONS UNDER 0.2 mm HAVE A NEGLIGIBLE EFFECT ON RIBBON PROPERTIES**, which contradicts the instinct to chase gap control. NO ROLL FORCE, ROLL SPEED, GAP, RIBBON THICKNESS, RIBBON DENSITY, GRANULE SIZE OR THROUGHPUT IS STATED AS A NUMBER ANYWHERE in the part of the document read."
+   },
+   "strengths": [
+    "No water and no dryer, so a moisture-sensitive or heat-sensitive material can be granulated at all.",
+    "The route's quality attribute is a measurable mechanical property with a published window, which nothing else in this family has.",
+    "The sensing is retrofittable: force, strain and sound sensors placed at stated distances from the screen support."
+   ],
+   "watch_outs": [
+    "The patent specifies what to measure and not how to set the mill: roll force is described only as 'adjusted to hit a target tensile strength'.",
+    "It is an active patent expiring in 2037, so the in-line control approach is a position to work around rather than a method to copy.",
+    "Chasing gap stability below 0.2 mm is wasted effort by the document's own account, and most plants chase it anyway."
+   ],
+   "failure_modes": [
+    "Ribbon too weak, giving fines and poor flow rather than granules.",
+    "Ribbon too strong, giving a granule that will not compact in the tablet press - the loss of compactibility that is this route's signature problem and which the document does not quantify.",
+    "Sensor drift, against a calibration that needs tablets stored at a controlled humidity."
+   ],
+   "control": "**THIS IS THE ONLY IN-LINE PRODUCT MEASUREMENT IN THE FAMILY.** Sound, vibration or force signals from the milling unit are correlated with ribbon tensile strength and used to adjust roll force. Sensors sit within 15, 10 or 5 cm - preferably 2 cm - of the screen-support mount; sound sensors 13 to 60 cm outside the housing, with one example microphone about 79 cm from the lowest screen position. The prior approach it displaces, inferring ribbon strength from motor torque, is described as less sensitive and is given no numbers.",
+   "safety": "A nip between two rolls under high force is a mechanical crush hazard and the document states no guarding or interlock. The dust hazard is lower than anywhere else in this family because nothing is atomised, and no source states that either.",
+   "first_tests": [
+    "Measure ribbon tensile strength and put a window on it before touching roll force, because that is the controlled variable.",
+    "Stop spending on gap control until you have shown your own fluctuations exceed 0.2 mm.",
+    "Measure tablet compactibility from the granule, not just granule size, since loss of compactibility is what this route costs you."
+   ],
+   "patents": {
+    "note": "One patent, active, with an anticipated expiry of 2037. It is assigned to individuals rather than a company, which is unusual in this library and worth noting when assessing who will enforce it.",
+    "examples": [
+     {
+      "number": "EP 3 528 937 B1",
+      "title": "Methods and devices for controlling the dry granulation process",
+      "assignee": "Individual (inventors named on the record)",
+      "year": 2024,
+      "url": "https://patents.google.com/patent/EP3528937B1/en"
+     }
+    ]
+   },
+   "sources": [
+    "ep3528937"
+   ]
+  },
+  {
+   "id": "melt-spray-congealing",
+   "name": "Melt-spray-congealing into lipid multiparticulates",
+   "summary": "There is no solvent and no water: a molten lipid carrying the active is atomised off a spinning disk into cold air and freezes into spherical particles on the way down. Drying is replaced by solidification, so the only thing that has to be removed is heat.",
+   "unit_ops": [
+    "melting the lipid excipients",
+    "cooling to a dosing temperature and adding the active",
+    "spinning-disk atomisation of the melt",
+    "congealing in chilled air",
+    "collection",
+    "blending with a flow aid"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Two worked examples: excipients melted at 75 C then cooled to 55 C before adding lutein at 8.3 weight per cent, atomised at 2,000 rpm into 12 C air; and melted at 70 C then cooled to 65 C before adding astaxanthin at 10.05 weight per cent, atomised at 1,600 rpm into air at about 4 C. Both run 130 standard cubic feet a minute of collection-chamber airflow. No named plant appears.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": false,
+    "balances_pct_typical": 100,
+    "waste_typical": 1,
+    "note": "**THE ROUTE THAT REMOVES THE FAMILY'S WHOLE PROBLEM: THERE IS NOTHING TO EVAPORATE, SO THERE IS NO OUTLET TEMPERATURE, NO RESIDUAL SOLVENT AND NO DRYING TIME - ONLY A CONGEALING TIME, STATED AS UNDER 60 SECONDS, UNDER 10, OR UNDER 1.** The cooling medium is specified as at least 10 C below an ambient defined as 20 C, and preferably at least 20 C below. Mean particle size 270 micrometres in the first example, against a general range of 40 to 3,000 and preferred bands of 50 to 1,000 and 100 to 300. Drug loading 1 to 60 weight per cent. **THE SPINNING DISK DIAMETER AND THE MELT FEED RATE ARE NOT STATED**, so the disk speed cannot be converted into a tip speed and the examples cannot be scaled from the document."
+   },
+   "strengths": [
+    "No solvent, no water, no dryer and no residual-solvent specification, which removes the permit, the condenser and the secondary drying step all at once.",
+    "The particle is a sphere and the size band is wide and published.",
+    "Heat exposure is short and bounded by the melt temperature, which is stated for both examples."
+   ],
+   "watch_outs": [
+    "The active is added to a hot melt, so whatever it loses it loses before atomisation; both examples cool the melt before adding the active and neither explains by how much that matters.",
+    "Disk speed without disk diameter is not a transferable setting, and the patent gives only the speed.",
+    "The product is a lipid matrix, so release is set by the matrix rather than by particle size, and the document does not connect the two numerically."
+   ],
+   "failure_modes": [
+    "Active degradation in the melt during the hold before atomisation.",
+    "Particles that are too coarse to suspend or too fine to flow, with no stated relationship between disk speed and size.",
+    "Polymorphic change in the lipid on storage, not addressed in the text read."
+   ],
+   "control": "Melt temperature, the temperature the melt is cooled to before the active is added, disk speed, and congealing air temperature. All four are stated for both examples. Nothing is measured in-line; particle size is reported as a mean after the run.",
+   "safety": "A hot lipid melt and a high-speed rotating disk, with chilled air. No flammability, no surface-temperature limit and no guarding requirement is stated. The absence of solvent makes this the lowest-hazard route in the family by inspection, and no source says so.",
+   "first_tests": [
+    "Ask for the disk diameter, because nothing in the record lets you scale the 2,000 rpm without it.",
+    "Measure active content before and after the melt hold, since that is where this route puts its thermal exposure.",
+    "Measure release from the matrix at two particle sizes, because the document never links size to release."
+   ],
+   "patents": {
+    "note": "One patent, active, granted 2022. Its two examples are complete enough to run and incomplete enough not to scale: every temperature is given and the disk diameter and feed rate are not.",
+    "examples": [
+     {
+      "number": "US 11,324,699 B2",
+      "title": "Lipid multiparticulate formulations",
+      "assignee": "Capsugel Belgium NV, current assignee Lonza Sales AG",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11324699B2/en"
+     }
+    ]
+   },
+   "sources": [
+    "us11324699"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "You are drying a stable, non-heat-sensitive feed and the powder only has to be dry",
+   "prefer": "single-stage-cocurrent-spray-drying",
+   "why": "One vessel, one gas circuit, everybody knows it. Accept that you will make the finest and worst-flowing powder in the family, and measure the fraction below 100 micrometres so you know what you have accepted."
+  },
+  {
+   "if": "The product is heat-sensitive, or your powder dusts, cakes or will not flow",
+   "prefer": "two-stage-drying-with-integrated-fluid-bed",
+   "why": "It takes the last and most damaging part of drying out of the hot chamber and cools the powder before the bag. It is also the platform the two agglomeration routes need, so it buys the option on them."
+  },
+  {
+   "if": "You already have a two-stage dryer and want a larger particle without adding water",
+   "prefer": "fines-return-agglomeration",
+   "why": "It uses powder you already paid to dry and needs only a pipe, a valve and a blower. Start at 10 per cent return, not 30: the only published comparison says the higher rate makes a worse powder."
+  },
+  {
+   "if": "You need an instant powder that wets and disperses",
+   "prefer": "rewet-fluid-bed-agglomeration",
+   "why": "It is the route instant products are made by. Start at 4 to 5 per cent water, which is the claimed window, and remember that every kilogramme added back is evaporated twice."
+  },
+  {
+   "if": "You are making an amorphous solid dispersion of a poorly soluble drug",
+   "prefer": "cool-dense-spray-drying-amorphous-dispersions",
+   "why": "It is the only route here whose endpoint is a material property, and the whole window is published: outlet temperature against the glass transition, gas-to-spray ratio at 4.5 cubic metres per kilogramme, nozzle pressure banded against feed rate. Turning the inlet up destroys the glass."
+  },
+  {
+   "if": "The material cannot see water or heat at all",
+   "prefer": "roller-compaction-dry-granulation",
+   "why": "No liquid, no dryer. Put a window on ribbon tensile strength - 0.5 to 1.2 MPa for a well-bonding material - and measure tablet compactibility from the granule, because losing it is what this route costs you."
+  },
+  {
+   "if": "You want to granulate continuously and your deviations are currently costing whole batches",
+   "prefer": "continuous-twin-screw-wet-granulation",
+   "why": "The in-process inventory is kilogrammes, and torque is a real-time signal. Size the dryer first and work out your own liquid-to-powder relationship, because the patent gives two examples that contradict each other on it."
+  },
+  {
+   "if": "You have no solvent handling, no dryer and a lipid-soluble active",
+   "prefer": "melt-spray-congealing",
+   "why": "It replaces drying with cooling, so there is no outlet temperature and no residual solvent. Ask for the disk diameter before you trust any rpm figure you are given."
+  },
+  {
+   "if": "A vendor is selling you chamber geometry",
+   "prefer": "spray-dryer-with-piped-aftertreatment-gas-return",
+   "why": "Read the patent first. It names a real failure mode - returning gas disturbing the spout of the internal bed - and contains no temperature, no flow, no particle size and no throughput, so it tells you what can go wrong and nothing about what you will make."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Specific energy per kilogramme of water evaporated, for any route in this family",
+   "why_thin": "**NOT ONE OF THE SEVEN PATENTS STATES IT, AND THIS IS NOW THE NINTH FAMILY RUNNING WITH THAT HOLE** - after detergents, lubricants, glass, flexible packaging, botanical extraction, bakery, chocolate and lyophilisation. It is at its sharpest here: spray drying is among the most energy-intensive unit operations in industry, the two-stage route exists precisely to move evaporation to a cooler vessel, and the re-wet route deliberately evaporates the same water twice. Three routes argue on where evaporation happens and none converts that into energy.",
+   "source": "us5773061"
+  },
+  {
+   "idea": "Dust explosion data for any powder in the family - minimum ignition energy, Kst, vent area or inerting condition",
+   "why_thin": "The defining hazard of a spray dryer is a dust cloud in a hot vessel, and **NOT ONE OF THE SEVEN DOCUMENTS STATES A SINGLE DUST EXPLOSION PARAMETER.** US 10,383,941 B2 runs an organic solvent under a nitrogen loop with 5 to 50 per cent solvent vapour in the recycled gas and states no oxygen limit and no lower explosive limit; US 4,073,838 A puts rotating blades inside a fluidised organic powder bed and names no ignition source. The silence is uniform across forty-eight years of documents.",
+   "source": "us10383941"
+  },
+  {
+   "idea": "Throughput for any route in the family",
+   "why_thin": "US 5,773,061 A gives chamber and bed dimensions down to the cone angle and NO kilogrammes an hour. US 6,711,831 B1 gives none of either. Only US 10,383,941 B2 and US 6,499,984 B1 state a feed rate at all, and the latter's 14 to 18 kg/h is a development rate. A family whose whole purpose is continuous powder production almost never says how much powder.",
+   "source": "us5773061"
+  },
+  {
+   "idea": "The units on US 5,773,061 A’s particle size, moisture and mechanical stability columns",
+   "why_thin": "The patent's tables are the richest comparison in the family and several of their columns are printed as bare numbers - particle size as 'd′/n' pairs, moisture as 2 and 1.9 and 2.1, mechanical stability as 72 to 86 - with no unit and, for stability, no method. The numbers are recorded here as published and NOT converted or assumed.",
+   "source": "us5773061"
+  },
+  {
+   "idea": "Wall deposition rate, cleaning interval or product lost to the chamber wall",
+   "why_thin": "Two of the seven patents are about how gas moves inside the chamber and neither states how much product sticks to it or how often it has to be washed. A plant's real yield and its real availability both live in that number and the record is silent.",
+   "source": "us6711831"
+  },
+  {
+   "idea": "What loss of compactibility costs after roller compaction",
+   "why_thin": "The signature failure of dry granulation is that a granule made from a strong ribbon will not compact in the tablet press, and EP 3 528 937 B1 - a patent entirely about ribbon tensile strength - never states a tablet tensile strength, a compaction profile or the relationship between the two. It gives the window to hold and not the consequence of leaving it.",
+   "source": "ep3528937"
+  },
+  {
+   "idea": "Disk diameter and melt feed rate for melt-spray-congealing",
+   "why_thin": "US 11,324,699 B2 states both examples' melt temperatures, disk speeds, air temperatures and airflows, and neither the disk diameter nor the feed rate - so the disk speed cannot be turned into a tip speed and the examples cannot be scaled. The one route with no solvent and no dryer is also the one that cannot be transferred from its own record.",
+   "source": "us11324699"
+  },
+  {
+   "idea": "A conventional baseline cycle time for fluid-bed granulation",
+   "why_thin": "US 4,073,838 A's only claim of benefit is a 44 per cent time saving, with 30 to 70 per cent given in general, against a conventional fluidised-bed spray granulation whose duration appears nowhere in the document. A percentage saving on an unstated baseline cannot be planned against, and it is the same shape as the chocolate family's conching comparison.",
+   "source": "us4073838"
+  },
+  {
+   "idea": "Why the two examples of US 6,499,984 B1 disagree about water",
+   "why_thin": "The same twin-screw machine ran at a computed liquid-to-powder ratio of about 0.76 and about 0.30 and left the granule at 13.6 and 22.9 per cent moisture - the wetter granule from the drier recipe. The patent prints both and reconciles neither, and the formulations behind them are different, which is probably the answer and is not stated. Recorded as a contradiction, not resolved.",
+   "source": "us6499984"
+  }
+ ],
+ "source_list": {
+  "us5773061": {
+   "title": "Method and apparatus for making agglomerated product (US 5,773,061 A)",
+   "publisher": "APV Anhydro AS, current assignee SPX Flow Technology Danmark AS, via Google Patents",
+   "year": 1998,
+   "date": "1998-06-30",
+   "url": "https://patents.google.com/patent/US5773061"
+  },
+  "us6711831": {
+   "title": "Process and an apparatus for spray drying (US 6,711,831 B1)",
+   "publisher": "Niro AS, current assignee GEA Process Engineering AS, via Google Patents",
+   "year": 2004,
+   "date": "2004-03-30",
+   "url": "https://patents.google.com/patent/US6711831"
+  },
+  "us10383941": {
+   "title": "Spray drying processes for forming solid amorphous dispersions of drugs and polymers (US 10,383,941 B2)",
+   "publisher": "Bend Research Inc, current assignee Lonza Bend Inc, via Google Patents",
+   "year": 2019,
+   "date": "2019-08-20",
+   "url": "https://patents.google.com/patent/US10383941"
+  },
+  "us6499984": {
+   "title": "Continuous production of pharmaceutical granulation (US 6,499,984 B1)",
+   "publisher": "Warner Lambert Co LLC, via Google Patents",
+   "year": 2002,
+   "date": "2002-12-31",
+   "url": "https://patents.google.com/patent/US6499984"
+  },
+  "ep3528937": {
+   "title": "Methods and devices for controlling the dry granulation process (EP 3 528 937 B1)",
+   "publisher": "European Patent Office, via Google Patents",
+   "year": 2024,
+   "date": "2024-04-10",
+   "url": "https://patents.google.com/patent/EP3528937B1/en"
+  },
+  "us4073838": {
+   "title": "Granulating process (US 4,073,838 A)",
+   "publisher": "Boehringer Ingelheim GmbH, via Google Patents",
+   "year": 1978,
+   "date": "1978-02-14",
+   "url": "https://patents.google.com/patent/US4073838A/en"
+  },
+  "us11324699": {
+   "title": "Lipid multiparticulate formulations (US 11,324,699 B2)",
+   "publisher": "Capsugel Belgium NV, current assignee Lonza Sales AG, via Google Patents",
+   "year": 2022,
+   "date": "2022-05-10",
+   "url": "https://patents.google.com/patent/US11324699B2/en"
+  }
+ }
+}
