@@ -1,0 +1,96 @@
+{
+ "slug": "cemgreen-cemtower-pilot",
+ "title": "CemTower: a ten tonne a day pilot, a five hundred tonne a day plan, and no hot commissioning on the record",
+ "org": "CemGreen ApS",
+ "tech": "CemTower calciner producing CemShale clay-based supplementary cementitious material",
+ "sector": "heavy-industry",
+ "country": "Denmark",
+ "years": "2020-2023",
+ "stage": "pilot",
+ "gate": "B",
+ "gates_at_risk": [
+  "C"
+ ],
+ "outcome": "too-early",
+ "failures": [
+  "ramp-up",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "cto-founder",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "An EU-funded project to build the pilot of a calciner that turns clay into a cement substitute. The project record is precise about money and about ambition and silent about the one thing gate B exists to establish. The pilot is stated at 10 tonnes a day of material, with a later demonstration plant planned at 500 tonnes a day, a step of fifty times. The final reporting, covering the period to the project's end on 31 March 2023, says the pilot plant and its control room have been erected and that cold commissioning and testing have started, with ambient-condition results described as very promising. It also says cold commissioning was expected to end toward the end of September 2021, with hot commissioning to follow, and it does not say that either happened. No tonnes produced, no output composition and no statement that design capacity was reached appear anywhere in the record.",
+ "timeline": [
+  [
+   "1 October 2020",
+   "Project starts, total cost EUR 2,168,142.36 with an EU contribution of EUR 1,517,699.00, under the SME instrument phase 2."
+  ],
+  [
+   "End of September 2021",
+   "The date by which cold commissioning was expected to end, with hot commissioning to follow, as stated in the reporting."
+  ],
+  [
+   "1 October 2021 to 31 March 2023",
+   "The final reporting period. The pilot plant and control room are reported as erected, and cold commissioning and testing as started."
+  ],
+  [
+   "31 March 2023",
+   "Project ends. The record states no tonnes produced, no hot commissioning and no capacity reached."
+  ]
+ ],
+ "lessons": [
+  "A pilot that has been erected is not a pilot that has run, and a public project record will often report the first and say nothing about the second.",
+  "A fifty-fold step from pilot to demonstration is the number to interrogate, and it is usually stated long before the pilot has produced anything.",
+  "When a final report still describes commissioning as started, check the date it was expected to finish: the gap between the two is the real status."
+ ],
+ "questions": [
+  "Has our pilot produced product, or only been built and cold commissioned?",
+  "What is the factor between our pilot and the demonstration plant we are describing to investors?",
+  "If commissioning has slipped past its own expected end date, what have we told the board it means?"
+ ],
+ "lesson": "A pilot that has been erected is not a pilot that has run, and a public record will often report the first and say nothing about the second.",
+ "chapters": [
+  8,
+  9
+ ],
+ "tools": [
+  "checklists",
+  "decision-paper"
+ ],
+ "keywords": [
+  "cement",
+  "supplementary cementitious material",
+  "calcined clay",
+  "pilot plant",
+  "commissioning",
+  "gate B",
+  "CemGreen",
+  "EU funding"
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "yes",
+  "note": "Nameplate is coded not-built for the demonstration plant, which exists in the record only as a plan at 500 tonnes a day against a pilot of 10 tonnes a day. Money is in EUROS AND IS NOT CONVERTED: total cost EUR 2,168,142.36 and an EU contribution of EUR 1,517,699.00 as at the project record read. NO TONNES PRODUCED, no output composition, no operating hours, no capital cost for the pilot itself and NO STATEMENT THAT HOT COMMISSIONING TOOK PLACE appear anywhere in either record, so no cost, delay or ramp figure is coded. The reporting page states that cold commissioning was expected to end toward the end of September 2021 and does not say whether it did; the same page's reporting period runs to 31 March 2023. The emission figures - 98 per cent lower CO2 emission rates than cement production, clay substituting 35 per cent of cement, about 3 per cent of global CO2 emissions - are the project's own claims with no boundary or method stated, and the objective text's EUR 63 billion market and 650-plus jobs are proposal figures, not results."
+ },
+ "sources": [
+  {
+   "title": "Green cement of the future: CemShale + CemTower, project 101009382",
+   "publisher": "European Commission, CORDIS",
+   "date": "2023-03-31",
+   "url": "https://cordis.europa.eu/project/id/101009382"
+  },
+  {
+   "title": "Green cement of the future: CemShale + CemTower, project 101009382, reporting",
+   "publisher": "European Commission, CORDIS",
+   "date": "2023-03-31",
+   "url": "https://cordis.europa.eu/project/id/101009382/reporting"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "Gate B asks whether a pilot has told you enough to justify a demonstration plant. This record shows the question being skipped in public: the pilot is erected and cold commissioned, the demonstration plant is already specified at fifty times its rate, and nothing in the file says the pilot ever made product."
+}

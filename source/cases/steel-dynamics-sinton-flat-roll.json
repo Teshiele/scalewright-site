@@ -1,0 +1,106 @@
+{
+ "slug": "steel-dynamics-sinton-flat-roll",
+ "title": "Sinton: a three-million-ton mill whose own numbers are never reported separately",
+ "org": "Steel Dynamics, Inc.",
+ "tech": "Electric arc furnace flat roll steel mill with on-site coating lines",
+ "sector": "heavy-industry",
+ "country": "United States",
+ "years": "2021-2024",
+ "stage": "plant-two",
+ "gate": "E",
+ "gates_at_risk": [
+  "D"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "ramp-up",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "engineer"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Steel Dynamics already ran two flat roll mills when it built a third at Sinton in Texas, so this was not a first of a kind in technology, only in place. The company reported Sinton as fully commissioned in the first half of 2022, and then said in two successive annual filings that operations had continued to ramp up while the team navigated unexpected challenges, with power and equipment named in 2022 and equipment in 2023. The part that matters for gate E is what the public record does not contain. The 2023 filing's 91 per cent utilisation figure for the steel mills explicitly excludes Sinton. Sheet steel shipments are reported only for Butler, Columbus and Sinton combined, in both 2022 and 2024. No capital cost, no utilisation, no annual production and no date for reaching capacity is published for the mill itself, two full years after commissioning, by a company that publishes utilisation for everything else it owns.",
+ "timeline": [
+  [
+   "2019 to 2022",
+   "Design and construction of the Southwest-Sinton division, per the officer biography in the 2024 filing."
+  ],
+  [
+   "First half of 2022",
+   "The mill is reported as fully commissioned."
+  ],
+  [
+   "FY2022 filing, period ended 31 December 2022",
+   "Operations \"have continued to ramp up as the team navigated unexpected challenges related to power and equipment during 2022\". Sheet shipments reported only for the three mills together: 6,771,141 net tons."
+  ],
+  [
+   "FY2023 filing",
+   "The same sentence returns with equipment alone: operations \"have continued to ramp up as the team navigated unexpected challenges related to equipment during 2023\". The 91 per cent steel mill utilisation figure explicitly excludes Sinton."
+  ],
+  [
+   "2024",
+   "Four new coating lines begin operating, two of them at Sinton. Sheet shipments again reported only for the three mills together: 7,702,731 net tons."
+  ]
+ ],
+ "lessons": [
+  "A second or third plant of a proven design still has a ramp, and the ramp is in equipment and utilities rather than in the process.",
+  "When a company that publishes utilisation for every other asset excludes one plant from the figure, the exclusion is the disclosure.",
+  "Reporting a new plant's output only inside a combined total makes its ramp invisible to everyone outside, including to a board reading the same filing."
+ ],
+ "questions": [
+  "Will our second plant's output be reported separately, or folded into a group total where nobody can see it?",
+  "If the technology is proven, what exactly is the ramp made of, and who owns the utility connection?",
+  "What is the utilisation we would have to publish, and would we want to?"
+ ],
+ "lesson": "When a company that publishes utilisation for every other asset excludes one plant from the figure, the exclusion is the disclosure.",
+ "chapters": [
+  10,
+  11
+ ],
+ "tools": [
+  "scorecard",
+  "decision-paper"
+ ],
+ "keywords": [
+  "steel",
+  "electric arc furnace",
+  "flat roll",
+  "plant two",
+  "ramp-up",
+  "utilisation",
+  "Steel Dynamics",
+  "Sinton",
+  "commissioning"
+ ],
+ "metrics": {
+  "nameplate": "partly",
+  "note": "Nameplate is coded partly because the mill is stated to be fully commissioned and both annual filings say operations continued to ramp up, while NO source states that capacity was reached. The only capacity figure published is about 3.0 million tons of annual steel production capacity, with a galvanizing line of 550,000 tons and a paint line of 250,000 tons of annual coating capacity. NO CAPITAL COST IS PUBLISHED FOR SINTON in any record read: the $2.5 billion in the 2022 filing is the separate Columbus aluminium mill, and the CFO's 2023 letter mentions funding for Sinton only inside a free cash flow comparison. NO UTILISATION, NO ANNUAL PRODUCTION AND NO SHIPMENTS ARE PUBLISHED FOR THE MILL ITSELF - the 2023 filing's 91 per cent steel mill utilisation explicitly excludes it, and sheet shipments are given only for Butler, Columbus and Sinton combined, 6,771,141 net tons in 2022 and 7,702,731 in 2024. No construction start date, no commissioning cost and no expected date for reaching capacity are stated, so no cost, delay or ramp figure is coded. Both FY2022 and FY2024 filings were read only to the reader's 100,000-character limit, so figures may appear later in each."
+ },
+ "sources": [
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended 31 December 2022",
+   "publisher": "Steel Dynamics, Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2022-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000155837023002303/stld-20221231x10k.htm"
+  },
+  {
+   "title": "2023 Annual Report, including the Annual Report on Form 10-K for the fiscal year ended 31 December 2023",
+   "publisher": "Steel Dynamics, Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2023-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000110465924040561/tm249986d1_ars.pdf"
+  },
+  {
+   "title": "Annual Report on Form 10-K for the fiscal year ended 31 December 2024",
+   "publisher": "Steel Dynamics, Inc., via the U.S. Securities and Exchange Commission",
+   "date": "2024-12-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000155837025001886/stld-20241231x10k.htm"
+  }
+ ],
+ "checked": "2026-12-19",
+ "gate_note": "Gate E asks whether the organisation knows what its first plant cost and how well it runs before it builds the next one. Here the answer cannot be established from the public file at all: the company publishes a capacity for the mill and then reports its utilisation and its shipments only inside totals that cover three mills, while explicitly excluding it from the one utilisation percentage it does publish."
+}
