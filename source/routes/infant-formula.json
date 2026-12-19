@@ -1,0 +1,596 @@
+{
+ "family": "infant-formula",
+ "title": "Infant formula manufacture (wet mix, dry blend, hydrolysate and liquid)",
+ "challenge": "Infant formula is the only food most of its consumers eat and nothing else, so the specification is a composition rather than a taste, and every route here is judged on whether it hits that composition exactly, repeatably, and without damaging what it is carrying. The difficulty is that almost everything in the recipe is heat-sensitive or hard to dry, and the two things a plant most wants - high solids into the dryer and a long run between cleans - both push against it. The patent record in this family is unusually frank about where the limits are: an aseptic liquid line fouled on calcium phosphate and failed in under thirty minutes until pH and citrate were corrected; a dry blend of lactose alone made the product foam so badly on reconstitution that lecithin had to be blended in with it; a spray dryer running conventional high-pressure atomisation makes a fat globule about ten times smaller than human milk and nobody noticed that was a specification until recently. And a route change here is never only a process change, because the composition is the regulated thing.",
+ "industries": [
+  "food ingredients",
+  "dairy",
+  "nutraceuticals",
+  "contract manufacturing",
+  "pharmaceuticals"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "A new entrant in this family almost never builds a plant. It buys capacity from a wet-mix spray-drying site, a dry-blending and canning site, or both, and the choice between them decides the product more than the recipe does. Wet mixing puts every ingredient through the dryer and gives one homogeneous powder, at the price of heat on everything and a slower, costlier drying step the more carbohydrate is in the slurry. Dry blending keeps the sensitive fraction out of the dryer and makes a shorter, cheaper run, at the price of a blend that can segregate, foam or reconstitute badly, which the patent record shows is a real failure and not a theoretical one. The hydrolysate routes are a different business again: they are a chemical process with an immunological specification, where the number that matters is residual antigenicity rather than yield, and no source read here states a yield at all. The liquid routes trade a shelf-stable powder for a product the customer cannot get wrong, and buy that with a sterilisation step that fouls. The newest ingredient in the family, a human milk oligosaccharide made by fermentation, is published at titres of about one to one and a half grammes a litre with over ninety per cent of the lactose fed going to biomass rather than product - which is why it is an ingredient a formula maker buys and not a process a formula maker runs.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "wet-mix-spray-drying",
+   "name": "Wet mixing, heat treatment and spray drying",
+   "summary": "The default route for powdered formula. An aqueous phase of protein, lactose and minerals is made up, heat-treated, mixed with a heated lipid phase, homogenised, evaporated to high solids and spray dried into a single homogeneous powder, with the vitamin and heat-sensitive fraction added as late as the process allows. Every ingredient that goes in before the dryer takes the full heat and the full drying cost, which is the route's one structural weakness and the reason the dry-blend route exists beside it.",
+   "unit_ops": [
+    "mineral slurry make-up",
+    "protein and carbohydrate dissolution",
+    "blend standardisation and pH adjustment",
+    "pre-heat",
+    "high heat treatment",
+    "homogenisation",
+    "evaporation to high solids",
+    "spray drying",
+    "fluid-bed cooling",
+    "packing under inert gas"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "The great majority of powdered infant formula made worldwide",
+    "Dairy spray-drying sites running formula campaigns between other powder products"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "waste_typical": 2,
+    "note": "The Abbott dry-blend patent is the clearest published statement of this route's own conditions, because it describes the wet chain it is modifying: blend pH adjusted to about 6.70 with potassium hydroxide and held at 49 to 60 degrees Celsius for no more than about two hours, heated to 74 to 85, homogenised at 2400 to 2600 over 400 to 600 psig, heated to 127 to 132 degrees for about five seconds, cooled to 2 to 7 degrees, and the evaporated blend then heated to 74 to 82 degrees for about sixteen seconds. The Nutricia patent gives the feed total solids band as 30 to 65 weight per cent, preferably 40 to 60 and more preferably 50 to 60, with a drying gas inlet of at least 160 degrees. NO SOURCE READ FOR THIS FAMILY STATES A DRYER THROUGHPUT, AN OUTLET TEMPERATURE, A BATCH SIZE OR AN ENERGY FIGURE."
+   },
+   "strengths": [
+    "One homogeneous particle, so the composition cannot segregate in the can",
+    "Every ingredient is dissolved and dispersed before drying, so there is no blend uniformity problem downstream",
+    "The most widely available contract capacity of any route in this family",
+    "Fat is encapsulated inside the particle, which is what protects it from oxidation"
+   ],
+   "watch_outs": [
+    "Carbohydrate added before the dryer lengthens drying time and raises energy use, which the Abbott patent states as its reason for dry blending part of it instead",
+    "Everything in the slurry takes the full heat treatment, including the fraction that does not need it",
+    "Dryer capacity is set by the solids you can get into the feed, and solids are limited by viscosity",
+    "Cake build-up in the dryer sets how often the plant stops to clean, and the Abbott patent names dryblended lecithin as a way of reducing it - which is a downstream fix for an upstream problem"
+   ],
+   "failure_modes": [
+    "A formulation whose viscosity caps feed solids so low that the dryer cannot make the planned tonnage",
+    "A heat treatment set for microbiological safety that denatures more protein than the specification allows",
+    "Cake build-up that shortens the run between cleans until the line's real capacity is half its nameplate",
+    "Fat oxidation found at twelve months in a product released on a three-month stability result"
+   ],
+   "control": "The controlled variables are feed solids, inlet temperature and the heat-treatment hold, and the controlled outcome is powder moisture and water activity. The point worth noticing is that none of the sources read states an outlet temperature, which is the variable a dryer operator actually trims - the published record gives the inlet and stops.",
+   "safety": "Hot surfaces, steam and a combustible dust. The Nutricia patent is explicit that the powder has a smouldering, that is auto-ignition, temperature of about 190 to 210 degrees Celsius and that conventional formula powder is about 185, which is the number that limits how hot the drying gas may be run. A dryer fire in a formula plant is a recall as well as a fire.",
+   "patents": {
+    "note": "The strongest statements about this route are in patents that are trying to modify it rather than claim it. Read a dry-blend or atomisation patent's background section for the incumbent's real conditions.",
+    "examples": [
+     {
+      "number": "EP 2477507 A1",
+      "title": "Dryblended nutritional powders",
+      "assignee": "Abbott Laboratories",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/EP2477507A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the viscosity of your actual formulation at 50 to 60 per cent solids and 70 degrees, because that one number sets the dryer's capacity",
+    "Run the full heat treatment on a laboratory scale and assay the heat-sensitive fraction before and after, not after only",
+    "Ask the contract site for its actual run length between cleans on a formula product, not on its best powder",
+    "Measure water activity, not only moisture, on anything you intend to keep for two years"
+   ],
+   "sources": [
+    "ep2477507",
+    "wo2013135738"
+   ]
+  },
+  {
+   "id": "dryblend-finishing",
+   "name": "Dry blending part of the formula after drying",
+   "summary": "A deliberate split: the protein, fat and mineral fraction goes through the wet chain and the dryer, and a share of the carbohydrate, plus heat-sensitive ingredients, is blended into the dried powder afterwards. The Abbott patent that claims it states the commercial reason plainly - carbohydrate in the slurry lengthens drying and raises energy cost - and states the failure it had to fix, which is that lactose blended in alone made the reconstituted product foam badly enough to matter.",
+   "unit_ops": [
+    "wet chain and spray drying of the base powder",
+    "sieving and milling of the dry-blend fraction",
+    "gravimetric dosing",
+    "dry blending",
+    "in-line composition checks",
+    "packing"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Powdered nutritional products where part of the carbohydrate is added dry",
+    "Sites that finish a bought base powder into a branded formula"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "waste_typical": 2,
+    "note": "The Abbott patent gives dry-blended lactose at about 5 to 50 per cent by weight of the powder, stepping through 5, 10, 15, 20, 25, 30, 35, 40, 45 and 50, and lecithin at about 0.03 to 5 per cent with narrower bands of 0.13 to 1 and 0.5 to 3. Both the carbohydrate and the lecithin are generally 200 mesh or even 100 mesh. Caloric density is given as about 20 to 25 kcal a fluid ounce, that is 675 to 820 kcal a litre. THE MIXING TIME IS GIVEN ONLY AS 'thoroughly mixed' AND NO BULK DENSITY, MOISTURE, BATCH SIZE OR YIELD APPEARS IN THE TEXT READ."
+   },
+   "strengths": [
+    "Shorter drying time and lower energy cost, stated as the route's reason to exist",
+    "Heat-sensitive ingredients never see the dryer",
+    "Dry-blended lecithin reduces cake build-up in the spray dryer, so the change improves the upstream step as well",
+    "A finishing site can make several products from one base powder"
+   ],
+   "watch_outs": [
+    "A dry blend can segregate between the blender and the can, and the composition is the regulated thing",
+    "Dry-blended lactose alone caused excessive foaming on reconstitution, which is the patent's own finding and the reason lecithin is in the claim",
+    "Particle size of the blended fraction is specified as a mesh and nothing else, so the real control is supplier consistency",
+    "Two powders of different density and size do not stay mixed without attention to the transfer as well as the blender"
+   ],
+   "failure_modes": [
+    "Segregation in transfer or filling that puts the carbohydrate at the bottom of the can",
+    "A product that passes composition and fails on consumer-visible foam",
+    "A supplier change in the blended carbohydrate's particle size that nothing in the specification would catch",
+    "Microbiological ingress through a dry addition made after the last kill step"
+   ],
+   "control": "Composition is checked on the blend, and the real question is whether it is still the blend by the time it is in the can. The patent's own control signal for the foaming problem is a reconstitution test, not an analysis: 17 g of powder in 120 g of tap water in an eight-ounce bottle, shaken ten times, with foam measured at zero, one and two minutes, and a second test of 26 g in 180 ml shaken about four cycles a second for five seconds with foam read at thirty minutes.",
+   "safety": "Dust handling and the fact that every dry addition happens after the heat treatment, so each one is a microbiological entry point into a product fed to infants. The hazard here is biological, not thermal.",
+   "patents": {
+    "note": "The dry-blend claim is the clearest example in this library of a patent whose value is its statement of an economic reason rather than a chemical one.",
+    "examples": [
+     {
+      "number": "EP 2477507 A1",
+      "title": "Dryblended nutritional powders",
+      "assignee": "Abbott Laboratories",
+      "year": 2012,
+      "url": "https://patents.google.com/patent/EP2477507A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Run the patent's own reconstitution and foam test on your blend before anything else, because it is cheap and it caught the failure",
+    "Sample the blend at the blender, at the filler and from a finished can, and compare",
+    "Measure the particle size distribution of both streams, not only the mesh specification",
+    "Challenge-test the dry addition step microbiologically, since it sits after the kill step"
+   ],
+   "sources": [
+    "ep2477507"
+   ]
+  },
+  {
+   "id": "inline-mixer-two-fluid-nozzle",
+   "name": "Inline mixing with low-pressure two-fluid atomisation, for large fat globules",
+   "summary": "A route built to change a specification nobody used to measure. Conventional homogenisation makes fat globules of about 0.1 to 0.5 micrometres, which is ten times smaller than human milk, and the fat ends up coated in protein rather than in polar lipids. This route replaces the high-pressure homogeniser with a high-shear inline mixer and replaces the high-pressure spray nozzle with a two-fluid nozzle at a few bar, and reports a volume-weighted mode globule diameter of about 4 micrometres against human milk's 4.1.",
+   "unit_ops": [
+    "aqueous phase make-up",
+    "pre-heat and high heat treatment",
+    "lipid phase heating",
+    "inline high-shear mixing",
+    "reheat",
+    "low-pressure two-fluid atomisation",
+    "spray drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "No commercial plant is named in the record read; the patent's examples are process trials"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 60,
+    "waste_typical": 2,
+    "note": "The Nutricia patent is the most numerically detailed source in this family. Two-fluid nozzle pressure at most 10 bar, preferably 1.5 to 5, most preferably 2.5 to 4, with 3 bar in particular, AGAINST 200 TO 300 BAR FOR CONVENTIONAL SPRAY DRYING. Drying gas inlet at least 160 degrees Celsius, preferably 180, 190 or 195; example 1 at 195, outlet not stated. Gas to liquid flow ratio 1:1 to 1:4 kg/kg, 1:2 in particular. Feed total solids 30 to 65 weight per cent. Aqueous phase pre-heat 60 to 100 degrees, preferably 85, for 1 second to 6 minutes; high heat treatment above 100 degrees, preferably 120 to 130 or 124, for 1 to 4 seconds, preferably 2. Lipid phase 40 to 80 degrees, preferably 55 to 60. Inline mixer 4000 to 15000 rpm, preferably 6500 to 12000, tip speed 20 to 50 metres a second, preferably 41 to 44, shear rate 50,000 to 100,000 per second on a Ystral Z80 with one head and three tooth rows. Residence time in the mixing head 0.05 to 10 seconds, most preferably 3 to 5. Reheat after mixing 75 to 85 degrees, preferably 78 to 80, which drops viscosity by about 5 cP to 30 to 80 cP. Globule diameter claimed at least 1 micrometre, preferred 3 to 8, most preferred 4 to 7; example 1 at 4.3 micrometres with a standard deviation of 0.2, against 0.4 for standard formula, 3.6 for this process in the comparison and 4.1 for human breast milk. A second example using an internal-mix nozzle at 4 to 8 bar gave about 2 micrometres."
+   },
+   "strengths": [
+    "Avoids high-pressure homogenisation, which the patent calls capital-intensive, hard to control and of low energy efficiency",
+    "A two-fluid nozzle at 3 bar instead of 200 to 300 bar is a different class of pump and a different class of maintenance",
+    "Higher feed solids are possible because viscosity is lower, which raises dryer capacity",
+    "Raises the powder's smouldering temperature to 190 to 210 degrees from about 185, so the dryer can be run hotter"
+   ],
+   "watch_outs": [
+    "The whole claim rests on a particle size distribution, so the measurement method is part of the specification and must be agreed before anything is built",
+    "A large fat globule is less protected than a small one, and the patent reports acceptable oxidation at eighteen months and no excessive creaming in twenty-four hours WITHOUT GIVING A NUMBER FOR EITHER",
+    "The nozzle type changes the answer: an internal-mix nozzle at the same pressure gave about 2 micrometres rather than 4",
+    "The published legal status of the record read is ceased, so it is a detailed method and a barrier to nobody"
+   ],
+   "failure_modes": [
+    "A globule distribution that meets the mode and fails on the tail, since only about 60 per cent of lipid volume lies between 2 and 12 micrometres in the example",
+    "Creaming or oiling-off in the reconstituted product that no powder test would have predicted",
+    "A shear rate achieved on a single-head laboratory mixer that cannot be reproduced in a production head",
+    "A dryer run hotter on the strength of the higher smouldering temperature, with no margin left for a formulation change"
+   ],
+   "control": "The control variable is the mixer tip speed and the residence time in the head, and the controlled outcome is the globule size distribution measured by laser diffraction. Viscosity after the reheat is the cheap in-line proxy, since the patent gives the reheat's effect as a drop of about 5 cP into a 30 to 80 cP band.",
+   "safety": "The same dust and thermal hazards as any spray dryer, with one relief: the elimination of a 200 to 300 bar homogeniser removes a high-pressure hazard from the plant entirely. The higher smouldering temperature is a margin, not a licence.",
+   "patents": {
+    "note": "A patent whose legal status is ceased is a free and detailed description of a method and a barrier to nobody. Check status before reading any patent in this family as a competitive fact.",
+    "examples": [
+     {
+      "number": "WO 2013/135738 A1",
+      "title": "Process for preparing infant formula",
+      "assignee": "Nutricia NV",
+      "year": 2013,
+      "url": "https://patents.google.com/patent/WO2013135738A1/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Agree the globule size method and the acceptance window before any trial, because the claim is a distribution",
+    "Run the two nozzle types side by side at the same pressure, since the record shows they give 4 and 2 micrometres",
+    "Put the large-globule powder on accelerated oxidation against a conventional control, because the patent gives no oxidation number",
+    "Measure viscosity before and after the reheat on your own formulation, not on the patent's"
+   ],
+   "sources": [
+    "wo2013135738"
+   ]
+  },
+  {
+   "id": "fluid-bed-agglomeration",
+   "name": "Fluid-bed agglomeration and granulation",
+   "summary": "Instead of drying a complete emulsion, this route builds a granule in a fluidised bed: a caseinate and fat emulsion and a carbohydrate solution are sprayed onto a moving bed of lactose and the other dry components, and the granule grows to half a millimetre or more. It exists because dry mixing needs energy-costly pulverising and spray drying needs everything dissolved, and because older agglomerates broke up in handling.",
+   "unit_ops": [
+    "caseinate dissolution and alkali adjustment",
+    "fat phase preparation and emulsification",
+    "lactose and dry component charging",
+    "fluid-bed spraying of emulsion",
+    "carbohydrate solution spraying",
+    "drying to final moisture",
+    "sieving"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": [
+    "Instant and granulated milk food products; no named plant appears in the record read"
+   ],
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 80,
+    "waste_typical": 2,
+    "note": "Final granulate moisture 0.5 to 5 per cent in the claims, with examples dried to 3.0 then 3.8 after a maltodextrin spray and one brought to 5. Caseinate-fat emulsion moisture 20 to 70 per cent; soluble carbohydrate 15 to 75. Spray and product temperature 30 to 80 degrees Celsius; fluidising air 40 to 120, with one example using 30 degree drying air. Lactose heated to 60; caseinate water at 65 with the alkali step at 60 to 70; fat phase 30 to 50, 35 preferred. Granulate 0.5 to 2.0 mm, or 0.5 to 1.5 in one example; casein milled to 100 per cent under 0.4 mm; fat droplets at most 10 micrometres. Caseinate pH 7.0. At least 40 g of lactose per 100 g of granulate. Calcium 240 to 500 mg and phosphate 360 to 1200 mg per 100 g, with dissociated calcium below ten to the minus two molar on reconstitution. NO BULK DENSITY, NO YIELD AND NO DISSOLUTION TIME ARE STATED, which for an instant product is the omission that matters."
+   },
+   "strengths": [
+    "Lower energy than pulverising or full spray drying, stated as the route's reason to exist",
+    "A granule of 0.5 to 2 mm wets and disperses without a lump, which is the whole point of an instant product",
+    "Fat above 20 per cent can be carried, where the patent says older agglomeration turned inhomogeneous after reconstitution",
+    "Carbohydrate can be sprayed on last as a binder and a coating"
+   ],
+   "watch_outs": [
+    "Keeping the formula exact in a multi-chamber fluidised bed is named by the patent as hard, because particles move between chambers",
+    "Calcium must be kept low enough to avoid protein coagulation, and phosphate is limited for a different reason again",
+    "No dissolution time is published for a product whose selling point is dissolution",
+    "Granule strength is the thing that failed in the prior art and no strength figure is given for the fix"
+   ],
+   "failure_modes": [
+    "A granule that meets size and crumbles in transport, which is exactly the prior-art failure the patent names",
+    "Composition drift between chambers of the bed that a blend assay on the discharge would average away",
+    "Protein coagulation on reconstitution from a calcium level inside the specification but wrong for the protein",
+    "Over-drying to the bottom of the 0.5 per cent moisture band and making a dusty, fragile granule"
+   ],
+   "control": "The controlled variables are bed temperature, spray rate and final moisture, and the controlled outcome is granule size distribution. The patent's own stated difficulty is composition uniformity across chambers, so the honest control is sampling by chamber rather than at the discharge.",
+   "safety": "Fluidised beds of fat-bearing food powder, hot air and a solvent-free but combustible dust. The alkali step on the caseinate is a chemical handling hazard in a food plant.",
+   "patents": {
+    "note": "An expired patent from a state combine is often the most completely described process in a family, because it had no commercial reason to withhold conditions.",
+    "examples": [
+     {
+      "number": "US 4,692,340 A",
+      "title": "Procedure for the production of a granulated infant milk food product",
+      "assignee": "Institut fuer Getreideverarbeitung im VEB Kombinat Nahrungsmittel und Kaffee",
+      "year": 1987,
+      "url": "https://patents.google.com/patent/US4692340A/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure granule friability and attrition before anything else, since that is the failure the route was invented to fix",
+    "Sample by chamber, not at the discharge, and assay each",
+    "Run a reconstitution test at the patent's own dilution and look for coagulation, not only for lumps",
+    "Measure bulk density yourself, because no source states one and it decides the can size"
+   ],
+   "sources": [
+    "us4692340"
+   ]
+  },
+  {
+   "id": "two-stage-enzymatic-hydrolysate",
+   "name": "Two-stage enzymatic hydrolysis with intermediate heat denaturation",
+   "summary": "The route behind hypoallergenic formula, and the clearest example in this family of a process with an immunological specification rather than a yield specification. Whey protein is hydrolysed with a pancreatic enzyme, then heat-denatured so that the proteins that survived the first pass become accessible, then hydrolysed again, then the enzyme is killed. The patent's own argument is that degrading the two main allergens is not enough, because bovine serum albumin and immunoglobulin resist pancreatic hydrolysis and are allergens too.",
+   "unit_ops": [
+    "whey protein dissolution",
+    "first hydrolysis",
+    "heat denaturation",
+    "cooling and pH adjustment",
+    "second hydrolysis, batch or tube reactor",
+    "enzyme inactivation by autodigestion",
+    "UHT treatment",
+    "spray drying"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Extensively and partially hydrolysed whey formulas across the trade",
+    "Hydrolysate ingredient production for sale to formula makers"
+   ],
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": false,
+    "balances_pct_typical": 55,
+    "waste_typical": 2,
+    "note": "First hydrolysis preferably 5 to 35 minutes, for example 10, using about 10 per cent of the total enzyme; the worked examples run far longer - 30 mg of porcine trypsin at 1500 units a mg for 4 hours at 55 degrees Celsius and pH 7.5, 7.5 g of pancreatic trypsin at 3 AU/g for 4 hours at 50 degrees and pH 7.3, and 1 kg of trypsin at 6 AU/g for 3 hours at 55 degrees. Substrate at about 30 per cent dry matter in the laboratory examples and 30.1 per cent in the plant-scale one, which charges 254.6 kg of dried whey protein, 91.3 kg of whey protein concentrate and 101.4 kg of lactose into 800 kg of water. Heat denaturation 80 to 100 degrees for 3 to 10 minutes at pH 6 to 8, about 90 degrees for about 5 minutes preferred. Cooling to 40 to 60 degrees, about 55 preferred, pH back to about 7.5. Second hydrolysis 60 to 180 minutes in batch, or 1 to 60 minutes in a tube reactor, preferably 2 to 20; one example runs a 20 minute total dwell with residence times from 40 seconds to 20 minutes. Enzyme inactivation at least 75 degrees, preferably 75 to 85 for about 5 minutes by autodigestion, then UHT at 125 to 135 for 2 to 3 minutes. Degree of hydrolysis 18 per cent in the plant-scale example. Hypoallergenic is defined as no detectable protein or macropeptide above about 10,000 molecular weight. NO YIELD IS STATED ANYWHERE AND BITTERNESS IS NOT MENTIONED, which is the family's largest silence given that bitterness is the commercial problem with every hydrolysate."
+   },
+   "strengths": [
+    "Removes the antigens that physical separation would discard along with valuable minor proteins, which is the route's stated advantage over ultrafiltration",
+    "The intermediate heat step converts a resistant protein into a digestible one without a new enzyme",
+    "A tube reactor cuts the second hydrolysis from hours to minutes and gives a residence time that can be designed",
+    "The record publishes residual antigenicity against time, which almost nothing else in this family does"
+   ],
+   "watch_outs": [
+    "Enzyme dose has to be balanced against residence time, which the patent names as the difficulty",
+    "Coagulation during the heating step is a real risk and the patent's own fix is calcium or magnesium citrate",
+    "Heat alone does not remove bovine serum albumin and hydrolysis alone does not either - the order of the steps is the invention",
+    "A degree of hydrolysis figure is not a safety claim; the antigenicity assay is"
+   ],
+   "failure_modes": [
+    "A hydrolysate that meets the degree of hydrolysis and still carries detectable immunoglobulin",
+    "Coagulation in the denaturation heater that fouls the exchanger and changes the residence time",
+    "A bitter product that meets every analytical specification and no infant will take",
+    "A tube reactor whose residence time distribution is wide enough that part of the stream is under-hydrolysed"
+   ],
+   "control": "The controlling measurement is residual antigenicity, not conversion: the patent follows bovine serum albumin by SDS-PAGE, where it fades within 40 seconds and is barely visible at 2 minutes, reaching under 0.01 per cent of dry matter after 20 minutes, with immunodiffusion titre reaching 0 to 1 after about 6 minutes. Degree of hydrolysis is the process variable; antigenicity is the specification.",
+   "safety": "Hot caustic and acid for pH control, a UHT step and a protein stream that fouls. The product safety hazard dominates the process safety hazard: an under-hydrolysed batch released as hypoallergenic is an allergic reaction in an infant.",
+   "patents": {
+    "note": "An expired patent is still the best published description of a route in routine use. This one expired in 2008 and the two-stage sequence it claims is ordinary practice.",
+    "examples": [
+     {
+      "number": "US 5,039,532 A",
+      "title": "Preparation of a hypoallergenic whey protein hydrolyzate and food",
+      "assignee": "Nestec SA",
+      "year": 1991,
+      "url": "https://patents.google.com/patent/US5039532"
+     }
+    ]
+   },
+   "first_tests": [
+    "Set up the antigenicity assay before the hydrolysis trials, because it is the specification and it is the long-lead item",
+    "Run the heat step on your own substrate and look for coagulation before adding any citrate, so you know whether you need it",
+    "Taste the hydrolysate, since no source in this family states a bitterness figure and it is the commonest commercial failure",
+    "Measure residence time distribution in any tube reactor, not just the mean dwell"
+   ],
+   "sources": [
+    "us5039532"
+   ]
+  },
+  {
+   "id": "aseptic-liquid-uhtst",
+   "name": "Aseptic ultra-high-temperature liquid formula",
+   "summary": "Ready-to-feed liquid formula sterilised as a flowing product and then filled into a separately sterilised container, instead of being sealed in the can and retorted. The attraction is a whiter, less cooked product and a feed the customer cannot mis-dilute. The obstacle, stated plainly in the patent that solves it, is that milk-based formula lays down hard mineral deposits in the hold tube and the line failed in under thirty minutes until pH and citrate were corrected.",
+   "unit_ops": [
+    "blend make-up and standardisation",
+    "homogenisation",
+    "indirect steam pre-heating",
+    "UHTST hold tube",
+    "regenerative and plate cooling",
+    "aseptic filling into sterile containers"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": [
+    "Ready-to-feed liquid infant formula in cans and cartons",
+    "Hospital-presentation liquid nutritionals"
+   ],
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 95,
+    "waste_typical": 2,
+    "note": "Claim 1 requires at least 132 degrees Celsius held long enough to commercially sterilise. The prototype heaters run at about 77, then 121, then 143 degrees by indirect steam, with the hold tube at about 143 for about 5 to 10 seconds, a cooler outlet of about 77 and a plate cooler outlet of about 20. pH at least 6.8 with an optimum of 6.9 to 7.0, adjusted to 6.95 plus or minus 0.05, and a claimed band of 6.8 to 7.1. Citrate at least 128 ppm of citrate ions, with the best result at 400 ppm of potassium citrate, which is 233 ppm of citrate ions, giving about 955 mg a litre of potassium and 948 of citrate; 150, 200, 300 and 400 ppm were tested. Minimum run length 8 hours, with optimised runs of about 2 hours showing no fouling, against runs that failed in UNDER 30 MINUTES before the fix. The fouling threshold is defined as a 25 per cent rise in steam valve opening over setpoint. Packaging is 8 ounce metal cans. HOMOGENISER PRESSURES, FLOW RATES, SOLIDS, YIELD AND NUTRIENT LOSS ARE ALL ABSENT."
+   },
+   "strengths": [
+    "The product is whiter than the retorted equivalent and physical stability was satisfactory over eighteen months",
+    "Nothing is heated inside the pack, so the thermal load is shorter and the same at every point in the stream",
+    "The customer cannot get the dilution wrong, which is the safety argument for liquid formula",
+    "The fix for fouling is a composition change, not a capital change"
+   ],
+   "watch_outs": [
+    "Deposits are mineral salts, mainly calcium phosphate, and they insulate, narrow the tube and shorten the hold time, so a fouled line is a sterility risk and not only a cleaning problem",
+    "The system compensates by raising steam pressure, which speeds the fouling - the control response makes the problem worse",
+    "pH and citrate are now part of the composition, and composition is the regulated thing in this product",
+    "A run length of two hours with no fouling is not the same claim as a run length of eight hours"
+   ],
+   "failure_modes": [
+    "A line that fouls to the point where the hold time no longer sterilises, with the steam valve masking it",
+    "A formulation change in calcium or phosphate that reopens the fouling problem months after qualification",
+    "Aseptic filler contamination that no product test would find before release",
+    "A citrate addition that fixes fouling and puts potassium outside the specification"
+   ],
+   "control": "The controlling signal is not a product measurement at all but the steam valve opening: fouling is declared at a 25 per cent rise over setpoint. That is the most transferable idea in this family - the control variable is the utility's response, because the deposit is invisible from outside the tube.",
+   "safety": "High-temperature indirect steam heating, a pressurised hold tube and an aseptic zone whose integrity is the product's only microbiological protection. The failure that matters is silent: a shortened hold time looks like a normal run.",
+   "patents": {
+    "note": "This patent is in the library because it states the failure before the fix, with a time on it. Read any aseptic-processing patent for its fouling section first.",
+    "examples": [
+     {
+      "number": "US 5,378,488 A",
+      "title": "Aseptic processing of infant formula",
+      "assignee": "Abbott Laboratories",
+      "year": 1995,
+      "url": "https://patents.google.com/patent/US5378488"
+     }
+    ]
+   },
+   "first_tests": [
+    "Instrument the steam valve and log it, because that is the patent's own fouling detector",
+    "Run your formulation at its calcium and phosphate specification limits, not at its target, and see when it fouls",
+    "Establish the real run length before sizing the line, since a two-hour clean run and an eight-hour requirement are different plants",
+    "Confirm hold time by measurement at the end of a long run, not at the start"
+   ],
+   "sources": [
+    "us5378488"
+   ]
+  },
+  {
+   "id": "fermentation-human-milk-oligosaccharide",
+   "name": "Fermentation of a human milk oligosaccharide",
+   "summary": "The newest ingredient in the family and the only route here that is a fermentation. An engineered Escherichia coli carrying the GDP-L-fucose pathway and a fucosyltransferase converts fed lactose into 2'-fucosyllactose, which is then recovered by adsorption and elution. It is in the family because formula makers buy it, not because they make it: the published titres are about one to one and a half grammes a litre and over ninety per cent of the lactose fed goes to biomass rather than product.",
+   "unit_ops": [
+    "strain construction and seed",
+    "shake flask or bioreactor culture on lactose",
+    "IPTG induction",
+    "lactose feeding",
+    "harvest and cell separation",
+    "activated charcoal and celite adsorption",
+    "ethanol wash and elution",
+    "evaporation and drying"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": [
+    "No commercial plant is named in the record read; the examples are shake flasks and 1 and 5 litre bioreactors"
+   ],
+   "rand": {
+    "new_steps_typical": 4,
+    "solids": false,
+    "balances_pct_typical": 20,
+    "waste_typical": 3,
+    "note": "Host E. coli JM109(DE3) with plasmids carrying ManB, ManC, Gmd and WcaG and Helicobacter pylori FucT2; BL21star(DE3) made only about 10 mg a litre, which is a thirty- to hundred-fold difference from host choice alone. Shake flasks of 50 ml in 250 ml at 250 rpm, 25 degrees Celsius against a stated band of 25 to 37, pH 6.8, induced with 0.1 mM IPTG at 0.3 g a litre dry cell mass and then three hours before lactose. Lactose at 2.6 g a litre gave about 140 mg a litre of product, that is 60 mg a gramme; at 14.5 g a litre the maximum was 1.23 g a litre, about 90 mg a gramme, reached in about 96 hours after which lactose use and production both stopped. One and five litre bioreactors at 15 g a litre of lactose and 25 degrees gave about 1.5 g a litre. The description cites up to 4.35 g a litre fed-batch with no run detailed. THE AUTHORS PUT THE YIELD AT ABOUT 20 PER CENT OF THEORETICAL AND STATE THAT OVER 90 PER CENT OF CONSUMED LACTOSE WENT TO BIOMASS AND MAINTENANCE. Purification is a one-to-one activated charcoal and celite column with a 5 per cent ethanol wash and 30 per cent ethanol elution, and NO PURITY FIGURE IS GIVEN. Dissolved oxygen is not stated. One claim recites a yield of greater than about 2.5 g of product per gramme of lactose, which contradicts the examples' 0.09 g a gramme and looks like an error."
+   },
+   "strengths": [
+    "Makes from lactose an ingredient that otherwise has to be bought as purified GDP-L-fucose and enzyme",
+    "A whole-cell route needs no cofactor feeding from outside, since the cell regenerates NADPH and GTP",
+    "The chemistry is specific, so the product is one oligosaccharide rather than a mixture",
+    "Scale-up from flask to a five litre bioreactor held the titre, which is the first thing that usually breaks"
+   ],
+   "watch_outs": [
+    "Titres of about 1.2 to 1.5 g a litre are low and the carbon mostly goes elsewhere, so the cost is in the fermenter volume",
+    "Glucose cannot be the substrate in this design because it represses lactose uptake, so the cheap carbon source is unavailable",
+    "A large share of the fucosyltransferase ends up in inclusion bodies, so expressed enzyme is not active enzyme",
+    "A claim that contradicts the worked examples by a factor of about thirty is a reason to read the examples and not the claims"
+   ],
+   "failure_modes": [
+    "A fed-batch campaign that reaches the cited 4.35 g a litre in one run and not in the next, because the record details no fed-batch conditions at all",
+    "A purification that recovers the product and carries a colour or an endotoxin nobody specified, since no purity figure is published",
+    "A host strain change made for a growth reason that costs an order of magnitude in titre",
+    "A process costed on the claim's yield rather than the example's"
+   ],
+   "control": "The controlled variables are temperature, induction point and the lactose feed, and the controlled outcome is titre. The telling number is the carbon split: with over ninety per cent of consumed lactose going to biomass, the lever that matters is not titre but selectivity, and the record offers no way of measuring it on line.",
+   "safety": "A contained genetically modified organism, an IPTG induction and ethanol in the recovery. The regulatory hazard is larger than the physical one: the product is an ingredient for infants and its purity specification is the whole asset.",
+   "patents": {
+    "note": "An active patent from a university consortium publishes its weaknesses in the discussion because the paper and the patent come from the same work. Read the yield discussion, not the claims.",
+    "examples": [
+     {
+      "number": "US 10,907,137 B2",
+      "title": "Biosynthesis of oligosaccharides",
+      "assignee": "Seoul National University R&DB Foundation and University of Illinois System",
+      "year": 2021,
+      "url": "https://patents.google.com/patent/US10907137"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure the carbon split, not only the titre, because the record says over ninety per cent goes to biomass",
+    "Compare two hosts at the same conditions before optimising anything, since host choice moved the published titre by thirty to a hundred times",
+    "Check how much of the fucosyltransferase is soluble, because inclusion bodies make expression look better than activity",
+    "Set a purity specification yourself, since no source read for this family states one"
+   ],
+   "sources": [
+    "us10907137"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "Part of the carbohydrate does not need heat treatment and the dryer is the bottleneck",
+   "prefer": "dryblend-finishing",
+   "why": "The Abbott patent states the reason in commercial terms: carbohydrate in the slurry lengthens drying and raises energy use. Run the reconstitution foam test first, because lactose blended alone foamed badly and lecithin had to be blended with it."
+  },
+  {
+   "if": "The product is for infants who react to cow's milk protein",
+   "prefer": "two-stage-enzymatic-hydrolysate",
+   "why": "Degrading the two main whey allergens is not enough: serum albumin and immunoglobulin resist pancreatic hydrolysis, and the intermediate heat denaturation is what makes them accessible. Set up the antigenicity assay before the trials, because that is the specification."
+  },
+  {
+   "if": "The fat globule size is part of the specification rather than an outcome",
+   "prefer": "inline-mixer-two-fluid-nozzle",
+   "why": "Conventional homogenisation gives about 0.4 micrometres against human milk's 4.1. This route reports 4.3. Agree the measurement method before any trial, because the claim is a distribution and the nozzle type alone moved it from 4 to 2 micrometres."
+  },
+  {
+   "if": "Mis-dilution by the customer is the risk you are designing against",
+   "prefer": "aseptic-liquid-uhtst",
+   "why": "A ready-to-feed liquid cannot be mixed wrong. Budget for the fouling problem from the start: the line failed in under thirty minutes on calcium phosphate deposits before pH and citrate were corrected, and the only fouling detector published is the steam valve opening."
+  },
+  {
+   "if": "The product must wet and disperse without a lump and carry more than 20 per cent fat",
+   "prefer": "fluid-bed-agglomeration",
+   "why": "The route exists because older agglomerates broke up in handling and high-fat versions went inhomogeneous on reconstitution. Measure granule friability first, since that is the failure it was invented to fix, and sample by chamber because composition uniformity across a multi-chamber bed is the patent's own stated difficulty."
+  },
+  {
+   "if": "A human milk oligosaccharide is wanted in the formula",
+   "prefer": "fermentation-human-milk-oligosaccharide",
+   "why": "Buy it. The published record is 1.2 to 1.5 grammes a litre with over ninety per cent of fed lactose going to biomass and about twenty per cent of theoretical yield, which is an ingredient business and not a step in a formula plant."
+  },
+  {
+   "if": "Nothing about the composition is unusual and capacity matters more than differentiation",
+   "prefer": "wet-mix-spray-drying",
+   "why": "It has the most available contract capacity of any route here and makes one homogeneous particle that cannot segregate. Measure your formulation's viscosity at 50 to 60 per cent solids first, because that single number sets what the dryer can make."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "Spray dryer outlet temperature, throughput or energy per tonne, for any route in this family",
+   "why_thin": "Every source read gives a drying gas inlet temperature and none gives an outlet, a throughput, a batch size or an energy figure - and the outlet is the variable a dryer operator actually trims. This is the sixth family in this library with no specific energy figure anywhere in its record.",
+   "source": "wo2013135738"
+  },
+  {
+   "idea": "Bitterness of a protein hydrolysate, measured or scored",
+   "why_thin": "Bitterness is the commonest commercial failure of every hydrolysed formula and the hydrolysate patent read here does not mention it once, while publishing residual antigenicity second by second.",
+   "source": "us5039532"
+  },
+  {
+   "idea": "Yield, for any route in this family except the fermentation",
+   "why_thin": "Not one of the five food-processing patents read states a yield, a recovery or a loss figure. The fermentation patent is the only source that quantifies its own inefficiency, and it does so because the same work was published as a paper.",
+   "source": "us10907137"
+  },
+  {
+   "idea": "Bulk density and dissolution time for an instant granulate",
+   "why_thin": "The agglomeration patent claims an instant, dosable product and states neither the bulk density that sets the can size nor the dissolution time that is the product's whole selling point.",
+   "source": "us4692340"
+  },
+  {
+   "idea": "Homogeniser pressure, flow rate or solids for the aseptic liquid route",
+   "why_thin": "The aseptic patent publishes temperatures to the degree, pH to two decimal places and citrate to the part per million, and states no homogenisation pressure, flow rate or solids content at all - so the route cannot be sized from the record.",
+   "source": "us5378488"
+  },
+  {
+   "idea": "Segregation of a dry blend between the blender and the can",
+   "why_thin": "The dry-blend patent gives the blend ratios and a mesh size and describes the mixing only as thorough, with no transfer, filling or segregation data, although composition is the regulated property of this product.",
+   "source": "ep2477507"
+  }
+ ],
+ "source_list": {
+  "wo2013135738": {
+   "title": "Process for preparing infant formula (WO 2013/135738 A1)",
+   "publisher": "Nutricia NV, via Google Patents",
+   "date": "2013-09-19",
+   "url": "https://patents.google.com/patent/WO2013135738A1/en"
+  },
+  "ep2477507": {
+   "title": "Dryblended nutritional powders (EP 2477507 A1)",
+   "publisher": "Abbott Laboratories, via Google Patents",
+   "date": "2012-07-25",
+   "url": "https://patents.google.com/patent/EP2477507A1/en"
+  },
+  "us4692340": {
+   "title": "Procedure for the production of a granulated infant milk food product (US 4,692,340 A)",
+   "publisher": "Institut fuer Getreideverarbeitung im VEB Kombinat Nahrungsmittel und Kaffee, via Google Patents",
+   "date": "1987-09-08",
+   "url": "https://patents.google.com/patent/US4692340A/en"
+  },
+  "us5039532": {
+   "title": "Preparation of a hypoallergenic whey protein hydrolyzate and food (US 5,039,532 A)",
+   "publisher": "Nestec SA, via Google Patents",
+   "date": "1991-08-13",
+   "url": "https://patents.google.com/patent/US5039532"
+  },
+  "us5378488": {
+   "title": "Aseptic processing of infant formula (US 5,378,488 A)",
+   "publisher": "Abbott Laboratories, via Google Patents",
+   "date": "1995-01-03",
+   "url": "https://patents.google.com/patent/US5378488"
+  },
+  "us10907137": {
+   "title": "Biosynthesis of oligosaccharides (US 10,907,137 B2)",
+   "publisher": "Seoul National University R&DB Foundation and University of Illinois System, via Google Patents",
+   "date": "2021-02-02",
+   "url": "https://patents.google.com/patent/US10907137"
+  }
+ }
+}
