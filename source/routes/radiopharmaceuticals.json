@@ -1,0 +1,578 @@
+{
+ "family": "radiopharmaceuticals",
+ "title": "Radiopharmaceuticals",
+ "challenge": "Make a medicine that is decaying while you make it, test it, release it and deliver it, from isotopes a handful of reactors and accelerators in the world can produce.",
+ "industries": [
+  "nuclear medicine imaging",
+  "targeted radionuclide therapy",
+  "isotope production and supply",
+  "hospital and central radiopharmacy"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Every other family in this library can hold stock. This one cannot: the product is losing half its worth every few hours, so the plant, the laboratory, the courier and the clinic are one system and a delay anywhere is a loss everywhere. Two numbers govern the whole field and both are published. A standard generator column needs its feed above 5,000 curies per gram, which is why only one production route is commercial and every alternative is judged a failure against a specification set by a 2 to 3 gram piece of alumina. And the release rule written for short lived drugs refuses to defer exactly the two tests that matter most, radiochemical purity and the measure of how much of it there is, which is why instrument reliability is a clinical risk and not a maintenance item.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "fission-mo99-leu-targets",
+   "name": "Fission molybdenum-99 from low enriched uranium targets",
+   "summary": "Irradiate a uranium target in a high flux reactor, dissolve it, and separate molybdenum-99 from the fission product mixture in four or five purification steps, which is the only route that reaches the curies per gram an ordinary generator needs.",
+   "unit_ops": [
+    "target fabrication",
+    "reactor irradiation",
+    "alkaline or nitric dissolution",
+    "molybdenum separation",
+    "four to five purification steps",
+    "waste conditioning",
+    "shielded transport"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The world's technetium-99m supply. The IAEA records that the conversion away from highly enriched uranium turns on target density, with UAlx dispersion targets carrying 2.5 to 3.0 grams of uranium per cubic centimetre against a 1.6 gram maximum for the highly enriched form.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 90,
+    "note": "Nothing in the chemistry is new; what is new in a conversion project is the target. Losses are decay in transit, separation yield and the fraction left in the dissolved target.",
+    "waste_typical": 10
+   },
+   "strengths": [
+    "The only route the IAEA records as reaching above 5,000 curies per gram, over 185,000 gigabecquerels per gram, which is what a standard alumina column needs",
+    "A single target campaign serves many hospitals, because a generator decays slowly enough to ship",
+    "Target chemistry is qualified and published, so a new producer copies rather than invents"
+   ],
+   "watch_outs": [
+    "The conversion from highly enriched to low enriched uranium is a materials problem, not a policy one. The IAEA records U3Si2-Al qualified to 4.8 grams of uranium per cubic centimetre with 6.0 said to be achievable, and dissolution of that target needs potassium hydroxide followed by hydrofluoric acid, and was not demonstrated above 4.8.",
+    "Uranium foil targets reach about 19 grams per cubic centimetre and dissolve in nitric acid, and the IAEA records that only about thirty foil targets had been irradiated worldwide at the time of writing. A route proved thirty times is not a proved route.",
+    "Waste is the hidden cost. The IAEA states that fission routes produce waste larger in both volume and activity than the alternatives and needing heavy shielding, while a neutron activation route's waste is low after about six months.",
+    "The product decays while the paperwork moves, so a day lost to a transport or customs problem is a day of saleable material lost.",
+    "Supply is concentrated in a handful of reactors. The GAO's 2026 review of critical isotopes records that the United States still buys most of its disrupted isotopes from sensitive countries, and that the High Flux Isotope Reactor is scheduled to be offline for eighteen months in 2028 and 2029 with no published plan for the outage."
+   ],
+   "failure_modes": [
+    "A target qualified at one uranium density failing to dissolve at a higher one",
+    "Reactor outage with no second source, which is a supply failure rather than a plant failure",
+    "Separation yield falling below the point where the campaign pays",
+    "Waste conditioning capacity, not irradiation capacity, limiting the campaign rate",
+    "Transport delay turning saleable curies into waste"
+   ],
+   "control": "Curies per gram at the end of separation, measured against what the generator design needs, with target dissolution completeness as the upstream check. The economics are controlled by campaign length and shipping schedule rather than by anything in the plant.",
+   "safety": "A dissolved irradiated uranium target is the most hazardous stream in this family: criticality control on the dissolver, iodine and noble gas release on dissolution, and a shielded cell for every subsequent step. The waste statement above is a safety statement as much as a cost one.",
+   "patents": {
+    "note": "The live estate here is on the target and the separation chemistry rather than on the irradiation. The patent below is the clearest example and it is recent, so the material a generator is loaded with is the thing to clear.",
+    "examples": [
+     {
+      "number": "US11286172B2",
+      "title": "Metal-molybdate and method for making the same",
+      "assignee": "BWXT Medical Ltd, originally BWXT Isotope Technology Group Inc",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11286172B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Dissolve the target at the density actually intended, not at a qualified lower one",
+    "Measure curies per gram at the end of separation against the generator's requirement before committing to a target design",
+    "Cost the waste conditioning route before the irradiation contract",
+    "Model the shipping schedule as part of yield, because decay in transit is a yield loss"
+   ],
+   "sources": [
+    "iaea-nf-t-5-4",
+    "gao-26-108053"
+   ]
+  },
+  {
+   "id": "neutron-activation-mo98",
+   "name": "Neutron activation of molybdenum-98",
+   "summary": "Irradiate enriched molybdenum-98 in a reactor and use the product directly, with no uranium, no fission products and no criticality, at a hundredth or less of the curies per gram the fission route reaches.",
+   "unit_ops": [
+    "molybdenum-98 enrichment",
+    "target preparation",
+    "reactor irradiation",
+    "alkaline or electrochemical dissolution",
+    "generator loading",
+    "target recycling"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Attempted commercially and withdrawn. The IAEA records that the University of Missouri Research Reactor stopped this production because it could not compete economically with fission-produced molybdenum-99.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "The chemistry is simple and the enrichment is the cost. Losses are target recycling losses and the fraction not eluted.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "No uranium, no fission products, no criticality case and no proliferation question",
+    "The IAEA records the waste as low activity after about six months, against a fission route's larger volume and activity needing heavy shielding",
+    "Molybdenum trioxide dissolves in sodium hydroxide, so the dissolution step is ordinary chemistry",
+    "Target material can be recycled"
+   ],
+   "watch_outs": [
+    "The IAEA gives the central number and it is the whole argument against this route: natural molybdenum gives about 1 curie per gram and enriched molybdenum-98 at least 4 curies per gram, against the above 5,000 curies per gram that an alumina column needs. That is a factor of more than a thousand.",
+    "A Szilard-Chalmers method at Delft reportedly raises the figure more than a thousandfold, and the IAEA records it as still being taken up in size at the time of writing. A reported thousandfold gain that has not been built is a research result.",
+    "Purity above 95 per cent with no tungsten is required, because rhenium-188 contamination is hard to separate afterwards.",
+    "Metal targets need alkaline hydrogen peroxide or electrochemical dissolution rather than simple caustic.",
+    "The economic verdict is published rather than inferred: a working producer stopped. That is stronger evidence than any cost model."
+   ],
+   "failure_modes": [
+    "A generator design that cannot work at the curies per gram achieved, which is the default outcome without a new column",
+    "Tungsten in the enriched target carrying rhenium-188 into the product",
+    "Enrichment cost swamping the saving on waste and licensing",
+    "A Szilard-Chalmers step that works in a laboratory and not in a hot cell"
+   ],
+   "control": "Curies per gram at the end of irradiation, and tungsten in the target feed. Both are set before irradiation, so this route is controlled by material specification rather than by processing.",
+   "safety": "The best safety case in the family and that is its real selling point: no uranium, no criticality, no fission product inventory and a waste stream that decays to low activity in months. The hazard is ordinary reactor target handling.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure curies per gram on the actual enriched feed, not on a calculated figure",
+    "Assay the target for tungsten before buying it",
+    "Price the enrichment against the fission route's waste and licensing cost, and expect the published verdict to hold",
+    "If a Szilard-Chalmers step is in the plan, demand a hot cell demonstration, not a laboratory one"
+   ],
+   "sources": [
+    "iaea-nf-t-5-4"
+   ]
+  },
+  {
+   "id": "photonuclear-mo100",
+   "name": "Photonuclear production from molybdenum-100",
+   "summary": "Drive an electron accelerator into a converter to make bremsstrahlung photons and knock a neutron out of molybdenum-100, with no reactor and no uranium anywhere in the plant.",
+   "unit_ops": [
+    "molybdenum-100 enrichment above 98 per cent",
+    "target assembly and cooling",
+    "electron accelerator irradiation",
+    "dissolution",
+    "generator loading or alternative separation",
+    "target recycling"
+   ],
+   "maturity": "demo",
+   "commercial_examples": "Demonstrated rather than sold. The IAEA reports measured yields at 50 MeV of about 360 curies per gram on a 0.29 gram target and about 12.8 curies per gram on a 70.6 gram target.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "Enrichment above 98 per cent is the capital and the recycle loop is the running cost; the IAEA puts the loss at about 4 per cent per cycle.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "No reactor, no uranium and no fission products, so the licensing case is an accelerator case",
+    "An accelerator can be sited near the user, which shortens the decay chain between production and patient",
+    "The IAEA records target recycling with about 4 per cent loss per cycle, so the enriched inventory is reusable",
+    "Output can be turned off, which a reactor cannot"
+   ],
+   "watch_outs": [
+    "THE YIELD FALLS AS THE TARGET GROWS AND THAT IS THE ROUTE'S CENTRAL PROBLEM. The IAEA's two measured points are about 360 curies per gram on 0.29 grams and about 12.8 curies per gram on 70.6 grams: a target 243 times heavier gives 28 times less per gram. Self-shielding, not engineering, is doing that.",
+    "The IAEA states the consequence plainly: output is below 10 curies per gram, too low for alumina generators, which need above 5,000. So the route does not produce a drop-in replacement.",
+    "A new generator design would need its own drug approval, which puts a regulatory programme on the critical path of a physics project.",
+    "Enrichment above 98 per cent is required, which means a small number of suppliers and a long lead time.",
+    "Heat in the target limits beam current, so the way to more curies is more targets rather than a bigger one."
+   ],
+   "failure_modes": [
+    "Designing a large target and discovering the self-shielding penalty after the accelerator is bought",
+    "Assuming an existing generator will take the product",
+    "Target melting or distortion at the beam current the business case assumes",
+    "Enriched molybdenum-100 supply becoming the bottleneck instead of beam time"
+   ],
+   "control": "Curies per gram per target, measured at the target mass actually intended, with target temperature as the limit on beam current. The route is controlled by target geometry more than by the accelerator.",
+   "safety": "An accelerator hall rather than a reactor: prompt radiation during the beam, activation of everything near the target, and a target changing operation in a hot cell. No criticality case and no fission product inventory.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure yield at the target mass the plant will use, never extrapolate from a small target",
+    "Settle the generator question before the accelerator order, because a new column is a drug approval",
+    "Run the recycle loop for enough cycles to see the loss rate",
+    "Measure target temperature at full beam current before fixing the throughput"
+   ],
+   "sources": [
+    "iaea-nf-t-5-4"
+   ]
+  },
+  {
+   "id": "direct-cyclotron-tc99m",
+   "name": "Direct cyclotron production of technetium-99m",
+   "summary": "Make the imaging isotope itself on a medical cyclotron from enriched molybdenum-100, skipping the parent and the generator entirely, which also skips the only part of the chain that lets a product travel.",
+   "unit_ops": [
+    "molybdenum-100 target plating",
+    "cyclotron irradiation",
+    "target dissolution",
+    "technetium separation",
+    "formulation and release",
+    "molybdenum-100 recovery"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Proved to high purity and small quantity. The IAEA records a peak cross-section of about 200 millibarns near 17 MeV, about 103 millicuries per microamp at saturation, and an example yield of about 25 curies at 22 MeV and 0.2 milliamps over twelve hours.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "Plating and recovery of the enriched target are the two unproven steps and both carry the expensive material.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "Purity is excellent: the IAEA records that at 99.5 per cent target enrichment the technetium-99m is about 99.6 per cent of total technetium activity, with one cited case above 99.99 per cent radionuclidic purity",
+    "No uranium, no reactor and no generator column",
+    "A hospital network with cyclotrons already installed can in principle make its own",
+    "The supply chain shortens to hours, which removes the decay losses of shipping"
+   ],
+   "watch_outs": [
+    "The IAEA names the gap that has not closed: no robust plating and recovery of molybdenum-100 has been reported. The enriched material is the capital and the route cannot run without getting it back.",
+    "The product's half life is about six hours, so there is no inventory and no second chance. Every run serves the patients booked that day.",
+    "The route needs a new GMP-compliant product approval, because the material is not made the way the approved product is made.",
+    "Yields are small: about 25 curies in a twelve hour run is a local supply, not a regional one.",
+    "A cyclotron that also makes positron emitters has to be scheduled between two products with incompatible release timetables."
+   ],
+   "failure_modes": [
+    "Losing enriched molybdenum-100 in the recovery step until the material cost exceeds the revenue",
+    "Plating failing or stripping unevenly, which changes the yield run to run",
+    "A release test outrunning the half life",
+    "Winning the physics and losing the approval, because the product is chemically identical and procedurally new"
+   ],
+   "control": "Yield per run at a fixed beam current and time, with molybdenum-100 recovery per cycle as the economic variable. Radionuclidic purity is a target enrichment specification rather than a process control.",
+   "safety": "Cyclotron vault radiation, an activated target handled hot, and a dissolution step performed quickly because the product is decaying. The pressure to hurry is itself the hazard.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure molybdenum-100 recovery across several cycles before anything else, because it decides the economics",
+    "Demonstrate plating reproducibility over a campaign, not a single target",
+    "Map every release test against the half life and find which one does not fit",
+    "Agree the regulatory route before buying the target material"
+   ],
+   "sources": [
+    "iaea-nf-t-5-4"
+   ]
+  },
+  {
+   "id": "generator-elution-and-cold-kit",
+   "name": "Generator elution with cold kit labelling",
+   "summary": "Ship a decaying parent on a column to the user, elute the daughter on site, and mix it with a freeze dried kit that becomes the medicine a few minutes before it is injected.",
+   "unit_ops": [
+    "generator column loading",
+    "shielded shipping",
+    "daily elution",
+    "kit reconstitution",
+    "radiochemical purity check",
+    "administration"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The standard hospital route for technetium-99m imaging. The IAEA records standard alumina columns holding 2 to 3 grams of alumina with about 85 per cent elution efficiency.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "The 85 per cent is the elution efficiency itself; the rest stays on the column. Decay between elutions is the larger loss and is not recoverable.",
+    "waste_typical": 15
+   },
+   "strengths": [
+    "The decay chain does the logistics: a parent that lives days delivers a daughter that lives hours, which is why a central plant can serve a continent",
+    "The kit turns radiochemistry into a nursing procedure",
+    "An alumina column at 2 to 3 grams is small, cheap and well understood",
+    "Sublimation at about 70 per cent in twenty minutes and purity above 99 per cent, and liquid-liquid extraction at about 60 per cent in roughly an hour, are published alternatives where a column will not serve"
+   ],
+   "watch_outs": [
+    "THE COLUMN IS WHY THE WHOLE UPSTREAM INDUSTRY MUST REACH ABOVE 5,000 CURIES PER GRAM. The IAEA states that low curies per gram material needs much larger alumina volumes, giving daughter concentrations too low for radiopharmaceutical use. The generator, not the reactor, sets the specification every production route is judged against.",
+    "Elution efficiency of about 85 per cent is a standing loss that no amount of process work removes.",
+    "The kit is a formulation with its own shelf life, its own approval and its own failure modes, and it is usually treated as a consumable.",
+    "Radiochemical purity has to be checked after reconstitution and before injection, which puts an analytical step inside the clinical workflow.",
+    "A generator is only as good as the last elution, so a plant's output has to be matched to a clinic's weekly rhythm rather than to its own."
+   ],
+   "failure_modes": [
+    "Breakthrough of the parent into the eluate",
+    "A kit reconstituted outside its window giving low radiochemical purity",
+    "A column sized for high curies per gram material fed with low, which dilutes the product below usefulness",
+    "Weekend and holiday scheduling leaving decayed inventory"
+   ],
+   "control": "Elution efficiency and parent breakthrough per elution, with radiochemical purity after reconstitution as the release test. The column specification is the design decision and everything upstream is driven by it.",
+   "safety": "A shielded column handled daily by clinical staff rather than by process operators, and the hazard that follows is contamination rather than dose: a breakthrough or a leaking column is found by assay, not by alarm.",
+   "patents": {
+    "note": "The live estate here is on the target and the separation chemistry rather than on the irradiation. The patent below is the clearest example and it is recent, so the material a generator is loaded with is the thing to clear.",
+    "examples": [
+     {
+      "number": "US11286172B2",
+      "title": "Metal-molybdate and method for making the same",
+      "assignee": "BWXT Medical Ltd, originally BWXT Isotope Technology Group Inc",
+      "year": 2022,
+      "url": "https://patents.google.com/patent/US11286172B2/en"
+     }
+    ]
+   },
+   "first_tests": [
+    "Fix the column specification first and derive the upstream requirement from it",
+    "Measure breakthrough across a generator's full life, not at the first elution",
+    "Time the reconstitution to injection window against the clinic's real workflow",
+    "Check elution efficiency on the actual feed material, not the catalogue figure"
+   ],
+   "sources": [
+    "iaea-nf-t-5-4"
+   ]
+  },
+  {
+   "id": "onsite-cyclotron-pet-production",
+   "name": "On-site cyclotron production of positron emitting drugs",
+   "summary": "Make, purify, formulate, test and release a drug whose half life is under two hours in a single building, under a rule written specifically because the ordinary pharmaceutical rules cannot be met.",
+   "unit_ops": [
+    "cyclotron irradiation",
+    "automated synthesis in a hot cell",
+    "purification",
+    "sterile filtration and filling",
+    "finished product testing",
+    "conditional or final release",
+    "same-day distribution"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Every clinical positron emission tomography service. The United States wrote a separate regulation for it: 21 CFR Part 212 applies only to these drugs, while every other human drug falls under Parts 210 and 211.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 70,
+    "note": "Yield is dominated by decay during synthesis and testing rather than by chemistry. A number quoted without a decay correction and a reference time means nothing in this family.",
+    "waste_typical": 30
+   },
+   "strengths": [
+    "The regulation acknowledges the physics rather than fighting it: sterility testing may finish after release, provided it starts within 30 hours of the end of production",
+    "Synthesis is automated and in a hot cell, so a batch is reproducible without an operator in the room",
+    "The customer is often in the same building, which removes transport decay entirely",
+    "A sub-batch structure exists in the rule, defined as product made during one succession of multiple irradiations, so a day's work can be released in pieces"
+   ],
+   "watch_outs": [
+    "Conditional final release is narrower than it is usually remembered. Under 21 CFR 212.70(f) it is allowed only when an analytical equipment malfunction prevents a test, and it is NOT allowed where the malfunction prevents a radiochemical identity or purity test or a specific activity determination. The two tests a radiopharmaceutical most needs are the two that cannot be deferred.",
+    "Conditional release also stops the line: the rule states that no other batch may be released until the problem is fixed and the omitted test completed on the reserve sample. One instrument failure can close a day's production rather than one batch.",
+    "Each sub-batch must pass its own laboratory determination before final release, with sterility the only exception, so splitting a day's irradiations does not split the testing burden.",
+    "A failed sterility criterion after release triggers an obligation to notify every facility that received the product immediately, document the notice, and notify them again of the investigation's findings. The recall mechanism is written into the manufacturing rule.",
+    "Records must be kept at least one year from final release, including a conditional one, which is short by pharmaceutical standards and is easy to under-build."
+   ],
+   "failure_modes": [
+    "An analytical instrument failing and taking the whole day's output with it, not one batch",
+    "Assuming conditional release covers a purity failure, which it does not",
+    "A sterility test started outside the 30 hour window with no equivalence demonstration for the weekend",
+    "Incoming component lots released without identity testing where no finished product test would catch the error",
+    "Decay losses between synthesis and release making a technically successful batch commercially worthless"
+   ],
+   "control": "Decay-corrected yield at a stated reference time, with the release decision as the real control point: 21 CFR 212.70(d) requires the laboratory determination complete, the data reviewed, and a designated qualified individual authorising release by dated signature before any batch goes out.",
+   "safety": "Cyclotron vault radiation and a hot cell, with the distinctive hazard being time pressure: everything in this route is done against a decaying clock, and the rule's own concessions exist because of it. The sterile filling step is performed by people who are also racing.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Read 21 CFR 212.70 against the planned release workflow before the hot cell layout is frozen",
+    "Prove that a radiochemical purity test can be completed inside the product's useful life, because it cannot be deferred",
+    "Demonstrate the sterility test start within 30 hours including weekends, with the equivalence data the rule asks for",
+    "Decide the sub-batch structure deliberately, because each one carries its own testing"
+   ],
+   "sources": [
+    "cfr-21-212",
+    "iaea-nf-t-5-4"
+   ]
+  },
+  {
+   "id": "centralised-radiopharmacy-and-unit-dose",
+   "name": "Centralised radiopharmacy with unit dose dispensing",
+   "summary": "Concentrate production and quality work in one licensed site and ship patient-ready syringes to clinics, so the regulated steps happen once rather than in every hospital.",
+   "unit_ops": [
+    "bulk production or generator elution",
+    "kit reconstitution",
+    "dose calculation and dispensing",
+    "release by a qualified individual",
+    "timed courier distribution",
+    "reconciliation of unused doses"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The dominant model for supplying hospitals that have no cyclotron and no radiopharmacy of their own. The scale of the demand it serves is published: the GAO records about 20 million medical procedures a year in the United States using isotopes.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": false,
+    "balances_pct_typical": 75,
+    "note": "The loss is decay plus the doses drawn for appointments that do not happen. A cancelled patient is a discarded dose, which no process improvement recovers.",
+    "waste_typical": 25
+   },
+   "strengths": [
+    "One licence, one set of qualified people and one set of instruments serve many clinics",
+    "A clinic receives a measured dose rather than a manufacturing problem",
+    "Dose calculation against an appointment time is the only way to use a short lived product efficiently",
+    "Volume supports instruments a single hospital could not justify"
+   ],
+   "watch_outs": [
+    "The product is dispensed against an appointment, so the business depends on a schedule the manufacturer does not control. A late or cancelled patient is a dose discarded.",
+    "Every dose carries a decay correction to an administration time, and an error there is a dosing error rather than a yield error.",
+    "A courier failure is a clinical failure, because there is no buffer stock of anything in this family.",
+    "The release obligations travel with the product: 21 CFR 212.70(d) requires a designated qualified individual to authorise release by dated signature, and a centralised model concentrates that obligation on a few people.",
+    "Supply risk is upstream and well documented. The GAO's 2026 review found that of 33 isotopes appearing in two of three risk assessments, 8, about 24 per cent, had zero shipments, and that the programme had known of the disruptions for nearly four years."
+   ],
+   "failure_modes": [
+    "Doses drawn for appointments that do not happen, which is a demand failure that looks like a yield failure",
+    "A decay correction applied to the wrong reference time",
+    "Courier delay making a delivered dose unusable",
+    "A single qualified person becoming the constraint on the whole network",
+    "An upstream isotope disappearing with no second source, which no amount of pharmacy capacity can answer"
+   ],
+   "control": "Doses delivered usable against doses dispensed, with decay correction to administration time as the quality control. The variable that matters is appointment adherence, which sits outside the plant.",
+   "safety": "Dispensing dose to staff drawing many syringes a day, and transport of radioactive material on public roads. The clinical end is where contamination control is weakest, because it is done fastest.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure appointment adherence at the clinics before sizing the pharmacy",
+    "Audit the decay correction from dispensing to administration on real orders",
+    "Test the courier route at the worst hour of the worst day",
+    "Name the second source for every isotope in the catalogue, and accept that for some there is none"
+   ],
+   "sources": [
+    "gao-26-108053",
+    "cfr-21-212"
+   ]
+  },
+  {
+   "id": "alpha-emitter-supply-and-accelerator-routes",
+   "name": "Alpha emitter supply for targeted therapy",
+   "summary": "Supply the heavy alpha emitting isotopes that targeted therapy depends on, from a small number of government stockpiles and accelerators, where demand has risen faster than any route to make them.",
+   "unit_ops": [
+    "parent material recovery from stockpile",
+    "accelerator irradiation where available",
+    "chemical separation",
+    "purity qualification",
+    "allocation to users",
+    "shipment under export control"
+   ],
+   "maturity": "pilot",
+   "commercial_examples": "Demand is already the largest single item in a national isotope programme. The GAO records that actinium-225 accounted for over half of all shipments from the US Isotope Program between fiscal years 2020 and 2025, at 3,820 shipments out of 7,702 in total, with Oak Ridge National Laboratory shipping about 81 per cent of all radioisotope shipments.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 88,
+    "note": "Separation from a stockpiled parent closes well; what does not close is demand against supply. The waste figure reflects decay and separation residues, not inefficiency.",
+    "waste_typical": 12
+   },
+   "strengths": [
+    "An alpha emitter deposits its energy over a few cell diameters, which is why demand exists at all despite the supply position",
+    "A single laboratory can serve a whole research field, as the shipment concentration shows",
+    "Accelerator routes can be added without a reactor",
+    "The user base is small and known, so allocation is practicable in a way it would not be for an imaging agent"
+   ],
+   "watch_outs": [
+    "Supply is allocated rather than sold, and the allocation is a government decision. The GAO found no systematic demand assessment mechanism, no advisory committee against a statutory deadline that passed in November 2022, and no timely risk mitigation.",
+    "The pattern repeats across the programme, so it is structural rather than specific to one isotope. Nickel-64 for copper-64 imaging has begun production but not at commercial volume; americium-241 was flagged in all three risk assessments and current production is still not enough; cobalt-57, used in roughly 20,000 calibration devices in the United States, had ZERO shipments in six years despite being flagged as disrupted in 2021, 2023 and 2025.",
+    "Lead times are administrative as well as physical: the GAO records that a market assessment takes up to three months and 200 staff hours, and safety analysis for some isotopes up to six months before production begins.",
+    "A planned reactor outage can remove a route for years with no published mitigation, as with the High Flux Isotope Reactor's scheduled eighteen month outage in 2028 and 2029.",
+    "The programme's funding is a mix of appropriation, sales and one-off supplements, about $170 million in fiscal 2025 plus $50 to $70 million of average annual sales revenue, with about $158 million under the Inflation Reduction Act and $98 million of supplemental funding. A supply built on supplements is not a supply a product plan can rely on."
+   ],
+   "failure_modes": [
+    "Designing a therapy around an isotope whose supply is allocated, and finding the allocation does not grow with the trial",
+    "Assuming a flagged disruption will be fixed, when the record shows eight of 33 flagged isotopes had zero shipments for nearly four years",
+    "A reactor outage removing the route mid-programme",
+    "Administrative lead time, not synthesis, setting the date of first material"
+   ],
+   "control": "Shipments received against shipments requested, because that is the only measurable output of an allocated supply. Every other control in this route belongs to somebody else.",
+   "safety": "Alpha emitters are a contamination and internal dose problem rather than an external dose one, so the controls are containment and bioassay rather than shielding, and export control sits over all of it.",
+   "patents": {
+    "note": "No live patent estate was found on this route in the sources read. The physics is long published and the constraints are regulatory and economic rather than exclusive.",
+    "examples": []
+   },
+   "first_tests": [
+    "Ask the supplier for its allocation, not its capacity, and ask what the allocation was last year",
+    "Put the administrative lead time on the project schedule as a task with a duration",
+    "Name the alternative isotope before the clinical programme commits to one",
+    "Check the published outage schedule of every reactor in the chain against the trial timetable"
+   ],
+   "sources": [
+    "gao-26-108053"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The product is a technetium-99m imaging agent for a region or a country",
+   "prefer": "fission-mo99-leu-targets",
+   "why": "It is the only route the IAEA records as reaching the above 5,000 curies per gram a standard alumina column needs, and the column specification is what every other route fails."
+  },
+  {
+   "if": "Proliferation, criticality or waste licensing is the binding constraint rather than yield",
+   "prefer": "neutron-activation-mo98",
+   "why": "No uranium, no fission products and waste that is low activity in about six months, at the price of a factor of a thousand in curies per gram and a generator that does not yet exist."
+  },
+  {
+   "if": "A reactor is unavailable and a new generator design is acceptable",
+   "prefer": "photonuclear-mo100",
+   "why": "An accelerator and enriched molybdenum-100 replace the reactor entirely, but the yield falls as the target grows and the output is below 10 curies per gram, so the column has to be redesigned and reapproved."
+  },
+  {
+   "if": "The need is local, immediate and small, and a medical cyclotron is already installed",
+   "prefer": "direct-cyclotron-tc99m",
+   "why": "Purity is excellent and the supply chain shortens to hours, provided the enriched target can be plated and recovered, which the published record says has not been robustly demonstrated."
+  },
+  {
+   "if": "The user is a hospital with no production of its own",
+   "prefer": "generator-elution-and-cold-kit",
+   "why": "The decay chain does the logistics and the kit turns radiochemistry into a nursing procedure; this is also the route whose column specification drives every upstream decision."
+  },
+  {
+   "if": "The product is a positron emitter with a half life under two hours",
+   "prefer": "onsite-cyclotron-pet-production",
+   "why": "A regulation exists for exactly this case, and the plant has to be laid out around its release rules rather than the other way round."
+  },
+  {
+   "if": "Many clinics need patient-ready doses and none of them wants a licence",
+   "prefer": "centralised-radiopharmacy-and-unit-dose",
+   "why": "The regulated work happens once, at the cost of a business whose yield depends on an appointment schedule it does not control."
+  },
+  {
+   "if": "The programme is a targeted alpha therapy",
+   "prefer": "alpha-emitter-supply-and-accelerator-routes",
+   "why": "There is no manufacturing decision to make yet, only an allocation to secure, and the published record says the allocation system has no systematic demand assessment behind it."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A generator column that works below 5,000 curies per gram",
+   "why_thin": "The IAEA states that low curies per gram material needs much larger alumina volumes, giving daughter concentrations too low for radiopharmaceutical use, and that a new generator design would need drug approval. Three of the four production routes in this family are blocked by one piece of alumina, and nobody has published a column that unblocks them.",
+   "source": "iaea-nf-t-5-4"
+  },
+  {
+   "idea": "Why yield per gram collapses as a photonuclear target grows",
+   "why_thin": "The two measured points, about 360 curies per gram on 0.29 grams and about 12.8 on 70.6 grams, are published with no model between them. A target 243 times heavier gives 28 times less per gram and nothing in the record says where the curve bends or whether geometry can beat it.",
+   "source": "iaea-nf-t-5-4"
+  },
+  {
+   "idea": "Robust plating and recovery of enriched molybdenum-100",
+   "why_thin": "The IAEA states that none has been reported. The direct cyclotron route is otherwise proved to above 99.99 per cent radionuclidic purity in one cited case, so the barrier between a proven physics result and a business is a metal finishing problem.",
+   "source": "iaea-nf-t-5-4"
+  },
+  {
+   "idea": "What happens to a positron emitting drug plant when one instrument fails",
+   "why_thin": "21 CFR 212.70(f) forbids conditional release where the malfunction prevents a radiochemical identity or purity test or a determination of how much is there, and forbids releasing any other batch until the omitted test is done. The rule is explicit and the industry publishes nothing about how often this happens or what it costs.",
+   "source": "cfr-21-212"
+  },
+  {
+   "idea": "A supply forecast for therapeutic isotopes that anyone acts on",
+   "why_thin": "The GAO found no systematic demand assessment mechanism, a statutory advisory committee never formed against a November 2022 deadline, market assessments taking up to three months and 200 staff hours, and eight of 33 flagged isotopes with zero shipments over nearly four years. A field whose fastest growing product already accounts for over half of all shipments is being supplied without a forecast.",
+   "source": "gao-26-108053"
+  }
+ ],
+ "source_list": {
+  "iaea-nf-t-5-4": {
+   "title": "Non-HEU Production Technologies for Molybdenum-99 and Technetium-99m",
+   "publisher": "International Atomic Energy Agency, Nuclear Energy Series No. NF-T-5.4, Vienna",
+   "year": 2013,
+   "url": "https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1589_web.pdf"
+  },
+  "cfr-21-212": {
+   "title": "21 CFR Part 212 - Current Good Manufacturing Practice for Positron Emission Tomography Drugs",
+   "publisher": "US Food and Drug Administration, on the Electronic Code of Federal Regulations",
+   "year": 2026,
+   "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-212"
+  },
+  "gao-26-108053": {
+   "title": "Managing Critical Isotopes: DOE Could Better Assess Market Needs and Respond to Risks",
+   "publisher": "US Government Accountability Office, GAO-26-108053",
+   "year": 2026,
+   "url": "https://files.gao.gov/reports/GAO-26-108053/index.html"
+  }
+ }
+}
