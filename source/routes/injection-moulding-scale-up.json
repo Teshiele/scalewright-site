@@ -1,0 +1,580 @@
+{
+ "family": "injection-moulding-scale-up",
+ "title": "Injection moulding, from one cavity to many",
+ "challenge": "Prove a part in one cavity, then make the same part in sixteen, on a different machine, in steel that cools differently, without discovering at qualification that the cavities do not agree with each other.",
+ "industries": [
+  "Consumer products",
+  "Medical devices",
+  "Automotive",
+  "Packaging",
+  "Electronics"
+ ],
+ "updated": "2026-12-19",
+ "why_it_matters": "Injection moulding accounts for about 30 per cent of global plastic product production, so this is the most repeated manufacturing step in this library, and the step up in cavity count is where it goes wrong. The reason is structural rather than technical. A single cavity answers whether the part can be made; it cannot answer the question that decides a production tool, which is whether every cavity fills the same. And the one lever everybody reaches for is already spoken for: cooling is 50 to 80 per cent of the cycle, so a cycle promise made on a prototype insert that cools differently from production steel is a promise about a different tool.",
+ "evidence_ids": [
+  "rand-pioneer-cost"
+ ],
+ "routes": [
+  {
+   "id": "single-cavity-bridge-tool",
+   "name": "Single cavity bridge tool",
+   "summary": "One cavity in a soft or semi-hardened insert, run on a small machine to prove the part geometry, the shrink allowance and the gate position before any production steel is cut.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "injection",
+    "packing",
+    "cooling",
+    "ejection",
+    "degating",
+    "dimensional check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Standard practice for first articles in every moulding trade, from medical device components to consumer housings, and the normal output of a toolmaker's prototype shop.",
+   "rand": {
+    "new_steps_typical": 0,
+    "solids": true,
+    "balances_pct_typical": 92,
+    "note": "Nothing here is new chemistry. What is unknown is the shrink of this resin in this geometry, and the first shots are consumed finding it.",
+    "waste_typical": 8
+   },
+   "strengths": [
+    "A gate position mistake costs an insert rather than a production tool",
+    "Shrink is measured on the part that matters instead of taken from a datasheet",
+    "The machine is small, so a resin trial costs kilograms and not drums",
+    "A soft insert can be welded and recut, so two or three geometry questions can be answered in a week"
+   ],
+   "watch_outs": [
+    "A single cavity has no neighbours, so it cannot show the filling imbalance that decides the production tool",
+    "Set points found on a small machine do not transfer to a large one: the shot is a different fraction of barrel capacity, so residence time and melt history differ",
+    "Soft inserts run hotter and cool more slowly than production steel, which flatters the cycle and hides a cooling problem",
+    "A prototype tool with no conformal cooling will never show the cycle the production tool can reach"
+   ],
+   "failure_modes": [
+    "Shrink measured on a hand-polished insert, then applied to a textured production cavity",
+    "A cycle quoted from the prototype tool and then missed in production",
+    "Gate freeze time taken from the small machine and carried to a tool with a hot runner"
+   ],
+   "control": "Hold melt temperature and mould temperature, then find gate freeze by a packing time sweep and take the part weight curve to its plateau. Record part weight, not just dimensions, because weight is the one number that travels between machines.",
+   "safety": "Molten polymer at the nozzle and the open mould area are the burn and crush risks. A soft insert that cracks under packing pressure can flash violently, so the first shots are taken at reduced pressure behind the guard.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Run a part weight against packing time curve and find the plateau before fixing any other set point",
+    "Measure shrink on the printed dimension that the customer will gauge, in both flow and cross-flow directions",
+    "Record the shot size as a percentage of barrel capacity, so the number can be matched on the production machine",
+    "Short shot the cavity in five steps and photograph the flow front"
+   ],
+   "sources": [
+    "czepiel-2023",
+    "gasparcunha-2025"
+   ]
+  },
+  {
+   "id": "multi-cavity-hot-runner-tool",
+   "name": "Multi cavity hot runner production tool",
+   "summary": "Several identical cavities fed from a heated manifold with no solid runner to regrind, where the question stops being whether the part fills and becomes whether every cavity fills the same.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "manifold distribution",
+    "valve gating",
+    "injection",
+    "packing",
+    "cooling",
+    "ejection",
+    "cavity-by-cavity inspection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "The default for high volume thin wall packaging, closures, medical disposables and electrical components. Czepiel and co-workers note only that for small parts 'several or a dozen parts are made simultaneously' and publish no cavity count for any method.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 97,
+    "note": "A hot runner removes the regrind stream, so the loss is start-up shots, purge at a colour change and the cavities rejected for imbalance.",
+    "waste_typical": 3
+   },
+   "strengths": [
+    "No solid runner, so no regrind loop and no property drift from reground material",
+    "Valve gates give a sequence, which is how a long thin part is filled without a weld line where it matters",
+    "Output per shot rises with cavity count while the machine's energy per shot rises more slowly",
+    "A cavity can be shut off, so a single damaged cavity does not stop production"
+   ],
+   "watch_outs": [
+    "Filling imbalance between cavities is the defining defect of this route and it is not visible in a single cavity trial",
+    "Manifold heat soaks into the tool, so the mould temperature at the sprue end is not the mould temperature at the far cavities",
+    "Hot runner tips are a maintenance item with a lead time, and a blocked tip is a shut cavity",
+    "Colour and material changes take longer than on a cold runner, so a tool run on many short jobs loses the advantage"
+   ],
+   "failure_modes": [
+    "Cavity-to-cavity weight spread accepted at qualification and found later to be the cause of a field failure",
+    "A manifold leak that fills the plate with polymer and takes the tool out for weeks",
+    "Thermal drift over a shift, so the first and last hour of parts differ"
+   ],
+   "control": "Weigh every cavity, not a sample, and plot the spread. Hold the spread as the release criterion rather than any single part dimension; the one number that tells you a manifold is balanced is the weight distribution across cavities at fixed set points.",
+   "safety": "A heated manifold holds polymer above its decomposition temperature when stalled, so a stopped tool is a decomposition risk and a pressure risk at restart. Purge to a shield, never towards the operator, and treat a plugged tip as a stored energy problem.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Weigh all cavities at three packing pressures and plot the spread rather than the mean",
+    "Short shot the whole tool and photograph which cavities fill first",
+    "Map mould surface temperature at the near and far cavities after an hour of running",
+    "Run a deliberate twenty minute stop and inspect the first parts after restart"
+   ],
+   "sources": [
+    "czepiel-2023",
+    "gasparcunha-2025"
+   ]
+  },
+  {
+   "id": "family-mould-multiple-parts",
+   "name": "Family mould, different parts in one tool",
+   "summary": "Two or more different parts of an assembly moulded in one tool on one shot, so the set is always matched and the tool count falls, at the price of a filling problem that has no symmetric answer.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "injection",
+    "flow balancing by runner geometry or gate size",
+    "packing",
+    "cooling",
+    "ejection",
+    "set assembly check"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Common for consumer product assemblies, closures with caps and liners, and housing sets where the two halves must match in colour and batch.",
+   "rand": {
+    "new_steps_typical": 1,
+    "solids": true,
+    "balances_pct_typical": 94,
+    "note": "The loss is the part that overpacks while the other part is still filling, plus the set scrapped when one half is out of specification.",
+    "waste_typical": 6
+   },
+   "strengths": [
+    "One tool, one machine and one colour batch for a matched set",
+    "Fewer tools to build, store, maintain and qualify",
+    "A colour change is one change rather than two, which matters on short runs",
+    "Assembly logistics are simpler because the parts arrive together"
+   ],
+   "watch_outs": [
+    "Parts of different wall thickness or volume will never fill at the same rate, and runner balancing trades one part's quality for the other's",
+    "A design change to one part forces a tool change that stops the other part too",
+    "Demand rarely stays at one to one, so the tool makes the wrong mix as soon as a service part is needed",
+    "Packing pressure that suits the thick part overpacks the thin one and freezes in stress"
+   ],
+   "failure_modes": [
+    "The thin part flashes while the thick part sinks, in the same shot, with no set point that fixes both",
+    "A whole set scrapped for one part's defect, doubling the apparent reject rate",
+    "A tool repair on one cavity halting supply of both parts"
+   ],
+   "control": "Balance by gate land and runner cross-section rather than by set points, then hold both parts' weights at once. The release criterion is the pair, so track the ratio of the two weights rather than each weight alone.",
+   "safety": "The same burn and crush risks as any tool, with one addition: unequal filling raises local pressure at the part that fills first, so flash at the parting line is a projectile risk at the guard.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Compare the two parts' volumes and wall thicknesses before agreeing to a family tool at all",
+    "Run a short shot series and record which part finishes first and by how much",
+    "Find the set point window where both parts pass, and write down its width",
+    "Ask what happens to the tool when one part's drawing changes"
+   ],
+   "sources": [
+    "czepiel-2023"
+   ]
+  },
+  {
+   "id": "gas-assisted-injection",
+   "name": "Gas assisted injection",
+   "summary": "A short shot of polymer followed by nitrogen injected into the melt, which hollows out the thick sections from the inside and holds the skin against the cavity wall while it cools.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "partial injection",
+    "gas delay",
+    "gas injection and hold",
+    "gas venting",
+    "cooling",
+    "ejection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Used for handles, panels with thick ribs, chair frames and automotive trim where a thick section would otherwise sink. Czepiel and co-workers print a worked window: melt injection time 1 to 3 s, gas delay 1 to 3 s, melt 220 to 240 C, mould 50 to 70 C, gas pressure 5 to 7 MPa.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 95,
+    "note": "Two new steps are the gas delay and the gas hold, and both are timed rather than measured. Material saved in the hollow is not waste avoided, it is material never bought.",
+    "waste_typical": 5
+   },
+   "strengths": [
+    "A thick section can be made without a sink mark, which no set point on a solid moulding achieves",
+    "Clamp force needed falls because the gas, not the screw, does the packing",
+    "Mak and co-workers report a 20 per cent energy reduction, although the review prints no baseline for it",
+    "Uyen and co-workers report filling capacity rising from 65.4 to 100 per cent with gas assistance"
+   ],
+   "watch_outs": [
+    "The gas channel wanders if the wall thickness does, so the part has to be designed for the route and not adapted to it",
+    "Gas delay is the one variable that decides wall thickness and it is set in seconds, which makes the window narrow",
+    "A gas break-through blows polymer out of the far end of the channel and writes off the shot and sometimes the tool face",
+    "The 20 per cent energy figure has no published baseline, so treat it as a vendor-grade claim"
+   ],
+   "failure_modes": [
+    "Gas penetrating into a thin section and leaving a hole where a wall should be",
+    "Inconsistent hollow wall thickness between shots as melt temperature drifts",
+    "Nitrogen trapped at the vent, so the part is still pressurised at ejection"
+   ],
+   "control": "Hold melt temperature first, because the gas follows the hottest, least viscous path. Then set the delay by cutting parts open and measuring the hollow wall, not by looking at the outside.",
+   "safety": "Nitrogen at 5 to 7 MPa is stored energy in a line that runs to the tool, and a break-through is a hot polymer ejection event. Vent before the mould opens and treat the gas circuit as pressure equipment, not as an accessory.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Section ten consecutive parts and measure the hollow wall thickness spread",
+    "Sweep gas delay in 0.25 s steps across the published 1 to 3 s window and record where break-through starts",
+    "Check wall thickness uniformity in the part design before committing to the route",
+    "Measure clamp force needed with and without gas on the same geometry"
+   ],
+   "sources": [
+    "czepiel-2023"
+   ]
+  },
+  {
+   "id": "water-assisted-injection",
+   "name": "Water assisted injection",
+   "summary": "The same idea as the gas route with water as the fluid, which carries heat out of the inside of the part as well as hollowing it, and is used where the channel is long and the cycle is the constraint.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "partial injection",
+    "water injection and hold",
+    "water expulsion",
+    "drying of the channel",
+    "cooling",
+    "ejection"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for long tubular parts such as fluid ducts and handles. Czepiel and co-workers describe it as having 'shorter cycle times' than the gas route and print no figure for the difference.",
+   "rand": {
+    "new_steps_typical": 3,
+    "solids": true,
+    "balances_pct_typical": 93,
+    "note": "Three new steps: inject the water, expel it, and dry the channel. The water is a utility, not a feedstock, but the expelled water carries polymer fines.",
+    "waste_typical": 7
+   },
+   "strengths": [
+    "Water removes heat from the inner surface, which the gas route cannot do, so the thick section cools from both sides",
+    "Thinner and more even residual walls than the gas route on long channels",
+    "Cycle time falls where cooling dominates, and cooling is 50 to 80 per cent of the cycle on an ordinary moulding",
+    "Water is cheap and needs no gas supply contract"
+   ],
+   "watch_outs": [
+    "Water in a hot tool is a steam risk and a corrosion risk, so the tool steel and the circuit specification change",
+    "The channel must be emptied and dried, which adds a step the gas route does not have",
+    "The published advantage over gas assistance is qualitative; no cycle figure is printed in the review",
+    "Fewer machine builders and fewer moulders have the route, so the supplier list is short"
+   ],
+   "failure_modes": [
+    "Residual water in the channel, found by the customer rather than by the moulder",
+    "Corrosion pitting in the cavity after a few months of running",
+    "Steam flashing at the injection pin when the melt is hotter than planned"
+   ],
+   "control": "Control the water injection pressure and the expulsion time together, and prove the channel is dry by weighing the part before and after an oven hold.",
+   "safety": "Water meeting polymer above 100 C makes steam instantly, so the hazard is not the water but the phase change: a wet channel at ejection is a burn risk, and a leak into the cavity is a steam explosion risk at the next shot.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Weigh parts before and after an oven hold to prove the channel dries",
+    "Run a corrosion coupon in the water circuit for a month before cutting production steel",
+    "Compare residual wall uniformity against the gas route on the same geometry",
+    "Measure the real cycle, not the cooling time, because the expulsion and drying steps are part of it"
+   ],
+   "sources": [
+    "czepiel-2023",
+    "gasparcunha-2025"
+   ]
+  },
+  {
+   "id": "microcellular-foam-injection",
+   "name": "Microcellular foam injection",
+   "summary": "A supercritical gas dissolved into the melt to make a single phase solution, injected so that the pressure drop nucleates cells throughout the part, which removes material and most of the packing stage with it.",
+   "unit_ops": [
+    "drying",
+    "plasticising",
+    "gas dosing into the barrel",
+    "single phase solution forming",
+    "injection with rapid pressure drop",
+    "cell growth under decreasing pressure",
+    "cooling",
+    "ejection"
+   ],
+   "maturity": "commercial-many",
+   "commercial_examples": "Widely used in automotive interior and under-bonnet parts and in thick-walled housings. Czepiel and co-workers state the route 'allows for a material reduction of 30% to 40%', report 17.29 per cent weight reduction and 74.13 MPa tensile strength on microcellular PEEK, and cite Hou and co-workers at 56.5 micrometre average cell size and 1.54 x 10^7 cells per cubic centimetre with 10 wt per cent talc.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "The new steps are gas dosing and holding the single phase solution. Material reduction of 30 to 40 per cent is a design saving, not a yield.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "Material reduction of 30 to 40 per cent on the same geometry, which is the largest published saving in this family",
+    "Sink marks and warpage fall because the cells pack the part from within instead of the gate",
+    "Clamp force and cycle fall with the packing stage",
+    "A nucleating filler controls cell size: 10 wt per cent talc gives 56.5 micrometre cells at 1.54 x 10^7 per cubic centimetre"
+   ],
+   "watch_outs": [
+    "The surface carries swirl marks from the nucleating gas unless the mould surface is heated for the fill",
+    "Mechanical properties follow the cell structure, so a property is only as repeatable as the gas dosing",
+    "Thin walls are hard to foam because the pressure drop is over before cells can grow",
+    "Two different weight savings are published for the same route, 30 to 40 per cent as a general claim and 17.29 per cent measured on PEEK, so quote the measured one"
+   ],
+   "failure_modes": [
+    "A part that passes on weight and fails on impact because the cell size drifted",
+    "Swirl on a visible surface, found after the tool is cut",
+    "Gas dosing drift over a shift, with no in-line measurement to catch it"
+   ],
+   "control": "The controlled variable is the gas dose as a percentage of shot weight and the pressure drop rate at the gate. Trexel's patent describes nucleating by a rapid pressure drop and then growing cells under a slower decreasing drop, which is the sequence to instrument.",
+   "safety": "The barrel holds a gas-saturated melt, so a nozzle drool is a foaming jet rather than a drip. Treat the gas dosing unit as pressure equipment and expect a purge to expand well beyond its solid volume.",
+   "patents": {
+    "note": "The two patents below are the foundational pair for the foamed route and BOTH ARE LONG EXPIRED, which is why every machine builder can now offer a comparable unit. The MIT patent of 1992 claims the material and the Trexel patent of 2008, on a 1997 priority, claims the moulding method.",
+    "examples": [
+     {
+      "number": "US5158986A",
+      "title": "Microcellular thermoplastic foamed with supercritical fluid",
+      "assignee": "Massachusetts Institute of Technology",
+      "year": 1992,
+      "url": "https://patents.google.com/patent/US5158986"
+     },
+     {
+      "number": "US7361294B2",
+      "title": "Injection molding of polymeric material",
+      "assignee": "Trexel Inc",
+      "year": 2008,
+      "url": "https://patents.google.com/patent/US7361294"
+     }
+    ]
+   },
+   "first_tests": [
+    "Measure cell size and cell density, not just weight, on parts from the start and the end of a shift",
+    "Run the same part solid and foamed and compare the property the customer actually tests",
+    "Check the visible surface for swirl before committing to a cosmetic application",
+    "Sweep gas dose across the window and find where the cell structure stops changing"
+   ],
+   "sources": [
+    "czepiel-2023",
+    "wang-2026"
+   ]
+  },
+  {
+   "id": "micro-injection-moulding",
+   "name": "Micro injection moulding",
+   "summary": "Parts and features measured in micrometres, moulded with shot weights small enough that the usual machine cannot meter them, on dedicated units where the whole shot is a fraction of a gram.",
+   "unit_ops": [
+    "drying",
+    "metering of a very small shot",
+    "high velocity injection",
+    "evacuation of the cavity",
+    "packing",
+    "rapid cooling",
+    "careful demoulding",
+    "optical inspection"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Medical micro-components, microfluidic parts, optical features and connector pins. Czepiel and co-workers print a worked setting set for polypropylene and PMMA: 10 mm shot, nozzle 230 C, injection velocity 158 mm/s, packing 130 MPa for 3 s, mould 80 C, cooling 30 s for polypropylene and 25 s for PMMA.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 85,
+    "note": "Cavity evacuation and handling are the new steps. The runner can outweigh the parts many times over, so the material loss looks enormous on a mass basis and small in money.",
+    "waste_typical": 15
+   },
+   "strengths": [
+    "Features below the limit of conventional tooling can be replicated at production rates",
+    "Cycle is short because the part is small, with cooling at 25 to 30 s dominating the published window",
+    "Material cost per part is negligible, which changes which resins are affordable",
+    "The published settings are unusually explicit for this family, with an injection velocity stated at 158 mm/s"
+   ],
+   "watch_outs": [
+    "The runner can weigh many times the part, so the real material use and the part weight have nothing to do with each other",
+    "Air in a micro cavity cannot escape through an ordinary vent, so the cavity usually has to be evacuated",
+    "Demoulding forces are large relative to the part, so ejection marks become the dominant defect",
+    "Metering accuracy, not filling, is usually the limit, and it is a machine property rather than a process one"
+   ],
+   "failure_modes": [
+    "Short shots traced to trapped air rather than to pressure",
+    "A feature replicated in the trial tool and lost in the production tool because the venting changed",
+    "Parts damaged at ejection, with yield loss that no set point improves"
+   ],
+   "control": "Injection velocity and cavity evacuation are the two variables that decide replication. Hold them and measure feature height optically rather than inferring it from part weight, which is too small to resolve.",
+   "safety": "The hazards are ordinary for a moulding shop and small in magnitude, with one exception: a vacuum circuit on the tool can draw polymer vapour, so the extraction and the vacuum pump need to be considered together.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Measure the replicated feature optically on twenty consecutive shots",
+    "Run with and without cavity evacuation and compare replication at the same settings",
+    "Weigh the runner against the parts and decide whether a hot tip is worth it",
+    "Test demoulding at two mould temperatures and count ejection damage"
+   ],
+   "sources": [
+    "czepiel-2023"
+   ]
+  },
+  {
+   "id": "variotherm-rapid-heat-cycle",
+   "name": "Variotherm rapid heat and cool cycling",
+   "summary": "The mould surface is heated before the fill and cooled hard afterwards, so the melt meets a hot wall and the part is still ejected on a short cycle, which is how a foamed or thin-walled part gets a good surface.",
+   "unit_ops": [
+    "mould surface heating",
+    "injection against a hot wall",
+    "packing",
+    "forced cooling",
+    "ejection",
+    "temperature cycling of the circuit"
+   ],
+   "maturity": "commercial-few",
+   "commercial_examples": "Used for high gloss housings, foamed parts that must not show swirl and parts with fine texture. Czepiel and co-workers report pressurised hot water reaching about 180 to 200 C, hot oil to 300 C with lower heat transfer, steam raising a mould surface 'from 35 C to 135 C in as little as 11 s', and a graphene-coated insert reaching 145.6 C in 10 s at 11.6 C/s average and 16.1 C/s transient.",
+   "rand": {
+    "new_steps_typical": 2,
+    "solids": true,
+    "balances_pct_typical": 96,
+    "note": "Heating and cooling the surface are the new steps and both are energy rather than material. Additively made conformal channels are reported to cut cooling time by up to 30 per cent.",
+    "waste_typical": 4
+   },
+   "strengths": [
+    "A hot wall at fill removes weld lines, swirl and texture loss that no packing pressure can fix",
+    "Published heating rates are fast enough to be compatible with production: 35 to 135 C in about 11 s with steam",
+    "Combines with conformal cooling, where 3D printed channels are reported to cut cooling time by up to 30 per cent",
+    "Czepiel and co-workers report a graphene-coated insert giving tensile strength up to 37.77 per cent higher and elongation at yield up to 256.11 per cent higher"
+   ],
+   "watch_outs": [
+    "The tool is thermally cycled every shot, so fatigue in the steel and in the seals is a wear mechanism the ordinary tool does not have",
+    "Hot oil reaches 300 C and transfers heat worse than water, so the hotter fluid is not the faster one",
+    "Energy use rises because the tool is heated and cooled rather than held",
+    "Cooling is 50 to 80 per cent of the cycle, so the gain is bounded by what cooling can be made to do"
+   ],
+   "failure_modes": [
+    "Seal failure in a cycled circuit, leaking hot fluid into the mould area",
+    "Surface quality achieved in trials and lost as the insert coating wears",
+    "A cycle that is shorter in theory and longer in practice once heating time is counted"
+   ],
+   "control": "Measure mould surface temperature at the moment of fill, not the circuit set point. The two differ by more on a cycled tool than on a held one, and the surface figure is the one that decides the result.",
+   "safety": "Pressurised water at 180 to 200 C and oil at up to 300 C are both in circuits that cycle in temperature every shot, which is a fatigue duty on fittings. A hot oil leak onto a heated tool is a fire risk, and steam circuits add a burn risk at the manifold.",
+   "patents": {
+    "note": "No live patent was verified for this route. The method is taught in every moulding handbook and the art around it is machine and tool design, which is held by the builders rather than by the moulder.",
+    "examples": []
+   },
+   "first_tests": [
+    "Instrument the cavity surface with a fast thermocouple and record the temperature at fill",
+    "Count the real cycle including heating, and compare it with the conventional tool rather than with the cooling time",
+    "Run a seal and fitting inspection at a fixed shot count and keep the interval",
+    "Measure the surface property that justifies the route on parts from a worn insert, not a new one"
+   ],
+   "sources": [
+    "czepiel-2023",
+    "gasparcunha-2025"
+   ]
+  }
+ ],
+ "decision_guide": [
+  {
+   "if": "The part has a thick section or a rib that sinks, and the surface is visible",
+   "prefer": "gas-assisted-injection",
+   "why": "Nitrogen hollows the thick section from the inside and holds the skin against the wall, which is the only way to pack a thick section without a sink mark. The published window is explicit: gas delay 1 to 3 s at 5 to 7 MPa."
+  },
+  {
+   "if": "The part is a long tube or duct and the cycle is the constraint",
+   "prefer": "water-assisted-injection",
+   "why": "Water takes heat out of the inner surface as well as hollowing the channel, so the thick section cools from both sides. Expect to add a channel drying step and to specify the tool steel for a wet circuit."
+  },
+  {
+   "if": "Material cost dominates and the part is thick walled",
+   "prefer": "microcellular-foam-injection",
+   "why": "A material reduction of 30 to 40 per cent is published for this route and the packing stage largely disappears with it. Check the visible surface for swirl before committing."
+  },
+  {
+   "if": "The surface must be perfect, or a weld line falls where the customer looks",
+   "prefer": "variotherm-rapid-heat-cycle",
+   "why": "Filling against a hot wall removes weld lines and swirl that no packing pressure fixes, and published heating rates reach 35 to 135 C in about 11 s. Budget for thermal fatigue in the tool and higher energy use."
+  },
+  {
+   "if": "Features are measured in micrometres",
+   "prefer": "micro-injection-moulding",
+   "why": "Metering a shot of a fraction of a gram and evacuating the cavity are machine properties, not set points, so the route has to be chosen rather than approximated on a standard machine."
+  },
+  {
+   "if": "An assembly needs two matched parts in small volumes",
+   "prefer": "family-mould-multiple-parts",
+   "why": "One tool and one colour batch give a matched set. Only accept it where the two parts are close in volume and wall thickness, because runner balancing trades one part's quality for the other's."
+  },
+  {
+   "if": "The geometry is still moving and the customer wants parts this month",
+   "prefer": "single-cavity-bridge-tool",
+   "why": "A gate position mistake costs an insert rather than production steel, and shrink is measured on the real geometry. Record the shot as a percentage of barrel capacity so the number can be matched later."
+  },
+  {
+   "if": "The volume is set, the part is frozen and the cost per part must come down",
+   "prefer": "multi-cavity-hot-runner-tool",
+   "why": "Output per shot rises with cavity count and the regrind loop disappears, at the price of cavity-to-cavity imbalance, which becomes the defining defect and the release criterion."
+  }
+ ],
+ "unexplored": [
+  {
+   "idea": "A published rule for carrying set points from a prototype insert to production steel",
+   "why_thin": "The reviews cover optimisation inside one tool in depth, including surrogate models and multi-objective methods, and say nothing about the transfer between two tools of different construction. Cooling is 50 to 80 per cent of the cycle and a soft insert cools unlike hardened steel, so the one number everybody carries across is the one least likely to hold.",
+   "source": "gasparcunha-2025"
+  },
+  {
+   "idea": "A cavity count at which imbalance becomes the binding constraint",
+   "why_thin": "Czepiel and co-workers say only that for small parts 'several or a dozen parts are made simultaneously' and publish no cavity count for any method, and no review in this family prints a measured weight spread against cavity count. Tool builders quote balance as a design claim, and the moulder discovers the real figure at qualification.",
+   "source": "czepiel-2023"
+  },
+  {
+   "idea": "A measured comparison of the water route against the gas route on one geometry",
+   "why_thin": "The water route is described as having shorter cycles with no figure, and the energy claim for the gas route is a 20 per cent reduction with no baseline printed. Two routes that compete for the same parts are each described against nothing.",
+   "source": "czepiel-2023"
+  },
+  {
+   "idea": "Which weight saving the foamed route actually delivers",
+   "why_thin": "A general claim of 30 to 40 per cent material reduction sits in the same review as a measured 17.29 per cent on PEEK. The gap is a factor of two and the review does not reconcile it, so a business case built on the general figure is building on the wrong number.",
+   "source": "czepiel-2023"
+  },
+  {
+   "idea": "How long a coated or cycled insert holds its surface advantage",
+   "why_thin": "The heating rates and the property gains for rapid cycling are reported on new inserts, including 37.77 per cent higher tensile strength with a graphene coating. Nothing is published on the shot count at which the coating stops delivering, which is the number a tool budget needs.",
+   "source": "czepiel-2023"
+  },
+  {
+   "idea": "Metal and ceramic injection moulding, and multi-component overmoulding",
+   "why_thin": "Both are real routes in this family and neither is written here. Czepiel and co-workers print parts as light as 0.1 g for metal injection moulding and list long cycle time as its disadvantage, and a 1800 ton multi-component machine at 175 MPa maximum injection pressure, which is enough to show the routes exist and not enough to write them properly.",
+   "source": "czepiel-2023"
+  }
+ ],
+ "source_list": {
+  "czepiel-2023": {
+   "title": "Advanced Injection Molding Methods: Review",
+   "publisher": "Materials (Basel), vol. 16, issue 17, article 5802, Czepiel, Bankosz and Sobczak-Kupiec",
+   "year": 2023,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10489002/"
+  },
+  "gasparcunha-2025": {
+   "title": "A Review on Injection Molding: Conformal Cooling Channels, Modelling, Surrogate Models and Multi-Objective Optimization",
+   "publisher": "Polymers, vol. 17, issue 7, article 919, Gaspar-Cunha, Melo, Marques and Pontes",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2073-4360/17/7/919"
+  },
+  "wang-2026": {
+   "title": "Injection Molding and Special Injection Molding Technologies of Polymer and Polymer Composites",
+   "publisher": "Polymers, vol. 18, issue 1, article 124, editorial by Wang",
+   "year": 2026,
+   "url": "https://www.mdpi.com/2073-4360/18/1/124"
+  }
+ }
+}
