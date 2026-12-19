@@ -1,0 +1,101 @@
+{
+ "slug": "aqua-metals-sierra-arc",
+ "title": "Aqua Metals Sierra ARC: the first plant's site was sold before the plant was built",
+ "org": "Aqua Metals, Inc.",
+ "tech": "AquaRefining, an electrochemical route to recover lithium, nickel and cobalt products from black mass",
+ "sector": "batteries",
+ "country": "United States",
+ "years": "2022-2026",
+ "stage": "pilot-decision",
+ "gate": "B",
+ "gates_at_risk": [
+  "B",
+  "C"
+ ],
+ "outcome": "setbacks",
+ "failures": [
+  "financing",
+  "unit-economics",
+  "timing"
+ ],
+ "roles": [
+  "investor",
+  "board",
+  "cto-founder"
+ ],
+ "topics": [
+  "money"
+ ],
+ "summary": "Aqua Metals acquired land at the Tahoe-Reno Industrial Center in Nevada for Sierra ARC, the first commercial campus for its lithium battery recycling process, and upgraded a building there for phase one. In May 2025 the company announced an agreement to sell that property, saying the sale would retire all of its debt and cut holding costs by about $100,000 a month, while stating that it remained committed to building a first commercial plant at some other time and place. A year later it was still evaluating a short list of US locations and had walked away from an acquisition it had signed a term sheet for, with the demonstration plant past 5,000 cumulative operating hours and no commercial plant started.",
+ "timeline": [
+  [
+   "2025-03-31",
+   "Cash of $1,589,000 at the end of the first quarter, against $4,079,000 three months earlier."
+  ],
+  [
+   "2025-05-08",
+   "The company announces an agreement to sell the Sierra ARC property, retiring all debt and saving about $100,000 a month in holding costs, and says it remains committed to a first commercial plant at the optimal timing and location."
+  ],
+  [
+   "2026-02-11",
+   "A non-binding term sheet to acquire Lion Energy is signed."
+  ],
+  [
+   "2026-05-14",
+   "The company reports that it will not proceed with that acquisition, that it is evaluating a short list of US locations and expects to pick a preferred site in the coming months, and that it is prioritising engineering, permitting and commercial alignment before large construction spending."
+  ]
+ ],
+ "lessons": [
+  "A site bought and fitted out is a cost, not a commitment: holding it has a monthly price that a stalled project cannot pay.",
+  "When a first plant is deferred on financing rather than on technology, the next announcement is usually a new site search, not a construction start.",
+  "Operating hours on a demonstration plant are a measure of learning, not of commercial readiness.",
+  "A non-binding term sheet is not a transaction, and a board should plan for the version of the year in which it does not close."
+ ],
+ "questions": [
+  "What does our site cost us every month while the plant is not being built?",
+  "If the financing does not arrive, at what date do we sell the site rather than hold it?",
+  "Are we choosing a site before we have the money, or after?",
+  "What would make us say the first plant is deferred rather than delayed?"
+ ],
+ "lesson": "A site bought and fitted out is a cost, not a commitment: holding it has a monthly price that a stalled project cannot pay.",
+ "chapters": [
+  10,
+  12,
+  14
+ ],
+ "tools": [
+  "decision-paper",
+  "tea"
+ ],
+ "keywords": [
+  "lithium battery recycling",
+  "black mass",
+  "AquaRefining",
+  "Sierra ARC",
+  "Tahoe-Reno",
+  "first commercial plant",
+  "site selection",
+  "holding costs",
+  "going concern"
+ ],
+ "metrics": {
+  "nameplate": "not-built",
+  "public_money": "no",
+  "note": "BOTH SOURCES ARE THE COMPANY'S OWN DATED RESULTS RELEASES AND NEITHER PUBLISHES A PLANT COST, SO cost_plan_usd_m IS LEFT OUT ENTIRELY. What they do publish is the cost of waiting: the May 2025 release states that selling the Sierra ARC property RETIRES ALL DEBT and reduces holding costs by ABOUT $100,000 A MONTH, and it does NOT state the sale price. Cash and cash equivalents were $1,589,000 at 31 March 2025 against $4,079,000 at 31 December 2024, with current notes payable to related parties of $3,223,000; net loss for that quarter was $8,315,000 and included an impairment expense of $5,247,000. A year later, at 31 March 2026, cash was $6,816,000 against $10,810,000 at 31 December 2025, the quarterly net loss was $3,954,000 against $8,315,000 a year earlier, loss per share was $1.22, shares outstanding rose from 3,004,898 to 3,357,289 and additional paid-in capital from $285,212,000 to $287,525,000. NO BLACK MASS TONNAGE, NO LITHIUM CARBONATE TONNAGE AND NO CAPACITY OF ANY KIND APPEARS IN EITHER RELEASE, on a company whose plan is a recycling campus; the only process figure is that the Innovation Center and demonstration plant have passed 5,000 CUMULATIVE OPERATING HOURS, which is a measure of running time and not of output. capital_raised_usd_m is left out because neither release states a total raised, and the paid-in capital figures are a balance, not a raise. public_money is coded no because neither release names a grant or a loan; a state tax abatement reported elsewhere was not in either source and was not carried."
+ },
+ "sources": [
+  {
+   "title": "Aqua Metals Expands Product Platform with Advancements in Nickel MHP and LFP Recycling, Reports First Quarter 2025 Results",
+   "publisher": "Aqua Metals, Inc., via GlobeNewswire",
+   "date": "2025-05-08",
+   "url": "https://www.globenewswire.com/news-release/2025/05/08/3077742/36806/en/Aqua-Metals-Expands-Product-Platform-with-Advancements-in-Nickel-MHP-and-LFP-Recycling-Reports-First-Quarter-2025-Results.html"
+  },
+  {
+   "title": "Aqua Metals Reports First Quarter 2026 Progress on Commercialization and Strategic Initiatives",
+   "publisher": "Aqua Metals, Inc., via Nasdaq",
+   "date": "2026-05-14",
+   "url": "https://www.nasdaq.com/press-release/aqua-metals-reports-first-quarter-2026-progress-commercialization-strategic"
+  }
+ ],
+ "checked": "2026-12-19"
+}
