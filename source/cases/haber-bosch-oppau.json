@@ -93,12 +93,19 @@
    "publisher": "BASF",
    "date": "",
    "url": "https://basf.com/global/documents/en/news-and-media/science-around-us/fertilizer-out-of-thin-air/BASF_Science_around_us_Ammonia_synthesis.pdf"
+  },
+  {
+   "title": "A factual clarification and chemical-technical reassessment of the 1921 Oppau explosion disaster: the unforeseen explosivity of porous ammonium sulfate nitrate fertilizer",
+   "publisher": "Norwegian Defence Research Establishment (FFI), Tor Erik Kristensen",
+   "date": "2016-01-01",
+   "url": "https://ffi.no/en/publications-archive/a-factual-clarification-and-chemical-technical-reassessment-of-the-1921-oppau-explosion-disaster-the-unforeseen-explosivity-of-porous-ammonium-sulfate-nitrate-fertilizer"
   }
  ],
  "checked": "2026-12-15",
  "gate_note": "The lab result was solid; the plant needed new reactor materials and a new catalyst, found before the first plant was built.",
  "metrics": {
+  "public_money": "no",
   "nameplate": "reached",
-  "note": "Four years from Haber’s lab demonstration (1909) to the first plant (1913)."
+  "note": "ALL THREE OF THIS CASE'S ORIGINAL SOURCES ARE UNDATED COMPANY PAGES, which is why it carried no number: BASF's own chronology, its page on Carl Bosch and its popular account of ammonia synthesis give the years 1909 and 1913 and no cost, no capacity, no pressure, no temperature and no catalyst composition, so nothing beyond the dates could be coded and nothing has been invented. A DATED PRIMARY RECORD WAS ADDED ON 19 DECEMBER 2026 AND IT IS ABOUT THE SAME SITE EIGHT YEARS LATER, WHICH IS THE PART WORTH READING. The Norwegian Defence Research Establishment's 2016 reassessment of the Oppau explosion of 21 September 1921 records more than five hundred killed and nearly two thousand injured when hundreds of tons of ammonium sulfate nitrate detonated in a silo at this plant. ITS FINDING IS A SCALE-UP FINDING RATHER THAN A SAFETY ANECDOTE: the fertiliser was loosened in the silo by blasting, and that procedure had been applied at this same facility THOUSANDS OF TIMES WITHOUT INCIDENT. What changed was upstream - a new spray-drying procedure introduced some time before the accident gave the product physical characteristics that made it explosive. A PROCESS CHANGE IN ONE UNIT ALTERED THE HAZARD OF A ROUTINE OPERATION IN ANOTHER, AND NOBODY RE-TESTED THE ROUTINE OPERATION. The report also states that the causes were only partially identified at the time and were never fully understood, and that the scientific understanding of energetic materials was then inadequate. FATALITIES ARE DELIBERATELY NOT CODED: the metrics field is defined as people killed in the incident, and this case's incident is the building and start-up of the plant in 1909 to 1913, not the explosion of 1921. A number from a different event eight years later is not this case's number. The report gives no tonnage that detonated, no crater dimensions and no fertiliser composition on the page read; the figures may be in the full PDF. public_money coded no because the plant was built by the company; nameplate reached because the plant operated and the process went on to feed much of the world."
  }
 }
